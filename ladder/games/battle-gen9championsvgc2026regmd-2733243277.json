@@ -1,0 +1,217 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733243277",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:14:42.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733243277",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1414,
+  "ratingAfter": 1432,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1374,
+  "preview": [
+   "Regieleki",
+   "Froslass",
+   "Regice",
+   "Heatran",
+   "Basculegion",
+   "Scrafty"
+  ],
+  "brought": [
+   "Heatran",
+   "Regieleki",
+   "Scrafty"
+  ],
+  "leads": [
+   "Heatran",
+   "Regieleki"
+  ],
+  "revealed": [
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect",
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regieleki",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Scrafty",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1623",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.691",
+    "oppbring {\"mons\":[{\"name\":\"Regieleki\",\"lead\":0.295,\"bring\":0.634},{\"name\":\"Froslass\",\"lead\":0.470,\"bring\":0.758},{\"name\":\"Regice\",\"lead\":0.305,\"bring\":0.607},{\"name\":\"Heatran\",\"lead\":0.270,\"bring\":0.610},{\"name\":\"Basculegion\",\"lead\":0.281,\"bring\":0.756},{\"name\":\"Scrafty\",\"lead\":0.380,\"bring\":0.635}],\"leads\":[{\"lead\":[\"Froslass\",\"Scrafty\"],\"p\":0.136},{\"lead\":[\"Froslass\",\"Basculegion\"],\"p\":0.108},{\"lead\":[\"Regieleki\",\"Froslass\"],\"p\":0.083},{\"lead\":[\"Froslass\",\"Regice\"],\"p\":0.076},{\"lead\":[\"Regice\",\"Scrafty\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1623",
+     "p": 0.992
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 37336 rows 68 cols 54 dets 4 value 0.821 time 2019 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.634
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.29
+    },
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.076
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.954",
+    "sims 40232 rows 68 cols 52 dets 4 value 0.795 time 2033 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.366
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.236
+    },
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.16
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.134
+    },
+    {
+     "choice": "move 4 2, move 3 2",
+     "p": 0.067
+    },
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.035
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.997",
+    "sims 33340 rows 68 cols 47 dets 4 value 0.920 time 2030 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

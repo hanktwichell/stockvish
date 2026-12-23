@@ -6,7 +6,8 @@
 //   sets     per Pokémon (base species id): the item, ability, Mega and moves it revealed (moves merged over games)
 //   brought  how often each Pokémon was brought, leads how often each pair led, n games, w our wins
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
-//   ours     our brought four (leads first) and the result, per game
+//   ours     our leads, the four we brought, our six and the result, per game (`ownResults`); both sides' leads (ol, tl) and
+//            what ours chose on turn 1 (a), for `ownOpenings`
 //   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
 //            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1
 //            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
@@ -192,6 +193,69 @@ function weighted(entry, ourSix, {decay = 0.9, same = 4} = {}) {
   return out;
 }
 
+/**
+ * Which Pokémon wait in the back, from the entry's earlier games: every way to fill the places still unseen, with its
+ * chance. `ids` are their six (baseId, preview order), `leads` the indexes they led with, `seen` those shown so far.
+ * A game with these leads counts fully, with one of them 0.15, with neither 0.05; 0.93 for each game since, and 8 times
+ * as much if we had the team we have now (`ourSix`). On top, one game's weight of how often each was brought at all.
+ * Fitted on the first half of 6,725 ladder games whose four were all seen (docs/ENGINE.md, Dec 22).
+ * [[[index, ...], chance], ...], likeliest first; null when nothing is left to guess or remembered.
+ */
+function backs(entry, ids, leads, seen, ourSix, {decay = 0.93, same = 8, one = 0.15, none = 0.05, base = 1} = {}) {
+  const left = 4 - seen.length;
+  if (!entry || !entry.n || leads.length !== 2 || ids.length !== 6 || left < 1 || left > 2 || !leads.every(i => seen.includes(i))) return null;
+  const rest = ids.map((_, i) => i).filter(i => !leads.includes(i));
+  // how often each was brought, shrunk toward 4 of 6, as the chance of each pair drawn one after the other
+  const w = i => ((entry.brought[ids[i]] || 0) + 4 / 3) / (entry.n + 2);
+  const tot = rest.reduce((a, i) => a + w(i), 0);
+  const pairs = [];
+  rest.forEach((i, k) => rest.slice(k + 1).forEach(j => pairs.push({
+    p: [i, j], ids: [ids[i], ids[j]], c: 0, b: w(i) / tot * w(j) / (tot - w(i)) + w(j) / tot * w(i) / (tot - w(j))})));
+  const lead = leads.map(i => ids[i]);
+  const recent = entry.recent || [];
+  recent.forEach((g, k) => {
+    const theirs = String(g.l || '').split('+');
+    if (theirs.length !== 2) return;
+    const both = theirs.filter(x => lead.includes(x)).length;
+    const wt = decay ** (recent.length - 1 - k) * (g.us && g.us === ourSix ? same : 1) * (both === 2 ? 1 : both ? one : none);
+    const had = g.b.filter(x => !lead.includes(x));   // the others it showed then: up to two fit a pair, more hold it
+    if (!had.length) return;
+    const fits = pairs.filter(x => had.every(y => x.ids.includes(y)) || (both < 2 && x.ids.every(y => had.includes(y))));
+    const sum = fits.reduce((a, x) => a + x.b, 0);
+    for (const x of fits) x.c += wt * x.b / sum;
+  });
+  const out = pairs.filter(x => seen.every(i => leads.includes(i) || x.p.includes(i)))
+    .map(x => [x.p.filter(i => !seen.includes(i)), x.c + base * x.b]);
+  const all = out.reduce((a, x) => a + x[1], 0);
+  return all > 0 ? out.map(([p, c]) => [p, +(c / all).toFixed(4)]).sort((a, b) => b[1] - a[1]) : null;
+}
+
+/**
+ * How our own plans did in the entry's last RECENT games with the team we have now (`ours`: our preview, baseId, in its
+ * order), for the engine (`ownResults` in the state, `preview::OwnResults`): [[leads, brought, won 1 | 0], ...] as indexes
+ * of `ours`, oldest first. An entry written before `ours` kept our six takes it from `recent`, whose games are its last.
+ */
+function ownResults(entry, ours) {
+  const at = new Map(ours.map((id, i) => [id, i]));
+  const six = sixKey(ours);
+  const all = (entry && entry.ours) || [], recent = (entry && entry.recent) || [];
+  const idx = ids => ids.map(x => at.get(baseId(x)));
+  return all.map((g, i) => ({g, us: g.us || (recent[recent.length - all.length + i] || {}).us}))
+    .filter(x => x.us === six && x.g.leads.length === 2)
+    .map(({g}) => [idx(g.leads), idx([...new Set([...g.leads, ...g.brought])]), g.won ? 1 : 0])
+    .filter(g => [...g[0], ...g[1]].every(i => i !== undefined)).slice(-RECENT);
+}
+
+/**
+ * Our own turn 1s in the entry's last RECENT games with the team we have now (`ourSix`, sixKey), and how those games ended,
+ * for the engine (`ownOpenings` in the state, `human::OwnOpenings`); `four`: the four we have now. Null if none.
+ */
+function ownOpenings(entry, ourSix, four) {
+  const games = ((entry && entry.ours) || []).filter(g => g.us === ourSix && g.a && g.a.length && g.ol && g.tl).slice(-RECENT)
+    .map(g => ({l: g.ol, b: g.tl, f: g.brought, a: g.a, w: g.won ? 1 : 0}));
+  return games.length ? {four, games} : null;
+}
+
 class OppMemory {
   constructor(file) {
     this.file = file;
@@ -249,7 +313,13 @@ class OppMemory {
       for (const mv of s.moves) if (!o.moves.includes(mv)) o.moves.push(mv);
       if (o.moves.length > 4) o.moves = o.moves.slice(-4);   // a changed set: keep the latest four
     }
-    if (ours) e.ours.push({leads: ours.leads || [], brought: ours.brought || [], won: !!won});
+    if (ours) {
+      const o = {leads: ours.leads || [], brought: ours.brought || [], won: !!won, us: g.us};
+      if (ours.opening && ours.opening.length && (ours.dexLeads || []).length === 2 && (facts.dexLeads || []).length === 2) {
+        Object.assign(o, {ol: ours.dexLeads, tl: facts.dexLeads, a: ours.opening});
+      }
+      e.ours.push(o);
+    }
     if (typeof belief === 'number') e.belief = belief;   // the adaptive prior's belief at the game's end
     this.save();
   }
@@ -285,4 +355,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults, ownOpenings, dexId};

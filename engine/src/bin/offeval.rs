@@ -5,7 +5,7 @@
 //! against people, including where the human model is wrong in a way the search exploits (which games against the
 //! model itself can't show).
 //!
-//!   offeval RECORDS.jsonl SIDES.txt SETTING... [--ms 100] [--k 16] [--threads 4] [--max N] [--judge J]
+//!   offeval RECORDS.jsonl SIDES.txt SETTING... [--ms 100] [--k 16] [--threads 4] [--max N] [--judge J] [--seed N]
 //!
 //! The judge (`--judge`) values our choice against theirs: `eval` (default: one turn, then the evaluation), `deep`
 //! (one turn, then a matrix game over the next turn's choices) or `play:SPEC` (one turn, then the game played to its
@@ -17,18 +17,22 @@
 //! it (`player::quick_value`, mean of 4) without and with the opponent's earlier openings (`human::OPENINGS`), and how
 //! many of those games had these leads: whether the look knows what the leads were worth.
 //!
+//! Two settings don't search: `real` (what the side really played) and `any` (one of its choices at random for each
+//! sample). With --save FILE, a JSON line per position: battle, side, turn and the settings' judged values. Held against
+//! who won, they say what a point of the judge's is worth in real games.
+//!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
 use vgc::logmatch::match_act;
-use vgc::position::from_json;
-use vgc::rng::Xoshiro;
+use vgc::position::{determinizations, from_json};
+use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::{advance, search, value_pair, value_pair_deep, SearchParams, STALL_BONUS, TREE_PRIOR};
+use vgc::search::{advance, search, search_multi, value_pair, value_pair_deep, SearchParams, STALL_BONUS, TREE_PRIOR};
 use vgc::sim::Ctx;
 
 use vgc::search::human::STALL_SHRINK;
@@ -41,6 +45,8 @@ struct Setting {
     hp: f32,
     sh: Option<f32>,
     sb: Option<f32>,
+    /// no search: what was really played (`real`), or a choice at random for each sample (`any`)
+    fixed: Option<bool>,
     /// tree depth below the root's pairs (`t=N`, 0 = the two-turn lookahead), time (`ms=N`, else --ms), deep share
     t: u8,
     ms: Option<u64>,
@@ -51,14 +57,20 @@ struct Setting {
     hm: Option<&'static vgc::search::human::HumanModel>,
     /// its own value network or evaluation (`w=PATH`; the judge keeps $VGC_EVAL_WEIGHTS)
     w: Option<&'static vgc::search::eval::Learned>,
+    /// the move race (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`)
+    mr: Option<vgc::search::MoveRace>,
     /// a play style's pick from the search (`st=STYLE`; default the best, as greedy)
     st: Option<vgc::search::style::Style>,
     /// the opponent's earlier openings, where the record carries them (`op=1`)
     op: bool,
+    /// search what the player knew instead of the truth: the record's `closed` state of this name (`cl=NAME`)
+    cl: Option<String>,
+    /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
+    nd: usize,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, st: None, op: false };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -72,8 +84,14 @@ fn parse(s: &str) -> Setting {
             x.ms = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("hm=") {
             x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
+        } else if let Some(v) = p.strip_prefix("mr=") {
+            x.mr = Some(vgc::search::parse_move_race(v).expect("mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]"));
         } else if p == "op=1" {
             x.op = true;
+        } else if let Some(v) = p.strip_prefix("cl=") {
+            x.cl = Some(v.to_string());
+        } else if let Some(v) = p.strip_prefix("nd=") {
+            x.nd = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("st=") {
             x.st = Some(vgc::search::style::Style::parse(v).expect("style"));
         } else if let Some(v) = p.strip_prefix("w=") {
@@ -166,6 +184,11 @@ fn main() {
         a.drain(i..i + 2);
         f
     });
+    let save = a.iter().position(|x| x == "--save").map(|i| {
+        let f = a[i + 1].clone();
+        a.drain(i..i + 2);
+        f
+    });
     let mut opt = |name: &str, def: u64| -> u64 {
         if let Some(i) = a.iter().position(|x| x == name) {
             let v = a[i + 1].parse().unwrap();
@@ -178,6 +201,7 @@ fn main() {
     let ms = opt("--ms", 100);
     let k = opt("--k", 16) as u32;
     let threads = opt("--threads", 4) as usize;
+    let seed0 = opt("--seed", 0);
     let max = opt("--max", u64::MAX) as usize;
     let judge = if let Some(i) = a.iter().position(|x| x == "--judge") {
         let j = a[i + 1].clone();
@@ -196,8 +220,9 @@ fn main() {
         .collect();
     let settings: Vec<Setting> = a[2..].iter().map(|s| parse(s)).collect();
     // the positions: (battle, our side, the opponent's real choice)
-    let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>)> = vec![];
+    let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>, serde_json::Value, Option<Choice>)> = vec![];
     let mut names: Vec<String> = vec![];
+    let need_real = settings.iter().any(|x| x.fixed == Some(true));
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
@@ -213,27 +238,31 @@ fn main() {
                 continue;
             }
             let o = 1 - s;
-            let mut slots = [SlotChoice::Pass; 2];
-            let mut ok = true;
-            for kk in 0..2 {
-                let opts = b.slot_options(o, kk, false);
-                if opts.is_empty() {
-                    continue;
-                }
-                slots[kk] = opts[0];
-                if opts.len() >= 2 && b.is_active_alive(Pos::new(o, kk)) {
-                    match match_act(&b, o, kk, &opts, &v["acts"][o][kk]) {
-                        Ok(c) => slots[kk] = opts[c],
-                        Err(_) => ok = false,
+            // what a side really chose, where the record tells
+            let played = |o: usize| -> Option<Choice> {
+                let mut slots = [SlotChoice::Pass; 2];
+                for kk in 0..2 {
+                    let opts = b.slot_options(o, kk, false);
+                    if opts.is_empty() {
+                        continue;
+                    }
+                    slots[kk] = opts[0];
+                    if opts.len() >= 2 && b.is_active_alive(Pos::new(o, kk)) {
+                        slots[kk] = opts[match_act(&b, o, kk, &opts, &v["acts"][o][kk]).ok()?];
                     }
                 }
-            }
-            if !ok {
+                b.legal_choices(o, false).iter().find(|c| c.slots == slots).copied()
+            };
+            let Some(theirs) = played(o) else { continue };
+            let real = played(s);
+            if need_real && real.is_none() {
                 continue;
             }
-            let legal = b.legal_choices(o, false);
-            let Some(theirs) = legal.iter().find(|c| c.slots == slots).copied() else { continue };
-            pos.push((b, s, theirs, op.clone(), hb.clone()));
+            let closed = v.get("closed").cloned().unwrap_or(serde_json::Value::Null);
+            if !closed.is_null() && closed["side"].as_u64() != Some(s as u64) {
+                continue;
+            }
+            pos.push((b, s, theirs, op.clone(), hb.clone(), closed, real));
             names.push(g.clone());
         }
     }
@@ -251,34 +280,50 @@ fn main() {
                 sc.spawn(move || {
                     part.iter()
                         .enumerate()
-                        .map(|(i, (b, s, theirs, op, hb))| {
-                            let seed = ((ti * 1_000_003 + i) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+                        .map(|(i, (b, s, theirs, op, hb, closed, real))| {
+                            let seed = ((ti * 1_000_003 + i) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ seed0 << 40;
                             let mut judged: Vec<(Choice, f32)> = vec![];
                             settings
                                 .iter()
                                 .map(|st| {
+                                    if st.fixed == Some(false) {
+                                        let all = b.legal_choices(*s, false);
+                                        let mut r = vgc::rng::Xoshiro::new(seed ^ 0xA11);
+                                        let v = (0..k as u64).map(|g| judge_pair(&judge, b, *s, all[r.random(all.len() as u32) as usize], *theirs, 1, seed ^ 0xABCD ^ (g + 1) << 24)).sum::<f32>() / k as f32;
+                                        return (v, 0, 0, 0);
+                                    }
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
                                     TREE_PRIOR.with(|c| c.set(st.tp));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
+                                    vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
                                     let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
                                     if let Some(d) = st.deep {
                                         p.deep = d;
                                     }
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
-                                    let r = search(b, *s, &p);
+                                    let r = if st.fixed == Some(true) { None } else { Some(match &st.cl {
+                                        // guesses at what was hidden, as the ladder's player searches
+                                        Some(name) => {
+                                            let boards: Vec<Battle> = determinizations(&closed[name], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
+                                            search_multi(&boards, *s, &p)
+                                        }
+                                        None => search(b, *s, &p),
+                                    }) };
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = None);
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = None);
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
                                     TREE_PRIOR.with(|c| c.set(None));
+                                    vgc::search::MOVE_RACE.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
-                                    let ours = match st.st {
-                                        Some(style) => vgc::search::style::pick(style, b, *s, &r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),
-                                        None => r.best(),
+                                    let ours = match (&r, st.st) {
+                                        (None, _) => real.unwrap(),
+                                        (Some(r), Some(style)) => vgc::search::style::pick(style, b, *s, r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),
+                                        (Some(r), None) => r.best(),
                                     };
                                     let v = if let Some(&(_, v)) = judged.iter().find(|x| x.0 == ours) {
                                         v
@@ -298,11 +343,19 @@ fn main() {
             .collect();
         hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
     });
+    if let Some(f) = &save {
+        use std::io::Write;
+        let mut out = std::io::BufWriter::new(std::fs::File::create(f).unwrap());
+        for (i, (p, r)) in pos.iter().zip(&res).enumerate() {
+            let v: Vec<f32> = r.iter().map(|x| x.0).collect();
+            writeln!(out, "{}", serde_json::json!({"g": names[i], "side": p.1, "turn": p.0.turn, "v": v})).unwrap();
+        }
+    }
     if let Some(f) = &looks {
         use std::io::Write;
         use vgc::search::player::quick_value_with;
         let mut out = std::io::BufWriter::new(std::fs::File::create(f).unwrap());
-        for (i, ((b, s, _, op, _), r)) in pos.iter().zip(&res).enumerate() {
+        for (i, ((b, s, _, op, _, _, _), r)) in pos.iter().zip(&res).enumerate() {
             let o = 1 - *s;
             let seen = op.as_ref().map_or(0, |x| x.1.seen(b, o));
             vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone());

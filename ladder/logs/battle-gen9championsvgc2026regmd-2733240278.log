@@ -1,0 +1,128 @@
+|t:|1798012887
+|gametype|doubles
+|player|p1|Opponent|102|1154
+|player|p2|Stockvish Bot|266|1084
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798012895
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798012906
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Dragonite
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2a: Dragonite|spa|1
+|
+|t:|1798012915
+|switch|p1b: Charizard|Charizard, L50, F|100/100|[from] Parting Shot
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Archaludon
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|83/100
+|
+|upkeep
+|
+|t:|1798012922
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|2
+|
+|t:|1798012932
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Grimmsnarl|Reflect|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Sneasler|Dire Claw|p1a: Grimmsnarl
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|17/100
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1a: Grimmsnarl|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Grimmsnarl|0 fnt
+|faint|p1a: Grimmsnarl
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798012934
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|3
+|
+|t:|1798012944
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-damage|p1b: Charizard|30/100
+|-damage|p2b: Sneasler|110/155|[from] item: Life Orb
+|move|p1b: Charizard|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Pelipper|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|140/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798012946
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798012949
+|move|p2a: Dragonite|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|51/100
+|move|p2b: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|16/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|40/100|[from] item: Sitrus Berry
+|move|p1a: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|122/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798012954
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Dragonite|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|Stockvish Bot

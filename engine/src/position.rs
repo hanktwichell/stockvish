@@ -192,7 +192,11 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
 }
 
 /// Which entries of a side's list make up its team in this battle (4 after team preview).
-fn pick_entries(list: &[Value], request: &str, picked: usize, r: Option<&mut Xoshiro>) -> Vec<usize> {
+///
+/// `backs`, where the client sends it: every way to fill the places of the unseen, `[[[index, ...], chance], ...]`
+/// (what this opponent had in the back behind these leads before, `harness/opp_memory.js`); a whole combination is then
+/// drawn, or the likeliest taken.
+fn pick_entries(list: &[Value], request: &str, picked: usize, backs: Option<&Value>, r: Option<&mut Xoshiro>) -> Vec<usize> {
     if request == "teampreview" || list.len() <= picked {
         return (0..list.len()).collect();
     }
@@ -207,6 +211,46 @@ fn pick_entries(list: &[Value], request: &str, picked: usize, r: Option<&mut Xos
         (if revealed { 2.0 } else { 0.0 }) + brought + u * 0.01
     };
     idx.sort_by(|&a, &b| score(b).partial_cmp(&score(a)).unwrap());
+    let shown: Vec<usize> = idx.iter().copied().filter(|&i| score(i) >= 2.0).collect();
+    let combos: Vec<(Vec<usize>, f64)> = backs
+        .and_then(|b| b.as_array())
+        .map(|b| {
+            b.iter()
+                .filter_map(|c| {
+                    let own: Vec<usize> = c.get(0)?.as_array()?.iter().filter_map(|x| x.as_u64()).map(|x| x as usize).collect();
+                    let fits = shown.len() + own.len() == picked && own.iter().all(|&i| i < list.len() && !shown.contains(&i));
+                    Some((own, c.get(1)?.as_f64()?)).filter(|c| fits && c.1 > 0.0)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    if !combos.is_empty() {
+        let mut best = 0;
+        match r {
+            Some(r) => {
+                let mut u = r.next_f64() * combos.iter().map(|c| c.1).sum::<f64>();
+                best = combos.len() - 1;
+                for (j, c) in combos.iter().enumerate() {
+                    if u < c.1 {
+                        best = j;
+                        break;
+                    }
+                    u -= c.1;
+                }
+            }
+            None => {
+                for (j, c) in combos.iter().enumerate() {
+                    if c.1 > combos[best].1 {
+                        best = j;
+                    }
+                }
+            }
+        }
+        let mut out = shown;
+        out.extend(&combos[best].0);
+        out.sort();
+        return out;
+    }
     let mut chosen: Vec<usize> = idx.iter().copied().take(picked).collect();
     if let Some(r) = r {
         // revealed entries stay; the rest are drawn by how likely each was brought
@@ -362,7 +406,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         // our own list after team preview is exactly the brought team; the opponent's may hold all six
         let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { 4 }) } else { 4 };
         let theirs = si != side;
-        let chosen = pick_entries(list, request, picked, if theirs { r.as_deref_mut() } else { None });
+        let chosen = pick_entries(list, request, picked, sides[si].get("backs").filter(|_| theirs), if theirs { r.as_deref_mut() } else { None });
         for &i in &chosen {
             sets[si].push(build_set(&list[i], if theirs { r.as_deref_mut() } else { None }, theirs).map_err(|e| format!("p{} #{}: {}", si + 1, i + 1, e))?);
         }

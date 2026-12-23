@@ -408,6 +408,12 @@ pub struct SearchPlayer {
     pub lazy: Option<bool>,
     /// Team preview's turn-1 look (spec `t1=W[/SHARE]`, `preview::PREVIEW_T1`).
     pub preview_t1: Option<(f32, f32)>,
+    /// Team preview by racing our plans (spec `rc=TURNS[/PLAYER[/LOOK]]`, `preview::PREVIEW_RACE`).
+    pub preview_race: Option<super::preview::Race>,
+    /// The race's second human model (spec `rh=PATH`, `preview::RACE_HUMAN2`).
+    pub race_human2: Option<&'static super::human::HumanModel>,
+    /// The move race (spec `mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, `search::MOVE_RACE`).
+    pub move_race: Option<super::MoveRace>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -425,9 +431,17 @@ impl Player for SearchPlayer {
         if self.preview_ms > 0 {
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(self.preview_net));
             super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
+            super::preview::PREVIEW_RACE.with(|c| c.set(self.preview_race));
+            super::preview::RACE_HUMAN2.with(|c| c.set(self.race_human2));
+            super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
+            super::eval::MODEL.with(|m| m.set(self.model));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
+            super::eval::MODEL.with(|m| m.set(None));
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
             super::preview::PREVIEW_T1.with(|c| c.set(None));
+            super::preview::PREVIEW_RACE.with(|c| c.set(None));
+            super::preview::RACE_HUMAN2.with(|c| c.set(None));
+            super::human::MODEL_OVERRIDE.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -450,7 +464,9 @@ impl Player for SearchPlayer {
         super::TREE_PRIOR.with(|c| c.set(self.tree_prior));
         super::TREE_END.with(|c| c.set(self.tree_end));
         super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
+        super::MOVE_RACE.with(|c| c.set(self.move_race));
         let r = search(b, side, &self.params);
+        super::MOVE_RACE.with(|c| c.set(None));
         super::human::MODEL_OVERRIDE.with(|c| c.set(None));
         super::STALL_BONUS.with(|c| c.set(None));
         super::LAZY.with(|c| c.set(None));
@@ -676,6 +692,9 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 tree_end: parts.iter().find_map(|p| p.strip_prefix("te=").and_then(|x| x.parse().ok())),
                 lazy: parts.iter().find_map(|p| p.strip_prefix("lz=")).map(|x| x == "1"),
                 preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
+                preview_race: parts.iter().find_map(|p| p.strip_prefix("rc=")).and_then(super::preview::parse_race),
+                race_human2: parts.iter().find_map(|p| p.strip_prefix("rh=")).map(|p| super::human::load_model(p).expect("rh= file")),
+                move_race: parts.iter().find_map(|p| p.strip_prefix("mr=")).and_then(super::parse_move_race),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }

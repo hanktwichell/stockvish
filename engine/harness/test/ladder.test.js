@@ -259,3 +259,30 @@ test('the stub engine plays through the client', async () => {
     if (eng.close) await eng.close();
   }
 });
+
+test('a rejoined game keeps the team, arm and spec it was dealt, and leaves the open search alone', () => {
+  const fs = require('fs');
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'dealt-'));
+  const client = () => {
+    const specs = [];
+    const c = new LadderClient({name: 'Some Bot', mode: 'search', logDir: path.join(dir, 'logs'), team: teams[0].sets, log: () => {},
+      playerFactory: spec => (specs.push(spec), {name: 'x', choose() {}})});
+    c.closed = true;   // no server here: next() does nothing
+    return Object.assign(c, {specs});
+  };
+  const search = (c, name, arm) => Object.assign(c, {searching: true, searchTeam: {name, sets: []}, searchArm: arm, searchSpec: 'spec-' + arm});
+  const a = search(client(), 'Rain', 'greedy');
+  const g = a.game('battle-1');
+  assert.deepStrictEqual([g.team.name, g.arm, g.spec, g.rejoined, a.searching], ['Rain', 'greedy', 'spec-greedy', false, false]);
+  // the connection drops; a new client searches with another team and is put back into battle-1
+  const b = search(client(), 'Sun', 'minimax');
+  const h = b.game('battle-1');
+  assert.deepStrictEqual([h.team.name, h.arm, h.spec, h.rejoined, b.searching], ['Rain', 'greedy', 'spec-greedy', true, true]);
+  assert.deepStrictEqual(b.specs, ['spec-greedy']);
+  const n = b.game('battle-2');
+  assert.deepStrictEqual([n.team.name, n.arm, n.rejoined, b.searching], ['Sun', 'minimax', false, false]);
+  // a room nothing is known about, with no search open: no labels rather than wrong ones
+  const u = b.game('battle-3');
+  assert.deepStrictEqual([u.team, u.arm, u.rejoined], [null, null, true]);
+  fs.rmSync(dir, {recursive: true});
+});

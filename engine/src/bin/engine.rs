@@ -12,7 +12,7 @@ use serde_json::Value;
 use std::io::{BufRead, Write};
 use vgc::position::{determinizations, from_json, team_choice_string, Position};
 use vgc::rng::Xoshiro;
-use vgc::search::preview::preview_search;
+use vgc::search::preview::{over_boards, preview_search_over};
 use vgc::search::player::obs_likelihoods;
 use vgc::search::{search_multi, SearchParams};
 use vgc::state::RequestKind;
@@ -31,9 +31,12 @@ struct BringPrior {
     leads: Option<[u8; 2]>,
 }
 
+/// How many guesses at the opponent's sets the preview's race plays over.
+const PREVIEW_BOARDS: usize = 16;
+
 /// The model that plays, Stockvish Dragonite v1.x, as the ladder counts its versions (the crate's own version stays put: other
 /// builds lock it).
-const VERSION: &str = "1.3.2";
+const VERSION: &str = "1.5";
 
 /// `$VGC_BRING=1`, closed sheets: each unrevealed opponent entry's chance of having been brought, from the preview
 /// model's distribution over the opponent's picks given which entries have been seen (in place of a uniform
@@ -192,6 +195,9 @@ fn main() {
                 let op = parsed.as_ref().ok().and_then(|v| v.get("oppOpenings")).map(vgc::search::human::Openings::from_json);
                 let them = pos.as_ref().map(|p| 1 - p.side);
                 vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = them.zip(op.filter(|o| !o.games.is_empty())));
+                // our own turn 1s then and how those games ended (`ownOpenings`, `human::OwnOpenings`)
+                let us = parsed.as_ref().ok().and_then(|v| v.get("ownOpenings")).map(vgc::search::human::OwnOpenings::from_json);
+                vgc::search::human::OWN_OPENINGS.with(|x| *x.borrow_mut() = pos.as_ref().map(|p| p.side).zip(us.filter(|o| !o.games.is_empty())));
                 // and of its later turns (`oppHabits`, `human::Habits`)
                 let hb = parsed.as_ref().ok().and_then(|v| v.get("oppHabits")).zip(pos.as_ref()).map(|(v, p)| vgc::search::human::Habits::from_json(v, p.battle.turn));
                 vgc::search::human::HABITS.with(|x| *x.borrow_mut() = them.zip(hb.filter(|h| !h.is_empty())));
@@ -205,6 +211,8 @@ fn main() {
                     // brought [count per preview index])
                     let hist = state_hist(parsed.as_ref().ok());
                     vgc::search::preview::OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = hist);
+                    // and of how our own plans did against them (`ownResults`: hope, games [[leads], [brought], won])
+                    vgc::search::preview::OWN_RESULTS.with(|x| *x.borrow_mut() = own_results(parsed.as_ref().ok()));
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -305,6 +313,17 @@ fn state_hist(v: Option<&Value>) -> Option<vgc::search::preview::PreviewHistory>
     Some(out)
 }
 
+/// Our own earlier results against this opponent in a team preview's JSON (`ownResults`), if any.
+fn own_results(v: Option<&Value>) -> Option<vgc::search::preview::OwnResults> {
+    let o = v?.get("ownResults")?;
+    let ids = |x: &Value| -> Option<Vec<u8>> { x.as_array()?.iter().map(|i| i.as_u64().filter(|&i| i < 6).map(|i| i as u8)).collect() };
+    let games = o.get("games")?.as_array()?.iter().filter_map(|g| {
+        let l = ids(g.get(0)?)?;
+        Some(([*l.first()?, *l.get(1)?], ids(g.get(1)?)?, g.get(2)?.as_f64()? as f32))
+    });
+    Some(vgc::search::preview::OwnResults { games: games.collect(), hope: o.get("hope").and_then(|x| x.as_f64()).unwrap_or(0.0) as f32 })
+}
+
 /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
 /// "Human players' habits"): `$VGC_HUMAN_WEIGHT`, else this.
 const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
@@ -378,7 +397,12 @@ fn go(
     let human = if vgc::search::style::Style::from_env() == Some(vgc::search::style::Style::Minimax) { 0.0 } else { human };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
-        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
+        // closed sheets: the race plays several guesses at their sets
+        let boards: Vec<vgc::state::Battle> = match over_boards().then(|| determinizations(json, PREVIEW_BOARDS, rng.next_u64())) {
+            Some(Ok(ps)) => ps.into_iter().map(|q| q.battle).collect(),
+            _ => vec![*b],
+        };
+        let r = preview_search_over(&boards, p.side, ms, threads, rng.next_u64(), 3, human);
         // `$VGC_PICK_PREVIEW=max`: the likeliest team choice instead of a draw from the mix
         let greedy = std::env::var("VGC_PICK_PREVIEW").as_deref() == Ok("max");
         let pick = if greedy {
@@ -388,6 +412,11 @@ fn go(
             r.pick(rng)
         };
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
+        // what our own earlier results against them added to this plan's value
+        if let Some(o) = vgc::search::preview::own_bonus(&r.options) {
+            let i = r.options.iter().position(|x| x.0 == pick.0).unwrap_or(0);
+            writeln!(out, "info own {:+.3}", o[i]).ok();
+        }
         let mut pol: Vec<(f32, String)> =
             r.options.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(o, &q)| (q, team_choice_string(p, &o.0))).collect();
         pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
