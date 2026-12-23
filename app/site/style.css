@@ -382,3 +382,22 @@ button.link { background: none; border: none; color: var(--accent); text-decorat
 .coach .grade { font-weight: 600; margin-right: 6px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* A team from a picture (picture.js) */
+dialog.picture { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 20px 22px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); }
+dialog.picture::backdrop { background: rgb(0 0 0 / .5); }
+dialog.picture form { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.picture-drop { display: grid; justify-items: center; gap: 2px; padding: 22px 12px; margin: 10px 0; text-align: center; border: 1px dashed color-mix(in srgb, var(--muted) 75%, var(--line)); border-radius: 4px; cursor: pointer; }
+.picture-drop:hover { border-color: var(--accent); }
+.picture-drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.picture-drop input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
+.picture-drop b { color: var(--accent); }
+.picture-link { display: flex; gap: 8px; }
+.picture-link input { flex: 1; min-width: 0; }
+.picture-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.picture-list > * { margin: 0; font-size: 14px; }
+.picture-list canvas { display: block; width: 100%; border-radius: 4px; margin-bottom: 2px; }
+.picture-says:empty { display: none; }
+.picture-go { display: flex; justify-content: flex-end; margin-top: 12px; }
+.read-note p { margin: 6px 0 2px; }
+.read-note ul { margin: 0 0 6px; padding-left: 18px; }

@@ -1,11 +1,11 @@
 /*
  * Static web build only: lets the installed app work offline. Same-origin files are served from
- * the network when it answers and from the cache when it doesn't, except content-hashed chunks and
+ * the network when it answers and from the cache when it doesn't, except content-hashed chunks, the picture reader and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
-const CACHE = 'stockvish-950f7942d468';
+const CACHE = 'stockvish-0114b2a047ff';
 /** The app shell, the engine and the default regulation's usage stats, cached on install. */
-const PRECACHE = ["./","api-worker.js","app.js","brand.css","chunks/chunk-CYDKA53F.js","chunks/chunk-SAC2HI2H.js","chunks/sets-XE6P2H6A.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
+const PRECACHE = ["./","api-worker.js","app.js","brand.css","chunks/chunk-IZPXW23I.js","chunks/chunk-L4W3TENU.js","chunks/chunk-NZWJMM7J.js","chunks/sets-CX3H2YS4.js","chunks/team-image-YADNZYO7.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","picture.js","sim-worker.js","style.css","team-image.js","web-api.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  const immutable = /\/chunks\/|\/img\//.test(url.pathname);
+  const immutable = /\/chunks\/|\/img\/|\/ocr\//.test(url.pathname);
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (immutable) {
