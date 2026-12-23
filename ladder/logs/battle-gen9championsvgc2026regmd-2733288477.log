@@ -1,0 +1,174 @@
+|t:|1798024707
+|gametype|doubles
+|player|p1|Stockvishy|266|1780
+|player|p2|Opponent|265|1930
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798024715
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798024719
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|80/100
+|cant|p2a: Delphox|flinch
+|move|p1a: Milotic|Scald|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|20/100y
+|
+|upkeep
+|turn|2
+|
+|t:|1798024721
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|80/100
+|move|p2b: Sylveon|Yawn|p1b: Rillaboom
+|-start|p1b: Rillaboom|move: Yawn|[of] p2b: Sylveon
+|
+|-heal|p2a: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798024724
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|50/100g
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|33/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-damage|p1a: Milotic|112/202
+|
+|upkeep
+|
+|t:|1798024726
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798024728
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Milotic|124/202|[from] Grassy Terrain
+|-heal|p2a: Kingambit|40/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798024730
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|-damage|p1b: Rillaboom|147/207|[from] Recoil
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1b: Rillaboom|159/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|136/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798024731
+|switch|p2a: Delphox|Delphox-Mega, L50, F|20/100y
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798024733
+|move|p1b: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|-heal|p1b: Rillaboom|171/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798024734
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|turn|7
+|
+|t:|1798024736
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1b: Rillaboom|106/207|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Dragonite
+|-damage|p1a: Dragonite|65/168
+|
+|-heal|p1b: Rillaboom|118/207|[from] Grassy Terrain
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798024739
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Rillaboom|U-turn|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p1b: Rillaboom|130/207|[from] Grassy Terrain
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798024741
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy
