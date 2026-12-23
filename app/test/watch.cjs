@@ -23,10 +23,10 @@ const drawer = `(match, LEFT, RIGHT) => {
   const COLOURS = { fnt: '#e82860', brn: '#f08020', slp: '#50a0f0', par: '#f0d020' };
   const round = (g, x, y, r, mark) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r * 1.5, 0, 7); g.fill(); g.fillStyle = '#20204a'; g.beginPath(); g.arc(x, y, r * 1.1, 0, 7); g.fill(); g.fillStyle = COLOURS[mark]; g.beginPath(); g.arc(x, y, r * 0.65, 0, 7); g.fill(); };
   const at = t => { for (const [s, screen] of match) { if (t < s) return screen; t -= s; } return match.at(-1)[1]; };
-  return (g, t) => {
+  return (g, t, moves = t) => {
     g.setTransform(g.canvas.width / 1280, 0, 0, g.canvas.height / 720, 0, 0);
     g.fillStyle = '#3c5a78'; g.fillRect(0, 0, 1280, 720);
-    g.fillStyle = '#46688a'; g.fillRect((t * 200) % 1100, 250, 180, 180); // something moves
+    g.fillStyle = '#46688a'; g.fillRect((moves * 200) % 1100, 250, 180, 180); // something moves
     const s = at(t);
     if (!s) return;
     g.textBaseline = 'middle';
@@ -52,6 +52,8 @@ const drawer = `(match, LEFT, RIGHT) => {
   };
 }`;
 const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
+/** The middle of each turn, in seconds. The video is taken there and held, so that a slow machine sees every turn. */
+const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((a, [x]) => a + x, 0) + s / 2).filter(Boolean);
 
 (async () => {
   const server = start();
@@ -60,14 +62,13 @@ const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
     await ready();
     browser = await chromium.launch({ channel: 'chromium', args: ['--auto-accept-this-tab-capture', '--autoplay-policy=no-user-gesture-required'] });
     const page = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1300, height: 950 } })).newPage(), errors = [];
-    page.on('pageerror', e => errors.push(String(e)));
+    page.on('pageerror', e => errors.push(e.stack || String(e)));
     if (process.env.UI_DEBUG) page.on('console', m => console.log('  page:', m.text()));
     await page.route('https://www.youtube.com/embed/**', r => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;background:#000"><canvas width="1280" height="720" style="display:block;width:100vw;height:100vh"></canvas><script>
       const draw = (${drawer})(${JSON.stringify(MATCH)}, ${JSON.stringify(LEFT)}, ${JSON.stringify(RIGHT)}), g = document.querySelector('canvas').getContext('2d');
-      let from = performance.now();
-      const now = () => (performance.now() - from) / 1000;
-      setInterval(() => { draw(g, now()); parent.postMessage(JSON.stringify({ event: 'infoDelivery', info: { currentTime: now(), playerState: 1, playbackRate: 1 } }), '*'); }, 100);
-      addEventListener('message', e => { const d = JSON.parse(e.data); if (d.func === 'seekTo') from = performance.now() - d.args[0] * 1000; });
+      window.at = ${TURNS[0]}; // held there; something on the screen keeps moving, as in a battle
+      setInterval(() => { draw(g, at, performance.now() / 1000); parent?.postMessage(JSON.stringify({ event: 'infoDelivery', info: { currentTime: at, playerState: 2, playbackRate: 1 } }), '*'); }, 100);
+      addEventListener('message', e => { const d = JSON.parse(e.data); if (d.func === 'seekTo') at = d.args[0]; });
     </script>` }));
     await page.goto(base + '/');
     await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
@@ -98,9 +99,12 @@ const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
     await page.setInputFiles('#watch-file', { name: 'match.webm', mimeType: 'video/webm', buffer: video });
     const middle = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('.watch-m').textContent), re, { timeout: 40000 });
     const bar = async () => { const [l, r] = [await page.innerText('.watch-l'), await page.innerText('.watch-r')].map(x => parseInt(x)); assert.equal(l + r, 100); return l; };
-    await middle('^Turn 1$');
+    const hold = t => page.$eval('#watch-video video', (v, t) => { v.pause(); v.currentTime = t; }, t);
+    await page.waitForFunction(() => document.querySelector('#watch-video video').readyState > 1);
+    await hold(TURNS[0]); await middle('^Turn 1$');
     const first = await bar();
-    await middle('^Turn 2$'); await middle('^Turn 3$');
+    await hold(TURNS[1]); await middle('^Turn 2$');
+    await hold(TURNS[2]); await middle('^Turn 3$');
     const last = await bar();
     if (process.env.UI_DEBUG) console.log('  bar', first, last);
     assert.ok(last < 50, `a Pokémon and tailwind down is behind: ${last}`);
@@ -112,13 +116,12 @@ const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP });
 
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.
-    await page.$eval('#watch-video video', v => { v.currentTime = 3; });
+    await hold(TURNS[0]);
     await middle('^Turn 1$');
     assert.equal(await page.$$eval('#watch-graph svg text.eg-axis', x => x.map(t => t.textContent).slice(-3).join()), '1,2,3');
     // The other team's sheet arrives: same turn, no longer a guess.
-    await page.$eval('#watch-video video', v => { v.currentTime = 14; });
+    await hold(TURNS[2]);
     await middle('^Turn 3$');
-    await page.$eval('#watch-video video', v => v.pause());
     await page.fill('#watch-right', paste('team-opp'));
     await page.waitForFunction(() => !/guesses/.test(document.querySelector('#watch-note').textContent), null, { timeout: 20000 });
     assert.equal((await mons('right')).filter(x => /fainted|31%|78%/.test(x)).length, 3);
@@ -132,9 +135,10 @@ const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
     await page.click('[data-tab=watch]');
     await page.fill('#watch-link', 'https://youtu.be/abcdefghijk?t=1m'); await page.press('#watch-link', 'Enter');
     assert.match(await page.getAttribute('#watch-video iframe', 'src'), /embed\/abcdefghijk\?.*start=60/);
+    const show = async t => { for (const f of page.frames()) if (/youtube/.test(f.url())) await f.evaluate(t => { window.at = t; }, t); };
     await page.click('#watch-start');
-    await page.waitForSelector('#watch-ask.hidden', { state: 'attached' });
-    await middle('^Turn 3$');
+    await page.waitForSelector('#watch-ask.hidden', { state: 'attached' }).catch(async e => { throw new Error(`the eval bar didn’t start: ${await page.innerText('#watch-says') || 'no message'}`, { cause: e }); });
+    for (const [i, t] of TURNS.entries()) { await show(t); await middle(`^Turn ${i + 1}$`); }
     assert.equal((await mons('left')).filter(x => /fainted|45% brn/.test(x)).length, 2);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP.replace('.png', '-yt.png') });
     // Back by the graph.
@@ -142,6 +146,16 @@ const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
     const svg = page.locator('#watch-graph svg'), g = await svg.boundingBox();
     await svg.click({ position: { x: g.width * 0.035, y: g.height / 2 } });
     await middle('^Turn 1$');
+
+    // Where cropping to the player never finishes, its place on the page is used; and with no picture at all, the page says so.
+    await page.evaluate(() => { BrowserCaptureMediaStreamTrack.prototype.cropTo = () => new Promise(() => {}); });
+    await page.press('#watch-link', 'Enter');
+    await page.click('#watch-start');
+    await middle('^Turn 1$');
+    await page.evaluate(() => { const c = document.createElement('canvas'); c.getContext('2d'); navigator.mediaDevices.getDisplayMedia = async () => c.captureStream(0); });
+    await page.press('#watch-link', 'Enter');
+    await page.click('#watch-start');
+    await page.waitForFunction(() => /No picture has come/.test(document.querySelector('#watch-says').textContent) && !document.querySelector('#watch-ask').classList.contains('hidden'), null, { timeout: 10000 });
     assert.deepEqual(errors, []);
     console.log(`Watch test passed (${SITE ? 'web build' : 'local app'}).`);
   } catch (e) {

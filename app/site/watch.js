@@ -57,7 +57,6 @@ const Watch = (() => {
     clearInterval(timer); timer = null;
     src?.close?.();
     src = null; box = null; lastSeen = null; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
-    TeamImage.hold(false);
     $('#watch-video').replaceChildren();
     $('#watch-ask').classList.add('hidden');
     if (auto[0] || auto[1]) for (const side of [0, 1]) if (auto[side] && at(side).value === auto[side]) fill(side, '', '');
@@ -140,29 +139,52 @@ const Watch = (() => {
   }
   const refused = e => (e.name === 'NotAllowedError' ? 'Nothing was shared, so there is no eval bar. Press the button to try again.' : `Sharing didn’t work: ${e.message}`);
 
-  /** The eval bar for a YouTube player: this tab is shared, cut down to the player where the browser can. */
+  /**
+   * The eval bar for a YouTube player: this tab is shared, cut down to the player where the browser can. Neither the
+   * cutting nor the first picture is waited for, because both can stall while nothing on the page moves.
+   */
+  let starting = false;
   async function startYoutube() {
     const mine = run, s = src;
-    if (s?.kind !== 'youtube') return;
-    try {
-      const got = await capture(true);
-      if (mine !== run) { got.track.stop(); return; }
-      if (got.self) {
-        s.crop = () => {
-          const r = s.frame.getBoundingClientRect(), k = got.video.videoWidth / innerWidth;
-          return { x: r.left * k, y: r.top * k, w: r.width * k, h: r.height * k };
-        };
-        if (window.CropTarget && got.track.cropTo) {
-          try { await got.track.cropTo(await CropTarget.fromElement($('#watch-video'))); s.crop = null; s.cropped = true; } catch { /* by its place on the page then */ }
-        }
-      } else s.loose = true;
-      await got.video.play();
-      if (mine !== run) { got.track.stop(); return; }
-      s.video = got.video; s.track = got.track; box = null;
-      got.track.addEventListener('ended', () => { if (mine !== run) return; s.video = null; $('#watch-ask').classList.remove('hidden'); note('Sharing stopped.'); });
-      $('#watch-ask').classList.add('hidden');
-      say(''); draw();
-    } catch (e) { if (mine === run) say(refused(e), true); }
+    if (s?.kind !== 'youtube' || starting) return;
+    starting = true;
+    let got;
+    try { got = await capture(true); } catch (e) { if (mine === run) say(refused(e), true); return; } finally { starting = false; }
+    if (mine !== run) { got.track.stop(); return; }
+    const { track, video: v } = got;
+    s.track?.stop();
+    Object.assign(s, { video: v, track, crop: null, cropped: false, loose: !got.self });
+    box = null;
+    v.play().catch(() => { /* it plays when there is a picture */ });
+    if (got.self) {
+      // By its place on the page, until the browser says the picture is only the player.
+      const ratio = () => v.videoWidth / v.videoHeight, page = () => innerWidth / innerHeight;
+      const byPlace = () => {
+        if (Math.abs(page() - 16 / 9) > 0.1 && Math.abs(ratio() - 16 / 9) < 0.02) return null;
+        const r = s.frame.getBoundingClientRect(), k = v.videoWidth / innerWidth;
+        return { x: r.left * k, y: r.top * k, w: r.width * k, h: r.height * k };
+      };
+      s.crop = byPlace;
+      if (window.CropTarget && track.cropTo) {
+        let cut = true;
+        CropTarget.fromElement($('#watch-video')).then(t => cut && track.cropTo(t)).then(() => { if (!cut) return; s.crop = null; s.cropped = true; box = null; }, () => { /* its place it is */ });
+        // Now and then no picture follows a cut (seen on busy machines): then the whole tab after all.
+        setTimeout(() => {
+          if (mine !== run || s.track !== track || v.videoWidth) return;
+          cut = false; s.crop = byPlace; s.cropped = false;
+          track.cropTo(null).catch(() => {});
+        }, 2500);
+      }
+    }
+    track.addEventListener('ended', () => { if (mine !== run || s.track !== track) return; s.video = null; $('#watch-ask').classList.remove('hidden'); note('Sharing stopped.'); });
+    $('#watch-ask').classList.add('hidden');
+    say(''); draw();
+    setTimeout(() => {
+      if (mine !== run || s.track !== track || v.videoWidth) return;
+      say('No picture has come from this tab yet. Start the video and keep all of it in sight, or press “Start the eval bar” again.', true);
+      $('#watch-ask').classList.remove('hidden');
+      v.addEventListener('loadeddata', () => { if (mine === run && s.track === track) { say(''); $('#watch-ask').classList.add('hidden'); } }, { once: true });
+    }, 5000);
   }
   async function openWindow() {
     if (!navigator.mediaDevices?.getDisplayMedia) { say('This browser can’t share a tab or window with the page. Chrome, Edge and Firefox on a computer can.', true); return; }
@@ -214,7 +236,7 @@ const Watch = (() => {
     const now = performance.now(), t = src.time(), playing = src.playing();
     if (t !== null) {
       if (lastT !== null && src.seek && Math.abs(t - lastT - (playing ? (now - lastAt) / 1000 * src.rate() : 0)) > 2.5) jumped(t);
-      else if (!playing && t === lastT && still > 3 && !pending) return; // paused, and all read
+      else if (!playing && t === lastT && still > 3 && !pending && reads > (misses || !current ? 12 : 3)) return; // paused, and all read
       lastT = t; lastAt = now;
     }
     const c = grab(), mine = run;

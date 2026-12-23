@@ -172,25 +172,29 @@ const TeamImage = (() => {
   /** Letters of the reader for each script the game uses. One Latin set reads all the European languages. */
   const SCRIPTS = ['eng', 'jpn', 'kor', 'chi_tra', 'chi_sim'];
   const readers = new Map(), open = [];
+  /** Goes up when the readers are let go, so that a reading still under way stops there. */
+  let round = 0;
 
   /** A line reader for a script, kept for the next picture. Two at once where the machine has the cores. */
   function reader(script, digits) {
     const key = script + (digits ? '#' : '');
     if (!readers.has(key)) {
       const base = new URL('ocr/', document.baseURI).href;
-      const make = async () => {
+      const mine = round, make = async () => {
         await loadScript(base + 'tesseract.min.js');
         const one = async () => {
           const w = await Tesseract.createWorker(script, 1, { workerPath: base + 'worker.min.js', corePath: base + 'tesseract-core-simd-lstm.wasm.js', langPath: base.replace(/\/$/, ''), cacheMethod: 'none' });
           await w.setParameters({ tessedit_pageseg_mode: '7', ...(digits ? { tessedit_char_whitelist: '0123456789' } : {}) });
           return w;
         };
+        const gone = () => mine !== round;
         const workers = await Promise.all(Array.from({ length: (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1 }, one));
+        if (gone()) { for (const w of workers) w.terminate(); throw new Error('Stopped'); }
         open.push(...workers);
         return async (canvases, onLine) => {
           const out = new Array(canvases.length);
           let next = 0;
-          await Promise.all(workers.map(async w => { while (next < canvases.length) { const i = next++; out[i] = canvases[i] ? (await w.recognize(canvases[i])).data.text.trim() : ''; onLine?.(); } }));
+          await Promise.all(workers.map(async w => { while (next < canvases.length) { if (gone()) throw new Error('Stopped'); const i = next++; out[i] = canvases[i] ? (await w.recognize(canvases[i])).data.text.trim() : ''; onLine?.(); } }));
           return out;
         };
       };
@@ -214,6 +218,7 @@ const TeamImage = (() => {
   let held = false;
   function close() {
     if (held) return;
+    round++;
     readers.clear();
     for (const w of open.splice(0)) w.terminate();
   }
