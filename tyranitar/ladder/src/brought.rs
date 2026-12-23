@@ -1,9 +1,9 @@
-//! `brought GUESSED.jsonl KNOWN.jsonl [ms=1000] [play=32] [threads=4] [every=1] [other=SPEC]`: how our picks at team preview would have done against
+//! `brought GUESSED.jsonl KNOWN.jsonl [ms=1000] [play=32] [threads=4] [every=1] [ways=0/2/4] [other=SPEC]`: how our picks at team preview would have done against
 //! what our ladder opponents really brought. Both files are tools/ladder_decisions.js's, over the same games: their sets as guessed at preview, which is
 //! what the players see, and as known in hindsight, which is what they are played against. For our side, preview is solved with several shares
 //! of the predictions, and the mix drawn from or its likeliest plan taken; each plan in a mix meets the plan the opponent brought, and two of the first engine's `human` players play the game out
 //! `play` times. `other` adds a player of the first engine's (`search:...`; its networks for preview are $VGC_EVAL_WEIGHTS and $VGC_HUMAN).
-//! Where only some of the four were seen, all that fits is as likely.
+//! Where only some of the four were seen, all that fits is as likely. `ways` keeps some of the settings, by number.
 use serde_json::Value;
 use std::collections::HashMap;
 use tyranitar::{battle::Mon, bring::{plans, Plan}, dex::*, picks, player::Mind, search, team::*};
@@ -16,7 +16,7 @@ fn main() {
     let a: Vec<String> = std::env::args().collect(); let num = |k: &str, d: usize| a.iter().find_map(|x| x.strip_prefix(k).and_then(|x| x.strip_prefix('='))).map_or(d, |x| x.parse().unwrap()); let (ms, play, threads, every) = (num("ms", 1000), num("play", 32), num("threads", 4), num("every", 1));
     let read = |f: &str| -> Vec<Value> { std::fs::read_to_string(f).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect() }; let known: HashMap<String, Value> = read(&a[2]).into_iter().map(|v| (v["id"].as_str().unwrap().to_string(), v)).collect(); let games: Vec<Value> = read(&a[1]).into_iter().filter(|v| known.contains_key(v["id"].as_str().unwrap())).step_by(every).collect();
     let mind = Mind::standard(); let other = a.iter().find_map(|x| x.strip_prefix("other=")); let (pe, dr, pp) = (&mind.picks[0], &mind.picks[1], &mind.picks[2]);
-    let ways: Vec<(&str, Vec<(&picks::Reader, f32)>)> = vec![("no prediction", vec![]), ("ladder 76%, Dragonite 10% (v1.2)", vec![(pe, 0.76), (dr, 0.095)]), ("ladder 38%, Dragonite 38% (v1.2)", vec![(pe, 0.38), (dr, 0.38)]), ("people 76%", vec![(pp, 0.76)]), ("a bit of each", vec![(pe, 0.285), (dr, 0.285), (pp, 0.24)]), ("mostly the ladder", vec![(pe, 0.62), (dr, 0.05), (pp, 0.19)])]; let n = 2 * ways.len() + other.is_some() as usize;
+    let mut ways: Vec<(&str, Vec<(&picks::Reader, f32)>)> = vec![("no prediction", vec![]), ("ladder 76%, Dragonite 10% (v1.2)", vec![(pe, 0.76), (dr, 0.095)]), ("ladder 38%, Dragonite 38% (v1.2)", vec![(pe, 0.38), (dr, 0.38)]), ("people 76%", vec![(pp, 0.76)]), ("a bit of each", vec![(pe, 0.285), (dr, 0.285), (pp, 0.24)]), ("mostly the ladder", vec![(pe, 0.62), (dr, 0.05), (pp, 0.19)])]; if let Some(l) = a.iter().find_map(|x| x.strip_prefix("ways=")) { let all = std::mem::take(&mut ways); ways = l.split('/').map(|k| all[k.parse::<usize>().unwrap()].clone()).collect(); } let n = 2 * ways.len() + other.is_some() as usize;
     let next = std::sync::atomic::AtomicUsize::new(0); let ps = plans(6); let opts = preview_options(6); let at = |p: &Plan| opts.iter().position(|o| (o.0[..2] == p[..2] || (o.0[0], o.0[1]) == (p[1], p[0])) && (o.0[2..] == p[2..] || (o.0[2], o.0[3]) == (p[3], p[2]))).unwrap();
     type Row = (Vec<f64>, [f64; 4], [f64; 4]); let rows: Vec<Row> = std::thread::scope(|s| (0..threads).map(|_| s.spawn(|| { let mut out: Vec<Row> = vec![]; loop { let z = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); let Some(v) = games.get(z) else { return out };
         let log = v["log"].as_str().unwrap(); let me = v["reviewed"].as_u64().unwrap() as usize; let o = 1 - me; let real = known[v["id"].as_str().unwrap()]["log"].as_str().unwrap();
@@ -34,4 +34,6 @@ fn main() {
     let l = rows.len() as f64; println!("{} games, {ms} ms a preview, {play} games played out for each plan", rows.len());
     for (k, name) in ["ladder.picks", "the first engine's preview network", "the first engine's rates by species", "people.picks"].iter().enumerate() { println!("  {name:36} log loss {:.3}, first guess right {:.1}%", rows.iter().map(|x| x.1[k]).sum::<f64>() / l, 100.0 * rows.iter().map(|x| x.2[k]).sum::<f64>() / l); }
     for k in 0..n { let m = rows.iter().map(|x| x.0[k]).sum::<f64>() / l; let d = rows.iter().map(|x| x.0[k] - x.0[0]).sum::<f64>() / l; let e = 1.96 * rows.iter().map(|x| (x.0[k] - x.0[0] - d).powi(2)).sum::<f64>().sqrt() / l; if k % ways.len() == 0 && k < 2 * ways.len() { println!("{}", ["drawing from the mix", "always the likeliest plan"][k / ways.len()]); } println!("  {:34} {:.2}%   {:+.2} (95% {:+.2} to {:+.2})", ways.get(if k < 2 * ways.len() { k % ways.len() } else { 99 }).map_or("the other player", |x| x.0), 100.0 * m, 100.0 * d, 100.0 * (d - e), 100.0 * (d + e)); }
+    // one way against another over the same games
+    println!("against each other, drawing from the mix"); for i in 1..ways.len() { for j in 0..i { let g = |x: &Row| x.0[i] - x.0[j]; let d = rows.iter().map(g).sum::<f64>() / l; let e = 1.96 * rows.iter().map(|x| (g(x) - d).powi(2)).sum::<f64>().sqrt() / l; println!("  {} over {}: {:+.2} (95% {:+.2} to {:+.2})", ways[i].0, ways[j].0, 100.0 * d, 100.0 * (d - e), 100.0 * (d + e)); } }
 }

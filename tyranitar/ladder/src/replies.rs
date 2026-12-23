@@ -31,5 +31,7 @@ fn main() {
     println!("{} turns of {} games, {ms} ms a choice", rows.len(), rows.iter().map(|x| &x.0).collect::<std::collections::HashSet<_>>().len());
     for (q, judge) in ["judged by Tyranitar's simulator and network", "judged by the first engine's", "judged by playing on to the end"].iter().enumerate() { if q == 2 && play == 0 { break; } println!("{judge}:");
         for k in 0..n { let l = rows.len() as f64; let m = rows.iter().map(|x| x.1[k][q]).sum::<f64>() / l; let d = rows.iter().map(|x| x.1[k][q] - x.1[0][q]).sum::<f64>() / l; let mut by: HashMap<&str, f64> = HashMap::new(); for x in &rows { *by.entry(&x.0).or_default() += x.1[k][q] - x.1[0][q] - d; } let e = by.values().map(|x| x * x).sum::<f64>().sqrt() / l;
-            println!("  {:24} {:.4}   {:+.4} (95% {:+.4} to {:+.4})", names[k], m, d, d - 1.96 * e, d + 1.96 * e); } }
+            println!("  {:24} {:.4}   {:+.4} (95% {:+.4} to {:+.4})", names[k], m, d, d - 1.96 * e, d + 1.96 * e); }
+        // the settings with predictions against each other
+        for i in 2..n { for j in 1..i { let l = rows.len() as f64; let g = |x: &(String, [[f64; 3]; 7])| x.1[i][q] - x.1[j][q]; let d = rows.iter().map(g).sum::<f64>() / l; let mut by: HashMap<&str, f64> = HashMap::new(); for x in &rows { *by.entry(&x.0).or_default() += g(x) - d; } let e = 1.96 * by.values().map(|x| x * x).sum::<f64>().sqrt() / l; println!("    {} over {}: {:+.4} (95% {:+.4} to {:+.4})", names[i], names[j], d, d - e, d + e); } } }
 }
