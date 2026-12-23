@@ -16,5 +16,5 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_012Cc21WvDnHApJk7EsvzbvR" -- $P $R/saved
   for w in 2 4 8 16; do git push -q origin claude/optimistic-fermi-8y2jab 2>/dev/null && break; echo "push failed, again in $w s"; sleep $w; done
   [ "$n" -ge 2250 ] && { echo "all games in"; exit; }
-  sleep $((300 - ($(date +%s) - t) % 300))
+  sleep $((300 - ($(date +%s) - t) % 300)) 9>&-   # not holding the lock
 done
