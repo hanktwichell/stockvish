@@ -46,7 +46,7 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Dragonite v1.6 (finished Dec 23; waiting for the owner's yes)
+## Dragonite v1.6 (finished Dec 23; the owner's yes the same day: it alternates with v1.5 on the ladder)
 
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
 - New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
