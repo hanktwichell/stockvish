@@ -751,6 +751,8 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
         })
     };
+    // what our own turn 1s in earlier games against them say about these choices
+    let own = human::own_opening_bonus(b, side, &mine);
     let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
         let m: Vec<f32> = (0..n)
             .map(|i| {
@@ -774,6 +776,11 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                         *x += sb * k as f32;
                     }
                 }
+            }
+        }
+        if let Some(own) = &own {
+            for (r, &o) in m.chunks_mut(cols).zip(own) {
+                r.iter_mut().for_each(|x| *x += o);
             }
         }
         if lam > 0.0 {
@@ -909,9 +916,10 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         let from = t0.elapsed().as_millis() as f64;
         let left = (whole.time_ms as f64 - from).max(0.0);
         let mut halfway = (vec![], 1.0);
+        let own = |i: usize| own.as_ref().map_or(0.0, |o| o[i]) as f64;
         for (stage, keep) in [(1.0, r.keep), (2.0, 3)] {
             if stage > 1.0 {
-                alive.sort_by(|&x, &y| rsum[y].partial_cmp(&rsum[x]).unwrap());
+                alive.sort_by(|&x, &y| (rsum[y] + own(y) * k as f64).partial_cmp(&(rsum[x] + own(x) * k as f64)).unwrap());
                 alive.truncate(keep);
                 halfway = (rsum.clone(), k as f64);
             }
@@ -945,7 +953,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         // the games they shared
         let mean = |v: &[f64], n: f64| alive.iter().map(|&i| v[i]).sum::<f64>() / alive.len() as f64 / n;
         let gap = mean(&rsum, k as f64) - mean(&halfway.0, halfway.1);
-        let rate = |i: usize| (if alive.contains(&i) { rsum[i] / k as f64 } else { halfway.0[i] / halfway.1 + gap }) as f32;
+        let rate = |i: usize| (own(i) + if alive.contains(&i) { rsum[i] / k as f64 } else { halfway.0[i] / halfway.1 + gap }) as f32;
         // a race cut short by the clock says little: its say grows with its games
         let trust = |i: usize| { let n = if alive.contains(&i) { k as f64 } else { halfway.1 }; r.weight * (n / (n + RACE_DOUBT)) as f32 };
         // the race's differences, at the search's level

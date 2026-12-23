@@ -195,6 +195,9 @@ fn main() {
                 let op = parsed.as_ref().ok().and_then(|v| v.get("oppOpenings")).map(vgc::search::human::Openings::from_json);
                 let them = pos.as_ref().map(|p| 1 - p.side);
                 vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = them.zip(op.filter(|o| !o.games.is_empty())));
+                // our own turn 1s then and how those games ended (`ownOpenings`, `human::OwnOpenings`)
+                let us = parsed.as_ref().ok().and_then(|v| v.get("ownOpenings")).map(vgc::search::human::OwnOpenings::from_json);
+                vgc::search::human::OWN_OPENINGS.with(|x| *x.borrow_mut() = pos.as_ref().map(|p| p.side).zip(us.filter(|o| !o.games.is_empty())));
                 // and of its later turns (`oppHabits`, `human::Habits`)
                 let hb = parsed.as_ref().ok().and_then(|v| v.get("oppHabits")).zip(pos.as_ref()).map(|(v, p)| vgc::search::human::Habits::from_json(v, p.battle.turn));
                 vgc::search::human::HABITS.with(|x| *x.borrow_mut() = them.zip(hb.filter(|h| !h.is_empty())));

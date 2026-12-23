@@ -20,7 +20,8 @@
 //   bk         with mem=, closed sheets: which two they have in the back, from the games they led as they do now
 //              (`backs` on their side of the state, src/position.rs), not from how often each was brought
 //   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
-//              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3)
+//              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
+//              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -224,6 +225,22 @@ function addBacks(m, state, ctx) {
   if (b) foe.backs = b;
 }
 
+/** What our two chose on turn 1, as `opp_memory.js`'s `turnFromLog` writes an opponent's: from the choice itself, as the
+ * log says nothing of one knocked out before it moved. `foe`: their leads (dexId), by position. */
+function chosenActs(request, choice, foe) {
+  const {dexId} = require('./opp_memory');
+  const mons = request.side.pokemon;
+  const who = p => dexId(p.details.split(',')[0]);
+  return choice.split(',').map(x => x.trim().split(/\s+/)).map(([what, n, ...rest], i) => {
+    if (!mons[i] || !request.active || !request.active[i]) return null;
+    if (what === 'switch') return mons[n - 1] ? [who(mons[i]), `switch:${who(mons[n - 1])}`, '', 0] : null;
+    if (what !== 'move') return null;
+    const mv = request.active[i].moves[n - 1] || request.active[i].moves.find(v => v.id === n);
+    const t = +(rest.find(r => /^[+-]?\d+$/.test(r)) || 0);
+    return mv ? [who(mons[i]), mv.id, t < 0 ? 'own' : t > 0 ? foe[t - 1] || '' : '', rest.some(r => /^mega/.test(r)) ? 1 : 0] : null;
+  }).filter(Boolean);
+}
+
 /** A memory entry's leads and brought counts by the opponent's preview indexes (`oppPreview` for the engine). */
 function previewHistory(entry, pokemon) {
   const {baseId} = require('./opp_memory');
@@ -235,6 +252,27 @@ function previewHistory(entry, pokemon) {
   }
   const brought = pokemon.map(p => (entry.brought || {})[baseId(p.baseSpecies || p.species)] || 0);
   return {n: entry.n, leads, brought};
+}
+
+/** Our six as the log shows them at team preview (their order is the choice's). */
+function ourPreview(ctx) {
+  const pre = `|poke|${ctx.side}|`;
+  const out = [];
+  for (const l of (ctx.log && ctx.log()) || []) if (l.startsWith(pre)) out.push(l.split('|')[3].split(',')[0]);
+  return out;
+}
+
+/** Keeps what we chose for the memory: our four, and what our leads did on turn 1. */
+function noteOurs(m, request, choice, ctx) {
+  const {baseId, factsFromLog} = require('./opp_memory');
+  if (request.teamPreview) {
+    const picks = /^team (\d{4})/.exec(choice);
+    const six = ourPreview(ctx);
+    if (picks && six.length === 6) m.four = [...picks[1]].map(d => baseId(six[d - 1]));
+  } else if (!request.forceSwitch && request.active && !(ctx.log() || []).some(l => l.startsWith('|turn|2'))) {
+    const them = factsFromLog(ctx.log() || [], ctx.side === 'p1' ? 'p2' : 'p1');
+    m.acts = chosenActs(request, choice, (them && them.dexLeads) || []);
+  }
 }
 
 function oppIdentity(ctx) {
@@ -327,6 +365,12 @@ function enginePlayer(o = {}) {
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
       const past = require('./opp_memory').openings(m.memEntry);
       if (past.length) state.oppOpenings = past;
+    }
+    if (o.own !== undefined && m.memEntry && !request.teamPreview && !request.forceSwitch && state.turn === 1) {
+      const {ownOpenings, sixKey} = require('./opp_memory');
+      const mine = ourPreview(ctx);
+      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || []);
+      if (past) state.ownOpenings = past;
     }
     if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
       const {habits, factsFromLog} = require('./opp_memory');
@@ -448,6 +492,7 @@ function enginePlayer(o = {}) {
       stats.engine++;
     }
     m.sb.chose(request, choice);
+    if (mem) noteOurs(m, request, choice, ctx);
     // what the engine thought, per decision, for the game's record (the ladder client saves ctx.memo.thinking)
     const turnLine = (ctx.log() || []).filter(l => l.startsWith('|turn|')).pop();
     (m.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview, choice,
@@ -466,16 +511,15 @@ function enginePlayer(o = {}) {
     }
     if (!mem || !ctx || !ctx.log) return;
     try {
-      const {factsFromLog, baseId} = require('./opp_memory');
+      const {factsFromLog} = require('./opp_memory');
       const lines = ctx.log() || [];
       const opp = oppIdentity(ctx);
       if (!opp) return;
       const foe = ctx.side === 'p1' ? 'p2' : 'p1';
       const mine = factsFromLog(lines, ctx.side);
-      // our four as we chose them: the log only shows those that came in
-      const four = ((ctx.memo.thinking || []).find(x => x.preview) || {}).choice;
-      const picks = /^team (\d{4})/.exec(four || '');
-      if (mine && picks && mine.preview.length === 6) mine.brought = [...picks[1]].map(d => baseId(mine.preview[d - 1]));
+      // our four and our turn 1 as we chose them: the log only shows those that came in, and moves that happened
+      if (mine && ctx.memo.four) mine.brought = ctx.memo.four;
+      if (mine && ctx.memo.acts && ctx.memo.acts.length) mine.opening = ctx.memo.acts;
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
       mem.record(opp.name, factsFromLog(lines, foe), mine, won,

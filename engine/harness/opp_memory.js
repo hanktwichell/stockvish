@@ -6,7 +6,8 @@
 //   sets     per Pokémon (base species id): the item, ability, Mega and moves it revealed (moves merged over games)
 //   brought  how often each Pokémon was brought, leads how often each pair led, n games, w our wins
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
-//   ours     our leads, the four we brought, our six and the result, per game (`ownResults`)
+//   ours     our leads, the four we brought, our six and the result, per game (`ownResults`); both sides' leads (ol, tl) and
+//            what ours chose on turn 1 (a), for `ownOpenings`
 //   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
 //            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1
 //            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
@@ -245,6 +246,16 @@ function ownResults(entry, ours) {
     .filter(g => [...g[0], ...g[1]].every(i => i !== undefined)).slice(-RECENT);
 }
 
+/**
+ * Our own turn 1s in the entry's last RECENT games with the team we have now (`ourSix`, sixKey), and how those games ended,
+ * for the engine (`ownOpenings` in the state, `human::OwnOpenings`); `four`: the four we have now. Null if none.
+ */
+function ownOpenings(entry, ourSix, four) {
+  const games = ((entry && entry.ours) || []).filter(g => g.us === ourSix && g.a && g.a.length && g.ol && g.tl).slice(-RECENT)
+    .map(g => ({l: g.ol, b: g.tl, f: g.brought, a: g.a, w: g.won ? 1 : 0}));
+  return games.length ? {four, games} : null;
+}
+
 class OppMemory {
   constructor(file) {
     this.file = file;
@@ -302,7 +313,13 @@ class OppMemory {
       for (const mv of s.moves) if (!o.moves.includes(mv)) o.moves.push(mv);
       if (o.moves.length > 4) o.moves = o.moves.slice(-4);   // a changed set: keep the latest four
     }
-    if (ours) e.ours.push({leads: ours.leads || [], brought: ours.brought || [], won: !!won, us: g.us});
+    if (ours) {
+      const o = {leads: ours.leads || [], brought: ours.brought || [], won: !!won, us: g.us};
+      if (ours.opening && ours.opening.length && (ours.dexLeads || []).length === 2 && (facts.dexLeads || []).length === 2) {
+        Object.assign(o, {ol: ours.dexLeads, tl: facts.dexLeads, a: ours.opening});
+      }
+      e.ours.push(o);
+    }
     if (typeof belief === 'number') e.belief = belief;   // the adaptive prior's belief at the game's end
     this.save();
   }
@@ -338,4 +355,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults, ownOpenings, dexId};

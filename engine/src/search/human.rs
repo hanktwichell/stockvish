@@ -801,16 +801,14 @@ impl Openings {
     }
 }
 
-/// Moves `q` toward how often the Pokémon at `p` chose each of `opts` in `games` (each the acts of one turn), the model
-/// weighing `a` games.
-fn toward<'a>(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32], a: f32, games: impl Iterator<Item = &'a [(SpeciesId, OpeningAct)]>) {
-    let m = b.m(p);
+/// Whether `o`, a choice of the Pokémon at `p`, is what `a` says it did.
+fn is_act(b: &Battle, p: Pos, a: &OpeningAct, o: &SlotChoice) -> bool {
     let foes = b.sides[1 - p.side as usize].active;
     let foe = |t: i8| foes.get(t as usize - 1).filter(|&&i| i < 6).map(|&i| b.sides[1 - p.side as usize].mons[i as usize].base_species);
-    let hit = |a: &OpeningAct, o: &SlotChoice| match (*a, *o) {
+    match (*a, *o) {
         (OpeningAct::Switch(s), SlotChoice::Switch(i)) => b.sides[p.side as usize].mons[i as usize].base_species == s,
         (OpeningAct::Move { mv, at, mega }, SlotChoice::Move { slot, target, mega: om }) if slot < 4 => {
-            m.moves[slot as usize] == mv
+            b.m(p).moves[slot as usize] == mv
                 && mega == om
                 && match target {
                     0 => true,
@@ -819,7 +817,14 @@ fn toward<'a>(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32], a: f32, ga
                 }
         }
         _ => false,
-    };
+    }
+}
+
+/// Moves `q` toward how often the Pokémon at `p` chose each of `opts` in `games` (each the acts of one turn), the model
+/// weighing `a` games.
+fn toward<'a>(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32], a: f32, games: impl Iterator<Item = &'a [(SpeciesId, OpeningAct)]>) {
+    let m = b.m(p);
+    let hit = |a: &OpeningAct, o: &SlotChoice| is_act(b, p, a, o);
     let mut cnt = vec![0f32; opts.len()];
     for (_, act) in games.flatten().filter(|x| x.0 == m.base_species) {
         if let Some(i) = opts.iter().position(|o| hit(act, o)) {
@@ -830,6 +835,118 @@ fn toward<'a>(b: &Battle, p: Pos, opts: &[SlotChoice], q: &mut [f32], a: f32, ga
     if n > 0.0 {
         q.iter_mut().zip(&cnt).for_each(|(x, c)| *x = (a * *x + c) / (a + n));
     }
+}
+
+/// Our own turn 1s in earlier games against this opponent with the same six on both sides, oldest first, and how those
+/// games ended (`ownOpenings` in the state, `harness/opp_memory.js`). Where both sides lead as they did then, what we
+/// chose is worth more or less than the search thinks by about 17 points (one standard deviation; docs/ENGINE.md, Dec 23).
+#[derive(Clone, Debug, Default)]
+pub struct OwnOpenings {
+    /// the four we have now
+    pub four: Vec<SpeciesId>,
+    pub games: Vec<OwnOpening>,
+}
+
+#[derive(Clone, Debug)]
+pub struct OwnOpening {
+    /// our leads (`ours`), theirs (`leads`) and what ours chose
+    pub play: Opening,
+    pub four: Vec<SpeciesId>,
+    pub won: f32,
+}
+
+thread_local! {
+    /// Our side and its earlier openings, for this thread's searches.
+    pub static OWN_OPENINGS: std::cell::RefCell<Option<(usize, OwnOpenings)>> = const { std::cell::RefCell::new(None) };
+}
+
+impl OwnOpenings {
+    // the standard deviations of a regression over the results, as `preview::OwnResults`': the pairing, our leads, the
+    // four, both leads, each half of what we chose, and one game; and how much of it still holds a game later
+    const PAIRING: f64 = 0.093;
+    const LEAD: f64 = 0.09;
+    const FOUR: f64 = 0.119;
+    const BOTH: f64 = 0.05;
+    const CHOSE: f64 = 0.16;
+    const GAME: f64 = 0.45;
+    const KEEP: f64 = 0.97;
+    const MEAN: f64 = 0.49;
+
+    /// `{"four": [species], "games": [{"l": [our leads], "b": [their leads], "f": [our four], "a": acts, "w": 1 | 0}]}`
+    pub fn from_json(v: &serde_json::Value) -> OwnOpenings {
+        let sp = |x: &serde_json::Value| dex().species_id(x.as_str()?);
+        let list = |x: Option<&serde_json::Value>| -> Vec<SpeciesId> { x.and_then(|x| x.as_array()).into_iter().flatten().filter_map(sp).collect() };
+        let pair = |x: Vec<SpeciesId>| Some([*x.first()?, *x.get(1)?]);
+        let game = |g: &serde_json::Value| {
+            let play = Opening { leads: pair(list(g.get("b")))?, ours: pair(list(g.get("l")))?, acts: read_acts(g.get("a")?) };
+            Some(OwnOpening { play, four: list(g.get("f")), won: g.get("w")?.as_f64()? as f32 })
+        };
+        OwnOpenings { four: list(v.get("four")), games: v.get("games").and_then(|x| x.as_array()).into_iter().flatten().filter_map(game).collect() }
+    }
+
+    /// What the earlier games add to each of `side`'s choices on turn 1; None where none of them had these leads.
+    pub fn bonus(&self, b: &Battle, side: usize, mine: &[Choice]) -> Option<Vec<f32>> {
+        let (us, them) = (lead_pair(b, side)?, lead_pair(b, 1 - side)?);
+        let now: Vec<bool> = self.games.iter().map(|g| same_pair(&g.play.ours, &us) && same_pair(&g.play.leads, &them)).collect();
+        if !now.contains(&true) {
+            return None;
+        }
+        let n = self.games.len();
+        let share = |x: &[SpeciesId], y: &[SpeciesId]| x.iter().filter(|i| y.contains(i)).count() as f64 / 4.0;
+        let acts = |x: &OwnOpening, y: &OwnOpening| x.play.acts.iter().filter(|a| y.play.acts.contains(a)).count() as f64 / 2.0;
+        let mut k = vec![vec![0f64; n]; n];
+        for i in 0..n {
+            for j in 0..=i {
+                let (x, y) = (&self.games[i], &self.games[j]);
+                let lead = same_pair(&x.play.ours, &y.play.ours);
+                let both = lead && same_pair(&x.play.leads, &y.play.leads);
+                let mut a = Self::LEAD.powi(2) * lead as u8 as f64 + Self::FOUR.powi(2) * share(&x.four, &y.four);
+                if both {
+                    a += Self::BOTH.powi(2) + Self::CHOSE.powi(2) * acts(x, y);
+                }
+                k[i][j] = Self::PAIRING.powi(2) + a * Self::KEEP.powi((i - j) as i32) + if i == j { Self::GAME.powi(2) } else { 0.0 };
+                k[j][i] = k[i][j];
+            }
+        }
+        // K z = the results
+        let mut z: Vec<f64> = self.games.iter().map(|g| g.won as f64 - Self::MEAN).collect();
+        for i in 0..n {
+            for r in i + 1..n {
+                let f = k[r][i] / k[i][i];
+                for c in i..n {
+                    k[r][c] -= f * k[i][c];
+                }
+                z[r] -= f * z[i];
+            }
+        }
+        for i in (0..n).rev() {
+            let s: f64 = (i + 1..n).map(|c| k[i][c] * z[c]).sum();
+            z[i] = (z[i] - s) / k[i][i];
+        }
+        let does = |c: &Choice, g: &OwnOpening| {
+            (0..2)
+                .filter(|&s| {
+                    let p = Pos::new(side, s);
+                    let who = b.m(p).base_species;
+                    g.play.acts.iter().any(|(sp, a)| *sp == who && is_act(b, p, a, &c.slots[s]))
+                })
+                .count() as f64
+                / 2.0
+        };
+        Some(
+            mine.iter()
+                .map(|c| (0..n).filter(|&j| now[j]).map(|j| Self::CHOSE.powi(2) * does(c, &self.games[j]) * Self::KEEP.powi((n - j) as i32) * z[j]).sum::<f64>() as f32)
+                .collect(),
+        )
+    }
+}
+
+/// `OWN_OPENINGS`' bonus for each of `mine`, on `side`'s turn 1.
+pub fn own_opening_bonus(b: &Battle, side: usize, mine: &[Choice]) -> Option<Vec<f32>> {
+    if b.turn != 1 || b.request != RequestKind::Move {
+        return None;
+    }
+    OWN_OPENINGS.with(|o| o.borrow().as_ref().filter(|o| o.0 == side).and_then(|o| o.1.bonus(b, side, mine)))
 }
 
 /// `[[species, move id | "switch:SPECIES", target species | "own" | "", mega], ...]`; what can't be read is left out.

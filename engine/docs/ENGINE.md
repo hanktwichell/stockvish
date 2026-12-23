@@ -1358,3 +1358,13 @@ See the log at the end of this file.
   Indeedee's gap falls from -11 to -6.8±5.4 and Dondozo's from -7 to -2.9±3.9. Games played out from those positions by the
   human model run as high as the network does, so the network isn't the cause; v1.3.3's reads them 4 to 5 points lower.
   Nothing to fix in the simulator from this; `own` learns the rest opponent by opponent.
+- Dec 23, **and on turn 1** (`own` too; `human::OwnOpenings`). Where both sides lead as they did in earlier games of the same
+  pairing (35% of v1.3.2's games had that three times or more before), what we chose on turn 1 is worth more or less than
+  the search thinks by about 17 points (one standard deviation, +14 to +16 log units over the leads alone). Walking forward
+  through 2,283 games, a point of forecast was worth 2.2±0.8 real ones (v1.3.2 alone 1.9±1.1, though it already predicts
+  their turn 1 from memory): choices within a point of the best one tried scored 2.8 points over forecast, those 5 or more below
+  3.0 under. The best tried was about 2 points above the one played, so about +2 to +4 points in those games. Each
+  choice's part is added to its row of the matrix game and carried through the move race; a choice never tried gets nothing.
+  The memory keeps what we chose, not only what the log shows: one knocked out before it moved never appears there,
+  and those are the choices to learn from. Older memory files have no turn 1s of ours until rebuilt from the games
+  (`node harness/opp_memory.js build`), which takes them from the logs.

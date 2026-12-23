@@ -211,3 +211,61 @@ fn move_race_ranks_the_best_moves() {
         assert_eq!(r.choices.len(), off.choices.len());
     }
 }
+
+/// What we chose on turn 1 of earlier games with these leads on both sides is worth more after wins and less after
+/// losses, in the search with the move race too.
+#[test]
+fn own_openings_move_our_choices() {
+    use vgc::search::human::{own_opening_bonus, OwnOpenings, OWN_OPENINGS};
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let state = |turn: u32| {
+        let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+            mon("incineroar", ["fakeout", "flareblitz", "partingshot", "protect"], Some(0)),
+            mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+            mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+        ]});
+        serde_json::json!({"request": "move", "side": 0, "turn": turn, "field": {}, "sides": [side(), side()]})
+    };
+    let four = ["incineroar", "whimsicott", "garchomp"];
+    let game = |a: serde_json::Value, won: u8| serde_json::json!({"l": ["whimsicott", "incineroar"], "b": ["incineroar", "whimsicott"], "f": four, "a": a, "w": won});
+    let lost = game(serde_json::json!([["incineroar", "fakeout", "whimsicott", 0], ["whimsicott", "tailwind", "", 0]]), 0);
+    let won = game(serde_json::json!([["incineroar", "protect", "", 0], ["whimsicott", "moonblast", "incineroar", 0]]), 1);
+    let past = |g: Vec<serde_json::Value>| Some((0, OwnOpenings::from_json(&serde_json::json!({"four": four, "games": g}))));
+    let b = from_json(&state(1)).unwrap().battle;
+    let mine = b.legal_choices(0, false);
+    let at = |s: &str| mine.iter().position(|c| b.choice_string(0, c) == s).unwrap_or_else(|| panic!("{s}: {:?}", mine.iter().map(|c| b.choice_string(0, c)).collect::<Vec<_>>()));
+    let set = |v| OWN_OPENINGS.with(|o| *o.borrow_mut() = v);
+    let mixed: Vec<_> = (0..12).map(|i| if i % 2 == 0 { lost.clone() } else { won.clone() }).collect();
+    set(past(mixed.clone()));
+    let v = own_opening_bonus(&b, 0, &mine).unwrap();
+    let (bad, half, good, new) = (v[at("move 1 2, move 3")], v[at("move 1 2, move 4")], v[at("move 4, move 2 1")], v[at("move 2 1, move 2 2")]);
+    assert!(bad < half && half < new && new < good, "{bad} {half} {new} {good}");
+    assert!(new == 0.0 && bad > -0.25 && good < 0.25);
+    // the other target of the same move isn't what was played
+    assert_eq!(v[at("move 1 1, move 4")], 0.0);
+    // another turn, or never these leads: nothing
+    assert!(own_opening_bonus(&from_json(&state(2)).unwrap().battle, 0, &mine).is_none());
+    let mut other = lost.clone();
+    other["b"] = serde_json::json!(["garchomp", "incineroar"]);
+    set(past(vec![other]));
+    assert!(own_opening_bonus(&b, 0, &mine).is_none());
+    // the search values the losing choice lower than without the memory, by about the bonus, race or not
+    use vgc::search::{parse_move_race, search_multi_with, SearchParams, MOVE_RACE};
+    let bad = mine[at("move 1 2, move 3")];
+    let value = |g: Option<(usize, OwnOpenings)>, race: Option<&str>| {
+        set(g);
+        MOVE_RACE.with(|c| c.set(race.and_then(parse_move_race)));
+        let r = search_multi_with(&[b], 0, &SearchParams { time_ms: 60_000, max_sims: 30_000, seed: 3, threads: 1, human: 0.9, ..Default::default() }, &[bad]);
+        MOVE_RACE.with(|c| c.set(None));
+        set(None);
+        r.row_values[r.choices.iter().position(|c| *c == bad).unwrap()]
+    };
+    let all_lost = || past(vec![lost.clone(); 10]);
+    for race in [None, Some("2/0.5/0.6/40")] {
+        let (with, without) = (value(all_lost(), race), value(None, race));
+        assert!(with < without - 0.05, "{race:?}: {with} against {without}");
+    }
+}

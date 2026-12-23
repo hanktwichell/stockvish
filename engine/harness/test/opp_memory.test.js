@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -148,4 +148,20 @@ test('how our own plans did, for the games with these two teams', () => {
   const old = {...e, ours: [{leads: ['rillaboom', 'sneasler'], brought: [], won: true}, ...e.ours.map(({us: _, ...g}) => g)]};
   assert.deepEqual(ownResults(old, us), want);
   assert.deepEqual(ownResults(null, us), []);
+});
+
+test('our own turn 1s, for the games with these two teams', () => {
+  const m = new OppMemory(path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'oppmem-')), 'mem.json'));
+  const them = {...factsFromLog(LOG, 'p2')};
+  const us = {...factsFromLog(LOG, 'p1'), brought: ['rillaboom', 'sneasler', 'garchomp', 'dragapult']};
+  // the log has only what happened: Rillaboom never moved
+  assert.deepEqual(us.opening.map(a => a.slice(0, 2)), [['sneasler', 'fakeout']]);
+  m.record('someone', them, us, false);
+  const acts = [['rillaboom', 'woodhammer', 'gardevoir', 0], ['sneasler', 'fakeout', 'gardevoir', 0]];
+  m.record('someone', them, {...us, opening: acts}, true);
+  const e = m.lookup('someone', them.preview);
+  const o = ownOpenings(e, sixKey(us.preview), us.brought);
+  assert.deepEqual(o.games.map(g => g.w), [0, 1]);
+  assert.deepEqual(o.games[1], {l: ['rillaboom', 'sneasler'], b: them.dexLeads, f: us.brought, a: acts, w: 1});
+  assert.equal(ownOpenings(e, 'another team', []), null);
 });
