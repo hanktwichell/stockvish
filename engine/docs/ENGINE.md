@@ -1460,3 +1460,7 @@ See the log at the end of this file.
   - *A model of our own play for the games played on.* The human model fitted on 72,000 decisions of our own versions
     predicts our next version's choices hardly better than the model of people does (1.422 against 1.440 a choice, 6,504 unseen
     choices): what sets the engine's play apart isn't in features this cheap, so our side goes on playing as people do.
+  - *Sharing the first pass between the guesses* (`fp=1`, `$VGC_FIRST_PASS`). With hidden sheets the first pass plays every pair of
+    choices twice in each of the four guesses at their sets: on 27 real turns 605 ms of the 2 s on average and up to 2.2 s, so 8 of them
+    got no lookahead at all. Shared, it takes 87 ms and every turn gets one. Yet the moves are no better: -0.16 ±0.41 points a move over
+    1,352 hidden-sheet turns, and no better on turn 1 either (-0.19 ±1.28). The setting stays in the code, off.
