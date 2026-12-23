@@ -2,7 +2,7 @@
  "room": "battle-gen9championsvgc2026regmd-2733220169",
  "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
  "date": "2026-12-23T06:36:35.000Z",
- "version": "tyranitar-1.1",
+ "version": "tyranitar-1.2",
  "arm": "first",
  "result": "win",
  "turns": 11,
@@ -162,7 +162,7 @@
   ]
  },
  "engine": {
-  "player": "eng:2000:cts:pv=7500:ad:tp:path=tyranitar-v1.1/tyranitar-engine",
+  "player": "eng:2000:cts:pv=7500:ad:tp:path=tyranitar-v1.2/tyranitar-engine",
   "decisions": 14,
   "rejected": 0
  },
