@@ -146,12 +146,20 @@ export function loadListSets(file, { min = 3 } = {}) {
 
 // A published set with stat points: `own` (the current member's points) if it keeps the same attack style, else the most
 // used spread that fits it, with the published nature first. Null if usage has no spread that fits.
-export function withSpread(usage, species, x, own = null) {
+function withSpread(usage, species, x, own = null) {
 	const set = { species, item: x.item, ability: x.ability, nature: x.nature, sps: {}, moves: [...x.moves], level: 50 };
 	if (own && attackStyle(own) === attackStyle(set)) return { ...set, nature: own.nature, sps: clone(own.sps) };
 	const keys = (usageOf(usage, set).play?.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k));
 	const key = keys.find(k => parseSpread(k).nature === x.nature) ?? keys[0];
 	return key ? Object.assign(set, parseSpread(key)) : null;
+}
+
+// A published team (meta/events-sets) with stat points, or null if usage has no spread for a set. Some lists show the
+// Mega's ability; those sets get the species' most used one.
+export function listedTeam(usage, sets) {
+	const ability = s => { const ok = Object.values(Dex.species(s.species).abilities); return ok.includes(s.ability) ? s.ability : (usage[s.species]?.abilities ?? []).map(([a]) => Dex.ability(a)?.name).find(a => ok.includes(a)) ?? ok[0]; };
+	const team = sets.map(s => withSpread(usage, s.species, { ...s, ability: ability(s) }));
+	return team.every(Boolean) ? team : null;
 }
 
 // Whole-set changes: each member's `n` most used published sets that differ from its own. A set change replaces moves,

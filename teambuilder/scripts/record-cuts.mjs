@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as F from '../src/forge.mjs';
-import { Dex, toID } from '../src/dex.mjs';
+import { toID } from '../src/dex.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? a.push([x.slice(2), all[i + 1]]) : 0, a), []));
@@ -17,8 +17,6 @@ const base = n => /^(Floette|Basculegion|Indeedee)/.exec(n)?.[0] ?? n;
 const key = names => names.map(base).sort().join('/');
 const json = (dir, f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'meta', dir, f), 'utf8'));
 
-// some lists show the Mega's ability: use the species' most used one instead
-const ability = s => { const ok = Object.values(Dex.species(s.species).abilities); return ok.includes(s.ability) ? s.ability : (usage[s.species]?.abilities ?? []).map(([a]) => Dex.ability(a)?.name).find(a => ok.includes(a)) ?? ok[0]; };
 const six = new Map(), size = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'meta/events')).filter(f => f.endsWith('.json'))) {
 	const e = json('events', f);
@@ -48,7 +46,7 @@ fs.mkdirSync(OUT, { recursive: true });
 let n = 0;
 for (const k of pick) {
 	const { f, t } = lists.get(k), r = six.get(k);
-	const team = t.sets.map(s => F.withSpread(usage, s.species, { ...s, ability: ability(s) })), problems = team.every(Boolean) ? F.legal(team) : ['no spread known for a set'];
+	const team = F.listedTeam(usage, t.sets), problems = team ? F.legal(team) : ['no spread known for a set'];
 	if (problems.length) { console.log('left out:', k, problems.join('; ')); continue; }
 	const id = `c${String(++n).padStart(2, '0')}-${team.slice(0, 3).map(s => toID(F.baseName(s)).slice(0, 8)).join('-')}`;
 	fs.writeFileSync(path.join(OUT, `${id}.txt`), `# ${k.replace(/\//g, ' / ')}\n# This list: place ${t.place} of ${size[f]}, ${t.record}, ${f.replace('.json', '')}. This six in Reg M-D: ${r.w}-${r.l} over ${r.n} entries by ${r.players.size} players. Spreads are guesses.\n\n${F.exportTeam(team)}`);
