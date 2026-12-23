@@ -1402,3 +1402,15 @@ See the log at the end of this file.
 - Dec 23, **v1.6 as proposed**: `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own`
   (paths absolute, in `data/candidates/`). The final build played 16 more games in Showdown without an error or a fallback.
 
+- Dec 23, **the second look** (`rp=FILE`, `$VGC_REPLY`, `src/search/reply.rs`; for v1.7, off without a file). The human model
+  reads what kind of action each of their options is, not what it does this turn. Once the search has run through every pair, a
+  small network (26 numbers for each of their joint actions: how it fares against our balanced play, against anything, against
+  human play, at its worst, its share of the equilibrium, its ranks, what kind of action it is, and the human model's chance)
+  gives each option's chance again, and the search goes on with those. The idea is from Tyranitar's `foresee`. Training:
+  `offeval --replies 1 --save FILE` writes the search's first pass with the real reply marked, `tools/train/fit_reply.py`
+  fits it (two hidden layers of 48; 96 was no better; it overfits after about three passes over the data).
+  - *Prediction*, surprise per decision on games no part was trained on: our ladder 2.434 (v1.6's model alone) to 2.228,
+    people's games 2.571 to 2.440 (±0.02).
+  - *Moves*, v1.6's settings with and without, 1 s, `--judge play:human` with a human model neither uses (v13f), games not trained on:
+    **ladder +0.87 ±0.41 points a move (3,064 turns), people +0.39 ±0.35 (3,731 turns)**. It changes the move on about 32% of turns.
+  - Next: three times the people's games to train on, more trust in the reply model once it is sharper, a match against v1.6.
