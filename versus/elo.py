@@ -9,9 +9,7 @@ K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = '
 NAMES = {'t12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-running = 'results/tyranitar2/games.jsonl'   # not in the repository while the match is on; the hourly copy is
-if not os.path.exists(os.path.join(here, running)): running = 'results/tyranitar2/saved/games.jsonl'
-MATCHES = [('d15', 't11', *score(running)), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
+MATCHES = [('d15', 't11', *score('results/tyranitar2/games.jsonl')), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
            ('t12', 'd15', 121, 79),                                                                 # tyranitar/docs/PLAYER.md, hidden teams
            ('d15', 'd14', 219, 181), ('d14', 'd13', 313, 287),                                        # engine/docs/ENGINE.md
            ('models13', 'd12', 99, 101), ('d13', 'models13', 97, 103),                                 # ladder/versions.json: v1.3 in two steps
