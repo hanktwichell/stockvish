@@ -211,6 +211,39 @@ Without memory v1.4 plays about as v1.3 does: 125-75 against Dragonite v1.5 wher
 
 The memory file holds other players' names, so it stays out of the repository.
 
+### v1.5: their openings, and ours
+
+v1.4 remembers what they brought. v1.5 also uses what the harness remembers of turn 1, on turn 1 only:
+
+- **What they did** (`op`). The prediction of their first turn is mixed with what each of their Pokémon did on turn 1 of earlier games.
+- **How our own openings did** (`own`, which v1.4 already received but used only for the leads). Moves that have won more against this team get a bonus,
+  shrunk the way Dragonite does it.
+
+On 759 first turns from the ladder against teams met before, the surprise falls from 2.91 to 2.51, and playing the turns on to the end against the real reply gives
+**+1.0 point of win chance a game** (+0.3 to +1.7). The same for turn 2 gave -0.3 ± 0.5 and was taken out.
+
+### Dragonite's predictions, learned again
+
+`dragonite.net` was learned from v1.4 and now from v1.5 and v1.6 as well (`tools/match_decisions.js` turns match logs into decisions). On v1.7's decisions
+the surprise falls from 2.46 to 2.24, and replayed turns against v1.7 gain 0.65 points each (+0.2 to +1.1). It changes nothing against ladder players.
+
+Its preview predictions, `dragonite.picks`, were learned again too and **left as they were**. They foresee v1.7 far better (surprise 3.62 to 2.69) but lost games.
+200 games against Dragonite v1.7 with hidden sets, no memory, 2 s a move, the same pairings:
+
+| | Score | against v1.4 |
+|---|---|---|
+| v1.4 | 109-91, 54.5% | |
+| v1.5 with both learned again | 93-107, 46.5% | -8.0 points ± 9.5 |
+| **v1.5** (the moves only) | **113-87, 56.5%** | +2.0 ± 8.4 |
+
+The whole difference to v1.4 came from games where we led something else than v1.4 did. Why is not known. **So against Dragonite v1.7 v1.5 is about
+even with v1.4**; the two rows of v1.5 differ by 10.0 ± 8.8, and v1.5 was picked as the better of two, which flatters it a little.
+
+### Tried and left out
+
+At the end of a turn's time, playing the few best actions further against likely replies (`Limits::race`) gave 0.0 ± 0.4 points a turn over 2,433 turns.
+It is off.
+
 ## Predicting people
 
 v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
@@ -238,6 +271,8 @@ should play about as well as v1.2.
 Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyranitar did (0.0 points apart, 95% -0.8 to +0.8).
 
 `TYR_TRUST` now has four values, `LADDER/DRAGONITE/PEOPLE/CAP`. For the ladder: `TYR_TRUST=0.65/0.05/0.2/0.95`.
+
+The ladder's setting, from v1.5 on with `op`: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=…/tyranitar-engine`.
 
 ## When to Mega Evolve
 
