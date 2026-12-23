@@ -33,9 +33,9 @@ const C = {
 	budget: +(args.budget ?? 20000), // search-stage games (fast player), finals not included
 	fit: (args.fit ?? 'ladder-field').split(','),
 	// each list's share of the games, for batches whose lists all have one (0 = every list the same)
-	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field/weights.json',
-	// lists the strong player also plays in every confirm
-	guard: (args.guard ?? 'ladder-field').split(',').filter(x => x && x !== '0'),
+	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field/weights.json,meta/tour-field/weights.json',
+	// lists the strong player also plays in every confirm: tournament teams, because our ladder opponents are nearly all bots
+	guard: (args.guard ?? 'tour-field').split(',').filter(x => x && x !== '0'),
 	guardGames: +(args['guard-games'] ?? 200),
 	holdout: (args.holdout ?? 'holdout-dec,holdout-official').split(',').filter(Boolean),
 	holdoutStrong: (args['holdout-strong'] ?? 'holdout-dec,holdout-official').split(',').filter(Boolean),
@@ -65,7 +65,7 @@ const C = {
 	lists: args.lists ? (args.lists === '1' ? `../app/src/data/lists/${FORMAT}.json` : args.lists) : null, // whole sets from published tournament lists
 };
 C.strongCost = +(args['strong-cost'] ?? (C.fast.includes('hp=') ? 2.5 : 4)); // a strong game's time in fast games; it counts as that many in the budget
-const WEIGHTS = C.weights ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.weights), 'utf8')).weights : {};
+const WEIGHTS = Object.assign({}, ...(C.weights ?? '').split(',').filter(Boolean).map(f => JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8')).weights));
 const listSets = C.lists ? F.loadListSets(path.resolve(ROOT, C.lists)) : null;
 const records = C.records ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.records), 'utf8')).ratings : null;
 for (const d of ['cache', 'teams']) fs.mkdirSync(path.join(OUT, d), { recursive: true });

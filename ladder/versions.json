@@ -295,6 +295,30 @@
    ],
    "target": {
     "perCell": 200
+   },
+   "comboEnd": "2026-12-23T05:54:08Z",
+   "spreads": {
+    "start": "2026-12-23T05:54:08Z",
+    "per": 125,
+    "arm": "greedy",
+    "pairs": [
+     {
+      "team": "Recommended S (ladder Snow)",
+      "tuned": "Team S (ladder Snow); Tyranitar spreads"
+     },
+     {
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+      "tuned": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads"
+     },
+     {
+      "team": "Mega Gardevoir + Indeedee Trick Room",
+      "tuned": "Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads"
+     },
+     {
+      "team": "Mega Tyranitar Sand",
+      "tuned": "Mega Tyranitar Sand; Tyranitar spreads"
+     }
+    ]
    }
   },
   {
@@ -367,6 +391,11 @@
    "date": "2026-12-22T19:59:18Z",
    "takes_effect": "now",
    "change": "The owner approved Stockvish Dragonite v1.3.2, with an 8 s team preview, for the qualifier's best six: Recommended S (ladder Snow) (greedy); Recommended S (ladder Snow) (cautious); Recommended S (ladder Snow) (erratic); Mega Floette + Mega Garchomp-Z (Dragapult) (greedy); Team A (run5 built-02) (greedy); Mega Gardevoir + Indeedee Trick Room (greedy)."
+  },
+  {
+   "date": "2026-12-23T05:54:08Z",
+   "takes_effect": "now",
+   "change": "Old against new spreads, asked for by the owner: Recommended S (ladder Snow); Mega Floette + Mega Garchomp-Z (Dragapult); Mega Gardevoir + Indeedee Trick Room; Mega Tyranitar Sand, each with its original spreads and with the ones Stockvish Tyranitar tuned, 125 games each way, greedy, on Dragonite v1.3.2."
   }
  ]
 }
