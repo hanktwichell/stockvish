@@ -28,6 +28,10 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 - **Who is it?** Before the first move the opponent is a person (0.4), Dragonite (0.4) or somebody else (0.2). Each action seen moves
   those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the two predictions,
   mixed by those chances, with a share of at most 0.95, less the chance of somebody else; otherwise it plays its best answer.
+- **What they'll bring** (`src/picks.rs`). At team preview two more networks give the chance of each of the other side's 90 ways to bring four,
+  from how the plan does in our own table of the matchup, what each Pokémon can do in it, and what players do with that species and
+  item, alone and in pairs. `data/people.picks` learned from people and `data/dragonite.picks` from our own bots, both in our ladder
+  games. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
 - **Hidden sets** (`search_worlds`). `ladder/` gets guesses at the full sets from the harness, weighed as the first engine weighs them.
   The search runs in eight of them at once (six at preview). Ours is one mix for all of them, because we can't tell them apart; the
   opponent knows its sets, so it answers in each.
@@ -74,9 +78,9 @@ same code, 2 s a move.
 | Opponent | Score | 95% range |
 |---|---|---|
 | Dragonite v1.3.1, ladder settings, 2.4 s at preview; Tyranitar before the people network | 118-82, 59.0% | 52-66% |
-| Dragonite v1.3.2, 8 s at preview for both; Tyranitar as it is now | 400 games, running | |
+| Dragonite v1.3.2, 8 s at preview for both; Tyranitar with the people network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
 
-No move of 2,070 needed a fallback in the first. In the second both guess sets from the same file of real teams, with our own 15 taken
+No decision needed a fallback in either (2,070 and 4,017). In the second both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
 ## Predicting people
@@ -103,12 +107,37 @@ engine's `human` player, a judge that belongs to neither engine's search. Change
 So predictions help against people, but the network trained on people isn't shown to be better in play than the one trained on
 Dragonite, even though it predicts them better. Sets were as known in hindsight, for all.
 
+## Predicting what people bring
+
+`picks` and `tools/picks.py` fit the networks on 7,439 ladder games. The sets they see are guessed from team preview alone: sets known in
+hindsight give the answer away, because a Pokémon that stayed home shows a default set. On the newest 1,006 games with full records:
+
+| | surprise | first guess right, of 90 |
+|---|---|---|
+| guessing evenly | 4.42 | 2% |
+| Dragonite's rates by species | 4.31 | 5% |
+| Dragonite's preview network | 4.39 | 5% |
+| **`people.picks`** | **3.31** | **22%** |
+
+`brought` plays our picks against what the person really brought, their sets as known in hindsight, with two of the first engine's
+`human` players finishing each game 48 times. 0.7 s a preview. Win chance, against Tyranitar without predictions (47.9%):
+
+| Counting on | change | 95% range |
+|---|---|---|
+| people 38%, Dragonite 38% (how a game starts unless told otherwise) | +1.2 points | +0.7 to +1.7 |
+| people 38% | +0.5 | +0.2 to +0.8 |
+| **people 76%** | **+1.5** | +1.0 to +2.0 |
+| people 95% | +1.4 | +0.8 to +2.1 |
+| Dragonite v1.3.1's preview, 1 s | +0.9 | +0.1 to +1.7 |
+
+Always playing the likeliest plan does no better than drawing from the mix (+1.2 with people at 76%), so it draws. For the ladder,
+`TYR_TRUST=0.8/0.1/0.95` starts from the expectation of a person.
+
 ## Limits
 
 - **It hasn't played people.** The ladder results above are replayed turns, not games.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
-- Team preview predicts nobody: it plays the balanced mix.
 - It always Mega Evolves as soon as it can.
 
 ## Repeating it
@@ -126,5 +155,6 @@ and then `engine/harness/battle.js` with `--p1 eng:2000:cts:pv=8000:ad:path=../t
 the opponent did. `TYR_WORLDS` and `TYR_TRUST` are described in `ladder/src/main.rs`.
 
 The people network: `tools/ladder_decisions.js` turns ladder games into decisions, `ladder/`'s `decisions` turns those into inputs, and
-`tools/foresee.py` fits it. `replies` is the test above. `selfplay` writes training games, `foresee` does the same for games against
+`tools/foresee.py` fits it. With `PREVIEW=BOOK.json` the same script guesses sets from preview alone, for `picks` and
+`tools/picks.py`. `replies` and `brought` are the tests above. `selfplay` writes training games, `foresee` does the same for games against
 Dragonite, and `arena` plays two settings against each other.
