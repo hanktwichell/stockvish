@@ -1,0 +1,136 @@
+|t:|1798057080
+|gametype|doubles
+|player|p1|Opponent|266|1642
+|player|p2|Stockvishy|266|1784
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798057089
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798057092
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|45/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Salamence|16/172
+|-damage|p2b: Kingambit|147/207
+|-damage|p1b: Regidrago|35/100|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798057094
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798057097
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Salamence
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798057099
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798057102
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Arcanine|Extreme Speed|p1a: Charizard
+|-damage|p1a: Charizard|61/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Kingambit|127/207|[from] item: Life Orb
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798057104
+|switch|p1a: Whimsicott|Whimsicott, L50, F|1/100
+|turn|4
+|
+|t:|1798057107
+|move|p2a: Arcanine|Extreme Speed|p1b: Sneasler
+|-damage|p1b: Sneasler|22/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Kingambit|107/207|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798057107
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|turn|5
+|
+|t:|1798057110
+|move|p2b: Kingambit|Sucker Punch|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2b: Kingambit|87/207|[from] item: Life Orb
+|
+|win|Stockvishy
