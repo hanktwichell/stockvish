@@ -1,0 +1,111 @@
+|t:|1798057978
+|gametype|doubles
+|player|p1|Opponent|170|1757
+|player|p2|Stockvish Bot|266|1655
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798057987
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pikachu|Pikachu, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798057995
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Pikachu|Protect|p1a: Pikachu
+|-singleturn|p1a: Pikachu|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Indeedee|Psychic|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798057998
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p1b: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p2b: Kingambit
+|move|p1a: Pikachu|Alluring Voice|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|119/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Pikachu
+|-damage|p1a: Pikachu|0 fnt
+|faint|p1a: Pikachu
+|
+|upkeep
+|
+|t:|1798058004
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|3
+|
+|t:|1798058011
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Kingambit|105/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-damage|p1b: Gardevoir|14/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798058015
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Dragonite|Heat Wave|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|72/100
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|71/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798058017
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798058021
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvish Bot

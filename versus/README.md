@@ -2,7 +2,9 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions, running (`results/tyranitar3/`, `tyranitar3/`)
+- [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
+- Dragonite v1.6 against Tyranitar v1.4, running on a second machine (branch `claude/versus-tyranitar5`): the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`, `tyranitar5/`)
+- [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
 - [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
@@ -22,7 +24,17 @@ Commit messages from before that day use other numbers for some versions; the li
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
+## Dragonite v1.7 against Tyranitar v1.4
+
+Dragonite `6a9105eb` against Tyranitar `2f1f2624`, played like v1.6 against v1.3 below (`results/tyranitar4/run.sh`).
+
+- **Both remember**: the other side's sets, picks and leads, and how their own plans did. Each starts with nothing, so round 1 is close to a
+  match without memory and later rounds show what remembering adds.
+- Each side meets every team 70 to 80 times, far more often than on the ladder, so the total counts memory for more than it is worth there.
+
 ## Dragonite v1.6 against Tyranitar v1.3
+
+**Dragonite won 1,241-1,009 (55.2% ± 2.4)**; see `results/tyranitar3/RESULTS.md`.
 
 Each side's newest version on December 23, 2026: Dragonite `14e7b1fa`, Tyranitar `f5af5501`. Played as on the ladder, like v1.5 against v1.4
 below: Showdown's simulator, hidden teams, 2 s a move. `results/tyranitar3/run.sh` has the settings.
@@ -60,7 +72,7 @@ match is played as on the ladder, unlike the one below.
 - **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
   nothing and meet each team 15 times in it, on both sides equally often. v1.5 is player 1 in every other block.
 
-`ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
+`setup.sh` builds all of this on a new machine. `ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
 match's page every five minutes.
 
 ## Dragonite v1.4 against Tyranitar v1.0

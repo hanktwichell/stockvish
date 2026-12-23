@@ -1,0 +1,233 @@
+|t:|1798062587
+|gametype|doubles
+|player|p1|Opponent|266|1666
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798062595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798062598
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Power Gem|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798062601
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798062604
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|76/100
+|
+|-heal|p1b: Regidrago|82/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798062608
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|82/157
+|move|p2a: Heatran|Heat Wave|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|88/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|91/157|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798062611
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|91/198
+|-unboost|p2a: Heatran|spd|1
+|-damage|p1b: Regidrago|79/100|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1a: Whimsicott|[spread] 
+|-miss|p2a: Heatran|p1a: Whimsicott
+|-miss|p2a: Heatran|p1b: Regidrago
+|
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|85/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|100/157|[from] Grassy Terrain
+|-heal|p2a: Heatran|103/198|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798062614
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|7/198
+|-damage|p2b: Rillaboom|85/207
+|-damage|p1b: Regidrago|75/100|[from] item: Life Orb
+|move|p2a: Heatran|Flash Cannon|p1b: Regidrago
+|-damage|p1b: Regidrago|23/100
+|
+|-heal|p1a: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|29/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|97/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|19/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798062618
+|switch|p2b: Sneasler|Sneasler, L50, M|100/157
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Whimsicott|24/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|35/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|109/157|[from] Grassy Terrain
+|-heal|p2a: Heatran|31/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798062621
+|switch|p2a: Rillaboom|Rillaboom, L50, M|97/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|21/100
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|40/207
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p1a: Whimsicott|29/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|27/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|118/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|52/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798062624
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-heal|p1a: Whimsicott|35/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|127/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|64/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798062628
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Rillaboom
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Whimsicott|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798062630
+|switch|p2a: Heatran|Heatran, L50, M|31/198
+|turn|10
+|
+|t:|1798062633
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|27/100
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|
+|-heal|p1b: Regidrago|33/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|43/198|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798062636
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1b: Regidrago|39/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|55/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798062639
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Opponent

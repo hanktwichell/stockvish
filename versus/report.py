@@ -32,11 +32,16 @@ print(f"- {sum(r['turns'] for r in R)/n:.1f} turns a game", end="")
 if "tyranitar_actions" in R[0]: print(f"; Tyranitar actions the referee couldn't take as given: {sum(len(r['tyranitar_replaced']) for r in R)} of {sum(r['tyranitar_actions'] for r in R)}", end="")
 print("\n")
 if "at" in R[0]:   # ladder conditions: blocks of 225 games, each starting with empty memories
-    third = len(T) ** 2 // 3
-    print("## As the memories fill\n\nEach block of the match starts with both memories empty.\n\n| Games of a block | " + f"{A} | Its games against a team it had met | {B}'s |\n|---|---|---|---|")
-    for k in range(3):
-        x = [r for r in R if r["at"] // third == k]
-        if x: print(f"| {k*third+1}-{(k+1)*third} | {rec(x)} ({pct(x):.1f}%) | {100*sum(r['met'][KA] > 0 for r in x)/len(x):.0f}% | {100*sum(r['met'][KB] > 0 for r in x)/len(x):.0f}% |")
+    if who.get("rounds"):   # one memory for the whole match, half of the pairings each
+        print(f"## Round by round\n\nEach round is every pairing once. The memories last the whole match, one for each half of the pairings.\n\n| Round | {A} |\n|---|---|")
+        for k in sorted({r["game"] for r in R}):
+            x = [r for r in R if r["game"] == k]; print(f"| {k+1} | {rec(x)} ({pct(x):.1f}%) |")
+    else:
+        third = len(T) ** 2 // 3
+        print("## As the memories fill\n\nEach block of the match starts with both memories empty.\n\n| Games of a block | " + f"{A} | Its games against a team it had met | {B}'s |\n|---|---|---|---|")
+        for k in range(3):
+            x = [r for r in R if r["at"] // third == k]
+            if x: print(f"| {k*third+1}-{(k+1)*third} | {rec(x)} ({pct(x):.1f}%) | {100*sum(r['met'][KA] > 0 for r in x)/len(x):.0f}% | {100*sum(r['met'][KB] > 0 for r in x)/len(x):.0f}% |")
     print("\n## Trouble\n")
     for z, (key, nm) in enumerate(((KA, A), (KB, B))):
         c = collections.Counter()
