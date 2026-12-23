@@ -30,16 +30,17 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 - **Values** (`src/net.rs`, `data/value.net`). A small network trained on self-play. A larger one (`src/value.rs`, `tools/train.py`)
   judges held-out positions better (loss 0.375 against 0.388) and is four times slower: 52.0% ± 2.0 with the same number of positions,
   45.0% ± 2.4 with the same time, so it isn't used.
-- **Predictions** (`src/foresee.rs`). Two small networks give the chance of each action of the other side, from how it does against
+- **Predictions** (`src/foresee.rs`). Three small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
-  opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices.
-- **Who is it?** Before the first move the opponent is one of the ladder's regulars (0.4), Dragonite (0.4) or somebody else (0.2). Each action seen moves
-  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the two predictions,
+  opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
+  replays with open team sheets.
+- **Who is it?** Before the first move the opponent is one of the ladder's regulars (0.3), Dragonite (0.3), an ordinary player (0.25) or somebody else (0.15). Each action seen moves
+  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the three predictions,
   mixed by those chances, with a share of at most 0.95, less the chance of somebody else; otherwise it plays its best answer.
-- **What they'll bring** (`src/picks.rs`). At team preview two more networks give the chance of each of the other side's 90 ways to bring four,
+- **What they'll bring** (`src/picks.rs`). At team preview three more networks give the chance of each of the other side's 90 ways to bring four,
   from how the plan does in our own table of the matchup, what each Pokémon can do in it, and what players do with that species and
   item, alone and in pairs. `data/ladder.picks` learned from our opponents and `data/dragonite.picks` from our own bots, both in our ladder
-  games. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
+  games; `data/people.picks` learned from the replays. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
 - **Hidden sets** (`search_worlds`). `ladder/` gets guesses at the full sets from the harness, weighed as the first engine weighs them.
   The search runs in eight of them at once (six at preview). Ours is one mix for all of them, because we can't tell them apart; the
   opponent knows its sets, so it answers in each.
@@ -163,15 +164,44 @@ hindsight give the answer away, because a Pokémon that stayed home shows a defa
 | Dragonite v1.4's preview, 1 s | +0.9 | +0.1 to +1.7 |
 
 Always playing the likeliest plan does no better than drawing from the mix (+1.2 with the ladder at 76%), so it draws. For the ladder,
-`TYR_TRUST=0.8/0.1/0.95` starts from the expectation of one of the regulars.
+v1.2 used `TYR_TRUST=0.8/0.1/0.95`, which starts from the expectation of one of the regulars; for v1.3 see below.
 
 It knows teams, not team-building. On teams met at least ten times before (1,073 of the newest 1,216 games) the first guess is right 24% of
 the time; on teams never met (64 games), 5%, with a surprise of 4.01, hardly better than guessing evenly. The ranges above treat
 games as independent, though few opponents play most of them, so the real uncertainty is larger.
 
+## Predicting people
+
+v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
+team sheets, where moves, items, abilities and natures are shown and only stat points must be guessed. `people.picks` learned from 10,622 previews and
+`people.net` from 61,711 decisions, starting from `ladder.net`. On the newest fifth of the matches, which neither saw:
+
+| First guess right | what they bring, of 90 | what they do in a turn |
+|---|---|---|
+| `ladder` networks | 5.9% (surprise 4.22) | 27.5% (2.56) |
+| **`people` networks** | **10.1% (3.77)** | **30.2% (2.40)** |
+
+**Knowing people better is worth very little in play.** The replay tests above, with v1.3's settings against v1.2's over the same games, in points of win chance:
+
+| | v1.3 over v1.2 | 95% range |
+|---|---|---|
+| picks against people, 4,645 previews (other games than above) | +0.16 a game | +0.03 to +0.29 |
+| moves against people, 3,909 turns | -0.09 a turn | -0.29 to +0.11 |
+| picks against our ladder's regulars, 1,006 previews | -0.12 a game | -0.39 to +0.15 |
+| moves against our ladder's regulars, 2,433 turns | -0.08 a turn | -0.32 to +0.16 |
+
+With people the settings are those a game starts with (1.2: ladder 0.4, Dragonite 0.4; 1.3: 0.3, 0.3, people 0.25); against the regulars, the ones for the ladder (1.2: 0.8/0.1; 1.3:
+0.65/0.05/0.2). Counting on *some* sensible prediction gives nearly all of the gain, +1.4 points a preview over none; which one matters little. So v1.3
+should play about as well as v1.2.
+
+Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyranitar did (0.0 points apart, 95% -0.8 to +0.8).
+
+`TYR_TRUST` now has four values, `LADDER/DRAGONITE/PEOPLE/CAP`. For the ladder: `TYR_TRUST=0.65/0.05/0.2/0.95`.
+
 ## Limits
 
-- **It hasn't played on the ladder, or against ordinary players.** The ladder results above are replayed turns and previews, not games.
+- **It hardly plays ordinary players.** v1.2 is on the ladder, where nearly all opponents are bots. The results against people above are replayed
+  turns and previews, not games.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
 - It always Mega Evolves as soon as it can.
