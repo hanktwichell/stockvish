@@ -357,7 +357,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`; }).join('');
-	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is a rotation of our six best team and pilot-style pairs on engine version ${L.version}, finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
+	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is a rotation of our six best team and pilot-style pairs on our engine Dragonite v${L.version}, finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
 }
 $('lad').addEventListener('click', async e => {
 	const c = e.target.closest('[data-ladcopy]');

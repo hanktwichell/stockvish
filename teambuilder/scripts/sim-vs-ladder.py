@@ -11,7 +11,7 @@ Two tests per run:
     the real games against it? A logistic regression of every ladder game on that surprise (in logits), with the
     rating gap as an offset and a (lightly shrunk) effect for every team and every opponent. 1 would be perfect,
     0 useless; noise in the run pulls it down, so compare runs with the same number of games.
-Use one engine version's games, or versions that play alike: v1.3 did much worse than v1.3.1 against some opponents.
+Use one engine version's games, or versions that play alike: v1.3 did much worse than v1.4 against some opponents.
 """
 import argparse, collections, csv, glob, json, math, os, re
 
