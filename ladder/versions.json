@@ -596,7 +596,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.3",
    "start": null,
-   "end": null,
+   "end": "2026-12-23T19:58:51Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -615,8 +615,38 @@
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
       "start": "2026-12-23T15:30:19Z",
-      "end": null,
+      "end": "2026-12-23T19:58:51Z",
       "why": "73-33 with it in simulated games against Dragonite v1.5, and 12-3 in its first ladder games"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.4",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.4",
+   "start": "2026-12-23T19:58:51Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "2f1f262",
+   "player": "v1.3 with a memory of earlier games against the same player and team: the sets they showed, whom they led and brought, and how our own leads did",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games it won 326 of 400 (81.5%) against six returning teams, and 267 (66.8%) without its memory. That is the best case for a memory: those six never change.",
+   "notes": "Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": "2026-12-23T19:58:51Z",
+      "end": null,
+      "why": "the team v1.3 has just played 250 games with, so the two versions can be compared"
      }
     ]
    }
@@ -741,6 +771,11 @@
    "date": "2026-12-23T19:00:08Z",
    "takes_effect": "now",
    "change": "Dragonite v1.7 takes over Stockvish Bot from v1.6, as the owner asked, and starts with Team A, greedy, for 250 games. v1.5 goes on with the search for the best team and play style on Stockvishy."
+  },
+  {
+   "date": "2026-12-23T19:58:51Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.4 takes over StockvishTyranitar from v1.3, as the owner asked, and starts with the same team, for 250 games."
   }
  ]
 }

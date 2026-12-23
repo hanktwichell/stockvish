@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:58:30.254Z",
+ "updated": "2026-12-23T19:59:46.357Z",
  "versions": [
   {
    "version": "1.0",
@@ -596,7 +596,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.3",
    "start": null,
-   "end": null,
+   "end": "2026-12-23T19:58:51Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -615,8 +615,38 @@
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
       "start": "2026-12-23T15:30:19Z",
-      "end": null,
+      "end": "2026-12-23T19:58:51Z",
       "why": "73-33 with it in simulated games against Dragonite v1.5, and 12-3 in its first ladder games"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.4",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.4",
+   "start": "2026-12-23T19:58:51Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "2f1f262",
+   "player": "v1.3 with a memory of earlier games against the same player and team: the sets they showed, whom they led and brought, and how our own leads did",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games it won 326 of 400 (81.5%) against six returning teams, and 267 (66.8%) without its memory. That is the best case for a memory: those six never change.",
+   "notes": "Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": "2026-12-23T19:58:51Z",
+      "end": null,
+      "why": "the team v1.3 has just played 250 games with, so the two versions can be compared"
      }
     ]
    }
@@ -652,6 +682,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733483561",
+   "date": "2026-12-23T19:55:57.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "1.5",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+   "teamId": null,
+   "rating": 1729,
+   "ratingAfter": 1699,
+   "oppRating": 1553,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Incineroar",
+    "Dragapult",
+    "Garchomp",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Gholdengo",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733483561",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733483561.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733483561.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733483334",
    "date": "2026-12-23T19:55:24.000Z",
@@ -770,6 +840,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733483094",
    "file": "replays/battle-gen9championsvgc2026regmd-2733483094.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733483094.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733483016",
+   "date": "2026-12-23T19:54:37.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1744,
+   "ratingAfter": 1729,
+   "oppRating": 1841,
+   "opp": "c5622029ea",
+   "oppBot": false,
+   "ourBrought": [
+    "Archaludon",
+    "Incineroar",
+    "Politoed",
+    "Gengar"
+   ],
+   "oppTeam": [
+    "Dondozo",
+    "Tatsugiri-Stretchy",
+    "Regidrago",
+    "Heatran",
+    "Flamigo",
+    "Rillaboom"
+   ],
+   "oppBrought": [
+    "Dondozo",
+    "Flamigo",
+    "Tatsugiri-Stretchy",
+    "Regidrago"
+   ],
+   "archetype": "Mega Tatsugiri-Stretchy / Mega Heatran / Dondozo / Heliolisk",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733483016",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733483016.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733483016.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733482600",
