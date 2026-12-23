@@ -2,11 +2,11 @@
 
 Stockvish plays the Pokémon Showdown ladder with these accounts: **Stockvish 1.0** and **Stockvishy** and **Stockvish Bot**: [Gen 9 Champions] VGC 2026 Reg M-D, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Our accounts take turns searching, so they don't meet each other; 10 games in which they did, on December 23, are left out. Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 5234-4445** in 9679 games (all accounts).
+**Record: 5239-4453** in 9692 games (all accounts).
 
 - Stockvish 1.0: **44-32** in 76 games · ladder rating 1104
-- Stockvishy: **5051-4363** in 9414 games · ladder rating 1707
-- Stockvish Bot: **139-50** in 189 games · ladder rating 1984
+- Stockvishy: **5055-4370** in 9425 games · ladder rating 1630
+- Stockvish Bot: **140-51** in 191 games · ladder rating 1946
 
 ## Version history
 
@@ -16,8 +16,8 @@ Stockvish is the engine. It has two models, and both play here: Dragonite, which
 |---|---|---|---|---|---|
 | **Pilot campaign** | 2026-12-20 19:46 – now | Stockvishy | `f34204f` | **198-369** in 567 games · ladder rating 1143<br>greedy: 101-166<br>lookahead: 23-34<br>aggressive: 20-45<br>cautious: 11-40<br>minimax: 21-42<br>erratic: 22-42 | The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair; rotation of all 11 of our teams (teams/showdown-teams.txt); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
 | **Stockvish Tyranitar v1.2** | 2026-12-23 06:33 – now | Stockvishy, StockvishTyranitar | `c44e8f9` | **73-37** in 110 games · ladder rating 1771 | Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents; Team A, Team S and Garchomp-Z Floette with their original spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Its first games on the ladder: 10 games on its own to check that it works, then a run with Dragonite v1.5, the two playing the same three teams in one shuffle. |
-| **Stockvish Dragonite v1.6** | 2026-12-23 11:28 – now | Stockvish Bot | `14e7b1f` | **12-8** in 20 games · ladder rating 1984 | v1.5 with corrected Speed and damage inputs, new networks for the opponent's habits and for judging positions, the best six choices of each move and each preview played out further, openings learned from its own results against a regular, and good moves on a Mega Evolution turn no longer thrown out; one team and play style at a time, 250 games each; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Took over Stockvish Bot from v1.5 on Dec 23, as the owner asked. v1.5 goes on with the team search on Stockvishy. |
-| **Stockvish Dragonite v1.5 (the best six)** | 2026-12-22 19:59 – now | Stockvishy, StockvishDragonite, Stockvish Bot | `059d7bc` | **1100-648** in 1748 games · ladder rating 1707<br>arm greedy: 557-336<br>arm lookahead: 13-10<br>arm minimax: 15-16<br>arm aggressive: 20-13<br>arm cautious: 154-101<br>arm erratic: 140-93 | v1.4 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models; the qualifier's best six team and play style pairs, shuffled together; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. |
+| **Stockvish Dragonite v1.6** | 2026-12-23 11:28 – now | Stockvish Bot | `14e7b1f` | **13-9** in 22 games · ladder rating 1946 | v1.5 with corrected Speed and damage inputs, new networks for the opponent's habits and for judging positions, the best six choices of each move and each preview played out further, openings learned from its own results against a regular, and good moves on a Mega Evolution turn no longer thrown out; one team and play style at a time, 250 games each; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Took over Stockvish Bot from v1.5 on Dec 23, as the owner asked. v1.5 goes on with the team search on Stockvishy. |
+| **Stockvish Dragonite v1.5 (the best six)** | 2026-12-22 19:59 – now | Stockvishy, StockvishDragonite, Stockvish Bot | `059d7bc` | **1104-655** in 1759 games · ladder rating 1630<br>arm greedy: 558-338<br>arm lookahead: 14-13<br>arm minimax: 15-16<br>arm aggressive: 21-15<br>arm cautious: 154-101<br>arm erratic: 141-93 | v1.4 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models; the qualifier's best six team and play style pairs, shuffled together; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. |
 | **Stockvish Dragonite v1.4 (qualifier)** | 2026-12-22 08:32 – 19:59 | Stockvishy | `d26eae8` | **922-778** in 1700 games · ladder rating 1532<br>arm greedy: 739-650<br>arm lookahead: 0-0<br>arm minimax: 56-44<br>arm aggressive: 0-0<br>arm cautious: 59-37<br>arm erratic: 59-41 | v1.3 with its position bugs fixed (last move and Encore, guessed Choice locks, Unburden, Supreme Overlord, entry hazards) and refit models; 16 team and play style pairs, shuffled together; Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. The qualifier (the owner, Dec 22): v1.3's five best pairs by performance rating, plus the ten circuit teams v1.3 had not played and Mega Floette Goodstuff with Life Orb Kingambit in place of Mega Garchomp-Z (added by the owner), each on greedy. 100 games each, dealt in rounds of all 16 in random order, with no early stop. The best six go on. After it, a 100-game trial (the owner, Dec 22) of Mega Froslass + Mega Staraptor, the list that won MetaVGC Arena 6, on greedy; it isn't one of the 16. |
 | **Stockvish Dragonite v1.3** | 2026-12-21 07:12 – 08:32 | Stockvishy | `b91ef07` | **2172-2016** in 4188 games · ladder rating 1514<br>arm greedy: 359-334<br>arm lookahead: 341-354<br>arm minimax: 360-340<br>arm aggressive: 387-313<br>arm cautious: 363-337<br>arm erratic: 362-338 | v1.2's six engine-backed play styles with the v1.3 models and an endgame search: the value net vnet_v13, a human model refit with our ladder opponents' choices (human_policy_v13f), and once 5 or fewer Pokémon are left in total, a lookahead to the battle's end (te=5). Memory of opponents carries over from v1.2 (kept local); every team: Mega Floette Goodstuff first, then Mega Floette + Mega Garchomp-Z (Dragapult), then the rest of the 11-team rotation in order, then the Mega Gengar / Incineroar Perish trap (teamfiles order in the ladder notes); Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner, 07:11 UTC Dec 21: v1.2 stops, v1.3 starts now; 200 games of every team × style combo, starting with Mega Floette Goodstuff; the two-Mega Garchomp-Z Floette team joins the circuit. A combo that loses 101 games before 200 is marked unviable and dropped. Stopped after The Martyrs (the owner, Dec 22): the qualifier on v1.4 replaces the rest of its circuit. |
 | **Stockvish Dragonite v1.2** | 2026-12-20 21:31 – 07:12 | Stockvishy, Stockvish 1.0 | `f732bc5` | **549-415** in 964 games · ladder rating 1403<br>arm greedy: 285-259<br>arm lookahead: 149-103<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. Stopped at 07:12 UTC Dec 21 (the owner: go to v1.3 now; v1.2 may come back later). Its slate got to Team S greedy (250, 130-120), Team S lookahead (214 of 250) and the added Mega Gengar / Incineroar Perish trap greedy (unviable, 123-126). |
@@ -9704,11 +9704,24 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 9672 | 2026-12-23 11:41 | 1.6 ace1 | Stockvish Bot | **Win** | 8 | 1965 → 1973 | 1733 | Kingambit, Dragonite, Basculegion | Gengar, Dragonite, Incineroar, Basculegion | [file](replays/battle-gen9championsvgc2026regmd-2733294694-7tvhbsp65gravq6sfuabvplsnlk7tikpw.html) · [log](logs/battle-gen9championsvgc2026regmd-2733294694-7tvhbsp65gravq6sfuabvplsnlk7tikpw.log) |
 | 9673 | 2026-12-23 11:41 | 1.5 greedy | Stockvishy | Loss | 8 | 1734 → 1705 | 1557 | Salamence, Rillaboom, Sneasler, Excadrill | Milotic, Staraptor, Gholdengo, Excadrill | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733294758) · [file](replays/battle-gen9championsvgc2026regmd-2733294758.html) · [log](logs/battle-gen9championsvgc2026regmd-2733294758.log) |
 | 9674 | 2026-12-23 11:42 | 1.6 ace1 | Stockvish Bot | **Win** | 6 | 1951 → 1965 | 1841 | Farigiraf, Dragonite, Kingambit, Basculegion | Sneasler, Golisopod, Farigiraf, Torkoal | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733294982) · [file](replays/battle-gen9championsvgc2026regmd-2733294982.html) · [log](logs/battle-gen9championsvgc2026regmd-2733294982.log) |
-| 9675 | 2026-12-23 11:43 | 1.6 ace1 | Stockvish Bot | Loss | 6 | 1984 → 1957 | 1852 | Dragonite, Sneasler, Basculegion, Kingambit | Pikachu, Regidrago, Gardevoir, Indeedee-F | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295069) · [file](replays/battle-gen9championsvgc2026regmd-2733295069.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295069.log) |
-| 9676 | 2026-12-23 11:43 | 1.5 greedy | Stockvishy | **Win** | 6 | 1707 → 1734 | 1827 | Salamence, Gholdengo, Sneasler, Excadrill | Regidrago, Golisopod, Primarina, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295127) · [file](replays/battle-gen9championsvgc2026regmd-2733295127.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295127.log) |
-| 9677 | 2026-12-23 11:43 | 1.6 ace1 | Stockvish Bot | **Win** | 5 | 1973 → 1984 | 1800 | Farigiraf, Dragonite, Kingambit | Sneasler, Golisopod, Torkoal, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295295) · [file](replays/battle-gen9championsvgc2026regmd-2733295295.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295295.log) |
-| 9678 | 2026-12-23 11:44 | 1.5 greedy | Stockvishy | Loss | 7 | 1705 → 1690 | 1789 | Salamence, Sneasler, Rillaboom, Excadrill | Salamence, Kingambit, Basculegion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295416) · [file](replays/battle-gen9championsvgc2026regmd-2733295416.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295416.log) |
-| 9679 | 2026-12-23 11:44 | 1.5 greedy | Stockvishy | **Win** | 5 | 1690 → 1707 | 1635 | Salamence, Gholdengo, Sneasler | Staraptor, Arcanine-Hisui, Sylveon, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295601) · [file](replays/battle-gen9championsvgc2026regmd-2733295601.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295601.log) |
+| 9675 | 2026-12-23 11:42 | 1.5 greedy | Stockvishy | **Win** | 6 | 1641 → 1664 | 1663 | Tyranitar, Excadrill, Rillaboom, Sneasler | Regidrago, Whimsicott, Charizard, Basculegion | [file](replays/battle-gen9championsvgc2026regmd-2733295041-qk2wm5gfa257yon8pvyrxb2lwch61napw.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295041-qk2wm5gfa257yon8pvyrxb2lwch61napw.log) |
+| 9676 | 2026-12-23 11:43 | 1.6 ace1 | Stockvish Bot | Loss | 6 | 1984 → 1957 | 1852 | Dragonite, Sneasler, Basculegion, Kingambit | Pikachu, Regidrago, Gardevoir, Indeedee-F | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295069) · [file](replays/battle-gen9championsvgc2026regmd-2733295069.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295069.log) |
+| 9677 | 2026-12-23 11:43 | 1.5 greedy | Stockvishy | **Win** | 6 | 1707 → 1734 | 1827 | Salamence, Gholdengo, Sneasler, Excadrill | Regidrago, Golisopod, Primarina, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295127) · [file](replays/battle-gen9championsvgc2026regmd-2733295127.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295127.log) |
+| 9678 | 2026-12-23 11:43 | 1.6 ace1 | Stockvish Bot | **Win** | 5 | 1973 → 1984 | 1800 | Farigiraf, Dragonite, Kingambit | Sneasler, Golisopod, Torkoal, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295295) · [file](replays/battle-gen9championsvgc2026regmd-2733295295.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295295.log) |
+| 9679 | 2026-12-23 11:44 | 1.5 greedy | Stockvishy | Loss | 8 | 1707 → 1678 | 1593 | Salamence, Rillaboom, Sneasler, Excadrill | Milotic, Staraptor, Gholdengo, Excadrill | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295368) · [file](replays/battle-gen9championsvgc2026regmd-2733295368.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295368.log) |
+| 9680 | 2026-12-23 11:44 | 1.5 greedy | Stockvishy | Loss | 7 | 1705 → 1690 | 1789 | Salamence, Sneasler, Rillaboom, Excadrill | Salamence, Kingambit, Basculegion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295416) · [file](replays/battle-gen9championsvgc2026regmd-2733295416.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295416.log) |
+| 9681 | 2026-12-23 11:44 | 1.5 greedy | Stockvishy | **Win** | 5 | 1690 → 1707 | 1635 | Salamence, Gholdengo, Sneasler | Staraptor, Arcanine-Hisui, Sylveon, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295601) · [file](replays/battle-gen9championsvgc2026regmd-2733295601.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295601.log) |
+| 9682 | 2026-12-23 11:46 | 1.5 lookahead | Stockvishy | Loss | 8 | 1678 → 1664 | 1788 | Basculegion, Staraptor, Heatran, Rillaboom | Sneasler, Golisopod, Dondozo, Tatsugiri | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295905) · [file](replays/battle-gen9championsvgc2026regmd-2733295905.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295905.log) |
+| 9683 | 2026-12-23 11:46 | 1.5 greedy | Stockvishy | Loss | 7 | 1656 → 1635 | 1646 | Dragonite, Sneasler, Basculegion, Kingambit | Froslass, Sneasler, Garchomp, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295926) · [file](replays/battle-gen9championsvgc2026regmd-2733295926.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295926.log) |
+| 9684 | 2026-12-23 11:46 | 1.6 ace1 | Stockvish Bot | Loss | 11 | 1957 → 1933 | 1895 | Indeedee-F, Dragonite, Kingambit, Basculegion | Sneasler, Salamence, Rillaboom, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295973) · [file](replays/battle-gen9championsvgc2026regmd-2733295973.html) · [log](logs/battle-gen9championsvgc2026regmd-2733295973.log) |
+| 9685 | 2026-12-23 11:46 | 1.5 lookahead | Stockvishy | Loss | 9 | 1664 → 1641 | 1615 | Floette-Eternal, Incineroar, Sneasler, Kingambit | Staraptor, Arcanine-Hisui, Sylveon, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296037) · [file](replays/battle-gen9championsvgc2026regmd-2733296037.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296037.log) |
+| 9686 | 2026-12-23 11:46 | 1.5 lookahead | Stockvishy | **Win** | 5 | 1639 → 1656 | 1578 | Floette-Eternal, Incineroar, Kingambit, Basculegion | Staraptor, Gholdengo, Excadrill, Milotic | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296054) · [file](replays/battle-gen9championsvgc2026regmd-2733296054.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296054.log) |
+| 9687 | 2026-12-23 11:46 | 1.6 ace1 | Stockvish Bot | **Win** | 11 | 1933 → 1946 | 1802 | Dragonite, Sneasler, Indeedee-F, Basculegion | Dondozo, Golisopod, Tatsugiri, Cobalion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296111) · [file](replays/battle-gen9championsvgc2026regmd-2733296111.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296111.log) |
+| 9688 | 2026-12-23 11:47 | 1.5 aggressive | Stockvishy | Loss | 7 | 1664 → 1639 | 1568 | Floette-Eternal, Rillaboom, Sneasler, Incineroar | Froslass, Kingambit, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296208) · [file](replays/battle-gen9championsvgc2026regmd-2733296208.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296208.log) |
+| 9689 | 2026-12-23 11:47 | 1.5 aggressive | Stockvishy | Loss | 11 | 1635 → 1616 | 1654 | Floette-Eternal, Rillaboom, Incineroar, Sneasler | Golisopod, Charizard, Pelipper, Basculegion-F | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296249) · [file](replays/battle-gen9championsvgc2026regmd-2733296249.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296249.log) |
+| 9690 | 2026-12-23 11:47 | 1.5 aggressive | Stockvishy | **Win** | 5 | 1616 → 1633 | 1569 | Sneasler, Dragapult, Rillaboom, Floette-Eternal | Sneasler, Floette-Eternal, Incineroar, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296417) · [file](replays/battle-gen9championsvgc2026regmd-2733296417.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296417.log) |
+| 9691 | 2026-12-23 11:47 | 1.5 erratic | Stockvishy | **Win** | 7 | 1633 → 1649 | 1565 | Floette-Eternal, Kingambit, Incineroar | Froslass, Sneasler, Rillaboom, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296431) · [file](replays/battle-gen9championsvgc2026regmd-2733296431.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296431.log) |
+| 9692 | 2026-12-23 11:48 | 1.5 lookahead | Stockvishy | Loss | 8 | 1649 → 1630 | 1674 | Farigiraf, Dragonite, Kingambit, Basculegion | Armarouge, Indeedee-F, Kingambit, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296563) · [file](replays/battle-gen9championsvgc2026regmd-2733296563.html) · [log](logs/battle-gen9championsvgc2026regmd-2733296563.log) |
 
 ## Opponents' teams
 
@@ -95703,7 +95716,16 @@ Team preview: Regidrago, Golisopod, Farigiraf, Primarina, Sneasler, Torkoal
 - Farigiraf (fainted): @ Sitrus Berry · Trick Room, Psychic, Protect
 - Torkoal (fainted): Protect, Heat Wave
 
-### 9675. Loss in 6 turns (2026-12-23)
+### 9675. Win in 6 turns (2026-12-23)
+
+Team preview: Basculegion, Charizard, Incineroar, Regidrago, Sneasler, Whimsicott
+
+- Regidrago (fainted): Dragon Energy
+- Whimsicott (fainted): Tailwind, Moonblast, Protect, Encore
+- Charizard: @ Charizardite Y · → Charizard-Mega-Y · Weather Ball, Protect, Scorching Sands
+- Basculegion (fainted): @ Choice Band
+
+### 9676. Loss in 6 turns (2026-12-23)
 
 Team preview: Gardevoir, Basculegion, Regidrago, Indeedee-F, Pikachu, Talonflame
 
@@ -95712,7 +95734,7 @@ Team preview: Gardevoir, Basculegion, Regidrago, Indeedee-F, Pikachu, Talonflame
 - Gardevoir: @ Gardevoirite · Multiscale · → Gardevoir-Mega · Protect, Hyper Voice
 - Indeedee-F (fainted): Follow Me, Protect
 
-### 9676. Win in 6 turns (2026-12-23)
+### 9677. Win in 6 turns (2026-12-23)
 
 Team preview: Regidrago, Golisopod, Farigiraf, Primarina, Sneasler, Torkoal
 
@@ -95721,7 +95743,7 @@ Team preview: Regidrago, Golisopod, Farigiraf, Primarina, Sneasler, Torkoal
 - Primarina (fainted): Moonblast
 - Farigiraf (fainted): @ Sitrus Berry
 
-### 9677. Win in 5 turns (2026-12-23)
+### 9678. Win in 5 turns (2026-12-23)
 
 Team preview: Regidrago, Golisopod, Farigiraf, Primarina, Sneasler, Torkoal
 
@@ -95730,7 +95752,16 @@ Team preview: Regidrago, Golisopod, Farigiraf, Primarina, Sneasler, Torkoal
 - Torkoal (fainted): Protect, Heat Wave
 - Farigiraf (fainted): Trick Room, Psychic, Protect
 
-### 9678. Loss in 7 turns (2026-12-23)
+### 9679. Loss in 8 turns (2026-12-23)
+
+Team preview: Tyranitar, Excadrill, Milotic, Sinistcha, Staraptor, Gholdengo
+
+- Milotic (fainted): Competitive · Icy Wind
+- Staraptor: @ Staraptite · Intimidate · → Staraptor-Mega · Tailwind, Brave Bird, Close Combat
+- Gholdengo: Nasty Plot, Shadow Ball, Protect, Make It Rain
+- Excadrill (fainted): @ Focus Sash · Protect, Iron Head
+
+### 9680. Loss in 7 turns (2026-12-23)
 
 Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
 
@@ -95739,7 +95770,7 @@ Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
 - Basculegion (fainted): @ Sitrus Berry · Wave Crash, Protect, Aqua Jet
 - Sneasler: Fake Out, Dire Claw, Close Combat
 
-### 9679. Win in 5 turns (2026-12-23)
+### 9681. Win in 5 turns (2026-12-23)
 
 Team preview: Raichu, Staraptor, Farigiraf, Kingambit, Sylveon, Arcanine-Hisui
 
@@ -95747,6 +95778,104 @@ Team preview: Raichu, Staraptor, Farigiraf, Kingambit, Sylveon, Arcanine-Hisui
 - Arcanine-Hisui (fainted): @ Focus Sash · Flare Blitz
 - Sylveon (fainted)
 - Kingambit (fainted): Sucker Punch
+
+### 9682. Loss in 8 turns (2026-12-23)
+
+Team preview: Tatsugiri, Dondozo, Golisopod, Heatran, Cobalion, Sneasler
+
+- Sneasler (fainted): @ White Herb · Close Combat
+- Golisopod: Sucker Punch, Leech Life
+- Dondozo (fainted): Wave Crash
+- Tatsugiri: @ Tatsugirinite · Special Order · → Tatsugiri-Curly-Mega · Hydro Pump, Protect
+
+### 9683. Loss in 7 turns (2026-12-23)
+
+Team preview: Basculegion, Dragonite, Froslass, Garchomp, Kingambit, Sneasler
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+- Sneasler (fainted): @ White Herb · Fake Out, Close Combat, Dire Claw
+- Garchomp (fainted): Stomping Tantrum
+- Kingambit: Sucker Punch, Kowtow Cleave
+
+### 9684. Loss in 11 turns (2026-12-23)
+
+Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
+
+- Sneasler (fainted): @ Focus Sash · Protect, Poison Jab, Fake Out
+- Salamence: @ Salamencite · Intimidate · → Salamence-Mega · Hyper Voice, Protect, Tailwind, Draco Meteor
+- Rillaboom (fainted): Wood Hammer, Grassy Glide
+- Kingambit (fainted): @ Chople Berry · Protect, Low Kick
+
+### 9685. Loss in 9 turns (2026-12-23)
+
+Team preview: Raichu, Staraptor, Farigiraf, Kingambit, Sylveon, Arcanine-Hisui
+
+- Staraptor (fainted): @ Staraptite · Intimidate · → Staraptor-Mega · Protect, Close Combat, Brave Bird
+- Arcanine-Hisui (fainted): Protect, Head Smash, Extreme Speed, Flare Blitz
+- Sylveon: Detect, Hyper Voice, Quick Attack
+- Kingambit: Defiant · Sucker Punch, Protect, Kowtow Cleave
+
+### 9686. Win in 5 turns (2026-12-23)
+
+Team preview: Tyranitar, Excadrill, Milotic, Sinistcha, Staraptor, Gholdengo
+
+- Staraptor (fainted): Intimidate · Tailwind
+- Gholdengo (fainted): Make It Rain, Shadow Ball
+- Excadrill (fainted): High Horsepower, Protect
+- Milotic (fainted): @ Sitrus Berry · Scald
+
+### 9687. Win in 11 turns (2026-12-23)
+
+Team preview: Tatsugiri, Dondozo, Golisopod, Heatran, Cobalion, Sneasler
+
+- Dondozo (fainted): Earthquake, Order Up
+- Golisopod (fainted): Protect, Sucker Punch
+- Tatsugiri (fainted): @ Tatsugirinite · Special Order · → Tatsugiri-Curly-Mega · Protect, Dragon Pulse
+- Cobalion (fainted): Close Combat, Iron Head
+
+### 9688. Loss in 7 turns (2026-12-23)
+
+Team preview: Froslass, Sneasler, Rillaboom, Kingambit, Latios, Heatran
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Blizzard
+- Kingambit: Defiant · Swords Dance, Protect, Sucker Punch
+- Sneasler: @ Grassy Seed · Dire Claw, Close Combat
+
+### 9689. Loss in 11 turns (2026-12-23)
+
+Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchomp
+
+- Golisopod: @ Golisopite · → Golisopod-Mega · Iron Head, Protect, Leech Life, Sucker Punch
+- Charizard (fainted): Protect, Heat Wave
+- Pelipper: Weather Ball
+- Basculegion-F (fainted): Muddy Water, Protect
+
+### 9690. Win in 5 turns (2026-12-23)
+
+Team preview: Salamence, Incineroar, Rillaboom, Basculegion, Sneasler, Floette-Eternal
+
+- Sneasler (fainted): Dire Claw
+- Floette-Eternal (fainted): @ Floettite · Fairy Aura · → Floette-Mega · Protect, Dazzling Gleam
+- Incineroar (fainted): @ Sitrus Berry · Intimidate · Flare Blitz
+- Basculegion (fainted): Last Respects
+
+### 9691. Win in 7 turns (2026-12-23)
+
+Team preview: Froslass, Sneasler, Rillaboom, Kingambit, Latios, Heatran
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+- Sneasler (fainted): Dire Claw
+- Rillaboom (fainted): Fake Out, High Horsepower
+- Kingambit (fainted): Swords Dance, Protect, Sucker Punch
+
+### 9692. Loss in 8 turns (2026-12-23)
+
+Team preview: Armarouge, Staraptor, Indeedee-F, Kingambit, Raichu, Sneasler
+
+- Armarouge: Expanding Force, Protect, Armor Cannon
+- Indeedee-F (fainted): Follow Me, Psyshock
+- Kingambit: Kowtow Cleave
+- Sneasler
 
 ## Stockvish Bot: Stockvish Dragonite v1.5 (the best six)'s picks
 
@@ -95762,7 +95891,7 @@ One team and play style at a time, 250 games each, then the next pick. Stockvish
 
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
-| 1 | Team A (run5 built-02) | greedy | 12-8 | the pair v1.5 took past 2000 on this account |
+| 1 | Team A (run5 built-02) | greedy | 13-9 | the pair v1.5 took past 2000 on this account |
 
 ## StockvishTyranitar: Stockvish Tyranitar v1.2's picks
 
@@ -95774,100 +95903,100 @@ One team and play style at a time, 250 games each, then the next pick.
 
 ## Best team and play style: Stockvish Dragonite v1.5
 
-All 15 teams in all 6 play styles, shuffled together: 214 games so far, round 1 of 4, to 30 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
+All 15 teams in all 6 play styles, shuffled together: 225 games so far, round 1 of 4, to 30 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
 
 | # | Team | Style | Rating | Record | Still in |
 |---|---|---|---|---|---|
-| 1 | Recommended S (ladder Snow) | lookahead | 1780 ±60 | 1-0 | yes |
-| 2 | Recommended S (ladder Snow) | aggressive | 1776 ±57 | 7-1 | yes |
-| 3 | Recommended S (ladder Snow) | greedy | 1776 ±60 | 1-0 | yes |
-| 4 | Recommended S (ladder Snow) | minimax | 1771 ±58 | 3-2 | yes |
-| 5 | Recommended S (ladder Snow) | erratic | 1768 ±57 | 2-4 | yes |
-| 6 | Recommended S (ladder Snow) | cautious | 1763 ±49 | 13-12 | yes |
-| 7 | Mega Floette Goodstuff (Kingambit) | lookahead | 1754 ±71 | 1-0 | yes |
-| 8 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1754 ±66 | 2-0 | yes |
-| 9 | Team A-Volcarona (run6 built-04) | greedy | 1753 ±73 | 2-0 | yes |
-| 10 | Team A-Volcarona (run6 built-04) | lookahead | 1751 ±75 | 0-0 | yes |
-| 11 | Mega Floette Goodstuff (Kingambit) | erratic | 1751 ±70 | 1-1 | yes |
-| 12 | Mega Floette Goodstuff (Kingambit) | greedy | 1751 ±71 | 0-0 | yes |
-| 13 | Mega Floette Goodstuff (Kingambit) | aggressive | 1750 ±71 | 1-0 | yes |
-| 14 | Team A-Volcarona (run6 built-04) | erratic | 1750 ±74 | 0-0 | yes |
-| 15 | Mega Floette Goodstuff (Kingambit) | minimax | 1749 ±69 | 2-1 | yes |
-| 16 | Team B (run3 built-02) | lookahead | 1749 ±75 | 0-0 | yes |
-| 17 | Team B (run3 built-02) | erratic | 1748 ±74 | 0-0 | yes |
-| 18 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1748 ±65 | 2-2 | yes |
-| 19 | Team B (run3 built-02) | greedy | 1747 ±71 | 2-2 | yes |
-| 20 | Team B (run3 built-02) | minimax | 1747 ±74 | 1-0 | yes |
-| 21 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1747 ±67 | 1-1 | yes |
-| 22 | Team A-Volcarona (run6 built-04) | minimax | 1746 ±74 | 1-0 | yes |
-| 23 | Team A-Volcarona (run6 built-04) | aggressive | 1746 ±73 | 1-1 | yes |
-| 24 | Team A (run5 built-02) | erratic | 1744 ±64 | 2-0 | yes |
-| 25 | Team B (run3 built-02) | aggressive | 1744 ±74 | 0-0 | yes |
-| 26 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1743 ±67 | 1-1 | yes |
-| 27 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | minimax | 1742 ±68 | 0-0 | yes |
-| 28 | Team A (run5 built-02) | lookahead | 1741 ±66 | 0-0 | yes |
-| 29 | Team A (run5 built-02) | aggressive | 1741 ±65 | 2-0 | yes |
-| 30 | Mega Tyranitar Sand | lookahead | 1739 ±73 | 1-0 | yes |
-| 31 | Team A (run5 built-02) | greedy | 1739 ±62 | 3-3 | yes |
-| 32 | Mega Tyranitar Sand | erratic | 1737 ±73 | 0-0 | yes |
-| 33 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1735 ±73 | 1-0 | yes |
-| 34 | Team A (run5 built-02) | minimax | 1735 ±66 | 0-0 | yes |
-| 35 | Mega Tyranitar Sand | greedy | 1734 ±70 | 2-2 | yes |
-| 36 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1734 ±72 | 2-0 | yes |
-| 37 | Mega Floette Goodstuff (Kingambit) | cautious | 1734 ±69 | 1-1 | yes |
-| 38 | Mega Tyranitar Sand | aggressive | 1732 ±73 | 0-0 | yes |
-| 39 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1732 ±65 | 2-0 | yes |
-| 40 | Mega Tyranitar Sand | minimax | 1732 ±73 | 0-0 | yes |
-| 41 | Team A-Volcarona (run6 built-04) | cautious | 1731 ±73 | 0-0 | yes |
-| 42 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1730 ±79 | 0-0 | yes |
-| 43 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1729 ±78 | 0-0 | yes |
-| 44 | Team B (run3 built-02) | cautious | 1729 ±73 | 0-0 | yes |
-| 45 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | greedy | 1727 ±78 | 0-0 | yes |
-| 46 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1727 ±64 | 2-1 | yes |
-| 47 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1726 ±63 | 4-3 | yes |
-| 48 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1726 ±63 | 3-2 | yes |
-| 49 | Mega Salamence + Kingambit + Arcanine-Hisui | greedy | 1726 ±65 | 1-1 | yes |
-| 50 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1726 ±72 | 0-1 | yes |
-| 51 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1725 ±62 | 3-5 | yes |
-| 52 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1725 ±74 | 0-0 | yes |
-| 53 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1725 ±78 | 0-0 | yes |
-| 54 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1724 ±78 | 0-0 | yes |
-| 55 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1724 ±73 | 0-0 | yes |
-| 56 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1723 ±73 | 1-0 | yes |
-| 57 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1723 ±73 | 0-1 | yes |
-| 58 | Mega Raichu-Y + Mega Salamence Offense | minimax | 1723 ±73 | 0-1 | yes |
-| 59 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1723 ±73 | 0-0 | yes |
-| 60 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1721 ±72 | 1-0 | yes |
-| 61 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1720 ±70 | 3-2 | yes |
-| 62 | Mega Tyranitar Sand | cautious | 1719 ±71 | 1-1 | yes |
-| 63 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1717 ±66 | 2-2 | yes |
-| 64 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1716 ±71 | 1-1 | yes |
-| 65 | Mega Gardevoir + Indeedee Trick Room | erratic | 1716 ±66 | 2-1 | yes |
-| 66 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1716 ±73 | 0-1 | yes |
-| 67 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1715 ±73 | 0-0 | yes |
-| 68 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1715 ±73 | 0-0 | yes |
-| 69 | Mega Gardevoir + Indeedee Trick Room | minimax | 1714 ±67 | 1-0 | yes |
-| 70 | Team A (run5 built-02) | cautious | 1713 ±58 | 7-6 | yes |
-| 71 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1711 ±72 | 0-0 | yes |
-| 72 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1710 ±65 | 0-0 | yes |
-| 73 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1710 ±77 | 0-0 | yes |
-| 74 | Mega Gardevoir + Indeedee Trick Room | greedy | 1709 ±65 | 1-4 | yes |
-| 75 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1707 ±71 | 1-0 | yes |
-| 76 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1707 ±66 | 1-2 | yes |
-| 77 | Mega Froslass + Regieleki Aurora Veil | erratic | 1703 ±62 | 4-2 | yes |
-| 78 | Mega Froslass + Regieleki Aurora Veil | greedy | 1698 ±65 | 0-0 | yes |
-| 79 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1698 ±65 | 0-1 | yes |
-| 80 | Mega Gardevoir + Indeedee Trick Room | cautious | 1696 ±67 | 0-0 | yes |
-| 81 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1695 ±70 | 1-2 | yes |
-| 82 | Mega Froslass + Regieleki Aurora Veil | minimax | 1693 ±61 | 3-5 | yes |
-| 83 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1689 ±62 | 2-4 | yes |
-| 84 | Mega Froslass + Regieleki Aurora Veil | cautious | 1679 ±63 | 1-1 | yes |
-| 85 | Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | 1648 ±64 | 2-0 | yes |
-| 86 | Mega Gengar + Incineroar Perish Trap (Taoka) | lookahead | 1645 ±64 | 2-1 | yes |
-| 87 | Mega Gengar + Incineroar Perish Trap (Taoka) | aggressive | 1639 ±65 | 0-0 | yes |
-| 88 | Mega Gengar + Incineroar Perish Trap (Taoka) | minimax | 1633 ±62 | 1-4 | yes |
-| 89 | Mega Gengar + Incineroar Perish Trap (Taoka) | erratic | 1632 ±60 | 2-7 | yes |
-| 90 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1613 ±62 | 0-4 | yes |
+| 1 | Recommended S (ladder Snow) | lookahead | 1768 ±60 | 1-0 | yes |
+| 2 | Recommended S (ladder Snow) | greedy | 1768 ±59 | 1-0 | yes |
+| 3 | Recommended S (ladder Snow) | aggressive | 1768 ±57 | 7-1 | yes |
+| 4 | Recommended S (ladder Snow) | minimax | 1766 ±58 | 3-2 | yes |
+| 5 | Recommended S (ladder Snow) | erratic | 1764 ±57 | 2-4 | yes |
+| 6 | Recommended S (ladder Snow) | cautious | 1759 ±49 | 13-12 | yes |
+| 7 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1748 ±66 | 2-0 | yes |
+| 8 | Mega Floette Goodstuff (Kingambit) | erratic | 1743 ±68 | 2-1 | yes |
+| 9 | Team B (run3 built-02) | erratic | 1739 ±74 | 0-0 | yes |
+| 10 | Mega Floette Goodstuff (Kingambit) | minimax | 1738 ±68 | 2-1 | yes |
+| 11 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1738 ±65 | 2-2 | yes |
+| 12 | Team B (run3 built-02) | minimax | 1737 ±74 | 1-0 | yes |
+| 13 | Mega Floette Goodstuff (Kingambit) | greedy | 1737 ±69 | 0-0 | yes |
+| 14 | Mega Floette Goodstuff (Kingambit) | aggressive | 1736 ±69 | 1-0 | yes |
+| 15 | Mega Floette Goodstuff (Kingambit) | lookahead | 1735 ±68 | 2-1 | yes |
+| 16 | Team B (run3 built-02) | greedy | 1735 ±71 | 2-2 | yes |
+| 17 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | minimax | 1735 ±68 | 0-0 | yes |
+| 18 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1733 ±67 | 1-1 | yes |
+| 19 | Team B (run3 built-02) | lookahead | 1733 ±74 | 0-0 | yes |
+| 20 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1732 ±66 | 1-1 | yes |
+| 21 | Team A-Volcarona (run6 built-04) | erratic | 1731 ±73 | 0-0 | yes |
+| 22 | Team B (run3 built-02) | aggressive | 1731 ±74 | 0-0 | yes |
+| 23 | Team A (run5 built-02) | erratic | 1731 ±64 | 2-0 | yes |
+| 24 | Team A-Volcarona (run6 built-04) | greedy | 1730 ±71 | 2-0 | yes |
+| 25 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1727 ±65 | 2-0 | yes |
+| 26 | Team A-Volcarona (run6 built-04) | minimax | 1726 ±73 | 1-0 | yes |
+| 27 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1726 ±72 | 2-0 | yes |
+| 28 | Mega Floette Goodstuff (Kingambit) | cautious | 1725 ±68 | 1-1 | yes |
+| 29 | Mega Tyranitar Sand | erratic | 1724 ±72 | 0-0 | yes |
+| 30 | Team A (run5 built-02) | aggressive | 1723 ±64 | 2-0 | yes |
+| 31 | Team A-Volcarona (run6 built-04) | aggressive | 1722 ±72 | 1-1 | yes |
+| 32 | Team A-Volcarona (run6 built-04) | lookahead | 1722 ±73 | 0-1 | yes |
+| 33 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1720 ±63 | 4-3 | yes |
+| 34 | Team B (run3 built-02) | cautious | 1720 ±73 | 0-0 | yes |
+| 35 | Team A (run5 built-02) | minimax | 1720 ±65 | 0-0 | yes |
+| 36 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1720 ±63 | 3-2 | yes |
+| 37 | Team A (run5 built-02) | lookahead | 1720 ±66 | 0-0 | yes |
+| 38 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1719 ±73 | 1-0 | yes |
+| 39 | Mega Tyranitar Sand | lookahead | 1719 ±71 | 1-0 | yes |
+| 40 | Team A (run5 built-02) | greedy | 1719 ±61 | 3-4 | yes |
+| 41 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1719 ±78 | 0-0 | yes |
+| 42 | Mega Tyranitar Sand | minimax | 1718 ±72 | 0-0 | yes |
+| 43 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1717 ±64 | 2-1 | yes |
+| 44 | Mega Tyranitar Sand | greedy | 1717 ±68 | 3-3 | yes |
+| 45 | Mega Salamence + Kingambit + Arcanine-Hisui | greedy | 1717 ±65 | 1-1 | yes |
+| 46 | Mega Tyranitar Sand | aggressive | 1716 ±72 | 0-0 | yes |
+| 47 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1714 ±72 | 0-1 | yes |
+| 48 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | greedy | 1713 ±78 | 0-0 | yes |
+| 49 | Mega Raichu-Y + Mega Salamence Offense | minimax | 1713 ±73 | 0-1 | yes |
+| 50 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1713 ±62 | 3-5 | yes |
+| 51 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1713 ±78 | 0-0 | yes |
+| 52 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1712 ±78 | 0-0 | yes |
+| 53 | Team A-Volcarona (run6 built-04) | cautious | 1712 ±72 | 0-0 | yes |
+| 54 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1710 ±72 | 0-1 | yes |
+| 55 | Mega Gardevoir + Indeedee Trick Room | erratic | 1710 ±66 | 2-1 | yes |
+| 56 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1710 ±78 | 0-0 | yes |
+| 57 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1709 ±72 | 0-0 | yes |
+| 58 | Mega Gardevoir + Indeedee Trick Room | minimax | 1707 ±67 | 1-0 | yes |
+| 59 | Mega Tyranitar Sand | cautious | 1707 ±70 | 1-1 | yes |
+| 60 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1705 ±65 | 0-0 | yes |
+| 61 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1704 ±65 | 2-2 | yes |
+| 62 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1704 ±72 | 0-0 | yes |
+| 63 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1703 ±72 | 0-0 | yes |
+| 64 | Team A (run5 built-02) | cautious | 1701 ±58 | 7-6 | yes |
+| 65 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1701 ±72 | 0-1 | yes |
+| 66 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1701 ±69 | 3-2 | yes |
+| 67 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1700 ±72 | 0-1 | yes |
+| 68 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1700 ±77 | 0-0 | yes |
+| 69 | Mega Gardevoir + Indeedee Trick Room | greedy | 1700 ±64 | 1-4 | yes |
+| 70 | Mega Froslass + Regieleki Aurora Veil | erratic | 1698 ±62 | 4-2 | yes |
+| 71 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1698 ±70 | 1-0 | yes |
+| 72 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1697 ±66 | 1-2 | yes |
+| 73 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1693 ±70 | 1-0 | yes |
+| 74 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1693 ±71 | 1-0 | yes |
+| 75 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1690 ±71 | 0-0 | yes |
+| 76 | Mega Gardevoir + Indeedee Trick Room | cautious | 1690 ±67 | 0-0 | yes |
+| 77 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1689 ±69 | 1-1 | yes |
+| 78 | Mega Froslass + Regieleki Aurora Veil | greedy | 1688 ±65 | 0-0 | yes |
+| 79 | Mega Froslass + Regieleki Aurora Veil | minimax | 1686 ±61 | 3-5 | yes |
+| 80 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1685 ±65 | 0-1 | yes |
+| 81 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1683 ±69 | 1-2 | yes |
+| 82 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1679 ±61 | 2-4 | yes |
+| 83 | Mega Froslass + Regieleki Aurora Veil | cautious | 1673 ±63 | 1-1 | yes |
+| 84 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1673 ±68 | 1-2 | yes |
+| 85 | Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | 1638 ±63 | 2-0 | yes |
+| 86 | Mega Gengar + Incineroar Perish Trap (Taoka) | lookahead | 1632 ±63 | 2-1 | yes |
+| 87 | Mega Gengar + Incineroar Perish Trap (Taoka) | aggressive | 1629 ±65 | 0-0 | yes |
+| 88 | Mega Gengar + Incineroar Perish Trap (Taoka) | erratic | 1627 ±60 | 2-7 | yes |
+| 89 | Mega Gengar + Incineroar Perish Trap (Taoka) | minimax | 1626 ±62 | 1-4 | yes |
+| 90 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1607 ±62 | 0-4 | yes |
 
 ## Tyranitar v1.2 against Dragonite v1.5, on the ladder
 
@@ -95957,20 +96086,20 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | Mega Floette Goodstuff | v1.3 | 102-98 | 97-103 | 104-96 | 109-91 | 98-102 | 102-98 | 612-588 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | v1.3 | 113-87 | 103-97 | 100-100 | 115-85 | 115-85 | 106-94 | 652-548 |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | **v1.4** | 57-42 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 57-43 |
-| Mega Floette + Mega Garchomp-Z (Dragapult) | **v1.5** | 126-81 | 1-0 | 0-0 | 0-0 | 1-2 | 1-0 | 146-102 |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | **v1.5** | 126-81 | 1-0 | 0-0 | 1-2 | 1-2 | 1-0 | 147-104 |
 | Recommended S (ladder Snow) | v1.3 | 104-96 | 93-102 (unviable) | 106-94 | 106-94 | 101-99 | 104-96 | 614-581 |
 | Recommended S (ladder Snow) | **v1.4** | 68-33 | 0-0 | 56-44 | 0-0 | 59-37 | 59-41 | 244-155 |
 | Recommended S (ladder Snow) | **v1.5** | 132-77 | 1-0 | 3-2 | 7-1 | 138-83 | 122-81 | 431-254 |
 | The Martyrs | v1.3 | 40-53 (unviable) | 48-52 | 50-50 | 57-43 | 49-51 | 50-50 | 294-299 |
 | Team A (run5 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team A (run5 built-02) | **v1.4** | 59-41 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 60-41 |
-| Team A (run5 built-02) | **v1.5** | 152-53 | 0-0 | 0-0 | 2-0 | 7-6 | 2-0 | 318-108 |
+| Team A (run5 built-02) | **v1.5** | 152-54 | 0-0 | 0-0 | 2-0 | 7-6 | 2-0 | 318-109 |
 | Team B (run3 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team B (run3 built-02) | **v1.4** | 46-54 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 47-55 |
 | Team B (run3 built-02) | **v1.5** | 2-2 | 0-0 | 1-0 | 0-0 | 0-0 | 0-0 | 3-2 |
 | Team A-Volcarona (run6 built-04) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team A-Volcarona (run6 built-04) | **v1.4** | 52-48 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 52-48 |
-| Team A-Volcarona (run6 built-04) | **v1.5** | 2-0 | 0-0 | 1-0 | 1-1 | 0-0 | 0-0 | 4-1 |
+| Team A-Volcarona (run6 built-04) | **v1.5** | 2-0 | 0-1 | 1-0 | 1-1 | 0-0 | 0-0 | 4-2 |
 | Mega Froslass + Regieleki Aurora Veil | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Mega Froslass + Regieleki Aurora Veil | **v1.4** | 44-53 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 44-54 |
 | Mega Froslass + Regieleki Aurora Veil | **v1.5** | 0-0 | 0-1 | 3-5 | 2-4 | 1-1 | 4-2 | 10-13 |
@@ -95988,12 +96117,12 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | Mega Salamence + Kingambit + Arcanine-Hisui | **v1.5** | 1-1 | 3-5 | 3-2 | 2-1 | 0-0 | 2-0 | 11-9 |
 | Mega Tyranitar Sand | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Mega Tyranitar Sand | **v1.4** | 55-45 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 56-45 |
-| Mega Tyranitar Sand | **v1.5** | 5-7 | 1-0 | 0-0 | 0-0 | 1-1 | 0-0 | 7-8 |
+| Mega Tyranitar Sand | **v1.5** | 6-8 | 1-0 | 0-0 | 0-0 | 1-1 | 0-0 | 8-9 |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | **v1.4** | 47-47 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 49-47 |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | **v1.5** | 2-0 | 2-1 | 1-4 | 0-0 | 0-4 | 2-7 | 7-16 |
 | **All** | **v1.4** | 739-650 | 0-0 | 56-44 | 0-0 | 59-37 | 59-41 | **922-778** |
-| **All** | **v1.5** | 557-336 | 13-10 | 15-16 | 20-13 | 154-101 | 140-93 | **1100-648** |
+| **All** | **v1.5** | 558-338 | 14-13 | 15-16 | 21-15 | 154-101 | 141-93 | **1104-655** |
 | **All** | v1.3 | 359-334 | 341-354 | 360-340 | 387-313 | 363-337 | 362-338 | **2172-2016** |
 
 ## Pilot campaign
@@ -96023,21 +96152,21 @@ The engine's games with each team (the pilot campaign has its own table above).
 | Team | Record | Win rate |
 |---|---|---|
 | Recommended S (ladder Snow) | 1703-1304 | 57% |
-| Mega Floette + Mega Garchomp-Z (Dragapult) | 875-709 | 55% |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | 876-711 | 55% |
 | Mega Floette Goodstuff | 639-600 | 52% |
-| Team A (run5 built-02) | 443-183 | 71% |
+| Team A (run5 built-02) | 444-185 | 71% |
 | The Martyrs | 294-299 | 50% |
 | Mega Gardevoir + Indeedee Trick Room | 206-163 | 56% |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | 178-188 | 49% |
-| Mega Tyranitar Sand | 90-68 | 57% |
+| Mega Tyranitar Sand | 91-69 | 57% |
 | Mega Salamence + Kingambit + Arcanine-Hisui | 76-81 | 48% |
 | Mega Froslass + Regieleki Aurora Veil | 74-83 | 47% |
-| Team A-Volcarona (run6 built-04) | 85-69 | 55% |
+| Team A-Volcarona (run6 built-04) | 85-70 | 55% |
 | Mega Raichu-Y + Mega Salamence Offense | 78-71 | 52% |
 | Team B (run3 built-02) | 72-76 | 49% |
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 78-62 | 56% |
-| Mega Floette Goodstuff (Kingambit) | 54-55 | 50% |
-| Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | 61-46 | 57% |
+| Mega Floette Goodstuff (Kingambit) | 56-56 | 50% |
+| Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | 61-47 | 56% |
 | Charizard-Y + Kingambit Psychic Terrain Tailwind | 12-5 | 71% |
 | Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads | 6-3 | 67% |
 | Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads | 4-4 | 50% |

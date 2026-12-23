@@ -1,0 +1,149 @@
+|t:|1798026179
+|gametype|doubles
+|player|p1|Opponent|266|1663
+|player|p2|Stockvishy|266|1707
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798026242
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798026271
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|76/177
+|-damage|p2b: Excadrill|71/187
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Excadrill|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|41/100
+|move|p2a: Tyranitar|Rock Slide|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|3/100
+|-damage|p1b: Whimsicott|51/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|45/100|[from] Sandstorm
+|-damage|p1a: Regidrago|0 fnt|[from] Sandstorm
+|faint|p1a: Regidrago
+|upkeep
+|
+|t:|1798026300
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798026330
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|155/207
+|move|p1a: Charizard|Weather Ball|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|51/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026332
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798026362
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Whimsicott|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|57/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|179/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798026386
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|76/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1b: Whimsicott|Encore|p2a: Tyranitar
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2a: Tyranitar
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|87/177|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798026387
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|5
+|
+|t:|1798026417
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Basculegion|75/100
+|-damage|p1b: Charizard|7/100
+|move|p1b: Charizard|Scorching Sands|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|5/177
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-enditem|p1a: Basculegion|Choice Band|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Tyranitar|16/177|[from] Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
