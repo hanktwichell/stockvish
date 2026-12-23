@@ -13,6 +13,7 @@
 //      base(a)  = decayed average of past shares (half-life `halfLife` events)
 //      fit(a)   = decayed mean win rate of a's players, shrunk toward 50% by `shrink` pseudo-teams
 //      trend(a) = share at the last event minus base(a)
+//      (alpha is fitted too: added per archetype, a fixed one swallows the forecast as archetypes pile up)
 //      pred(a) ∝ (base(a) + alpha) · exp(eta · (fit(a) − mean fit) + mu · trend(a) / (base(a) + alpha))
 //    plus a bucket for archetypes not seen yet, of size `newMass`.
 //    Optional: `sim` adds the simulated win rate of each archetype against the predicted field
@@ -172,18 +173,26 @@ export function backtest(stats, arch, p, { warmup = 1, simMatrix = null } = {}) 
 }
 
 export const GRID = {
-	halfLife: [0.5, 1, 2, 4],
+	halfLife: [0.5, 1, 2, 4, 8, 16],
+	alpha: [0.0001, 0.0003, 0.001, 0.002],
+	newMass: [0.02, 0.05, 0.1, 0.2, 0.3],
 	eta: [0, 2, 4, 8, 12],
 	mu: [0, 0.5, 1],
-	newMass: [0.05, 0.1, 0.2, 0.3],
 };
 
+// Coordinate search: memory, smoothing and new-archetype mass together, then the two trend terms, until nothing
+// improves. `alpha` is added to every archetype, so its best value falls as archetypes pile up.
 export function fit(stats, arch, opts = {}) {
-	let best = null;
-	for (const halfLife of GRID.halfLife) for (const eta of GRID.eta) for (const mu of GRID.mu) for (const newMass of GRID.newMass) {
-		const p = { halfLife, eta, mu, newMass };
-		const r = backtest(stats, arch, p, opts);
-		if (!best || r.model > best.r.model) best = { p, r };
+	const tried = new Map();
+	const test = p => { const k = JSON.stringify(p); if (!tried.has(k)) tried.set(k, { p, r: backtest(stats, arch, p, opts) }); return tried.get(k); };
+	let best = test({ halfLife: 2, alpha: 0.002, newMass: 0.05, eta: 0, mu: 0 });
+	const better = p => { const t = test(p); if (t.r.model > best.r.model + 1e-9) best = t; };
+	for (let k = 0, before = null; k < 4 && before !== best; k++) {
+		before = best;
+		const { eta, mu } = best.p;
+		for (const halfLife of GRID.halfLife) for (const alpha of GRID.alpha) for (const newMass of GRID.newMass) better({ halfLife, alpha, newMass, eta, mu });
+		const { halfLife, alpha, newMass } = best.p;
+		for (const e of GRID.eta) for (const m of GRID.mu) better({ halfLife, alpha, newMass, eta: e, mu: m });
 	}
 	return best;
 }

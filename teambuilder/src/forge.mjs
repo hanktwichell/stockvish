@@ -154,6 +154,14 @@ function withSpread(usage, species, x, own = null) {
 	return key ? Object.assign(set, parseSpread(key)) : null;
 }
 
+// A published team (meta/events-sets) with stat points, or null if usage has no spread for a set. Some lists show the
+// Mega's ability; those sets get the species' most used one.
+export function listedTeam(usage, sets) {
+	const ability = s => { const ok = Object.values(Dex.species(s.species).abilities); return ok.includes(s.ability) ? s.ability : (usage[s.species]?.abilities ?? []).map(([a]) => Dex.ability(a)?.name).find(a => ok.includes(a)) ?? ok[0]; };
+	const team = sets.map(s => withSpread(usage, s.species, { ...s, ability: ability(s) }));
+	return team.every(Boolean) ? team : null;
+}
+
 // Whole-set changes: each member's `n` most used published sets that differ from its own. A set change replaces moves,
 // item and ability together, which single changes can only reach one step at a time.
 function setChanges(team, usage, listSets, n) {
