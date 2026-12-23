@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T00:45:13.489Z",
+ "updated": "2026-12-23T00:46:17.127Z",
  "versions": [
   {
    "version": "1.0",
@@ -328,6 +328,44 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733110386",
+   "date": "2026-12-23T00:44:43.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.3.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1814,
+   "ratingAfter": 1789,
+   "oppRating": 1756,
+   "ourBrought": [
+    "Glimmora",
+    "Ceruledge",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Kingambit",
+    "Froslass",
+    "Sneasler",
+    "Incineroar",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733110386",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733110386.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733110386.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733110017",
    "date": "2026-12-23T00:43:41.000Z",
