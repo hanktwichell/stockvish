@@ -1,0 +1,143 @@
+|t:|1798058306
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1758
+|player|p2|Opponent|1|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798058314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798058317
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Milotic|p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|19/100
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|44/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798058321
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798058322
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|3
+|
+|t:|1798058325
+|move|p2a: Raichu|Fake Out|p1b: Ninetales
+|-damage|p1b: Ninetales|139/150
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|40/100
+|move|p2b: Staraptor|Close Combat|p1b: Ninetales
+|-damage|p1b: Ninetales|58/150
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|cant|p1b: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798058328
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Ninetales
+|-crit|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798058328
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798058330
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798058332
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Staraptor
+|
+|win|Opponent
