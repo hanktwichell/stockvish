@@ -98144,96 +98144,96 @@ All 15 teams in all 6 play styles, shuffled together: 357 games so far, round 1 
 
 | # | Team | Style | Rating | Record | Still in |
 |---|---|---|---|---|---|
-| 1 | Recommended S (ladder Snow) | lookahead | 1807 ±54 | 4-2 | yes |
-| 2 | Team B (run3 built-02) | lookahead | 1795 ±64 | 0-0 | yes |
-| 3 | Recommended S (ladder Snow) | greedy | 1791 ±55 | 3-1 | yes |
-| 4 | Recommended S (ladder Snow) | cautious | 1784 ±47 | 13-12 | yes |
-| 5 | Recommended S (ladder Snow) | minimax | 1782 ±54 | 5-2 | yes |
-| 6 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1781 ±59 | 5-2 | yes |
-| 7 | Team B (run3 built-02) | greedy | 1779 ±61 | 2-2 | yes |
-| 8 | Team A-Volcarona (run6 built-04) | lookahead | 1778 ±64 | 4-1 | yes |
-| 9 | Team B (run3 built-02) | cautious | 1777 ±60 | 5-1 | yes |
-| 10 | Recommended S (ladder Snow) | aggressive | 1777 ±52 | 8-2 | yes |
-| 11 | Mega Floette Goodstuff (Kingambit) | lookahead | 1776 ±65 | 2-1 | yes |
-| 12 | Recommended S (ladder Snow) | erratic | 1775 ±54 | 3-4 | yes |
-| 13 | Team B (run3 built-02) | minimax | 1774 ±63 | 1-0 | yes |
-| 14 | Team A (run5 built-02) | lookahead | 1772 ±60 | 2-2 | yes |
-| 15 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1771 ±58 | 3-5 | yes |
-| 16 | Team B (run3 built-02) | aggressive | 1769 ±60 | 4-1 | yes |
-| 17 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1767 ±64 | 1-0 | yes |
-| 18 | Team B (run3 built-02) | erratic | 1766 ±60 | 4-4 | yes |
-| 19 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1765 ±65 | 1-1 | yes |
-| 20 | Team A-Volcarona (run6 built-04) | greedy | 1763 ±65 | 2-0 | yes |
-| 21 | Mega Salamence + Kingambit + Arcanine-Hisui | greedy | 1762 ±59 | 3-2 | yes |
-| 22 | Mega Floette Goodstuff (Kingambit) | greedy | 1761 ±66 | 0-0 | yes |
-| 23 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1760 ±60 | 2-0 | yes |
-| 24 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1758 ±76 | 0-0 | yes |
-| 25 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1758 ±61 | 3-1 | yes |
-| 26 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1757 ±60 | 3-1 | yes |
-| 27 | Team A (run5 built-02) | greedy | 1757 ±57 | 6-4 | yes |
-| 28 | Mega Floette Goodstuff (Kingambit) | cautious | 1756 ±64 | 1-1 | yes |
-| 29 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1755 ±59 | 3-2 | yes |
-| 30 | Mega Floette Goodstuff (Kingambit) | minimax | 1755 ±62 | 5-3 | yes |
-| 31 | Mega Gardevoir + Indeedee Trick Room | minimax | 1753 ±62 | 1-0 | yes |
-| 32 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1753 ±63 | 2-2 | yes |
-| 33 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1753 ±58 | 5-1 | yes |
-| 34 | Mega Floette Goodstuff (Kingambit) | erratic | 1753 ±65 | 2-1 | yes |
-| 35 | Team A-Volcarona (run6 built-04) | minimax | 1753 ±66 | 2-0 | yes |
-| 36 | Mega Gardevoir + Indeedee Trick Room | greedy | 1753 ±60 | 1-4 | yes |
-| 37 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1752 ±59 | 7-4 | yes |
-| 38 | Mega Gardevoir + Indeedee Trick Room | cautious | 1752 ±62 | 0-0 | yes |
-| 39 | Team A-Volcarona (run6 built-04) | cautious | 1751 ±64 | 1-2 | yes |
-| 40 | Team A (run5 built-02) | erratic | 1751 ±61 | 2-0 | yes |
-| 41 | Mega Gardevoir + Indeedee Trick Room | erratic | 1751 ±61 | 2-1 | yes |
-| 42 | Team A-Volcarona (run6 built-04) | erratic | 1751 ±67 | 0-0 | yes |
-| 43 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1748 ±63 | 3-1 | yes |
-| 44 | Mega Floette Goodstuff (Kingambit) | aggressive | 1747 ±65 | 1-0 | yes |
-| 45 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1747 ±65 | 1-1 | yes |
-| 46 | Team A (run5 built-02) | minimax | 1746 ±62 | 0-0 | yes |
-| 47 | Team A (run5 built-02) | aggressive | 1744 ±60 | 2-0 | yes |
-| 48 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | minimax | 1743 ±66 | 0-0 | yes |
-| 49 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1743 ±56 | 7-5 | yes |
-| 50 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | greedy | 1743 ±76 | 0-0 | yes |
-| 51 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1742 ±61 | 3-2 | yes |
-| 52 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1742 ±62 | 4-3 | yes |
-| 53 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1742 ±64 | 1-0 | yes |
-| 54 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1740 ±63 | 1-1 | yes |
-| 55 | Team A (run5 built-02) | cautious | 1739 ±56 | 7-6 | yes |
-| 56 | Team A-Volcarona (run6 built-04) | aggressive | 1737 ±63 | 1-3 | yes |
-| 57 | Mega Tyranitar Sand | lookahead | 1737 ±67 | 1-0 | yes |
-| 58 | Mega Froslass + Regieleki Aurora Veil | greedy | 1737 ±62 | 0-0 | yes |
-| 59 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1736 ±75 | 0-0 | yes |
-| 60 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1735 ±63 | 1-1 | yes |
-| 61 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1734 ±76 | 0-0 | yes |
-| 62 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1734 ±76 | 0-0 | yes |
-| 63 | Mega Froslass + Regieleki Aurora Veil | erratic | 1731 ±59 | 4-2 | yes |
-| 64 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1731 ±64 | 3-0 | yes |
-| 65 | Mega Froslass + Regieleki Aurora Veil | cautious | 1730 ±60 | 2-1 | yes |
-| 66 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1728 ±63 | 1-0 | yes |
-| 67 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1727 ±65 | 0-1 | yes |
-| 68 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1727 ±62 | 1-2 | yes |
-| 69 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1726 ±75 | 0-0 | yes |
-| 70 | Mega Froslass + Regieleki Aurora Veil | minimax | 1725 ±59 | 3-5 | yes |
-| 71 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1722 ±66 | 0-0 | yes |
-| 72 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1720 ±64 | 2-2 | yes |
-| 73 | Mega Tyranitar Sand | greedy | 1718 ±64 | 3-3 | yes |
-| 74 | Mega Tyranitar Sand | cautious | 1715 ±66 | 1-1 | yes |
-| 75 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1713 ±58 | 2-4 | yes |
-| 76 | Mega Tyranitar Sand | erratic | 1712 ±68 | 0-0 | yes |
-| 77 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1709 ±61 | 3-4 | yes |
-| 78 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1705 ±63 | 0-1 | yes |
-| 79 | Mega Tyranitar Sand | minimax | 1705 ±67 | 0-2 | yes |
-| 80 | Mega Tyranitar Sand | aggressive | 1703 ±66 | 1-1 | yes |
-| 81 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1701 ±63 | 0-0 | yes |
-| 82 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1701 ±61 | 2-2 | yes |
-| 83 | Mega Raichu-Y + Mega Salamence Offense | minimax | 1698 ±62 | 1-2 | yes |
-| 84 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1683 ±55 | 5-10 | yes |
-| 85 | Mega Gengar + Incineroar Perish Trap (Taoka) | lookahead | 1656 ±61 | 2-1 | yes |
-| 86 | Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | 1645 ±61 | 2-0 | yes |
-| 87 | Mega Gengar + Incineroar Perish Trap (Taoka) | minimax | 1626 ±59 | 1-4 | yes |
-| 88 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1622 ±58 | 1-6 | yes |
-| 89 | Mega Gengar + Incineroar Perish Trap (Taoka) | erratic | 1621 ±57 | 2-7 | yes |
-| 90 | Mega Gengar + Incineroar Perish Trap (Taoka) | aggressive | 1618 ±60 | 0-3 | yes |
+| 1 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1808 ±66 | 1-0 | yes |
+| 2 | Team B (run3 built-02) | lookahead | 1797 ±64 | 0-0 | yes |
+| 3 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | greedy | 1791 ±65 | 1-0 | yes |
+| 4 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1784 ±59 | 5-2 | yes |
+| 5 | Mega Floette Goodstuff (Kingambit) | lookahead | 1783 ±65 | 2-1 | yes |
+| 6 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1782 ±65 | 2-0 | yes |
+| 7 | Team B (run3 built-02) | greedy | 1782 ±61 | 2-2 | yes |
+| 8 | Recommended S (ladder Snow) | lookahead | 1781 ±57 | 3-2 | yes |
+| 9 | Team A-Volcarona (run6 built-04) | lookahead | 1781 ±64 | 4-1 | yes |
+| 10 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1781 ±66 | 0-0 | yes |
+| 11 | Team B (run3 built-02) | cautious | 1781 ±60 | 5-1 | yes |
+| 12 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1779 ±61 | 8-1 | yes |
+| 13 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1779 ±62 | 2-4 | yes |
+| 14 | Team B (run3 built-02) | minimax | 1777 ±63 | 1-0 | yes |
+| 15 | Team A (run5 built-02) | lookahead | 1774 ±60 | 2-2 | yes |
+| 16 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1774 ±58 | 3-5 | yes |
+| 17 | Team B (run3 built-02) | aggressive | 1771 ±60 | 4-1 | yes |
+| 18 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1770 ±64 | 1-0 | yes |
+| 19 | Recommended S (ladder Snow) | cautious | 1769 ±51 | 11-8 | yes |
+| 20 | Team B (run3 built-02) | erratic | 1769 ±59 | 4-4 | yes |
+| 21 | Mega Floette Goodstuff (Kingambit) | greedy | 1768 ±66 | 0-0 | yes |
+| 22 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1768 ±65 | 1-1 | yes |
+| 23 | Recommended S (ladder Snow) | greedy | 1766 ±58 | 2-1 | yes |
+| 24 | Team A-Volcarona (run6 built-04) | greedy | 1766 ±65 | 2-0 | yes |
+| 25 | Mega Salamence + Kingambit + Arcanine-Hisui | greedy | 1764 ±59 | 3-2 | yes |
+| 26 | Mega Floette Goodstuff (Kingambit) | cautious | 1764 ±64 | 1-1 | yes |
+| 27 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1764 ±60 | 2-0 | yes |
+| 28 | Mega Floette Goodstuff (Kingambit) | minimax | 1763 ±61 | 6-3 | yes |
+| 29 | Mega Floette Goodstuff (Kingambit) | erratic | 1760 ±64 | 2-1 | yes |
+| 30 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1760 ±60 | 3-1 | yes |
+| 31 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1760 ±60 | 3-1 | yes |
+| 32 | Team A (run5 built-02) | greedy | 1759 ±57 | 6-4 | yes |
+| 33 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1758 ±59 | 3-2 | yes |
+| 34 | Recommended S (ladder Snow) | minimax | 1756 ±58 | 2-2 | yes |
+| 35 | Mega Gardevoir + Indeedee Trick Room | minimax | 1756 ±62 | 1-0 | yes |
+| 36 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1756 ±63 | 2-2 | yes |
+| 37 | Mega Gardevoir + Indeedee Trick Room | cautious | 1756 ±62 | 0-0 | yes |
+| 38 | Team A-Volcarona (run6 built-04) | minimax | 1755 ±66 | 2-0 | yes |
+| 39 | Team A-Volcarona (run6 built-04) | cautious | 1755 ±64 | 1-2 | yes |
+| 40 | Mega Gardevoir + Indeedee Trick Room | greedy | 1755 ±59 | 1-4 | yes |
+| 41 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1755 ±58 | 5-1 | yes |
+| 42 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1754 ±58 | 7-4 | yes |
+| 43 | Mega Floette Goodstuff (Kingambit) | aggressive | 1754 ±64 | 1-0 | yes |
+| 44 | Team A-Volcarona (run6 built-04) | erratic | 1754 ±67 | 0-0 | yes |
+| 45 | Mega Gardevoir + Indeedee Trick Room | erratic | 1753 ±61 | 2-1 | yes |
+| 46 | Recommended S (ladder Snow) | erratic | 1753 ±56 | 3-4 | yes |
+| 47 | Team A (run5 built-02) | erratic | 1753 ±61 | 2-0 | yes |
+| 48 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1751 ±63 | 3-1 | yes |
+| 49 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1750 ±65 | 1-1 | yes |
+| 50 | Team A (run5 built-02) | minimax | 1748 ±62 | 0-0 | yes |
+| 51 | Recommended S (ladder Snow) | aggressive | 1746 ±58 | 0-1 | yes |
+| 52 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1746 ±61 | 3-2 | yes |
+| 53 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1746 ±61 | 4-3 | yes |
+| 54 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | minimax | 1746 ±66 | 0-0 | yes |
+| 55 | Team A (run5 built-02) | aggressive | 1745 ±60 | 2-0 | yes |
+| 56 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1745 ±64 | 1-0 | yes |
+| 57 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1744 ±56 | 7-5 | yes |
+| 58 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1742 ±63 | 1-1 | yes |
+| 59 | Team A (run5 built-02) | cautious | 1742 ±56 | 7-6 | yes |
+| 60 | Mega Tyranitar Sand | lookahead | 1740 ±67 | 1-0 | yes |
+| 61 | Team A-Volcarona (run6 built-04) | aggressive | 1739 ±63 | 1-3 | yes |
+| 62 | Mega Froslass + Regieleki Aurora Veil | greedy | 1739 ±62 | 0-0 | yes |
+| 63 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1737 ±63 | 1-1 | yes |
+| 64 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1734 ±64 | 3-0 | yes |
+| 65 | Mega Froslass + Regieleki Aurora Veil | erratic | 1734 ±59 | 4-2 | yes |
+| 66 | Mega Froslass + Regieleki Aurora Veil | cautious | 1733 ±60 | 2-1 | yes |
+| 67 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1730 ±63 | 1-0 | yes |
+| 68 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1730 ±65 | 0-1 | yes |
+| 69 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1729 ±62 | 1-2 | yes |
+| 70 | Mega Froslass + Regieleki Aurora Veil | minimax | 1727 ±59 | 3-5 | yes |
+| 71 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1726 ±66 | 0-0 | yes |
+| 72 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1723 ±64 | 2-2 | yes |
+| 73 | Mega Tyranitar Sand | greedy | 1721 ±64 | 3-3 | yes |
+| 74 | Mega Tyranitar Sand | cautious | 1719 ±66 | 1-1 | yes |
+| 75 | Mega Tyranitar Sand | erratic | 1715 ±68 | 0-0 | yes |
+| 76 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1715 ±58 | 2-4 | yes |
+| 77 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1711 ±61 | 3-4 | yes |
+| 78 | Mega Tyranitar Sand | minimax | 1708 ±67 | 0-2 | yes |
+| 79 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1708 ±63 | 0-1 | yes |
+| 80 | Mega Tyranitar Sand | aggressive | 1706 ±66 | 1-1 | yes |
+| 81 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1705 ±63 | 0-0 | yes |
+| 82 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1704 ±61 | 2-2 | yes |
+| 83 | Mega Raichu-Y + Mega Salamence Offense | minimax | 1700 ±62 | 1-2 | yes |
+| 84 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1685 ±55 | 5-10 | yes |
+| 85 | Mega Gengar + Incineroar Perish Trap (Taoka) | lookahead | 1658 ±60 | 2-1 | yes |
+| 86 | Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | 1647 ±61 | 2-0 | yes |
+| 87 | Mega Gengar + Incineroar Perish Trap (Taoka) | minimax | 1628 ±59 | 1-4 | yes |
+| 88 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1625 ±58 | 1-6 | yes |
+| 89 | Mega Gengar + Incineroar Perish Trap (Taoka) | erratic | 1623 ±57 | 2-7 | yes |
+| 90 | Mega Gengar + Incineroar Perish Trap (Taoka) | aggressive | 1620 ±59 | 0-3 | yes |
 
 ## Tyranitar v1.2 against Dragonite v1.5, on the ladder
 
@@ -98326,7 +98326,7 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | Mega Floette + Mega Garchomp-Z (Dragapult) | **v1.5** | 132-84 | 1-0 | 1-1 | 1-2 | 3-2 | 1-0 | 156-108 |
 | Recommended S (ladder Snow) | v1.3 | 104-96 | 93-102 (unviable) | 106-94 | 106-94 | 101-99 | 104-96 | 614-581 |
 | Recommended S (ladder Snow) | **v1.4** | 68-33 | 0-0 | 56-44 | 0-0 | 59-37 | 59-41 | 244-155 |
-| Recommended S (ladder Snow) | **v1.5** | 134-78 | 4-2 | 5-2 | 8-2 | 138-83 | 123-81 | 440-258 |
+| Recommended S (ladder Snow) | **v1.5** | 133-78 | 3-2 | 2-2 | 0-1 | 136-79 | 123-81 | 425-253 |
 | The Martyrs | v1.3 | 40-53 (unviable) | 48-52 | 50-50 | 57-43 | 49-51 | 50-50 | 294-299 |
 | Team A (run5 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team A (run5 built-02) | **v1.4** | 59-41 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 60-41 |
@@ -98388,7 +98388,7 @@ The engine's games with each team (the pilot campaign has its own table above).
 
 | Team | Record | Win rate |
 |---|---|---|
-| Recommended S (ladder Snow) | 1712-1308 | 57% |
+| Recommended S (ladder Snow) | 1697-1303 | 57% |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | 885-715 | 55% |
 | Mega Floette Goodstuff | 639-600 | 52% |
 | Team A (run5 built-02) | 516-213 | 71% |
@@ -98402,8 +98402,9 @@ The engine's games with each team (the pilot campaign has its own table above).
 | Mega Tyranitar Sand | 92-72 | 56% |
 | Mega Froslass + Regieleki Aurora Veil | 78-83 | 48% |
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 79-63 | 56% |
-| Mega Floette Goodstuff (Kingambit) | 59-58 | 50% |
+| Mega Floette Goodstuff (Kingambit) | 60-58 | 51% |
 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | 66-51 | 56% |
+| Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | 14-5 | 74% |
 | Charizard-Y + Kingambit Psychic Terrain Tailwind | 12-5 | 71% |
 | Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads | 6-3 | 67% |
 | Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads | 4-4 | 50% |
