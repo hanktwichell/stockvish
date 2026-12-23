@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:22:12.934Z",
+ "updated": "2026-12-23T13:24:44.610Z",
  "versions": [
   {
    "version": "1.0",
@@ -614,6 +614,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733324798",
+   "date": "2026-12-23T13:22:47.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1875,
+   "ratingAfter": 1889,
+   "oppRating": 1772,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Primarina",
+    "Sneasler",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733324798",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733324798.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733324798.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733324361",
+   "date": "2026-12-23T13:21:26.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1865,
+   "ratingAfter": 1875,
+   "oppRating": 1666,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Sneasler",
+    "Heatran",
+    "Rillaboom",
+    "Salamence"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Rillaboom",
+    "Froslass",
+    "Kingambit",
+    "Basculegion",
+    "Salamence"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Kingambit",
+    "Basculegion",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Froslass / Mega Staraptor / Basculegion / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733324361",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733324361.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733324361.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733323210",
    "date": "2026-12-23T13:17:49.000Z",
