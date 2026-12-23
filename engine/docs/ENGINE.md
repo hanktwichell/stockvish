@@ -1353,3 +1353,8 @@ See the log at the end of this file.
   average 5 points above the plan played, so **up to about +5 points of win rate against regulars**; less in play, as
   the evaluation has its say too. Results alone say more than results less the preview's value, so older memory files serve as
   they are. Next: plans carry over a little to opponents with similar teams (+4 log units), which would help against new ones.
+- Dec 23, **are we too hopeful against Indeedee and Dondozo?** The integrator found our turn-1 value about 11 points too
+  high in those games. Mostly it is who plays them: with the same opponents compared with and without it (v1.3 to v1.3.2),
+  Indeedee's gap falls from -11 to -6.8±5.4 and Dondozo's from -7 to -2.9±3.9. Games played out from those positions by the
+  human model run as high as the network does, so the network isn't the cause; v1.3.3's reads them 4 to 5 points lower.
+  Nothing to fix in the simulator from this; `own` learns the rest opponent by opponent.
