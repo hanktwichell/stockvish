@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:49:19.865Z",
+ "updated": "2026-12-23T22:51:04.279Z",
  "versions": [
   {
    "version": "1.0",
@@ -682,6 +682,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733552931",
+   "date": "2026-12-23T22:48:02.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "tyranitar-1.4",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1810,
+   "ratingAfter": 1790,
+   "oppRating": 1803,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Glimmora",
+    "Staraptor",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Primarina",
+    "Sneasler",
+    "Armarouge",
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Primarina",
+    "Indeedee-F",
+    "Armarouge",
+    "Sneasler"
+   ],
+   "archetype": "Mega Salamence / Armarouge / Indeedee-F / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733552931",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733552931.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733552931.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733552095",
    "date": "2026-12-23T22:45:49.000Z",
