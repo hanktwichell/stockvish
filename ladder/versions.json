@@ -626,7 +626,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.4",
    "start": "2026-12-23T19:58:51Z",
-   "end": null,
+   "end": "2026-12-23T23:23:02Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -635,7 +635,7 @@
    "team": "one team at a time, 250 games each",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
    "evidence": "In simulated games it won 326 of 400 (81.5%) against six returning teams, and 267 (66.8%) without its memory. That is the best case for a memory: those six never change.",
-   "notes": "Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games.",
+   "notes": "Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games. Its round with Team S ended early, when v1.5 was ready.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -645,8 +645,38 @@
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
       "start": "2026-12-23T19:58:51Z",
-      "end": null,
+      "end": "2026-12-23T23:23:02Z",
       "why": "the team v1.3 has just played 250 games with, so the two versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.5",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.5",
+   "start": "2026-12-23T23:23:02Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fcac245",
+   "player": "v1.4 that also remembers what the opponent did on turn 1 before and how our own openings did, with its model of Dragonite learned again from v1.5 and v1.6",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "About even with v1.4 in simulated games: 336-64 against six returning teams, where v1.4 won 326-74, and 113-87 against Dragonite v1.7, where v1.4 won 109-91.",
+   "notes": "Took over StockvishTyranitar from v1.4 on Dec 23, as the owner asked, and goes on from its memory of opponents.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": "2026-12-23T23:23:02Z",
+      "end": null,
+      "why": "the team v1.3 and v1.4 played, so the versions can be compared"
      }
     ]
    }
@@ -776,6 +806,11 @@
    "date": "2026-12-23T19:58:51Z",
    "takes_effect": "now",
    "change": "Tyranitar v1.4 takes over StockvishTyranitar from v1.3, as the owner asked, and starts with the same team, for 250 games."
+  },
+  {
+   "date": "2026-12-23T23:23:02Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.5 takes over StockvishTyranitar from v1.4, as the owner asked, and starts with the same team, for 250 games. v1.4’s round ends early."
   }
  ]
 }

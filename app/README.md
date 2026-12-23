@@ -105,6 +105,10 @@ Each result shows:
      - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
      - the costliest turns, each with an **Open** button that loads it onto the board
 1. **Teams.** Choose **Open** or **Closed** team sheets.
+   - **From a picture** (above either team box) reads a screenshot of Pokémon Champions' team screen instead, in any of the game's languages. Choose, drop or paste the picture, or give a link to a post on X that has one.
+     - The **Moves** tab gives the Pokémon, items, abilities and moves. Add the **Stats** tab (as a second picture, or both in one) for the exact natures and stat points; without it they're the usual ones.
+     - Anything hard to read is listed under the team, with what the picture seemed to say. A picture too blurry to trust is refused.
+     - Pictures are read on your device and never uploaded. The first one downloads the text reader (about 5 MB). A post link is looked up through fxtwitter.com.
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 14,147 real teams; elsewhere usage stats).
@@ -168,11 +172,13 @@ What the numbers mean:
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
 | Tournament ratings | `src/data/results.ts` | How each Pokémon has really done, from the standings in `teambuilder/meta/events`. Worked out when the app loads them, so new events count by themselves. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
+| Team pictures | `web/team-image.js`, `web/picture.js`, `src/data/team-image.ts`, `web/ocr/` | Finds the six panels in a screenshot and reads the text in the browser ([Tesseract.js](https://github.com/naptha/tesseract.js), Apache 2.0, with its trained data), then matches it to the names in `src/data/names.json` (from [PokéAPI](https://github.com/PokeAPI/pokeapi); rebuild with `scripts/build-names.ts`). |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
 `npm test` runs these tests:
 
 - the replay parser
+- teams read from pictures, on the text of real screenshots in eight languages
 - player-review mistake classification
 - board effects
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
@@ -184,6 +190,7 @@ What the numbers mean:
 - open-sheet preview, board, damage panel, Encore and best move
 - replay import, with the engine-vs-played comparison
 - the Team Finder
+- a team from a picture (`test/picture.cjs`, which draws its own team screen)
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
 

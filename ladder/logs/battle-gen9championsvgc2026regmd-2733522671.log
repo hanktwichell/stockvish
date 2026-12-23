@@ -1,0 +1,125 @@
+|t:|1798061423
+|gametype|doubles
+|player|p1|Opponent|169|1800
+|player|p2|Stockvishy|266|1696
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798061431
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|1
+|
+|t:|1798061438
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|2/100
+|-status|p1a: Sneasler|par
+|move|p1a: Sneasler|Gunk Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798061440
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|2
+|
+|t:|1798061442
+|move|p2a: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-status|p1b: Farigiraf|par
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|72/100 par|[from] item: Sitrus Berry
+|move|p2b: Heatran|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Farigiraf|40/100 par
+|faint|p1a: Sneasler
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798061445
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798061449
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Farigiraf|Psyshock|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Primarina
+|-damage|p1a: Primarina|59/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798061451
+|move|p1b: Farigiraf|Helping Hand|p1a: Primarina
+|-singleturn|p1a: Primarina|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Primarina|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Primarina|49/100|[from] item: Life Orb
+|move|p2b: Heatran|Flash Cannon|p1a: Primarina
+|-damage|p1a: Primarina|9/100
+|
+|upkeep
+|
+|t:|1798061452
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|turn|5
+|
+|t:|1798061454
+|move|p1b: Farigiraf|Helping Hand|p1a: Primarina
+|-singleturn|p1a: Primarina|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Heatran|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Primarina|0 fnt|[from] item: Life Orb
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1798061456
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798061459
+|move|p1b: Farigiraf|Psyshock|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

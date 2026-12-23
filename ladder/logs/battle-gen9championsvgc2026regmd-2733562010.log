@@ -1,0 +1,169 @@
+|t:|1798067532
+|gametype|doubles
+|player|p1|Stockvishy|266|1739
+|player|p2|Opponent|170|1683
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798067540
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798067548
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|53/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798067564
+|move|p2b: Regidrago|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Raichu
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798067566
+|switch|p1a: Primarina|Primarina, L50, F|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798067568
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2a: Sneasler|p1b: Rillaboom
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|upkeep
+|
+|t:|1798067570
+|switch|p2a: Regidrago|Regidrago, L50|53/100
+|turn|4
+|
+|t:|1798067573
+|move|p2a: Regidrago|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|66/207
+|-unboost|p2a: Regidrago|spa|2
+|move|p1b: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|26/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|51/100|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|12/207|[from] Recoil
+|move|p2b: Farigiraf|Psyshock|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|20/100y
+|-damage|p2b: Farigiraf|5/100
+|
+|-heal|p2a: Regidrago|26/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|12/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798067577
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|74/100
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-heal|p2a: Primarina|80/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798067580
+|switch|p2b: Regidrago|Regidrago, L50|26/100
+|turn|6
+|
+|t:|1798067583
+|move|p2b: Regidrago|Earth Power|p1a: Primarina
+|-damage|p1a: Primarina|159/187
+|move|p1a: Primarina|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Primarina|57/100
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2a: Primarina|63/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|170/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|181/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798067586
+|move|p2a: Primarina|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|68/187
+|-damage|p2a: Primarina|53/100|[from] item: Life Orb
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p2a: Primarina|59/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|79/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|90/187|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798067588
+|move|p2a: Primarina|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|7/187
+|-damage|p2a: Primarina|49/100|[from] item: Life Orb
+|move|p1a: Primarina|Moonblast|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|Stockvishy

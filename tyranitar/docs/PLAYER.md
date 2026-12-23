@@ -115,6 +115,8 @@ largest process was 102 MB.
 v1.4, with its memory on, went through the four rows again: 3,317 decisions, no illegal move and no fallback; slowest move 2.04 s, slowest preview 7.9 s, largest process 96 MB.
 It also fixes a fallback v1.3 could have: when the team file names an item or ability the engine doesn't know, it now plans without that item or ability.
 
+v1.5 went through them too: 3,227 decisions, no illegal move and no fallback; slowest move 2.03 s, slowest preview 7.7 s, largest process 95 MB.
+
 For v1.2: at 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
 was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
 foresee a transformation.
@@ -211,6 +213,41 @@ Without memory v1.4 plays about as v1.3 does: 125-75 against Dragonite v1.5 wher
 
 The memory file holds other players' names, so it stays out of the repository.
 
+### v1.5: their openings, and ours
+
+v1.4 remembers what they brought. v1.5 also uses what the harness remembers of turn 1, on turn 1 only:
+
+- **What they did** (`op`). The prediction of their first turn is mixed with what each of their Pokémon did on turn 1 of earlier games.
+- **How our own openings did** (`own`, which v1.4 already received but used only for the leads). Moves that have won more against this team get a bonus,
+  shrunk the way Dragonite does it.
+
+On 759 first turns from the ladder against teams met before, the surprise falls from 2.91 to 2.51, and playing the turns on to the end against the real reply gives
+**+1.0 point of win chance a game** (+0.3 to +1.7). The same for turn 2 gave -0.3 ± 0.5 and was taken out.
+
+In the 400 games against six returning teams above it won 336-64 (84.0%), v1.4 326-74 on the same pairings: +2.5 points ± 5.3, so no loss and no proven gain.
+
+### Dragonite's predictions, learned again
+
+`dragonite.net` was learned from v1.4 and now from v1.5 and v1.6 as well (`tools/match_decisions.js` turns match logs into decisions). On v1.7's decisions
+the surprise falls from 2.46 to 2.24, and replayed turns against v1.7 gain 0.65 points each (+0.2 to +1.1). It changes nothing against ladder players.
+
+Its preview predictions, `dragonite.picks`, were learned again too and **left as they were**. They foresee v1.7 far better (surprise 3.62 to 2.69) but lost games.
+200 games against Dragonite v1.7 with hidden sets, no memory, 2 s a move, the same pairings:
+
+| | Score | against v1.4 |
+|---|---|---|
+| v1.4 | 109-91, 54.5% | |
+| v1.5 with both learned again | 93-107, 46.5% | -8.0 points ± 9.5 |
+| **v1.5** (the moves only) | **113-87, 56.5%** | +2.0 ± 8.4 |
+
+The whole difference to v1.4 came from games where we led something else than v1.4 did. Why is not known. **So against Dragonite v1.7 v1.5 is about
+even with v1.4**; the two rows of v1.5 differ by 10.0 ± 8.8, and v1.5 was picked as the better of two, which flatters it a little.
+
+### Tried and left out
+
+At the end of a turn's time, playing the few best actions further against likely replies (`Limits::race`) gave 0.0 ± 0.4 points a turn over 2,433 turns.
+It is off.
+
 ## Predicting people
 
 v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
@@ -239,6 +276,24 @@ Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyra
 
 `TYR_TRUST` now has four values, `LADDER/DRAGONITE/PEOPLE/CAP`. For the ladder: `TYR_TRUST=0.65/0.05/0.2/0.95`.
 
+The ladder's setting, from v1.5 on with `op`: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=…/tyranitar-engine`.
+
+## When to Mega Evolve
+
+Tyranitar Mega Evolves with the first move it can. `Limits::hold` lets the search also try its best Mega turns without the Mega Evolution, and `shy` says how much
+better that has to look. **Both are off, because no gain was shown.** `ladder/`'s `holds` takes turns where our side could Mega Evolve and plays them on to the end
+against the real reply, with the first engine's `human` player on both sides. Points of win chance a decision, ± 95%:
+
+| | 664 ladder turns | 1,951 of people's | 954 more of people's |
+|---|---|---|---|
+| the best Mega turn, held instead | -8.5 ± 1.1 | -5.7 ± 0.6 | -5.5 ± 1.1 |
+| the option, free to use (held on about 30%) | 0.0 ± 0.6 | 0.0 ± 0.4 | +0.2 ± 0.5 |
+| the option, 4 points better or not at all (11-14%) | +0.1 ± 0.6 | +0.3 ± 0.3 | +0.1 ± 0.5 |
+
+The middle column chose the 4 points; the other two check it, and together give +0.1 ± 0.4. Holding back does win some turns, but which ones is hard to tell: picking by half
+of the playouts and counting with the other half gained 0.3 points at best. No species was clearly better held. The test can't see what surprise is worth. People hold back 26-29% of the time
+when they could Mega Evolve, our ladder opponents 7.5%.
+
 ## Limits
 
 - **It hardly plays ordinary players.** v1.2 is on the ladder, where nearly all opponents are bots. The results against people above are replayed
@@ -246,7 +301,7 @@ Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyra
   126 of its first 201 (63%). In the first 164 it won 37 of 48 first meetings but 70 of 116 against players met before; v1.4 is for those.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
-- It always Mega Evolves as soon as it can.
+- It always Mega Evolves as soon as it can; see below for what that costs.
 
 ## Repeating it
 

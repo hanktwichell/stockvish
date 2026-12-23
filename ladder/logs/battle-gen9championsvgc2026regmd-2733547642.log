@@ -1,0 +1,183 @@
+|t:|1798065248
+|gametype|doubles
+|player|p1|Stockvishy|266|1657
+|player|p2|Opponent|1|1790
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798065256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798065258
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Garchomp|Power Gem|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|24/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Dragapult|149/165|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065261
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798065264
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|73/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798065267
+|move|p2b: Golisopod|Sucker Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p1b: Garchomp|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|29/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|37/183
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065269
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|4
+|
+|t:|1798065272
+|switch|p2a: Pelipper|Pelipper, L50, M|24/100
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1b: Garchomp|Earth Power|p2a: Pelipper
+|-immune|p2a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798065274
+|move|p1b: Garchomp|Earth Power|p2b: Golisopod
+|-damage|p2b: Golisopod|74/100
+|move|p1a: Incineroar|Throat Chop|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p2b: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|78/172
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065276
+|switch|p2a: Archaludon|Archaludon, L50, M|29/100
+|turn|6
+|
+|t:|1798065278
+|move|p2b: Golisopod|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Incineroar|Parting Shot|p2b: Golisopod
+|-unboost|p2b: Golisopod|atk|1
+|-unboost|p2b: Golisopod|spa|1
+|
+|t:|1798065278
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-damage|p1a: Floette|92/173
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065279
+|switch|p1b: Incineroar|Incineroar, L50, F|78/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|7
+|
+|t:|1798065281
+|move|p1b: Incineroar|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|95/100
+|move|p1a: Floette|Moonblast|p2a: Archaludon
+|-damage|p2a: Archaludon|1/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|cant|p2b: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798065283
+|move|p1a: Floette|Moonblast|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Golisopod|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent

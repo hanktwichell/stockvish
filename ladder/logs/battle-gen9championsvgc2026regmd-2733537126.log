@@ -1,0 +1,175 @@
+|t:|1798063589
+|gametype|doubles
+|player|p1|Stockvishy|266|1581
+|player|p2|Opponent|1|1673
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798063598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798063600
+|switch|p1a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Politoed
+|-damage|p1a: Politoed|138/197
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Annihilape
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|50/100g
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|56/100|[from] Grassy Terrain
+|-heal|p1a: Politoed|150/197|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798063603
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|71/197
+|-heal|p2a: Annihilape|85/100|[from] drain|[of] p1b: Archaludon
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Politoed|Hypnosis|p2b: Rillaboom
+|-status|p2b: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|91/100|[from] Grassy Terrain
+|-heal|p1a: Politoed|162/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798063605
+|switch|p1b: Swampert|Swampert, L50, F|177/177
+|turn|3
+|player|p1|
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798063642
+|detailschange|p1b: Swampert|Swampert-Mega, L50, F
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p1b: Swampert|Ice Punch|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|44/100 slp
+|move|p2a: Annihilape|Drain Punch|p1b: Swampert
+|-damage|p1b: Swampert|108/177
+|-heal|p2a: Annihilape|100/100|[from] drain|[of] p1b: Swampert
+|cant|p2b: Rillaboom|slp
+|move|p1a: Politoed|Hypnosis|p2a: Annihilape
+|-status|p2a: Annihilape|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Swampert|119/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|50/100g slp|[from] Grassy Terrain
+|-heal|p1a: Politoed|174/197|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798063645
+|cant|p2b: Rillaboom|slp
+|move|p1b: Swampert|Ice Punch|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p2a: Annihilape|slp
+|move|p1a: Politoed|Weather Ball|p2a: Annihilape
+|-damage|p2a: Annihilape|66/100 slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Swampert|130/177|[from] Grassy Terrain
+|-heal|p2a: Annihilape|72/100 slp|[from] Grassy Terrain
+|-heal|p1a: Politoed|186/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798063645
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|5
+|
+|t:|1798063647
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Golisopod|atk|1
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Swampert|Wave Crash|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Swampert|78/177|[from] Recoil
+|move|p2b: Golisopod|Leech Life|p1b: Swampert
+|-damage|p1b: Swampert|8/177
+|
+|-weather|none
+|-heal|p1b: Swampert|19/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798063647
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|6
+|
+|t:|1798063649
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Swampert|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1a: Incineroar|Flare Blitz|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798063651
+|move|p2b: Golisopod|Protect||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Swampert|Wave Crash|p2b: Golisopod
+|-damage|p2b: Golisopod|50/100g
+|-damage|p1b: Swampert|0 fnt|[from] Recoil
+|faint|p1b: Swampert
+|move|p1a: Incineroar|Flare Blitz|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1a: Incineroar|172/202|[from] Recoil
+|
+|win|Stockvishy

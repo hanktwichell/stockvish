@@ -443,6 +443,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/preview.ts`: team preview by quick games: the 90 picks, their weights and rates, open and closed sheets.
   - `test/finder-web.cjs` (part of `npm run test:web`): the finder on the built site with default settings, as a visitor finds it, failing on any error shown. On 23 December a data refresh made the pool 1 over a multiple of 20, the damage table's last block had one Pokémon, and doubles can't start with one. The other tests only used the quickest setting. `calcBattle()` now stands a plain partner beside a lone Pokémon.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
+  - `test/team-image.ts`: teams from pictures, on the text the reader really gave for ten screenshots in eight languages, against what a person sees in them.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
@@ -450,8 +451,24 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - open sheets → preview → board → damage panel → Encore → best move
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
+- `test/picture.cjs` (part of `test:ui` and `test:web`) draws a team screen and imports it by file, post link and paste. `test/serve.cjs` starts the app for both browser tests.
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
+
+## Teams from pictures
+
+"From a picture" reads Pokémon Champions' team screen, the picture players post when they share a team.
+
+- **The layout does the work.** The screen is the same in every language and on every device: six purple panels with the text in fixed places. `web/team-image.js` finds the panels by colour, checks they form the game's 2 × 3 grid, and cuts out each line. The text reader only ever sees one clean line, which is why a small general reader (Tesseract) is enough.
+- **The names do the rest.** What's read is close, not exact. `src/data/team-image.ts` compares it with every name it could be: first which Pokémon the whole panel fits (the name can be a nickname, and regional forms share a name, so ability, moves and type icons vote too), then only that Pokémon's abilities and moves.
+- **Colours are evidence.** Type icons tell Arcanine from Hisuian Arcanine and settle close calls between moves.
+- **The Stats tab checks itself.** Each stat is shown as its final value and its points, and most sets spend 66 points. Every nature is tried against all the numbers, so one misread digit, or nature marks too small to see, doesn't matter.
+- **Say what's unsure.** A wrong move you're not told about is worse than a question, so anything below a clear match is listed with what was read. Blurry pictures are refused.
+- **Private and offline.** The picture is read in the page and never leaves it; the API only gets text. The reader's files (14 MB, of which one language uses about 5) are in `web/ocr/`, loaded on first use, and kept out of the offline precache.
+- **Post links** go to fxtwitter.com's public API, because X itself doesn't let a page read a post. Only the post's number is sent, and the page says so.
+- **Names** come from PokéAPI's tables. The game can differ (Italian Zap Cannon is "Elettrocannone" on screen); such names go in `ON_SCREEN` in `scripts/build-names.ts`.
+
+How well it reads: 56 team screens in 98 pictures from public posts were all found, with nothing else taken for one. In the 34 teams whose Pokémon and items were also published as text, all 408 agreed, and on the clean screenshots every move agreed with its type icon. The matcher was adjusted on those pictures, so five teams it had never seen were then checked by eye: four full-size ones were right in every field, and one 768-pixel thumbnail had one wrong move of 24, which it flagged (its Stats tab led to trying every nature). Simplified Chinese is untested on a real picture.
 
 ## Sharing, comparing, notes
 

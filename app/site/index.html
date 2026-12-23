@@ -102,15 +102,19 @@
               <h3>Your team <span class="muted small">(Showdown export)</span></h3>
               <div class="saved-row">
                 <select id="my-saved" class="small" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
+                <button class="small" data-from-picture="mine" title="Read a screenshot of the game's team screen, in any language">From a picture</button>
                 <button id="my-save" class="small" title="Save this team in this browser">Save</button>
                 <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
               </div>
             </div>
             <textarea id="my-paste" rows="14" placeholder="Paste your team in Showdown export format"></textarea>
+            <div id="my-read" class="read-note small" role="status"></div>
             <div id="my-team" class="team-strip"></div>
           </div>
           <div>
-            <div class="col-head"><h3>Opponent's team</h3></div>
+            <div class="col-head"><h3>Opponent's team</h3>
+              <button class="small" data-from-picture="opp" title="Read a screenshot of the game's team screen, in any language">From a picture</button>
+            </div>
             <div id="opp-open">
               <textarea id="opp-paste" rows="14" placeholder="Paste the opponent's open team sheet (moves, items, abilities). Stat spreads are filled in from usage data if missing."></textarea>
             </div>
@@ -118,6 +122,7 @@
               <p class="muted small">Enter the six Pokémon from team preview. Their sets are guessed for you; add anything revealed during the game on the battle board.</p>
               <div id="opp-species" class="species-grid"></div>
             </div>
+            <div id="opp-read" class="read-note small" role="status"></div>
             <div id="opp-team" class="team-strip"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)"></textarea>
@@ -176,6 +181,8 @@
   </main>
 
   <datalist id="species-list"></datalist>
+  <script src="team-image.js"></script>
+  <script src="picture.js"></script>
   <script src="web-api.js"></script>
   <script src="app.js"></script>
 </body>

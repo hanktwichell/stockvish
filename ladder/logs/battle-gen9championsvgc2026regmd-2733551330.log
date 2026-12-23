@@ -1,0 +1,136 @@
+|t:|1798065826
+|gametype|doubles
+|player|p1|Stockvishy|266|1644
+|player|p2|Opponent|1|1848
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798065834
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798065837
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|89/173
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|13/100
+|move|p2a: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|104/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798065839
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065842
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1798065844
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Sneasler|Dire Claw|p2a: Pelipper
+|-damage|p2a: Pelipper|56/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065844
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1798065846
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Basculegion|Wave Crash|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|7/100
+|-damage|p1a: Basculegion|178/205|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798065849
+|move|p2b: Basculegion|Aqua Jet|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|121/205
+|move|p1a: Basculegion|Wave Crash|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Basculegion|112/205|[from] Recoil
+|move|p2a: Pelipper|Hurricane|p1a: Basculegion
+|-damage|p1a: Basculegion|18/205
+|-start|p1a: Basculegion|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065850
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|6
+|
+|t:|1798065852
+|-activate|p1a: Basculegion|confusion
+|move|p1a: Basculegion|Wave Crash|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1a: Basculegion|14/205|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

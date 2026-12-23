@@ -1,0 +1,158 @@
+|t:|1798064379
+|gametype|doubles
+|player|p1|Opponent|flannery|1363
+|player|p2|Stockvishy|266|1546
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798064423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|1
+|
+|t:|1798064460
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Incineroar|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|189/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Basculegion|Flip Turn|p2b: Politoed
+|-resisted|p2b: Politoed|1
+|-damage|p2b: Politoed|151/197
+|
+|t:|1798064479
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p2b: Politoed|Hypnosis|p1a: Floette
+|-status|p1a: Floette|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798064490
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|cant|p1a: Floette|slp
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-damage|p1a: Floette|57/100 slp
+|move|p2b: Politoed|Hypnosis|p1b: Rillaboom
+|-status|p1b: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Floette|63/100 slp|[from] Grassy Terrain
+|-heal|p2b: Politoed|163/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798064514
+|cant|p1b: Rillaboom|slp
+|-curestatus|p1a: Floette|slp|[msg]
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-damage|p1a: Floette|24/100
+|move|p2b: Politoed|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|175/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064533
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|4
+|
+|t:|1798064544
+|cant|p1b: Rillaboom|slp
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Incineroar
+|-damage|p1a: Incineroar|12/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|37/100|[from] item: Sitrus Berry
+|move|p2b: Politoed|Weather Ball|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|187/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064558
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798064565
+|-curestatus|p1b: Rillaboom|slp|[msg]
+|move|p1b: Rillaboom|Grassy Glide|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|71/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|120/197|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|107/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Politoed|Hypnosis|p2a: Archaludon
+|-status|p2a: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p2a: Archaludon|119/197 slp|[from] Grassy Terrain
+|-heal|p2a: Archaludon|131/197 slp|[from] item: Leftovers
+|-heal|p2b: Politoed|132/197|[from] Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

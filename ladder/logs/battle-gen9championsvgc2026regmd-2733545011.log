@@ -1,0 +1,201 @@
+|t:|1798064827
+|gametype|doubles
+|player|p1|Stockvishy|266|1602
+|player|p2|Opponent|1|1770
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798064835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798064838
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|85/100
+|cant|p2a: Pelipper|flinch
+|move|p2b: Basculegion|Flip Turn|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|164/207
+|
+|t:|1798064839
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100|[from] Flip Turn
+|move|p1a: Salamence|Hyper Voice|p2a: Pelipper|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Pelipper|27/100
+|-damage|p2b: Archaludon|88/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|94/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|176/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798064842
+|move|p2a: Pelipper|Helping Hand|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Helping Hand|[of] p2a: Pelipper
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|57/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|63/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|188/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798064845
+|move|p1b: Rillaboom|Grassy Glide|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1a: Salamence|Draco Meteor|p2b: Archaludon|[miss]
+|-miss|p1a: Salamence|p2b: Archaludon
+|move|p2b: Archaludon|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|70/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|200/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064847
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798064849
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Heatran
+|-damage|p1a: Heatran|83/198
+|move|p1b: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|43/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Heatran|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|4/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|10/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|95/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064850
+|switch|p1b: Primarina|Primarina, L50, M|187/187
+|turn|5
+|
+|t:|1798064852
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|16/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|107/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798064854
+|move|p2a: Golisopod|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|36/198
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Heatran|Heat Wave|p2b: Archaludon|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|25/100
+|-damage|p2b: Archaludon|4/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798064856
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798064858
+|move|p2a: Golisopod|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent

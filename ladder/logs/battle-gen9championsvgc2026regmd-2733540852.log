@@ -1,0 +1,202 @@
+|t:|1798064167
+|gametype|doubles
+|player|p1|Stockvishy|266|1569
+|player|p2|Opponent|1|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798064175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798064177
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|93/100
+|move|p1a: Incineroar|Parting Shot|p2a: Pelipper
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2a: Pelipper|spa|1
+|
+|t:|1798064179
+|switch|p1a: Regidrago|Regidrago, L50|275/275|[from] Parting Shot
+|move|p2a: Pelipper|Weather Ball|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|239/275
+|cant|p2b: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798064182
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Pelipper|Weather Ball|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|16/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|59/172|[from] item: Sitrus Berry
+|move|p2b: Golisopod|Leech Life|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798064184
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Incineroar|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|88/100
+|cant|p2a: Pelipper|flinch
+|move|p1a: Regidrago|Dragon Energy|p2a: Pelipper|[spread] p2a,p2b
+|-damage|p2a: Pelipper|0 fnt
+|-damage|p2b: Archaludon|44/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Pelipper
+|-damage|p1a: Regidrago|212/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798064185
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798064187
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|93/100
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|60/187
+|
+|t:|1798064188
+|switch|p2a: Archaludon|Archaludon, L50, M|44/100|[from] Flip Turn
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798064190
+|switch|p1a: Incineroar|Incineroar, L50, F|59/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Archaludon
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Incineroar
+|faint|p1a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798064192
+|switch|p1a: Regidrago|Regidrago, L50|212/275
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798064195
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Golisopod|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798064197
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|81/100
+|-status|p2a: Basculegion|par
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Golisopod|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798064199
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p1a: Gardevoir|Swift Swim|Trace|[from] ability: Trace|[of] p2a: Basculegion
+|turn|8
+|
+|t:|1798064201
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2b: Golisopod|Iron Head|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798064203
+|move|p1a: Gardevoir|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Basculegion|33/100 par
+|-damage|p2b: Golisopod|78/100
+|move|p2b: Golisopod|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|7/171
+|move|p2a: Basculegion|Last Respects|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|Opponent

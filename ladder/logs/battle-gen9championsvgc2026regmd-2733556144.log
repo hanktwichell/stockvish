@@ -1,0 +1,117 @@
+|t:|1798066592
+|gametype|doubles
+|player|p1|Opponent|1|1602
+|player|p2|Stockvishy|266|1697
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798066600
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798066603
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Golisopod|Leech Life|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Golisopod|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Golisopod|42/100
+|faint|p1a: Pelipper
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798066605
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|2
+|
+|t:|1798066607
+|move|p1a: Basculegion|Muddy Water|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Regidrago|202/275
+|-unboost|p2b: Regidrago|accuracy|1
+|faint|p2a: Incineroar
+|move|p1b: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|70/275
+|-heal|p1b: Golisopod|79/100|[from] drain|[of] p2b: Regidrago
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Basculegion|68/100
+|-damage|p1b: Golisopod|68/100
+|-damage|p2b: Regidrago|43/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798066608
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Swift Swim|Trace|[from] ability: Trace|[of] p1a: Basculegion
+|turn|3
+|
+|t:|1798066610
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Basculegion|Muddy Water|p2b: Regidrago|[spread] 
+|-activate|p2b: Regidrago|move: Protect
+|-miss|p1a: Basculegion|p2a: Gardevoir
+|move|p1b: Golisopod|Iron Head|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798066612
+|move|p1b: Golisopod|Sucker Punch|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Psychic Terrain
+|move|p1a: Basculegion|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Opponent

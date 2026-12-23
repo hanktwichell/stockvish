@@ -1,0 +1,188 @@
+|t:|1798061975
+|gametype|doubles
+|player|p1|Stockvishy|266|1677
+|player|p2|Opponent|169|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798061983
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798061989
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798061991
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Kingambit|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p1b: Regieleki|Volt Switch|p2a: Kingambit
+|-damage|p2a: Kingambit|45/100
+|
+|t:|1798061994
+|switch|p1b: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2b: Sneasler|Close Combat|p1b: Froslass
+|-immune|p1b: Froslass
+|
+|upkeep
+|
+|t:|1798061996
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1798061999
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Regieleki|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|1/100
+|-status|p2a: Kingambit|par
+|move|p2b: Sneasler|Close Combat|p1a: Regieleki
+|-enditem|p1a: Regieleki|Focus Sash
+|-damage|p1a: Regieleki|1/157
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798062002
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798062002
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798062004
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Kingambit|6/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798062007
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|82/207
+|move|p1b: Froslass|Blizzard|p2b: Sneasler
+|-damage|p2b: Sneasler|24/100
+|-status|p2b: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|30/100 frz|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|94/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798062008
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798062012
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Froslass|atk|1
+|cant|p2b: Sneasler|frz
+|move|p1a: Rillaboom|Grassy Glide|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|91/100
+|move|p1b: Froslass|Blizzard|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Sneasler
+|
+|-weather|none
+|-heal|p1a: Rillaboom|106/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798062015
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798062018
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|28/100
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-heal|p2a: Basculegion|35/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|118/207|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798062020
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy
