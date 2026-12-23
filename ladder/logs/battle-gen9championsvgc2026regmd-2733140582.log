@@ -1,0 +1,115 @@
+|t:|1797991905
+|gametype|doubles
+|player|p1|Opponent|1|1780
+|player|p2|Stockvishy|266|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797991917
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797991923
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1797991927
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|2
+|
+|t:|1797991930
+|move|p1b: Farigiraf|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Sneasler|Gunk Shot|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|26/100
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|51/100|[from] item: Sitrus Berry
+|
+|-heal|p1b: Farigiraf|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797991931
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797991934
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Sneasler|Gunk Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|45/172
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|
+|-heal|p1b: Farigiraf|64/100|[from] Grassy Terrain
+|-end|p1b: Farigiraf|Throat Chop|[silent]
+|upkeep
+|
+|t:|1797991937
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797991941
+|move|p2b: Sneasler|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|13/100
+|-damage|p1b: Farigiraf|44/100
+|move|p1a: Charizard|Heat Wave|p2b: Sneasler|[miss]
+|-miss|p1a: Charizard|p2b: Sneasler
+|move|p1b: Farigiraf|Psyshock|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

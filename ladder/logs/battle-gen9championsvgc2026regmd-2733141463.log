@@ -1,0 +1,182 @@
+|t:|1797992056
+|gametype|doubles
+|player|p1|Opponent|169|1513
+|player|p2|Stockvishy|266|1670
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797992065
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797992068
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Whimsicott
+|-status|p1b: Whimsicott|brn
+|
+|-damage|p1b: Whimsicott|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797992070
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|-damage|p1b: Whimsicott|88/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797992074
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Garchomp|Earth Power|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|27/100
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Metagross
+|-status|p1a: Metagross|brn
+|move|p1b: Whimsicott|Moonblast|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|19/165
+|move|p1a: Metagross|Psychic Fangs|p2b: Garchomp
+|-damage|p2b: Garchomp|123/183
+|
+|-damage|p1b: Whimsicott|82/100 brn|[from] brn
+|-damage|p1a: Metagross|21/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797992076
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Garchomp|Power Gem|p1b: Whimsicott
+|-damage|p1b: Whimsicott|35/100 brn
+|
+|-damage|p1b: Whimsicott|29/100 brn|[from] brn
+|-damage|p1a: Metagross|15/100 brn|[from] brn
+|upkeep
+|
+|t:|1797992079
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797992082
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Rillaboom|Grassy Glide|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|115/187
+|
+|-heal|p1b: Whimsicott|35/100 brn|[from] Grassy Terrain
+|-heal|p2b: Sneasler|126/187|[from] Grassy Terrain
+|-damage|p1b: Whimsicott|29/100 brn|[from] brn
+|upkeep
+|
+|t:|1797992082
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797992084
+|move|p2a: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|77/204
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Rillaboom|89/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797992085
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp-Mega-Z, L50, M|123/183
+|turn|7
+|
+|t:|1797992087
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Sneasler|Dire Claw|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797992089
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Sneasler|Close Combat|p1: Regidrago|[notarget]
+|-fail|p1b: Sneasler
+|
+|upkeep
+|turn|9
+|
+|t:|1797992092
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|9/100
+|move|p1b: Sneasler|Close Combat|p1: Regidrago|[notarget]
+|-fail|p1b: Sneasler
+|
+|-heal|p1b: Sneasler|15/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797992094
+|move|p2b: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy
