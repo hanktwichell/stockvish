@@ -7,9 +7,13 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
 - [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
 
-The owner renumbered the versions on December 23, 2026: Dragonite v1.3.1, v1.3.2 and v1.3.3 are now v1.4, v1.5 and v1.6. Tyranitar's
-first pilot is v1.0, the player after it v1.1, and the first on the ladder, called v0.1 until then, v1.2. The networks' files
-(`vnet_v131.json`), the keys in the saved games of `results/v15/` and older commit messages keep the old numbers.
+Version numbers, from December 23, 2026:
+
+- A new design gets the next whole number (v2.0), an improvement of the same design the next 0.1.
+- A version gets its number once it has passed its tests. Until then it is a candidate.
+- A number never changes afterwards.
+
+Commit messages from before that day use other numbers for some versions; the list is at the top of `engine/docs/ENGINE.md`.
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
@@ -86,7 +90,7 @@ cd versus && cargo build --release && ./teams.sh > teams.txt
 ```
 
 ```bash
-./target/release/versus teams.txt games.jsonl games=10 dragonite=search:2000:hp=0.9:p=2400:te=5:ad:max:m=../engine/data/candidates/vnet_v131.json:hm=../engine/data/candidates/human_policy_v131.json
+./target/release/versus teams.txt games.jsonl games=10 dragonite=search:2000:hp=0.9:p=2400:te=5:ad:max:m=../engine/data/candidates/vnet_v14.json:hm=../engine/data/candidates/human_policy_v14.json
 ```
 
 ```bash
