@@ -1,0 +1,148 @@
+|t:|1797988738
+|gametype|doubles
+|player|p1|Opponent|265|1712
+|player|p2|Stockvishy|266|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797988746
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gengar|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797988767
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|88/100
+|move|p2b: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|10/100
+|cant|p1a: Staraptor|flinch
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1b: Gholdengo|1/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797988769
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797988785
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|54/100
+|-status|p1a: Staraptor|slp
+|cant|p1a: Staraptor|slp
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|65/187
+|-damage|p2b: Regidrago|161/275
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p2b: Regidrago|Dragon Energy|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Regidrago|134/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797988785
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1797988802
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Excadrill|Rock Slide|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|43/187
+|-damage|p2b: Indeedee|113/154
+|cant|p2a: Sneasler|flinch
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|32/187|[from] Sandstorm
+|-damage|p2b: Indeedee|104/154|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797988814
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Excadrill|Rock Slide|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|10/187
+|-damage|p2b: Indeedee|64/154
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|0 fnt|[from] Sandstorm
+|-damage|p2b: Indeedee|55/154|[from] Sandstorm
+|faint|p2a: Sneasler
+|upkeep
+|
+|t:|1797988814
+|switch|p2a: Regidrago|Regidrago, L50|134/275
+|turn|5
+|
+|t:|1797988823
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Excadrill|Rock Slide|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Indeedee|17/154
+|move|p1b: Tyranitar|Rock Slide|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|117/275|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1797988829
+|move|p1a: Excadrill|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent
