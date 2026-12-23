@@ -1,0 +1,185 @@
+|t:|1798027063
+|gametype|doubles
+|player|p1|Stockvishy|266|1705
+|player|p2|Opponent|266|1730
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798027127
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798027157
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Charizard|Heat Wave|p1a: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Dragonite|146/168
+|-damage|p1b: Basculegion|150/210
+|-status|p1b: Basculegion|brn
+|move|p1a: Dragonite|Dragon Pulse|p2b: Whimsicott
+|-immune|p2b: Whimsicott
+|move|p1b: Basculegion|Liquidation|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|65/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Basculegion|137/210 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798027186
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2a: Charizard|Heat Wave|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Sneasler|38/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798027217
+|move|p2b: Whimsicott|Moonblast|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|32/168
+|move|p1b: Sneasler|Dire Claw|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|2
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-damage|p1b: Sneasler|23/155|[from] item: Life Orb
+|move|p2a: Charizard|Heat Wave|p1b: Sneasler|[spread] p1b
+|-miss|p2a: Charizard|p1a: Dragonite
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798027219
+|switch|p1b: Basculegion|Basculegion, L50, M|137/210 brn
+|turn|4
+|
+|t:|1798027244
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Basculegion|124/210 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798027269
+|move|p1b: Basculegion|Aqua Jet|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Dragonite|Heat Wave|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|36/100
+|move|p2a: Charizard|Heat Wave|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Basculegion|58/210 brn
+|faint|p1a: Dragonite
+|
+|-weather|none
+|-damage|p1b: Basculegion|45/210 brn|[from] brn
+|upkeep
+|
+|t:|1798027299
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|
+|t:|1798027324
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|41/100
+|move|p1a: Indeedee|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-damage|p1b: Basculegion|32/210 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798027325
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798027355
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Basculegion|Aqua Jet|p2a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Basculegion|Flip Turn|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798027385
+|move|p2b: Basculegion|Flip Turn|p1a: Indeedee
+|-damage|p1a: Indeedee|69/177
+|-damage|p2b: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|44/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798027415
+|move|p2b: Basculegion|Flip Turn|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|28/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|Opponent
