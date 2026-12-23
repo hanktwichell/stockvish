@@ -1,0 +1,121 @@
+|t:|1798025798
+|gametype|doubles
+|player|p1|Opponent|2|1440
+|player|p2|Stockvishy|266|1586
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798025807
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798025809
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798025810
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798025812
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2b: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798025814
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798025817
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|44/100
+|move|p1a: Basculegion|Flip Turn|p2a: Farigiraf
+|-damage|p2a: Farigiraf|144/224
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|6/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Rillaboom|76/100|[from] Recoil
+|
+|-heal|p1a: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798025820
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798025822
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|46/210
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|18/100
+|
+|-heal|p2a: Basculegion|59/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|24/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798025825
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

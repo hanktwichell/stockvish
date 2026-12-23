@@ -46,18 +46,30 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Dragonite v1.3.1 (on the ladder) and v1.3.2 (next, approved Dec 22)
+## Dragonite v1.6 (finished Dec 23; waiting for the owner's yes)
 
-- **v1.3.1**, frozen at d26eae8d, plays the qualifier: 16 team and style combos at 100 games each, the best six go on.
-  Results: docs/LADDER.md.
-- **v1.3.2** plays the best six combos once the qualifier ends (the owner's yes, Dec 22; code 059d7bc3): a longer team preview (8 s) that plays out turn 1, memory of how
+- Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
+- New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
+  (`mr`); team preview plays its best plans out as games (`rc`); it learns from its own results against regulars, plans and
+  turn 1s (`own`); it sees Aurora Veil on the turn Froslass Mega Evolves, which every earlier version missed (fixed after that match).
+- It is tuned on our ladder's field, almost all bots, and checked on games between people. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Against Tyranitar v1.1 with open sheets v1.5 won only 40%; v1.6 against Tyranitar v1.3 is Versus's next match.
+
+## Dragonite v1.4 and v1.5 (on the ladder)
+
+- **v1.4**, frozen at d26eae8d, finished its qualifier on Dec 22 (16 team and style combos, 100 games each): 865-735,
+  54.1%, performance rating 1,697 ±18 against v1.3's 1,578 ±12. The six that go on: Team S greedy, cautious and erratic,
+  Team A, Mega Floette + Mega Garchomp-Z and Gardevoir + Indeedee Trick Room, all greedy. The last three are 1,739, 1,739
+  and 1,736, 30 points ahead of the next, within the noise. All results: docs/LADDER.md.
+- **v1.5** has played the best six combos since the qualifier ended (the owner's yes, Dec 22; code 059d7bc3): a longer team preview (8 s) that plays out turn 1, memory of how
   regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves Imprison seals. It
-  beat v1.3.1 219-181 (54.75% [49.9, 59.6]). Spec and measurements: docs/ENGINE.md, Dec 22.
+  beat v1.4 219-181 (54.75% [49.9, 59.6]). Spec and measurements: docs/ENGINE.md, Dec 22.
+  By 11:00 UTC on Dec 23: 1,051-599 on the ladder (63.7%), performance rating 1,753 ±18 against v1.4's 1,696 ±18.
 
 ## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
 
-**Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on is
-v1.3.x (v1.3.1, v1.3.2, ...), each frozen by the integrator before it plays; changes to logging, docs or tools that
+**Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on gets
+a number of its own (v1.4, v1.5, ...; called 1.3.1, 1.3.2 until the owner renumbered them on Dec 23), each frozen by the integrator before it plays; changes to logging, docs or tools that
 change no decision keep the version. v1.3 as tested is b91ef07's.**
 
 The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on
@@ -69,7 +81,7 @@ decisions; what does goes into v1.3 and through the A/B before it plays.
 v1.3, first frozen at cd05504 (Dec 21; merged to main as 5f80d4c; docs/ENGINE.md has the measurements). It goes on
 the ladder once v1.2 finishes its battle slate (the owner's call: the combo campaign, 40 team and style combos at 250
 games each, a combo dropped at 126 losses). Until then v1.3 keeps being refined (the owner, Dec 21: a change too
-small to measure on its own on the ladder joins v1.3 rather than making a v1.4; v1.4 is for the next real change,
+small to measure on its own on the ladder joins v1.3 rather than making a new version, which is for the next real change,
 such as models retrained on v1.2's campaign). The endgame tree (`te=5`) was the first such addition; the
 integrator re-froze v1.3 with it at b91ef07.
 - **Spec**: v1.2's with the v1.3 models:

@@ -303,7 +303,8 @@ const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
 $('title').textContent = `${best.team} is our best team on the ladder`.replace(/-/g, '-\u2060');
 $('lede').textContent = `It has won ${best.now.w} of its last ${best.now.w + best.now.l} ladder games, a performance rating of ${best.now.rating}\u00a0±\u00a0${best.now.se}. ` +
-	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '');
+	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '') +
+	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
 $('board-note').textContent = `${T.length} teams played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles. ${top.name} wins most, at ${pct(top.wr)}%. Our simulators have been a weak guide to which of our teams does best on the ladder, so trust the table above first.`;
 $('pp').textContent = D.perPair;
@@ -357,7 +358,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`; }).join('');
-	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is the current engine, version ${L.version}, which rotates through our six best team and pilot-style pairs; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
+	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is a rotation of our six best team and pilot-style pairs on our engine Dragonite v${L.version}, finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
 }
 $('lad').addEventListener('click', async e => {
 	const c = e.target.closest('[data-ladcopy]');
@@ -379,10 +380,13 @@ $('lad').addEventListener('click', async e => {
 			<span class="avg">${pct(r.wr)}<small>± ${pct(r.se)}</small></span>
 		</button>
 		<div class="detail" id="p-${i}" hidden>${setCards(r)}
+			${r.prep ? `<div class="facts"><div><h5>Hardest of 50 common opponents</h5><ol>${r.prep.hard.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
+			<div><h5>Best matchups</h5><ol>${r.prep.good.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
+			<div><h5>Pokémon that trouble this team most</h5><p style="margin:0">${esc(r.prep.watch.join(', '))}</p><h5 style="margin-top:12px">Pokémon it handles best</h5><p style="margin:0">${esc(r.prep.easy.join(', '))}</p></div></div>` : ''}
 			<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
-	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here.`;
+	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here. The matchups inside the best teams also use our simulator. Tested on 2,531 real matches, it knows something about who beats whom, but nothing extra about which team is strong.`;
 }
 $('ppl').addEventListener('click', async e => {
 	const c = e.target.closest('[data-pplcopy]');

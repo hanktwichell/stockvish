@@ -72,6 +72,11 @@ class LadderClient {
     this.results = [];
     this.statsLog = [];
     this.searching = false;
+    // what each open room was dealt (team, arm, player spec), kept beside the logs: after a dropped connection the games
+    // we rejoin are still theirs, not the latest search's
+    this.dealtFile = this.opts.logDir && this.opts.name ? path.join(this.opts.logDir, '..', `dealt-${toID(this.opts.name)}.json`) : null;
+    this.dealt = {};
+    if (this.dealtFile) try { this.dealt = JSON.parse(fs.readFileSync(this.dealtFile, 'utf8')); } catch {}
     this.loggedIn = false;
     this.closed = false;
   }
@@ -275,19 +280,35 @@ class LadderClient {
   game(room) {
     let g = this.games.get(room);
     if (g) return g;
-    this.searching = false;
+    // a room dealt before, or one no search of ours is open for, is a game we rejoin: the open search stays open
+    const was = this.dealt[room] || null;
+    const rejoined = !!was || (this.opts.mode === 'search' && !this.searching);
+    if (!rejoined) this.searching = false;
     setTimeout(() => this.next(), 1000);   // room for another game: search again
     g = {room, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, busy: false, started: false,
       ended: false, error: null, attempts: 0, last: null, choices: [], errors: [], names: {}, ratings: {},
       ots: 'none', oppSheet: [], otsSince: 0, timers: {},
       // when a request is ready to answer (its log has arrived): see ready()
       order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
-    g.team = this.searchTeam || null;   // the team this game was searched with (--team-rotate)
-    g.arm = this.searchArm || null;     // the A/B arm or pilot dealt with it (--balance, --pilot)
-    g.spec = this.searchSpec || null;   // that pilot's player spec (--pilot NAME=SPEC)
+    const dealt = was || (rejoined ? {} : {team: this.searchTeam, arm: this.searchArm, spec: this.searchSpec});
+    g.rejoined = rejoined;
+    g.team = dealt.team || null;   // the team this game was searched with (--team-rotate)
+    g.arm = dealt.arm || null;     // the A/B arm or pilot dealt with it (--balance, --pilot)
+    g.spec = dealt.spec || null;   // that pilot's player spec (--pilot NAME=SPEC)
     g.player = this.opts.playerFactory ? this.opts.playerFactory(g.spec) : this.player;
     this.games.set(room, g);
+    if (!was) { this.dealt[room] = {team: g.team, arm: g.arm, spec: g.spec}; this.saveDealt(); }
+    if (rejoined) this.log(`[${room}] rejoined${g.team ? ` with ${g.team.name}` : ''}${g.arm ? `, ${g.arm}` : ''}`);
     return g;
+  }
+
+  saveDealt() {
+    if (!this.dealtFile) return;
+    try {
+      fs.mkdirSync(path.dirname(this.dealtFile), {recursive: true});
+      fs.writeFileSync(this.dealtFile + '.tmp', JSON.stringify(this.dealt));
+      fs.renameSync(this.dealtFile + '.tmp', this.dealtFile);
+    } catch (e) { this.log(`dealt teams not saved: ${e.message}`); }
   }
 
   clearTimers(g) {
@@ -503,7 +524,10 @@ class LadderClient {
     const foe = g.side === 'p1' ? 'p2' : 'p1';
     const rec = {room: g.room, format: this.opts.format, side: g.side, opponent: g.names[foe] || '', result, winner,
       turns: g.turn || 0, ots: g.ots === 'shown', ratings: g.ratings, choices: g.choices, errors: g.errors,
-      player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null)};
+      player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null),
+      ...(g.rejoined ? {rejoined: true} : {})};
+    delete this.dealt[g.room];
+    this.saveDealt();
     if (g.player.endGame && g.ctx) {
       try { await g.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
     }

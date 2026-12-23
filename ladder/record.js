@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const {labels: teamLabels} = require('./labels.js');
+const {labels: teamLabels, own} = require('./labels.js');
 const Grid = require('./grid.js');
 
 const OUT = __dirname;
@@ -23,6 +23,10 @@ const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null
 const teamFile = opt('--team') || path.join(OUT, '..', 'engine', 'teams', 'recommended.txt');
 const teamIndex = +(opt('--team-index') || 3);
 
+/** The player's settings as published: today's version numbers (they changed on Dec 23, 2026) and no folders of the ladder machine. */
+const named = p => p && String(p).replace(/path=[^:|]*\/tyranitar-v([\d.]+)\//g, (_, v) => `path=tyranitar-v${v === '0.1' ? '1.2' : v}/`)
+  .replace(/(path|rh|w|h)=[^:|]*\/(v[\d.]+)\/engine\/([^:|]*)/g, (_, k, v, f) => k === 'path' ? `path=${v}/engine` : `${k}=${f}`)
+  .replace(/mem=[^:|]*\/(mem-v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const species = details => details.split(',')[0].trim();
@@ -141,10 +145,16 @@ function main() {
   const oppFile = path.join(OUT, 'opponents.json'), labelFile = path.join(dir, '..', 'opp-labels.json');
   const labels = fs.existsSync(labelFile) ? JSON.parse(fs.readFileSync(labelFile, 'utf8')) : null;
   const met = fs.existsSync(oppFile) ? JSON.parse(fs.readFileSync(oppFile, 'utf8')).games : {};
+  let ownGames = 0;
   const dealt = teamLabels(), seen = new Map();   // the team each game was really played with (labels.js)
   for (const f of files) { const i = dealt.info(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))); dealt.add(i); seen.set(f, i); }
   for (const f of files) {
     const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (own(g.opponent)) {   // two of our accounts met (Dec 23, 2026, before they took turns searching): left out everywhere
+      ownGames++; delete met[g.room];
+      for (const p of [`games/${g.room}.json`, `logs/${g.room}.log`, `replays/${g.room}.html`]) fs.rmSync(path.join(OUT, p), {force: true});
+      continue;
+    }
     const played = dealt.of(seen.get(f));
     const us = g.side, them = us === 'p1' ? 'p2' : 'p1';
     const first = parse(g.log || []);
@@ -163,15 +173,15 @@ function main() {
         leads: info.sides[us].leads, revealed: Object.values(info.sides[us].mons)},
       them: {name: 'Opponent', side: them, rating: info.sides[them].rating, preview: info.sides[them].preview,
         brought: info.sides[them].brought, leads: info.sides[them].leads, revealed: Object.values(info.sides[them].mons)},
-      engine: {player: g.player, decisions: (g.choices || []).length, rejected: (g.errors || []).length},
+      engine: {player: named(g.player), decisions: (g.choices || []).length, rejected: (g.errors || []).length},
       thinking: g.thinking || null,   // each decision: turn, choice, the engine's info line and policy (or why it fell back)
       p1: info.sides.p1.name || 'p1', p2: info.sides.p2.name || 'p2',
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
-    // v1.3 and later by the player that played it (its value net, and `tp` for v1.3.2, which has v1.3.1's nets), so a game running at a switch keeps its own version; earlier ones by start time
-    const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));   // Tyranitar plays from a folder named after its version
-    rec.version = ty ? 'tyranitar-' + ty[1] : /vnet_v131\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.3.2' : /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
+    // v1.3 and later by the player that played it (its value net, and `tp` for v1.5, which has v1.4's nets; the files were named v131 until Dec 23), so a game running at a switch keeps its own version; earlier ones by start time
+    const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));   // Tyranitar plays from a folder named after its version (v1.2 from tyranitar-v0.1, its name until Dec 23)
+    rec.version = ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     // teams and styles shuffled together: a game rejoined after its preview may have changed style, so it counts for its team but for no style
     if (!played.sure && (VERSIONS.find(v => v.version === rec.version) || {}).combos) rec.arm = null;
@@ -184,12 +194,12 @@ function main() {
   games.sort((a, b) => a.date.localeCompare(b.date));
   const rooms = Object.keys(met).sort();
   if (rooms.length) fs.writeFileSync(oppFile, '{"about": "Each game\'s opponent: a scrambled label for the account, and whether it has Showdown\'s bot rank (true, false, or null when not known). Written by ladder/record.js.",\n"games": {\n' + rooms.map(r => JSON.stringify(r) + ': ' + JSON.stringify(met[r])).join(',\n') + '\n}}\n');
-  fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games));
+  fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games, ownGames));
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
   console.log(`recorded ${games.length} games`);
 }
 
-function results(games) {
+function results(games, ownGames = 0) {
   const team = ourPaste();
   const bot = g => String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, '');
   const record = gs => {
@@ -204,14 +214,14 @@ function results(games) {
   out.push(`Stockvish plays the Pokémon Showdown ladder with these accounts: ${bots.map(b => `**${b}**`).join(' and ')}: ` +
     `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
-    'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, ' +
-    'so our accounts do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
+    'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Our accounts take turns searching, so they don\'t meet each other' +
+    `${ownGames ? `; ${ownGames} games in which they did, on December 23, are left out` : ''}. ` + 'Written by `ladder/record.js` from the ladder client\'s game files.', '');
   { const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length, t = games.length - w - l;
     out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (all accounts).`, ''); }
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
   out.push('## Version history', '');
-  out.push('Stockvish is the engine. It has two models, and both play here: Dragonite (v1.x), which played nearly all of these games, and Tyranitar (v0.x), a rebuild from scratch. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
+  out.push('Stockvish is the engine. It has two models, and both play here: Dragonite, which played nearly all of these games, and Tyranitar, a rebuild from scratch. Each has its own version numbers. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
   out.push('| Version | Played (UTC) | Accounts | Engine | Record | What it was |');
   out.push('|---|---|---|---|---|---|');
   for (const v of [...VERSIONS].reverse()) {
@@ -259,7 +269,7 @@ function results(games) {
     out.push(''); }
   // two models on the same teams, dealt together
   for (const v of VERSIONS.filter(v => v.trial && v.trial.start)) {
-    const x = v.trial, wl = (s, t) => { const gs = games.filter(g => g.version === s.version && g.arm === s.arm && g.date >= x.start && (!t || g.us.team === t)); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
+    const x = v.trial, wl = (s, t) => { const gs = games.filter(g => g.version === s.version && (s.arm ? g.arm === s.arm : x.arms.includes(g.arm)) && g.date >= x.start && (!t || g.us.team === t)); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
     out.push(`## ${x.sides.map(s => s.name).join(' against ')}, on the ladder`, '', `The same teams, played by each in one shuffled run against the ladder's opponents (not each other): ${x.per} games each.`, '', `| Team | ${x.sides.map(s => s.name).join(' | ')} |`, `|---|${x.sides.map(() => '---|').join('')}`, ...x.teams.map(t => `| ${t} | ${x.sides.map(s => wl(s, t)).join(' | ')} |`), `| **All** | ${x.sides.map(s => wl(s)).join(' | ')} |`, ''); }
   // the same teams with their original and with tuned spreads
   for (const v of VERSIONS.filter(v => v.spreads)) {
@@ -276,7 +286,7 @@ function results(games) {
     out.push('| # | Team | Style | Version | Performance | Record | Games |', '|---|---|---|---|---|---|---|');
     rows.forEach((c, i) => out.push(`| ${c.trial ? 'trial' : i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
     out.push(''); }
-  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos)) { const pg = games.filter(g => g.version === pv.version);
+  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos && v.target)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length || pv.circuit) {
       const played = [...new Set(pg.map(g => g.us.team))].sort();
       const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;

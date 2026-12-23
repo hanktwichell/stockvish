@@ -247,6 +247,7 @@ Choices:
     - Doing it while someone waits was tried first and found almost nothing: the effects are 1 to 3 points, and a live race can only spare each version a few hundred games. Most of what a set is worth is the same in any team, so it only has to be measured once.
     - Measurements are pulled toward the average by their error, or the best of ten versions would mostly be the luckiest.
     - Unusual moves cost a little (`USUAL`): real players with the usual moves win more than games say, likely because the quick pilots undervalue moves like Protect and Swords Dance.
+    - A gain that rounds to 0.0 points isn't a reason to change a set (`LEAST_GAIN`), even when the other version's moves are more usual.
     - The whole team is chosen together, so no item is used twice. Your own sets (`keep`) never change.
     - The card lists every set that beat the most common one, with what it gained. Changing the lists changes what's most common, so run `tune-sets.ts` after `fetch-lists.ts`. Until then the old measurements are compared with the new most common set's own, or not used.
     - **Stat points are tuned the same way** (`scripts/tune-spreads.ts`, `src/data/spreads/<format>.json`, `SetFactory.betterPoints()`): 1.3 points on each team it changes, about a third of them, and those were teams it hadn't seen ([measurements](BENCHMARKS.md#tuning-stat-points)).
@@ -440,6 +441,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/lists.ts`: tournament lists, tuned sets, and sets guessed from teams alike.
   - `test/closed.ts`: drawn teams for closed sheets, and the engine's answers for them as one.
   - `test/preview.ts`: team preview by quick games: the 90 picks, their weights and rates, open and closed sheets.
+  - `test/finder-web.cjs` (part of `npm run test:web`): the finder on the built site with default settings, as a visitor finds it, failing on any error shown. On 23 December a data refresh made the pool 1 over a multiple of 20, the damage table's last block had one Pokémon, and doubles can't start with one. The other tests only used the quickest setting. `calcBattle()` now stands a plain partner beside a lone Pokémon.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
@@ -469,6 +471,10 @@ The Tournament teams card starts with the ten Pokémon whose teams did best and 
   - Adding shares, not multiplying odds: a plan the model thinks unlikely still gets its due once it was seen, and it predicted better.
   - "Same set" means played in the last three hours. The log can't say who plays a team, and the same six twice in three hours is almost always the same person. Replays carry their own time, so an old one imported today counts as old.
   - The result decides how much a game says, so log it ("I won" / "I lost").
+  - **Next game** (`afterLog()`, `setScore()`). Logging a game offers the next preview, with the score worked out from the logged games of this sitting: a set ends at two wins, and the next game starts a new one. Pressing it on an old replay counts from when that game was played, so reviewing a set later works too.
+    - Your last pick (`body.last`) plays every round of the quick games, so its win chance is as well measured as the best one's. It's shown even when it isn't among the six best.
+    - The app doesn't say "keep it" or "change it". In 376 later games of real sets, winners who kept their lead won 47% of the next game and those who changed it 50%; after a loss, 56% and 51%. All of that is within the noise.
+    - One game on the board is one entry in the log: a second press corrects its result.
   - The model's odds are also flattened (to the power 0.6), with or without earlier games: it was too sure of itself.
 - **Worst-case reply.** `RankedAction.worstReply` is the opponent column behind `worst`, from the one-turn table or, for plays scored two turns deep, the lookahead's. The TS card names it when it costs the top play 3+ points (`.risk`), and the Worst case cells show it on hover.
 - **Test my team** (`testTeam()`, `POST /api/jobs/test-team`). It reuses `findTeams()` with `opts.mine`. Your exact sets join the pool after the metagame is drawn, so they're never in it. The team plays every metagame team (not just the first `simMeta`) with twice the games per matchup. Threats come from the pool's one-on-one table (damage and speed). For each metagame Pokémon: which of your six lose to it (m < −0.3) and which beat it (m > 0.3). They're ranked by (losers − answers) × √(share of metagame teams), and only shown when it beats more of yours than it loses to.

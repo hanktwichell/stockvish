@@ -1,0 +1,145 @@
+|t:|1798013131
+|gametype|doubles
+|player|p1|Opponent|101|1697
+|player|p2|Stockvishy|266|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798013173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798013188
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|146/173
+|cant|p2a: Floette|flinch
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2a: Floette|156/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798013203
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798013217
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Incineroar|Fake Out|p2a: Floette
+|-damage|p2a: Floette|136/173
+|cant|p2a: Floette|flinch
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2a: Floette|146/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798013230
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|156/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798013231
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798013245
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|157/172
+|move|p1b: Basculegion|Last Respects|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2a: Floette|166/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|167/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798013255
+|move|p1b: Basculegion|Last Respects|p2a: Floette
+|-damage|p2a: Floette|60/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|4/100
+|-damage|p1b: Basculegion|11/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|29/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Incineroar|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|6/173
+|-damage|p1a: Incineroar|20/100y|[from] Recoil
+|
+|-heal|p2a: Floette|16/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|172/172|[from] Grassy Terrain
+|-heal|p1a: Incineroar|26/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798013259
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

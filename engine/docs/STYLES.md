@@ -34,7 +34,7 @@ Update, Dec 21, 19:40 UTC (3,908 games): the two-Mega team's minimax went 100-10
 111-84 (+4.5 ±13.2). Aggressive is the best of the four on both teams so far, but pooled over both it is 220-175,
 +7.9 ±18.9 wins over expectation: z about 0.8, as likely luck as not, and the offline test of styles against real
 replies put it last (`ENGINE.md`). The other pooled styles: greedy +2.6, minimax -1.8, lookahead -3.4 (each ±19).
-No style is better than another yet, so none goes into a v1.3.x. With more games the two-Mega team's performance
+No style is better than another yet, so none goes into a new version. With more games the two-Mega team's performance
 rating has come down from about 1,635 to about 1,590 (427-368 against an average of 1,565), against Floette
 Goodstuff's 1,568: the gap between the teams is now about 20 points, inside the noise.
 

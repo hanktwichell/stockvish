@@ -1,0 +1,87 @@
+|t:|1798025603
+|gametype|doubles
+|player|p1|Stockvishy|266|1654
+|player|p2|Opponent|2|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gengar, L50, M, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798025611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kommo-o|atk|1
+|turn|1
+|
+|t:|1798025613
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Basculegion|148/197|[from] Recoil
+|move|p1b: Staraptor|Brave Bird|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|-damage|p1b: Staraptor|139/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798025614
+|switch|p2a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|2
+|
+|t:|1798025616
+|switch|p1a: Heatran|Heatran, L50, F|168/168
+|move|p1b: Staraptor|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Incineroar
+|move|p2a: Rillaboom|U-turn|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|157/168
+|
+|-heal|p1a: Heatran|167/168|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798025619
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Staraptor|71/189|[from] Recoil
+|
+|win|Stockvishy

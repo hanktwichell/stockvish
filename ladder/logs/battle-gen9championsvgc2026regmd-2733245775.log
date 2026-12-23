@@ -1,0 +1,218 @@
+|t:|1798014340
+|gametype|doubles
+|player|p1|Opponent|2|1550
+|player|p2|Stockvish Bot|266|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798014349
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F, shiny|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798014352
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Incineroar|Parting Shot|p2a: Dragonite
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2a: Dragonite|spa|1
+|
+|t:|1798014352
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|
+|upkeep
+|turn|2
+|
+|t:|1798014354
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|196/207
+|move|p2a: Dragonite|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|47/100
+|move|p1a: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|64/207
+|-status|p2b: Kingambit|par
+|
+|-heal|p1a: Raichu|53/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|76/207 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798014357
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Primarina|90/100
+|-damage|p1b: Rillaboom|73/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/207 par
+|-damage|p1b: Rillaboom|63/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|19/100
+|
+|-heal|p1b: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|96/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|22/207 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798014360
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|101/155
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Primarina|88/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|93/168
+|
+|-heal|p2b: Sneasler|110/155|[from] Grassy Terrain
+|-heal|p1a: Primarina|94/100|[from] Grassy Terrain
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798014360
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|53/100
+|turn|5
+|
+|t:|1798014364
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-heal|p2b: Sneasler|119/155|[from] Grassy Terrain
+|-heal|p1b: Raichu|59/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798014366
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798014369
+|switch|p1b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|44/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|69/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798014371
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|68/100
+|move|p1a: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|101/210
+|
+|upkeep
+|turn|8
+|
+|t:|1798014375
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|-damage|p2b: Sneasler|104/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|36/100
+|move|p1a: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798014377
+|switch|p2a: Kingambit|Kingambit, L50, F|22/207 par
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|59/100
+|turn|9
+|
+|t:|1798014379
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|24/100
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798014381
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

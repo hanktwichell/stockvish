@@ -5,6 +5,7 @@
 
 pub mod baselines;
 pub mod eval;
+pub mod matchup;
 pub mod mcts;
 pub mod features;
 pub mod human;
@@ -45,12 +46,29 @@ fn move_type_for(b: &Battle, p: Pos, mid: MoveId) -> Type {
     mv.typ
 }
 
+/// Whether it could be snowing by the time a side's Pokémon moves, though it isn't yet: a Mega Evolution that brings
+/// it (Mega Froslass, whose Aurora Veil on the turn it evolves is the point of its teams), one of ours that brings it in
+/// from the bench, or a move of the partner's.
+fn snow_may_come(b: &Battle, p: Pos) -> bool {
+    let k = ids();
+    let d = dex();
+    let brings = |sp: SpeciesId| d.sp(sp).abilities.first() == Some(&k.a_snowwarning);
+    (0..2).any(|s| {
+        !b.sides[s].mega_used
+            && b.sides[s].active.iter().any(|&i| i < 6 && !b.sides[s].mons[i as usize].fainted && b.sides[s].mons[i as usize].can_mega.map_or(false, brings))
+    }) || {
+        let own = &b.sides[p.side as usize];
+        (0..own.n as usize).any(|i| !own.active.contains(&(i as u8)) && !own.mons[i].fainted && own.mons[i].ability == k.a_snowwarning)
+            || b.ally_alive(p).map_or(false, |q| b.m(q).moves.iter().any(|&m| d.mv(m).weather.as_deref().map_or(false, |w| Weather::parse(w) == Weather::Snow)))
+    }
+}
+
 /// Options that can't be right: status moves that must fail, single-target attacks into an immunity, Protect
 /// right after Protect, setting a weather/terrain/Tailwind/screen that is already up.
 pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     let k = ids();
     let d = dex();
-    let SlotChoice::Move { slot, target, .. } = *o else { return false };
+    let SlotChoice::Move { slot, target, mega } = *o else { return false };
     if slot == 4 {
         return false;
     }
@@ -69,7 +87,7 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     }
     if (mid == k.m_reflect && b.sides[side].cond.reflect > 1)
         || (mid == k.m_lightscreen && b.sides[side].cond.light_screen > 1)
-        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || b.weather() != Weather::Snow))
+        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || (b.weather() != Weather::Snow && !snow_may_come(b, p))))
     {
         return true;
     }
@@ -131,7 +149,15 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     if !mv.target.is_spread() && !mv.ignore_immunity.unwrap_or(false) {
         let mut am = ActiveMove::new(mid);
         am.typ = move_type_for(b, p, mid);
-        if b.move_immune(p, t, &am) {
+        // the weather gives Weather Ball its type, and may yet change
+        if mid != k.m_weatherball && b.move_immune(p, t, &am) {
+            // a Pokémon that Mega Evolves this turn attacks with the new ability (Aerilate, Scrappy)
+            if let Some(forme) = m.can_mega.filter(|_| mega) {
+                let mut after = *b;
+                after.sides[side].mons[b.sides[side].active[p.slot as usize] as usize].ability = d.sp(forme).abilities.first().copied().unwrap_or(m.ability);
+                am.typ = move_type_for(&after, p, mid);
+                return after.move_immune(p, t, &am);
+            }
             return true;
         }
     }
@@ -524,6 +550,57 @@ fn stall_slots(b: &Battle, side: usize, c: &Choice) -> u32 {
         .count() as u32
 }
 
+/// The move race (`$VGC_MOVE_RACE=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, spec `mr=`): the last SHARE (0.5) of a decision's time
+/// plays the search's KEEP (6) best choices against the same replies with the same dice, TURNS further turns as people
+/// play (`human::model`) and then the evaluation; WEIGHT (0.6) of the race and the rest of the search's value decide.
+/// Games played on like that predict who really wins (docs/ENGINE.md, Dec 23). 0 turns, the default: off.
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct MoveRace {
+    pub turns: u16,
+    pub share: f32,
+    pub weight: f32,
+    pub keep: usize,
+}
+
+/// How many games of the race weigh as much as the search does (a game's result between two choices is about 0.3 off,
+/// the search's difference between them about 0.04).
+const RACE_DOUBT: f64 = 60.0;
+
+pub fn parse_move_race(s: &str) -> Option<MoveRace> {
+    let mut it = s.split('/');
+    let turns = it.next()?.parse().ok()?;
+    let mut num = |d: f32| it.next().map_or(Some(d), |x| x.parse::<f32>().ok());
+    let (share, weight, keep) = (num(0.5)?, num(0.6)?, num(6.0)?);
+    Some(MoveRace { turns, share: share.clamp(0.05, 0.95), weight: weight.clamp(0.0, 1.0), keep: (keep as usize).max(2) })
+}
+
+thread_local! {
+    /// A player's own move race, over the environment's.
+    pub static MOVE_RACE: std::cell::Cell<Option<MoveRace>> = const { std::cell::Cell::new(None) };
+}
+
+fn move_race() -> Option<MoveRace> {
+    static ENV: std::sync::OnceLock<Option<MoveRace>> = std::sync::OnceLock::new();
+    MOVE_RACE.with(|c| c.get()).or_else(|| *ENV.get_or_init(|| std::env::var("VGC_MOVE_RACE").ok().and_then(|x| parse_move_race(&x)))).filter(|r| r.turns > 0)
+}
+
+/// One game of the move race: this turn's choices, then `turns` turns as people play them, then the evaluation (or the
+/// result, once it's over). Side 0's value and the turns played.
+fn played_on(b: &Battle, ch: [Choice; 2], turns: u16, seed: u64) -> (f32, u32) {
+    use player::Player;
+    let mut rng = Xoshiro::new(seed);
+    let mut t = *b;
+    advance(&mut t, &mut Ctx::new(&mut rng), ch);
+    let mut p = [1u64, 2].map(|k| player::HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false });
+    let mut n = 1;
+    while n <= turns as u32 && !t.ended && t.request == RequestKind::Move {
+        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        advance(&mut t, &mut Ctx::new(&mut rng), c);
+        n += 1;
+    }
+    (eval::evaluate(&t), n)
+}
+
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
     search_multi_with(dets, side, p, &[])
 }
@@ -539,6 +616,18 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         &endgame
     } else {
         p
+    };
+    // the move race takes its share from the end
+    let whole = p;
+    let race = move_race().filter(|_| b.request == RequestKind::Move && human::model().is_some());
+    let cutp;
+    let p = match race {
+        Some(r) => {
+            let left = 1.0 - r.share;
+            cutp = SearchParams { time_ms: (p.time_ms as f32 * left) as u64, max_sims: (p.max_sims as f32 * left).ceil() as u64, ..p.clone() };
+            &cutp
+        }
+        None => p,
     };
     let mut mine = candidates(b, side);
     for c in extra {
@@ -687,6 +776,8 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
         })
     };
+    // what our own turn 1s in earlier games against them say about these choices
+    let own = human::own_opening_bonus(b, side, &mine);
     let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
         let m: Vec<f32> = (0..n)
             .map(|i| {
@@ -710,6 +801,11 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                         *x += sb * k as f32;
                     }
                 }
+            }
+        }
+        if let Some(own) = &own {
+            for (r, &o) in m.chunks_mut(cols).zip(own) {
+                r.iter_mut().for_each(|x| *x += o);
             }
         }
         if lam > 0.0 {
@@ -807,7 +903,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     }
     let (sol_m, m_final) = solve(&sum, &cnt, &dsum, &dcnt, lam);
     let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
-    let row_values: Vec<f32> = (0..rows)
+    let mut row_values: Vec<f32> = (0..rows)
         .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
         .collect();
     // the opponent model as the search ends: its strategy mixed with the human policy by the prior's weight
@@ -817,10 +913,96 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut order: Vec<usize> = (0..cols).collect();
     order.sort_by(|&a, &b| model[b].partial_cmp(&model[a]).unwrap());
     let plausible: Vec<usize> = order.iter().enumerate().filter(|(k, &j)| *k < 3 || model[j] >= 0.03).map(|(_, &j)| j).collect();
-    let row_worst: Vec<f32> = (0..rows)
+    let mut row_worst: Vec<f32> = (0..rows)
         .map(|i| plausible.iter().map(|&j| m_final[i * cols + j]).fold(f32::INFINITY, f32::min))
         .collect();
-    let sol = sol_m;
+    let mut sol = sol_m;
+    if let Some(r) = race.filter(|_| rows > 1) {
+        let mut alive: Vec<usize> = (0..rows).collect();
+        alive.sort_by(|&x, &y| row_values[y].partial_cmp(&row_values[x]).unwrap());
+        alive.truncate(r.keep);
+        // the replies, spread over the draws as their chances are
+        let tot: f32 = model.iter().sum();
+        let start = Xoshiro::new(p.seed ^ 0x4ACE).next_u64() as f64 / u64::MAX as f64;
+        let draw = |k: u64| {
+            let mut x = ((start + k as f64 * 0.618_033_988_749_894_9).fract() as f32) * tot;
+            for (j, &q) in model.iter().enumerate() {
+                if x < q {
+                    return j;
+                }
+                x -= q;
+            }
+            order[0]
+        };
+        let (mut rsum, mut k) = (vec![0f64; rows], 0u64);
+        let (sims0, share) = (sims, r.share as f64);
+        let raced = alive.clone();
+        // the first half of what time is left for all of them, the second for the best three
+        let from = t0.elapsed().as_millis() as f64;
+        let left = (whole.time_ms as f64 - from).max(0.0);
+        let mut halfway = (vec![], 1.0);
+        let own = |i: usize| own.as_ref().map_or(0.0, |o| o[i]) as f64;
+        for (stage, keep) in [(1.0, r.keep), (2.0, 3)] {
+            if stage > 1.0 {
+                alive.sort_by(|&x, &y| (rsum[y] + own(y) * k as f64).partial_cmp(&(rsum[x] + own(x) * k as f64)).unwrap());
+                alive.truncate(keep);
+                halfway = (rsum.clone(), k as f64);
+            }
+            loop {
+                let one = |k: u64| -> Vec<(f32, u32)> {
+                    let (j, sd) = (draw(k), p.seed ^ 0x4ACE ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+                    alive.iter().map(|&i| { let (d, a, c) = pair(i * cols + j); played_on(d, [a, c], r.turns, sd) }).collect()
+                };
+                let res: Vec<Vec<(f32, u32)>> = if threads == 1 {
+                    vec![one(k)]
+                } else {
+                    std::thread::scope(|s| {
+                        let hs: Vec<_> = (0..threads as u64).map(|t| { let one = &one; s.spawn(move || one(k + t)) }).collect();
+                        hs.into_iter().map(|h| h.join().unwrap()).collect()
+                    })
+                };
+                k += res.len() as u64;
+                for g in &res {
+                    for (&i, &(v, n)) in alive.iter().zip(g) {
+                        rsum[i] += if side == 0 { v } else { 1.0 - v } as f64;
+                        sims += n as u64;
+                    }
+                }
+                let time_up = t0.elapsed().as_millis() as f64 >= from + left * stage / 2.0;
+                if time_up || (whole.max_sims > 0 && (sims - sims0) as f64 >= whole.max_sims as f64 * share * stage / 2.0) {
+                    break;
+                }
+            }
+        }
+        // each raced choice's rate: a finalist's over all its games, another's as far from the finalists' as it was in
+        // the games they shared
+        let mean = |v: &[f64], n: f64| alive.iter().map(|&i| v[i]).sum::<f64>() / alive.len() as f64 / n;
+        let gap = mean(&rsum, k as f64) - mean(&halfway.0, halfway.1);
+        let rate = |i: usize| (own(i) + if alive.contains(&i) { rsum[i] / k as f64 } else { halfway.0[i] / halfway.1 + gap }) as f32;
+        // a race cut short by the clock says little: its say grows with its games
+        let trust = |i: usize| { let n = if alive.contains(&i) { k as f64 } else { halfway.1 }; r.weight * (n / (n + RACE_DOUBT)) as f32 };
+        // the race's differences, at the search's level
+        let shift = raced.iter().map(|&i| trust(i) * (row_values[i] - rate(i))).sum::<f32>() / raced.iter().map(|&i| trust(i)).sum::<f32>().max(1e-9);
+        if std::env::var_os("VGC_RACE_DEBUG").is_some() {
+            for &i in &raced {
+                eprintln!("{:<40} search {:.3} race {:.3} weight {:.2} games {k}", b.choice_string(side, &mine[i]), row_values[i], rate(i), trust(i));
+            }
+        }
+        for &i in &raced {
+            let v = (row_values[i] + trust(i) * (rate(i) + shift - row_values[i])).clamp(0.0, 1.0);
+            row_worst[i] = (row_worst[i] + v - row_values[i]).clamp(0.0, 1.0);
+            row_values[i] = v;
+        }
+        // the best of them, by any reading of the result
+        let top = raced.iter().map(|&i| row_values[i]).fold(f32::MIN, f32::max);
+        sol.row = vec![0.0; rows];
+        for &i in &raced {
+            sol.row[i] = ((row_values[i] - top) / 0.01).exp();
+        }
+        let z: f32 = sol.row.iter().sum();
+        sol.row.iter_mut().for_each(|x| *x /= z);
+        sol.value = top;
+    }
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let (opp_eq, eq_value) = if lam > 0.0 {
         let e = solve(&sum, &cnt, &dsum, &dcnt, 0.0).0;

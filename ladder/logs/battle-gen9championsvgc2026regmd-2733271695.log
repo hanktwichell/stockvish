@@ -1,0 +1,218 @@
+|t:|1798020788
+|gametype|doubles
+|player|p1|Opponent|169|1735
+|player|p2|Stockvishy|266|1818
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798020796
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798020800
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|switch|p2b: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2b: Gardevoir|Liquid Voice|Trace|[from] ability: Trace|[of] p1a: Primarina
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|91/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798020803
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|77/100
+|-start|p1a: Primarina|Throat Chop|[silent]
+|move|p2b: Gardevoir|Expanding Force|p1a: Primarina|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Primarina|12/100
+|cant|p1a: Primarina|move: Throat Chop
+|
+|-heal|p1a: Primarina|18/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798020805
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|29/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|54/100|[from] item: Sitrus Berry
+|-damage|p2a: Incineroar|39/172|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|82/172|[from] item: Sitrus Berry
+|move|p2b: Gardevoir|Expanding Force|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Primarina|move: Protect
+|-resisted|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|30/100
+|
+|-heal|p1a: Primarina|24/100|[from] item: Leftovers
+|-end|p1a: Primarina|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1798020808
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Incineroar|Parting Shot|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Gardevoir|Hyper Voice|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Primarina|move: Protect
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-heal|p1a: Primarina|30/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798020808
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798020810
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|move|p2b: Gardevoir|Expanding Force|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-supereffective|p1b: Sneasler|2
+|-damage|p1a: Golisopod|73/100
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798020812
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|6
+|
+|t:|1798020814
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Regidrago
+|-damage|p2a: Regidrago|152/275
+|-status|p2a: Regidrago|slp
+|cant|p2a: Regidrago|slp
+|move|p1a: Golisopod|Leech Life|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798020815
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|7
+|
+|t:|1798020817
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Dire Claw|p2a: Indeedee
+|-crit|p2a: Indeedee
+|-damage|p2a: Indeedee|46/154
+|-status|p2a: Indeedee|par
+|-damage|p1b: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p1b: Sneasler
+|move|p2b: Gardevoir|Expanding Force|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|59/100
+|move|p1a: Golisopod|Leech Life|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-heal|p1a: Golisopod|74/100|[from] drain|[of] p2a: Indeedee
+|-damage|p1a: Golisopod|58/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798020818
+|switch|p1b: Primarina|Primarina, L50, M|30/100
+|turn|8
+|
+|t:|1798020820
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Primarina|[spread] 
+|-activate|p1a: Golisopod|move: Protect
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1b: Primarina|36/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798020822
+|move|p2b: Gardevoir|Expanding Force|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|30/100
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Golisopod|Leech Life|p2b: Gardevoir
+|-damage|p2b: Gardevoir|50/171
+|-heal|p1a: Golisopod|71/100|[from] drain|[of] p2b: Gardevoir
+|
+|upkeep
+|turn|10
+|
+|t:|1798020824
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798020826
+|move|p2b: Gardevoir|Expanding Force|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|34/100
+|move|p1a: Golisopod|Leech Life|p2b: Gardevoir
+|-damage|p2b: Gardevoir|0 fnt
+|-heal|p1a: Golisopod|50/100g|[from] drain|[of] p2b: Gardevoir
+|faint|p2b: Gardevoir
+|
+|win|Opponent

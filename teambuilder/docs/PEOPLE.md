@@ -50,8 +50,31 @@ Building with the events up to Dec 12 and rating with the later ones gives 43, 5
 
 The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
 
+## Moves and natures
+
+Adding every set's moves and nature to the model helps about as much as items and teammates did (log loss 0.6625, z 3.8). `scripts/match-sets.py` uses that to look for sets that beat the most used one. For most Pokémon there is nothing to gain: a changed set was worth only 0.2 to 0.4 points on unseen events, against 0.9 by its own rating. The clearest are Jolly over Adamant on Basculegion, and Gunk Shot and Rock Tomb over Dire Claw and Fake Out on a White Herb Sneasler. The list is in [`results/matches/sets.md`](../results/matches/sets.md), and the eight teams use it.
+
+## Does the simulator know this too?
+
+`scripts/sim-vs-people.py` played the 550 matchups of the tournament field that people really played (10 games each, `search:20:hp=0.9` with the v1.3 net) and compared them with the 2,531 real matches, at equal skill. A coefficient of 1 is a perfect guide and 0 is no guide.
+
+| | Coefficient |
+|---|---|
+| Simulator alone | 0.20 ± 0.05 |
+| People model alone, fitted on other events | 0.93 ± 0.13 |
+| Beside the people model: how strong the simulator thinks a team is | −0.06 ± 0.11 |
+| Beside the people model: what the simulator thinks of this matchup | 0.21 ± 0.06 |
+
+About half of the simulator's matchup differences are luck in 10 games, so the last figure would be near 0.4 with many games. The simulator tells us nothing about which team is strong that the matches don't tell better. It does know something extra about which matchups are good or bad. So for tournaments, **real matches choose the team and the simulator prepares its matchups**. For the ladder, where the opponents are programs, the simulator stays the better guide ([FORGE.md](FORGE.md)).
+
+## Matchups of the best teams
+
+`scripts/match-prep.py` combines the two for six teams, after about 590 simulated games each against the tournament field: [`results/matches/prep.md`](../results/matches/prep.md). Mega Raichu Y + Mega Salamence with the core is the best new team by both: 59% by the matches after the search's correction (63% before) and 66.5 ± 1.8% in the simulator. Our Salamence / Kingambit / Arcanine-Hisui team is level with it at 62% and 64%. Mega Charizard Y + Mega Metagross + Regidrago is the one they disagree on: 58% corrected against 42%.
+
+Most of the six have trouble with Kingambit and Indeedee-F, and with rain or Archaludon teams. All do well against Rillaboom, Primarina and Heatran, which are most of the Froslass teams.
+
 ## What this cannot tell
 
-- Moves and stat points are not in the model. It can't see that an item needs a partner either; the search has a rule for the terrain seeds.
+- Stat points are not in the data, and the team ratings above don't use moves. The model can't see that an item needs a partner either; the search has a rule for the terrain seeds.
 - Players choose their teams. Skill is taken out as far as each player's other results show it, but a team that good players like still looks a little better than it is.
 - Those events are online and mostly small. The field moves, and the ratings are only for the field in `meta/tour-field`.

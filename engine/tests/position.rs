@@ -157,3 +157,157 @@ fn habits_move_the_model() {
     assert!(probs(2, 2, h.clone())[2] > probs(2, 2, serde_json::json!({"moves": h["moves"]}))[2]);
     assert_eq!(probs(3, 2, h), base);
 }
+
+/// Whole combinations of the unseen are drawn by their chances where the client sends them, for the opponent only.
+#[test]
+fn backs_are_drawn_whole() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let mut v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let me = v["side"].as_u64().unwrap() as usize;
+    let list = v["sides"][1 - me]["pokemon"].as_array().unwrap().clone();
+    let shown = list.iter().filter(|p| p["revealed"] == true).count();
+    let rest: Vec<usize> = (0..list.len()).filter(|&i| list[i]["revealed"] != true).collect();
+    let left = 4 - shown;
+    assert!(left >= 1 && rest.len() >= left + 1, "the state needs Pokémon still to be seen");
+    let a: Vec<usize> = rest[..left].to_vec();
+    let b: Vec<usize> = rest[rest.len() - left..].to_vec();
+    // a combination that can't be (too many, or one already shown) is left out
+    v["sides"][1 - me]["backs"] = serde_json::json!([[a, 0.2], [b, 0.8], [rest, 5.0]]);
+    let dex = vgc::dex::dex();
+    let names = |q: &vgc::position::Position| -> Vec<u16> { (0..4).map(|i| q.battle.sides[1 - me].mons[i].species as u16).collect() };
+    let has = |q: &vgc::position::Position, c: &[usize]| {
+        let n = names(q);
+        c.iter().all(|&i| n.contains(&(dex.species_id(list[i]["species"].as_str().unwrap()).unwrap() as u16)))
+    };
+    let dets = determinizations(&v, 400, 7).unwrap();
+    assert!(has(&dets[0], &b), "the first guess is the likeliest");
+    let (na, nb) = (dets.iter().filter(|q| has(q, &a)).count(), dets.iter().filter(|q| has(q, &b)).count());
+    assert_eq!(na + nb, 400);
+    assert!((50..=112).contains(&na), "{na} of 400 with a chance of 0.2");
+}
+
+/// The move race (`search::MOVE_RACE`): the pick is the choice its values put first, a choice it left halfway included.
+#[test]
+fn move_race_ranks_the_best_moves() {
+    use vgc::search::{MOVE_RACE, SearchParams, parse_move_race, search_multi};
+    assert!(parse_move_race("x").is_none());
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let dets: Vec<_> = determinizations(&serde_json::from_str(&text).unwrap(), 4, 3).unwrap().into_iter().map(|p| p.battle).collect();
+    let p = SearchParams { time_ms: 60_000, max_sims: 4000, threads: 1, seed: 7, human: 0.9, ..Default::default() };
+    let run = |r: &str| {
+        MOVE_RACE.with(|c| c.set(parse_move_race(r)));
+        let x = search_multi(&dets, 0, &p);
+        MOVE_RACE.with(|c| c.set(None));
+        x
+    };
+    let raced_ok = |v: &[f32]| v.iter().all(|x| (-0.001..=1.001).contains(x));
+    let (off, zero, on) = (run("0"), run("4/0.5/0"), run("4/0.5/1"));
+    for r in [&zero, &on] {
+        assert!((r.policy.iter().sum::<f32>() - 1.0).abs() < 1e-3);
+        let top = (0..r.choices.len()).max_by(|&a, &b| r.row_values[a].partial_cmp(&r.row_values[b]).unwrap()).unwrap();
+        assert_eq!(r.best(), r.choices[top]);
+        assert!((0.0..=1.0).contains(&r.value));
+        assert!(raced_ok(&r.row_values) && raced_ok(&r.row_worst));
+        assert_eq!(r.choices.len(), off.choices.len());
+    }
+}
+
+/// What we chose on turn 1 of earlier games with these leads on both sides is worth more after wins and less after
+/// losses, in the search with the move race too.
+#[test]
+fn own_openings_move_our_choices() {
+    use vgc::search::human::{own_opening_bonus, OwnOpenings, OWN_OPENINGS};
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let state = |turn: u32| {
+        let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+            mon("incineroar", ["fakeout", "flareblitz", "partingshot", "protect"], Some(0)),
+            mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+            mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+        ]});
+        serde_json::json!({"request": "move", "side": 0, "turn": turn, "field": {}, "sides": [side(), side()]})
+    };
+    let four = ["incineroar", "whimsicott", "garchomp"];
+    let game = |a: serde_json::Value, won: u8| serde_json::json!({"l": ["whimsicott", "incineroar"], "b": ["incineroar", "whimsicott"], "f": four, "a": a, "w": won});
+    let lost = game(serde_json::json!([["incineroar", "fakeout", "whimsicott", 0], ["whimsicott", "tailwind", "", 0]]), 0);
+    let won = game(serde_json::json!([["incineroar", "protect", "", 0], ["whimsicott", "moonblast", "incineroar", 0]]), 1);
+    let past = |g: Vec<serde_json::Value>| Some((0, OwnOpenings::from_json(&serde_json::json!({"four": four, "games": g}))));
+    let b = from_json(&state(1)).unwrap().battle;
+    let mine = b.legal_choices(0, false);
+    let at = |s: &str| mine.iter().position(|c| b.choice_string(0, c) == s).unwrap_or_else(|| panic!("{s}: {:?}", mine.iter().map(|c| b.choice_string(0, c)).collect::<Vec<_>>()));
+    let set = |v| OWN_OPENINGS.with(|o| *o.borrow_mut() = v);
+    let mixed: Vec<_> = (0..12).map(|i| if i % 2 == 0 { lost.clone() } else { won.clone() }).collect();
+    set(past(mixed.clone()));
+    let v = own_opening_bonus(&b, 0, &mine).unwrap();
+    let (bad, half, good, new) = (v[at("move 1 2, move 3")], v[at("move 1 2, move 4")], v[at("move 4, move 2 1")], v[at("move 2 1, move 2 2")]);
+    assert!(bad < half && half < new && new < good, "{bad} {half} {new} {good}");
+    assert!(new == 0.0 && bad > -0.25 && good < 0.25);
+    // the other target of the same move isn't what was played
+    assert_eq!(v[at("move 1 1, move 4")], 0.0);
+    // another turn, or never these leads: nothing
+    assert!(own_opening_bonus(&from_json(&state(2)).unwrap().battle, 0, &mine).is_none());
+    let mut other = lost.clone();
+    other["b"] = serde_json::json!(["garchomp", "incineroar"]);
+    set(past(vec![other]));
+    assert!(own_opening_bonus(&b, 0, &mine).is_none());
+    // the search values the losing choice lower than without the memory, by about the bonus, race or not
+    use vgc::search::{parse_move_race, search_multi_with, SearchParams, MOVE_RACE};
+    let bad = mine[at("move 1 2, move 3")];
+    let value = |g: Option<(usize, OwnOpenings)>, race: Option<&str>| {
+        set(g);
+        MOVE_RACE.with(|c| c.set(race.and_then(parse_move_race)));
+        let r = search_multi_with(&[b], 0, &SearchParams { time_ms: 60_000, max_sims: 30_000, seed: 3, threads: 1, human: 0.9, ..Default::default() }, &[bad]);
+        MOVE_RACE.with(|c| c.set(None));
+        set(None);
+        r.row_values[r.choices.iter().position(|c| *c == bad).unwrap()]
+    };
+    let all_lost = || past(vec![lost.clone(); 10]);
+    for race in [None, Some("2/0.5/0.6/40")] {
+        let (with, without) = (value(all_lost(), race), value(None, race));
+        assert!(with < without - 0.05, "{race:?}: {with} against {without}");
+    }
+}
+
+/// Moves that only work because of what the same turn brings are worth a look: Aurora Veil as Froslass Mega Evolves into
+/// Snow Warning (its teams' usual turn 1), Mega Salamence's Aerilate Double-Edge into a Ghost, Weather Ball in the sun.
+#[test]
+fn moves_that_the_turn_makes_work() {
+    let mon = |sp: &str, ability: &str, item: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": ability, "item": item, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let read = |ours: serde_json::Value, weather: &str| {
+        let foes = serde_json::json!([
+            mon("gholdengo", "goodasgold", "lifeorb", ["makeitrain", "shadowball", "nastyplot", "protect"], Some(0)),
+            mon("kingambit", "defiant", "blackglasses", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1)),
+        ]);
+        let side = |p: serde_json::Value| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": p});
+        let field = if weather.is_empty() { serde_json::json!({}) } else { serde_json::json!({"weather": weather, "weatherTurns": 4}) };
+        from_json(&serde_json::json!({"request": "move", "side": 0, "turn": 1, "field": field, "sides": [side(ours), side(foes)]})).unwrap().battle
+    };
+    let useless = |b: &vgc::state::Battle, slot: u8, target: i8, mega: bool| {
+        vgc::search::slot_useless(b, vgc::state::Pos::new(0, 0), &vgc::sim::choice::SlotChoice::Move { slot, target, mega })
+    };
+    let veil = ["auroraveil", "blizzard", "shadowball", "protect"];
+    let partner = || mon("kingambit", "defiant", "chopleberry", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1));
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "froslassite", veil, Some(0)), partner()]), "");
+    assert!(!useless(&b, 0, 0, true));
+    let c = vgc::search::candidates(&b, 0);
+    assert!(c.iter().any(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })), "{c:?}");
+    // it really goes up
+    let mut won = b;
+    let mut rng = vgc::rng::Xoshiro::new(5);
+    let mut cx = vgc::sim::Ctx::new(&mut rng);
+    let foe = vgc::search::candidates(&b, 1)[0];
+    vgc::search::advance(&mut won, &mut cx, [*c.iter().find(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })).unwrap(), foe]);
+    assert!(won.sides[0].cond.aurora_veil > 0);
+    // without the stone and with nobody to bring snow it still fails
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "focussash", veil, Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 0, false));
+    let b = read(serde_json::json!([mon("salamence", "intimidate", "salamencite", ["doubleedge", "dragonclaw", "tailwind", "protect"], Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 1, false) && !useless(&b, 0, 1, true));
+    let b = read(serde_json::json!([mon("charizard", "solarpower", "choicescarf", ["weatherball", "heatwave", "solarbeam", "protect"], Some(0)), partner()]), "sunnyday");
+    assert!(!useless(&b, 0, 1, false));
+}

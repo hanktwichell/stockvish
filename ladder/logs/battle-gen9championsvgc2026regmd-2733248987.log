@@ -1,0 +1,181 @@
+|t:|1798015144
+|gametype|doubles
+|player|p1|Opponent|169|1676
+|player|p2|Stockvish Bot|266|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798015152
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798015155
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|131/168
+|move|p2b: Dragonite|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|47/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|72/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Darkest Lariat|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|54/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|110/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798015157
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|75/100
+|move|p1a: Incineroar|Darkest Lariat|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-heal|p1a: Incineroar|78/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|81/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798015160
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798015162
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|34/210
+|move|p2b: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|31/100
+|move|p1a: Incineroar|Darkest Lariat|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p1a: Incineroar|84/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798015162
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|131/168
+|turn|4
+|
+|t:|1798015165
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|179/207
+|move|p2b: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|5/207
+|-damage|p1a: Incineroar|55/100|[from] Recoil
+|move|p2a: Dragonite|Dragon Pulse|p1a: Incineroar
+|-damage|p1a: Incineroar|1/100
+|
+|-heal|p2b: Kingambit|17/207|[from] Grassy Terrain
+|-heal|p1a: Incineroar|7/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798015165
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798015168
+|move|p1b: Sneasler|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|109/168
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|30/100
+|move|p1a: Incineroar|Darkest Lariat|p2a: Dragonite
+|-damage|p2a: Dragonite|46/168
+|cant|p2a: Dragonite|flinch
+|
+|-heal|p2b: Kingambit|29/207|[from] Grassy Terrain
+|-heal|p1a: Incineroar|13/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|36/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798015170
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-heal|p1b: Sneasler|42/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|41/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798015170
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|7
+|
+|t:|1798015172
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|5/207
+|faint|p2a: Dragonite
+|
+|upkeep
+|turn|8
+|
+|t:|1798015174
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

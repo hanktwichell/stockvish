@@ -1,7 +1,10 @@
 //! Game review: for each turn of a logged game (`tools/logs/ingest.js` records, one game or many), each player's
 //! win chance before the turn, the engine's best choice, what the player did, and what it cost.
 //!
-//!   review IN.jsonl [ms=1500] [threads=4] [hp=0.9] [seed=1] [side=0|1] [game=ID] [--json]
+//!   review IN.jsonl [ms=1500] [threads=4] [hp=0.9] [seed=1] [side=0|1] [game=ID] [--json | --values]
+//!
+//! With --values, only each side's win chance before every turn, as JSON lines, also where the log doesn't show the
+//! choice (a review leaves those out, and they are mostly turns that went badly): for comparing it with results.
 //!
 //! Each side's turn is searched as the engine would play it (open sheets: the ingest's state knows both teams), with
 //! the player's actual choice added to the candidates so it gets a value even when the search prunes it. The value
@@ -13,13 +16,14 @@
 //! saw at the time. Its HP is the log's percentages and its stat points are usage's, so damage rolls can be off by
 //! a little.
 use std::io::BufRead;
-use vgc::review::{review_record, teams};
+use vgc::review::{review_record, teams, value_record};
 use vgc::search::SearchParams;
 
 fn main() {
     let mut a: Vec<String> = std::env::args().collect();
     let json = a.iter().any(|x| x == "--json");
-    a.retain(|x| x != "--json");
+    let values = a.iter().any(|x| x == "--values");
+    a.retain(|x| x != "--json" && x != "--values");
     let kv = |k: &str| a.iter().find_map(|x| x.strip_prefix(&format!("{k}=")).map(|v| v.to_string()));
     let ms: u64 = kv("ms").and_then(|v| v.parse().ok()).unwrap_or(1500);
     let threads: usize = kv("threads").and_then(|v| v.parse().ok()).unwrap_or(4);
@@ -36,6 +40,12 @@ fn main() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
         if only_game.as_ref().map_or(false, |x| *x != g) {
+            continue;
+        }
+        if values {
+            for r in value_record(&v, &params, only_side) {
+                println!("{r}");
+            }
             continue;
         }
         let rows = review_record(&v, &params, only_side);

@@ -3,9 +3,9 @@
  * the network when it answers and from the cache when it doesn't, except content-hashed chunks and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
-const CACHE = 'stockvish-ba274c9524ff';
+const CACHE = 'stockvish-950f7942d468';
 /** The app shell, the engine and the default regulation's usage stats, cached on install. */
-const PRECACHE = ["./","api-worker.js","app.js","brand.css","chunks/chunk-DR2PFZCU.js","chunks/chunk-KMGGI6KL.js","chunks/sets-Z4LUJ2CX.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
+const PRECACHE = ["./","api-worker.js","app.js","brand.css","chunks/chunk-CYDKA53F.js","chunks/chunk-SAC2HI2H.js","chunks/sets-XE6P2H6A.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
