@@ -1438,3 +1438,11 @@ See the log at the end of this file.
   teams). `data/teams_md.json` lists two Berries and an ability the regulation doesn't have; a guess at a hidden set that drew one
   made the engine refuse the position ("unknown item"), and the harness's fallback player moved. An unknown item or ability of
   theirs now counts as not known; in our own sets it is still an error. Test: `unknown_guesses_are_not_known`.
+- Dec 23, **v1.7 against v1.6: 348-252 (58.0% [54.0, 62.0], about +56 Elo)**. 600 games in Showdown's simulator, both at full
+  ladder settings (2 s, 8 s previews, closed sheets, memory), ten pairings of our teams, each side playing each team in turn. v1.7
+  was ahead in nine of the ten pairings, and by the same margin early and late in the match (57%, 59%, 58% by thirds). No errors, no fallbacks.
+  Played before the unknown-guess fix above, which matters about once in 2,400 decisions. The final build, with that fix, passed all tests and
+  played 40 more games (23 won) without an error or a fallback. This is against one opponent that plays our own way: v1.7 is not yet
+  measured against Tyranitar or on the ladder.
+- Dec 23, **v1.7 as proposed**: v1.6's spec with `:rp=…/data/candidates/reply_v17.json:ag=1` added:
+  `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own:rp=…/reply_v17.json:ag=1`.

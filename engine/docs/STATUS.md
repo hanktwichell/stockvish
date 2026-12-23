@@ -1,4 +1,4 @@
-# Status (agent 1, Dec 20, 2026)
+# Status (agent 1, Dec 23, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).
@@ -46,12 +46,22 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite v1.7 (finished Dec 23; not on the ladder: the owner decides)
+
+- Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
+- New since v1.6: a second look at what the opponent will do, once the search knows how well each of their options does (`rp`);
+  a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
+- Not yet measured against Tyranitar or on the ladder. Spec and measurements: docs/ENGINE.md, Dec 23.
+
 ## Dragonite v1.6 (finished Dec 23; on the ladder from the same day)
 
 - On the ladder since 11:28 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
   and style search on another account.
   Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
+- Ladder by 18:25 UTC on Dec 23: 160-69 (69.9%), performance rating 1,912 ±51 against v1.5's 1,746 ±16 over all its teams and
+  1,828 ±67 on the same account. Much of that gap is the opponents' higher ratings: with opponents and teams accounted for
+  (`tools/ladder_diff.py`) v1.6 is +13 Elo [-64, +91] on v1.5, too few games to say.
 - New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
   (`mr`); team preview plays its best plans out as games (`rc`); it learns from its own results against regulars, plans and
   turn 1s (`own`); it sees Aurora Veil on the turn Froslass Mega Evolves, which every earlier version missed (fixed after that match).
