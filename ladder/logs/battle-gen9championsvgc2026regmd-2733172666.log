@@ -1,0 +1,96 @@
+|t:|1797997634
+|gametype|doubles
+|player|p1|Opponent|1|1768
+|player|p2|Stockvishy|266|1742
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797997642
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797997645
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|9/100
+|-status|p1b: Milotic|par
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|34/100 par|[from] item: Sitrus Berry
+|move|p1a: Arcanine|Head Smash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1b: Milotic|Hypnosis|p2b: Raichu
+|-status|p2b: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1797997648
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1797997650
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|21/207
+|move|p2a: Glimmora|Power Gem|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-crit|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|move|p1b: Milotic|Muddy Water|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Glimmora|64/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797997652
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137 slp
+|turn|3
+|
+|t:|1797997654
+|cant|p2b: Raichu|slp
+|move|p1a: Arcanine|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Power Gem|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Muddy Water|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent
