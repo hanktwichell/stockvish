@@ -88,10 +88,11 @@ same code, 2 s a move.
 |---|---|---|
 | Dragonite v1.4, ladder settings, 2.4 s at preview; Tyranitar before the ladder network | 118-82, 59.0% | 52-66% |
 | Dragonite v1.5, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
-| the same, now predicting picks; 7.5 s at preview for Tyranitar | **121-79, 60.5%** | 54-67% |
+| the same, now predicting picks; 7.5 s at preview for Tyranitar (v1.2) | **121-79, 60.5%** | 54-67% |
+| the same pairings with v1.3 | 119-81, 59.5% | 53-66% |
 
-No decision needed a fallback in any (2,070, 4,017 and 1,966). The third match had the pairings of the second's first 200 games, of which
-the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. In the last two both guess sets from the same file of real teams, with our own 15 taken
+No decision needed a fallback in any (2,070, 4,017, 1,966 and 1,981). The third match had the pairings of the second's first 200 games, of which
+the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. v1.3 scored 1 point less than v1.2, ± 9.5. In all but the first both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
 ## Is it fit for the ladder?
@@ -106,7 +107,11 @@ Hidden teams in Showdown through `engine/harness`, 10 games at once on four core
 | 200 at 0.5 s | `random`, awkward teams | 1,402 | 0 |
 | 60 at 0.5 s, engine restarted 151 times in mid-game | `heuristic`, awkward teams | 458 | 0 |
 
-At 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
+v1.3 went through the same games and 290 more after the last merge: 5,360 decisions, no illegal move and no fallback. Ten times Showdown refused a move
+that a hidden Imprison had sealed; the harness then asks again. Its slowest move took 2.06 s, its slowest preview 7.9 s at `pv=7500`, and its
+largest process was 102 MB.
+
+For v1.2: at 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
 was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. It doesn't use the harness's
 memory of opponents (`mem=`). The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
 foresee a transformation.
@@ -201,7 +206,7 @@ Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyra
 ## Limits
 
 - **It hardly plays ordinary players.** v1.2 is on the ladder, where nearly all opponents are bots. The results against people above are replayed
-  turns and previews, not games.
+  turns and previews, not games. On the ladder v1.2 won 73 of 110 (66%) while Dragonite v1.5 won 68 of 100 on the same account in the same two hours.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
 - It always Mega Evolves as soon as it can.
