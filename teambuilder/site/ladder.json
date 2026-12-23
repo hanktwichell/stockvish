@@ -7,9 +7,9 @@
    "team": "Team A",
    "pilot": "greedy",
    "now": {
-    "rating": 1840,
+    "rating": 1839,
     "se": 29,
-    "w": 150,
+    "w": 149,
     "l": 50
    },
    "before": {
@@ -129,15 +129,15 @@
    "team": "Team S (Snow)",
    "pilot": "cautious",
    "now": {
-    "rating": 1747,
+    "rating": 1749,
     "se": 26,
-    "w": 127,
-    "l": 73
+    "w": 125,
+    "l": 71
    },
    "before": {
-    "rating": 1781,
+    "rating": 1768,
     "se": 38,
-    "w": 63,
+    "w": 59,
     "l": 37
    },
    "members": [
@@ -255,161 +255,26 @@
      "l": 11
     },
     {
-     "name": "Annihilape / Archaludon / Dragapult / Golisopod / Politoed / Rillaboom",
-     "w": 7,
-     "l": 10
+     "name": "Camerupt / Dragapult / Farigiraf / Kingambit / Raichu / Rillaboom",
+     "w": 3,
+     "l": 8
     }
    ],
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
-   "team": "Mega Floette + Mega Garchomp-Z",
-   "pilot": "greedy",
-   "now": {
-    "rating": 1745,
-    "se": 26,
-    "w": 125,
-    "l": 75
-   },
-   "before": {
-    "rating": 1739,
-    "se": 37,
-    "w": 58,
-    "l": 42
-   },
-   "members": [
-    {
-     "species": "Floette-Eternal",
-     "mega": "Floette-Mega",
-     "item": "Floettite",
-     "ability": "Flower Veil",
-     "nature": "Modest",
-     "types": [
-      "Fairy"
-     ],
-     "moves": [
-      "Dazzling Gleam",
-      "Moonblast",
-      "Calm Mind",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Incineroar",
-     "mega": null,
-     "item": "Chople Berry",
-     "ability": "Intimidate",
-     "nature": "Adamant",
-     "types": [
-      "Fire",
-      "Dark"
-     ],
-     "moves": [
-      "Fake Out",
-      "Flare Blitz",
-      "Parting Shot",
-      "Throat Chop"
-     ]
-    },
-    {
-     "species": "Rillaboom",
-     "mega": null,
-     "item": "Assault Vest",
-     "ability": "Grassy Surge",
-     "nature": "Adamant",
-     "types": [
-      "Grass"
-     ],
-     "moves": [
-      "Fake Out",
-      "Grassy Glide",
-      "Wood Hammer",
-      "High Horsepower"
-     ]
-    },
-    {
-     "species": "Sneasler",
-     "mega": null,
-     "item": "Grassy Seed",
-     "ability": "Unburden",
-     "nature": "Adamant",
-     "types": [
-      "Fighting",
-      "Poison"
-     ],
-     "moves": [
-      "Close Combat",
-      "Dire Claw",
-      "Rock Slide",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Dragapult",
-     "mega": null,
-     "item": "Life Orb",
-     "ability": "Clear Body",
-     "nature": "Timid",
-     "types": [
-      "Dragon",
-      "Ghost"
-     ],
-     "moves": [
-      "Shadow Ball",
-      "Draco Meteor",
-      "Will-O-Wisp",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Garchomp",
-     "mega": "Garchomp-Mega-Z",
-     "item": "Garchompite Z",
-     "ability": "Rough Skin",
-     "nature": "Timid",
-     "types": [
-      "Dragon"
-     ],
-     "moves": [
-      "Dragon Pulse",
-      "Earth Power",
-      "Power Gem",
-      "Protect"
-     ]
-    }
-   ],
-   "hardest": [
-    {
-     "name": "Excadrill / Gholdengo / Milotic / Sinistcha / Staraptor / Tyranitar",
-     "w": 27,
-     "l": 21
-    },
-    {
-     "name": "Archaludon / Basculegion / Gardevoir / Golisopod / Indeedee-F / Pelipper",
-     "w": 2,
-     "l": 5
-    },
-    {
-     "name": "Basculegion / Floette-Eternal / Kingambit / Rillaboom / Salamence / Sneasler",
-     "w": 1,
-     "l": 5
-    }
-   ],
-   "paste": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 24 HP / 10 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nDragapult @ Life Orb\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Draco Meteor\n- Will-O-Wisp\n- Protect\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Dragon Pulse\n- Earth Power\n- Power Gem\n- Protect\n"
-  },
-  {
    "team": "Team S (Snow)",
    "pilot": "greedy",
    "now": {
-    "rating": 1741,
+    "rating": 1748,
     "se": 26,
-    "w": 124,
-    "l": 76
+    "w": 125,
+    "l": 74
    },
    "before": {
-    "rating": 1801,
+    "rating": 1803,
     "se": 38,
-    "w": 67,
+    "w": 68,
     "l": 33
    },
    "members": [
@@ -527,21 +392,156 @@
      "l": 11
     },
     {
-     "name": "Annihilape / Archaludon / Dragapult / Golisopod / Politoed / Rillaboom",
-     "w": 7,
-     "l": 10
+     "name": "Camerupt / Dragapult / Farigiraf / Kingambit / Raichu / Rillaboom",
+     "w": 3,
+     "l": 8
     }
    ],
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
+   "team": "Mega Floette + Mega Garchomp-Z",
+   "pilot": "greedy",
+   "now": {
+    "rating": 1745,
+    "se": 26,
+    "w": 123,
+    "l": 74
+   },
+   "before": {
+    "rating": 1736,
+    "se": 37,
+    "w": 57,
+    "l": 42
+   },
+   "members": [
+    {
+     "species": "Floette-Eternal",
+     "mega": "Floette-Mega",
+     "item": "Floettite",
+     "ability": "Flower Veil",
+     "nature": "Modest",
+     "types": [
+      "Fairy"
+     ],
+     "moves": [
+      "Dazzling Gleam",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Incineroar",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Intimidate",
+     "nature": "Adamant",
+     "types": [
+      "Fire",
+      "Dark"
+     ],
+     "moves": [
+      "Fake Out",
+      "Flare Blitz",
+      "Parting Shot",
+      "Throat Chop"
+     ]
+    },
+    {
+     "species": "Rillaboom",
+     "mega": null,
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "types": [
+      "Grass"
+     ],
+     "moves": [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Grassy Seed",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Rock Slide",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Dragapult",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Clear Body",
+     "nature": "Timid",
+     "types": [
+      "Dragon",
+      "Ghost"
+     ],
+     "moves": [
+      "Shadow Ball",
+      "Draco Meteor",
+      "Will-O-Wisp",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Garchomp",
+     "mega": "Garchomp-Mega-Z",
+     "item": "Garchompite Z",
+     "ability": "Rough Skin",
+     "nature": "Timid",
+     "types": [
+      "Dragon"
+     ],
+     "moves": [
+      "Dragon Pulse",
+      "Earth Power",
+      "Power Gem",
+      "Protect"
+     ]
+    }
+   ],
+   "hardest": [
+    {
+     "name": "Excadrill / Gholdengo / Milotic / Sinistcha / Staraptor / Tyranitar",
+     "w": 25,
+     "l": 22
+    },
+    {
+     "name": "Archaludon / Basculegion / Gardevoir / Golisopod / Indeedee-F / Pelipper",
+     "w": 2,
+     "l": 5
+    },
+    {
+     "name": "Basculegion / Floette-Eternal / Kingambit / Rillaboom / Salamence / Sneasler",
+     "w": 1,
+     "l": 5
+    }
+   ],
+   "paste": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 24 HP / 10 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nDragapult @ Life Orb\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Draco Meteor\n- Will-O-Wisp\n- Protect\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Dragon Pulse\n- Earth Power\n- Power Gem\n- Protect\n"
+  },
+  {
    "team": "Team S (Snow)",
    "pilot": "erratic",
    "now": {
-    "rating": 1726,
+    "rating": 1725,
     "se": 26,
-    "w": 122,
-    "l": 78
+    "w": 120,
+    "l": 77
    },
    "before": {
     "rating": 1752,
@@ -664,9 +664,9 @@
      "l": 11
     },
     {
-     "name": "Annihilape / Archaludon / Dragapult / Golisopod / Politoed / Rillaboom",
-     "w": 7,
-     "l": 10
+     "name": "Camerupt / Dragapult / Farigiraf / Kingambit / Raichu / Rillaboom",
+     "w": 3,
+     "l": 8
     }
    ],
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
@@ -801,9 +801,9 @@
      "l": 14
     },
     {
-     "name": "Archaludon / Basculegion-F / Charizard / Garchomp / Golisopod / Pelipper",
-     "w": 2,
-     "l": 8
+     "name": "Annihilape / Archaludon / Dragapult / Golisopod / Politoed / Rillaboom",
+     "w": 0,
+     "l": 7
     }
    ],
    "paste": "Gardevoir @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 28 HP / 30 Def / 8 SpA\nQuiet Nature\n- Hyper Voice\n- Expanding Force\n- Trick Room\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 9 HP / 32 Def / 25 SpD\nSassy Nature\n- Follow Me\n- Helping Hand\n- Trick Room\n- Protect\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 SpD\nQuiet Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nAdamant Nature\n- Fake Out\n- Close Combat\n- Dire Claw\n- Protect\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 31 SpA / 3 SpD / 32 Spe\nTimid Nature\n- Shadow Ball\n- Sludge Bomb\n- Icy Wind\n- Protect\n"
@@ -933,9 +933,9 @@
      "l": 11
     },
     {
-     "name": "Annihilape / Archaludon / Dragapult / Golisopod / Politoed / Rillaboom",
-     "w": 7,
-     "l": 10
+     "name": "Camerupt / Dragapult / Farigiraf / Kingambit / Raichu / Rillaboom",
+     "w": 3,
+     "l": 8
     }
    ],
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
@@ -1056,7 +1056,7 @@
    "hardest": [
     {
      "name": "Excadrill / Gholdengo / Milotic / Sinistcha / Staraptor / Tyranitar",
-     "w": 3,
+     "w": 4,
      "l": 6
     },
     {
@@ -1431,10 +1431,10 @@
    "pilot": "greedy",
    "now": null,
    "before": {
-    "rating": 1658,
-    "se": 36,
-    "w": 49,
-    "l": 51
+    "rating": 1667,
+    "se": 38,
+    "w": 47,
+    "l": 47
    },
    "members": [
     {
@@ -1552,9 +1552,9 @@
    "pilot": "greedy",
    "now": null,
    "before": {
-    "rating": 1650,
+    "rating": 1646,
     "se": 37,
-    "w": 50,
+    "w": 49,
     "l": 50
    },
    "members": [
@@ -1926,13 +1926,139 @@
    "paste": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 24 HP / 10 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 10 HP / 32 Atk / 24 Spe\nJolly Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Flip Turn\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect\n"
   },
   {
+   "team": "Mega Froslass + Regieleki Aurora Veil",
+   "pilot": "greedy",
+   "now": null,
+   "before": {
+    "rating": 1634,
+    "se": 37,
+    "w": 44,
+    "l": 53
+   },
+   "members": [
+    {
+     "species": "Froslass",
+     "mega": "Froslass-Mega",
+     "item": "Froslassite",
+     "ability": "Cursed Body",
+     "nature": "Timid",
+     "types": [
+      "Ice",
+      "Ghost"
+     ],
+     "moves": [
+      "Blizzard",
+      "Shadow Ball",
+      "Aurora Veil",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Regieleki",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Transistor",
+     "nature": "Timid",
+     "types": [
+      "Electric"
+     ],
+     "moves": [
+      "Electroweb",
+      "Volt Switch",
+      "Thunderbolt",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Garchomp",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Rough Skin",
+     "nature": "Jolly",
+     "types": [
+      "Dragon",
+      "Ground"
+     ],
+     "moves": [
+      "Dragon Claw",
+      "Rock Slide",
+      "Stomping Tantrum",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Rillaboom",
+     "mega": null,
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "types": [
+      "Grass"
+     ],
+     "moves": [
+      "Fake Out",
+      "Grassy Glide",
+      "Wood Hammer",
+      "High Horsepower"
+     ]
+    },
+    {
+     "species": "Primarina",
+     "mega": null,
+     "item": "Leftovers",
+     "ability": "Liquid Voice",
+     "nature": "Modest",
+     "types": [
+      "Water",
+      "Fairy"
+     ],
+     "moves": [
+      "Hyper Voice",
+      "Moonblast",
+      "Calm Mind",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Heatran",
+     "mega": null,
+     "item": "Shuca Berry",
+     "ability": "Flash Fire",
+     "nature": "Modest",
+     "types": [
+      "Fire",
+      "Steel"
+     ],
+     "moves": [
+      "Heat Wave",
+      "Earth Power",
+      "Flash Cannon",
+      "Protect"
+     ]
+    }
+   ],
+   "hardest": [
+    {
+     "name": "Basculegion / Heatran / Kingambit / Rillaboom / Salamence / Sneasler",
+     "w": 1,
+     "l": 8
+    },
+    {
+     "name": "Basculegion / Froslass / Kingambit / Rillaboom / Salamence / Sneasler",
+     "w": 1,
+     "l": 5
+    }
+   ],
+   "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electroweb\n- Volt Switch\n- Thunderbolt\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
+  },
+  {
    "team": "Mega Raichu-Y + Mega Salamence Offense",
    "pilot": "greedy",
    "now": null,
    "before": {
-    "rating": 1635,
+    "rating": 1633,
     "se": 37,
-    "w": 48,
+    "w": 47,
     "l": 52
    },
    "members": [
@@ -2050,132 +2176,6 @@
     }
    ],
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
-  },
-  {
-   "team": "Mega Froslass + Regieleki Aurora Veil",
-   "pilot": "greedy",
-   "now": null,
-   "before": {
-    "rating": 1632,
-    "se": 37,
-    "w": 45,
-    "l": 55
-   },
-   "members": [
-    {
-     "species": "Froslass",
-     "mega": "Froslass-Mega",
-     "item": "Froslassite",
-     "ability": "Cursed Body",
-     "nature": "Timid",
-     "types": [
-      "Ice",
-      "Ghost"
-     ],
-     "moves": [
-      "Blizzard",
-      "Shadow Ball",
-      "Aurora Veil",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Regieleki",
-     "mega": null,
-     "item": "Focus Sash",
-     "ability": "Transistor",
-     "nature": "Timid",
-     "types": [
-      "Electric"
-     ],
-     "moves": [
-      "Electroweb",
-      "Volt Switch",
-      "Thunderbolt",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Garchomp",
-     "mega": null,
-     "item": "Life Orb",
-     "ability": "Rough Skin",
-     "nature": "Jolly",
-     "types": [
-      "Dragon",
-      "Ground"
-     ],
-     "moves": [
-      "Dragon Claw",
-      "Rock Slide",
-      "Stomping Tantrum",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Rillaboom",
-     "mega": null,
-     "item": "Assault Vest",
-     "ability": "Grassy Surge",
-     "nature": "Adamant",
-     "types": [
-      "Grass"
-     ],
-     "moves": [
-      "Fake Out",
-      "Grassy Glide",
-      "Wood Hammer",
-      "High Horsepower"
-     ]
-    },
-    {
-     "species": "Primarina",
-     "mega": null,
-     "item": "Leftovers",
-     "ability": "Liquid Voice",
-     "nature": "Modest",
-     "types": [
-      "Water",
-      "Fairy"
-     ],
-     "moves": [
-      "Hyper Voice",
-      "Moonblast",
-      "Calm Mind",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Heatran",
-     "mega": null,
-     "item": "Shuca Berry",
-     "ability": "Flash Fire",
-     "nature": "Modest",
-     "types": [
-      "Fire",
-      "Steel"
-     ],
-     "moves": [
-      "Heat Wave",
-      "Earth Power",
-      "Flash Cannon",
-      "Protect"
-     ]
-    }
-   ],
-   "hardest": [
-    {
-     "name": "Basculegion / Heatran / Kingambit / Rillaboom / Salamence / Sneasler",
-     "w": 1,
-     "l": 8
-    },
-    {
-     "name": "Basculegion / Froslass / Kingambit / Rillaboom / Salamence / Sneasler",
-     "w": 1,
-     "l": 5
-    }
-   ],
-   "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electroweb\n- Volt Switch\n- Thunderbolt\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ]
 }

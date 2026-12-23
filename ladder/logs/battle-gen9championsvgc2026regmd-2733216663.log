@@ -1,0 +1,142 @@
+|t:|1798006968
+|gametype|doubles
+|player|p1|Opponent|1|1807
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798006977
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|turn|1
+|
+|t:|1798006982
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|46/202
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|96/202|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|4/100
+|-start|p1a: Basculegion|Throat Chop|[silent]
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798006986
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Psychic Surge|Trace|[from] ability: Trace|[of] p1b: Indeedee
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798006989
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|3
+|
+|t:|1798006993
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Incineroar|Throat Chop|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|49/100
+|-start|p1b: Indeedee|Throat Chop|[silent]
+|-damage|p2b: Incineroar|63/202|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-damage|p1b: Indeedee|1/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798006995
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Incineroar|Throat Chop|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Incineroar|30/202|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gardevoir
+|-damage|p1a: Gardevoir|35/100
+|move|p1a: Gardevoir|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|98/171
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798006998
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|5
+|
+|t:|1798007003
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Talonflame|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798007005
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|Stockvishy

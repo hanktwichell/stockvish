@@ -1,0 +1,149 @@
+|t:|1798007098
+|gametype|doubles
+|player|p1|Opponent|169|1882
+|player|p2|Stockvishy|266|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798007106
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|195/195
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798007110
+|switch|p2a: Gholdengo|Gholdengo, L50|194/194
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Excadrill|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|46/100
+|cant|p1a: Regidrago|flinch
+|move|p1b: Golisopod|Leech Life|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|2
+|-damage|p2a: Gholdengo|164/194
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|40/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798007113
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798007114
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798007117
+|move|p1b: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|8/194
+|move|p2b: Excadrill|Rock Slide|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|75/100
+|-damage|p1b: Golisopod|82/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|28/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|69/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798007120
+|move|p1b: Golisopod|Leech Life|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|2
+|-damage|p2a: Gholdengo|0 fnt
+|-heal|p1b: Golisopod|31/100|[from] drain|[of] p2a: Gholdengo
+|faint|p2a: Gholdengo
+|move|p1a: Farigiraf|Psychic|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|145/187
+|move|p2b: Excadrill|High Horsepower|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|63/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798007122
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|195/195
+|turn|5
+|
+|t:|1798007124
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Primarina|Moonblast|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798007128
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Primarina|Moonblast|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Excadrill|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|43/100
+|
+|-heal|p1b: Primarina|49/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798007130
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Primarina|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|31/195
+|-unboost|p2a: Tyranitar|spa|1
+|move|p2a: Tyranitar|Rock Slide|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

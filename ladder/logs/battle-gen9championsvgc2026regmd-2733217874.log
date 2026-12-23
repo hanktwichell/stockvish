@@ -1,0 +1,206 @@
+|t:|1798007247
+|gametype|doubles
+|player|p1|Opponent|169|1868
+|player|p2|Stockvishy|266|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798007255
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-ability|p2a: Gardevoir|Emergency Exit|Trace|[from] ability: Trace|[of] p1b: Golisopod
+|turn|1
+|
+|t:|1798007258
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|57/171
+|move|p2a: Gardevoir|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|34/100
+|-damage|p1b: Farigiraf|65/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798007260
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Sneasler|Coaching|p1b: Farigiraf
+|-boost|p1b: Farigiraf|atk|1
+|-boost|p1b: Farigiraf|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798007262
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|8/100
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|33/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798007265
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1798007267
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Farigiraf|[spread] 
+|-activate|p1b: Farigiraf|move: Protect
+|-immune|p1a: Primarina
+|
+|-end|p1b: Farigiraf|Throat Chop|[silent]
+|upkeep
+|turn|5
+|
+|t:|1798007270
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Primarina|Hyper Voice|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|233/275
+|move|p1b: Farigiraf|Psychic|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Farigiraf|[spread] p1b
+|-immune|p1a: Primarina
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Regidrago|206/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798007270
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|6
+|
+|t:|1798007272
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|move|p1a: Primarina|Hyper Voice|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|165/275
+|-damage|p2b: Sneasler|106/187
+|move|p2a: Regidrago|Earth Power|p1a: Primarina
+|-damage|p1a: Primarina|66/100
+|-damage|p2a: Regidrago|138/275|[from] item: Life Orb
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1798007273
+|switch|p1a: Sneasler|Sneasler, L50, F|34/100
+|turn|7
+|
+|t:|1798007275
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|78/187
+|move|p1b: Golisopod|Leech Life|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|cant|p2b: Sneasler|flinch
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798007276
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|8
+|
+|t:|1798007278
+|move|p2a: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|11/100
+|move|p1b: Golisopod|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|22/187
+|cant|p1a: Sneasler|flinch
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|turn|9
+|
+|t:|1798007280
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798007282
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|60/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Incineroar|142/172|[from] Recoil
+|
+|win|Stockvishy

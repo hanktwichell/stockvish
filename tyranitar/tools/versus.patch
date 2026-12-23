@@ -1,162 +1,47 @@
-diff --git a/versus/src/convert.rs b/versus/src/convert.rs
-index 48b61f2b..82ede222 100644
---- a/versus/src/convert.rs
-+++ b/versus/src/convert.rs
-@@ -98,3 +98,12 @@ pub fn action(side: usize, slot: usize, a: tb::Act, opts: &[SlotChoice]) -> Opti
- }
- /// The move slots the referee lets `p` choose, as Tyranitar's mask
- pub fn usable(b: &vs::Battle, p: Pos) -> u8 { b.usable_moves(p).iter().filter(|&&i| i < 4).fold(0, |a, &i| a | 1 << i) }
-+/// The referee's choice as Tyranitar's actions
-+pub fn back(b: &vs::Battle, g: &tb::Battle, side: usize, c: &vgc::sim::choice::Choice) -> Option<[tb::Act; 2]> {
-+    let mut out = [tb::Act::Pass; 2];
-+    for k in 0..2 { let opts = b.slot_options(side, k, false); let p = side * 2 + k; if !g.up(p) { continue; } if let SlotChoice::Switch(i) = c.slots[k] { out[k] = tb::Act::Switch(i); continue; }
-+        let mut found = None; 'f: for mega in [false, true] { for slot in 0..5u8 { for target in [(1 - side) * 2, (1 - side) * 2 + 1, side * 2 + (1 - k), p] { let a = tb::Act::Move { slot, target: target as u8, mega }; let want = c.slots[k];
-+            if opts.len() == 1 || matches!(want, SlotChoice::Move { slot: s, mega: m, .. } if s == slot && m == mega) { if action(side, k, a, &opts) == Some(want) && (target < 4) && (slot >= 4 || g.usable(p) >> slot & 1 == 1 || opts.len() == 1) { found = Some(a); if g.up(target) { break 'f; } } } } } }
-+        out[k] = found?; }
-+    Some(out)
-+}
-diff --git a/versus/src/main.rs b/versus/src/main.rs
-index 5a2cc54d..2e854251 100644
 --- a/versus/src/main.rs
 +++ b/versus/src/main.rs
-@@ -17,19 +17,25 @@ use vgc::sim::choice::{Choice, SlotChoice, TeamChoice};
+@@ -17,7 +17,7 @@
  use vgc::sim::Ctx;
  use vgc::state::*;
  
--struct Tyranitar { full: [Vec<tb::Mon>; 2], base: Option<[[tb::Mon; 4]; 2]>, chart: pilot::Chart, width: Width, seed: u64, scout: usize, asked: u32, off: Vec<String>, disagree: Vec<String>, think: f64, moves: u32, slowest: f64 }
-+struct Tyranitar { full: [Vec<tb::Mon>; 2], base: Option<[[tb::Mon; 4]; 2]>, chart: pilot::Chart, width: Width, seed: u64, scout: usize, asked: u32, off: Vec<String>, disagree: Vec<String>, think: f64, moves: u32, slowest: f64, ms: u64, depth: f64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, reader: Option<(std::sync::Arc<tyranitar::foresee::Reader>, tyranitar::foresee::Watch)>, trusts: Vec<f32>, whole: Option<tyranitar::player::Player<'static>> }
+-struct Tyranitar { full: [Vec<tb::Mon>; 2], base: Option<[[tb::Mon; 4]; 2]>, chart: pilot::Chart, width: Width, seed: u64, scout: usize, asked: u32, off: Vec<String>, disagree: Vec<String>, think: f64, moves: u32, slowest: f64, ms: u64, depth: f64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, reader: Option<(std::sync::Arc<tyranitar::foresee::Reader>, tyranitar::foresee::Watch)>, trusts: Vec<f32>, whole: Option<tyranitar::player::Player<'static>> }
++struct Tyranitar { full: [Vec<tb::Mon>; 2], base: Option<[[tb::Mon; 4]; 2]>, chart: pilot::Chart, width: Width, seed: u64, scout: usize, asked: u32, off: Vec<String>, disagree: Vec<String>, think: f64, moves: u32, slowest: f64, ms: u64, depth: f64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, reader: Option<(std::sync::Arc<Vec<tyranitar::foresee::Reader>>, tyranitar::foresee::Watch)>, trusts: Vec<f32>, whole: Option<tyranitar::player::Player<'static>> }
  impl Tyranitar {
--    fn new(teams: [&tyranitar::team::Team; 2], width: Width, seed: u64, scout: usize) -> Self {
--        Tyranitar { full: teams.map(|t| t.sets.iter().map(tb::Mon::new).collect()), base: None, chart: [[[0.0; 4]; 4]; 2], width, seed, scout, asked: 0, off: vec![], disagree: vec![], think: 0.0, moves: 0, slowest: 0.0 }
-+    fn new(teams: [&tyranitar::team::Team; 2], width: Width, seed: u64, scout: usize, ms: u64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>) -> Self {
-+        Tyranitar { full: teams.map(|t| t.sets.iter().map(tb::Mon::new).collect()), base: None, chart: Default::default(), width, seed, scout, asked: 0, off: vec![], disagree: vec![], think: 0.0, moves: 0, slowest: 0.0, ms, depth: 0.0, net, reader: None, trusts: vec![], whole: None }
-     }
-     fn preview(&mut self, side: usize) -> [u8; 4] {
-+        if let Some(w) = &mut self.whole { return w.preview(); }
-+        if let (Some(n), true) = (&self.net, self.ms > 0) {
-+            let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms * 6 / 5);
-+            let (mix, _) = tyranitar::search::preview(&**n, &self.full[0], &self.full[1], l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
-+            for (p, w) in &mix[side] { x -= w; if x < 0.0 { return *p; } } return mix[side][0].0;
-+        }
+     fn new(teams: [&tyranitar::team::Team; 2], width: Width, seed: u64, scout: usize, ms: u64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>) -> Self {
+         Tyranitar { full: teams.map(|t| t.sets.iter().map(tb::Mon::new).collect()), base: None, chart: Default::default(), width, seed, scout, asked: 0, off: vec![], disagree: vec![], think: 0.0, moves: 0, slowest: 0.0, ms, depth: 0.0, net, reader: None, trusts: vec![], whole: None }
+@@ -26,7 +26,7 @@
+         if let Some(w) = &mut self.whole { return w.preview(); }
+         if let (Some(n), true) = (&self.net, self.ms > 0) {
+             let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms * 6 / 5);
+-            let (mix, _) = tyranitar::search::preview(&**n, &self.full[0], &self.full[1], l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
++            let (mix, _) = tyranitar::search::preview(&**n, &self.full[side], &self.full[1 - side..2 - side], side, &[], l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
+             for (p, w) in &mix[side] { x -= w; if x < 0.0 { return *p; } } return mix[side][0].0;
+         }
          let m = tyranitar::bring::scout(&self.full[0], &self.full[1], self.scout, self.seed);
-         m.draw(side, &mut tyranitar::rng::Rng::new(self.seed ^ 0x5EED))
-     }
-     /// Both sides' picks, once they are known
-     fn start(&mut self, picks: [TeamChoice; 2]) {
-         let b = [tyranitar::bring::pick(&self.full[0], &picks[0].0), tyranitar::bring::pick(&self.full[1], &picks[1].0)];
--        self.chart = pilot::chart(&b[0], &b[1]); self.base = Some(b);
-+        self.chart = pilot::chart(&b[0], &b[1]); if let Some(w) = &mut self.whole { w.start(&b); } self.base = Some(b);
-     }
-     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
-         let base = self.base.as_ref().unwrap();
-@@ -37,6 +43,15 @@ impl Tyranitar {
-         if b.request != RequestKind::Move {
-             let legal = b.legal_choices(side, false);
-             if legal.len() == 1 { return legal[0]; }
-+            if let Some(w) = &mut self.whole {
-+                let open = [0, 1, 2, 3].map(|p: usize| b.switch_mask[p >> 1] >> (p & 1) & 1 == 1); let q = w.replace(&g, open); let mut c = Choice::PASS; for k in 0..2 { if open[side * 2 + k] && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
-+                if legal.contains(&c) { return c; } self.off.push(format!("t{} searched replacement {:?}", b.turn, c));
-+            }
-+            if let (Some(n), true) = (&self.net, self.ms > 0) {
-+                let open = [0, 1, 2, 3].map(|p: usize| b.switch_mask[p >> 1] >> (p & 1) & 1 == 1); let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms / 4);
-+                let q = tyranitar::search::replace(&**n, &self.chart, &g, open, side, l, self.seed ^ b.turn as u64); let mut c = Choice::PASS; for k in 0..2 { if open[side * 2 + k] && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
-+                if legal.contains(&c) { return c; } self.off.push(format!("t{} searched replacement {:?}", b.turn, c));
-+            }
-             let mut r = Bench(&self.chart); let mut c = Choice::PASS;
-             for k in 0..2 { if b.switch_mask[side] >> k & 1 == 1 { let i = tb::Replacer::replace(&mut r, &g, side * 2 + k); if i != tb::NONE { c.slots[k] = SlotChoice::Switch(i); g.sides[side].act[k] = i; } } }
-             if legal.contains(&c) { return c; }
-@@ -48,7 +63,13 @@ impl Tyranitar {
-             if x != y || (b.switchable(side).next().is_some() && f != h) { let m = b.m(p); self.disagree.push(format!("t{} {} moves {x:04b}/{y:04b} switch {f}/{h} last {:?} lock {:?} item {}", b.turn, m.name(), m.last_move.map(|z| &vgc::dex::dex().mv(z).id), m.vol.choice_lock.is_some(), vgc::dex::dex().item(m.item).id)); } } }
-         let t0 = Instant::now();
+@@ -65,7 +65,7 @@
          let w: &Weights = &WEIGHTS;
--        let acts = pilot::choose(&g, &self.chart, [w, w], [self.width; 2]);
-+        let acts = if let Some(w) = &mut self.whole { let j = w.choose(&g); self.trusts = w.trust.clone(); let mut a = [tb::Act::Pass; 4]; a[side * 2] = j[0]; a[side * 2 + 1] = j[1]; a } else if self.ms > 0 {
-+            let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms); let sd = self.seed ^ (b.turn as u64) << 40 ^ 0xACE;
-+            let lean = match (&mut self.reader, &self.net) { (Some((r, w)), Some(n)) => { let e = tyranitar::foresee::expect(r, &***n, &self.chart, &g, 1 - side); let mix = e.iter().map(|x| (x.0, x.1)).collect(); w.guess(e); self.trusts.push(w.trust()); Some(tyranitar::search::Lean { side: 1 - side, mix, trust: w.trust() }) } _ => None };
-+            l.time = l.time.saturating_sub(t0.elapsed());
-+            let f = match &self.net { Some(n) => tyranitar::search::Search::new(&**n, &self.chart, l, sd).leaning(lean).run(&g), None => tyranitar::search::Search::new(&tyranitar::search::Linear, &self.chart, l, sd).run(&g) }; self.depth += f.mean_depth as f64;
-+            let j = tyranitar::search::draw(&f.mix[side], &mut tyranitar::rng::Rng::new(sd ^ 0x77)); let mut a = [tb::Act::Pass; 4]; a[side * 2] = j[0]; a[side * 2 + 1] = j[1]; a
-+        } else { pilot::choose(&g, &self.chart, [w, w], [self.width; 2]) };
-         let el = t0.elapsed().as_secs_f64(); self.think += el; self.moves += 1; self.slowest = self.slowest.max(el);
-         let mut c = Choice::PASS;
-         for k in 0..2 {
-@@ -65,7 +86,7 @@ impl Tyranitar {
+         let acts = if let Some(w) = &mut self.whole { let j = w.choose(&g); self.trusts = w.trust.clone(); let mut a = [tb::Act::Pass; 4]; a[side * 2] = j[0]; a[side * 2 + 1] = j[1]; a } else if self.ms > 0 {
+             let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms); let sd = self.seed ^ (b.turn as u64) << 40 ^ 0xACE;
+-            let lean = match (&mut self.reader, &self.net) { (Some((r, w)), Some(n)) => { let e = tyranitar::foresee::expect(r, &***n, &self.chart, &g, 1 - side); let mix = e.iter().map(|x| (x.0, x.1)).collect(); w.guess(e); self.trusts.push(w.trust()); Some(tyranitar::search::Lean { side: 1 - side, mix, trust: w.trust() }) } _ => None };
++            let lean = match (&mut self.reader, &self.net) { (Some((r, w)), Some(n)) => { let e = tyranitar::foresee::expect(r, &***n, &self.chart, &g, 1 - side); let mix = w.mix(&e); w.guess(e); self.trusts.push(w.trust()); Some(tyranitar::search::Lean { side: 1 - side, mix, trust: w.trust() }) } _ => None };
+             l.time = l.time.saturating_sub(t0.elapsed());
+             let f = match &self.net { Some(n) => tyranitar::search::Search::new(&**n, &self.chart, l, sd).leaning(lean).run(&g), None => tyranitar::search::Search::new(&tyranitar::search::Linear, &self.chart, l, sd).run(&g) }; self.depth += f.mean_depth as f64;
+             let j = tyranitar::search::draw(&f.mix[side], &mut tyranitar::rng::Rng::new(sd ^ 0x77)); let mut a = [tb::Act::Pass; 4]; a[side * 2] = j[0]; a[side * 2 + 1] = j[1]; a
+@@ -86,7 +86,7 @@
      }
  }
  
--struct Opt { games: usize, threads: usize, seed: u64, spec: String, width: Width, scout: usize, only: Option<(usize, usize)>, log: bool }
-+struct Opt { games: usize, threads: usize, seed: u64, spec: String, width: Width, scout: usize, ms: u64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, only: Option<(usize, usize)>, log: bool, rec: Option<Mutex<std::fs::File>>, again: Vec<String>, reader: Option<(std::sync::Arc<tyranitar::foresee::Reader>, tyranitar::foresee::Watch)>, hold: bool, mind: Option<&'static tyranitar::player::Mind> }
+-struct Opt { games: usize, threads: usize, seed: u64, spec: String, width: Width, scout: usize, ms: u64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, only: Option<(usize, usize)>, log: bool, rec: Option<Mutex<std::fs::File>>, again: Vec<String>, reader: Option<(std::sync::Arc<tyranitar::foresee::Reader>, tyranitar::foresee::Watch)>, hold: bool, mind: Option<&'static tyranitar::player::Mind> }
++struct Opt { games: usize, threads: usize, seed: u64, spec: String, width: Width, scout: usize, ms: u64, net: Option<std::sync::Arc<Box<dyn tyranitar::search::Judge + Send + Sync>>>, only: Option<(usize, usize)>, log: bool, rec: Option<Mutex<std::fs::File>>, again: Vec<String>, reader: Option<(std::sync::Arc<Vec<tyranitar::foresee::Reader>>, tyranitar::foresee::Watch)>, hold: bool, mind: Option<&'static tyranitar::player::Mind> }
  
  /// Everything a replay shows that the log may leave out: each Pokémon [species, HP, max HP, status, item, boosts] in the
  /// order brought, who is on the field, and what is up. Sides are the players' (0 = player 1).
-@@ -88,7 +109,7 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
-     let at = |s: usize| if s == ds { i } else { j };
-     let mut b = Battle::new([&v[at(0)].1, &v[at(1)].1]);
-     let mut d: Box<dyn Player> = from_spec(&o.spec, seed ^ 0xD4A6);
--    let mut y = Tyranitar::new([&t[at(0)], &t[at(1)]], o.width, seed ^ 0x7E44, o.scout);
-+    let mut y = Tyranitar::new([&t[at(0)], &t[at(1)]], o.width, seed ^ 0x7E44, o.scout, o.ms, o.net.clone()); y.reader = o.reader.clone(); if let Some(m) = o.mind { y.whole = Some(tyranitar::player::Player::new(m, ts, y.full.clone(), std::time::Duration::from_millis(o.ms), seed ^ 0x7E44)); }
-     let mut rng = Xoshiro::new(seed);
-     let t0 = Instant::now();
-     let mut picks = [TeamChoice([0, 1, 2, 3]); 2];
-@@ -99,6 +120,7 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
-     b.team_preview(&mut Ctx::with_log(&mut rng, &mut lines), picks);
-     replay.push(serde_json::json!({ "log": std::mem::take(&mut lines), "state": snap(&b) }));
-     y.start(picks);
-+    let mut twins: Vec<Box<dyn Player>> = o.again.iter().enumerate().map(|(k, x)| from_spec(x, seed ^ 0x9111 ^ k as u64)).collect(); let mut same = vec![[0u32; 3]; twins.len()]; let mut rec: Vec<u8> = vec![];
-     let (mut steps, mut dthink, mut dmoves, mut log) = (0, 0.0, 0u32, vec![]);
-     while !b.ended && steps < 400 {
-         steps += 1;
-@@ -107,7 +129,16 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
-         // Dragonite's own estimate of its result, as it chose this turn's moves
-         if b.request == RequestKind::Move { if let Some(v) = d.last_value() { evals.push((b.turn, (v as f64 * 1000.0).round() / 1000.0)); } }
-         let yc = y.choose(&b, ts);
-+        // the same position put to other settings of Dragonite: whole choices and single actions in common
-+        if b.request == RequestKind::Move && b.legal_choices(ds, false).len() > 1 { for (k, z) in twins.iter_mut().enumerate() { let c = z.choose(&b, ds); z.observe(&b, ds, yc); same[k][0] += 1; same[k][1] += (c == dc) as u32; same[k][2] += (c.slots[0] == dc.slots[0]) as u32 + (c.slots[1] == dc.slots[1]) as u32; } }
-+        if o.rec.is_some() && b.request == RequestKind::Move && b.legal_choices(ds, false).len() > 1 {
-+            let base = y.base.as_ref().unwrap(); let g = convert::position(&b, base, seed); let zero = tb::Battle::new(&base[0], &base[1], tb::Dice::Fixed(0.5));
-+            if let (Some(x), Some(w)) = (convert::back(&b, &g, ds, &dc), convert::back(&b, &g, ts, &yc)) { let raw = |b: tb::Battle| -> [u8; std::mem::size_of::<tb::Battle>()] { unsafe { std::mem::transmute(b) } };
-+                rec.extend((seed as u32).to_le_bytes()); rec.extend(raw(zero)); rec.extend(raw(g)); rec.push(ds as u8); for a in x.iter().chain(&w) { rec.extend(match *a { tb::Act::Pass => [0, 0, 0], tb::Act::Move { slot, target, mega } => [1 + mega as u8, slot, target], tb::Act::Switch(i) => [3, i, 0] }); } rec.push(0); }
-+            else { y.disagree.push(format!("t{} no action for {} / {}", b.turn, b.choice_string(ds, &dc), b.choice_string(ts, &yc))); } }
-         d.observe(&b, ds, yc);
-+        if b.request == RequestKind::Move { if let Some(w) = &mut y.whole { let g = convert::position(&b, y.base.as_ref().unwrap(), seed); if let Some(x) = convert::back(&b, &g, ds, &dc) { w.saw(&g, &x); } } }
-+        if b.request == RequestKind::Move && !o.hold { if let Some((_, w)) = &mut y.reader { let g = convert::position(&b, y.base.as_ref().unwrap(), seed); if let Some(x) = convert::back(&b, &g, ds, &dc) { w.saw(&g, ds, &x); } } }
-         let c = if ds == 0 { [dc, yc] } else { [yc, dc] };
-         if o.log { log.push(format!("t{} D: {} | T: {}", b.turn, b.choice_string(ds, &dc), b.choice_string(ts, &yc))); }
-         b.choose(&mut Ctx::with_log(&mut rng, &mut lines), c);
-@@ -121,9 +152,11 @@ fn game(names: &[String], v: &[(String, Vec<vgc::team::PokemonSet>)], t: &[tyran
-         "left": { "dragonite": b.pokemon_left(ds), "tyranitar": b.pokemon_left(ts) },
-         "brought": { "dragonite": brought(ds), "tyranitar": brought(ts) },
-         "seconds": (t0.elapsed().as_secs_f64() * 10.0).round() / 10.0,
--        "think": { "dragonite_preview": dprev, "dragonite_move": dthink / dmoves.max(1) as f64, "tyranitar_preview": yprev, "tyranitar_move": y.think / y.moves.max(1) as f64, "tyranitar_slowest": y.slowest },
--        "tyranitar_actions": y.asked, "tyranitar_replaced": y.off, "rule_disagreements": y.disagree, "eval": evals,
-+        "think": { "dragonite_preview": dprev, "dragonite_move": dthink / dmoves.max(1) as f64, "tyranitar_preview": yprev, "tyranitar_move": y.think / y.moves.max(1) as f64, "tyranitar_slowest": y.slowest, "tyranitar_depth": y.depth / y.moves.max(1) as f64 },
-+        "trust": y.trusts.iter().map(|x| (*x as f64 * 1000.0).round() / 1000.0).collect::<Vec<_>>(), "tyranitar_actions": y.asked, "tyranitar_replaced": y.off, "rule_disagreements": y.disagree, "eval": evals,
-     });
-+    if let Some(f) = &o.rec { let n = 4 + 2 * std::mem::size_of::<tb::Battle>() + 14; let res = match b.winner { Some(w) if w as usize == ds => 2u8, Some(_) => 0, None => 1 }; for x in rec.chunks_exact_mut(n) { x[n - 1] = res; } f.lock().unwrap().write_all(&rec).unwrap(); }
-+    if !twins.is_empty() { r["same"] = serde_json::json!(same); }
-     if o.log { r["choices"] = serde_json::json!(log); }
-     (r, serde_json::json!({ "i": i, "j": j, "game": g, "steps": replay }))
- }
-@@ -133,12 +166,12 @@ fn main() {
-     let (files, opts): (Vec<&String>, Vec<&String>) = a.iter().partition(|x| !x.contains('=') );
-     let get = |k: &str| opts.iter().find_map(|x| x.strip_prefix(k).and_then(|y| y.strip_prefix('=')).map(str::to_string));
-     let num = |k: &str, d: u64| get(k).map_or(d, |x| x.parse().unwrap_or_else(|_| panic!("{k}= wants a number")));
--    let known = ["games", "threads", "seed", "dragonite", "width", "scout", "only", "log"];
-+    let known = ["games", "threads", "seed", "dragonite", "width", "scout", "only", "log", "ms", "pairs", "net", "rec", "again", "foresee", "trust", "start", "player"];
-     for x in &opts { assert!(known.contains(&x.split('=').next().unwrap()), "unknown option {x}"); }
+@@ -171,7 +171,7 @@
      let w: Vec<String> = get("width").unwrap_or("9:10:1".into()).split(':').map(str::to_string).collect();
      let o = Opt {
          games: num("games", 10) as usize, threads: num("threads", 4) as usize, seed: num("seed", 1),
--        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, log: num("log", 0) == 1,
-+        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, ms: num("ms", 0), net: get("net").map(|f| std::sync::Arc::new(tyranitar::value::judge(&f))), log: num("log", 0) == 1, rec: get("rec").map(|f| Mutex::new(std::fs::File::create(f).unwrap())), reader: get("foresee").map(|f| (std::sync::Arc::new(tyranitar::foresee::Reader::load(&std::fs::read(f).unwrap())), tyranitar::foresee::Watch::new(get("start").map_or(0.999, |x| x.parse().unwrap()), get("trust").map_or(0.95, |x| x.parse().unwrap())))), hold: get("start").is_none(), mind: if num("player", 0) == 1 { assert!(num("ms", 0) > 0, "player=1 needs ms="); Some(Box::leak(Box::new(tyranitar::player::Mind::standard()))) } else { None }, again: get("again").map_or(vec![], |x| x.split('+').map(str::to_string).collect()),
+-        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, ms: num("ms", 0), net: get("net").map(|f| std::sync::Arc::new(tyranitar::value::judge(&f))), log: num("log", 0) == 1, rec: get("rec").map(|f| Mutex::new(std::fs::File::create(f).unwrap())), reader: get("foresee").map(|f| (std::sync::Arc::new(tyranitar::foresee::Reader::load(&std::fs::read(f).unwrap())), tyranitar::foresee::Watch::new(get("start").map_or(0.999, |x| x.parse().unwrap()), get("trust").map_or(0.95, |x| x.parse().unwrap())))), hold: get("start").is_none(), mind: if num("player", 0) == 1 { assert!(num("ms", 0) > 0, "player=1 needs ms="); Some(Box::leak(Box::new(tyranitar::player::Mind::standard()))) } else { None }, again: get("again").map_or(vec![], |x| x.split('+').map(str::to_string).collect()),
++        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, ms: num("ms", 0), net: get("net").map(|f| std::sync::Arc::new(tyranitar::value::judge(&f))), log: num("log", 0) == 1, rec: get("rec").map(|f| Mutex::new(std::fs::File::create(f).unwrap())), reader: get("foresee").map(|f| (std::sync::Arc::new(vec![tyranitar::foresee::Reader::load(&std::fs::read(f).unwrap())]), { let p: f32 = get("start").map_or(0.999, |x| x.parse().unwrap()); tyranitar::foresee::Watch::new([p, 0.0, 1.0 - p], get("trust").map_or(0.95, |x| x.parse().unwrap())) })), hold: get("start").is_none(), mind: if num("player", 0) == 1 { assert!(num("ms", 0) > 0, "player=1 needs ms="); Some(Box::leak(Box::new(tyranitar::player::Mind::standard()))) } else { None }, again: get("again").map_or(vec![], |x| x.split('+').map(str::to_string).collect()),
          width: Width { one: w[0].parse().unwrap(), joint: w[1].parse().unwrap(), rounds: w[2].parse().unwrap(), deep: w.get(3).map_or(false, |x| x == "deep") },
          only: get("only").map(|x| { let (i, j) = x.split_once(',').unwrap(); (i.parse().unwrap(), j.parse().unwrap()) }),
      };
-@@ -158,6 +191,7 @@ fn main() {
-     // one game of every pairing before the second of any, so a partial record is balanced
-     let mut jobs = vec![];
-     for g in 0..o.games { for i in 0..v.len() { for j in 0..v.len() { if o.only.map_or(true, |x| x == (i, j)) && !done.contains(&(i, j, g)) { jobs.push((i, j, g)); } } } }
-+    if let Some(k) = get("pairs") { let k: usize = k.parse().unwrap(); let mut r = tyranitar::rng::Rng::new(o.seed ^ 0xFA1); r.shuffle(&mut jobs); jobs.truncate(k); for x in &mut jobs { x.2 = r.below(2); } }
-     eprintln!("{} teams, {} games to play, {} already recorded; Dragonite {}", v.len(), jobs.len(), done.len(), o.spec);
-     let open = |p: &str| std::fs::OpenOptions::new().create(true).append(true).open(p).unwrap();
-     let f = Mutex::new((open(out), open(&out.replace(".jsonl", ".replays.jsonl"))));
