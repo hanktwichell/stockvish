@@ -6,7 +6,7 @@
 //! $POSVAL_TURNS (default `4,99` turns) the mean over K games of the evaluation (or the result) after that many turns
 //! of the human model on both sides. With OUT ending in `.f16` or `.bin`: `vgen` rows (the game's result, the turn, the
 //! position), in `OUT.v` the last length's mean of each, which `train_vnet.py --vblend` learns from, in `OUT.g` its game, and in
-//! `OUT.m` its matchup estimates (`vnet::pairs`' input: hits, priority hits, Speeds; 72 f16s).
+//! `OUT.m` its matchup estimates (`matchup::estimate`: hits, priority hits, Speeds; 72 f16s).
 use std::io::{BufRead, Write};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
