@@ -42,7 +42,7 @@ the whole tuned team meets the old one in new games; if it doesn't hold up, noth
 | `meta` | what to expect on teams now, and what is rising and falling (`asof=2026-12-05` for any day, `back=14`) |
 | `field out=FILE` | opponents drawn from the expected metagame, as pastes for any other tool |
 | `fill TEAMS` | likely spreads for open team sheets that show none |
-| `duel OLD NEW OPPONENTS` | two versions of the same teams in paired games |
+| `duel OLD NEW OPPONENTS` | two versions of the same teams in paired games; only stat points and natures may differ |
 | `backtest` | how well past events predicted the next one, by setting |
 
 ## When the metagame moves
