@@ -1,0 +1,153 @@
+|t:|1798007708
+|gametype|doubles
+|player|p1|Opponent|1|1736
+|player|p2|Stockvishy|266|1632
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798007717
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798007723
+|switch|p1b: Armarouge|Armarouge, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|50/100g
+|-damage|p2b: Staraptor|158/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|14/100
+|move|p1a: Primarina|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Ninetales|96/150
+|-damage|p2b: Staraptor|97/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798007733
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Armarouge|Expanding Force|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Primarina|Moonblast|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798007735
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798007739
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|40/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798007744
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1798007749
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Ninetales|Encore|p1a: Indeedee
+|-start|p1a: Indeedee|Encore
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Armarouge|Armor Cannon|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Armarouge|def|1
+|-unboost|p1b: Armarouge|spd|1
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798007753
+|switch|p1a: Primarina|Primarina, L50, M|14/100
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|5
+|
+|t:|1798007757
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Glimmora|Power Gem|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798007759
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Armarouge|Expanding Force|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-crit|p2b: Glimmora
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|move|p2b: Glimmora|Earth Power|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|
+|win|Stockvishy

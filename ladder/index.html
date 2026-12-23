@@ -93,7 +93,7 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">Both bots</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -144,6 +144,7 @@
   <div id="pilot-cards"></div>
 </main>
 
+<script src="grid.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -186,7 +187,7 @@ function performance(gs) {
 // A version with `spreads` ({start, per, arm, pairs: [{team, tuned}]}): the same teams with their original and with tuned spreads, dealt together from `start`.
 function spreadTable(v) {
   if (!v.spreads) return '';
-  const x = v.spreads, vg = games.filter(g => g.version === v.version && g.date >= x.start && g.arm === x.arm && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot));
+  const x = v.spreads, vg = games.filter(g => g.version === v.version && g.date >= x.start && !Grid.inGrid(v, g.date) && g.arm === x.arm && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot));
   const wl = ts => { const gs = vg.filter(g => ts.includes(g.team)), w = gs.filter(g => g.result === 'win').length; return {w, n: gs.length, p: w / (gs.length || 1)}; };
   const cell = r => `<td class="num">${r.w}-${r.n - r.w}</td><td class="num">${r.n ? pct(r.w, r.n) : '–'}</td>`;
   const row = (name, a, b, tag) => { const ok = a.n > 9 && b.n > 9, d = 100 * (b.p - a.p), se = 100 * Math.sqrt(a.p * (1 - a.p) / a.n + b.p * (1 - b.p) / b.n);
@@ -195,6 +196,34 @@ function spreadTable(v) {
     <p class="note">The same ${x.pairs.length} teams, once with their original spreads and once with spreads tuned by Stockvish Tyranitar, shuffled together: ${vg.length} games so far, aiming for ${x.per} each. All play the ${esc(x.arm)} style. The difference is in points of win rate, ± one standard error; a difference smaller than about twice that could be luck.</p>
     <div class="scroll"><table><thead><tr><th>Team</th><th class="num">Original</th><th class="num">Win rate</th><th class="num">Tuned</th><th class="num">Win rate</th><th class="num">Difference</th></tr></thead><tbody>` +
     x.pairs.map(p => row(esc(p.team), wl([p.team]), wl([p.tuned]))).join('') + row('All teams', wl(x.pairs.map(p => p.team)), wl(x.pairs.map(p => p.tuned)), true) + '</tbody></table></div></section>';
+}
+
+// A version with `aces` ({account, per, rounds: [{arm, team, style, start, end, why}]}): one hand-picked team and play style at a time on the version's own account, PER games each, then the next pick.
+const aceStyle = g => { const v = versions.find(v => v.version === g.version), r = v && v.aces && v.aces.rounds.find(r => r.arm === g.arm); return r ? r.style : null; };
+function aceTable(v) {
+  if (!v.aces) return '';
+  const x = v.aces, name = vname(v.version), mine = r => games.filter(g => g.version === v.version && g.arm === r.arm && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot)).sort((a, b) => a.date < b.date ? -1 : 1);
+  return `<section class="part"><h2>${esc(x.account)}: ${esc(name)}’s picks</h2>
+    <p class="note">One team and play style at a time, chosen as the best fit for ${esc(name)} from the results so far, for ${x.per} games on its own account. Then the next pick from the pairs still in contention. Performance is the rating at which the expected wins against the opponents met equal the actual wins, ± one standard error. ${x.rounds.some(r => r.start) ? '' : 'The first round starts when the account has Showdown’s bot rank.'}</p>
+    <div class="scroll"><table><thead><tr><th class="num">Round</th><th>Team</th><th>Style</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Performance</th><th class="num">Ladder rating</th><th class="num">Games</th></tr></thead><tbody>${x.rounds.map((r, i) => { const gs = mine(r), w = gs.filter(g => g.result === 'win').length, p = performance(gs), e = gs.filter(g => g.ratingAfter != null), hi = Math.max(...e.map(g => g.ratingAfter));
+      return `<tr><td class="num">${i + 1}</td><td>${esc(r.team)}<div class="small">${esc(r.why)}</div></td><td>${esc(r.style)}</td><td class="num">${gs.length ? `${w}-${gs.length - w}` : '–'}</td><td class="num">${pct(w, gs.length)}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${e.length ? `${e[e.length - 1].ratingAfter}<div class="small">highest ${hi}</div>` : '–'}</td><td class="num">${gs.length}/${x.per}</td></tr>`; }).join('')}</tbody></table></div></section>`;
+}
+
+// A version with `grid` ({start, end, teams, arms, rounds: [{target, keep}], round, active: ["team|arm"]}): every team in every play style, shuffled together, the weaker pairs dropped after each round (grid.js ranks them).
+function gridTable(v) {
+  if (!v.grid || !v.grid.start) return '';
+  const x = v.grid, C = Grid.combos(v), gs = Grid.played(games, v).filter(g => !state.bot || g.bot === state.bot), R = Grid.rank(gs, C), on = c => x.active.includes(c.team + '|' + c.arm), n = gs.length;
+  const by = new Map(R.map((c, i) => [c.team + '|' + c.arm, {...c, i}])), last = x.rounds.length, r = x.rounds[x.round - 1];
+  const num = c => `${Math.round(c.rating)} <span class="small">±${Math.round(c.se)}</span>`, rec = c => c.w + c.l ? `${c.w}-${c.l}` : '–';
+  const title = `<h2>Best team and play style: Stockvish Dragonite v${esc(v.version)}</h2>`;
+  const note = `<p class="note">All ${x.teams.length} teams in all ${x.arms.length} play styles, shuffled together: ${count(n)} games so far. ${x.end ? 'The test is finished.' : `Round ${x.round} of ${last}: ${x.active.length} pairs play until each has ${r.target} games${x.round < last ? `, then the best ${x.rounds[x.round].keep} go on` : ''}.`} The rating estimates how strong a pair is against the opponents met here. With few games per pair, it also leans on how the team does in other styles and how the style does with other teams. The ± is one standard error, so pairs closer than that are level.</p>`;
+  if (n < x.teams.length * x.arms.length) return `<section class="part">${title}${note}<p>The ranking appears once there is about one game per pair.</p></section>`;
+  const top = R.filter(on).slice(0, 10);
+  return `<section class="part">${title}${note}
+    <div class="scroll"><table><thead><tr><th class="num">#</th><th>Team</th><th>Style</th><th class="num">Rating</th><th class="num">Record</th><th class="num">Win rate</th></tr></thead><tbody>${top.map((c, i) => `<tr><td class="num">${i + 1}</td><td>${esc(c.team)}</td><td>${esc(c.arm)}</td><td class="num">${num(c)}</td><td class="num">${rec(c)}</td><td class="num">${pct(c.w, c.w + c.l)}</td></tr>`).join('')}</tbody></table></div>
+    <details><summary>Every pair, team and style</summary><p class="note">Each cell is a rating and a record. Pairs in muted text have been dropped.</p><div class="scroll"><table><thead><tr><th>Team</th><th class="num">All styles</th>${R.arms.map(a => `<th class="num">${esc(a.arm)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td><b>All teams</b></td><td class="num">${rec({w: R.arms.reduce((s, a) => s + a.w, 0), l: R.arms.reduce((s, a) => s + a.l, 0)})}</td>${R.arms.map(a => `<td class="num">${num(a)}<div class="small">${rec(a)}</div></td>`).join('')}</tr>
+    ${R.teams.map(t => `<tr><td>${esc(t.team)}</td><td class="num">${num(t)}<div class="small">${rec(t)}</div></td>${R.arms.map(a => { const c = by.get(t.team + '|' + a.arm); return `<td class="num"${on(c) ? '' : ' style="color:var(--muted)"'}>${Math.round(c.rating)}<div class="small">${rec(c)}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details></section>`;
 }
 
 // A version with `trial` ({start, per, teams, sides: [{name, version, arm}, …]}): two models on the same teams, dealt together from `start`.
@@ -213,7 +242,7 @@ function trialTable(v) {
 
 // A version with `combos` ([{team, arm}], dealt in a shuffle) gets one ranked row per combo; `keep` marks how many go on. A combo with `trial` plays on its own after them and is listed last, unranked.
 function comboTable() {
-  $('combo-cards').innerHTML = [...versions].reverse().map(trialTable).join('') + versions.filter(v => v.combos).reverse().map(v => { // newest version first
+  $('combo-cards').innerHTML = [...versions].reverse().map(aceTable).join('') + versions.map(gridTable).join('') + [...versions].reverse().map(trialTable).join('') + versions.filter(v => v.combos).reverse().map(v => { // newest version first
     const goal = v.target ? v.target.perCell : 0;
     const vg = games.filter(g => g.version === v.version && (!v.comboEnd || g.date < v.comboEnd) && (!state.bot || g.bot === state.bot)), trials = v.combos.filter(c => c.trial);
     const nq = vg.filter(g => !trials.some(c => c.team === g.team && c.arm === g.arm)).length;
@@ -273,7 +302,8 @@ function tiles() {
   $('t-games').textContent = count(games.length);
   const now = bot => { const gs = games.filter(g => g.bot === bot);
     const x = gs.find(g => g.ratingAfter != null) || gs.find(g => g.rating != null); return x ? (x.ratingAfter ?? x.rating) : '–'; };
-  const bots = [...new Set(games.map(g => g.bot))];
+  const latest = games.reduce((a, g) => g.date > a ? g.date : a, ''), day = latest && new Date(Date.parse(latest) - 864e5).toISOString();
+  const bots = [...new Set(games.filter(g => g.date >= day).map(g => g.bot))];   // accounts that played in the last day
   $('t-rating').textContent = bots.length ? bots.map(now).join(' and ') : '–';
   $('t-rating-l').textContent = bots.length > 1 ? `ladder rating (${bots.join(' and ')})` : 'ladder rating';
   const all = games.flatMap(g => [g.rating, g.ratingAfter]).filter(x => x != null);
@@ -319,7 +349,7 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.kind === 'tyranitar' && v.version === g.version) || g.arm === 'dragonite' ? ` · ${esc(vname(g.version))}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.kind === 'tyranitar' && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';

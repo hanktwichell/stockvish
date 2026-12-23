@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const {labels: teamLabels} = require('./labels.js');
+const Grid = require('./grid.js');
 
 const OUT = __dirname;
 const args = process.argv.slice(2);
@@ -200,13 +201,13 @@ function results(games) {
   const bots = [...new Set(['Stockvish 1.0', 'Stockvishy', ...games.map(bot)])];
   const out = [];
   out.push('# Ladder results', '');
-  out.push(`Stockvish plays the Pokémon Showdown ladder as two bots, ${bots.map(b => `**${b}**`).join(' and ')}: ` +
+  out.push(`Stockvish plays the Pokémon Showdown ladder with these accounts: ${bots.map(b => `**${b}**`).join(' and ')}: ` +
     `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
     'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, ' +
-    'so the two bots do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
+    'so our accounts do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
   { const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length, t = games.length - w - l;
-    out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (both bots).`, ''); }
+    out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (all accounts).`, ''); }
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
   out.push('## Version history', '');
@@ -245,13 +246,24 @@ function results(games) {
       out.push('');
     });
   }
+  // one hand-picked team and play style at a time, on the version's own account
+  for (const v of VERSIONS.filter(v => v.aces)) {
+    const x = v.aces; out.push(`## ${x.account}: ${v.label || 'Stockvish Dragonite v' + v.version}'s picks`, '', `One team and play style at a time, ${x.per} games each, then the next pick.`, '', '| Round | Team | Style | Record | Why |', '|---|---|---|---|---|');
+    x.rounds.forEach((r, i) => { const gs = games.filter(g => g.version === v.version && g.arm === r.arm); out.push(`| ${i + 1} | ${r.team} | ${r.style} | ${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length} | ${r.why} |`); });
+    out.push(''); }
+  // every team in every play style, the weaker pairs dropped after each round
+  for (const v of VERSIONS.filter(v => v.grid && v.grid.start)) {
+    const x = v.grid, gs = Grid.played(games.map(g => ({version: g.version, date: g.date, arm: g.arm, team: g.us.team, result: g.result, oppRating: g.them.rating})), v), R = Grid.rank(gs, Grid.combos(v));
+    out.push(`## Best team and play style: Stockvish Dragonite v${v.version}`, '', `All ${x.teams.length} teams in all ${x.arms.length} play styles, shuffled together: ${gs.length} games so far, ${x.end ? 'finished' : `round ${x.round} of ${x.rounds.length}, to ${x.rounds[x.round - 1].target} games per pair still in`}. The rating also leans on the team's other styles and the style's other teams (\`ladder/grid.js\`); ± is one standard error.`, '', '| # | Team | Style | Rating | Record | Still in |', '|---|---|---|---|---|---|');
+    if (gs.length >= x.teams.length * x.arms.length) R.forEach((c, i) => out.push(`| ${i + 1} | ${c.team} | ${c.arm} | ${Math.round(c.rating)} ±${Math.round(c.se)} | ${c.w}-${c.l} | ${x.active.includes(c.team + '|' + c.arm) ? 'yes' : 'no'} |`));
+    out.push(''); }
   // two models on the same teams, dealt together
   for (const v of VERSIONS.filter(v => v.trial && v.trial.start)) {
     const x = v.trial, wl = (s, t) => { const gs = games.filter(g => g.version === s.version && g.arm === s.arm && g.date >= x.start && (!t || g.us.team === t)); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
     out.push(`## ${x.sides.map(s => s.name).join(' against ')}, on the ladder`, '', `The same teams, played by each in one shuffled run against the ladder's opponents (not each other): ${x.per} games each.`, '', `| Team | ${x.sides.map(s => s.name).join(' | ')} |`, `|---|${x.sides.map(() => '---|').join('')}`, ...x.teams.map(t => `| ${t} | ${x.sides.map(s => wl(s, t)).join(' | ')} |`), `| **All** | ${x.sides.map(s => wl(s)).join(' | ')} |`, ''); }
   // the same teams with their original and with tuned spreads
   for (const v of VERSIONS.filter(v => v.spreads)) {
-    const x = v.spreads, wl = t => { const gs = games.filter(g => g.version === v.version && g.date >= x.start && g.arm === x.arm && g.us.team === t); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
+    const x = v.spreads, wl = t => { const gs = games.filter(g => g.version === v.version && g.date >= x.start && !Grid.inGrid(v, g.date) && g.arm === x.arm && g.us.team === t); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
     out.push(`## Stockvish Dragonite v${v.version}: old spreads against new`, '', `The same teams with their original spreads and with spreads tuned by Stockvish Tyranitar, shuffled together, ${x.per} games each, all ${x.arm}.`, '', '| Team | Original | Tuned |', '|---|---|---|', ...x.pairs.map(p => `| ${p.team} | ${wl(p.team)} | ${wl(p.tuned)} |`), ''); }
   // a shuffled set of combos (the qualifier): ranked by performance rating, the rating at which the expected wins equal the actual ones
   for (const v of VERSIONS.filter(v => v.combos)) {
