@@ -1,0 +1,238 @@
+|t:|1798015181
+|gametype|doubles
+|player|p1|Opponent|1|1776
+|player|p2|Stockvish Bot|266|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798015190
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|t:|1798015192
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Politoed|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Basculegion|168/210
+|-damage|p2b: Sneasler|16/155
+|-unboost|p2a: Basculegion|accuracy|1
+|move|p2b: Sneasler|Dire Claw|p1a: Politoed
+|-damage|p1a: Politoed|19/100
+|-status|p1a: Politoed|par
+|-damage|p2b: Sneasler|1/155|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798015194
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Basculegion|Aqua Jet|p1b: Golisopod
+|-damage|p1b: Golisopod|71/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|19/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2b: Sneasler
+|move|p1a: Politoed|Muddy Water|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|111/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798015196
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798015198
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Basculegion|Aqua Jet|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|85/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Politoed|Muddy Water|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|66/210
+|-damage|p2b: Dragonite|153/168
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|91/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798015200
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|35/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Basculegion|79/210|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|41/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|97/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|100/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798015203
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Rillaboom|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|129/168
+|cant|p2b: Dragonite|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Dragonite
+|-damage|p2b: Dragonite|46/168
+|
+|-weather|none
+|-heal|p1a: Rillaboom|46/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798015205
+|switch|p1a: Politoed|Politoed, L50, M|19/100 par
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|72/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Kingambit|84/207|[from] Grassy Terrain
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798015205
+|switch|p1a: Rillaboom|Rillaboom, L50, F|46/100
+|turn|7
+|
+|t:|1798015208
+|move|p1a: Rillaboom|Fake Out|p2b: Dragonite
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|11/168
+|cant|p2b: Dragonite|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798015208
+|switch|p2a: Basculegion|Basculegion, L50, M|79/210
+|turn|8
+|
+|t:|1798015210
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Basculegion|92/210|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|58/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798015212
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Archaludon|Dragon Pulse|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798015212
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|19/100
+|turn|10
+|
+|t:|1798015215
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Archaludon|Flash Cannon|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1a: Golisopod|Iron Head|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|11
+|
+|t:|1798015217
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Archaludon|Flash Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|win|Opponent
