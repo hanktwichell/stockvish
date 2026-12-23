@@ -3,8 +3,8 @@
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
-- Dragonite v1.6 against Tyranitar v1.4, next: the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`)
-- [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions, running (`results/tyranitar3/`, `tyranitar3/`)
+- Dragonite v1.6 against Tyranitar v1.4, running on a second machine: the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`)
+- [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
 - [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
@@ -33,6 +33,8 @@ Dragonite `6a9105eb` against Tyranitar `2f1f2624`, played like v1.6 against v1.3
 - Each side meets every team 70 to 80 times, far more often than on the ladder, so the total counts memory for more than it is worth there.
 
 ## Dragonite v1.6 against Tyranitar v1.3
+
+**Dragonite won 1,241-1,009 (55.2% ± 2.4)**; see `results/tyranitar3/RESULTS.md`.
 
 Each side's newest version on December 23, 2026: Dragonite `14e7b1fa`, Tyranitar `f5af5501`. Played as on the ladder, like v1.5 against v1.4
 below: Showdown's simulator, hidden teams, 2 s a move. `results/tyranitar3/run.sh` has the settings.
