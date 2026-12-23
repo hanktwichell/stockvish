@@ -1,0 +1,183 @@
+|t:|1798063776
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1894
+|player|p2|Opponent|1|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798063784
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798063786
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Armarouge|1
+|-damage|p2a: Armarouge|77/100
+|-damage|p2b: Indeedee|66/100
+|-status|p2a: Armarouge|frz
+|-status|p2b: Indeedee|frz
+|move|p1b: Glimmora|Power Gem|p2b: Indeedee
+|-damage|p2b: Indeedee|23/100 frz
+|cant|p2a: Armarouge|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798063789
+|cant|p2a: Armarouge|frz
+|move|p1a: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Armarouge|1
+|-damage|p2a: Armarouge|54/100 frz
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1b: Glimmora|Earth Power|p2a: Armarouge
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798063790
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798063792
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|52/150
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Sneasler|65/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798063795
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2a: Staraptor|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|142/189
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798063797
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1798063799
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|23/100
+|-damage|p1b: Staraptor|94/189|[from] Recoil
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798063801
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Staraptor
+|-damage|p2a: Staraptor|9/100
+|move|p2b: Sneasler|Rock Slide|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|92/150
+|-damage|p1b: Staraptor|71/189
+|cant|p1b: Staraptor|flinch
+|move|p2a: Staraptor|Brave Bird|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798063802
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|7
+|
+|t:|1798063804
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798063806
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|87/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|37/189|[from] Recoil
+|
+|win|StockvishTyranitar

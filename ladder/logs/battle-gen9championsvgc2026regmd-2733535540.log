@@ -1,0 +1,205 @@
+|t:|1798063346
+|gametype|doubles
+|player|p1|Opponent|1|1645
+|player|p2|Stockvishy|266|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798063354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798063356
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|57/100
+|-status|p1a: Rillaboom|par
+|move|p1b: Dragapult|Dragon Darts|p2a: Raichu
+|-damage|p2a: Raichu|58/137
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Rillaboom
+|-damage|p2b: Rillaboom|152/207
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|41/100
+|-damage|p2b: Rillaboom|120/207|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Raichu|66/137|[from] Grassy Terrain
+|-heal|p1b: Dragapult|47/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|132/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|62/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798063358
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|100/207
+|move|p1b: Dragapult|Dragon Darts|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|173/198
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/207
+|cant|p2b: Rillaboom|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dragapult|53/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|185/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|68/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798063361
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|50/100g par
+|move|p1a: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|11/207
+|move|p1b: Dragapult|Dragon Darts|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|162/198
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Flash Cannon|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Heatran|174/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|56/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798063363
+|switch|p1b: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|66/137
+|turn|4
+|
+|t:|1798063365
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Politoed|Muddy Water|p2a: Heatran|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Raichu|74/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|186/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|61/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798063368
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|move|p1b: Politoed|Muddy Water|p2b: Sneasler|[spread] p2b
+|-miss|p1b: Politoed|p2a: Heatran
+|-damage|p2b: Sneasler|75/157
+|move|p2a: Heatran|Heat Wave|p1a: Annihilape|[spread] p1a
+|-miss|p2a: Heatran|p1b: Politoed
+|-damage|p1a: Annihilape|88/100
+|
+|-weather|none
+|-heal|p2b: Sneasler|84/157|[from] Grassy Terrain
+|-heal|p1a: Annihilape|94/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798063370
+|switch|p1b: Rillaboom|Rillaboom, L50, F|61/100 par
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|47/100 par
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Annihilape|68/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Annihilape|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798063371
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|74/137
+|switch|p1b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|7
+|
+|t:|1798063373
+|move|p1b: Politoed|Muddy Water|p2b: Raichu|[spread] p2b
+|-miss|p1b: Politoed|p2a: Heatran
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Annihilape|Drain Punch|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|94/198
+|-heal|p1a: Annihilape|98/100|[from] drain|[of] p2a: Heatran
+|move|p2a: Heatran|Flash Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|69/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Annihilape|75/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|106/198|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798063375
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Politoed|Muddy Water|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Annihilape|81/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|118/198|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798063377
+|move|p1b: Politoed|Muddy Water|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

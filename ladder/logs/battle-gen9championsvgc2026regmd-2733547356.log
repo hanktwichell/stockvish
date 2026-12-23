@@ -1,0 +1,208 @@
+|t:|1798065202
+|gametype|doubles
+|player|p1|Opponent|1|1603
+|player|p2|Stockvishy|266|1639
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798065210
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|1
+|
+|t:|1798065212
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Basculegion|Shadow Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|127/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|17/100
+|move|p2b: Archaludon|Snarl|p1a: Basculegion|[spread] 
+|-activate|p1b: Charizard|move: Protect
+|-miss|p2b: Archaludon|p1a: Basculegion
+|
+|-heal|p2b: Archaludon|139/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798065214
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Charizard|Heat Wave|p2b: Archaludon|[spread] 
+|-activate|p2b: Archaludon|move: Protect
+|-miss|p1b: Charizard|p2a: Swampert
+|move|p1a: Basculegion|Shadow Ball|p2a: Swampert
+|-damage|p2a: Swampert|110/177
+|move|p2a: Swampert|Wave Crash|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2a: Swampert|59/177|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|151/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798065214
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1798065217
+|move|p1a: Basculegion|Shadow Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|87/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Swampert|Ice Punch|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Archaludon|Dragon Pulse|p2a: Swampert
+|-damage|p2a: Swampert|5/177
+|move|p2b: Archaludon|Snarl|p1b: Archaludon
+|-damage|p1b: Archaludon|85/100
+|-unboost|p1b: Archaludon|spa|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|99/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798065218
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798065220
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p2a: Swampert|Wave Crash|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Swampert|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2a: Swampert
+|move|p1b: Archaludon|Dragon Pulse|p2b: Politoed
+|-damage|p2b: Politoed|154/197
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065222
+|switch|p2a: Archaludon|Archaludon, L50, F|99/197
+|turn|5
+|
+|t:|1798065224
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|71/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Snarl|p1b: Archaludon
+|-damage|p1b: Archaludon|72/100
+|-unboost|p1b: Archaludon|spa|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Politoed|Perish Song|p2b: Politoed
+|-start|p1b: Archaludon|perish3|[silent]
+|-start|p2a: Archaludon|perish3|[silent]
+|-start|p2b: Politoed|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|83/197|[from] item: Leftovers
+|-start|p2a: Archaludon|perish3
+|-start|p1b: Archaludon|perish3
+|-start|p2b: Politoed|perish3
+|upkeep
+|turn|6
+|
+|t:|1798065226
+|move|p1b: Archaludon|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|44/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Snarl|p1b: Archaludon
+|-damage|p1b: Archaludon|60/100
+|-unboost|p1b: Archaludon|spa|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Politoed|Weather Ball|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|41/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|65/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|56/197|[from] item: Leftovers
+|-start|p2a: Archaludon|perish2
+|-start|p1b: Archaludon|perish2
+|-start|p2b: Politoed|perish2
+|upkeep
+|turn|7
+|
+|t:|1798065229
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Archaludon|Draco Meteor|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2b: Politoed|Weather Ball|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|68/197|[from] item: Leftovers
+|-start|p2a: Archaludon|perish1
+|-start|p1b: Archaludon|perish1
+|-start|p2b: Politoed|perish1
+|upkeep
+|turn|8
+|
+|t:|1798065231
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Archaludon|atk|1
+|move|p1b: Archaludon|Protect||[still]
+|-fail|p1b: Archaludon
+|move|p2b: Politoed|Protect||[still]
+|-fail|p2b: Politoed
+|
+|-weather|none
+|-start|p1b: Archaludon|perish0
+|-start|p2b: Politoed|perish0
+|upkeep
+|faint|p1b: Archaludon
+|faint|p2b: Politoed
+|
+|win|Stockvishy

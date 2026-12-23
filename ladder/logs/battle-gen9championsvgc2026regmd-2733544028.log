@@ -1,0 +1,205 @@
+|t:|1798064669
+|gametype|doubles
+|player|p1|Stockvishy|266|1609
+|player|p2|Opponent|1|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798064678
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798064680
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p2b: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|143/204
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|40/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|155/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798064683
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Golisopod
+|-damage|p2b: Golisopod|38/100
+|-damage|p1a: Rillaboom|118/204|[from] Recoil
+|-activate|p2b: Golisopod|ability: Emergency Exit
+|
+|t:|1798064683
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|130/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798064685
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|20/100y
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|2/207
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|142/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064688
+|switch|p2b: Golisopod|Golisopod, L50, M|38/100
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1798064690
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Raichu
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|59/137
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|47/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Raichu|67/137|[from] Grassy Terrain
+|-heal|p2a: Archaludon|53/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|154/204|[from] Grassy Terrain
+|-heal|p2b: Golisopod|44/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798064692
+|move|p2b: Golisopod|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Archaludon|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/204
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|18/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|24/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|48/204|[from] Grassy Terrain
+|-heal|p2b: Golisopod|50/100g|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798064693
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|6
+|
+|t:|1798064695
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Golisopod|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798064697
+|move|p1b: Arcanine|Flare Blitz|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Arcanine
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798064698
+|switch|p2b: Pelipper|Pelipper, L50, M|40/100
+|turn|8
+|
+|t:|1798064700
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Archaludon|Dragon Pulse|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Pelipper|Hurricane|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798064702
+|move|p1b: Arcanine|Flare Blitz|p2a: Archaludon
+|-damage|p2a: Archaludon|1/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent
