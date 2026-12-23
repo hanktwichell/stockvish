@@ -1470,4 +1470,10 @@ See the log at the end of this file.
   network's after a few turns of the human model on both sides, scored against who really won, on 2,742 ladder positions no network was
   trained on (1,184 games, log loss, each recalibrated the same way): the network alone 0.434; one turn on 0.420, two 0.418, four 0.422, eight 0.427,
   to the end 0.428. Two turns are 0.016 ±0.010 better than the network. No refit of the network ever gained as much, so v1.8's first
-  aim is to teach the network those two-turn values (many positions, little noise), instead of single results.
+  aim was to teach the network those two-turn values (many positions, little noise), instead of single results.
+  - **Teaching it to the network doesn't work.** 636,000 positions from people's games, each labelled with the mean of 12 two-turn games. Trained
+    on the labels, networks do come closer to them (squared distance 0.0120 for v1.6's network, 0.0097 refitted, 0.0086 for one that also
+    sees every pair of foes: who hits whom how hard, who is faster), but name the winner no better: on 8,226 unseen ladder positions +0.0016 ±0.0040,
+    +0.0059 ±0.0057 (higher is worse); on people's 2,564, +0.0060 ±0.0092 and -0.0018 ±0.0100. Half labels and half results: -0.0020 ±0.0032 and
+    +0.0004 ±0.0074. What the two turns add is what a glance can't hold, so it has to be played: the lever is how the search spends its time on
+    played-on games (`mr`), which now cost half as much.
