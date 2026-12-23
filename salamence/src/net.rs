@@ -76,7 +76,9 @@ fn relu(x: &mut [f32]) { for v in x { if *v < 0.0 { *v = 0.0 } } }
 
 const MAXT: usize = 1024;
 
-pub struct Net {
+pub struct One {
+    /// Where its part of a set's vector starts.
+    off: usize,
     pub big: Option<Big>,
     species: Mat, item: Mat, ability: Mat,
     stat1: Mat, stat1b: Vec<f32>, stat2: Mat, stat2b: Vec<f32>, dynw: Mat,
@@ -91,9 +93,62 @@ pub type V = Box<[f32]>;
 pub type Store = Cards<V>;
 
 /// The network's view of a position: vectors of the Pokémon and the trunk's output per point of view.
-/// `x`: the vectors, one after another: side 0's four, side 1's four (the large network: each side's four, then its field).
-pub struct Seen { pub snap: Snap, pub x: Vec<f32>, pub d: usize, pub step: usize }
-impl Seen { #[inline] pub fn at(&self, s: usize, i: usize) -> &[f32] { let k = (s * self.step + i) * self.d; &self.x[k..k + self.d] } }
+/// Win-chance and policy networks averaged: a position is looked at by each. `Net::load("a.bin+b.bin")`.
+pub struct Net { pub ones: Vec<One> }
+/// What the networks made of a position.
+pub struct Seen { pub snap: Snap, pub parts: Vec<Part> }
+/// `x`: one network's vectors, one after another: side 0's four, side 1's four (attention: each side's four, then its field).
+pub struct Part { pub x: Vec<f32>, pub d: usize, pub step: usize }
+impl Part { #[inline] pub fn at(&self, s: usize, i: usize) -> &[f32] { let k = (s * self.step + i) * self.d; &self.x[k..k + self.d] } }
+
+impl Net {
+    pub fn load(path: &str) -> std::io::Result<Net> {
+        let mut ones = vec![]; let mut off = 0;
+        for p in path.split('+') { let mut o = One::load(p)?; o.off = off; off += o.dynw.o; ones.push(o) }
+        Ok(Net { ones })
+    }
+    pub fn see(&self, b: &Battle, st: &mut Store) -> Seen { self.see_many(&[b], st).pop().unwrap() }
+    pub fn see_many(&self, bs: &[&Battle], st: &mut Store) -> Vec<Seen> {
+        let mut v: Vec<Seen> = bs.iter().map(|b| Seen { snap: snap(b, st, |m| self.ones.iter().flat_map(|n| n.card(m)).collect()), parts: Vec::with_capacity(self.ones.len()) }).collect();
+        for n in &self.ones {
+            let mut p: Vec<Part> = bs.iter().zip(&v).map(|(b, z)| n.start(b, st, &z.snap)).collect();
+            if let Some(g) = &n.big { let mut x: Vec<&mut [f32]> = p.iter_mut().map(|p| &mut p.x[..]).collect(); g.run(&mut x, &v.iter().map(|z| &z.snap).collect::<Vec<_>>()) }
+            for (z, p) in v.iter_mut().zip(p) { z.parts.push(p) }
+        }
+        v
+    }
+    /// Win chance of side 0.
+    pub fn value(&self, b: &Battle, st: &mut Store) -> f32 { self.values(&[b], st)[0] }
+    pub fn values(&self, bs: &[&Battle], st: &mut Store) -> Vec<f32> {
+        let on: Vec<&Battle> = bs.iter().filter(|b| !b.ended).copied().collect();
+        let z = self.see_many(&on, st); let mut l = vec![0f32; on.len()];
+        if !on.is_empty() {
+            for (q, n) in self.ones.iter().enumerate() {
+                match &n.big {
+                    Some(g) => for (l, v) in l.iter_mut().zip(g.logits(&z.iter().map(|z| &z.parts[q].x[..]).collect::<Vec<_>>())) { *l += v },
+                    None => for ((l, z), b) in l.iter_mut().zip(&z).zip(&on) { *l += n.logit(b, &z.parts[q], 0) },
+                }
+            }
+        }
+        let k = 1.0 / self.ones.len() as f32; let mut l = l.into_iter();
+        bs.iter().map(|b| if b.ended { match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 } } else { 1.0 / (1.0 + (-l.next().unwrap() * k).exp()) }).collect()
+    }
+    /// Side `me`'s win chance as a logit.
+    pub fn logit(&self, b: &Battle, z: &Seen, me: usize) -> f32 { self.ones.iter().zip(&z.parts).map(|(n, p)| n.logit(b, p, me)).sum::<f32>() / self.ones.len() as f32 }
+    /// The policy over joint choices.
+    pub fn policy(&self, b: &Battle, z: &Seen, st: &Store, side: usize, choices: &[Choice]) -> Vec<f32> {
+        if choices.len() == 1 { return vec![1.0]; }
+        let mut opts: [Vec<SlotChoice>; 2] = [vec![], vec![]];
+        let mut ix = Vec::with_capacity(choices.len());
+        for c in choices { let mut q = [0u8; 2]; for k in 0..2 { q[k] = opts[k].iter().position(|x| *x == c.slots[k]).unwrap_or_else(|| { opts[k].push(c.slots[k]); opts[k].len() - 1 }) as u8 } ix.push(q); }
+        let mut l = vec![0f32; choices.len()];
+        for (n, p) in self.ones.iter().zip(&z.parts) {
+            let s = n.option_scores(b, &z.snap, p, st, side, &opts);
+            for (l, q) in l.iter_mut().zip(&ix) { let (x, y) = (&s[0][q[0] as usize], &s[1][q[1] as usize]); let mut v = x.0 + y.0; for j in 0..n.e { v += x.1[j] * y.1[j] * n.pd[j] } *l += v / self.ones.len() as f32 }
+        }
+        softmax(&mut l); l
+    }
+}
 
 fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> {
     let d = std::fs::read(path)?;
@@ -113,8 +168,8 @@ fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> 
     Ok(out)
 }
 
-impl Net {
-    pub fn load(path: &str) -> std::io::Result<Net> {
+impl One {
+    pub fn load(path: &str) -> std::io::Result<One> {
         let mut m = read(path)?;
         let big = m.contains_key("qkv.0.weight");
         // PyTorch keeps linear weights as out × in; ours are in × out
@@ -150,13 +205,13 @@ impl Net {
             addmul(&mp, &v, &mut mproj[i * mp.o..(i + 1) * mp.o]);
         }
         let (t1b, t2b, valb) = if big.is_some() { Default::default() } else { (b("t1.bias"), b("t2.bias"), b("val.bias")) };
-        let net = Net { t: t1.o, u: t2.o, p: po.o, e: pe.o, stat1b: b("stat1.bias"), stat2b: b("stat2.bias"), t1b, t2b, valb, pb: b("po.bias"), pd: b("pair"), species, item, ability, stat1, stat2, dynw, t1, t2, val, pu, pc, pt_own, pt_foe, po, pl, pe, mvec, mproj, mw, big };
+        let net = One { off: 0, t: t1.o, u: t2.o, p: po.o, e: pe.o, stat1b: b("stat1.bias"), stat2b: b("stat2.bias"), t1b, t2b, valb, pb: b("po.bias"), pd: b("pair"), species, item, ability, stat1, stat2, dynw, t1, t2, val, pu, pc, pt_own, pt_foe, po, pl, pe, mvec, mproj, mw, big };
         assert!(net.t <= MAXT && net.u <= MAXT && (net.big.is_some() || net.t1.i == 6 * net.dynw.o + NF) && net.dynw.i == ND && net.po.i == NO && net.e <= 16, "network of another shape");
         Ok(net)
     }
 
     /// What a set contributes to its Pokémon's vector.
-    pub fn card(&self, m: &Mon) -> V {
+    pub fn card(&self, m: &Mon) -> Vec<f32> {
         let mut x = vec![];
         let row = |t: &Mat, i: usize| t.w[i * t.o..(i + 1) * t.o].to_vec();
         x.extend(row(&self.species, m.species as usize)); x.extend(row(&self.item, m.item as usize)); x.extend(item_feats()[m.item as usize]); x.extend(row(&self.ability, m.ability as usize));
@@ -165,32 +220,17 @@ impl Net {
         x.extend(mv);
         let mut s = [0.0; NS]; static_feats(m, &mut s); x.extend(s);
         let mut h = self.stat1b.clone(); addmul(&self.stat1, &x, &mut h); relu(&mut h);
-        let mut o = self.stat2b.clone(); addmul(&self.stat2, &h, &mut o); o.into()
+        let mut o = self.stat2b.clone(); addmul(&self.stat2, &h, &mut o); o
     }
 
-    pub fn see(&self, b: &Battle, st: &mut Store) -> Seen { self.see_many(&[b], st).pop().unwrap() }
-    pub fn see_many(&self, bs: &[&Battle], st: &mut Store) -> Vec<Seen> {
-        let mut v: Vec<Seen> = bs.iter().map(|b| self.start(b, st)).collect();
-        if let Some(g) = &self.big { let (mut x, z): (Vec<&mut [f32]>, Vec<&Snap>) = v.iter_mut().map(|z| (&mut z.x[..], &z.snap)).unzip(); g.run(&mut x, &z) }
-        v
-    }
-    /// Win chances of side 0.
-    pub fn values(&self, bs: &[&Battle], st: &mut Store) -> Vec<f32> {
-        let on: Vec<&Battle> = bs.iter().filter(|b| !b.ended).copied().collect();
-        let z = self.see_many(&on, st);
-        let l: Vec<f32> = match &self.big { Some(g) if !z.is_empty() => g.logits(&z.iter().map(|z| &z.x[..]).collect::<Vec<_>>()), _ => on.iter().zip(&z).map(|(b, z)| self.logit(b, z, 0)).collect() };
-        let mut l = l.into_iter();
-        bs.iter().map(|b| if b.ended { match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 } } else { 1.0 / (1.0 + (-l.next().unwrap()).exp()) }).collect()
-    }
-    fn start(&self, b: &Battle, st: &mut Store) -> Seen {
-        let snap = snap(b, st, |m| self.card(m));
+    fn start(&self, b: &Battle, st: &Store, snap: &Snap) -> Part {
         let d = self.dynw.o; let step = if self.big.is_some() { 5 } else { 4 };
         let mut x = vec![0.0; 2 * step * d];
-        for s in 0..2 { for i in 0..4 { if snap.at[s][i] != EMPTY { let v = &mut x[(s * step + i) * d..(s * step + i + 1) * d]; v.copy_from_slice(&st.list[snap.card[s][i] as usize].1); addmul(&self.dynw, &snap.dynf[s][i], v); if self.big.is_none() { relu(v) } } } }
+        for s in 0..2 { for i in 0..4 { if snap.at[s][i] != EMPTY { let v = &mut x[(s * step + i) * d..(s * step + i + 1) * d]; v.copy_from_slice(&st.list[snap.card[s][i] as usize].1[self.off..self.off + d]); addmul(&self.dynw, &snap.dynf[s][i], v); if self.big.is_none() { relu(v) } } } }
         if let Some(g) = &self.big { for s in 0..2 { let mut f = [0f32; NF]; field_feats(b, s, &mut f); let v = &mut x[(s * 5 + 4) * d..(s * 5 + 5) * d]; v.copy_from_slice(&g.fldb); addmul(&g.fld, &f, v); } }
-        Seen { snap, x, d, step }
+        Part { x, d, step }
     }
-    fn trunk(&self, b: &Battle, z: &Seen, me: usize, u: &mut [f32; MAXT]) {
+    fn trunk(&self, b: &Battle, z: &Part, me: usize, u: &mut [f32; MAXT]) {
         let h = z.d;
         let mut x = vec![0f32; 6 * h + NF];
         for (k, s) in [me, 1 - me].into_iter().enumerate() {
@@ -203,22 +243,13 @@ impl Net {
         h[..self.t].copy_from_slice(&self.t1b); addmul(&self.t1, &x, &mut h[..self.t]); relu(&mut h[..self.t]);
         u[..self.u].copy_from_slice(&self.t2b); addmul(&self.t2, &h[..self.t], &mut u[..self.u]); relu(&mut u[..self.u]);
     }
-    /// Win chance of side 0.
-    pub fn value(&self, b: &Battle, st: &mut Store) -> f32 {
-        if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
-        let z = self.see(b, st);
-        self.value_of(b, &z)
-    }
-    pub fn value_of(&self, b: &Battle, z: &Seen) -> f32 {
-        1.0 / (1.0 + (-self.logit(b, z, 0)).exp())
-    }
-    pub fn logit(&self, b: &Battle, z: &Seen, me: usize) -> f32 {
+    pub fn logit(&self, b: &Battle, z: &Part, me: usize) -> f32 {
         if let Some(g) = &self.big { let v = g.logit(&z.x); return if me == 0 { v } else { -v }; }
         let mut u = [0f32; MAXT]; self.trunk(b, z, me, &mut u);
         let mut v = self.valb[0]; for j in 0..self.u { v += u[j] * self.val.w[j * self.val.o] } v
     }
     /// Scores of the options of each of `side`'s slots, and their pair vectors.
-    pub fn option_scores(&self, b: &Battle, z: &Seen, st: &Store, side: usize, opts: &[Vec<SlotChoice>; 2]) -> [Vec<(f32, [f32; 16])>; 2] {
+    pub fn option_scores(&self, b: &Battle, snap: &Snap, z: &Part, st: &Store, side: usize, opts: &[Vec<SlotChoice>; 2]) -> [Vec<(f32, [f32; 16])>; 2] {
         let mut ctx = self.pb.clone();
         if self.big.is_some() { addmul(&self.pc, z.at(side, 4), &mut ctx) } else { let mut u = [0f32; MAXT]; self.trunk(b, z, side, &mut u); addmul(&self.pc, &u[..self.u], &mut ctx) }
         let mut to: [Option<Vec<f32>>; 8] = Default::default();
@@ -226,7 +257,7 @@ impl Net {
             let mut base = ctx.clone(); addmul(&self.pu, z.at(side, slot), &mut base);
             opts[slot].iter().map(|o| {
                 let mut f = [0f32; NO];
-                let (mv, tp) = option_feats(b, &z.snap, st, side, slot, o, &mut f);
+                let (mv, tp) = option_feats(b, snap, st, side, slot, o, &mut f);
                 let mut h = base.clone();
                 addmul(&self.po, &f, &mut h);
                 if f[0] > 0.0 { let q = &self.mproj[mv as usize * self.p..(mv as usize + 1) * self.p]; for j in 0..self.p { h[j] += q[j] } }
@@ -237,16 +268,6 @@ impl Net {
                 (l[0], e)
             }).collect()
         })
-    }
-    /// The policy over joint choices.
-    pub fn policy(&self, b: &Battle, z: &Seen, st: &Store, side: usize, choices: &[Choice]) -> Vec<f32> {
-        if choices.len() == 1 { return vec![1.0]; }
-        let mut opts: [Vec<SlotChoice>; 2] = [vec![], vec![]];
-        let mut ix = Vec::with_capacity(choices.len());
-        for c in choices { let mut q = [0u8; 2]; for k in 0..2 { q[k] = opts[k].iter().position(|x| *x == c.slots[k]).unwrap_or_else(|| { opts[k].push(c.slots[k]); opts[k].len() - 1 }) as u8 } ix.push(q); }
-        let s = self.option_scores(b, z, st, side, &opts);
-        let mut l: Vec<f32> = ix.iter().map(|q| { let (x, y) = (&s[0][q[0] as usize], &s[1][q[1] as usize]); let mut v = x.0 + y.0; for j in 0..self.e { v += x.1[j] * y.1[j] * self.pd[j] } v }).collect();
-        softmax(&mut l); l
     }
 }
 pub fn softmax(l: &mut [f32]) { let m = l.iter().cloned().fold(f32::MIN, f32::max); let mut t = 0.0; for x in l.iter_mut() { *x = (*x - m).exp(); t += *x } for x in l.iter_mut() { *x /= t } }

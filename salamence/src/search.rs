@@ -40,9 +40,11 @@ pub struct Params {
     pub temp: f32,
     /// How much the engine type also keeps to what our policy finds likely (a power of it).
     pub sway: f32,
+    /// Team preview: how far to expect inexact picks (0: the game's solution).
+    pub plean: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;

@@ -77,3 +77,20 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 - Tyranitar v1.2 at 200 ms, same random fours: 55.3% ± 4.4 (300 games).
 - With real previews (2 s each), open sheets, 200 ms a move: **Dragonite v1.5 69.5% ± 6.1** (200 games), **Tyranitar v1.2 60.0% ± 5.5** (220 games): the preview is worth more than the play.
 - In Showdown (closed sheets, 2 s, 8 s preview, always the likeliest choice, no leaning on types), development teams: Dragonite v1.5 65.0% [55.4, 74.6] (60 games), Tyranitar v1.2 55.2% [45.0, 65.3] (58 games). Stopped there to free the machine.
+
+## Round 7 (40,000 games by r6; r2-r7, 4,000 steps)
+- Held-out losses all better (r5 / r6 value 0.3711 / 0.3808 against 0.3735 / 0.3846), but in play level: 45.0% ± 4.1 against r6 at 48 steps on the same fours, 51.0% ± 4.0 with its own previews at 100 ms (400 games each); 85.8% ± 3.2 over the human-like player; 55.8% ± 4.4 over Tyranitar v1.2 at 200 ms (r6: 55.3). A round without gain.
+
+## Two larger tries at a better evaluation
+- Attention 128 wide, three deep, trained on r2-r7 (2.0 million positions, 5,000 steps from r5's weights), against the 64-wide r7 at 600 ms each: 47.7% ± 4.9 (300 games). No gain. They differ by 6.7 points (root mean square) on the win chance of a typical position, and yet have the same loss.
+- Both averaged, against r7 alone, 600 ms each: 48.2% ± 4.2 (400 games). No gain.
+
+## Fitted to one opponent ("prepared"), a first look, in the simulator, same random fours, 150 ms, 500 games each on the same games
+- Dragonite v1.5's choices (46,300 at 100 ms a move, training teams): the policy's log loss on them 2.36 as it stands, 2.10 fine-tuned on them (it overfits after 300 steps). Tyranitar v1.2 (37,000): 2.26 fine-tuned.
+- r7 against Dragonite v1.5: 62.0% ± 3.6 (r5, 128 wide: 57.8 ± 3.8 on the same games); leaning on the fitted model at most 0.9: 62.2 ± 3.6; at most 0.5: 64.6 ± 3.7.
+- r7 against Tyranitar v1.2: 51.8% ± 3.6; leaning on its fitted model at most 0.9: 55.4% ± 3.7.
+
+## Team preview (open sheets, 50 ms a move)
+- 4,000 ms against 300 ms of preview: 51.7% ± 4.0 (400 games).
+- 1,000 ms of preview against none (the network's own 90 x 90 game, solved): 57.2% ± 3.8 (500 games). Searching the likeliest pairs is worth it; most of it comes in the first 300 ms.
+- Expecting half-inexact picks of the other side (`plean=0.5`): 49.2% ± 3.9 against not (500 games); against Dragonite v1.5 at 50 ms, 1 s of preview, 67.6% ± 3.7 with and 65.8% ± 3.7 without (500 each). Not shown to help; off.

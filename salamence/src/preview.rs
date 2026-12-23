@@ -63,6 +63,13 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     let u: Vec<f32> = (0..n[1 - me]).map(|q| if me == 0 { -(0..n[0]).map(|i| g.mix[0][i] * g.m[i * k + q]).sum::<f32>() } else { (0..k).map(|j| g.mix[1][j] * g.m[q * k + j]).sum::<f32>() } / 0.05).collect();
     let mut q = u; softmax(&mut q);
     let guess = a[1 - me].iter().enumerate().map(|(j, c)| (*c, 0.4 * g.mix[1 - me][j] + 0.5 * q[j] + 0.1 / q.len() as f32)).collect();
+    // answer an opponent who is partly inexact rather than exactly at the game's solution
+    if p.plean > 0.0 {
+        let z: Vec<f32> = (0..n[1 - me]).map(|j| (1.0 - p.plean) * g.mix[1 - me][j] + p.plean * q[j]).collect();
+        let u = |i: usize| if me == 0 { (0..k).map(|j| z[j] * g.m[i * k + j]).sum::<f32>() } else { -(0..n[0]).map(|j| z[j] * g.m[j * k + i]).sum::<f32>() };
+        let best = (0..n[me]).max_by(|&a, &b| u(a).total_cmp(&u(b))).unwrap();
+        g.mix[me] = (0..n[me]).map(|i| (i == best) as u8 as f32).collect();
+    }
     let list = |s: usize| a[s].iter().copied().zip(g.mix[s].iter().copied()).collect::<Vec<_>>();
     Picked { guess, mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, refined }
 }
