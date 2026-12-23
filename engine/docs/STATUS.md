@@ -48,7 +48,8 @@ regularly (`docs/agent2/STATUS.md`).
 
 ## Dragonite v1.6 (finished Dec 23; on the ladder from the same day)
 
-- On the ladder it plays alone on its own account, 15 teams x 6 styles, 30 games a pair in the first round; v1.5 plays on another.
+- On the ladder since 11:28 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
+  and style search on another account.
   Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
 - New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
