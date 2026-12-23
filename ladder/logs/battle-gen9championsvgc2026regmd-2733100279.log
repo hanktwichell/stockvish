@@ -1,0 +1,147 @@
+|t:|1797984976
+|gametype|doubles
+|player|p1|Opponent|169|1491
+|player|p2|Stockvishy|266|1582
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pikachu, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Morpeko, L50, M|
+|poke|p1|Emolga, L50, F|
+|poke|p1|Dedenne, L50, M|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797984994
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Pikachu|Pikachu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Pikachu|atk|1
+|turn|1
+|
+|t:|1797985016
+|detailschange|p1a: Raichu|Raichu-Mega-X, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Raichu
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|134/150
+|move|p1b: Pikachu|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|177/189
+|cant|p2b: Staraptor|flinch
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797985023
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|move|p1b: Pikachu|Protect|p1b: Pikachu
+|-singleturn|p1b: Pikachu|Protect
+|move|p1a: Raichu|Wild Charge|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Ninetales|Blizzard|p1b: Pikachu|[spread] p1a
+|-activate|p1b: Pikachu|move: Protect
+|-damage|p1a: Raichu|45/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797985028
+|switch|p1b: Morpeko|Morpeko, L50, M|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Morpeko|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Morpeko|26/100
+|
+|-weather|Snowscape|[upkeep]
+|-formechange|p1b: Morpeko|Morpeko-Hangry|
+|upkeep
+|turn|4
+|
+|t:|1797985034
+|switch|p1a: Emolga|Emolga, L50, F|100/100
+|move|p1b: Morpeko|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|112/150
+|-damage|p1b: Morpeko|17/100|[from] item: Life Orb
+|move|p2b: Raichu|Focus Blast|p1b: Morpeko|[miss]
+|-miss|p2b: Raichu|p1b: Morpeko
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-formechange|p1b: Morpeko|Morpeko|
+|upkeep
+|turn|5
+|
+|t:|1797985041
+|move|p1a: Emolga|Protect|p1a: Emolga
+|-singleturn|p1a: Emolga|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Emolga
+|-activate|p1a: Emolga|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Emolga|[spread] p1b
+|-activate|p1a: Emolga|move: Protect
+|-damage|p1b: Morpeko|0 fnt
+|faint|p1b: Morpeko
+|
+|-weather|none
+|-fieldend|move: Electric Terrain
+|upkeep
+|
+|t:|1797985044
+|switch|p1b: Pikachu|Pikachu, L50, F|100/100
+|turn|6
+|
+|t:|1797985049
+|switch|p1a: Raichu|Raichu-Mega-X, L50, F|45/100
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Raichu
+|move|p1b: Pikachu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|90/150
+|move|p2b: Raichu|Focus Blast|p1a: Raichu|[miss]
+|-miss|p2b: Raichu|p1a: Raichu
+|cant|p2a: Ninetales|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1797985053
+|switch|p1b: Emolga|Emolga, L50, F|100/100
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|55/150
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p2a: Ninetales|flinch
+|
+|upkeep
+|
+|t:|1797985056
+|switch|p1a: Pikachu|Pikachu, L50, F|100/100
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
