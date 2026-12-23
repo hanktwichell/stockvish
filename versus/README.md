@@ -2,7 +2,7 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
+- [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
 - [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
 
@@ -19,6 +19,8 @@ between versions together, for the page in `elo/`. The matches are listed at the
 
 ## Dragonite v1.5 against Tyranitar v1.1
 
+**Tyranitar won 1,346-904 (Dragonite 40.2% ± 2.2)**; see `results/tyranitar2/RESULTS.md`.
+
 Tyranitar v1.1 (`28d4b24f`, the first with a search; `tyranitar/docs/PLAYER.md`) against v1.5 (`059d7bc3`) in the match program below, with
 every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
 
@@ -31,7 +33,6 @@ every team, spread and pick visible to both, 2 s a move each. `results/tyranitar
 ## Dragonite v1.5 against v1.4
 
 **v1.5 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v15/RESULTS.md`.
-
 
 v1.5's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
 match is played as on the ladder, unlike the one below.
