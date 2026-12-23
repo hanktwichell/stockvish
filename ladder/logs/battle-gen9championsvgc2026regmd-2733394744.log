@@ -1,0 +1,147 @@
+|t:|1798043117
+|gametype|doubles
+|player|p1|Stockvishy|266|1692
+|player|p2|Opponent|1|1727
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798043125
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|1
+|
+|t:|1798043128
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p2a: Sneasler|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|154/172
+|move|p2b: Delphox|Heat Wave|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|2
+|-damage|p1a: Raichu|59/137
+|-damage|p1b: Arcanine|135/172
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p1b: Arcanine|flinch
+|
+|upkeep
+|
+|t:|1798043128
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798043131
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Delphox|atk|1
+|move|p2a: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|114/162
+|move|p2b: Delphox|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798043133
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798043135
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798043138
+|move|p1a: Rillaboom|Grassy Glide|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|69/100
+|move|p1b: Staraptor|Brave Bird|p2b: Delphox
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|-damage|p1b: Staraptor|78/162|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|86/207
+|
+|-heal|p1a: Rillaboom|98/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798043138
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798043140
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798043140
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|135/172
+|turn|6
+|
+|t:|1798043143
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p1a: Arcanine|145/172|[from] Grassy Terrain
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798043145
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent
