@@ -37,36 +37,50 @@ pub const PN: usize = PAIR_NAMES.len();
 
 /// Pair features of options `o` (slot 0) and `q` (slot 1), with their option features `f` and `g`.
 pub fn pair_features(o: &SlotChoice, q: &SlotChoice, f: &[f32; N], g: &[f32; N]) -> [f32; PN] {
-    let i = |n: &str| idx(n);
     let mut out = [0f32; PN];
     let single = |c: &SlotChoice, x: &[f32; N]| match *c {
-        SlotChoice::Move { target, .. } if x[i("damage")] > 0.0 && x[i("spread")] == 0.0 && target > 0 => Some(target),
+        SlotChoice::Move { target, .. } if x[const { idx("damage") }] > 0.0 && x[const { idx("spread") }] == 0.0 && target > 0 => Some(target),
         _ => None,
     };
     let (t1, t2) = (single(o, f), single(q, g));
     if let (Some(a), Some(b)) = (t1, t2) {
         if a == b {
             out[0] = 1.0;
-            if f[i("ko")] == 0.0 && g[i("ko")] == 0.0 && f[i("damage")] + g[i("damage")] >= 1.0 {
+            if f[const { idx("ko") }] == 0.0 && g[const { idx("ko") }] == 0.0 && f[const { idx("damage") }] + g[const { idx("damage") }] >= 1.0 {
                 out[1] = 1.0;
             }
         } else {
             out[8] = 1.0;
         }
     }
-    out[2] = (f[i("protect")] > 0.0 && g[i("protect")] > 0.0) as u8 as f32;
-    out[3] = (f[i("switch")] > 0.0 && g[i("switch")] > 0.0) as u8 as f32;
-    let support = |x: &[f32; N]| x[i("tailwind_set")] > 0.0 || x[i("trickroom_good")] > 0.0 || x[i("setup")] > 0.0;
-    let either = |a: &dyn Fn(&[f32; N]) -> bool, b: &dyn Fn(&[f32; N]) -> bool| (a(f) && b(g)) || (a(g) && b(f));
-    out[4] = either(&|x| x[i("fakeout_ok")] > 0.0, &support) as u8 as f32;
-    out[5] = either(&|x| x[i("helping_hand")] > 0.0, &|x| x[i("damage")] > 0.0) as u8 as f32;
-    out[6] = either(&|x| x[i("redirect")] > 0.0, &support) as u8 as f32;
-    out[7] = either(&|x| x[i("hits_ally")] > 0.0, &|x| x[i("protect")] > 0.0) as u8 as f32;
+    out[2] = (f[const { idx("protect") }] > 0.0 && g[const { idx("protect") }] > 0.0) as u8 as f32;
+    out[3] = (f[const { idx("switch") }] > 0.0 && g[const { idx("switch") }] > 0.0) as u8 as f32;
+    let support = |x: &[f32; N]| x[const { idx("tailwind_set") }] > 0.0 || x[const { idx("trickroom_good") }] > 0.0 || x[const { idx("setup") }] > 0.0;
+    fn either(f: &[f32; N], g: &[f32; N], a: impl Fn(&[f32; N]) -> bool, b: impl Fn(&[f32; N]) -> bool) -> bool {
+        (a(f) && b(g)) || (a(g) && b(f))
+    }
+    out[4] = either(f, g, |x| x[const { idx("fakeout_ok") }] > 0.0, support) as u8 as f32;
+    out[5] = either(f, g, |x| x[const { idx("helping_hand") }] > 0.0, |x| x[const { idx("damage") }] > 0.0) as u8 as f32;
+    out[6] = either(f, g, |x| x[const { idx("redirect") }] > 0.0, support) as u8 as f32;
+    out[7] = either(f, g, |x| x[const { idx("hits_ally") }] > 0.0, |x| x[const { idx("protect") }] > 0.0) as u8 as f32;
     out
 }
 
-pub fn idx(name: &str) -> usize {
-    NAMES.iter().position(|n| *n == name).unwrap()
+pub const fn idx(name: &str) -> usize {
+    let a = name.as_bytes();
+    let mut i = 0;
+    while i < N {
+        let b = NAMES[i].as_bytes();
+        let mut j = 0;
+        while a.len() == b.len() && j < a.len() && a[j] == b[j] {
+            j += 1;
+        }
+        if a.len() == b.len() && j == a.len() {
+            return i;
+        }
+        i += 1;
+    }
+    panic!("no such feature")
 }
 
 /// The option scores with learned species and move embeddings beside the features (`fit_human_emb.py`): score =
@@ -87,14 +101,20 @@ pub struct OptionEmb {
     /// More tables (since Dec 22), read with `option_ids`: the species aimed at, the ally's, the foes' (summed), the
     /// user's item; after the species' embedding in `w`'s inputs.
     pub more: Option<[Vec<f32>; 4]>,
-    /// The moves' and the aimed species' embeddings already through `w` (rows of the hidden layer's width): with the
-    /// features they are all that differs between a slot's options.
+    /// Worked out once as the model loads, so that an option costs only what it doesn't share and isn't 0. The
+    /// embeddings already through `w` (rows of the hidden layer's width): species, moves, then `more`'s tables.
+    pub species_w: Vec<f32>,
     pub moves_w: Vec<f32>,
-    pub aimed_w: Vec<f32>,
+    pub more_w: [Vec<f32>; 4],
+    /// `u` and `w`'s feature rows over `std`, and what an option whose features are all 0 gets (its `u . z` and `b + W z`).
+    pub u_s: Vec<f32>,
+    pub w_s: Vec<f32>,
+    pub lin0: f32,
+    pub b0: Vec<f32>,
 }
 
 /// tanh within 1e-4, in a form the compiler can vectorize (the library's is most of a score's time).
-#[inline]
+#[inline(always)]
 fn tanh(x: f32) -> f32 {
     let x = x.clamp(-4.97, 4.97);
     let q = x * x;
@@ -112,7 +132,7 @@ fn through(t: &[f32], dim: usize, w: &[f32], at: usize, h: usize) -> Vec<f32> {
     out
 }
 
-#[inline]
+#[inline(always)]
 fn add(o: &mut [f32], row: &[f32], x: f32) {
     for (a, r) in o.iter_mut().zip(row) {
         *a += r * x;
@@ -124,8 +144,13 @@ impl OptionEmb {
         let dim = v.get("dim")?.as_u64()? as usize;
         let hid = v.get("b")?.as_array()?.len();
         let mut m = OptionEmb {
+            species_w: vec![],
             moves_w: vec![],
-            aimed_w: vec![],
+            more_w: Default::default(),
+            u_s: vec![],
+            w_s: vec![],
+            lin0: 0.0,
+            b0: vec![],
             mean: widen(fvec(v.get("mean")?)?, N_V1 + 1, 1, 0.0),
             std: widen(fvec(v.get("std")?)?, N_V1 + 1, 1, 1.0),
             u: widen(fvec(v.get("u")?)?, N_V1 + 1, 1, 0.0),
@@ -147,9 +172,14 @@ impl OptionEmb {
             return None;
         }
         m.moves_w = through(&m.moves, dim, &m.w, d, h);
+        m.species_w = through(&m.species, dim, &m.w, d + dim, h);
         if let Some(t) = &m.more {
-            m.aimed_w = through(&t[0], dim, &m.w, d + 2 * dim, h);
+            m.more_w = [0, 1, 2, 3].map(|k| through(&t[k], dim, &m.w, d + (2 + k) * dim, h));
         }
+        m.u_s = m.u.iter().zip(&m.std).map(|(u, s)| u / s).collect();
+        m.w_s = (0..d * h).map(|i| m.w[i] / m.std[i / h]).collect();
+        m.lin0 = -(0..d).map(|i| m.u_s[i] * m.mean[i]).sum::<f32>();
+        m.b0 = (0..h).map(|k| (m.b[k] as f64 - (0..d).map(|i| m.w_s[i * h + k] as f64 * m.mean[i] as f64).sum::<f64>()) as f32).collect();
         Some(m)
     }
 
@@ -160,64 +190,90 @@ impl OptionEmb {
     /// The scores of a slot's options: their features, move rates, moves, and `option_ids`. What they share goes
     /// through the first layer once.
     fn scores(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
-        let h = self.b.len();
-        let d = N + 1;
-        let dim = self.dim;
-        let z = |j: usize, i: usize| (if i < N { xs[j][i] } else { rates[j] } - self.mean[i]) / self.std[i];
-        let row = |i: usize| &self.w[i * h..(i + 1) * h];
-        let mut base = self.b.clone();
-        let es = Self::row(&self.species, sp as usize, dim);
-        for (k, &x) in es.into_iter().flatten().enumerate() {
-            add(&mut base, row(d + dim + k), x);
+        #[cfg(target_arch = "x86_64")]
+        if std::arch::is_x86_feature_detected!("avx2") {
+            // the same sums, eight at a time instead of four (no fused multiply-add: that would round differently)
+            return unsafe { self.scores_avx2(xs, rates, sp, mvs, exs) };
         }
+        self.scores_in(xs, rates, sp, mvs, exs)
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn scores_avx2(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
+        self.scores_in(xs, rates, sp, mvs, exs)
+    }
+
+    #[inline(always)]
+    fn scores_in(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
+        let h = self.b.len();
+        let dim = self.dim;
+        let row = |i: usize| &self.w_s[i * h..(i + 1) * h];
+        let mut base = self.b0.clone();
+        if let Some(t) = Self::row(&self.species_w, sp as usize, h) {
+            add(&mut base, t, 1.0);
+        }
+        let es = Self::row(&self.species, sp as usize, dim);
         // the ally, the two foes and the item are the slot's, not the option's
-        if let (Some(t), Some(ex)) = (&self.more, exs.first()) {
+        if let Some(ex) = exs.first() {
             for (k, table) in [(1, 1), (2, 2), (3, 2), (4, 3)] {
-                for (i, &x) in Self::row(&t[table], ex[k], dim).into_iter().flatten().enumerate() {
-                    add(&mut base, row(d + (2 + table) * dim + i), x);
+                if let Some(t) = Self::row(&self.more_w[table], ex[k], h) {
+                    add(&mut base, t, 1.0);
                 }
             }
         }
-        // features every option has alike
-        let mut lin = 0f32;
-        let mut own: Vec<usize> = vec![];
-        for i in 0..d {
+        // features every option has alike (0 adds nothing: `b0` has it)
+        let mut lin = self.lin0;
+        let mut own = [0usize; N + 1];
+        let mut n = 0;
+        for i in 0..=N {
             let at = |j: usize| if i < N { xs[j][i] } else { rates[j] };
-            if (1..xs.len()).all(|j| at(j) == at(0)) {
-                let v = z(0, i);
-                lin += self.u[i] * v;
+            let v = at(0);
+            let mut same = true;
+            for j in 1..xs.len() {
+                same &= at(j) == v;
+            }
+            if !same {
+                own[n] = i;
+                n += 1;
+            } else if v != 0.0 {
+                lin += self.u_s[i] * v;
                 add(&mut base, row(i), v);
-            } else {
-                own.push(i);
             }
         }
         let mut acc = vec![0f32; h];
-        (0..xs.len())
-            .map(|j| {
-                acc.copy_from_slice(&base);
-                let mut out = lin;
-                for &i in &own {
-                    let v = z(j, i);
-                    out += self.u[i] * v;
+        let mut all = Vec::with_capacity(xs.len());
+        // plain loops: a closure handed to an iterator would lose the wide instructions
+        for j in 0..xs.len() {
+            acc.copy_from_slice(&base);
+            let mut out = lin;
+            for &i in &own[..n] {
+                let v = if i < N { xs[j][i] } else { rates[j] };
+                if v != 0.0 {
+                    out += self.u_s[i] * v;
                     add(&mut acc, row(i), v);
                 }
-                let mi = (mvs[j] + 8).max(0) as usize;
-                for t in [Self::row(&self.moves_w, mi, h), Self::row(&self.aimed_w, exs[j][0], h)].into_iter().flatten() {
-                    add(&mut acc, t, 1.0);
+            }
+            let mi = (mvs[j] + 8).max(0) as usize;
+            for t in [Self::row(&self.moves_w, mi, h), Self::row(&self.more_w[0], exs[j][0], h)].into_iter().flatten() {
+                add(&mut acc, t, 1.0);
+            }
+            let mut sum = [0f32; 8];
+            for (a, v) in acc.chunks_exact(8).zip(self.v.chunks_exact(8)) {
+                for k in 0..8 {
+                    sum[k] += tanh(a[k]) * v[k];
                 }
-                let mut sum = [0f32; 8];
-                for (a, v) in acc.chunks(8).zip(self.v.chunks(8)) {
-                    for (s, (a, v)) in sum.iter_mut().zip(a.iter().zip(v)) {
-                        *s += tanh(*a) * v;
-                    }
-                }
-                out += sum.iter().sum::<f32>();
-                if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, dim)) {
-                    out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
-                }
-                out
-            })
-            .collect()
+            }
+            for k in h / 8 * 8..h {
+                sum[k % 8] += tanh(acc[k]) * self.v[k];
+            }
+            out += sum.iter().sum::<f32>();
+            if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, dim)) {
+                out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
+            }
+            all.push(out);
+        }
+        all
     }
 }
 
@@ -595,7 +651,12 @@ impl HumanModel {
     }
 
     pub fn probs_and_features(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> (Vec<f32>, Vec<[f32; N]>) {
-        let f = option_features(b, p, opts, self.dmg);
+        let mu = (self.dmg == Dmg::V2).then(|| super::matchup::estimate(b));
+        self.probs_with(b, p, opts, mu.as_ref())
+    }
+
+    fn probs_with(&self, b: &Battle, p: Pos, opts: &[SlotChoice], mu: Option<&super::matchup::Matchup>) -> (Vec<f32>, Vec<[f32; N]>) {
+        let f = features_with(b, p, opts, self.dmg, mu);
         let m = b.m(p);
         let mvs: Vec<i32> = opts
             .iter()
@@ -680,8 +741,12 @@ impl HumanModel {
 
     /// The model's probability of each of a side's joint `choices` (a product over the two slots, renormalized
     /// over the list). Choices outside the model's options get a small floor.
+    #[inline(never)]
     pub fn joint_probs(&self, b: &Battle, side: usize, choices: &[Choice]) -> Vec<f32> {
-        let mut per: [HashMap<SlotChoice, (f32, [f32; N])>; 2] = [HashMap::new(), HashMap::new()];
+        let mut per: [(Vec<f32>, Vec<[f32; N]>); 2] = Default::default();
+        // where each slot choice is among its slot's options (255: it isn't)
+        let mut at = [[255u8; 64]; 2];
+        let mu = (self.dmg == Dmg::V2).then(|| super::matchup::estimate(b));
         for slot in 0..2 {
             let p = Pos::new(side, slot);
             if !b.is_active_alive(p) {
@@ -691,21 +756,22 @@ impl HumanModel {
             if opts.len() < 2 {
                 continue;
             }
-            let (q, f) = self.probs_and_features(b, p, &opts);
-            for ((o, q), f) in opts.iter().zip(q).zip(f) {
-                per[slot].insert(*o, (q, f));
+            for (i, o) in opts.iter().enumerate() {
+                at[slot][slot_key(o)] = i as u8;
             }
+            per[slot] = self.probs_with(b, p, &opts, mu.as_ref());
         }
-        let pairs = !per[0].is_empty() && !per[1].is_empty() && self.w_pair.iter().any(|&x| x != 0.0);
+        let none = [per[0].0.is_empty(), per[1].0.is_empty()];
+        let pairs = !none[0] && !none[1] && self.w_pair.iter().any(|&x| x != 0.0);
         let mut out: Vec<f32> = choices
             .iter()
             .map(|c| {
-                let mut x: f32 = (0..2)
-                    .map(|k| if per[k].is_empty() { 1.0 } else { per[k].get(&c.slots[k]).map_or(0.0, |e| e.0).max(1e-4) })
-                    .product();
+                let i = [0, 1].map(|k| at[k][slot_key(&c.slots[k])] as usize);
+                let mut x: f32 =
+                    (0..2).map(|k| if none[k] { 1.0 } else { per[k].0.get(i[k]).map_or(0.0, |&q| q).max(1e-4) }).product();
                 if pairs {
-                    if let (Some(a), Some(bb)) = (per[0].get(&c.slots[0]), per[1].get(&c.slots[1])) {
-                        let g = pair_features(&c.slots[0], &c.slots[1], &a.1, &bb.1);
+                    if let (Some(a), Some(bb)) = (per[0].1.get(i[0]), per[1].1.get(i[1])) {
+                        let g = pair_features(&c.slots[0], &c.slots[1], a, bb);
                         x *= g.iter().zip(&self.w_pair).map(|(u, v)| u * v).sum::<f32>().exp();
                     }
                 }
@@ -719,6 +785,18 @@ impl HumanModel {
             }
         }
         out
+    }
+}
+
+/// A slot choice as a number below 64: a move by slot, target (-2 to 2) and Mega Evolution, a switch, a pass.
+fn slot_key(o: &SlotChoice) -> usize {
+    match *o {
+        SlotChoice::Move { slot, target, mega } => {
+            debug_assert!(slot < 5 && (-2..=2).contains(&target));
+            (slot as usize * 5 + (target + 2) as usize) * 2 + mega as usize
+        }
+        SlotChoice::Switch(i) => 50 + i as usize,
+        SlotChoice::Pass => 63,
     }
 }
 
@@ -1264,6 +1342,12 @@ fn resist_score(b: &Battle, p: Pos, types: [Type; 2]) -> f32 {
 
 /// Features of each of the slot's options `opts` for the Pokémon at `p`.
 pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg) -> Vec<[f32; N]> {
+    let mu = (how == Dmg::V2).then(|| super::matchup::estimate(b));
+    features_with(b, p, opts, how, mu.as_ref())
+}
+
+/// `option_features` with the matchup estimate (V2's) already made: it is the same for every slot.
+fn features_with(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg, mu: Option<&super::matchup::Matchup>) -> Vec<[f32; N]> {
     let k = ids();
     let d = dex();
     let m = b.m(p);
@@ -1284,7 +1368,6 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg) -> Vec
     };
     let tr_good = avg_speed(side) < avg_speed(1 - side);
 
-    let mu = (how == Dmg::V2).then(|| super::matchup::estimate(b));
     let foes_on = |i: usize, mu: &super::matchup::Matchup| -> f32 {
         let foe = &b.sides[1 - side];
         (0..(foe.n as usize).min(4)).filter(|&j| foe.mons[j].active && foe.mons[j].alive() && i < 4).map(|j| mu.hit[1 - side][j][i]).sum()
@@ -1354,58 +1437,58 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg) -> Vec
             SlotChoice::Pass => {}
             SlotChoice::Switch(i) => {
                 let s = &b.sides[side].mons[i as usize];
-                f[idx("switch")] = 1.0;
-                f[idx("switch_hp")] = s.hp_fraction();
-                f[idx("switch_low_user")] = 1.0 - hp;
-                f[idx("switch_threatened")] = threatened;
-                f[idx("switch_resist")] = match &mu {
+                f[const { idx("switch") }] = 1.0;
+                f[const { idx("switch_hp") }] = s.hp_fraction();
+                f[const { idx("switch_low_user") }] = 1.0 - hp;
+                f[const { idx("switch_threatened") }] = threatened;
+                f[const { idx("switch_resist") }] = match mu {
                     None => resist_score(b, p, s.types) - resist_score(b, p, m.types),
                     // V2: how much more the foes on the field take from the one coming in than from this one
                     Some(mu) => foes_on(i as usize, mu) - foes_on(b.sides[side].active[p.slot as usize] as usize, mu),
                 };
-                f[idx("switch_turn1")] = turn1 as u8 as f32;
+                f[const { idx("switch_turn1") }] = turn1 as u8 as f32;
             }
             SlotChoice::Move { slot, target, mega } => {
-                f[idx("mega")] = mega as u8 as f32;
+                f[const { idx("mega") }] = mega as u8 as f32;
                 if slot == 4 {
-                    f[idx("struggle")] = 1.0;
+                    f[const { idx("struggle") }] = 1.0;
                     out.push(f);
                     continue;
                 }
                 let mid = m.moves[slot as usize];
                 let mv = d.mv(mid);
                 if m.last_move == Some(mid) && !is_protect(mid) {
-                    f[idx("repeat_move")] = 1.0;
+                    f[const { idx("repeat_move") }] = 1.0;
                 }
                 if mv.is_status() {
                     let own_tw = b.sides[side].cond.tailwind > 0;
                     if is_protect(mid) {
-                        f[idx("protect")] = 1.0;
-                        f[idx("protect_repeat")] = (m.vol.stall_counter > 1) as u8 as f32;
-                        f[idx("protect_low_hp")] = 1.0 - hp;
-                        f[idx("protect_threatened")] = threatened;
-                        f[idx("turn1_protect")] = turn1 as u8 as f32;
+                        f[const { idx("protect") }] = 1.0;
+                        f[const { idx("protect_repeat") }] = (m.vol.stall_counter > 1) as u8 as f32;
+                        f[const { idx("protect_low_hp") }] = 1.0 - hp;
+                        f[const { idx("protect_threatened") }] = threatened;
+                        f[const { idx("turn1_protect") }] = turn1 as u8 as f32;
                     } else if mid == k.m_tailwind {
-                        f[idx(if own_tw { "tailwind_up" } else { "tailwind_set" })] = 1.0;
+                        f[if own_tw { const { idx("tailwind_up") } } else { const { idx("tailwind_set") } }] = 1.0;
                     } else if mid == k.m_trickroom {
                         let good = tr_good && b.field.trick_room == 0;
-                        f[idx(if good { "trickroom_good" } else { "trickroom_bad" })] = 1.0;
+                        f[if good { const { idx("trickroom_good") } } else { const { idx("trickroom_bad") } }] = 1.0;
                     } else if speed_drop(mid) {
-                        f[idx("speed_drop")] = 1.0;
+                        f[const { idx("speed_drop") }] = 1.0;
                     } else if mid == k.m_followme || mid == k.m_ragepowder {
-                        f[idx("redirect")] = 1.0;
+                        f[const { idx("redirect") }] = 1.0;
                     } else if mid == k.m_helpinghand {
-                        f[idx("helping_hand")] = 1.0;
+                        f[const { idx("helping_hand") }] = 1.0;
                     } else if mid == k.m_wideguard || mid == k.m_quickguard {
-                        f[idx("guard")] = 1.0;
+                        f[const { idx("guard") }] = 1.0;
                     } else if mv.heal.is_some() {
-                        f[idx("heal")] = 1.0 - hp;
+                        f[const { idx("heal") }] = 1.0 - hp;
                     } else if matches!(mv.target, Target::User | Target::Allies | Target::AllySide)
                         && mv.boosts.map_or(false, |x| x.iter().map(|&v| v as i32).sum::<i32>() > 0)
                     {
-                        f[idx("setup")] = 1.0;
+                        f[const { idx("setup") }] = 1.0;
                     } else {
-                        f[idx("other_status")] = 1.0;
+                        f[const { idx("other_status") }] = 1.0;
                     }
                     if let Some(st) = mv.status {
                         let t = p.from_loc(target).filter(|t| b.is_active_alive(*t));
@@ -1414,37 +1497,37 @@ pub fn option_features(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg) -> Vec
                             None => b.foes_alive(p).all(|t| b.m(t).status != Status::None),
                         };
                         let _ = st;
-                        f[idx("status_redundant")] = redundant as u8 as f32;
+                        f[const { idx("status_redundant") }] = redundant as u8 as f32;
                     }
                 } else {
                     if mid == k.m_fakeout {
-                        f[idx(if m.move_actions == 0 { "fakeout_ok" } else { "fakeout_bad" })] = 1.0;
+                        f[if m.move_actions == 0 { const { idx("fakeout_ok") } } else { const { idx("fakeout_bad") } }] = 1.0;
                     } else if speed_drop(mid) {
-                        f[idx("speed_drop")] = 1.0;
+                        f[const { idx("speed_drop") }] = 1.0;
                     }
                     let (dm, kos, ally, none) = dmg[oi];
-                    f[idx("damage")] = dm;
-                    f[idx("ko")] = kos;
-                    f[idx("best")] = (best > 0.0 && dm >= best - 1e-6) as u8 as f32;
-                    f[idx("dmg_rel")] = if best > 0.0 { dm / best } else { 0.0 };
-                    f[idx("hits_ally")] = ally;
-                    f[idx("spread")] = mv.target.is_spread() as u8 as f32;
-                    f[idx("no_effect")] = none;
-                    f[idx("priority")] = (mv.priority > 0) as u8 as f32;
-                    f[idx("attack_threatened")] = threatened;
+                    f[const { idx("damage") }] = dm;
+                    f[const { idx("ko") }] = kos;
+                    f[const { idx("best") }] = (best > 0.0 && dm >= best - 1e-6) as u8 as f32;
+                    f[const { idx("dmg_rel") }] = if best > 0.0 { dm / best } else { 0.0 };
+                    f[const { idx("hits_ally") }] = ally;
+                    f[const { idx("spread") }] = mv.target.is_spread() as u8 as f32;
+                    f[const { idx("no_effect") }] = none;
+                    f[const { idx("priority") }] = (mv.priority > 0) as u8 as f32;
+                    f[const { idx("attack_threatened") }] = threatened;
                     if let Some(t) = p.from_loc(target).filter(|t| t.side != p.side && b.is_active_alive(*t)) {
                         let th = b.m(t).hp_fraction();
-                        f[idx("target_hp")] = th;
-                        f[idx("target_faster")] = (b.action_speed(t) > my_speed) as u8 as f32;
+                        f[const { idx("target_hp") }] = th;
+                        f[const { idx("target_faster") }] = (b.action_speed(t) > my_speed) as u8 as f32;
                         // the weaker of the two foes
                         let other = b.foes_alive(p).filter(|&q| q != t).map(|q| b.m(q).hp_fraction()).next();
-                        f[idx("target_low")] = other.map_or(0.0, |oh| (th < oh) as u8 as f32);
+                        f[const { idx("target_low") }] = other.map_or(0.0, |oh| (th < oh) as u8 as f32);
                     }
                 }
             }
         }
-        if let Some(mu) = &mu {
-            let ko = f[idx("ko")] > 0.0;
+        if let Some(mu) = mu {
+            let ko = f[const { idx("ko") }] > 0.0;
             f[N_V1..].copy_from_slice(&more(b, p, o, mu, ko));
         }
         out.push(f);

@@ -1446,3 +1446,15 @@ See the log at the end of this file.
   measured against Tyranitar or on the ladder.
 - Dec 23, **v1.7 as proposed**: v1.6's spec with `:rp=…/data/candidates/reply_v17.json:ag=1` added:
   `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own:rp=…/reply_v17.json:ag=1`.
+- Dec 23, **the human model 2.4 times faster** (v1.8; the version constant is 1.8 from here). Nine tenths of a played-on game was
+  the model choosing the players' moves. It now works its embeddings and standardization out once as it loads, skips features that are 0,
+  uses eight-wide instructions where the processor has them (x86-64 with AVX2, tested for at run time; elsewhere as before), finds
+  features by number instead of by name, makes one damage estimate for both Pokémon, and has no hash maps. `bench_search`: `joint_probs`
+  79 to 33 us a side; four turns as people play them and the evaluation 500 to 240 us, so the move race and the preview race get
+  twice the games in the same time. The probabilities agree to about seven digits (rounding).
+- Dec 23, **tried for v1.8 and not taken**:
+  - *Full trust in the second look* (`hp=1` over 0.9): +0.09 ±0.21 points a move over 6,550 unseen turns.
+  - *Second Protects in a row among our own options* (`ag=2`): -0.06 ±0.36 on the first 858 turns, changing 10% of moves; stopped there.
+  - *A model of our own play for the games played on.* The human model fitted on 72,000 decisions of our own versions
+    predicts our next version's choices hardly better than the model of people does (1.422 against 1.440 a choice, 6,504 unseen
+    choices): what sets the engine's play apart isn't in features this cheap, so our side goes on playing as people do.
