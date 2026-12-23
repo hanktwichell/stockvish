@@ -2,12 +2,12 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.5 against Tyranitar v1.0](#dragonite-v15-against-tyranitar-v10), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
+- [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
-- [Dragonite v1.4 against Tyranitar v0.0](#dragonite-v14-against-tyranitar-v00), open teams in one simulator (`src/`, `results/`, `site/`)
+- [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
 
 The owner renumbered the versions on December 23, 2026: Dragonite v1.3.1, v1.3.2 and v1.3.3 are now v1.4, v1.5 and v1.6. Tyranitar's
-first pilot is v0.0, the player after it v1.0, and the first on the ladder, called v0.1 until then, v1.1. The networks' files
+first pilot is v1.0, the player after it v1.1, and the first on the ladder, called v0.1 until then, v1.2. The networks' files
 (`vnet_v131.json`), the keys in the saved games of `results/v15/` and older commit messages keep the old numbers.
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
@@ -17,9 +17,9 @@ first pilot is v0.0, the player after it v1.0, and the first on the ladder, call
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
-## Dragonite v1.5 against Tyranitar v1.0
+## Dragonite v1.5 against Tyranitar v1.1
 
-Tyranitar v1.0 (`28d4b24f`, the first with a search; `tyranitar/docs/PLAYER.md`) against v1.5 (`059d7bc3`) in the match program below, with
+Tyranitar v1.1 (`28d4b24f`, the first with a search; `tyranitar/docs/PLAYER.md`) against v1.5 (`059d7bc3`) in the match program below, with
 every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
 
 - This Tyranitar can't guess hidden sets, so this can't be played as on the ladder. v1.5's set guesses and memory have
@@ -47,7 +47,7 @@ match is played as on the ladder, unlike the one below.
 `ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
 match's page every five minutes.
 
-## Dragonite v1.4 against Tyranitar v0.0
+## Dragonite v1.4 against Tyranitar v1.0
 
 Between the repository's two engines.
 
