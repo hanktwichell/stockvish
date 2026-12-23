@@ -1,0 +1,293 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733468034",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T19:18:25.000Z",
+ "version": "1.7",
+ "arm": "ace1",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733468034",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1775,
+  "ratingAfter": 1746,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Protect",
+     "Heat Wave",
+     "Tailwind"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1609,
+  "preview": [
+   "Basculegion",
+   "Primarina",
+   "Sneasler",
+   "Kingambit",
+   "Charizard",
+   "Farigiraf"
+  ],
+  "brought": [
+   "Sneasler",
+   "Charizard",
+   "Primarina"
+  ],
+  "leads": [
+   "Sneasler",
+   "Charizard"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Heat Wave",
+     "Solar Beam"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.7.json:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1:path=v1.7/engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "playouts 8594 value 0.728",
+    "own +0.008",
+    "oppbring {\"mons\":[{\"name\":\"Basculegion\",\"lead\":0.220,\"bring\":0.580},{\"name\":\"Primarina\",\"lead\":0.248,\"bring\":0.705},{\"name\":\"Sneasler\",\"lead\":0.386,\"bring\":0.571},{\"name\":\"Kingambit\",\"lead\":0.244,\"bring\":0.618},{\"name\":\"Charizard\",\"lead\":0.427,\"bring\":0.816},{\"name\":\"Farigiraf\",\"lead\":0.474,\"bring\":0.710}],\"leads\":[{\"lead\":[\"Charizard\",\"Farigiraf\"],\"p\":0.171},{\"lead\":[\"Sneasler\",\"Farigiraf\"],\"p\":0.101},{\"lead\":[\"Sneasler\",\"Charizard\"],\"p\":0.100},{\"lead\":[\"Primarina\",\"Sneasler\"],\"p\":0.091},{\"lead\":[\"Basculegion\",\"Farigiraf\"],\"p\":0.073}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1635",
+     "p": 0.937
+    },
+    {
+     "choice": "team 4613",
+     "p": 0.02
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.018
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.015
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 2",
+   "engine": true,
+   "info": [
+    "sims 38732 rows 78 cols 62 dets 4 value 0.643 time 2281 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 2",
+     "p": 0.48
+    },
+    {
+     "choice": "switch 4, move 4",
+     "p": 0.28
+    },
+    {
+     "choice": "switch 3, move 2",
+     "p": 0.128
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.109
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 61538 rows 2 cols 1 dets 4 value 0.263 time 2026 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 29100 rows 47 cols 46 dets 4 value 0.342 time 2005 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 3 2",
+     "p": 0.99
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 44783 rows 39 cols 46 dets 4 value 0.235 time 2002 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.532
+    },
+    {
+     "choice": "move 3, move 3 1",
+     "p": 0.267
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.192
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 48711 rows 32 cols 40 dets 4 value 0.073 time 2003 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 2",
+     "p": 0.778
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.192
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}
