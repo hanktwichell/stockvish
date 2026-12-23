@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:53:34.053Z",
+ "updated": "2026-12-23T05:54:29.818Z",
  "versions": [
   {
    "version": "1.0",
@@ -295,6 +295,30 @@
    ],
    "target": {
     "perCell": 200
+   },
+   "comboEnd": "2026-12-23T05:54:08Z",
+   "spreads": {
+    "start": "2026-12-23T05:54:08Z",
+    "per": 125,
+    "arm": "greedy",
+    "pairs": [
+     {
+      "team": "Recommended S (ladder Snow)",
+      "tuned": "Team S (ladder Snow); Tyranitar spreads"
+     },
+     {
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+      "tuned": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads"
+     },
+     {
+      "team": "Mega Gardevoir + Indeedee Trick Room",
+      "tuned": "Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads"
+     },
+     {
+      "team": "Mega Tyranitar Sand",
+      "tuned": "Mega Tyranitar Sand; Tyranitar spreads"
+     }
+    ]
    }
   },
   {

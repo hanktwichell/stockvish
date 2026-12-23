@@ -89018,6 +89018,17 @@ Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchom
 - Pelipper (fainted)
 - Archaludon (fainted): @ Sitrus Berry · Stamina · Electro Shot, Aura Sphere, Dragon Pulse
 
+## Stockvish Dragonite v1.3.2: old spreads against new
+
+The same teams with their original spreads and with spreads tuned by Stockvish Tyranitar, shuffled together, 125 games each, all greedy.
+
+| Team | Original | Tuned |
+|---|---|---|
+| Recommended S (ladder Snow) | 0-0 | 0-0 |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | 0-0 | 0-0 |
+| Mega Gardevoir + Indeedee Trick Room | 0-0 | 0-0 |
+| Mega Tyranitar Sand | 0-0 | 0-0 |
+
 ## Stockvish Dragonite v1.3.1 (qualifier)
 
 16 team and play style pairs, shuffled together, 100 games each. The best 6 go on. Performance is the rating at which a pair's expected wins against the opponents it met equal its actual wins; ± is one standard error. The trial team plays on its own after the qualifier, so it is not ranked with the others.
