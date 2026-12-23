@@ -21,7 +21,7 @@ pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor:
 impl Sal {
     pub fn new(spec: &str, seed: u64) -> Sal {
         let mut it = spec.split(':'); it.next();
-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 0.1, pfloor: 0.05, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
+        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));

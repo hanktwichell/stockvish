@@ -71,3 +71,9 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 - What a choice gives away, in win chance, against a 10-second search with the same network (`regret`, 192 positions of games with Dragonite): 1.54% ± 0.63 at 30 ms, 0.95 ± 0.35 at 100, 0.41 ± 0.19 at 300, 0.29 ± 0.15 at 1,000. Settings at 300 ms: inner menus of 4 / 6 / 8: 0.50 / 0.41 / 0.44; exploring 0.25 / 0.5 / 0.75: 0.85 / 0.41 / 0.49; samples 0.5 / 1 / 2: 0.85 / 0.41 / 0.47; root menus 16 x 12 instead of 24 x 16: 0.72. The settings stay as they were. The 128-wide network's choice, judged by the 64-wide one's search: 1.48: networks disagree more than the search errs.
 - Calibration of the searched value over all of round 5, by tenths: 0.02:0.03, 0.15:0.17, 0.25:0.25, 0.35:0.35, 0.45:0.45, 0.55:0.55, 0.65:0.64, 0.75:0.74, 0.85:0.84, 0.98:0.97 (within 2 points).
 - Value target from the later searches of the same game, each step counting less, then the result: held-out loss against results 0.4046 / 0.3868 / 0.3646 / 0.3808 / 0.3786 on r1-r5 with 0.8 a step, 0.4100 / 0.3892 / 0.3712 / 0.3876 / 0.3787 with 0.93, 0.4080 / 0.3877 / 0.3667 / 0.3828 / 0.3799 with half search, half result (before). 0.75 from round 6 on.
+
+## Round 6 (40,000 games by `t80`, the 64-wide network with the new targets; 27 games a second; r1-r6, 4,000 steps)
+- 53.5% ± 3.8 over the network before (400 games), 84.0% ± 3.5 over the human-like player, 59.8% ± 3.5 over Dragonite v1.5 at 200 ms.
+- Tyranitar v1.2 at 200 ms, same random fours: 55.3% ± 4.4 (300 games).
+- With real previews (2 s each), open sheets, 200 ms a move: **Dragonite v1.5 69.5% ± 6.1** (200 games), **Tyranitar v1.2 60.0% ± 5.5** (220 games): the preview is worth more than the play.
+- In Showdown (closed sheets, 2 s, 8 s preview, always the likeliest choice, no leaning on types), development teams: Dragonite v1.5 65.0% [55.4, 74.6] (60 games), Tyranitar v1.2 55.2% [45.0, 65.3] (58 games). Stopped there to free the machine.
