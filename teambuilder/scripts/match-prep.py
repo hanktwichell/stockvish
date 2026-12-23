@@ -49,7 +49,7 @@ for t, team in T.items():
               'per': [{'id': i, 'share': round(100 * float(x), 1), 'people': round(100 * float(sig(a)), 1), 'both': round(100 * float(b), 1)} for i, x, a, b in zip(ids, w, z, P)],
               'watch': [[o, round(25 * vs[o], 1), round(100 * use[o])] for o in th[:4]], 'easy': [[o, round(25 * vs[o], 1), round(100 * use[o])] for o in th[::-1][:4]]}
 show = lambda i: ' / '.join(s for s, _ in F[i])
-md = ['# Matchups of our best tournament teams\n\nMade by `scripts/match-prep.py`: real matches between people, plus what the simulator knows about each matchup. Win rates at equal skill against `' + A.field + '`. Pokemon figures are points of win rate that a Pokemon of theirs costs or gives this team, beyond how good it is against everyone.']
+md = ['# Matchups of our best tournament teams\n\nMade by `scripts/match-prep.py`: real matches between people, plus what the simulator knows about each matchup. Win rates at equal skill against `' + A.field + '`. Pokemon figures are points of win rate that a Pokemon of theirs costs or gives this team, beyond how good it is against everyone. The teams m01 to m08 were chosen by the same matches, so theirs are about 4 points too high.']
 for t, r in sorted(out.items(), key=lambda x: -x[1]['both']):
     q = sorted(r['per'], key=lambda x: x['both'])
     md += [f"\n## {t}: {r['both']}%\n", 'Look out for: ' + ', '.join(f'{o} ({v:+.1f})' for o, v, _ in r['watch']) + '. Good against: ' + ', '.join(f'{o} ({v:+.1f})' for o, v, _ in r['easy']) + '.\n', '| Opponent | Share | Win rate | People only |', '|---|---|---|---|']

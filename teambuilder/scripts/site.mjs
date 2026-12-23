@@ -141,10 +141,11 @@ const data = {
 		const pf = path.join(ROOT, 'results/matches/prep.json');
 		if (fs.existsSync(pf)) {
 			const G = JSON.parse(fs.readFileSync(pf, 'utf8')), mon = ([species, item]) => { const m = Dex.megaFor(species, item); return m ? m.name.replace(/^(.+?)-(?:Eternal-)?Mega(-\w)?$/, 'Mega $1$2') : species; };
+			const lower = v => 100 / (1 + (100 / v - 1) * Math.exp(4 * over / 100)); // the same correction, in log odds
 			for (const r of rows) {
 				const g = Object.values(G.teams).find(g => g.six.join() === r.members.map(m => m.species).sort().join());
 				if (!g) continue;
-				const q = [...g.per].sort((a, b) => a.both - b.both).map(x => ({ name: G.opponents[x.id].map(mon).sort((a, b) => b.startsWith('Mega ') - a.startsWith('Mega ')).join(' / '), wr: Math.round(x.both) }));
+				const q = [...g.per].sort((a, b) => a.both - b.both).map(x => ({ name: G.opponents[x.id].map(mon).sort((a, b) => b.startsWith('Mega ') - a.startsWith('Mega ')).join(' / '), wr: Math.round(r.built ? lower(x.both) : x.both) }));
 				r.prep = { hard: q.slice(0, 5), good: q.slice(-3).reverse(), watch: g.watch.filter(x => x[1] < 0).map(x => x[0]), easy: g.easy.filter(x => x[1] > 0).map(x => x[0]) };
 			}
 		}

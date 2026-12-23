@@ -303,7 +303,8 @@ const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
 $('title').textContent = `${best.team} is our best team on the ladder`.replace(/-/g, '-\u2060');
 $('lede').textContent = `It has won ${best.now.w} of its last ${best.now.w + best.now.l} ladder games, a performance rating of ${best.now.rating}\u00a0±\u00a0${best.now.se}. ` +
-	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '');
+	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '') +
+	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
 $('board-note').textContent = `${T.length} teams played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles. ${top.name} wins most, at ${pct(top.wr)}%. Our simulators have been a weak guide to which of our teams does best on the ladder, so trust the table above first.`;
 $('pp').textContent = D.perPair;
@@ -385,7 +386,7 @@ $('lad').addEventListener('click', async e => {
 			<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
-	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here.`;
+	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here. The matchups inside the best teams also use our simulator. Tested on 2,531 real matches, it knows something about who beats whom, but nothing extra about which team is strong.`;
 }
 $('ppl').addEventListener('click', async e => {
 	const c = e.target.closest('[data-pplcopy]');
