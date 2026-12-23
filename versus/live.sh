@@ -4,7 +4,7 @@
 # reads them; every hour also a copy of the games and the memories, to carry on from if this machine goes. Stops when the
 # match is complete.
 cd "$(dirname "$0")" || exit 1
-exec 9>/tmp/versus-live.lock; flock -n 9 || { echo "already running"; exit 1; }
+exec 9>"/tmp/versus-live-$2.lock"; flock -n 9 || { echo "already running"; exit 1; }
 LIVE=https://raw.githubusercontent.com/hanktwichell/stockvish/claude/optimistic-fermi-8y2jab/versus/$2/; R=$1; P=$2; saved=0
 while :; do
   t=$(date +%s); nice python3 viz/export.py $R/games.jsonl $P --site --planned 2250 --live $LIVE || echo "export failed"
