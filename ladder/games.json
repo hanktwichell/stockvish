@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:05:04.680Z",
+ "updated": "2026-12-23T21:09:00.395Z",
  "versions": [
   {
    "version": "1.0",
@@ -682,6 +682,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733511772",
+   "date": "2026-12-23T21:03:55.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "tyranitar-1.4",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1811,
+   "ratingAfter": 1786,
+   "oppRating": 1727,
+   "opp": "d6d16a48be",
+   "oppBot": false,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ceruledge",
+    "Glimmora"
+   ],
+   "oppTeam": [
+    "Absol",
+    "Dragapult",
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Dragapult",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "archetype": "Mega Floette / Mega Salamence / Floette-Eternal / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733511772",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733511772.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733511772.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733511478",
    "date": "2026-12-23T21:03:10.000Z",
