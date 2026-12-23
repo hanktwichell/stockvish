@@ -1,0 +1,315 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733373281",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T15:33:47.000Z",
+ "version": "tyranitar-1.3",
+ "arm": "ace1",
+ "result": "loss",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733373281",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1046,
+  "ratingAfter": 1033,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Glimmora",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Protect",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield",
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1097,
+  "preview": [
+   "Farigiraf",
+   "Tatsugiri",
+   "Kangaskhan",
+   "Torkoal",
+   "Sylveon",
+   "Dondozo"
+  ],
+  "brought": [
+   "Kangaskhan",
+   "Farigiraf",
+   "Torkoal",
+   "Sylveon"
+  ],
+  "leads": [
+   "Kangaskhan",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Kangaskhan",
+    "moves": [
+     "Hammer Arm",
+     "Double-Edge",
+     "Sucker Punch"
+    ],
+    "item": "Kangaskhanite",
+    "ability": null,
+    "mega": "Kangaskhan-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Psychic Noise"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Weather Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sylveon",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:tp:path=tyranitar-v1.3/tyranitar-engine",
+  "decisions": 10,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.531"
+   ],
+   "policy": [
+    {
+     "choice": "team 3412",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 286215 nodes 1631 worlds 8 depth 2.7 value 0.408 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 3 2",
+     "p": 0.716
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.284
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.749",
+    "sims 226497 nodes 1277 worlds 8 depth 2.6 value 0.032 trust 0.75 ladder 0.20"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.819",
+    "sims 474628 nodes 3266 worlds 8 depth 2.6 value 0.014 trust 0.82 ladder 0.22"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.891",
+    "sims 459068 nodes 5237 worlds 8 depth 2.7 value 0.006 trust 0.89 ladder 0.24"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 4, move 4 mega",
+   "engine": true,
+   "info": [
+    "belief 0.916",
+    "sims 301554 nodes 2580 worlds 8 depth 2.8 value 0.021 trust 0.92 ladder 0.29"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.926",
+    "sims 535937 nodes 8563 worlds 8 depth 3.2 value 0.066 trust 0.93 ladder 0.26"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "pass, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.928",
+    "sims 394152 nodes 16229 worlds 8 depth 2.4 value 0.020 trust 0.93 ladder 0.22"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

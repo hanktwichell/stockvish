@@ -1,0 +1,211 @@
+|t:|1798026540
+|gametype|doubles
+|player|p1|Opponent|lucas|1509
+|player|p2|Stockvishy|266|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, M|
+|poke|p1|Grapploct, L50, M|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798026549
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798026554
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sableye|Fake Out|p2a: Milotic
+|-damage|p2a: Milotic|188/202
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sinistcha
+|-damage|p1a: Sinistcha|48/100
+|cant|p2a: Milotic|flinch
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|upkeep
+|turn|2
+|
+|t:|1798026570
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Milotic|Scald|p1b: Sableye
+|-damage|p1b: Sableye|75/100
+|-enditem|p1b: Sableye|Eject Button
+|
+|t:|1798026576
+|switch|p1b: Mawile|Mawile, L50, M|100/100
+|-ability|p1b: Mawile|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Dragonite|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798026582
+|detailschange|p1b: Mawile|Mawile-Mega, L50, M
+|-mega|p1b: Mawile|Mawile|Mawilite
+|move|p1b: Mawile|Play Rough|p2a: Milotic
+|-damage|p2a: Milotic|31/202
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|81/202|[from] item: Sitrus Berry
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Milotic|1
+|-crit|p2a: Milotic
+|-resisted|p2b: Dragonite|2
+|-damage|p2a: Milotic|0 fnt
+|-heal|p1a: Sinistcha|71/100|[from] drain|[of] p2a: Milotic
+|-damage|p2b: Dragonite|164/168
+|-heal|p1a: Sinistcha|73/100|[from] drain|[of] p2b: Dragonite
+|faint|p2a: Milotic
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sinistcha
+|-damage|p1a: Sinistcha|41/100
+|
+|upkeep
+|
+|t:|1798026585
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798026588
+|move|p1b: Mawile|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|122/210
+|-damage|p2b: Dragonite|48/168
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-resisted|p2b: Dragonite|2
+|-damage|p2a: Basculegion|0 fnt
+|-heal|p1a: Sinistcha|75/100|[from] drain|[of] p2a: Basculegion
+|-damage|p2b: Dragonite|40/168
+|-heal|p1a: Sinistcha|78/100|[from] drain|[of] p2b: Dragonite
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Heat Wave|p1b: Mawile|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-supereffective|p1b: Mawile|1
+|-crit|p1b: Mawile
+|-damage|p1a: Sinistcha|60/100
+|-damage|p1b: Mawile|1/100
+|-enditem|p1a: Sinistcha|Weakness Policy
+|-boost|p1a: Sinistcha|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Sinistcha|spa|2|[from] item: Weakness Policy
+|
+|upkeep
+|
+|t:|1798026588
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798026596
+|switch|p1b: Sableye|Sableye, L50, F|75/100
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Sinistcha|Shadow Ball|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|14/100
+|-damage|p2a: Rillaboom|180/207|[from] Recoil
+|
+|-heal|p1b: Sableye|80/100|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|20/100y|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|192/207|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798026613
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p1b: Sableye|Encore|p2b: Dragonite
+|-start|p2b: Dragonite|Encore
+|move|p2b: Dragonite|Protect||[still]
+|-fail|p2b: Dragonite
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|-heal|p2a: Rillaboom|204/207|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|26/100|[from] Grassy Terrain
+|-heal|p1b: Sableye|86/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|7
+|
+|t:|1798026621
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|-damage|p2a: Rillaboom|188/207|[from] Recoil
+|move|p1b: Sableye|Foul Play|p2a: Rillaboom
+|-damage|p2a: Rillaboom|85/207
+|
+|-heal|p2a: Rillaboom|97/207|[from] Grassy Terrain
+|-heal|p1b: Sableye|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026627
+|switch|p1a: Grapploct|Grapploct, L50, M|100/100
+|turn|8
+|
+|t:|1798026634
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Grapploct
+|-enditem|p1a: Grapploct|Focus Sash
+|-damage|p1a: Grapploct|1/100
+|-damage|p2a: Rillaboom|36/207|[from] Recoil
+|move|p1b: Sableye|Foul Play|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Grapploct|Storm Throw|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-heal|p1b: Sableye|98/100|[from] Grassy Terrain
+|-heal|p1a: Grapploct|6/100|[from] Grassy Terrain
+|-end|p2b: Dragonite|Encore
+|upkeep
+|turn|9
+|
+|t:|1798026641
+|move|p1b: Sableye|Encore|p2b: Dragonite
+|-start|p2b: Dragonite|Encore
+|move|p2b: Dragonite|Protect||[still]
+|-fail|p2b: Dragonite
+|move|p1a: Grapploct|Storm Throw|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|win|Opponent

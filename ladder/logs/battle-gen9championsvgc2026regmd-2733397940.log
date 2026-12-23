@@ -1,0 +1,117 @@
+|t:|1798043587
+|gametype|doubles
+|player|p1|Opponent|169|1614
+|player|p2|StockvishTyranitar|170|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798043603
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Armarouge|Armarouge, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798043618
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Armarouge|Wide Guard|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Wide Guard
+|move|p2b: Raichu|Zap Cannon|p1b: Armarouge
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|move|p2a: Ninetales|Blizzard|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Wide Guard
+|move|p1a: Golisopod|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798043622
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|2
+|
+|t:|1798043627
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Indeedee|Psychic|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|67/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798043628
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|turn|3
+|
+|t:|1798043633
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798043633
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1798043637
+|move|p1b: Dragapult|Shadow Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/207
+|-unboost|p2a: Kingambit|spd|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|win|StockvishTyranitar

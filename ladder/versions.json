@@ -523,8 +523,7 @@
    "start": "2026-12-23T06:33:51Z",
    "end": null,
    "accounts": [
-    "Stockvishy",
-    "StockvishTyranitar"
+    "Stockvishy"
    ],
    "engine": "c44e8f9",
    "player": "Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents",
@@ -552,7 +551,23 @@
       "arm": "dragonite"
      }
     ]
-   },
+   }
+  },
+  {
+   "version": "tyranitar-1.3",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.3",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "f5af550",
+   "player": "v1.2 with a third pair of prediction networks, learned from public games of ordinary players, beside those for the ladder's regulars and for Dragonite",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games with hidden teams it won 119 of 200 (59.5%) against Dragonite v1.5, where v1.2 won 121 on the same pairings. Expected to play about as well as v1.2.",
+   "notes": "Starts when StockvishTyranitar has Showdown's bot rank.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -561,7 +576,7 @@
       "arm": "ace1",
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
-      "start": null,
+      "start": "2026-12-23T15:30:19Z",
       "end": null,
       "why": "73-33 with it in simulated games against Dragonite v1.5, and 12-3 in its first ladder games"
      }
@@ -678,6 +693,11 @@
    "date": "2026-12-23T11:28:03Z",
    "takes_effect": "now",
    "change": "Dragonite v1.6 takes over Stockvish Bot, asked for by the owner, and starts with Team A, greedy, for 250 games. v1.5’s round there ends early. v1.5 goes on with the search for the best team and play style on Stockvishy."
+  },
+  {
+   "date": "2026-12-23T12:15:02Z",
+   "takes_effect": "when StockvishTyranitar has the bot rank",
+   "change": "Tyranitar v1.3 takes v1.2’s place on StockvishTyranitar, asked for by the owner. It starts with the same pick."
   }
  ]
 }

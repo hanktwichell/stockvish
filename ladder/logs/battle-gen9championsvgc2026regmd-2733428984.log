@@ -1,0 +1,133 @@
+|t:|1798047947
+|gametype|doubles
+|player|p1|Opponent|101|1743
+|player|p2|StockvishTyranitar|170|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798047973
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798047986
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Staraptor|Close Combat|p1b: Annihilape
+|-immune|p1b: Annihilape
+|move|p1a: Charizard|Weather Ball|p2a: Ceruledge
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798047999
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|38/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|59/189
+|move|p2a: Ceruledge|Bitter Blade|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798048011
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798048023
+|move|p2b: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Staraptor|40/189|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|2/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|27/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798048024
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798048033
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Farigiraf|Psychic|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|36/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Primarina|42/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798048040
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Farigiraf|Thunderbolt|p2a: Ceruledge
+|-damage|p2a: Ceruledge|115/150
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-heal|p2a: Ceruledge|146/150|[from] drain|[of] p1b: Farigiraf
+|faint|p1b: Farigiraf
+|
+|-weather|none
+|-heal|p1a: Primarina|48/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798048043
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p2b: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|StockvishTyranitar

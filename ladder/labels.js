@@ -4,6 +4,8 @@
 // wrong team or play style in its file. The game itself shows our six Pokémon with their items and stats: games with the
 // same six, items and stats are the same team, and the name most of them carry is the right one.
 const TEAM_S = 'Recommended S (ladder Snow)';
+// Also until Dec 23, 2026, a game that Showdown opened a moment after closing its search was filed as Team S, the client's default.
+const S_SIX = 'Ceruledge|Glimmora|Kingambit|Ninetales-Alola|Raichu|Staraptor';
 const clean = n => n ? String(n).replace(/^.*\//, '').replace(/^Team S \(ladder Snow\)$/, TEAM_S) : null;
 
 /** Our team at preview as one string, from the first request (null when the file has none). */
@@ -21,13 +23,13 @@ const six = g => (g.log || []).filter(l => l.startsWith(`|poke|${g.side}|`)).map
 function labels() {
   const votes = new Map(), vote = (k, n) => { if (!k || !n) return; const m = votes.get(k) || votes.set(k, new Map()).get(k); m.set(n, (m.get(n) || 0) + 1); };
   const win = k => { const m = k && votes.get(k); return m ? [...m].sort((a, b) => b[1] - a[1])[0][0] : null; };
-  const info = g => ({name: clean(g.teamName), shown: shown(g), six: six(g), preview: (g.choices || []).some(c => String(c.choice).startsWith('team ')), kept: !!g.rejoined});
+  const info = g => ({name: clean(g.teamName) === TEAM_S && six(g) && six(g) !== S_SIX ? null : clean(g.teamName), shown: shown(g), six: six(g), preview: (g.choices || []).some(c => String(c.choice).startsWith('team ')), kept: !!g.rejoined});
   return {
     info,
     add(i) { if (i.preview && i.name) { vote(i.shown, i.name); vote(i.six, i.name); } },
     /** {team, sure}: sure is false when we rejoined the game after its preview, so its play style may have changed on the way */
     of(i) {
-      if (i.kept) return {team: i.name, sure: true};   // the client since then keeps each game's own label
+      if (i.kept) return {team: i.name || win(i.shown) || win(i.six), sure: true};   // the client since then keeps each game's own label
       const team = win(i.shown) || win(i.six) || i.name;
       return {team, sure: i.preview};
     },

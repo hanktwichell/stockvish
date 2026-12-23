@@ -1,0 +1,132 @@
+|t:|1798026889
+|gametype|doubles
+|player|p1|Opponent|266|1623
+|player|p2|Stockvishy|266|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798026898
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|1
+|
+|t:|1798026900
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Sylveon
+|-damage|p1b: Sylveon|89/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798026902
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Staraptor|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Incineroar
+|move|p2b: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Sylveon|Hyper Beam|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|-mustrecharge|p1b: Sylveon
+|faint|p2b: Floette
+|
+|upkeep
+|
+|t:|1798026905
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1798026907
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|cant|p1b: Sylveon|recharge
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-crit|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798026907
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1798026909
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|43/187
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798026911
+|move|p1b: Arcanine|Extreme Speed|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Iron Head|p1b: Arcanine
+|-damage|p1b: Arcanine|26/100
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|6
+|
+|t:|1798026913
+|move|p2b: Kingambit|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2b: Kingambit|147/207|[from] item: Life Orb
+|
+|win|Stockvishy

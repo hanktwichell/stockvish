@@ -1,0 +1,172 @@
+|t:|1798031869
+|gametype|doubles
+|player|p1|Opponent|1|1742
+|player|p2|Stockvishy|266|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798031878
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798031880
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|83/100
+|move|p2a: Raichu|Zap Cannon|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-heal|p1a: Rillaboom|89/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798031882
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|93/137
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2a: Raichu|flinch
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2a: Raichu|101/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798031883
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798031885
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Raichu|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2a: Raichu|109/137|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798031887
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|move|p1b: Salamence|Hyper Voice|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Raichu|1
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Raichu|63/137
+|-damage|p2b: Heatran|167/198
+|move|p1a: Basculegion|Last Respects|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-heal|p2b: Heatran|179/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798031889
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|turn|5
+|
+|t:|1798031891
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Heatran|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|145/198
+|move|p1a: Basculegion|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Basculegion|75/100|[from] Recoil
+|
+|-heal|p1a: Basculegion|81/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798031892
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798031894
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Basculegion|87/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798031896
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|49/207
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|-heal|p1a: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798031898
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

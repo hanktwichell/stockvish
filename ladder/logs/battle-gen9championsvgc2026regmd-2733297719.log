@@ -1,0 +1,190 @@
+|t:|1798026747
+|gametype|doubles
+|player|p1|Stockvishy|266|1698
+|player|p2|Opponent|1|1815
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798026755
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|157/157
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798026758
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|87/100
+|move|p2a: Sneasler|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|159/172
+|-status|p1b: Salamence|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|cant|p1b: Salamence|flinch
+|cant|p2b: Salamence|flinch
+|
+|-damage|p1b: Salamence|138/172 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798026761
+|switch|p1a: Primarina|Primarina, L50, F|187/187
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|93/172 psn
+|move|p2b: Salamence|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-damage|p1a: Primarina|121/187
+|-damage|p1b: Salamence|12/172 psn
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|-damage|p2b: Salamence|44/100
+|
+|-heal|p1a: Primarina|132/187|[from] item: Leftovers
+|-damage|p1b: Salamence|0 fnt|[from] psn
+|faint|p1b: Salamence
+|upkeep
+|
+|t:|1798026763
+|switch|p1b: Sneasler|Sneasler, L50, M|157/157
+|turn|3
+|
+|t:|1798026765
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p1a: Primarina|Moonblast|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Primarina|143/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798026767
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Primarina|[spread] 
+|-activate|p1a: Primarina|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|154/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798026771
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|12/100
+|move|p2b: Salamence|Hyper Voice|p1a: Primarina|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Primarina|93/187
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|5/187
+|move|p1a: Primarina|Moonblast|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p1a: Primarina|16/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798026771
+|switch|p2b: Sneasler|Sneasler, L50, F|1/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798026774
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|176/207
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|188/207|[from] Grassy Terrain
+|-heal|p1a: Primarina|27/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|38/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798026777
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1a: Primarina|49/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|60/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798026778
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|8
+|
+|t:|1798026780
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|71/187|[from] Grassy Terrain
+|-heal|p1a: Primarina|82/187|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798026782
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Rillaboom|84/100|[from] Recoil
+|
+|win|Opponent

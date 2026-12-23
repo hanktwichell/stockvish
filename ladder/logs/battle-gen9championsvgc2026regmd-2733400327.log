@@ -1,0 +1,123 @@
+|t:|1798043933
+|gametype|doubles
+|player|p1|Opponent|101|1647
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798043959
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, M|167/167
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798043972
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Raichu|Fake Out|p1a: Swampert
+|-damage|p1a: Swampert|92/100
+|cant|p1a: Swampert|flinch
+|move|p1b: Pelipper|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|69/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Swampert
+|-damage|p1a: Swampert|29/100
+|-damage|p2a: Kingambit|49/207|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798043984
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Swampert|54/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Kingambit|Sucker Punch|p1a: Swampert
+|-damage|p1a: Swampert|8/100
+|-damage|p2a: Kingambit|29/207|[from] item: Life Orb
+|move|p1a: Swampert|Earthquake|p2b: Raichu|[spread] p1b,p2a,p2b
+|-resisted|p1b: Sinistcha|1
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Raichu|1
+|-damage|p1b: Sinistcha|81/100
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Raichu
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798043986
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798043995
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p1a: Swampert|Wave Crash|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Swampert|0 fnt|[from] Recoil
+|faint|p1a: Swampert
+|move|p2b: Basculegion|Last Respects|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798044002
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|turn|4
+|
+|t:|1798044009
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Basculegion|Last Respects|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|move|p1a: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|87/195
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798044009
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|5
+|
+|t:|1798044012
+|move|p2b: Basculegion|Last Respects|p1b: Archaludon
+|-damage|p1b: Archaludon|26/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

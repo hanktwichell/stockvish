@@ -1,0 +1,159 @@
+|t:|1798036514
+|gametype|doubles
+|player|p1|Opponent|169|1539
+|player|p2|Stockvishy|266|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regice, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798036523
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798036531
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|29/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|135/189
+|-damage|p2b: Kingambit|103/207
+|-status|p2a: Staraptor|brn
+|-status|p2b: Kingambit|brn
+|move|p2b: Kingambit|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|73/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Staraptor|124/189 brn|[from] brn
+|-damage|p2b: Kingambit|91/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798036538
+|switch|p1a: Regice|Regice, L50|100/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regice
+|-damage|p1a: Regice|90/100
+|move|p1b: Heatran|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|70/189 brn
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|96/100|[from] ability: Ice Body
+|-damage|p2a: Staraptor|59/189 brn|[from] brn
+|upkeep
+|
+|t:|1798036541
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|3
+|
+|t:|1798036552
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|move|p2b: Basculegion|Last Respects|p1a: Regice
+|-damage|p1a: Regice|71/100
+|move|p2a: Staraptor|Close Combat|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|46/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Regice|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|41/197
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|52/100|[from] ability: Ice Body
+|-damage|p2a: Staraptor|48/189 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798036561
+|move|p2b: Basculegion|Last Respects|p1a: Regice
+|-damage|p1a: Regice|26/100
+|move|p2a: Staraptor|Close Combat|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|3/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Garchomp|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Staraptor|34/189 brn
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Regice|Blizzard|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|9/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1798036563
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798036569
+|move|p2a: Rillaboom|High Horsepower|p1a: Regice
+|-damage|p1a: Regice|0 fnt
+|faint|p1a: Regice
+|move|p1b: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|115/199
+|
+|-weather|none
+|-heal|p2a: Rillaboom|127/199|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798036569
+|switch|p1a: Froslass|Froslass-Mega, L50, F|73/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|6
+|
+|t:|1798036576
+|move|p1a: Froslass|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|39/199
+|move|p1b: Garchomp|Poison Jab|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

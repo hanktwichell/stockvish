@@ -1,0 +1,117 @@
+|t:|1798038416
+|gametype|doubles
+|player|p1|Opponent|266|1699
+|player|p2|Stockvishy|266|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798038479
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|1
+|
+|t:|1798038509
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regieleki|Electroweb|p1b: Whimsicott|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|80/100
+|-unboost|p1b: Whimsicott|spe|1
+|move|p2b: Primarina|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798038538
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798038568
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1a: Regidrago|Dragon Energy|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|upkeep
+|
+|t:|1798038570
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|3
+|
+|t:|1798038600
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|move|p1b: Sneasler|Close Combat|p2a: Froslass
+|-immune|p2a: Froslass
+|move|p1a: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Garchomp
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798038602
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1798038627
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1a: Regidrago|Earth Power|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798038652
+|move|p2a: Regieleki|Thunderbolt|p1b: Sneasler
+|-damage|p1b: Sneasler|24/100
+|move|p1b: Sneasler|Close Combat|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Regidrago|Earth Power|p2a: Regieleki
+|-supereffective|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|
+|win|Opponent

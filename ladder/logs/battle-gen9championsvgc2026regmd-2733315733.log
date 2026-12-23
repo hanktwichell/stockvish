@@ -1,0 +1,138 @@
+|t:|1798030420
+|gametype|doubles
+|player|p1|Opponent|1|1807
+|player|p2|Stockvishy|266|1885
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798030429
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798030432
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p1b: Regidrago
+|move|p1a: Sneasler|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|154/171
+|move|p1b: Regidrago|Dragon Energy|p2a: Gardevoir|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Sneasler|25/187
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|33/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|turn|2
+|
+|t:|1798030434
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Sneasler|Dire Claw|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|56/171
+|move|p2a: Gardevoir|Hyper Voice|p1a: Sneasler
+|-damage|p1a: Sneasler|17/100
+|
+|upkeep
+|
+|t:|1798030435
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798030437
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|
+|t:|1798030437
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|4
+|
+|t:|1798030439
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-damage|p1b: Golisopod|46/100
+|-damage|p2a: Incineroar|145/172|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|7/172
+|-heal|p1b: Golisopod|92/100|[from] drain|[of] p2a: Incineroar
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|50/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|5
+|
+|t:|1798030442
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|111/275
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Incineroar|4/172|[from] Recoil
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf
+|-damage|p1a: Farigiraf|56/100
+|-damage|p2b: Regidrago|84/275|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1798030445
+|switch|p2a: Gardevoir|Gardevoir-Mega, L50, F|56/171
+|move|p1a: Farigiraf|Thunderbolt|p2a: Gardevoir
+|-damage|p2a: Gardevoir|21/171
+|-status|p2a: Gardevoir|par
+|move|p2b: Regidrago|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Farigiraf
+|-damage|p2b: Regidrago|57/275|[from] item: Life Orb
+|
+|win|Stockvishy
