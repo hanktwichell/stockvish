@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { SetFactory } from '../src/data/sets.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { PLANS, planWeights, quickPreview, realChance, smoothPlans } from '../src/engine/quick-preview.ts';
+import { learnPicks } from '../src/engine/opp-history.ts';
 import { getPool } from '../src/engine/pool.ts';
 
 assert.equal(PLANS.length, 90);
@@ -24,6 +25,20 @@ assert.ok(many[0] < 0.15, `1,000 lost games count: ${many[0]}`);
 
 assert.ok(realChance(0.5) === 0.5 && Math.abs(realChance(0.79) - 0.64) < 0.01 && Math.abs(realChance(0.22) + realChance(0.78) - 1) < 1e-9, 'nearer 50%, the same for both sides');
 
+// Earlier games: a winner tends to repeat, a loser less so, and another day says little.
+const names6 = ['Charizard', 'Whimsicott', 'Rillaboom', 'Regidrago', 'Gholdengo', 'Sneasler'], people = planWeights([['team 1234', 0.6], ['team 5612', 0.4]]);
+const seen = { lead: ['Rillaboom', 'Sneasler'], brought: ['Sneasler', 'Rillaboom', 'Regidrago', 'Gholdengo'], sameSet: true };
+const leadShare = (w: number[], a = 2, b = 5) => w.reduce((t, x, i) => t + (PLANS[i][0] === a && PLANS[i][1] === b ? x : 0), 0);
+const none = learnPicks(people, names6, []), won = learnPicks(people, names6, [{ ...seen, won: true }]), lost = learnPicks(people, names6, [{ ...seen, won: false }]), before = learnPicks(people, names6, [{ ...seen, won: true, sameSet: false }]);
+for (const x of [none, won, lost, before]) assert.ok(Math.abs(x.reduce((a, b) => a + b, 0) - 1) < 1e-9 && x.every(v => v > 0), 'a full set of chances, nothing ruled out');
+assert.ok(leadShare(won) > 0.3 && leadShare(won) > leadShare(lost) + 0.1 && leadShare(lost) > leadShare(before) && leadShare(before) > leadShare(none), `${[won, lost, before, none].map(w => leadShare(w).toFixed(3))}`);
+const any = learnPicks(planWeights(undefined), names6, [{ ...seen, won: true }]);
+assert.equal(any.indexOf(Math.max(...any)), PLANS.findIndex(p => p.join('') === '2534'), 'the same four, led the same way');
+assert.ok(leadShare(learnPicks(people, names6, [{ ...seen, won: true }, { ...seen, won: true }])) > leadShare(won), 'twice says more than once');
+const part = learnPicks(people, names6, [{ ...seen, brought: ['Rillaboom', 'Sneasler'], won: true }]);
+assert.ok(leadShare(part) > leadShare(none), 'a game where only the leads showed counts too');
+assert.deepEqual(learnPicks(people, names6, [{ ...seen, lead: ['Pikachu', 'Sneasler'] }]), none, "a lead that isn't on this team is left out");
+
 const F = 'gen9championsvgc2026regmd', factory = new SetFactory(F, await loadUsage(F));
 const six = (names: string[]) => { const used = new Set<string>(); return names.map(n => { const s = factory.likelySet(n, { team: names }, used); used.add(s.item.toLowerCase().replace(/[^a-z0-9]/g, '')); return s; }); };
 const mine = six(['Garchomp', 'Rillaboom', 'Incineroar', 'Gholdengo', 'Whimsicott', 'Charizard']), theirs = six(['Charizard', 'Whimsicott', 'Rillaboom', 'Regidrago', 'Gholdengo', 'Sneasler']);
@@ -33,10 +48,13 @@ for (const r of [open, closed]) {
   assert.ok(r.games > 2000 && r.games < 2700, `${r.games} games`);
   assert.deepEqual(r.picks.map(p => p.winChance), r.picks.map(p => p.winChance).sort((a, b) => b - a), 'best first');
   for (const p of r.picks) assert.equal(new Set([...p.lead, ...p.back]).size, 4, 'four different Pokémon');
+  assert.equal(r.theirs.length, 6);
   assert.ok(r.picks[0].winChance > 5 && r.picks[0].winChance < 95);
 }
 assert.deepEqual([open.guesses, closed.guesses], [0, 16]);
 assert.deepEqual((await quickPreview(factory, mine, theirs, false))!.picks, open.picks, 'the same question, the same answer');
+const knows = (await quickPreview(factory, mine, theirs, false, undefined, { seen: [{ ...seen, won: true }] }))!;
+assert.deepEqual([[...knows.theirs[0].lead].sort(), [...knows.theirs[0].back].sort()], [['Rillaboom', 'Sneasler'], ['Gholdengo', 'Regidrago']], 'their last winning four is what it expects');
 // Hopeless members stay home: a level-50 team with two Pokémon that can't do anything brings the other four.
 const weak = mine.map((s, i) => (i > 3 ? { ...s, moves: ['Protect'], item: '', evs: { hp: 1, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } } : s));
 const w4 = (await quickPreview(factory, weak, theirs, false))!.picks[0];

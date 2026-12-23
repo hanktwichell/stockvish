@@ -9,6 +9,7 @@ assert.equal(r.formatId, 'gen9championsvgc2026regmc');
 assert.deepEqual(r.players, ['Alice', 'Bob']);
 assert.equal(r.winner, 'Alice');
 assert.equal(r.turns.length, 10);
+assert.deepEqual([r.playedAt, parseReplay(`|t:|1797937737\n${log}\n|t:|1797937999`).playedAt], [undefined, 1797937737000], 'when it started, if the log says');
 assert.deepEqual(r.teams.map(t => t.length), [6, 6]);
 
 const mon = (turn: number, side: number, species: string) => r.turns[turn - 1].sides[side].mons.find(m => m.species === species)!;
