@@ -13,7 +13,8 @@ the repository's small default evaluation unless two environment variables were 
 Dragonite below has this flaw, in Tyranitar's favour, by an amount not yet measured. The hidden-team matches in Showdown don't.
 
 **The fair match.** Versus then played v1.1 (28d4b24f) against Dragonite v1.5 with its own networks at preview too: open teams, 2 s a
-move, **994-671, 59.7%** (95% range 57.3-62.1). It was planned for 2,250 games and stopped at 1,665 at the owner's request.
+move, 2,250 games: **1,346-904, 59.8%** (95% range 57.6-62.0). Tyranitar had learned from 7,421 of Dragonite's decisions; Dragonite hasn't
+studied it back.
 
 ```rust
 let mind = Mind::standard();                                              // the networks, once
