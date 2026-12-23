@@ -1,0 +1,170 @@
+|t:|1798004555
+|gametype|doubles
+|player|p1|Opponent|265|1636
+|player|p2|Stockvishy|266|1837
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798004587
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798004605
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|66/100
+|move|p1b: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|21/189
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|10/189|[from] Sandstorm
+|-damage|p1b: Milotic|60/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798004621
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Milotic|85/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Staraptor|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p2a: Glimmora|Sludge Bomb|p1b: Milotic
+|-damage|p1b: Milotic|55/100
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|8/160
+|-status|p2a: Glimmora|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p1b: Milotic|49/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|74/100|[from] item: Sitrus Berry
+|faint|p2b: Staraptor
+|-damage|p2a: Glimmora|0 fnt|[from] brn
+|faint|p2a: Glimmora
+|upkeep
+|
+|t:|1798004623
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798004634
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2a: Raichu|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|66/100
+|cant|p1b: Milotic|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|129/137|[from] Sandstorm
+|-damage|p1b: Milotic|60/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798004648
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|75/137
+|-heal|p1a: Sinistcha|100/100|[from] drain|[of] p2a: Raichu
+|-damage|p2b: Kingambit|183/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|13/100
+|-damage|p2b: Kingambit|149/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|67/137|[from] Sandstorm
+|-damage|p1a: Sinistcha|7/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798004649
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798004663
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Tyranitar|Knock Off|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2b: Kingambit|115/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|
+|-weather|none
+|upkeep
+|
+|t:|1798004664
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|6
+|
+|t:|1798004677
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Focus Blast|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Tyranitar|Knock Off|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|turn|7
+|
+|t:|1798004684
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent
