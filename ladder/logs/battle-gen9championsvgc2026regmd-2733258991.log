@@ -1,0 +1,337 @@
+|t:|1798017647
+|gametype|doubles
+|player|p1|Opponent|101|1635
+|player|p2|Stockvishy|266|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798017673
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|turn|1
+|
+|t:|1798017686
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|74/100
+|-unboost|p1b: Basculegion|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798017700
+|move|p1b: Basculegion|Wave Crash|p2a: Swampert
+|-damage|p2a: Swampert|47/177
+|-damage|p1b: Basculegion|52/100|[from] Recoil
+|move|p2a: Swampert|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|16/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Snarl|p2a: Swampert|[spread] p2a,p2b
+|-damage|p2a: Swampert|27/177
+|-damage|p2b: Archaludon|178/197
+|-unboost|p2a: Swampert|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Archaludon|9/100
+|-damage|p1b: Basculegion|34/100
+|-unboost|p1a: Archaludon|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|15/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|190/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798017713
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|move|p2a: Swampert|High Horsepower|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|75/100
+|move|p1a: Archaludon|Draco Meteor|p2b: Archaludon|[miss]
+|-miss|p1a: Archaludon|p2b: Archaludon
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1a
+|-miss|p2b: Archaludon|p1b: Golisopod
+|-damage|p1a: Archaludon|7/100
+|-unboost|p1a: Archaludon|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|13/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798017726
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1a: Archaludon|Snarl|p2b: Archaludon
+|-damage|p2b: Archaludon|184/197
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-heal|p1a: Archaludon|20/100r|[from] item: Leftovers
+|-heal|p2b: Archaludon|196/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798017728
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|5
+|
+|t:|1798017741
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p1a: Archaludon|Snarl|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|196/202
+|-damage|p2b: Archaludon|186/197
+|-unboost|p2a: Incineroar|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot|p1b: Raichu|[from] lockedmove
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Raichu
+|-damage|p1b: Raichu|20/100y
+|-status|p1b: Raichu|brn
+|-damage|p2a: Incineroar|152/202|[from] Recoil
+|
+|-heal|p1a: Archaludon|26/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|-damage|p1b: Raichu|14/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798017755
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|75/100
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p2a: Incineroar|Parting Shot|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-damage|p1b: Raichu|8/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798017768
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|74/202
+|move|p2b: Archaludon|Electro Shot|p1b: Raichu|[from] lockedmove
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p2a: Incineroar|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-damage|p1b: Raichu|2/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798017780
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Incineroar|[miss]
+|-miss|p1b: Raichu|p2a: Incineroar
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-heal|p1a: Golisopod|96/100|[from] drain|[of] p2a: Incineroar
+|faint|p2a: Incineroar
+|
+|-damage|p1b: Raichu|0 fnt|[from] brn
+|faint|p1b: Raichu
+|upkeep
+|
+|t:|1798017790
+|switch|p1b: Archaludon|Archaludon, L50, F|26/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|9
+|
+|t:|1798017801
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2a: Politoed|Weather Ball|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p1a: Golisopod|Leech Life|p2a: Politoed
+|-damage|p2a: Politoed|92/197
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Politoed
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|141/197|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|32/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798017811
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|7/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Golisopod|Leech Life|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|179/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|13/100|[from] item: Leftovers
+|-heal|p2b: Archaludon|191/197|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798017820
+|move|p1a: Golisopod|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|174/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Archaludon|Draco Meteor|p2b: Archaludon
+|-damage|p2b: Archaludon|44/197
+|-unboost|p1b: Archaludon|spa|2
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|56/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798017820
+|switch|p1b: Basculegion|Basculegion, L50, M|34/100
+|turn|12
+|
+|t:|1798017830
+|move|p1a: Golisopod|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|43/197
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|5/197
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|17/197|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798017838
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-weather|none
+|-heal|p2b: Archaludon|29/197|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798017848
+|move|p1a: Golisopod|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|16/197
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-heal|p2b: Archaludon|28/197|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798017853
+|move|p1a: Golisopod|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|15/197
+|move|p2b: Archaludon|Electro Shot|p1a: Golisopod|[from] lockedmove
+|-damage|p1a: Golisopod|9/100
+|
+|-heal|p2b: Archaludon|27/197|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798017857
+|move|p1a: Golisopod|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|14/197
+|move|p2b: Archaludon|Snarl|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy
