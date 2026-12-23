@@ -46,12 +46,29 @@ fn move_type_for(b: &Battle, p: Pos, mid: MoveId) -> Type {
     mv.typ
 }
 
+/// Whether it could be snowing by the time a side's Pokémon moves, though it isn't yet: a Mega Evolution that brings
+/// it (Mega Froslass, whose Aurora Veil on the turn it evolves is the point of its teams), one of ours that brings it in
+/// from the bench, or a move of the partner's.
+fn snow_may_come(b: &Battle, p: Pos) -> bool {
+    let k = ids();
+    let d = dex();
+    let brings = |sp: SpeciesId| d.sp(sp).abilities.first() == Some(&k.a_snowwarning);
+    (0..2).any(|s| {
+        !b.sides[s].mega_used
+            && b.sides[s].active.iter().any(|&i| i < 6 && !b.sides[s].mons[i as usize].fainted && b.sides[s].mons[i as usize].can_mega.map_or(false, brings))
+    }) || {
+        let own = &b.sides[p.side as usize];
+        (0..own.n as usize).any(|i| !own.active.contains(&(i as u8)) && !own.mons[i].fainted && own.mons[i].ability == k.a_snowwarning)
+            || b.ally_alive(p).map_or(false, |q| b.m(q).moves.iter().any(|&m| d.mv(m).weather.as_deref().map_or(false, |w| Weather::parse(w) == Weather::Snow)))
+    }
+}
+
 /// Options that can't be right: status moves that must fail, single-target attacks into an immunity, Protect
 /// right after Protect, setting a weather/terrain/Tailwind/screen that is already up.
 pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     let k = ids();
     let d = dex();
-    let SlotChoice::Move { slot, target, .. } = *o else { return false };
+    let SlotChoice::Move { slot, target, mega } = *o else { return false };
     if slot == 4 {
         return false;
     }
@@ -70,7 +87,7 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     }
     if (mid == k.m_reflect && b.sides[side].cond.reflect > 1)
         || (mid == k.m_lightscreen && b.sides[side].cond.light_screen > 1)
-        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || b.weather() != Weather::Snow))
+        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || (b.weather() != Weather::Snow && !snow_may_come(b, p))))
     {
         return true;
     }
@@ -132,7 +149,15 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     if !mv.target.is_spread() && !mv.ignore_immunity.unwrap_or(false) {
         let mut am = ActiveMove::new(mid);
         am.typ = move_type_for(b, p, mid);
-        if b.move_immune(p, t, &am) {
+        // the weather gives Weather Ball its type, and may yet change
+        if mid != k.m_weatherball && b.move_immune(p, t, &am) {
+            // a Pokémon that Mega Evolves this turn attacks with the new ability (Aerilate, Scrappy)
+            if let Some(forme) = m.can_mega.filter(|_| mega) {
+                let mut after = *b;
+                after.sides[side].mons[b.sides[side].active[p.slot as usize] as usize].ability = d.sp(forme).abilities.first().copied().unwrap_or(m.ability);
+                am.typ = move_type_for(&after, p, mid);
+                return after.move_immune(p, t, &am);
+            }
             return true;
         }
     }
