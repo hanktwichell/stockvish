@@ -434,7 +434,9 @@ impl Player for SearchPlayer {
             super::preview::PREVIEW_RACE.with(|c| c.set(self.preview_race));
             super::preview::RACE_HUMAN2.with(|c| c.set(self.race_human2));
             super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
+            super::eval::MODEL.with(|m| m.set(self.model));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
+            super::eval::MODEL.with(|m| m.set(None));
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
             super::preview::PREVIEW_T1.with(|c| c.set(None));
             super::preview::PREVIEW_RACE.with(|c| c.set(None));
