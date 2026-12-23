@@ -247,6 +247,7 @@ Choices:
     - Doing it while someone waits was tried first and found almost nothing: the effects are 1 to 3 points, and a live race can only spare each version a few hundred games. Most of what a set is worth is the same in any team, so it only has to be measured once.
     - Measurements are pulled toward the average by their error, or the best of ten versions would mostly be the luckiest.
     - Unusual moves cost a little (`USUAL`): real players with the usual moves win more than games say, likely because the quick pilots undervalue moves like Protect and Swords Dance.
+    - A gain that rounds to 0.0 points isn't a reason to change a set (`LEAST_GAIN`), even when the other version's moves are more usual.
     - The whole team is chosen together, so no item is used twice. Your own sets (`keep`) never change.
     - The card lists every set that beat the most common one, with what it gained. Changing the lists changes what's most common, so run `tune-sets.ts` after `fetch-lists.ts`. Until then the old measurements are compared with the new most common set's own, or not used.
     - **Stat points are tuned the same way** (`scripts/tune-spreads.ts`, `src/data/spreads/<format>.json`, `SetFactory.betterPoints()`): 1.3 points on each team it changes, about a third of them, and those were teams it hadn't seen ([measurements](BENCHMARKS.md#tuning-stat-points)).

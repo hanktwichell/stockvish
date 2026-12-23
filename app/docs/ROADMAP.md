@@ -89,7 +89,8 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
-   - Tune sets and stat points again for Reg M-D: 39 more tournaments arrived on 23 December (4,798 lists, 1,322 before). 22 of the 68 better stat points were for sets that are no longer the usual ones and were dropped. Tyranitar's player changed as well, so rebuild `web/games.wasm` and repeat the finder benchmarks first.
+   - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). The points gained; the items and moves came out level with the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves, not for more precision.
+   - Choose items and moves with a stronger player. The quick pilots' favourites beat the most common sets, but a second round of them gained nothing with Tyranitar's strongest player. Its games are far slower, so let the quick ones shortlist and the strong one decide.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 

@@ -7,7 +7,7 @@ import { Dex, Teams, TeamValidator, toID, type PokemonSet, type StatsTable, STAT
 import { getFormat, formatDex } from './formats.ts';
 import type { UsageData, UsageEntry, Dist } from './usage.ts';
 import { spreadFor } from './lists.ts';
-import { USUAL, setKey } from './tuned-sets.ts';
+import { LEAST_GAIN, USUAL, setKey } from './tuned-sets.ts';
 import { TeamBook, type TeamSet, type TeamsFile } from './teams.ts';
 
 export type Rng = () => number;
@@ -418,8 +418,8 @@ export class SetFactory {
     if (from !== undefined) for (const x of known!.sets) {
       if (setKey(x.item, x.moves) === key) continue;
       const set = this.likelySet(species, { item: this.dex.items.get(x.item).name, moves: x.moves, ability: x.ability, nature: x.nature }), gain = x.gain - from, habit = USUAL / 6 * (this.usualness(species, set) - usual);
-      // Usual moves alone are no reason to change a set.
-      out.push({ set, gain, error: x.error, value: gain + (gain > 0 ? habit : Math.min(0, habit)) });
+      // Usual moves alone are no reason to change a set, nor is a gain that rounds to nothing.
+      out.push({ set, gain, error: x.error, value: gain >= LEAST_GAIN ? gain + habit : Math.min(0, gain) + Math.min(0, habit) });
     }
     this.tunedCache.set(species, out.sort((a, b) => b.value - a.value));
     return out;
