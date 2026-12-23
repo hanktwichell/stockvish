@@ -1,0 +1,182 @@
+|t:|1798043319
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1794
+|player|p2|Opponent|102|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|teampreview|4
+|
+|t:|1798043326
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798043328
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|59/100
+|-unboost|p2b: Kingambit|spd|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798043332
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|2
+|
+|t:|1798043334
+|move|p2b: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|27/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Ninetales|Encore|p2a: Froslass
+|-start|p2a: Froslass|Encore
+|move|p2a: Froslass|Aurora Veil||[still]
+|-fail|p2a: Froslass
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798043334
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-status|p2b: Basculegion|psn
+|turn|3
+|
+|t:|1798043336
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Last Respects|p1a: Staraptor
+|-immune|p1a: Staraptor
+|move|p1b: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|48/100 psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|36/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798043338
+|switch|p2b: Froslass|Froslass-Mega, L50, F|100/100
+|-status|p2b: Froslass|psn
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|23/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Heatran|Heat Wave|p1b: Ninetales|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Staraptor|121/189
+|-damage|p2a: Heatran|14/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Froslass|87/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798043341
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ninetales|Protect||[still]
+|-fail|p1b: Ninetales
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Froslass|Blizzard|p1b: Ninetales|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|105/150
+|
+|-weather|none
+|-damage|p2b: Froslass|75/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798043343
+|move|p1a: Staraptor|Brave Bird|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1a: Staraptor|84/189|[from] Recoil
+|move|p1b: Ninetales|Encore|p2a: Heatran
+|-start|p2a: Heatran|Encore
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|
+|upkeep
+|
+|t:|1798043343
+|switch|p2b: Basculegion|Basculegion, L50, M|36/100 psn
+|turn|7
+|
+|t:|1798043345
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798043346
+|switch|p1a: Glimmora|Glimmora, L50, F|27/160
+|turn|8
+|
+|t:|1798043348
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1b: Ninetales|Blizzard|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|1/100
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishTyranitar
