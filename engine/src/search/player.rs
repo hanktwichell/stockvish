@@ -408,6 +408,8 @@ pub struct SearchPlayer {
     pub lazy: Option<bool>,
     /// Team preview's turn-1 look (spec `t1=W[/SHARE]`, `preview::PREVIEW_T1`).
     pub preview_t1: Option<(f32, f32)>,
+    /// Team preview by racing our plans (spec `rc=TURNS[/PLAYER[/LOOK]]`, `preview::PREVIEW_RACE`).
+    pub preview_race: Option<super::preview::Race>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -425,9 +427,13 @@ impl Player for SearchPlayer {
         if self.preview_ms > 0 {
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(self.preview_net));
             super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
+            super::preview::PREVIEW_RACE.with(|c| c.set(self.preview_race));
+            super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
             super::human::PREVIEW_NET_IN_SEARCH.with(|f| f.set(false));
             super::preview::PREVIEW_T1.with(|c| c.set(None));
+            super::preview::PREVIEW_RACE.with(|c| c.set(None));
+            super::human::MODEL_OVERRIDE.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
         super::preview::heuristic_preview(b, side, &mut self.rng)
@@ -676,6 +682,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 tree_end: parts.iter().find_map(|p| p.strip_prefix("te=").and_then(|x| x.parse().ok())),
                 lazy: parts.iter().find_map(|p| p.strip_prefix("lz=")).map(|x| x == "1"),
                 preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
+                preview_race: parts.iter().find_map(|p| p.strip_prefix("rc=")).and_then(super::preview::parse_race),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }

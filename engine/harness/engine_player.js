@@ -31,6 +31,8 @@
 //   bring      closed sheets: the human preview model's odds for which unseen Pokémon the opponent brought
 //   t1=W[/S]   team preview: the last share S (0.6) of its time looks at the likely picks' real first turn, weight W
 //              ($VGC_PREVIEW_T1, src/search/preview.rs); worth it with a longer pv= (docs/ENGINE.md)
+//   rc=TURNS[/PLAYER[/LOOK]]   team preview: our plans raced over the same games, TURNS long, played like people play
+//              ($VGC_PREVIEW_RACE, src/search/preview.rs), instead of the matrix and t1=
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -537,6 +539,7 @@ function single(spec) {
     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
     else if (/^t1=[\d.]+(\/[\d.]+)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_T1: p.slice(3)};   // preview's turn-1 look
+    else if (/^rc=\d+(\/(human|greedy)(\/[\d.]+)?)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_RACE: p.slice(3)};   // preview by racing our plans
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
     else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked

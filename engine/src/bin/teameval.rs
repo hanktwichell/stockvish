@@ -8,6 +8,9 @@
 //! teambuilder/meta/ladder-field/previews.json). Its four are drawn from what `PreviewHistory` makes of that, mixed
 //! with the human model's preview by n / (n + 3), as in the engine's memory of an opponent. A team not in FILE
 //! previews as `opp` does. `field=1`: gauntlet teams are met as often as FILE's `games` say instead of evenly.
+//!
+//! `out=FILE`: a line per game, `team<TAB>game<TAB>gauntlet team<TAB>score`, so two players' runs with one seed can be
+//! compared game by game.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -121,6 +124,7 @@ fn main() {
     let next = AtomicUsize::new(0);
     let scores = Mutex::new(vec![0f64; teams.len()]);
     // per (team, gauntlet team): score and games, for `matrix=FILE`
+    let lines = Mutex::new(String::new());
     let cells = Mutex::new(vec![(0f64, 0u32); teams.len() * gauntlet.len()]);
     std::thread::scope(|s| {
         for _ in 0..threads {
@@ -147,6 +151,7 @@ fn main() {
                     1.0 - play(pb.as_mut(), pa.as_mut(), &gauntlet[o].1, &teams[t].1, sd, h.map(|h| (0, h)))
                 };
                 scores.lock().unwrap()[t] += v as f64;
+                *lines.lock().unwrap() += &format!("{}\t{g}\t{}\t{v}\n", teams[t].0, gauntlet[o].0);
                 let mut c = cells.lock().unwrap();
                 c[t * gauntlet.len() + o].0 += v as f64;
                 c[t * gauntlet.len() + o].1 += 1;
@@ -154,6 +159,9 @@ fn main() {
         }
     });
     let scores = scores.into_inner().unwrap();
+    if let Some(f) = kv.get("out") {
+        std::fs::write(f, lines.into_inner().unwrap()).unwrap();
+    }
     if let Some(f) = args.iter().find_map(|a| a.strip_prefix("matrix=")) {
         // one row per team, one column per gauntlet team: "score/games"
         let cells = cells.into_inner().unwrap();

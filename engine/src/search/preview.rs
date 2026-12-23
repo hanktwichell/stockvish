@@ -505,8 +505,8 @@ fn race_setting() -> Race {
     })
 }
 
-/// One game of the race; `side`'s result. The dice and both players' draws come from `seed` alone.
-fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race) -> f32 {
+/// One game of the race; `side`'s result (the evaluation's when it stops before the end). The dice and both players' draws come from `seed` alone.
+pub fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race) -> f32 {
     let mut rng = Xoshiro::new(seed);
     let mut p: [Box<dyn Player>; 2] = [1u64, 2].map(|k| -> Box<dyn Player> {
         let rng = Xoshiro::new(seed ^ k << 40);
