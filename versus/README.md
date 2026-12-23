@@ -3,7 +3,7 @@
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
-- Dragonite v1.6 against Tyranitar v1.4, running on a second machine: the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`)
+- Dragonite v1.6 against Tyranitar v1.4, running on a second machine (branch `claude/versus-tyranitar5`): the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`, `tyranitar5/`)
 - [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
