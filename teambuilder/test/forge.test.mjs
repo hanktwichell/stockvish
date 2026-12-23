@@ -233,3 +233,14 @@ test('published sets: new members get the most used set with a free item, and me
 		assert.ok(F.conflicts(c, { kind: 'item', who: c.who }) && !F.conflicts(c, { kind: 'item', who: 'Nobody' }));
 	}
 });
+
+test('allot: every list gets its share of the games in pairs, and exactly its share over many seeds', () => {
+	const w = [0.4, 0.3, 0.2, 0.07, 0.03], tot = w.map(() => 0);
+	for (let seed = 0; seed < 2000; seed++) {
+		const n = F.allot(w, 24, seed);
+		assert.equal(n.reduce((a, x) => a + x, 0), 24);
+		n.forEach((x, i) => { assert.ok(x % 2 === 0 && Math.abs(x / 2 - w[i] * 12) < 1 + 1e-9); tot[i] += x; });
+	}
+	w.forEach((x, i) => assert.ok(Math.abs(tot[i] / 2000 / 24 - x) < 0.003, `${i}: ${tot[i] / 2000 / 24}`));
+	assert.deepEqual(F.allot(w, 24, 7), F.allot(w, 24, 7));
+});
