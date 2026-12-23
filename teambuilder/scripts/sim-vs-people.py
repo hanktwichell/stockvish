@@ -9,7 +9,7 @@ had between teams close to two different lists of the tournament field, then che
 A team stands for the field list it shares the most sets with (species and item), if at least 5 species match. The test
 is a logistic regression of each match on the simulator's log odds for its matchup, with the players' skills taken from
 their other events (match_model.py). A coefficient of 1 means the simulator is right, 0 that it knows nothing. Noise in
-the simulator's games pulls it down; `--games` more games per matchup reduce that."""
+the simulator's games pulls it down; more `--games` per matchup reduce that."""
 import argparse, collections, glob, json, os, subprocess, sys, tempfile, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -94,4 +94,16 @@ if os.path.exists(OUT + '.json'):
     w, s = reg([x, skill]); out.append(f'| Simulator alone | {f(w, s, 0)} | | {f(w, s, 1)} |')
     w, s = reg([human, skill]); out.append(f'| People model alone | | {f(w, s, 0)} | {f(w, s, 1)} |')
     w, s = reg([x, human, skill]); out.append(f'| Both | {f(w, s, 0)} | {f(w, s, 1)} | {f(w, s, 2)} |')
+    # what the simulator says about a team in general (a strength for each list) and about this matchup in particular
+    ids, C = sorted(F), [(k.split('|'), v) for k, v in res.items()]; ix = {t: i for i, t in enumerate(ids)}
+    X = np.zeros((len(C), len(ids)))
+    for r, ((a, b), _) in enumerate(C): X[r, ix[a]], X[r, ix[b]] = 1, -1
+    W, N, t = np.array([v[0] for _, v in C], float), np.array([v[1] for _, v in C], float), np.zeros(len(ids))
+    for _ in range(40):
+        p = 1 / (1 + np.exp(-X @ t)); t += np.linalg.solve(X.T @ (X * (N * p * (1 - p))[:, None]) + 4 * np.eye(len(ids)), X.T @ (W - N * p) - 4 * t)
+    p = 1 / (1 + np.exp(-X @ t)); spread = ((W - N * p) ** 2 / (N * p * (1 - p))).sum() / (len(C) - len(ids) + 1)
+    st = np.array([t[ix[q[1]]] - t[ix[q[2]]] for k in range(5) for q in rows if fold[q[0][0]] == k])
+    w, s = reg([st, x - st, human, skill])
+    out += ['', '| Simulator split in two, beside the people model | |', '|---|---|', f'| How strong the team is in general | {f(w, s, 0)} |', f'| This matchup in particular | {f(w, s, 1)} |', f'| People model | {f(w, s, 2)} |',
+            '', f'Of the simulated differences between matchups, about {100 * (1 - 1 / spread):.0f}% are real for the simulator and the rest is luck in {A.games} games, so the matchup figure is too low by about that factor.']
     print('\n'.join(out)); open(OUT + '.md', 'w').write('# Simulator against real matches between people\n\n' + '\n'.join(out) + '\n')

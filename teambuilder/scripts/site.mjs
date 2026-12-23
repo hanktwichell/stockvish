@@ -137,6 +137,18 @@ const data = {
 		});
 		const mine = P.rows.map(r => [r, ladder.rows.find(t => t.team === r.id)]).filter(([, t]) => t).map(([r, t]) => ({ name: r.id, built: false, wr: r.wr, se: r.se, members: t.members, paste: t.paste }));
 		const rows = [...built, ...mine].sort((a, b) => b.wr - a.wr);
+		// Matchups of the best ones (scripts/match-prep.py): real matches plus what the simulator knows about each matchup.
+		const pf = path.join(ROOT, 'results/matches/prep.json');
+		if (fs.existsSync(pf)) {
+			const G = JSON.parse(fs.readFileSync(pf, 'utf8')), mon = ([species, item]) => { const m = Dex.megaFor(species, item); return m ? m.name.replace(/^(.+?)-(?:Eternal-)?Mega(-\w)?$/, 'Mega $1$2') : species; };
+			const lower = v => 100 / (1 + (100 / v - 1) * Math.exp(4 * over / 100)); // the same correction, in log odds
+			for (const r of rows) {
+				const g = Object.values(G.teams).find(g => g.six.join() === r.members.map(m => m.species).sort().join());
+				if (!g) continue;
+				const q = [...g.per].sort((a, b) => a.both - b.both).map(x => ({ name: G.opponents[x.id].map(mon).sort((a, b) => b.startsWith('Mega ') - a.startsWith('Mega ')).join(' / '), wr: Math.round(r.built ? lower(x.both) : x.both) }));
+				r.prep = { hard: q.slice(0, 5), good: q.slice(-3).reverse(), watch: g.watch.filter(x => x[1] < 0).map(x => x[0]), easy: g.easy.filter(x => x[1] > 0).map(x => x[0]) };
+			}
+		}
 		return { matches: P.matches, events: P.events, over, rows: rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i) };
 	})(),
 	ladder: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8')),
