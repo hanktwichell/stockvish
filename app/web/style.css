@@ -337,6 +337,7 @@ select.small { padding: 3px 6px; font-size: 13px; }
 .notice { background: var(--mark); border-radius: 4px; padding: 6px 10px; margin: 0 0 8px; }
 .opp-notes { margin-top: 8px; }
 .opp-notes textarea { width: 100%; margin-top: 6px; }
+.tag.last-pick { display: block; width: fit-content; margin: 4px 0 0 4px; font-weight: 600; }
 .tag.both { margin-left: 6px; background: color-mix(in srgb, var(--good) 20%, var(--panel)); }
 .risk { background: color-mix(in srgb, var(--warn) 14%, var(--panel)); padding: 6px 10px; border-radius: 4px; margin: 6px 0; }
 .opp-history p { margin: 4px 0; }

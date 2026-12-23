@@ -16,7 +16,7 @@
     "test:ui": "node test/ui.cjs",
     "choose-selftest": "tsx scripts/choose-selftest.ts",
     "build:web": "tsx scripts/build-web.ts",
-    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/ui.cjs --site scratch/site-test"
+    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/finder-web.cjs scratch/site-test && node test/ui.cjs --site scratch/site-test"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",
