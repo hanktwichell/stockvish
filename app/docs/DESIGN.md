@@ -440,6 +440,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/lists.ts`: tournament lists, tuned sets, and sets guessed from teams alike.
   - `test/closed.ts`: drawn teams for closed sheets, and the engine's answers for them as one.
   - `test/preview.ts`: team preview by quick games: the 90 picks, their weights and rates, open and closed sheets.
+  - `test/finder-web.cjs` (part of `npm run test:web`): the finder on the built site with default settings, as a visitor finds it, failing on any error shown. On 23 December a data refresh made the pool 1 over a multiple of 20, the damage table's last block had one Pokémon, and doubles can't start with one. The other tests only used the quickest setting. `calcBattle()` now stands a plain partner beside a lone Pokémon.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.

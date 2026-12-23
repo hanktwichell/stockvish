@@ -4,6 +4,7 @@ import { SetFactory } from '../src/data/sets.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { PLANS, planWeights, quickPreview, realChance, smoothPlans } from '../src/engine/quick-preview.ts';
 import { learnPicks } from '../src/engine/opp-history.ts';
+import { matchupTable } from '../src/engine/preview.ts';
 import { getPool } from '../src/engine/pool.ts';
 
 assert.equal(PLANS.length, 90);
@@ -42,6 +43,12 @@ assert.deepEqual(learnPicks(people, names6, [{ ...seen, lead: ['Pikachu', 'Sneas
 const F = 'gen9championsvgc2026regmd', factory = new SetFactory(F, await loadUsage(F));
 const six = (names: string[]) => { const used = new Set<string>(); return names.map(n => { const s = factory.likelySet(n, { team: names }, used); used.add(s.item.toLowerCase().replace(/[^a-z0-9]/g, '')); return s; }); };
 const mine = six(['Garchomp', 'Rillaboom', 'Incineroar', 'Gholdengo', 'Whimsicott', 'Charizard']), theirs = six(['Charizard', 'Whimsicott', 'Rillaboom', 'Regidrago', 'Gholdengo', 'Sneasler']);
+// The damage table works with one Pokémon on a side too (doubles need two): the finder compares its pool in blocks, and the last can be one.
+for (const [x, y] of [[1, 1], [1, 2], [3, 1], [6, 6]]) {
+  const t = matchupTable(F, mine.slice(0, x), theirs.slice(0, y)), full = matchupTable(F, mine, theirs);
+  assert.deepEqual([t.mine.length, t.theirs.length, t.m.length, ...t.m.map(r => r.length)], [x, y, x, ...t.m.map(() => y)], `${x} against ${y}`);
+  assert.equal(t.myHits[0][0].move, full.myHits[0][0].move, 'the same best move');
+}
 const open = (await quickPreview(factory, mine, theirs, false))!, closed = (await quickPreview(factory, mine, theirs, true))!;
 for (const r of [open, closed]) {
   assert.equal(r.picks.length, 6);
