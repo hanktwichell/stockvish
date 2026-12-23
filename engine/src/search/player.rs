@@ -412,6 +412,8 @@ pub struct SearchPlayer {
     pub preview_race: Option<super::preview::Race>,
     /// The race's second human model (spec `rh=PATH`, `preview::RACE_HUMAN2`).
     pub race_human2: Option<&'static super::human::HumanModel>,
+    /// The move race (spec `mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, `search::MOVE_RACE`).
+    pub move_race: Option<super::MoveRace>,
     /// Its own human model (spec `hm=PATH`, `human::MODEL_OVERRIDE`).
     pub human_model: Option<&'static super::human::HumanModel>,
 }
@@ -460,7 +462,9 @@ impl Player for SearchPlayer {
         super::TREE_PRIOR.with(|c| c.set(self.tree_prior));
         super::TREE_END.with(|c| c.set(self.tree_end));
         super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
+        super::MOVE_RACE.with(|c| c.set(self.move_race));
         let r = search(b, side, &self.params);
+        super::MOVE_RACE.with(|c| c.set(None));
         super::human::MODEL_OVERRIDE.with(|c| c.set(None));
         super::STALL_BONUS.with(|c| c.set(None));
         super::LAZY.with(|c| c.set(None));
@@ -688,6 +692,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
                 preview_race: parts.iter().find_map(|p| p.strip_prefix("rc=")).and_then(super::preview::parse_race),
                 race_human2: parts.iter().find_map(|p| p.strip_prefix("rh=")).map(|p| super::human::load_model(p).expect("rh= file")),
+                move_race: parts.iter().find_map(|p| p.strip_prefix("mr=")).and_then(super::parse_move_race),
                 human_model: parts.iter().find_map(|p| p.strip_prefix("hm=")).map(|p| super::human::load_model(p).expect("human model file")),
             })
         }

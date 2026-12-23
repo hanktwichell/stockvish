@@ -525,6 +525,53 @@ fn stall_slots(b: &Battle, side: usize, c: &Choice) -> u32 {
         .count() as u32
 }
 
+/// The move race (`$VGC_MOVE_RACE=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, spec `mr=`): the last SHARE (0.5) of a decision's time
+/// plays the search's KEEP (6) best choices against the same replies with the same dice, TURNS further turns as people
+/// play (`human::model`) and then the evaluation; WEIGHT (0.6) of the race and the rest of the search's value decide.
+/// Games played on like that predict who really wins (docs/ENGINE.md, Dec 23). 0 turns, the default: off.
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct MoveRace {
+    pub turns: u16,
+    pub share: f32,
+    pub weight: f32,
+    pub keep: usize,
+}
+
+pub fn parse_move_race(s: &str) -> Option<MoveRace> {
+    let mut it = s.split('/');
+    let turns = it.next()?.parse().ok()?;
+    let mut num = |d: f32| it.next().map_or(Some(d), |x| x.parse::<f32>().ok());
+    let (share, weight, keep) = (num(0.5)?, num(0.6)?, num(6.0)?);
+    Some(MoveRace { turns, share: share.clamp(0.05, 0.95), weight: weight.clamp(0.0, 1.0), keep: (keep as usize).max(2) })
+}
+
+thread_local! {
+    /// A player's own move race, over the environment's.
+    pub static MOVE_RACE: std::cell::Cell<Option<MoveRace>> = const { std::cell::Cell::new(None) };
+}
+
+fn move_race() -> Option<MoveRace> {
+    static ENV: std::sync::OnceLock<Option<MoveRace>> = std::sync::OnceLock::new();
+    MOVE_RACE.with(|c| c.get()).or_else(|| *ENV.get_or_init(|| std::env::var("VGC_MOVE_RACE").ok().and_then(|x| parse_move_race(&x)))).filter(|r| r.turns > 0)
+}
+
+/// One game of the move race: this turn's choices, then `turns` turns as people play them, then the evaluation (or the
+/// result, once it's over). Side 0's value and the turns played.
+fn played_on(b: &Battle, ch: [Choice; 2], turns: u16, seed: u64) -> (f32, u32) {
+    use player::Player;
+    let mut rng = Xoshiro::new(seed);
+    let mut t = *b;
+    advance(&mut t, &mut Ctx::new(&mut rng), ch);
+    let mut p = [1u64, 2].map(|k| player::HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false });
+    let mut n = 1;
+    while n <= turns as u32 && !t.ended && t.request == RequestKind::Move {
+        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        advance(&mut t, &mut Ctx::new(&mut rng), c);
+        n += 1;
+    }
+    (eval::evaluate(&t), n)
+}
+
 pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchResult {
     search_multi_with(dets, side, p, &[])
 }
@@ -540,6 +587,18 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         &endgame
     } else {
         p
+    };
+    // the move race takes its share from the end
+    let whole = p;
+    let race = move_race().filter(|_| b.request == RequestKind::Move && human::model().is_some());
+    let cutp;
+    let p = match race {
+        Some(r) => {
+            let left = 1.0 - r.share;
+            cutp = SearchParams { time_ms: (p.time_ms as f32 * left) as u64, max_sims: (p.max_sims as f32 * left).ceil() as u64, ..p.clone() };
+            &cutp
+        }
+        None => p,
     };
     let mut mine = candidates(b, side);
     for c in extra {
@@ -808,7 +867,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     }
     let (sol_m, m_final) = solve(&sum, &cnt, &dsum, &dcnt, lam);
     let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
-    let row_values: Vec<f32> = (0..rows)
+    let mut row_values: Vec<f32> = (0..rows)
         .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
         .collect();
     // the opponent model as the search ends: its strategy mixed with the human policy by the prior's weight
@@ -818,10 +877,86 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut order: Vec<usize> = (0..cols).collect();
     order.sort_by(|&a, &b| model[b].partial_cmp(&model[a]).unwrap());
     let plausible: Vec<usize> = order.iter().enumerate().filter(|(k, &j)| *k < 3 || model[j] >= 0.03).map(|(_, &j)| j).collect();
-    let row_worst: Vec<f32> = (0..rows)
+    let mut row_worst: Vec<f32> = (0..rows)
         .map(|i| plausible.iter().map(|&j| m_final[i * cols + j]).fold(f32::INFINITY, f32::min))
         .collect();
-    let sol = sol_m;
+    let mut sol = sol_m;
+    if let Some(r) = race.filter(|_| rows > 1) {
+        let mut alive: Vec<usize> = (0..rows).collect();
+        alive.sort_by(|&x, &y| row_values[y].partial_cmp(&row_values[x]).unwrap());
+        alive.truncate(r.keep);
+        // the replies, spread over the draws as their chances are
+        let tot: f32 = model.iter().sum();
+        let start = Xoshiro::new(p.seed ^ 0x4ACE).next_u64() as f64 / u64::MAX as f64;
+        let draw = |k: u64| {
+            let mut x = ((start + k as f64 * 0.618_033_988_749_894_9).fract() as f32) * tot;
+            for (j, &q) in model.iter().enumerate() {
+                if x < q {
+                    return j;
+                }
+                x -= q;
+            }
+            order[0]
+        };
+        let (mut rsum, mut k) = (vec![0f64; rows], 0u64);
+        let (sims0, share) = (sims, r.share as f64);
+        let raced = alive.clone();
+        let mut halfway = (vec![], 1.0);
+        for (stage, keep) in [(1.0, r.keep), (2.0, 3)] {
+            if stage > 1.0 {
+                alive.sort_by(|&x, &y| rsum[y].partial_cmp(&rsum[x]).unwrap());
+                alive.truncate(keep);
+                halfway = (rsum.clone(), k as f64);
+            }
+            loop {
+                let one = |k: u64| -> Vec<(f32, u32)> {
+                    let (j, sd) = (draw(k), p.seed ^ 0x4ACE ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+                    alive.iter().map(|&i| { let (d, a, c) = pair(i * cols + j); played_on(d, [a, c], r.turns, sd) }).collect()
+                };
+                let res: Vec<Vec<(f32, u32)>> = if threads == 1 {
+                    vec![one(k)]
+                } else {
+                    std::thread::scope(|s| {
+                        let hs: Vec<_> = (0..threads as u64).map(|t| { let one = &one; s.spawn(move || one(k + t)) }).collect();
+                        hs.into_iter().map(|h| h.join().unwrap()).collect()
+                    })
+                };
+                k += res.len() as u64;
+                for g in &res {
+                    for (&i, &(v, n)) in alive.iter().zip(g) {
+                        rsum[i] += if side == 0 { v } else { 1.0 - v } as f64;
+                        sims += n as u64;
+                    }
+                }
+                let part = 1.0 - share * (1.0 - stage / 2.0);
+                let time_up = t0.elapsed().as_millis() as f64 >= whole.time_ms as f64 * part;
+                if time_up || (whole.max_sims > 0 && (sims - sims0) as f64 >= whole.max_sims as f64 * share * stage / 2.0) {
+                    break;
+                }
+            }
+        }
+        // each raced choice's rate: a finalist's over all its games, another's as far from the finalists' as it was in
+        // the games they shared
+        let mean = |v: &[f64], n: f64| alive.iter().map(|&i| v[i]).sum::<f64>() / alive.len() as f64 / n;
+        let gap = mean(&rsum, k as f64) - mean(&halfway.0, halfway.1);
+        let rate = |i: usize| (if alive.contains(&i) { rsum[i] / k as f64 } else { halfway.0[i] / halfway.1 + gap }) as f32;
+        // the race's differences, at the search's level
+        let shift = raced.iter().map(|&i| row_values[i] - rate(i)).sum::<f32>() / raced.len() as f32;
+        for &i in &raced {
+            let d = r.weight * (rate(i) + shift - row_values[i]);
+            row_values[i] += d;
+            row_worst[i] += d;
+        }
+        // the best of them, by any reading of the result
+        let top = raced.iter().map(|&i| row_values[i]).fold(f32::MIN, f32::max);
+        sol.row = vec![0.0; rows];
+        for &i in &raced {
+            sol.row[i] = ((row_values[i] - top) / 0.01).exp();
+        }
+        let z: f32 = sol.row.iter().sum();
+        sol.row.iter_mut().for_each(|x| *x /= z);
+        sol.value = top;
+    }
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let (opp_eq, eq_value) = if lam > 0.0 {
         let e = solve(&sum, &cnt, &dsum, &dcnt, 0.0).0;

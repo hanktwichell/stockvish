@@ -33,6 +33,9 @@
 //              ($VGC_PREVIEW_T1, src/search/preview.rs); worth it with a longer pv= (docs/ENGINE.md)
 //   rc=TURNS[/PLAYER[/LOOK]]   team preview: our plans raced over the same games, TURNS long, played like people play
 //              ($VGC_PREVIEW_RACE, src/search/preview.rs), instead of the matrix and t1=
+//   rh=FILE    team preview's race: every other pair of games is played by this human model ($VGC_RACE_HUMAN2)
+//   mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]   moves: the search's best few raced over the same games, TURNS further turns played
+//              like people play ($VGC_MOVE_RACE, src/search/mod.rs)
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -540,14 +543,15 @@ function single(spec) {
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
     else if (/^t1=[\d.]+(\/[\d.]+)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_T1: p.slice(3)};   // preview's turn-1 look
     else if (/^rc=\d+(\/(human|greedy)(\/[\d.]+)?)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_RACE: p.slice(3)};   // preview by racing our plans
+    else if (/^mr=\d+(\/[\d.]+){0,3}$/.test(p)) o.env = {...(o.env || {}), VGC_MOVE_RACE: p.slice(3)};   // our best moves raced
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
-    else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
+    else if (/^(u|h|w|rh|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
-      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
+      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', rh: 'VGC_RACE_HUMAN2', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
         style: 'VGC_STYLE'};
       // relative files are the engine folder's (where data/ is), wherever the client runs from
-      o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
+      o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w|rh)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
     }
     else if (p.startsWith('fault=') && isStub) {
       const [f, at] = p.slice(6).split('@');

@@ -185,3 +185,27 @@ fn backs_are_drawn_whole() {
     assert_eq!(na + nb, 400);
     assert!((50..=112).contains(&na), "{na} of 400 with a chance of 0.2");
 }
+
+/// The move race (`search::MOVE_RACE`): the pick is the choice its values put first, a choice it left halfway included.
+#[test]
+fn move_race_ranks_the_best_moves() {
+    use vgc::search::{MOVE_RACE, SearchParams, parse_move_race, search_multi};
+    assert!(parse_move_race("x").is_none());
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let dets: Vec<_> = determinizations(&serde_json::from_str(&text).unwrap(), 4, 3).unwrap().into_iter().map(|p| p.battle).collect();
+    let p = SearchParams { time_ms: 60_000, max_sims: 4000, threads: 1, seed: 7, human: 0.9, ..Default::default() };
+    let run = |r: &str| {
+        MOVE_RACE.with(|c| c.set(parse_move_race(r)));
+        let x = search_multi(&dets, 0, &p);
+        MOVE_RACE.with(|c| c.set(None));
+        x
+    };
+    let (off, zero, on) = (run("0"), run("4/0.5/0"), run("4/0.5/1"));
+    for r in [&zero, &on] {
+        assert!((r.policy.iter().sum::<f32>() - 1.0).abs() < 1e-3);
+        let top = (0..r.choices.len()).max_by(|&a, &b| r.row_values[a].partial_cmp(&r.row_values[b]).unwrap()).unwrap();
+        assert_eq!(r.best(), r.choices[top]);
+        assert!(r.row_values.iter().zip(&r.row_worst).all(|(v, w)| v.is_finite() && w.is_finite()));
+        assert_eq!(r.choices.len(), off.choices.len());
+    }
+}

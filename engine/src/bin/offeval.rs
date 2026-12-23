@@ -57,6 +57,8 @@ struct Setting {
     hm: Option<&'static vgc::search::human::HumanModel>,
     /// its own value network or evaluation (`w=PATH`; the judge keeps $VGC_EVAL_WEIGHTS)
     w: Option<&'static vgc::search::eval::Learned>,
+    /// the move race (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`)
+    mr: Option<vgc::search::MoveRace>,
     /// a play style's pick from the search (`st=STYLE`; default the best, as greedy)
     st: Option<vgc::search::style::Style>,
     /// the opponent's earlier openings, where the record carries them (`op=1`)
@@ -66,7 +68,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, st: None, op: false, cl: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, mr: None, st: None, op: false, cl: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -80,6 +82,8 @@ fn parse(s: &str) -> Setting {
             x.ms = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("hm=") {
             x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
+        } else if let Some(v) = p.strip_prefix("mr=") {
+            x.mr = Some(vgc::search::parse_move_race(v).expect("mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]"));
         } else if p == "op=1" {
             x.op = true;
         } else if let Some(v) = p.strip_prefix("cl=") {
@@ -289,6 +293,7 @@ fn main() {
                                     TREE_PRIOR.with(|c| c.set(st.tp));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
+                                    vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
                                     let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
                                     if let Some(d) = st.deep {
                                         p.deep = d;
@@ -308,6 +313,7 @@ fn main() {
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
                                     TREE_PRIOR.with(|c| c.set(None));
+                                    vgc::search::MOVE_RACE.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {
