@@ -286,7 +286,7 @@ function results(games, ownGames = 0) {
     out.push('| # | Team | Style | Version | Performance | Record | Games |', '|---|---|---|---|---|---|---|');
     rows.forEach((c, i) => out.push(`| ${c.trial ? 'trial' : i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
     out.push(''); }
-  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos)) { const pg = games.filter(g => g.version === pv.version);
+  for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos && v.target)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length || pv.circuit) {
       const played = [...new Set(pg.map(g => g.us.team))].sort();
       const styles = Object.keys(pv.arms), teams = pv.circuit ? [...pv.circuit, ...played.filter(t => !pv.circuit.includes(t))] : played;
