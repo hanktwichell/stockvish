@@ -1,0 +1,142 @@
+|t:|1798067695
+|gametype|doubles
+|player|p1|Stockvishy|266|1728
+|player|p2|Opponent|170|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798067704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798067710
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798067712
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Regidrago
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798067715
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798067720
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Staraptor|Brave Bird|p2b: Indeedee
+|-damage|p2b: Indeedee|59/100
+|-damage|p1a: Staraptor|135/162|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Staraptor|111/162|[from] Recoil
+|move|p2a: Sneasler|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|44/164
+|-start|p1b: Gholdengo|Throat Chop|[silent]
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|45/100
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Indeedee
+|-damage|p1b: Gholdengo|28/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798067725
+|switch|p2b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1798067732
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Salamence
+|-damage|p2b: Salamence|67/100
+|-damage|p1b: Gholdengo|12/164|[from] item: Life Orb
+|move|p2b: Salamence|Double-Edge|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Salamence|46/100|[from] Recoil
+|
+|-end|p1b: Gholdengo|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798067734
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798067736
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|25/100
+|cant|p2a: Sneasler|flinch
+|move|p1b: Gholdengo|Make It Rain|p2b: Salamence|[spread] p2a,p2b
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Salamence|12/100
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Sneasler
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p2b: Salamence|Double-Edge|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Salamence|0 fnt|[from] Recoil
+|faint|p2b: Salamence
+|
+|win|Stockvishy
