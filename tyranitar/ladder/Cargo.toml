@@ -17,6 +17,10 @@ path = "src/decisions.rs"
 name = "replies"
 path = "src/replies.rs"
 
+[[bin]]
+name = "brought"
+path = "src/brought.rs"
+
 [dependencies]
 vgc = { path = "../../engine" }
 tyranitar = { path = ".." }

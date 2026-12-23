@@ -8,6 +8,7 @@ use crate::battle::*;
 use crate::bring::Plan;
 use crate::foresee::{expect, Reader, Watch, KINDS};
 use crate::pilot::{chart, Chart, Joint};
+use crate::picks;
 use crate::rng::Rng;
 use crate::search::{self, draw, search_worlds, Found, Judge, Lean, Limits, World, LIMITS};
 use std::time::{Duration, Instant};
@@ -15,11 +16,14 @@ use std::time::{Duration, Instant};
 /// The networks, shared by any number of games
 pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: people on the ladder, and Dragonite
     pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
-    pub start: [f32; KINDS], pub cap: f32 }
+    pub start: [f32; KINDS], pub cap: f32, /// what each kind brings to a game
+    pub picks: Vec<picks::Reader> }
 impl Mind {
     /// The networks in `data/`: values from self-play, predictions from the opponents of our ladder games and from Dragonite's recorded
     /// decisions
-    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/dragonite.net"))], start: [0.4, 0.4, 0.2], cap: 0.95 } }
+    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/dragonite.net"))], start: [0.4, 0.4, 0.2], cap: 0.95, picks: vec![picks::Reader::load(include_bytes!("../data/people.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks"))] } }
+    /// How far to count on each prediction at team preview, before anything is known
+    pub fn lean(&self) -> Vec<(&picks::Reader, f32)> { self.picks.iter().zip(self.start).map(|(r, w)| (r, w * self.cap)).filter(|x| x.1 > 0.0).collect() }
 }
 pub struct Player<'a> { mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], chart: Chart, pub watch: Watch, /// time for a turn; team preview takes a fifth more, a replacement a quarter
     pub time: Duration, seed: u64, asked: u64, pub trust: Vec<f32> }
@@ -30,7 +34,7 @@ impl<'a> Player<'a> {
     fn dice(&mut self) -> u64 { self.asked += 1; Rng::new(self.seed ^ self.asked << 40).next() }
     fn limits(&self, time: Duration) -> Limits { Limits { time, ..LIMITS } }
     pub fn preview(&mut self) -> Plan {
-        let sd = self.dice(); let (mix, _) = search::preview(&self.mind.judge, &self.teams[self.side], &self.teams[1 - self.side..2 - self.side], self.side, self.limits(self.time * 6 / 5), sd);
+        let sd = self.dice(); let (mix, _) = search::preview(&self.mind.judge, &self.teams[self.side], &self.teams[1 - self.side..2 - self.side], self.side, &self.mind.lean(), self.limits(self.time * 6 / 5), sd);
         let mut x = Rng::new(sd ^ 0x5EED).f() as f32; let m = &mix[self.side]; for (p, w) in m { x -= w; if x < 0.0 { return *p; } } m[0].0
     }
     /// Both sides' fours in the order brought
