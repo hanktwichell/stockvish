@@ -110,7 +110,7 @@ fs.writeFileSync(path.join(ROOT, 'results/forecast.json'), JSON.stringify(out, n
 const md = ['# Meta forecast and tournament prep', '',
 	`From ${events.length} events (${events[0].date} to ${last.date}; ${events.reduce((a, e) => a + e.teams.length, 0)} teams, ${arch.length} archetypes at ${MIN}+ shared Pokémon). Model: replicator dynamics on archetype shares (src/forecast.mjs).`, '',
 	'## Backtest', '',
-	`Each event predicted from the ones before it; mean log-likelihood per team (higher is better). Chosen settings: half-life ${P.halfLife} events, eta ${P.eta}, momentum ${P.mu}, new-archetype mass ${P.newMass}.`, '',
+	`Each event predicted from the ones before it; mean log-likelihood per team (higher is better). Chosen settings: half-life ${P.halfLife} events, eta ${P.eta}, momentum ${P.mu}, new-archetype mass ${P.newMass}, smoothing ${P.alpha} per archetype.`, '',
 	'| Date | Event | Model | Same as last event | Uniform |', '|---|---|---|---|---|',
 	...best.r.rows.map(r => `| ${r.date} | ${r.name.replace(/\|/g, '·')} | ${r.model.toFixed(2)} | ${r.last.toFixed(2)} | ${r.uniform.toFixed(2)} |`),
 	`| | **Mean** | **${best.r.model.toFixed(2)}** | ${best.r.last.toFixed(2)} | ${best.r.uniform.toFixed(2)} |`, '',

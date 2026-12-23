@@ -146,7 +146,7 @@ export function loadListSets(file, { min = 3 } = {}) {
 
 // A published set with stat points: `own` (the current member's points) if it keeps the same attack style, else the most
 // used spread that fits it, with the published nature first. Null if usage has no spread that fits.
-function withSpread(usage, species, x, own = null) {
+export function withSpread(usage, species, x, own = null) {
 	const set = { species, item: x.item, ability: x.ability, nature: x.nature, sps: {}, moves: [...x.moves], level: 50 };
 	if (own && attackStyle(own) === attackStyle(set)) return { ...set, nature: own.nature, sps: clone(own.sps) };
 	const keys = (usageOf(usage, set).play?.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k));
