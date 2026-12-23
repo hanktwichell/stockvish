@@ -124,6 +124,21 @@ const data = {
 			rows: E.rows.map(r => ({ name: teams.find(t => t.id === r.id)?.name ?? r.id, all: r.wr, per: sets.map(([k]) => r.bySet[k] ?? null) })),
 		};
 	})(),
+	// Rated by real matches between people (scripts/match-model.py), with the teams built from them (scripts/match-teams.mjs).
+	people: (() => {
+		const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/matches/teams.json'), 'utf8')), ladder = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8'));
+		// The search rates its own teams too high: by how much, on events it had not seen (match-search.py --check).
+		const seen = [...fs.readFileSync(path.join(ROOT, 'results/matches/search-check.md'), 'utf8').matchAll(/2 swaps \| ([\d.]+) \| ([\d.]+)/g)].map(m => m[1] - m[2]);
+		const over = r1(seen.reduce((a, x) => a + x, 0) / seen.length), core = ['Basculegion', 'Sneasler', 'Incineroar', 'Kingambit'];
+		const built = fs.readdirSync(path.join(ROOT, 'meta/match-teams')).filter(f => f.endsWith('.txt')).map(f => {
+			const { sets } = loadTeamFile(path.join(ROOT, 'meta/match-teams', f)), r = P.rows.find(r => r.id === f.slice(0, -4));
+			const members = sets.map(member), extra = members.filter(m => !m.mega && !core.includes(m.species)).map(m => m.species);
+			return { name: [...members.filter(m => m.mega).map(m => m.mega.replace(/^(.+?)-(?:Eternal-)?Mega(-\w)?$/, 'Mega $1$2')).sort(), ...extra].join(' + '), built: true, wr: r1(r.wr - over), se: r.se, members, paste: exportTeam(sets) };
+		});
+		const mine = P.rows.map(r => [r, ladder.rows.find(t => t.team === r.id)]).filter(([, t]) => t).map(([r, t]) => ({ name: r.id, built: false, wr: r.wr, se: r.se, members: t.members, paste: t.paste }));
+		const rows = [...built, ...mine].sort((a, b) => b.wr - a.wr);
+		return { matches: P.matches, events: P.events, over, rows: rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i) };
+	})(),
 	ladder: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8')),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };

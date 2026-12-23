@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dragonite v1.3.2 against the new Tyranitar</title>
-<meta name="claude:search" content="A match viewer for two battle engines (Dragonite v1.3.2 against the new Tyranitar). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
+<title>Dragonite v1.3.2 against Tyranitar before v0.1</title>
+<meta name="claude:search" content="A match viewer for two battle engines (Dragonite v1.3.2 against Tyranitar before v0.1). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#853a75;--di:#ffffff;--t:#7fa65a;--ti:#1b2114;--plate:#1b2114;--hit:#d8412f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#f6a53c;--di:#1b2114;--t:#7fa65a;--ti:#1b2114;--plate:#1b2114;--hit:#d8412f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-u
 h1{font-size:24px;line-height:1.1;margin:0;font-weight:700}
 .top p{margin:0;color:var(--soft);font-size:14px}
 .top a{color:inherit}
-#note{background:var(--hit);color:#fff;padding-block:8px;font-size:14px}
+#note{background:var(--plate);color:#fff;padding-block:8px;font-size:14px}
 button,select{font:inherit;color:inherit;background:none;border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 select{font-size:16px;background:var(--bg);max-width:100%}
 button:hover,select:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--d);outline-offset:2px}
@@ -71,8 +71,8 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 </style></head><body>
 <div id="note" class="pad" hidden></div>
 <section id="home">
-<header class="top pad"><h1>Dragonite v1.3.2 against the new Tyranitar</h1><p><a href="../../">Stockvish</a></p><p><a href="../v132/">v1.3.2 against v1.3.1</a></p><p><a href="../site/">v1.3.1 against the first Tyranitar</a></p><p id="state">Loading the games</p></header>
-<div id="hero"><div class="fill"></div><img class="l" alt="Dragonite" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><img class="r" alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div id="score"><b>0–0</b><span></span></div></div>
+<header class="top pad"><h1>Dragonite v1.3.2 against Tyranitar before v0.1</h1><p><a href="../../">Stockvish</a></p><p><a href="../elo/">Engine Elo</a></p><p><a href="../v132/">v1.3.2 against v1.3.1</a></p><p><a href="../site/">v1.3.1 against the first Tyranitar</a></p><p id="state">Loading the games</p></header>
+<div id="hero"><div class="fill"></div><img class="l" alt="Dragonite" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><img class="r" alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div id="score"><b>0–0</b><span></span></div></div>
 <div class="ctl pad"><button id="run" class="main">Pause</button><button id="end">Skip to the result</button><button id="again">Start over</button>
 <label>Speed <select id="speed"><option value=".5">Half</option><option value="1" selected>Normal</option><option value="3">Fast</option><option value="10">Very fast</option></select></label>
 <label>Battles at once <select id="many"><option>12</option><option>24</option><option selected>48</option><option>96</option></select></label><p id="what"></p></div>
@@ -83,7 +83,7 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 <div class="pick"><label>Dragonite's team<select id="ti"></select></label><label>Tyranitar's team<select id="tj"></select></label></div>
 <div id="nums"></div>
 <div class="cols"><div>
-<div class="evalrow"><img class="l" alt="Dragonite" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><div class="bar" id="ev"><i></i><b></b></div><img alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"></div>
+<div class="evalrow"><img class="l" alt="Dragonite" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><div class="bar" id="ev"><i></i><b></b></div><img alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"></div>
 <div id="field"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc0e6"/><stop offset="1" stop-color="#dff1f4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b06a"/><stop offset="1" stop-color="#cdbb7c"/></linearGradient></defs>
 <path fill="url(#g1)" d="M0 0h160v44H0z"/><path fill="#b9cfd0" d="M0 40V30Q14 14 28 27Q40 10 56 25Q74 16 88 28Q106 8 124 24Q142 13 160 27V42H0z"/><path fill="#8ea890" d="M0 42V36Q20 27 42 35Q70 28 96 35Q128 26 160 35V44H0z"/><path fill="url(#g2)" id="ground" d="M0 41Q80 36 160 41V100H0z"/>
 <ellipse cx="109" cy="55" rx="44" ry="7.5" fill="#8c8a4c" opacity=".55"/><ellipse cx="109" cy="54" rx="43" ry="6.6" fill="#d9cf95"/><ellipse cx="50" cy="79.5" rx="56" ry="11" fill="#8c7d45" opacity=".55"/><ellipse cx="50" cy="78" rx="55" ry="9.8" fill="#e3d49b"/></svg><div id="air"></div><div id="mons"></div><div id="say" aria-live="off"></div></div>
@@ -100,7 +100,7 @@ const T=i=>M.teams[i],rec=(p,n)=>{let w=0,l=0;for(const g of P[p].games.slice(0,
 const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.back;
 
 /* ---------- the wall ---------- */
-function board(){const b=el('button','b');b.innerHTML='<img class="l" alt="" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><div class="bar"><i></i><b></b></div><img class="r" alt="" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div class="nm"><span></span><span></span></div>';
+function board(){const b=el('button','b');b.innerHTML='<img class="l" alt="" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><div class="bar"><i></i><b></b></div><img class="r" alt="" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div class="nm"><span></span><span></span></div>';
   const o={e:b,i:q(b,'i'),r:q(b,'.bar b'),l:q(b,'.l'),t:q(b,'.r'),n:b.querySelectorAll('.nm span'),p:-1,k:0,s:0,at:0};b.onclick=()=>{if(o.p>=0){const g=P[o.p].games[Math.min(o.k,P[o.p].games.length-1)];location.hash=`g-${g.i}-${g.j}-${g.g}`}};return o}
 function label(o){const[w,l]=rec(o.p,played[o.p]);o.r.textContent=`${w}–${l}`}
 function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`Dragonite: ${T(x.i).name}\nTyranitar: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
@@ -113,7 +113,7 @@ function step(o){const g=P[o.p].games[o.k];
   o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
 function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
   q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to Dragonite`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
-  $('what').textContent=ended?'Bars show the share of games Dragonite won with each pair of teams. Select one to watch its games.':`Purple is Dragonite's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
+  $('what').textContent=ended?'Bars show the share of games Dragonite won with each pair of teams. Select one to watch its games.':`Orange is Dragonite's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
 function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
 function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
 function lay(){for(const[x,p]of P.map((x,p)=>[x,p]).sort((a,b)=>a[0].i-b[0].i||a[0].j-b[0].j)){let o=tiles[p];if(!o){o=tiles[p]=board();seat(o,p);if(played[p])rest(o);else o.at=clock+Math.random()*900}

@@ -1,16 +1,18 @@
 # The player
 
 Tyranitar was built to tune spreads; the pilot that plays its tuning games looks one turn ahead. This is a separate player for real
-games at full thinking time. Versions: **v1.0** is the player of the open-team match (28d4b24f), **v1.1** added the ladder
-network, hidden sets and picks at preview (c44e8f9f), **v1.2** adds what people do.
+games at full thinking time. Versions: **v1.0** is 28d4b24f, the player of the open-team match, and
+**v1.1** is c44e8f9f, which added the ladder network, hidden sets and picks at preview. Dragonite's v1.4 and v1.5 used to be called v1.3.1
+and v1.3.2; its files keep the old numbers.
+
 The first match (`versus/results`), which the one-turn pilot played, was lost with 33%.
 
-**Correction.** This page used to lead with a 303-147 win (67.3%) over Dragonite v1.3.1 "at its ladder settings". That wasn't quite
+**Correction.** This page used to lead with a 303-147 win (67.3%) over Dragonite v1.4 "at its ladder settings". That wasn't quite
 its ladder strength. In the open-team match program Dragonite's own networks reach its moves but not its team preview, which used
 the repository's small default evaluation unless two environment variables were set, and they weren't. Every open-team score against
 Dragonite below has this flaw, in Tyranitar's favour, by an amount not yet measured. The hidden-team matches in Showdown don't.
 
-**The fair match.** Versus then played v1.0 (28d4b24f) against Dragonite v1.3.2 with its own networks at preview too: open teams, 2 s a
+**The fair match.** Versus then played v1.0 (28d4b24f) against Dragonite v1.5 with its own networks at preview too: open teams, 2 s a
 move, **994-671, 59.7%** (95% range 57.3-62.1). It was planned for 2,250 games and stopped at 1,665 at the owner's request.
 
 ```rust
@@ -46,11 +48,11 @@ from expecting the right things, not from depth.
 
 ## Results with open teams
 
-These are from v1.0, before the ladder network and hidden sets (28d4b24f); see the correction at the top.
+These are from v1.0, before the ladder network and hidden sets; see the correction at the top.
 
 Every ± is one standard error; the 95% range is about twice as wide.
 
-Dragonite is `search:2000:hp=0.9:p=2400:max:ad:te=5` with the v1.3.1 networks (but not at preview); 2 s a move each, the 15 teams of the first match with the same
+Dragonite is `search:2000:hp=0.9:p=2400:max:ad:te=5` with the v1.4 networks (but not at preview); 2 s a move each, the 15 teams of the first match with the same
 spreads on both sides, `engine/`'s simulator as referee. No action had to be replaced and no rule was read differently.
 The games are in `results/`.
 
@@ -82,8 +84,8 @@ same code, 2 s a move.
 
 | Opponent | Score | 95% range |
 |---|---|---|
-| Dragonite v1.3.1, ladder settings, 2.4 s at preview; Tyranitar before the ladder network | 118-82, 59.0% | 52-66% |
-| Dragonite v1.3.2, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
+| Dragonite v1.4, ladder settings, 2.4 s at preview; Tyranitar before the ladder network | 118-82, 59.0% | 52-66% |
+| Dragonite v1.5, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
 | the same, now predicting picks; 7.5 s at preview for Tyranitar | **121-79, 60.5%** | 54-67% |
 
 No decision needed a fallback in any (2,070, 4,017 and 1,966). The third match had the pairings of the second's first 200 games, of which
@@ -131,7 +133,7 @@ engine's `human` player, a judge that belongs to neither engine's search. Change
 | predicting the ladder | +1.1 points | +0.5 to +1.6 |
 | the ladder and Dragonite mixed, as it starts a game | +0.7 | not worked out |
 | predicting Dragonite | +1.4 | not worked out |
-| Dragonite v1.3.1's search | +0.2 | -0.5 to +0.9 |
+| Dragonite v1.4's search | +0.2 | -0.5 to +0.9 |
 
 So predictions help on this ladder, but the network trained on it isn't shown to be better in play than the one trained on
 Dragonite, even though it predicts them better. Sets were as known in hindsight, for all.
@@ -157,7 +159,7 @@ hindsight give the answer away, because a Pokémon that stayed home shows a defa
 | ladder 38% | +0.5 | +0.2 to +0.8 |
 | **ladder 76%** | **+1.5** | +1.0 to +2.0 |
 | ladder 95% | +1.4 | +0.8 to +2.1 |
-| Dragonite v1.3.1's preview, 1 s | +0.9 | +0.1 to +1.7 |
+| Dragonite v1.4's preview, 1 s | +0.9 | +0.1 to +1.7 |
 
 Always playing the likeliest plan does no better than drawing from the mix (+1.2 with the ladder at 76%), so it draws. For the ladder,
 `TYR_TRUST=0.8/0.1/0.95` starts from the expectation of one of the regulars.

@@ -73,7 +73,7 @@ li{overflow-wrap:anywhere}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .legend{color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
 .legend i{display:inline-block;width:22px;height:8px;vertical-align:middle;margin-right:6px}
-#board,#lad{list-style:none;margin:0;padding:0}
+#board,#lad,#ppl{list-style:none;margin:0;padding:0}
 #lad .rk{color:var(--accent)}
 #lad .track::after{display:none}
 #lad .bar{grid-template-columns:5.8em minmax(0,1fr) 3.4em}
@@ -176,6 +176,18 @@ a{color:var(--accent);text-underline-offset:3px}
 </div></div>
 <ol id="lad"></ol>
 <p style="color:var(--muted);font-size:14px;margin-top:14px" id="lad-note"></p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="ppl-h">
+<div class="wrap">
+<div class="bar-top"><div>
+<h2 id="ppl-h">Against people at tournaments</h2>
+<p id="ppl-note"></p>
+<div class="legend"><span><i style="background:var(--accent)"></i>Expected win rate against recent top-8 teams</span><span><i style="background:var(--mark-line);outline:1px solid var(--text);height:4px"></i>± one standard error</span><span>Dashed line: 50%</span></div>
+</div></div>
+<ol id="ppl"></ol>
+<p style="color:var(--muted);font-size:14px;margin-top:14px" id="ppl-more"></p>
 </div>
 </section>
 
@@ -345,7 +357,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`; }).join('');
-	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is the current engine, version ${L.version}, which rotates through our six best team and pilot-style pairs; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
+	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is the current engine, version ${L.version}, which rotates through our six best team and pilot-style pairs; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
 }
 $('lad').addEventListener('click', async e => {
 	const c = e.target.closest('[data-ladcopy]');
@@ -355,6 +367,31 @@ $('lad').addEventListener('click', async e => {
 	const open = b.getAttribute('aria-expanded') === 'true';
 	b.setAttribute('aria-expanded', !open);
 	$('l-' + b.dataset.lad).hidden = open;
+});
+{
+	const P = D.people;
+	$('ppl-note').textContent = `How each team should do between two equally good players, worked out from ${P.matches.toLocaleString('en-US')} real matches at ${P.events} online Reg M-D tournaments. The teams marked “Built from matches” are new: they start from the best teams people brought and swap in up to two Pokémon that win more. Nobody has played them yet.`;
+	$('ppl').innerHTML = P.rows.map((r, i) => `<li class="row${r.built ? ' ours' : ''}">
+		<button aria-expanded="false" aria-controls="p-${i}" data-ppl="${i}">
+			<span class="rk">${i + 1}</span>
+			<span><span class="nm">${esc(r.name)}</span>${r.built ? '<span class="tag">Built from matches</span>' : ''}<span class="mons">${mons(r)}</span></span>
+			<span class="bars">${bar('Expected', { wr: r.wr, ci: [r.wr - r.se, r.wr + r.se] })}</span>
+			<span class="avg">${pct(r.wr)}<small>± ${pct(r.se)}</small></span>
+		</button>
+		<div class="detail" id="p-${i}" hidden>${setCards(r)}
+			<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
+			<pre>${esc(r.paste)}</pre>
+		</div></li>`).join('');
+	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here.`;
+}
+$('ppl').addEventListener('click', async e => {
+	const c = e.target.closest('[data-pplcopy]');
+	if (c) return copyPaste(c, D.people.rows[c.dataset.pplcopy].paste);
+	const b = e.target.closest('button[data-ppl]');
+	if (!b) return;
+	const open = b.getAttribute('aria-expanded') === 'true';
+	b.setAttribute('aria-expanded', !open);
+	$('p-' + b.dataset.ppl).hidden = open;
 });
 let filter = 'all', sortBy = 'wr';
 const SORT = { wr: [t => t.wr, 'win rate'], bt: [t => t.sos.bt, 'strength-adj.'], top: [t => t.sos.top, 'vs strongest'] };
