@@ -1414,3 +1414,23 @@ See the log at the end of this file.
   - *Moves*, v1.6's settings with and without, 1 s, `--judge play:human` with a human model neither uses (v13f), games not trained on:
     **ladder +0.87 ±0.41 points a move (3,064 turns), people +0.39 ±0.35 (3,731 turns)**. It changes the move on about 32% of turns.
   - Next: three times the people's games to train on, more trust in the reply model once it is sharper, a match against v1.6.
+- Dec 23, **the second look, refined** (v1.7's candidate). It now also reads 42 of the human model's own numbers on each joint
+  action (both Pokémon's added up, and the pair's): knockouts, damage, danger, who is faster, repeats. 33,858 more decisions
+  of people's games to train on, and 5,591 from the 1,190 ladder games since the last fetch. The trainer keeps a running average of the
+  weights, which ended the overfitting. One network for our ladder and for people is as good on each as one of its own.
+  - *Second Protects in a row* (`ag=1`) are among their options now: they were left out as nearly useless, but the
+    ladder's players choose one on 22% of the turns they could. (`ag=2` considers ours too, untested.)
+  - *Prediction*, surprise per decision, unseen games: newest ladder games 2.473 to 2.213, people's games 2.589 to 2.416 (±0.025). Not
+    comparable with the figures above: second Protects count here, and the ladder games are newer.
+  - *Moves*, against v1.6's settings, 1 s, `play:human` with v13f as the human model, all on games not trained on:
+
+    | | ladder (2,819 turns) | people (3,731 turns) |
+    |---|---|---|
+    | second look | +0.61 ±0.38 | +0.41 ±0.35 |
+    | and second Protects (`ag=1`) | +0.68 ±0.40 | +0.47 ±0.34 |
+    | and full trust in the prediction (`hp=1`) | +0.80 ±0.39 | +0.54 ±0.34 |
+
+    Points of win chance a move. Trust stays at 0.9: the extra isn't clear, and a player who is always predicted can
+    be led.
+  - `data/candidates/reply_v17.json` is the same network fitted on the ladder's test half too (people's test games still
+    kept out: 2.422).
