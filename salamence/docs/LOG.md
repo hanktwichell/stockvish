@@ -47,3 +47,27 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 
 ## Opponent types (person / engine that expects people / best play), first try
 - r1 at 60 ms against Dragonite v1.5: 53.0% ± 5.5 with the types, 54.5% ± 5.6 without. Nothing gained.
+
+## A larger network
+- Attention over ten tokens (each side: four Pokémon and its field), 657k parameters (`big:128:3:4`), against larger plain ones, same data (0.63 million positions of r1-r3, 3,000 steps of 2,048). Held-out loss on r3, value / policy: plain 96 (215k) 0.3727 / 1.358 at 3,000 steps; plain 256 (1.0M) 0.3767 / 1.375; **attention 128 0.3639 / 1.303**; attention 256 four deep (2.5M) no better at step 1,000 (0.3713 / 1.374 against 0.3689 / 1.361) and five times slower, so stopped.
+- Speed: the processor's matrix tiles (AMX, 16-bit floats) bring it to 36 us a position in batches (150 on plain AVX-512); the small network takes 7-9.
+- `b0` (attention 128 on r1-r3) at the same 48 steps against r2: 53.5% ± 4.1 (400 games). Against Dragonite v1.5 at 300 ms: 57.5% ± 6.1 (200 games).
+- Now time counts: 1,000 ms against 100 ms 62.5% ± 7.2 (120 games); with the small network 160 against 40 ms was 49.0% ± 4.6.
+- 16-bit floats in training: the first try kept the loss itself in 16 bits and the policy loss went up to 2.8; sums and losses are now in 32.
+
+## First match in Showdown (closed sheets, 2 s a move, 8 s preview, development teams)
+- `b0`, before the speed-ups, leaning on opponent types (0.7 at most): 50.9% ± 8.5 against Dragonite v1.5 (112 games). No fallbacks, slowest move 2.24 s.
+
+## Round 5 (20,000 games by the attention network; with r1-r4)
+- 48.0% ± 4.7 over the network before, 86.3% ± 3.7 over the human-like player, 60.0% ± 4.3 over Dragonite v1.5 at 200 ms (300 games each). A round without gain.
+
+## Opponent types, again (network r5, 150 ms, Dragonite v1.5 in the simulator)
+- Mean log chance of what Dragonite chose (a uniform guess: -3.7): like a person -2.5, engine that expects people -2.2, our own policy -2.3, our exact mix -3.3. Tyranitar v1.2: -3.0, -2.5, -2.6, -4.4 (network b0). General types predict engines poorly.
+- Leaning on them: engine only, at most half: 57.0% ± 4.8; engine only, at most 0.9: 58.3% ± 4.7; all three, at most 0.9: 62.7% ± 4.8; person only: 55.0% ± 4.4; none: 57.7% ± 4.8 (300 games each). The best of them again on 500 fresh games: **56.6% ± 3.7 against 57.8% ± 3.8 with none. No gain.**
+
+## Small attention networks, and what the search gives away
+- `big:64:2:2` (attention, 64 wide, two deep, 248k parameters; r1-r5, 0.88 million positions): held-out value on r3 / r5 0.3667 / 0.3799, policy 1.325 / 1.319; 64 wide three deep 0.3710 / 0.3761, 1.316 / 1.308; the 128-wide r5 0.3669 / 0.3727, 1.283 / 1.248. In play 13.6 us a position against 26.
+- At equal time (300 ms), 64 wide against 128 wide: 53.8% ± 5.2 (260 games). The smaller one is used from here on.
+- What a choice gives away, in win chance, against a 10-second search with the same network (`regret`, 192 positions of games with Dragonite): 1.54% ± 0.63 at 30 ms, 0.95 ± 0.35 at 100, 0.41 ± 0.19 at 300, 0.29 ± 0.15 at 1,000. Settings at 300 ms: inner menus of 4 / 6 / 8: 0.50 / 0.41 / 0.44; exploring 0.25 / 0.5 / 0.75: 0.85 / 0.41 / 0.49; samples 0.5 / 1 / 2: 0.85 / 0.41 / 0.47; root menus 16 x 12 instead of 24 x 16: 0.72. The settings stay as they were. The 128-wide network's choice, judged by the 64-wide one's search: 1.48: networks disagree more than the search errs.
+- Calibration of the searched value over all of round 5, by tenths: 0.02:0.03, 0.15:0.17, 0.25:0.25, 0.35:0.35, 0.45:0.45, 0.55:0.55, 0.65:0.64, 0.75:0.74, 0.85:0.84, 0.98:0.97 (within 2 points).
+- Value target from the later searches of the same game, each step counting less, then the result: held-out loss against results 0.4046 / 0.3868 / 0.3646 / 0.3808 / 0.3786 on r1-r5 with 0.8 a step, 0.4100 / 0.3892 / 0.3712 / 0.3876 / 0.3787 with 0.93, 0.4080 / 0.3877 / 0.3667 / 0.3828 / 0.3799 with half search, half result (before). 0.75 from round 6 on.

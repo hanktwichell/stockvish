@@ -13,7 +13,7 @@ ap.add_argument('--data', nargs='+'); ap.add_argument('--init'); ap.add_argument
 ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type=int, default=2048); ap.add_argument('--lr', type=float, default=2e-3)
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
-ap.add_argument('--f32', action='store_true', help='no 16-bit floats'); ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--td', type=float, default=-1.0, help='value target: the searched values of this position and the later ones of its game, each step counting this much less, then the result (instead of --lam)'); ap.add_argument('--f32', action='store_true', help='no 16-bit floats'); ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
 # one process a core, each with its share of every batch: small batches fit the cache, and PyTorch's own threads scale badly here
@@ -37,6 +37,14 @@ for d in a.data:
     r = T.open(p)
     g = np.array(r['group']); held = (g * np.uint32(2654435761) >> np.uint32(16)) % 20 == 0
     src.append((r, np.flatnonzero(~held), np.flatnonzero(held))); prob.append(len(r) * float(w or 1))
+td = []
+if a.td >= 0:
+    a.lam = 1.0
+    for r, _, _ in src:
+        g, v, o = (np.array(r[k]) for k in ('group', 'value', 'outcome')); z = np.empty(len(v), np.float32); last = np.append(g[1:] != g[:-1], True); x = 0.0
+        for i in range(len(v) - 1, -1, -1):
+            x = (1 - a.td) * v[i] + a.td * (o[i] if last[i] else x); z[i] = x
+        td.append(z)
 prob = np.array(prob) / sum(prob)
 n = sum(len(s[1]) for s in src)
 net = make(T, a.net)
@@ -52,7 +60,9 @@ sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) *
 def draw(k, which, size):
     r, tr, he = src[k]
     ix = np.sort(rng.choice(tr if which == 0 else he, min(size, len(tr if which == 0 else he)), replace=False))
-    return np.array(r[ix])
+    x = np.array(r[ix])
+    if td: x['value'] = td[k][ix]
+    return x
 
 
 def held(limit=16000):
