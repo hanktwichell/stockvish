@@ -83,6 +83,23 @@ same code, 2 s a move.
 No decision needed a fallback in either (2,070 and 4,017). In the second both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
+## Is it fit for the ladder?
+
+Hidden teams in Showdown through `engine/harness`, 10 games at once on four cores, with 15 of our teams against others chosen to be awkward
+(Ditto, Zoroark, Imprison, Encore, Disable, Trick, Choice items) or our own:
+
+| Games | Opponent | Decisions | Illegal, rejected or fallback |
+|---|---|---|---|
+| 150 at 2 s | `heuristic`, awkward teams | 1,226 | 0 |
+| 30 at 2 s, each answer timed | `heuristic`, our teams | 265 | 0 |
+| 200 at 0.5 s | `random`, awkward teams | 1,402 | 0 |
+| 60 at 0.5 s, engine restarted 151 times in mid-game | `heuristic`, awkward teams | 458 | 0 |
+
+At 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
+was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. It doesn't use the harness's
+memory of opponents (`mem=`). The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
+foresee a transformation.
+
 ## Predicting people
 
 On the newest 1,006 of our ladder games (6,497 decisions, none of them used to train `people.net`), by how surprised each is on average (lower is better):
@@ -151,7 +168,7 @@ With hidden sets, in the harness:
 cargo build --release --manifest-path tyranitar/ladder/Cargo.toml
 ```
 
-and then `engine/harness/battle.js` with `--p1 eng:2000:cts:pv=8000:ad:path=../tyranitar/ladder/target/release/tyranitar-engine`. `ad` tells it what
+and then `engine/harness/battle.js` with `--p1 eng:2000:cts:pv=7500:ad:tp:path=../tyranitar/ladder/target/release/tyranitar-engine`. `ad` tells it what
 the opponent did. `TYR_WORLDS` and `TYR_TRUST` are described in `ladder/src/main.rs`.
 
 The people network: `tools/ladder_decisions.js` turns ladder games into decisions, `ladder/`'s `decisions` turns those into inputs, and

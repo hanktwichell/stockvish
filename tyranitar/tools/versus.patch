@@ -14,7 +14,7 @@
          if let (Some(n), true) = (&self.net, self.ms > 0) {
              let mut l = tyranitar::search::LIMITS; l.time = std::time::Duration::from_millis(self.ms * 6 / 5);
 -            let (mix, _) = tyranitar::search::preview(&**n, &self.full[0], &self.full[1], l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
-+            let (mix, _) = tyranitar::search::preview(&**n, &self.full[side], &self.full[1 - side..2 - side], side, l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
++            let (mix, _) = tyranitar::search::preview(&**n, &self.full[side], &self.full[1 - side..2 - side], side, &[], l, self.seed); let mut x = tyranitar::rng::Rng::new(self.seed ^ 0x5EED).f() as f32;
              for (p, w) in &mix[side] { x -= w; if x < 0.0 { return *p; } } return mix[side][0].0;
          }
          let m = tyranitar::bring::scout(&self.full[0], &self.full[1], self.scout, self.seed);
