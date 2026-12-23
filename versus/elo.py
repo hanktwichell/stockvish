@@ -2,29 +2,30 @@
 """elo.py LADDER_GAMES.json OUT.json: one Elo for every version of the engine, from the ladder games and the matches between
 versions together. An opponent on the ladder keeps one strength of its own, found in the same fit (its shown rating is the
 starting guess), and so do our teams and play styles, so versions are compared on equal terms. The scale is set so that
-Dragonite v1.3.2 has the rating it performs at on the ladder. Needs numpy."""
+Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
-K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd132'
-NAMES = {'t11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'tp': 'Tyranitar, first pilot', 'd132': 'Dragonite v1.3.2', 'd131': 'Dragonite v1.3.1', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
+NAMES = {'t11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'tp': 'Tyranitar v0.1', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
 running = 'results/tyranitar2/games.jsonl'   # not in the repository while the match is on; the hourly copy is
 if not os.path.exists(os.path.join(here, running)): running = 'results/tyranitar2/saved/games.jsonl'
-MATCHES = [('d132', 't10', *score(running)), ('d132', 'd131', 1184, 1066), ('d131', 'tp', 1507, 743),    # versus/results
-           ('t11', 'd132', 121, 79),                                                                   # tyranitar/docs/PLAYER.md, hidden teams
-           ('d132', 'd131', 219, 181), ('d131', 'd13', 313, 287),                                      # engine/docs/ENGINE.md
+MATCHES = [('d15', 't10', *score(running)), ('d15', 'd14', 1184, 1066), ('d14', 'tp', 1507, 743),    # versus/results
+           ('t11', 'd15', 121, 79),                                                                 # tyranitar/docs/PLAYER.md, hidden teams
+           ('d15', 'd14', 219, 181), ('d14', 'd13', 313, 287),                                        # engine/docs/ENGINE.md
            ('models13', 'd12', 99, 101), ('d13', 'models13', 97, 103),                                 # ladder/versions.json: v1.3 in two steps
            ('d11', 'd10', 36, 24), ('d11', 'd10', 50, 30)]
 def who(g):
     v, a = g['version'], g['arm']
+    v = {'1.3.1': '1.4', '1.3.2': '1.5', 'tyranitar-0.1': 'tyranitar-1.1'}.get(v, v)   # their names until Dec 23, 2026
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
-    return 'pilots' if v == 'pilots' else 't11' if v in ('tyranitar-1.1', 'tyranitar-0.1') else 'd' + v.replace('.', '')
+    return 'pilots' if v == 'pilots' else 't11' if v == 'tyranitar-1.1' else 'd' + v.replace('.', '')
 G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
 for g in G: shown[g['opp']].append(g['oppRating'])
-style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd131', 'd132') and g['arm'] else None
+style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd14', 'd15') and g['arm'] else None
 ix, prior, mean = {}, [], []
 def col(n):
     if n not in ix:

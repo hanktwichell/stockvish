@@ -1,8 +1,8 @@
 #!/bin/bash
-# Dragonite v1.3.2 against v1.3.1: every ordered pairing of the 15 teams, 10 games each, under ladder conditions.
+# Dragonite v1.5 against v1.4: every ordered pairing of the 15 teams, 10 games each, under ladder conditions.
 # run.sh W, where W holds v132/ and v131/ (worktrees at 059d7bc3 and d26eae8d, engines built, `npm ci` in
 # engine/harness), sd/pokemon-showdown (6b6a5c7b, built) and book/book.json (`node tools/held_book.js teams.txt
-# book.json`, from engine/ on Dragonite's branch: the real teams v1.3.2 guesses from, without our own).
+# book.json`, from engine/ on Dragonite's branch: the real teams v1.5 guesses from, without our own).
 # Two blocks at a time, as each game keeps two cores busy. MINUTES: stop starting games after that long; run it again to go on.
 cd "$(dirname "$0")" || exit 1
 W=$1; N=data/candidates

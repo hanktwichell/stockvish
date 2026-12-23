@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dragonite v1.3.2 against Tyranitar's searching player: every ordered pairing of the 15 teams, 10 games each, open teams.
+# Dragonite v1.5 against Tyranitar v1.0: every ordered pairing of the 15 teams, 10 games each, open teams.
 # run.sh W, where W is a checkout with engine/ at 059d7bc3, tyranitar/ at 28d4b24f and versus/ built with
 # tyranitar/tools/versus.patch applied. MINUTES: stop after that long; run it again to carry on.
 exec 9>/tmp/versus-match.lock; flock -n 9 || { echo "already running"; exit 1; }

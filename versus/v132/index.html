@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dragonite v1.3.2 against v1.3.1</title>
-<meta name="claude:search" content="A match viewer for two battle engines (Dragonite v1.3.2 against v1.3.1). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
+<title>Dragonite v1.5 against v1.4</title>
+<meta name="claude:search" content="A match viewer for two battle engines (Dragonite v1.5 against v1.4). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#853a75;--di:#ffffff;--t:#f6a53c;--ti:#1b2114;--plate:#1b2114;--hit:#d8412f}
@@ -71,8 +71,8 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 </style></head><body>
 <div id="note" class="pad" hidden></div>
 <section id="home">
-<header class="top pad"><h1>Dragonite v1.3.2 against v1.3.1</h1><p><a href="../../">Stockvish</a></p><p><a href="../elo/">Engine Elo</a></p><p><a href="../tyranitar2/">v1.3.2 against Tyranitar v1.0</a></p><p><a href="../site/">v1.3.1 against the first Tyranitar</a></p><p id="state">Loading the games</p></header>
-<div id="hero"><div class="fill"></div><img class="l" alt="v1.3.2" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><img class="r" alt="v1.3.1" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><div id="score"><b>0–0</b><span></span></div></div>
+<header class="top pad"><h1>Dragonite v1.5 against v1.4</h1><p><a href="../../">Stockvish</a></p><p><a href="../elo/">Engine Elo</a></p><p><a href="../tyranitar2/">v1.5 against Tyranitar v1.0</a></p><p><a href="../site/">v1.4 against Tyranitar v0.1</a></p><p id="state">Loading the games</p></header>
+<div id="hero"><div class="fill"></div><img class="l" alt="v1.5" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><img class="r" alt="v1.4" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><div id="score"><b>0–0</b><span></span></div></div>
 <div class="ctl pad"><button id="run" class="main">Pause</button><button id="end">Skip to the result</button><button id="again">Start over</button>
 <label>Speed <select id="speed"><option value=".5">Half</option><option value="1" selected>Normal</option><option value="3">Fast</option><option value="10">Very fast</option></select></label>
 <label>Battles at once <select id="many"><option>12</option><option>24</option><option selected>48</option><option>96</option></select></label><p id="what"></p></div>
@@ -80,10 +80,10 @@ button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);bord
 </section>
 <section id="play" class="pad" hidden>
 <header class="top"><button id="back">Back to all battles</button><h1 id="title"></h1></header>
-<div class="pick"><label>v1.3.2's team<select id="ti"></select></label><label>v1.3.1's team<select id="tj"></select></label></div>
+<div class="pick"><label>v1.5's team<select id="ti"></select></label><label>v1.4's team<select id="tj"></select></label></div>
 <div id="nums"></div>
 <div class="cols"><div>
-<div class="evalrow"><img class="l" alt="v1.3.2" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><div class="bar" id="ev"><i></i><b></b></div><img alt="v1.3.1" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"></div>
+<div class="evalrow"><img class="l" alt="v1.5" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><div class="bar" id="ev"><i></i><b></b></div><img alt="v1.4" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"></div>
 <div id="field"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc0e6"/><stop offset="1" stop-color="#dff1f4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b06a"/><stop offset="1" stop-color="#cdbb7c"/></linearGradient></defs>
 <path fill="url(#g1)" d="M0 0h160v44H0z"/><path fill="#b9cfd0" d="M0 40V30Q14 14 28 27Q40 10 56 25Q74 16 88 28Q106 8 124 24Q142 13 160 27V42H0z"/><path fill="#8ea890" d="M0 42V36Q20 27 42 35Q70 28 96 35Q128 26 160 35V44H0z"/><path fill="url(#g2)" id="ground" d="M0 41Q80 36 160 41V100H0z"/>
 <ellipse cx="109" cy="55" rx="44" ry="7.5" fill="#8c8a4c" opacity=".55"/><ellipse cx="109" cy="54" rx="43" ry="6.6" fill="#d9cf95"/><ellipse cx="50" cy="79.5" rx="56" ry="11" fill="#8c7d45" opacity=".55"/><ellipse cx="50" cy="78" rx="55" ry="9.8" fill="#e3d49b"/></svg><div id="air"></div><div id="mons"></div><div id="say" aria-live="off"></div></div>
@@ -103,7 +103,7 @@ const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.bac
 function board(){const b=el('button','b');b.innerHTML='<img class="l" alt="" src="https://play.pokemonshowdown.com/sprites/ani-shiny/dragonite.gif"><div class="bar"><i></i><b></b></div><img class="r" alt="" src="https://play.pokemonshowdown.com/sprites/ani/dragonite.gif"><div class="nm"><span></span><span></span></div>';
   const o={e:b,i:q(b,'i'),r:q(b,'.bar b'),l:q(b,'.l'),t:q(b,'.r'),n:b.querySelectorAll('.nm span'),p:-1,k:0,s:0,at:0};b.onclick=()=>{if(o.p>=0){const g=P[o.p].games[Math.min(o.k,P[o.p].games.length-1)];location.hash=`g-${g.i}-${g.j}-${g.g}`}};return o}
 function label(o){const[w,l]=rec(o.p,played[o.p]);o.r.textContent=`${w}–${l}`}
-function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`v1.3.2: ${T(x.i).name}\nTyranitar: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
+function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`v1.5: ${T(x.i).name}\nTyranitar: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
 function look(o,v,done){o.v=v;fill(o.i,v);o.l.classList.toggle('out',!!done&&v<.5);o.t.classList.toggle('out',!!done&&v>.5)}
 const free=()=>order.find(p=>played[p]<P[p].games.length&&!boards.some(b=>b.p===p))??-1;
 function step(o){const g=P[o.p].games[o.k];
@@ -112,8 +112,8 @@ function step(o){const g=P[o.p].games[o.k];
   if(o.s===g.e.length){o.s++;look(o,g.w===1?1:g.w===0?0:.5,g.w>=0);played[o.p]++;label(o);o.at=clock+1000;return}
   o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
 function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
-  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to v1.3.2`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
-  $('what').textContent=ended?'Bars show the share of games v1.3.2 won with each pair of teams. Select one to watch its games.':`Purple is v1.3.2's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
+  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to v1.5`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
+  $('what').textContent=ended?'Bars show the share of games v1.5 won with each pair of teams. Select one to watch its games.':`Purple is v1.5's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
 function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
 function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
 function lay(){for(const[x,p]of P.map((x,p)=>[x,p]).sort((a,b)=>a[0].i-b[0].i||a[0].j-b[0].j)){let o=tiles[p];if(!o){o=tiles[p]=board();seat(o,p);if(played[p])rest(o);else o.at=clock+Math.random()*900}
@@ -128,7 +128,7 @@ $('run').onclick=()=>{on=!on;$('run').textContent=on?'Pause':'Play'};$('end').on
 /* ---------- one battle ---------- */
 const cache={};let R=null; // the battle being shown
 const load=i=>cache[i]??=fetch(`${base}replays/${i}.json${M.gz?'.gz':''}`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(async b=>{const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(h[0]===31&&h[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).json()}).catch(()=>{delete cache[i];return[]});
-const POS=[[[29,78],[60,82]],[[83.5,56],[57,54]]]; // near side (v1.3.2) a, b; far side a, b, in % of the field
+const POS=[[[29,78],[60,82]],[[83.5,56],[57,54]]]; // near side (v1.5) a, b; far side a, b, in % of the field
 const HUD=[[[2,45],[70,61]],[[69,3],[32,3]]];
 const NICE={sunnyday:'Harsh sun',raindance:'Rain',sandstorm:'Sandstorm',snowscape:'Snow',electricterrain:'Electric Terrain',grassyterrain:'Grassy Terrain',mistyterrain:'Misty Terrain',psychicterrain:'Psychic Terrain',trickroom:'Trick Room'};
 const AIR={sunnyday:'rgb(255 190 60/.22)',raindance:'rgb(40 70 120/.34)',sandstorm:'rgb(190 140 60/.36)',snowscape:'rgb(235 245 255/.45)'},GROUND={electricterrain:'#e3cf4e',grassyterrain:'#7fb257',mistyterrain:'#e2a9c8',psychicterrain:'#b48bd0'};
@@ -157,7 +157,7 @@ const copy=s=>({turn:s.turn,field:[...s.field],sides:s.sides.map(x=>({up:[...x.u
 
 async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.find(x=>x.g===g);if(!game){location.hash='';return}
   view='play';$('home').hidden=true;$('play').hidden=false;clearTimeout(R?.timer);R=null;$('title').textContent=`Game ${g+1}`;$('ti').value=i;$('tj').value=j;$('mons').textContent='';$('log').textContent='';$('say').textContent='Loading the battle';
-  $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',x.g+1);b.title=x.w===1?'v1.3.2 won':x.w===0?'v1.3.1 won':'No winner';b.setAttribute('aria-label',`Game ${x.g+1}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
+  $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',x.g+1);b.title=x.w===1?'v1.5 won':x.w===0?'v1.4 won':'No winner';b.setAttribute('aria-label',`Game ${x.g+1}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
   const key=location.hash,all=await load(game.b??i);if(location.hash!==key||view!=='play')return;const r=all.find(x=>x.i===i&&x.j===j&&x.game===g);if(!r){$('say').textContent='This battle has no replay';return}
   const near=game.p,ev=[];r.steps.forEach((s,n)=>{s.log.forEach(l=>ev.push({n,l}));ev.push({n,sync:1})});
   R={r,near,ev,game,at:0,V:null,timer:0,go:!still};
@@ -165,14 +165,14 @@ async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.fin
   let mon={},box=[],cur=0;const lg=$('log');R.turns=[];
   ev.forEach((e,x)=>{if(e.sync)return;const k=e.l.split('|')[1];e.o=read(e.l);if(!e.o)return;const s=slot(e.l),o=e.o,id=e.l.split('|')[2],nm=/: (.*)$/.exec(id||'')?.[1];
     if(k==='swap'&&s){const o=[s[0],1-s[1]];[mon[s],mon[o]]=[mon[o],mon[s]]}
-    if(s&&nm&&k!=='swap')mon[s]=nm;const me=s?show(k==='swap'?nm:mon[s]||''):'';const side=o.side>=0?(o.side===near?'v1.3.2':'v1.3.1'):'';
+    if(s&&nm&&k!=='swap')mon[s]=nm;const me=s?show(k==='swap'?nm:mon[s]||''):'';const side=o.side>=0?(o.side===near?'v1.5':'v1.4'):'';
     o.text=o.text.replace('\0',me).replace('\x01',`${side}'s side`);
     if(k==='turn'){cur=+id;R.turns.push({turn:cur,x});const h=el('h3'),b=el('button','','Turn '+cur);b.onclick=()=>{hold();jump(x)};h.append(b);lg.append(h);e.row=h;return}
-    if(k==='win'){o.text=`${game.w===1?'v1.3.2':'v1.3.1'} won in ${game.t} turns`}
+    if(k==='win'){o.text=`${game.w===1?'v1.5':'v1.4'} won in ${game.t} turns`}
     if(k==='-damage'||k==='-heal'){const f=e.l.split('|')[3],m=/^(\d+)\/(\d+)/.exec(f),was=R.hpw?.[mon[s]],max=m?+m[2]:0;(R.hpw??={});const now=m?+m[1]:0,mx=max||R.hpm?.[mon[s]]||1;(R.hpm??={})[mon[s]]=mx;const d=Math.round(100*Math.abs((was??mx)-now)/mx);R.hpw[mon[s]]=now;o.text=k==='-heal'?`${me} regained ${d}%${now?`, now ${Math.round(100*now/mx)}%`:''}`:`${me} lost ${d}%${o.from}, ${now?`${Math.max(1,Math.round(100*now/mx))}% left`:'none left'}`}
     if(k==='switch'){const m=/(\d+)\/(\d+)/.exec(e.l);if(m){(R.hpw??={})[nm]=+m[1];(R.hpm??={})[nm]=+m[2]}}
     if(k==='-mega'&&s){const base=nm.replace(/-Mega.*$/,'');for(const z of Object.keys(R.hpw??{}))if(z===base||z.split('-')[0]===base.split('-')[0]){R.hpw[nm]=R.hpw[z];R.hpm[nm]=R.hpm[z]}}
-    if(!o.text)return;const row=el('p',o.sub?'sub':side?(side==='v1.3.2'?'d':'t'):'',o.text);lg.append(row);e.row=row});
+    if(!o.text)return;const row=el('p',o.sub?'sub':side?(side==='v1.5'?'d':'t'):'',o.text);lg.append(row);e.row=row});
   $('pp').textContent=R.go?'Pause':'Play';restart()}
 function restart(){const s=copy(R.r.steps[0].state);s.field=[];for(const x of s.sides){x.active=[-1,-1];x.up=[];for(const m of x.mons){m[1]=m[2];m[3]='';m[5]=[]}}R.V=s;R.at=0;draw();mark();$('say').textContent='';if(R.go)R.timer=setTimeout(tick,300)}
 /* to just after event x; the state is the last snapshot before it, then the events since */
@@ -196,8 +196,8 @@ function draw(e){const V=R.V,box=$('mons'),kind=e?.l?.split('|')[1],s=e?.l?slot(
   V.sides.forEach((S,sd)=>{if(S.up.length)chip(S.up.join(', '),sd===R.near?'left:2%;top:38%':'right:2%;top:59%')});
   $('air').style.background=AIR[V.field.find(x=>AIR[x])]||'none';$('ground').setAttribute('fill',GROUND[V.field.find(x=>GROUND[x])]||'url(#g2)');
   for(const[id,sd]of[['bd',R.near],['bt',1-R.near]])$(id).replaceChildren(...V.sides[sd].mons.map(m=>{const g=el('img',m[1]<=0?'dead':''),im=spr(m[0],'front');if(im)g.src=im[0];g.alt=g.title=`${show(m[0])}${m[1]<=0?' (fainted)':''}`;return g}));
-  // the bar: v1.3.2's estimate as it chose this turn's moves, then the result
-  const over=R.at>=R.ev.length,E=R.game.e,v=over&&R.game.w>=0?R.game.w*100:E[Math.min(Math.max(V.turn,1),E.length)-1]??50;fill(q($('ev'),'i'),v/100);q($('ev'),'b').textContent=over?(R.game.w===1?'v1.3.2 won':R.game.w===0?'v1.3.1 won':'No winner'):`Turn ${Math.max(1,V.turn)}: ${v}%`}
+  // the bar: v1.5's estimate as it chose this turn's moves, then the result
+  const over=R.at>=R.ev.length,E=R.game.e,v=over&&R.game.w>=0?R.game.w*100:E[Math.min(Math.max(V.turn,1),E.length)-1]??50;fill(q($('ev'),'i'),v/100);q($('ev'),'b').textContent=over?(R.game.w===1?'v1.5 won':R.game.w===0?'v1.4 won':'No winner'):`Turn ${Math.max(1,V.turn)}: ${v}%`}
 function mark(){let row;R.ev.forEach((e,x)=>{if(e.row){e.row.classList.toggle('future',x>=R.at);if(x<R.at)row=e.row}});const L=$('log');L.scrollTop=row?row.offsetTop-L.offsetTop-L.clientHeight*.7:0}
 function tick(){if(!R||view!=='play')return;let e=R.ev[R.at];if(!e){R.go=false;$('pp').textContent='Watch again';return}R.at++;apply(e);if(e.o||e.sync||R.at>=R.ev.length)draw(e);if(e.row){e.row.classList.remove('future');const L=$('log');L.scrollTop=Math.max(L.scrollTop,e.row.offsetTop-L.offsetTop-L.clientHeight*.7)}
   if(e.o){const t=e.o.text||(/^\|turn\|/.test(e.l)?'Turn '+e.l.split('|')[2]:'');if(t)$('say').textContent=t}
@@ -227,7 +227,7 @@ async function boot(s){try{await get();
   if(s?.played){played=P.map(x=>Math.min(x.games.length,s.played[`${x.i}-${x.j}`]??0));if(s.many)$('many').value=s.many;if(s.speed)$('speed').value=s.speed;start({on:(s.seats||[]).map(k=>P.findIndex(x=>`${x.i}-${x.j}`===k))})}else{start();if(still)finish()}
   requestAnimationFrame(t=>{last=t;frame(t)});route();
   if(base)setInterval(()=>get().then(x=>{if(!x)return;if(ended)lay();else{for(const o of boards)if(o.p<0)seat(o,free());head()}}).catch(()=>{}),60000);
-  addEventListener('claude:export',e=>e.detail.setRows('#wall',P.map((x,p)=>{const[w,l]=rec(p,x.games.length);return{"v1.3.2's team":T(x.i).name,"v1.3.1's team":T(x.j).name,'v1.3.2 won':w,'v1.3.1 won':l}})));
+  addEventListener('claude:export',e=>e.detail.setRows('#wall',P.map((x,p)=>{const[w,l]=rec(p,x.games.length);return{"v1.5's team":T(x.i).name,"v1.4's team":T(x.j).name,'v1.5 won':w,'v1.4 won':l}})));
   }catch(e){$('state').textContent="The games didn't load. Reload the page to try again.";console.error(e)}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>M?{played:Object.fromEntries(P.map((x,p)=>[`${x.i}-${x.j}`,played[p]])),seats:boards.map(b=>P[b.p]?`${P[b.p].i}-${P[b.p].j}`:''),many:$('many').value,speed:$('speed').value}:{});
 hot?.ready?hot.ready(boot):boot(hot?.data??{});

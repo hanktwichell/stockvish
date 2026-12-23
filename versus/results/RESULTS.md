@@ -1,4 +1,4 @@
-# Dragonite against Tyranitar
+# Dragonite v1.4 against Tyranitar v0.1
 
 **Dragonite 1507-743 Tyranitar** (67.0% ± 1.9 for Dragonite, 95%) over 2250 games, 225 pairings of 15 teams.
 
@@ -9,7 +9,7 @@ Games a pairing: 10 in 225 pairings.
 - With Tyranitar as player 1: Dragonite 733-392 (65.2%)
 - 7.7 turns a game; Tyranitar actions the referee couldn't take as given: 0 of 34640
 
-Played December 22, 2026: Dragonite v1.3.1 (`d26eae8d`) with its ladder settings, about 2 s a move, against Tyranitar `3b5b5abc`
+Played December 22, 2026: Dragonite v1.4 (`d26eae8d`) with its ladder settings, about 2 s a move, against Tyranitar `3b5b5abc`
 with the setting its session measured as its best (`width=12:200:0`, 5,000 preview games), about 0.01 s a move. Same teams and
 spreads on both sides, full information, player 1 alternating, no memory of earlier games. `run.sh` repeats it.
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dragonite v1.3.3 against Tyranitar v1.2: every ordered pairing of the 15 teams, 10 games each, all of them played, with
+# Dragonite v1.6 against Tyranitar v1.2: every ordered pairing of the 15 teams, 10 games each, all of them played, with
 # hidden teams in Showdown's simulator and each side playing through its own harness.
 # run.sh W, where W holds v133/ and t12/ (worktrees of the two versions, engines built, `npm ci` in engine/harness; t12 also
 # with tyranitar/ladder built), sd/pokemon-showdown (6b6a5c7b, built) and book/book.json (as in ../v132/run.sh).
