@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:03:00.706Z",
+ "updated": "2026-12-23T13:03:38.993Z",
  "versions": [
   {
    "version": "1.0",
@@ -614,6 +614,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733318324",
+   "date": "2026-12-23T13:02:08.000Z",
+   "result": "win",
+   "turns": 4,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1901,
+   "ratingAfter": 1913,
+   "oppRating": 1761,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Sneasler",
+    "Gengar",
+    "Indeedee-F",
+    "Regidrago"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Heatran",
+    "Basculegion",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733318324",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733318324.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733318324.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733318165",
    "date": "2026-12-23T13:01:38.000Z",
