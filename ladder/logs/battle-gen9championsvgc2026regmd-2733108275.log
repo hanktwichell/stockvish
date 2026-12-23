@@ -1,0 +1,177 @@
+|t:|1797986324
+|gametype|doubles
+|player|p1|Opponent|101|1564
+|player|p2|Stockvishy|266|1801
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Sceptile, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797986346
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|turn|1
+|
+|t:|1797986354
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Regieleki|Electroweb|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-damage|p2a: Sneasler|136/187
+|-unboost|p2a: Sneasler|spe|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2a: Sneasler|Close Combat|p1b: Regieleki
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Basculegion|Wave Crash|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797986363
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p2a: Sneasler|Close Combat|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Regieleki
+|move|p1a: Basculegion|Wave Crash|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|167/275
+|-damage|p1a: Basculegion|81/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797986372
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|3
+|
+|t:|1797986384
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Regidrago|Draco Meteor|p1a: Basculegion|[miss]
+|-miss|p2b: Regidrago|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797986404
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|move|p2a: Sneasler|Dire Claw|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|51/100
+|move|p1a: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Basculegion|58/100|[from] Recoil
+|move|p1b: Ninetales|Blizzard|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|134/172
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797986406
+|switch|p2a: Gengar|Gengar-Mega, L50, M|135/135
+|turn|5
+|
+|t:|1797986422
+|switch|p2b: Regidrago|Regidrago, L50|167/275
+|move|p1a: Basculegion|Wave Crash|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|97/275
+|-damage|p1a: Basculegion|46/100|[from] Recoil
+|move|p2a: Gengar|Sludge Bomb|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797986422
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1797986433
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Basculegion|Wave Crash|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|26/275
+|-damage|p1a: Basculegion|34/100|[from] Recoil
+|move|p2a: Gengar|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Earth Power|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Regidrago|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|31/100
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797986435
+|switch|p2a: Incineroar|Incineroar, L50, F|134/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Heatran|atk|1
+|turn|7
+|
+|t:|1797986440
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797986445
+|move|p2a: Incineroar|Flare Blitz|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Incineroar|115/172|[from] Recoil
+|
+|win|Stockvishy

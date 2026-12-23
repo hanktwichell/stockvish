@@ -1,0 +1,119 @@
+|t:|1797987696
+|gametype|doubles
+|player|p1|Stockvishy|266|1759
+|player|p2|Opponent|169|1536
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797987704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Cursed Body|Trace|[from] ability: Trace|[of] p2a: Gengar
+|turn|1
+|
+|t:|1797987706
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gengar|Sludge Bomb|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|25/171
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1b
+|-immune|p1a: Gardevoir
+|-damage|p1b: Indeedee|46/154
+|move|p1a: Gardevoir|Expanding Force|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Regidrago|26/100
+|faint|p2a: Gengar
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|
+|t:|1797987707
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1797987709
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|73/100|[from] item: Life Orb
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|28/100
+|-damage|p2b: Sneasler|29/100
+|
+|upkeep
+|
+|t:|1797987711
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797987713
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gardevoir
+|-crit|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Kingambit|19/100|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797987713
+|switch|p2a: Regidrago|Regidrago, L50|26/100
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|4
+|
+|t:|1797987716
+|move|p1b: Regidrago|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|221/275|[from] item: Life Orb
+|move|p1a: Incineroar|Throat Chop|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Stockvishy

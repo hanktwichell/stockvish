@@ -1,0 +1,156 @@
+|t:|1797984232
+|gametype|doubles
+|player|p1|Opponent|1|1711
+|player|p2|Stockvishy|266|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797984240
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797984246
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-immune|p1b: Sylveon
+|
+|upkeep
+|turn|2
+|
+|t:|1797984249
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Sylveon|Hyper Voice|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|2/275
+|
+|upkeep
+|
+|t:|1797984262
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Pixilate|Trace|[from] ability: Trace|[of] p1b: Sylveon
+|turn|3
+|
+|t:|1797984267
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Sylveon|[spread] p1b
+|-activate|p1a: Delphox|move: Protect
+|-crit|p1b: Sylveon
+|-damage|p1b: Sylveon|15/100
+|move|p1b: Sylveon|Yawn|p2a: Gardevoir
+|-start|p2a: Gardevoir|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|4
+|
+|t:|1797984269
+|move|p1a: Delphox|Protect||[still]
+|-fail|p1a: Delphox
+|move|p2b: Incineroar|Throat Chop|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p2a: Gardevoir|Expanding Force|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-end|p2a: Gardevoir|move: Yawn|[silent]
+|-status|p2a: Gardevoir|slp
+|upkeep
+|
+|t:|1797984271
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797984274
+|switch|p2b: Regidrago|Regidrago, L50|2/275
+|move|p1a: Basculegion|Liquidation|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|cant|p2a: Gardevoir|slp
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797984274
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|6
+|
+|t:|1797984277
+|cant|p2a: Gardevoir|slp
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|8/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|51/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-start|p1a: Basculegion|Throat Chop|[silent]
+|
+|upkeep
+|turn|7
+|
+|t:|1797984279
+|move|p1a: Basculegion|Aqua Jet|p2a: Gardevoir
+|-damage|p2a: Gardevoir|135/171 slp
+|move|p2b: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Incineroar|50/172|[from] Recoil
+|
+|win|Stockvishy

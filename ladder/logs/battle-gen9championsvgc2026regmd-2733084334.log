@@ -1,0 +1,135 @@
+|t:|1797982296
+|gametype|doubles
+|player|p1|Stockvishy|266|1829
+|player|p2|Opponent|265|1603
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797982304
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797982322
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Sneasler|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|89/100
+|cant|p2b: Excadrill|flinch
+|move|p1b: Gengar|Shadow Ball|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|87/100
+|move|p2a: Tyranitar|Knock Off|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|176/187|[from] Sandstorm
+|upkeep
+|
+|t:|1797982324
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|2
+|
+|t:|1797982339
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Tyranitar|Rock Slide|p1b: Indeedee
+|-damage|p1b: Indeedee|70/154
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Indeedee|61/154|[from] Sandstorm
+|upkeep
+|
+|t:|1797982339
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797982356
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-damage|p2a: Tyranitar|6/100
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Tyranitar|Knock Off|p1a: Regidrago
+|-damage|p1a: Regidrago|77/275
+|-enditem|p1a: Regidrago|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|60/275|[from] Sandstorm
+|-damage|p1b: Indeedee|52/154|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797982372
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Regidrago|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|43/275|[from] Sandstorm
+|-damage|p1b: Indeedee|43/154|[from] Sandstorm
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797982373
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1797982383
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|20/100y
+|move|p2b: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Regidrago
+|faint|p1b: Indeedee
+|-damage|p2b: Gholdengo|11/100|[from] item: Life Orb
+|
+|win|Opponent

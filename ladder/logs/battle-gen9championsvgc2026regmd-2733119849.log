@@ -1,0 +1,181 @@
+|t:|1797988322
+|gametype|doubles
+|player|p1|Stockvishy|266|1801
+|player|p2|Opponent|1|1749
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797988330
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797988337
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Ninetales|Freeze-Dry|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|83/100
+|move|p2a: Charizard|Weather Ball|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|74/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797988339
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|2
+|
+|t:|1797988342
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Staraptor|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|43/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Charizard|Heat Wave|p1b: Staraptor|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-damage|p1b: Staraptor|110/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797988345
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Charizard|Heat Wave|p1b: Staraptor|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|move|p1a: Ceruledge|Bitter Blade|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797988347
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Ceruledge|Shadow Sneak||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p1a: Ceruledge
+|move|p2b: Regidrago|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|5/189
+|-unboost|p2b: Regidrago|spa|2
+|move|p1b: Staraptor|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797988356
+|switch|p2b: Incineroar|Incineroar, L50, M|83/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ceruledge|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797988361
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Incineroar|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|none
+|upkeep
+|
+|t:|1797988361
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1797988363
+|move|p2a: Farigiraf|Helping Hand|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Incineroar|Darkest Lariat|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|
+|t:|1797988365
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|74/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|7
+|
+|t:|1797988368
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|56/100
+|move|p2b: Incineroar|Darkest Lariat|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797988370
+|move|p1a: Kingambit|Iron Head|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|47/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|23/100|[from] Recoil
+|
+|win|Opponent

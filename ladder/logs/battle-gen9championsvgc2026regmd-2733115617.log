@@ -1,0 +1,129 @@
+|t:|1797987576
+|gametype|doubles
+|player|p1|Stockvishy|266|1787
+|player|p2|Opponent|265|1649
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797987584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Gengar|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797987603
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Gengar|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|11/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|-damage|p2b: Gholdengo|1/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797987605
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797987621
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|63/100
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|110/275
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|77/187
+|-damage|p1b: Regidrago|1/275
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2b: Gholdengo
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor
+|-damage|p2a: Staraptor|62/100
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1797987622
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1797987636
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|37/100
+|-status|p2a: Staraptor|psn
+|move|p2a: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|29/187
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Tyranitar|Knock Off|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|31/100 psn|[from] Sandstorm
+|-damage|p1b: Indeedee|145/154|[from] Sandstorm
+|-damage|p2a: Staraptor|19/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797987643
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|40/154
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|3/100 psn|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2b: Tyranitar|Knock Off|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Tyranitar|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-enditem|p1b: Indeedee|Rocky Helmet|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1b: Indeedee
+|
+|win|Opponent
