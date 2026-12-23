@@ -5,7 +5,7 @@ import warnings; warnings.filterwarnings("ignore")
 import argparse, json, os, sys, time
 import numpy as np
 import torch
-from model import Tables, Net, batch, losses
+from model import Tables, make, batch, losses
 
 ap = argparse.ArgumentParser()
 ap.add_argument('tables'); ap.add_argument('out')
@@ -13,7 +13,7 @@ ap.add_argument('--data', nargs='+'); ap.add_argument('--init'); ap.add_argument
 ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type=int, default=2048); ap.add_argument('--lr', type=float, default=2e-3)
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
-ap.add_argument('--H', type=int, default=96); ap.add_argument('--TT', type=int, default=160); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
 # one process a core, each with its share of every batch: small batches fit the cache, and PyTorch's own threads scale badly here
@@ -39,7 +39,7 @@ for d in a.data:
     src.append((r, np.flatnonzero(~held), np.flatnonzero(held))); prob.append(len(r) * float(w or 1))
 prob = np.array(prob) / sum(prob)
 n = sum(len(s[1]) for s in src)
-net = Net(T, H=a.H, TT=a.TT)
+net = make(T, a.net)
 if a.init:
     net.load_state_dict(torch.load(a.init))
 params = sum(p.numel() for p in net.parameters())

@@ -14,14 +14,14 @@ pub const NF: usize = 48;
 pub const NO: usize = 40;
 pub const NM: usize = 72;
 pub const NI: usize = 6;
-const REL: usize = 48;
+pub const REL: usize = 48;
 
 /// Facts of a set that don't change during the battle (beyond its ids).
 pub fn static_feats(m: &Mon, o: &mut [f32; NS]) {
     *o = [0.0; NS];
     for i in 0..6 { o[i] = m.stats[i] as f32 / 150.0 }
     for t in m.cur_types() { if (t as usize) < 18 { o[6 + t as usize] = 1.0 } }
-    o[24] = m.weight_hg as f32 / 2000.0;
+    o[24] = (m.weight_hg as f32 / 2000.0).min(127.0 / 64.0);
     o[25] = m.nmoves as f32 / 4.0;
     o[26] = dex().sp(m.species).is_mega as u8 as f32;
     o[27] = m.can_mega.is_some() as u8 as f32;
@@ -221,7 +221,7 @@ pub fn option_feats<V>(b: &Battle, s: &Snap, cards: &Cards<V>, side: usize, slot
     let b1 = |x: bool| x as u8 as f32;
     let tr = b.field.trick_room > 0;
     let me = s.at[side][slot];
-    if me != EMPTY { let (x, y) = s.threat[side][slot]; o[26] = x; o[25] = y.min(1.9); o[27] = b.sides[side].mons[me as usize].hp_fraction(); }
+    if me != EMPTY { let (x, y) = s.threat[side][slot]; o[26] = x.min(1.9); o[25] = y.min(1.9); o[27] = b.sides[side].mons[me as usize].hp_fraction(); }
     match *c {
         SlotChoice::Pass => { o[2] = 1.0; (0, 255) }
         SlotChoice::Switch(i) => {

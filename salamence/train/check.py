@@ -1,7 +1,7 @@
 """check.py TABLES NET.pt REC JSON: PyTorch's numbers against the engine's own, on the same positions."""
 import json, sys, numpy as np, torch
 from model import *
-T = Tables(sys.argv[1]); n = Net(T); n.load_state_dict(torch.load(sys.argv[2])); r = T.open(sys.argv[3]); J = np.array(json.load(open(sys.argv[4])))
+T = Tables(sys.argv[1]); n = make(T, sys.argv[5] if len(sys.argv) > 5 else 'mlp'); n.load_state_dict(torch.load(sys.argv[2])); r = T.open(sys.argv[3]); J = np.array(json.load(open(sys.argv[4])))
 with torch.no_grad():
     b = batch(T, np.array(r)); v, _, j = n(b); lv, lp, w, la, _, _ = losses(n, b, 0.0)
 d = np.abs(v.numpy() - J[:, :2]); p = np.exp(-lp.numpy()); q = np.abs(p - J[:, 2:]) * w.numpy()

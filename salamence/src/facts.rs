@@ -87,7 +87,7 @@ pub fn key(m: &Mon) -> u64 {
     let mut h = mix(0x51A3, m.species as u64 | (m.item as u64) << 16 | (m.ability as u64) << 32 | (m.nmoves as u64) << 48);
     h = mix(h, m.moves[0] as u64 | (m.moves[1] as u64) << 16 | (m.moves[2] as u64) << 32 | (m.moves[3] as u64) << 48);
     h = mix(h, m.stats[1] as u64 | (m.stats[2] as u64) << 10 | (m.stats[3] as u64) << 20 | (m.stats[4] as u64) << 30 | (m.stats[5] as u64) << 40 | (m.maxhp as u64) << 50);
-    mix(h, m.types[0] as u64 | (m.types[1] as u64) << 8 | (m.added_type as u64) << 16)
+    mix(h, m.types[0] as u64 | (m.types[1] as u64) << 8 | (m.added_type as u64) << 16 | (m.can_mega.is_some() as u64) << 24 | (m.weight_hg as u64) << 32)
 }
 
 fn var_of(id: &str) -> Var {

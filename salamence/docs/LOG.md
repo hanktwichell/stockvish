@@ -39,3 +39,11 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 
 ## Stage 4: self-play rounds
 - r1 (20,000 games at 31.9 a second): 55.0% ± 4.7 over r0, 83.7% ± 3.9 over the human-like player, 52.7% ± 4.8 over Dragonite v1.5 at about equal time a turn (172 / 130 ms).
+- r2 (30,000 games): 48.7% ± 4.8 over r1, 81.7% ± 4.0 over the human-like player, 59.0% ± 4.5 over Dragonite v1.5 (136 / 131 ms).
+- r1 against Tyranitar v1.2 in the simulator (`panel/`), 120 ms: 45.0% ± 7.7 (80 games, the machine busy with self-play).
+
+## A bug found at round 3
+- The cache of what a set contributes was keyed without "may still mega evolve" and weight, so a team's other Pokémon kept a stale vector after a mega evolution, and weights above 397 kg were clipped in training but not in play. Win-chance logits were off by 0.073 on average and up to 1.3 against PyTorch; now 0.013 and 0.07 (what rounding to a 64th leaves). Rounds 1-3 were played with it.
+
+## Opponent types (person / engine that expects people / best play), first try
+- r1 at 60 ms against Dragonite v1.5: 53.0% ± 5.5 with the types, 54.5% ± 5.6 without. Nothing gained.

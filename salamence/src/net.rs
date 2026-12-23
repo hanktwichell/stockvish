@@ -1,6 +1,7 @@
 //! The network, run by hand. One vector per Pokémon (its static part cached per set), a trunk per point of view that
 //! gives the win chance, and a scorer over each slot's options that gives the policy over joint actions.
 use crate::enc::*;
+use crate::big::*;
 use crate::facts::Card;
 use std::collections::HashMap;
 
@@ -23,7 +24,7 @@ pub fn addmul(m: &Mat, x: &[f32], out: &mut [f32]) {
 #[inline(always)]
 fn addmul_body(w: &[f32], x: &[f32], out: &mut [f32], fma: bool) {
     let o = out.len();
-    let mut idx = [0u16; 1024];
+    let mut idx = [0u16; 2048];
     let mut n = 0;
     for (j, v) in x.iter().enumerate() { idx[n] = j as u16; n += (*v != 0.0) as usize; }
     let mut at = 0;
@@ -47,7 +48,7 @@ fn addmul_body(w: &[f32], x: &[f32], out: &mut [f32], fma: bool) {
 unsafe fn addmul512(w: &[f32], x: &[f32], out: &mut [f32]) {
     use std::arch::x86_64::*;
     let o = out.len();
-    let mut idx = [0u16; 1024];
+    let mut idx = [0u16; 2048];
     let mut n = 0;
     for (j, v) in x.iter().enumerate() { idx[n] = j as u16; n += (*v != 0.0) as usize; }
     let mut at = 0;
@@ -73,11 +74,10 @@ fn addmul_plain(w: &[f32], x: &[f32], out: &mut [f32]) { addmul_body(w, x, out, 
 #[inline]
 fn relu(x: &mut [f32]) { for v in x { if *v < 0.0 { *v = 0.0 } } }
 
-pub const H: usize = 96;
-pub const TW: usize = 6 * H + NF;
-const MAXT: usize = 256;
+const MAXT: usize = 1024;
 
 pub struct Net {
+    pub big: Option<Big>,
     species: Mat, item: Mat, ability: Mat,
     stat1: Mat, stat1b: Vec<f32>, stat2: Mat, stat2b: Vec<f32>, dynw: Mat,
     t1: Mat, t1b: Vec<f32>, t2: Mat, t2b: Vec<f32>, val: Mat, valb: Vec<f32>,
@@ -86,11 +86,14 @@ pub struct Net {
     mvec: Vec<f32>, mproj: Vec<f32>, mw: usize,
     pub t: usize, pub u: usize, pub p: usize, pub e: usize,
 }
-pub type V = [f32; H];
+/// What a set gives its Pokémon's vector.
+pub type V = Box<[f32]>;
 pub type Store = Cards<V>;
 
 /// The network's view of a position: vectors of the Pokémon and the trunk's output per point of view.
-pub struct Seen { pub snap: Snap, pub x: [[V; 4]; 2] }
+/// `x`: the vectors, one after another: side 0's four, side 1's four (the large network: each side's four, then its field).
+pub struct Seen { pub snap: Snap, pub x: Vec<f32>, pub d: usize, pub step: usize }
+impl Seen { #[inline] pub fn at(&self, s: usize, i: usize) -> &[f32] { let k = (s * self.step + i) * self.d; &self.x[k..k + self.d] } }
 
 fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> {
     let d = std::fs::read(path)?;
@@ -113,10 +116,26 @@ fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> 
 impl Net {
     pub fn load(path: &str) -> std::io::Result<Net> {
         let mut m = read(path)?;
+        let big = m.contains_key("qkv.0.weight");
         // PyTorch keeps linear weights as out × in; ours are in × out
+        let none = || Mat { i: 0, o: 0, w: vec![] };
         let mut lin = |n: &str| { let (s, v) = m.remove(&format!("{n}.weight")).unwrap_or_else(|| panic!("{n}.weight")); let (o, i) = (s[0], s[1]); let mut w = vec![0.0; o * i]; for a in 0..o { for b in 0..i { w[b * o + a] = v[a * i + b] } } Mat { i, o, w } };
-        let (stat1, stat2, dynw, t1, t2, val) = (lin("stat1"), lin("stat2"), lin("dyn"), lin("t1"), lin("t2"), lin("val"));
+        let (stat1, stat2, dynw) = (lin("stat1"), lin("stat2"), lin("dyn"));
+        let (t1, t2, val) = if big { (none(), none(), none()) } else { (lin("t1"), lin("t2"), lin("val")) };
         let (pu, pc, pt_own, pt_foe, po, pl, pe, ml, mp) = (lin("pu"), lin("pc"), lin("pt_own"), lin("pt_foe"), lin("po"), lin("pl"), lin("pe"), lin("move_lin"), lin("pm"));
+        let layers = if big { (0..).map_while(|l| Some((l, m.get(&format!("qkv.{l}.weight"))?.0[1]))).collect::<Vec<_>>() } else { vec![] };
+        let big = if big {
+            let mut lin = |n: &str| { let (s, v) = m.remove(&format!("{n}.weight")).unwrap_or_else(|| panic!("{n}.weight")); let (o, i) = (s[0], s[1]); let mut w = vec![0.0; o * i]; for a in 0..o { for b in 0..i { w[b * o + a] = v[a * i + b] } } Mat { i, o, w } };
+            let ls: Vec<[Mat; 4]> = layers.iter().map(|(l, _)| ["qkv", "out", "f1", "f2"].map(|n| lin(&format!("{n}.{l}")))).collect();
+            let (edge, fld, v1, val) = (lin("edge"), lin("fld"), lin("v1"), lin("val"));
+            let mut vec = |n: String| m.remove(&n).unwrap_or_else(|| panic!("{n}")).1;
+            let mut norm = |n: String| Norm { w: vec(format!("{n}.weight")), b: vec(format!("{n}.bias")) };
+            let ns: Vec<[Norm; 2]> = layers.iter().map(|(l, _)| ["n1", "n2"].map(|n| norm(format!("{n}.{l}")))).collect();
+            let nf = norm("nf".into());
+            let layers: Vec<Layer> = ls.into_iter().zip(ns).enumerate().map(|(l, (w, [n1, n2]))| { let mut k = ["qkv", "out", "f1", "f2"].iter(); let [qkv, out, f1, f2] = w.map(|x| Pack::new(&x, vec(format!("{}.{l}.bias", k.next().unwrap())))); Layer { n1, n2, qkv, out, f1, f2 } }).collect();
+            let hd = edge.o / layers.len();
+            Some(Big { d: fld.o, hd, layers, nf, rel: vec("rel".into()), edge, fld, fldb: vec("fld.bias".into()), v1: Pack::new(&v1, vec("v1.bias".into())), val: val.w })
+        } else { None };
         let mut vec = |n: &str| m.remove(n).unwrap_or_else(|| panic!("{n}"));
         let mut emb = |n: &str| { let (s, v) = vec(&format!("{n}.weight")); Mat { i: s[0], o: s[1], w: v } };
         let (species, item, ability, me) = (emb("species"), emb("item"), emb("ability"), emb("move"));
@@ -130,8 +149,9 @@ impl Net {
             mvec[i * mw..(i + 1) * mw].copy_from_slice(&v);
             addmul(&mp, &v, &mut mproj[i * mp.o..(i + 1) * mp.o]);
         }
-        let net = Net { t: t1.o, u: t2.o, p: po.o, e: pe.o, stat1b: b("stat1.bias"), stat2b: b("stat2.bias"), t1b: b("t1.bias"), t2b: b("t2.bias"), valb: b("val.bias"), pb: b("po.bias"), pd: b("pair"), species, item, ability, stat1, stat2, dynw, t1, t2, val, pu, pc, pt_own, pt_foe, po, pl, pe, mvec, mproj, mw };
-        assert!(net.dynw.o == H && net.t <= MAXT && net.t1.i == TW && net.dynw.i == ND && net.po.i == NO, "network of another shape");
+        let (t1b, t2b, valb) = if big.is_some() { Default::default() } else { (b("t1.bias"), b("t2.bias"), b("val.bias")) };
+        let net = Net { t: t1.o, u: t2.o, p: po.o, e: pe.o, stat1b: b("stat1.bias"), stat2b: b("stat2.bias"), t1b, t2b, valb, pb: b("po.bias"), pd: b("pair"), species, item, ability, stat1, stat2, dynw, t1, t2, val, pu, pc, pt_own, pt_foe, po, pl, pe, mvec, mproj, mw, big };
+        assert!(net.t <= MAXT && net.u <= MAXT && (net.big.is_some() || net.t1.i == 6 * net.dynw.o + NF) && net.dynw.i == ND && net.po.i == NO && net.e <= 16, "network of another shape");
         Ok(net)
     }
 
@@ -145,23 +165,34 @@ impl Net {
         x.extend(mv);
         let mut s = [0.0; NS]; static_feats(m, &mut s); x.extend(s);
         let mut h = self.stat1b.clone(); addmul(&self.stat1, &x, &mut h); relu(&mut h);
-        let mut o = [0.0; H]; o.copy_from_slice(&self.stat2b); addmul(&self.stat2, &h, &mut o); o
+        let mut o = self.stat2b.clone(); addmul(&self.stat2, &h, &mut o); o.into()
     }
 
     pub fn see(&self, b: &Battle, st: &mut Store) -> Seen {
         let snap = snap(b, st, |m| self.card(m));
-        let mut x = [[[0.0; H]; 4]; 2];
-        for s in 0..2 { for i in 0..4 { if snap.at[s][i] != EMPTY { let v = &mut x[s][i]; *v = st.list[snap.card[s][i] as usize].1; addmul(&self.dynw, &snap.dynf[s][i], v); relu(v); } } }
-        Seen { snap, x }
+        let d = self.dynw.o; let step = if self.big.is_some() { 5 } else { 4 };
+        let mut x = vec![0.0; 2 * step * d];
+        for s in 0..2 { for i in 0..4 { if snap.at[s][i] != EMPTY { let v = &mut x[(s * step + i) * d..(s * step + i + 1) * d]; v.copy_from_slice(&st.list[snap.card[s][i] as usize].1); addmul(&self.dynw, &snap.dynf[s][i], v); if self.big.is_none() { relu(v) } } } }
+        if let Some(g) = &self.big {
+            let mut on = [true; 10];
+            for s in 0..2 {
+                for i in 0..4 { on[s * 5 + i] = snap.at[s][i] != EMPTY }
+                let mut f = [0f32; NF]; field_feats(b, s, &mut f);
+                let v = &mut x[(s * 5 + 4) * d..(s * 5 + 5) * d]; v.copy_from_slice(&g.fldb); addmul(&g.fld, &f, v);
+            }
+            g.run(&mut x, &on, |s, i, j| snap.dynf[s][i][REL + j * 7..REL + j * 7 + 7].try_into().unwrap());
+        }
+        Seen { snap, x, d, step }
     }
     fn trunk(&self, b: &Battle, z: &Seen, me: usize, u: &mut [f32; MAXT]) {
-        let mut x = [0f32; TW];
+        let h = z.d;
+        let mut x = vec![0f32; 6 * h + NF];
         for (k, s) in [me, 1 - me].into_iter().enumerate() {
-            let o = k * 3 * H;
-            x[o..o + H].copy_from_slice(&z.x[s][0]); x[o + H..o + 2 * H].copy_from_slice(&z.x[s][1]);
-            for j in 0..H { x[o + 2 * H + j] = z.x[s][2][j] + z.x[s][3][j] }
+            let o = k * 3 * h;
+            x[o..o + h].copy_from_slice(z.at(s, 0)); x[o + h..o + 2 * h].copy_from_slice(z.at(s, 1));
+            for ((x, a), b) in x[o + 2 * h..o + 3 * h].iter_mut().zip(z.at(s, 2)).zip(z.at(s, 3)) { *x = a + b }
         }
-        let mut f = [0f32; NF]; field_feats(b, me, &mut f); x[6 * H..].copy_from_slice(&f);
+        let mut f = [0f32; NF]; field_feats(b, me, &mut f); x[6 * h..].copy_from_slice(&f);
         let mut h = [0f32; MAXT];
         h[..self.t].copy_from_slice(&self.t1b); addmul(&self.t1, &x, &mut h[..self.t]); relu(&mut h[..self.t]);
         u[..self.u].copy_from_slice(&self.t2b); addmul(&self.t2, &h[..self.t], &mut u[..self.u]); relu(&mut u[..self.u]);
@@ -173,30 +204,27 @@ impl Net {
         self.value_of(b, &z)
     }
     pub fn value_of(&self, b: &Battle, z: &Seen) -> f32 {
-        let mut u = [0f32; MAXT];
-        self.trunk(b, z, 0, &mut u);
-        let mut v = self.valb[0]; for j in 0..self.u { v += u[j] * self.val.w[j * self.val.o] }
-        1.0 / (1.0 + (-v).exp())
+        1.0 / (1.0 + (-self.logit(b, z, 0)).exp())
     }
     pub fn logit(&self, b: &Battle, z: &Seen, me: usize) -> f32 {
+        if let Some(g) = &self.big { let v = g.logit(&z.x); return if me == 0 { v } else { -v }; }
         let mut u = [0f32; MAXT]; self.trunk(b, z, me, &mut u);
         let mut v = self.valb[0]; for j in 0..self.u { v += u[j] * self.val.w[j * self.val.o] } v
     }
     /// Scores of the options of each of `side`'s slots, and their pair vectors.
     pub fn option_scores(&self, b: &Battle, z: &Seen, st: &Store, side: usize, opts: &[Vec<SlotChoice>; 2]) -> [Vec<(f32, [f32; 16])>; 2] {
-        let mut u = [0f32; MAXT];
-        self.trunk(b, z, side, &mut u);
-        let mut ctx = self.pb.clone(); addmul(&self.pc, &u[..self.u], &mut ctx);
+        let mut ctx = self.pb.clone();
+        if self.big.is_some() { addmul(&self.pc, z.at(side, 4), &mut ctx) } else { let mut u = [0f32; MAXT]; self.trunk(b, z, side, &mut u); addmul(&self.pc, &u[..self.u], &mut ctx) }
         let mut to: [Option<Vec<f32>>; 8] = Default::default();
         [0, 1].map(|slot| {
-            let mut base = ctx.clone(); addmul(&self.pu, &z.x[side][slot], &mut base);
+            let mut base = ctx.clone(); addmul(&self.pu, z.at(side, slot), &mut base);
             opts[slot].iter().map(|o| {
                 let mut f = [0f32; NO];
                 let (mv, tp) = option_feats(b, &z.snap, st, side, slot, o, &mut f);
                 let mut h = base.clone();
                 addmul(&self.po, &f, &mut h);
                 if f[0] > 0.0 { let q = &self.mproj[mv as usize * self.p..(mv as usize + 1) * self.p]; for j in 0..self.p { h[j] += q[j] } }
-                if tp < 8 { let t = to[tp as usize].get_or_insert_with(|| { let mut v = vec![0f32; self.p]; if tp < 4 { addmul(&self.pt_own, &z.x[side][tp as usize], &mut v) } else { addmul(&self.pt_foe, &z.x[1 - side][tp as usize - 4], &mut v) } v }); for j in 0..self.p { h[j] += t[j] } }
+                if tp < 8 { let t = to[tp as usize].get_or_insert_with(|| { let mut v = vec![0f32; self.p]; if tp < 4 { addmul(&self.pt_own, z.at(side, tp as usize), &mut v) } else { addmul(&self.pt_foe, z.at(1 - side, tp as usize - 4), &mut v) } v }); for j in 0..self.p { h[j] += t[j] } }
                 relu(&mut h);
                 let mut l = [0f32; 1]; addmul(&self.pl, &h, &mut l);
                 let mut e = [0f32; 16]; addmul(&self.pe, &h, &mut e[..self.e]);

@@ -168,3 +168,81 @@ def losses(net, b, lam, policy=True):
     full = torch.zeros(B * 2).index_put((b['side'],), ce).view(B, 2)
     w = torch.zeros(B * 2); w[b['side']] = 1
     return lv, full, w.view(B, 2), la, v, lp
+
+
+class Big(nn.Module):
+    """The large network: ten tokens (each side: four Pokémon and one for its field), attention with a bias from what each
+    can do to each, one pass for both points of view. Swapping the sides swaps the outputs exactly."""
+    def __init__(self, T, D=128, L=3, HD=4, FF=2, P=96, E=16, drop=0.0):
+        super().__init__()
+        self.T, self.D, self.L, self.HD = T, D, L, HD
+        self.species = nn.Embedding(T.species, 48); self.item = nn.Embedding(T.items, 24); self.ability = nn.Embedding(T.abilities, 24); self.move = nn.Embedding(T.moves + 1, 48)
+        for e in (self.species, self.item, self.ability, self.move):
+            nn.init.normal_(e.weight, std=0.1)
+        self.move_lin = nn.Linear(T.NM, 48)
+        self.stat1 = nn.Linear(48 + 24 + T.NI + 24 + 48 + T.NS, 192); self.stat2 = nn.Linear(192, D); self.dyn = nn.Linear(T.ND, D, bias=False); self.fld = nn.Linear(T.NF, D)
+        # a bias per head for: own side, other side, own field, other field, self
+        self.rel = nn.Parameter(torch.zeros(L, 7, HD)); self.edge = nn.Linear(7, L * HD, bias=False); nn.init.zeros_(self.edge.weight)
+        self.n1 = nn.ModuleList(nn.LayerNorm(D) for _ in range(L)); self.n2 = nn.ModuleList(nn.LayerNorm(D) for _ in range(L)); self.nf = nn.LayerNorm(D)
+        self.qkv = nn.ModuleList(nn.Linear(D, 3 * D) for _ in range(L)); self.out = nn.ModuleList(nn.Linear(D, D) for _ in range(L))
+        self.f1 = nn.ModuleList(nn.Linear(D, FF * D) for _ in range(L)); self.f2 = nn.ModuleList(nn.Linear(FF * D, D) for _ in range(L))
+        for l in range(L):
+            for m in (self.out[l], self.f2[l]):
+                nn.init.normal_(m.weight, std=0.02 / (2 * L) ** .5); nn.init.zeros_(m.bias)
+        self.v1 = nn.Linear(4 * D, 128); self.val = nn.Linear(128, 1, bias=False); self.aux = nn.Linear(D, 1)
+        self.pu = nn.Linear(D, P, bias=False); self.pc = nn.Linear(D, P, bias=False); self.pt_own = nn.Linear(D, P, bias=False); self.pt_foe = nn.Linear(D, P, bias=False)
+        self.pm = nn.Linear(48, P, bias=False); self.po = nn.Linear(T.NO, P); self.pl = nn.Linear(P, 1, bias=False); self.pe = nn.Linear(P, E, bias=False)
+        self.pair = nn.Parameter(torch.randn(E) * 0.1)
+        self.register_buffer('mf', torch.cat([torch.zeros(1, T.NM), T.move_feats])); self.register_buffer('itf', T.item_feats)
+        k = torch.zeros(10, 10, dtype=torch.long)   # tokens: side 0's four, its field, side 1's four, its field
+        for i in range(10):
+            for j in range(10):
+                f = 2 * (i % 5 == 4) + (j % 5 == 4); same = i // 5 == j // 5
+                k[i, j] = 6 if i == j else (0 if same else 1) if f == 0 else (2 if same else 3) if f == 1 else (4 if same else 5) if f == 2 else 3
+        self.register_buffer('kind', k)
+
+    def trunk(self, b):
+        mv = F.relu(self.move.weight + self.move_lin(self.mf))
+        mv = torch.cat([torch.zeros(1, mv.shape[1]), mv[1:]])
+        ids = b['ids']; B = len(ids); D, HD = self.D, self.HD
+        x = torch.cat([self.species(ids[..., 0]), self.item(ids[..., 1]), self.itf[ids[..., 1]], self.ability(ids[..., 2]), mv[ids[..., 3:]].sum(-2), b['stat']], -1)
+        x = self.stat2(F.relu(self.stat1(x))) + self.dyn(b['dyn'])
+        on = ids[..., 0] > 0
+        x = torch.cat([x, self.fld(b['field'])[:, :, None]], 2).reshape(B, 10, D)
+        on = torch.cat([on, torch.ones(B, 2, 1, dtype=torch.bool)], 2).reshape(B, 10)
+        e = self.edge(b['dyn'][..., REL:].reshape(B, 2, 4, 4, 7))                       # what i and j can do to each other
+        bias = self.rel[:, self.kind][None].expand(B, -1, -1, -1, -1).clone()            # B, L, 10, 10, HD
+        e = e.view(B, 2, 4, 4, self.L, HD).permute(0, 4, 1, 2, 3, 5)
+        bias[:, :, 0:4, 5:9] += e[:, :, 0]; bias[:, :, 5:9, 0:4] += e[:, :, 1]
+        bias = bias.permute(0, 1, 4, 2, 3).masked_fill(~on[:, None, None, None], -1e9)
+        for l in range(self.L):
+            q, k, v = self.qkv[l](self.n1[l](x)).view(B, 10, 3, HD, D // HD).permute(2, 0, 3, 1, 4)
+            a = torch.softmax(q @ k.transpose(-1, -2) * (D // HD) ** -.5 + bias[:, l], -1)
+            x = x + self.out[l]((a @ v).transpose(1, 2).reshape(B, 10, D))
+            x = x + self.f2[l](F.relu(self.f1[l](self.n2[l](x))))
+        x = self.nf(x) * on[..., None]
+        return x.view(B, 2, 5, D), mv, on
+
+    def forward(self, b, policy=True):
+        x, mv, on = self.trunk(b); B = len(x)
+        s = torch.cat([x[:, :, 4], x[:, :, :4].sum(2)], -1)
+        v = self.val(F.relu(self.v1(torch.cat([s, s.flip(1)], -1))))[..., 0]
+        v = (v - v.flip(1)) * .5
+        a = self.aux(x[:, :, :4])[..., 0]; aux = torch.cat([a, a.flip(1)], -1)
+        if not policy:
+            return v, aux, None
+        P = self.pc.out_features
+        ctx = (self.pc(x[:, :, 4:5]) + self.pu(x[:, :, :2])).reshape(-1, P)
+        m = x[:, :, :4]
+        tg = torch.cat([self.pt_own(m), self.pt_foe(m.flip(1)), torch.zeros(B, 2, 1, P)], 2).reshape(-1, P)
+        h = F.relu(self.po(b['of']) + ctx[b['osl']] + self.pm(mv)[b['om']] + tg[b['otk']])
+        l = self.pl(h)[:, 0]; e = self.pe(h)
+        return v, aux, l[b['p0']] + l[b['p1']] + (e[b['p0']] * self.pair * e[b['p1']]).sum(-1)
+
+    save = Net.save
+
+
+def make(T, spec):
+    """`mlp:H:TT` or `big:D:L:HD`."""
+    k, *n = spec.split(':'); n = [int(x) for x in n]
+    return Net(T, *(n or [96, 160])) if k == 'mlp' else Big(T, *(n or [128, 3, 4]))

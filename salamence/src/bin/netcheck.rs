@@ -19,6 +19,7 @@ fn main() {
             let z = net.see(&b, &mut st); let ch = [0, 1].map(|s| b.legal_choices(s, false));
             let p = [0, 1].map(|s| net.policy(&b, &z, &st, s, &ch[s]));
             let mix = [0, 1].map(|s| vec![(ch[s][p[s].iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap().0], 1.0f32)]);
+            if std::env::var("FRESH").is_ok() { let mut f = Store::new(); let (x, y) = (net.logit(&b, &z, 0), net.logit(&b, &net.see(&b, &mut f), 0)); if (x - y).abs() > 0.001 { println!("cached {x} fresh {y} turn {}", b.turn); } }
             let top = [0, 1].map(|s| p[s].iter().cloned().fold(0.0, f32::max));
             let t = rec::Target { mix: [Some(&mix[0]), Some(&mix[1])], single: [[None; 2]; 2], value: 0.5, outcome: 0.5, group: 0, turn: b.turn as u8, weight: 1.0, alive: [255; 8] };
             if rec::write(&b, &t, &mut w).unwrap() { out.push(serde_json::json!([net.logit(&b, &z, 0), net.logit(&b, &z, 1), top[0], top[1]])); bs.push(b); }
