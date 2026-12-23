@@ -1319,3 +1319,19 @@ See the log at the end of this file.
     90% of v1.3.1's, 96% of v1.3.2's, and **five bots make up 71% of v1.3.2's games against bots**. With the opponent itself
     accounted for (`tools/ladder_diff.py`), the versions order as before; the tool prints the current numbers, and
     `bots` or `others` as its last argument splits them.
+- Dec 23, **the parts of v1.3.3 on games between people**: 3,734 turns of 369 held-out Reg M-D Bo3 games (`rev_pos.jsonl`,
+  both players, the other's real reply), 1 s a move, `te=5`, `play:human` with v1.3's human model as judge. Points of
+  win chance a move over v1.3.2's networks and search:
+
+  | | gain |
+  |---|---|
+  | new human model (`human_policy_v133.json`) | +0.85 ±0.32 |
+  | and new value network (`vnet_v133.json`) | +0.79 ±0.36 |
+  | and the move race (`mr=4/0.5/1`) | **+1.39 ±0.37** |
+
+  The race adds +0.59 ±0.28. The value network adds nothing against people here (-0.06 ±0.27); on our ladder turns it
+  added +0.40 ±0.44 on top of the human model.
+- Dec 23, **closed sheets**, the same test on our unseen ladder turns with only what the engine knew then (2 s a move, 846
+  turns so far): new networks +0.7 ±0.7, with the race +1.2 ±0.7, over v1.3.2. Seeing the real sets would be worth another
+  +0.9 ±0.7. Eight guesses at their sets instead of four +0.2 ±0.5, two -0.2 ±0.6, the back two from their leads (`bk`)
+  -0.2 ±0.4: nothing shown.
