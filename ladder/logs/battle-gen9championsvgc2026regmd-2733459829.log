@@ -1,0 +1,173 @@
+|t:|1798052358
+|gametype|doubles
+|player|p1|Opponent|1|1627
+|player|p2|StockvishTyranitar|170|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798052366
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1798052368
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Raichu|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|97/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798052368
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|2
+|
+|t:|1798052370
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-status|p1b: Basculegion|par
+|move|p1a: Pelipper|Weather Ball|p2a: Raichu
+|-damage|p2a: Raichu|73/137
+|move|p1b: Basculegion|Muddy Water|p2b: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ninetales|87/150
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798052373
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798052375
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|cant|p1b: Basculegion|par
+|move|p2b: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Archaludon|69/100
+|-damage|p1b: Basculegion|0 fnt
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|41/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1a: Archaludon|Sitrus Berry|[eat]
+|-heal|p1a: Archaludon|66/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798052376
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|4
+|
+|t:|1798052378
+|move|p2b: Ninetales|Freeze-Dry|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|45/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798052378
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1798052380
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|25/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798052382
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Ceruledge
+|-damage|p2a: Ceruledge|18/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|55/150|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|11/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798052385
+|move|p2b: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Ceruledge|Bitter Blade|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|-heal|p2a: Ceruledge|56/150|[from] drain|[of] p1a: Archaludon
+|faint|p1a: Archaludon
+|
+|win|StockvishTyranitar

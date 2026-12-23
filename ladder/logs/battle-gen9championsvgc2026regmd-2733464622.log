@@ -1,0 +1,218 @@
+|t:|1798053014
+|gametype|doubles
+|player|p1|Opponent|266|1662
+|player|p2|Stockvishy|266|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798053022
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|turn|1
+|
+|t:|1798053025
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|move|p1a: Whimsicott|Moonblast|p2b: Indeedee
+|-damage|p2b: Indeedee|105/154
+|-unboost|p2b: Indeedee|spa|1
+|move|p1b: Gholdengo|Make It Rain|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|96/172
+|-damage|p2b: Indeedee|3/154
+|-unboost|p1b: Gholdengo|spa|2
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798053029
+|switch|p2b: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2b: Gardevoir|Good as Gold|Trace|[from] ability: Trace|[of] p1b: Gholdengo
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|67/100
+|-damage|p2a: Incineroar|67/172|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|110/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798053034
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Whimsicott|13/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Incineroar|104/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798053036
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798053040
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Gardevoir|Expanding Force|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Charizard|30/100
+|-damage|p1b: Gholdengo|54/100
+|move|p2a: Incineroar|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Charizard|Heat Wave|p2b: Gardevoir|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|32/172
+|-damage|p2b: Gardevoir|80/171
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798053041
+|switch|p1b: Regidrago|Regidrago, L50|67/100
+|turn|5
+|
+|t:|1798053045
+|switch|p2a: Indeedee|Indeedee-F, L50, F|3/154
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Regidrago|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798053048
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Gardevoir|[spread] 
+|-activate|p2a: Indeedee|move: Protect
+|-activate|p2b: Gardevoir|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Indeedee|[spread] 
+|-activate|p2a: Indeedee|move: Protect
+|-activate|p2b: Gardevoir|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798053052
+|switch|p2b: Incineroar|Incineroar, L50, M|32/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|move|p2a: Indeedee|Helping Hand|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Helping Hand|[of] p2a: Indeedee
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Indeedee|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2a: Indeedee
+|faint|p2b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798053054
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Gardevoir|Gardevoir-Mega, L50, F|80/171
+|turn|8
+|
+|t:|1798053057
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|58/100|[from] item: Life Orb
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798053060
+|move|p2a: Gardevoir|Expanding Force|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Earth Power|p2a: Gardevoir
+|-damage|p2a: Gardevoir|54/171
+|-damage|p1b: Regidrago|48/100|[from] item: Life Orb
+|
+|upkeep
+|turn|10
+|
+|t:|1798053064
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Gardevoir|Hyper Voice|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798053067
+|move|p2a: Gardevoir|Expanding Force|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

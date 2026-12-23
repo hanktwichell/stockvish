@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use tyranitar::{dex::dex, explain, meta::{self, *}, opt::{self, Budget}, pilot::*, rng::Rng, team::*};
+use tyranitar::{dex::{dex, to_id}, explain, meta::{self, *}, opt::{self, Budget}, pilot::*, rng::Rng, team::*};
 
 fn backtest(m: &Meta) {
     // every event with enough teams, predicted from the ones before it
@@ -93,9 +93,22 @@ fn show_meta(m: &Meta, o: &HashMap<String, String>) {
     v.sort_by(|a, b| (b.1 - old(b.0)).total_cmp(&(a.1 - old(a.0)))); let f = |x: &(&String, f64)| format!("{} {:+.1}", name(x.0), 100.0 * (x.1 - old(x.0)));
     println!("\n  rising:  {}\n  falling: {}", v.iter().take(8).map(f).collect::<Vec<_>>().join(", "), v.iter().rev().take(8).map(f).collect::<Vec<_>>().join(", "));
 }
+/// What differs between two files besides stat points and natures: `duel` compares nothing else
+fn unlike(x: &[Team], y: &[Team]) -> Vec<String> {
+    let mut out = vec![]; if x.len() != y.len() { out.push(format!("{} teams against {}", x.len(), y.len())); }
+    for (p, q) in x.iter().zip(y) {
+        if p.sets.len() != q.sets.len() { out.push(format!("{}: {} sets against {}", p.name, p.sets.len(), q.sets.len())); continue; }
+        for (a, b) in p.sets.iter().zip(&q.sets) {
+            if a.species != b.species { out.push(format!("{}: {} where the other has {}", p.name, a.name(), b.name())); continue; }
+            let moves = |s: &Set| { let mut m = s.moves.clone(); m.sort(); m };
+            for (what, differs) in [("item", a.item != b.item), ("ability", to_id(&a.ability) != to_id(&b.ability)), ("moves", moves(a) != moves(b))] { if differs { out.push(format!("{}: {}'s {what}", p.name, a.name())); } }
+        }
+    }
+    out
+}
 /// Two files of the same teams with different spreads, in paired games against a third file's teams
 fn duel(a: &[String], o: &HashMap<String, String>) {
-    let (x, y, f) = (read_teams(&a[1]), read_teams(&a[2]), read_teams(&a[3])); let b = Budget::seconds(1.0, num(o, "threads", 4)); let (mut s, mut v) = (0.0, vec![]);
+    let (x, y, f) = (read_teams(&a[1]), read_teams(&a[2]), read_teams(&a[3])); let odd = unlike(&x, &y); if !odd.is_empty() { eprintln!("duel compares stat points and natures only, so OLD and NEW must hold the same sets in the same order. These differ:\n  {}", odd.join("\n  ")); std::process::exit(1); } let b = Budget::seconds(1.0, num(o, "threads", 4)); let (mut s, mut v) = (0.0, vec![]);
     for (p, q) in x.iter().zip(&y) { let (base, d, se) = opt::duel(p, q, &f, num(o, "games", 4000), Budget { scout: num(o, "scout", 128), width: match o.get("pilot").map(|x| x.as_str()) { Some("full") => FULL, Some("best") => BEST, _ => WIDE }, ..b }, num(o, "seed", 1)); println!("{:.3} {:+.1}% ± {:.1}  {}", base, 100.0 * d, 100.0 * se, p.name); s += d; v.push(d); }
     let n = v.len() as f64; let m = s / n; println!("mean {:+.1}% ± {:.1}", 100.0 * m, 100.0 * (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0) / n).sqrt());
 }
@@ -111,7 +124,7 @@ const HELP: &str = "Tyranitar: stat point spreads for the current metagame
   tyranitar fill TEAMS [out=FILE]
       likely spreads for sets that show none (open team sheets)
   tyranitar duel OLD NEW OPPONENTS [games=4000]
-      two versions of the same teams in paired games
+      two versions of the same teams in paired games; only stat points and natures may differ
   tyranitar backtest
       how well past events predicted the next, by setting
 

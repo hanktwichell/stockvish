@@ -1,0 +1,205 @@
+|t:|1798053106
+|gametype|doubles
+|player|p1|Opponent|170|1901
+|player|p2|Stockvishy|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Baxcalibur, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798053114
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798053117
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Arcanine|12/172
+|move|p2b: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|7/100
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|75/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798053119
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Arcanine|Head Smash|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1b: Heatran|Heat Wave|p2b: Arcanine|[spread] p2a,p2b
+|-crit|p2a: Staraptor
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Staraptor|41/162
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|upkeep
+|
+|t:|1798053121
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798053124
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|9/162
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p1b: Heatran|81/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798053124
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798053126
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|56/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-end|p1b: Heatran|Substitute
+|
+|-heal|p1b: Heatran|62/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798053129
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|2
+|-damage|p2b: Gholdengo|131/164
+|
+|-heal|p2b: Gholdengo|141/164|[from] Grassy Terrain
+|-heal|p1b: Heatran|68/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798053131
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|44/100
+|
+|-heal|p2b: Gholdengo|151/164|[from] Grassy Terrain
+|-heal|p1b: Heatran|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798053133
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Heatran|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Gholdengo|1/164
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Gholdengo|11/164|[from] Grassy Terrain
+|-heal|p1b: Heatran|56/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798053133
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798053136
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|95/100
+|move|p1b: Heatran|Heat Wave|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|9/207
+|-status|p2a: Rillaboom|brn
+|cant|p1a: Golisopod|flinch
+|
+|-heal|p2b: Gholdengo|21/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|21/207 brn|[from] Grassy Terrain
+|-heal|p1b: Heatran|62/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|100/100|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|9/207 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798053138
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-end|p1b: Heatran|Substitute
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Gholdengo
+|
+|win|Opponent

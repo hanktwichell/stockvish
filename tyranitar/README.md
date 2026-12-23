@@ -15,7 +15,8 @@ tests it learns from other teams' tunings too, and gained half as much again on 
 
 **It also plays.** A separate player searches several turns ahead, predicts the opponent, and plans against several guesses at
 hidden sets at once. `ladder/` lets the Showdown harness run it like the first engine. With hidden teams it beat Dragonite
-v1.5 121-79 (95% range 54-67%). v1.3 adds what people do and plays about as well. [The player and its results](docs/PLAYER.md)
+v1.5 121-79 (95% range 54-67%). v1.3 adds what people do and plays about as well. v1.4 remembers
+earlier games with the same player: 326-74 against six returning teams, 267-133 without the memory. [The player and its results](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows
@@ -42,7 +43,7 @@ the whole tuned team meets the old one in new games; if it doesn't hold up, noth
 | `meta` | what to expect on teams now, and what is rising and falling (`asof=2026-12-05` for any day, `back=14`) |
 | `field out=FILE` | opponents drawn from the expected metagame, as pastes for any other tool |
 | `fill TEAMS` | likely spreads for open team sheets that show none |
-| `duel OLD NEW OPPONENTS` | two versions of the same teams in paired games |
+| `duel OLD NEW OPPONENTS` | two versions of the same teams in paired games; only stat points and natures may differ |
 | `backtest` | how well past events predicted the next one, by setting |
 
 ## When the metagame moves

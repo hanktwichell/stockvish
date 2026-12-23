@@ -210,26 +210,30 @@ fn meet(big: &Big, x: &crate::bring::Plan, y: &crate::bring::Plan, me: usize) ->
 /// opening position, then searched where both sides' mixes meet, until time is up. `foes` are the other side's team as it might be
 /// (once if it is known); `me`'s mix is for all of them, theirs for the first.
 pub fn preview<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32) {
-    use crate::bring::{pick, plans}; let t0 = Instant::now(); let mut r = Rng::new(seed); let pa = plans(team.len()); let n = pa.len();
+    preview_known(judge, team, foes, me, lean, &Default::default(), lim, seed)
+}
+/// The same against a player met before
+pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], past: &crate::picks::Past, lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32) {
+    use crate::bring::{pick, plans}; let t0 = Instant::now(); let mut r = Rng::new(seed); let pa = plans(team.len()); let n = pa.len(); let extra = past.worth(&pa);
     struct Foe { pb: Vec<crate::bring::Plan>, big: Vec<Vec<[(f32, [f32; 4]); 2]>>, fixed: Vec<f32>, val: Vec<f32>, sum: Vec<(f32, f32)>, held: Vec<f32> }
     // rows are `me`'s plans; the battle itself has the sides in their places
     let open = |foe: &[Mon], f: &Foe, x: usize, y: usize, dice: Dice| { let c = meet(&f.big, &pa[x], &f.pb[y], me);
         let (p, q) = (pick(team, &pa[x]), pick(foe, &f.pb[y])); let mut g = if me == 0 { Battle::new(&p, &q, dice) } else { Battle::new(&q, &p, dice) }; g.start(&mut Sends { judge, c: &c }); (g, c) };
     let my = |v: f32| if me == 0 { v } else { 1.0 - v };
-    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings(judge, team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let s = crate::picks::sheet(&f.fixed, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
+    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings(judge, team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let s = crate::picks::sheet(&f.fixed, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } past.recall(&mut f.held, &f.pb); } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
     // the other side brings what is expected of it with that share, and its best answer otherwise
-    let t = lean.iter().map(|x| x.1).sum::<f32>(); let solve = |fs: &[Foe], iters: usize| { let l: Vec<Vec<f32>> = fs.iter().map(|f| { let m = f.pb.len(); if t == 0.0 { return f.val.clone(); } f.val.chunks_exact(m).flat_map(|r| { let e: f32 = r.iter().zip(&f.held).map(|(x, y)| x * y).sum(); r.iter().map(move |x| (1.0 - t) * x + e) }).collect() }).collect();
+    let t = lean.iter().map(|x| x.1).sum::<f32>(); let solve = |fs: &[Foe], iters: usize| { let l: Vec<Vec<f32>> = fs.iter().map(|f| { let m = f.pb.len(); f.val.chunks_exact(m).zip(&extra).flat_map(|(r, a)| { let e: f32 = r.iter().zip(&f.held).map(|(x, y)| x * y).sum(); r.iter().map(move |x| (1.0 - t) * x + e + a) }).collect() }).collect();
         let (p, mut q, v) = nash_worlds(&l, n, iters); if t > 0.0 { for (q, f) in q.iter_mut().zip(fs) { for (q, h) in q.iter_mut().zip(&f.held) { *q = (1.0 - t) * *q + h; } } } (p, q, v) }; let (mut p, mut q, mut v) = solve(&fs, 300); let mut k = 0usize;
     let l = Limits { nodes: 24, root: 12, time: Duration::from_millis(100), ..lim };
     while t0.elapsed() < lim.time { let z = k % foes.len(); k += 1; let m = fs[z].pb.len(); let f = &fs[z];
         let near = |v: Vec<f32>, p: &[f32]| -> Vec<f32> { let top = v.iter().cloned().fold(f32::MIN, f32::max); let w: Vec<f32> = v.iter().map(|x| ((x - top) / 0.01).exp()).collect(); let t: f32 = w.iter().sum(); w.iter().zip(p).map(|(w, p)| 0.8 * p + 0.2 * w / t).collect() };
-        let px = near((0..n).map(|i| (0..m).map(|j| f.val[i * m + j] * q[z][j]).sum()).collect(), &p); let py = near((0..m).map(|j| -(0..n).map(|i| f.val[i * m + j] * p[i]).sum::<f32>()).collect(), &q[z]);
+        let px = near((0..n).map(|i| (0..m).map(|j| f.val[i * m + j] * q[z][j]).sum::<f32>() + extra[i]).collect(), &p); let py = near((0..m).map(|j| -(0..n).map(|i| f.val[i * m + j] * p[i]).sum::<f32>()).collect(), &q[z]);
         let (mut bk, mut bv) = (0, -1.0); for i in 0..n { for j in 0..m { let w = px[i] * py[j] / (1.0 + f.sum[i * m + j].1); if w > bv { bv = w; bk = i * m + j; } } }
         let (g, c) = open(&foes[z], f, bk / m, bk % m, Dice::Keyed(r.next())); let x = if g.over() { 0.5 } else { my(Search::new(judge, &c, l, r.next()).run(&g).value) }; let f = &mut fs[z]; let e = &mut f.sum[bk]; e.0 += x; e.1 += 1.0; f.val[bk] = (0.3 * f.fixed[bk] + e.0) / (0.3 + e.1);
         if k % 4 == 0 { (p, q, v) = solve(&fs, 60); }
     }
     if k > 0 { (p, q, v) = solve(&fs, 600); }
     let mix = |p: &[f32], ps: &[crate::bring::Plan]| -> Vec<_> { let top = p.iter().cloned().fold(0.0, f32::max); let l: Vec<_> = ps.iter().zip(p).filter(|x| *x.1 >= 0.1 * top).map(|(a, &w)| (*a, w)).collect(); let t: f32 = l.iter().map(|x| x.1).sum(); l.into_iter().map(|(a, w)| (a, w / t)).collect() };
-    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); (out, my(v.iter().sum::<f32>() / v.len() as f32))
+    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); (out, my((v.iter().sum::<f32>() / v.len() as f32).clamp(0.0, 1.0)))
 }
 fn chart6(a: &[Mon], b: &[Mon]) -> Vec<Vec<[(f32, [f32; 4]); 2]>> { a.iter().map(|x| b.iter().map(|y| pair(x, y)).collect()).collect() }
