@@ -4,7 +4,7 @@
 //!
 //! Each decision is made for several guesses at once (`dets N`, else $TYR_WORLDS, else 8): one mix of ours for all, their best
 //! answer in each. `ad` in the harness's spec sends `oppdid`, which the trust in the predictions needs.
-//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=LADDER/DRAGONITE/CAP: the chances that
+//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP: the chances that
 //! the opponent plays like either, before it has moved, and how far to count on a prediction at most; 0/0/0 for none.
 #[allow(dead_code)]
 mod convert;
@@ -67,7 +67,7 @@ impl Table {
     }
 }
 fn main() {
-    let mut mind = Mind::standard(); if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/CAP")).collect(); mind.start = [v[0], v[1], (1.0 - v[0] - v[1]).max(0.0)]; mind.cap = v[2]; if mind.cap == 0.0 { mind.readers.clear(); } }
+    let mut mind = Mind::standard(); if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP"); mind.start = [v[0], v[1], v[2], (1.0 - v[0] - v[1] - v[2]).max(0.0)]; mind.cap = v[3]; if mind.cap == 0.0 { mind.readers.clear(); } }
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8) };
     let mut out = std::io::stdout();

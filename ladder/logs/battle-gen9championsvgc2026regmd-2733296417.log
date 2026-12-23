@@ -1,0 +1,133 @@
+|t:|1798026469
+|gametype|doubles
+|player|p1|Stockvishy|266|1656
+|player|p2|Opponent|169|1569
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798026477
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798026481
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Dragapult|Draco Meteor|p2a: Incineroar
+|-damage|p2a: Incineroar|28/100
+|-unboost|p1b: Dragapult|spa|2
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|53/100|[from] item: Sitrus Berry
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798026486
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|34/100
+|move|p2b: Floette|Dazzling Gleam|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|91/187
+|-damage|p1b: Rillaboom|128/204
+|move|p2a: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Incineroar|32/100|[from] Recoil
+|
+|-heal|p1a: Sneasler|102/187|[from] Grassy Terrain
+|-heal|p2b: Floette|40/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|38/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026488
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1798026491
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-heal|p1a: Sneasler|113/187|[from] Grassy Terrain
+|-heal|p2b: Floette|45/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026491
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798026493
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|23/173
+|move|p1b: Floette|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Sneasler|124/187|[from] Grassy Terrain
+|-heal|p1b: Floette|33/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026493
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798026495
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|81/100
+|move|p2b: Basculegion|Last Respects|p2: Sneasler|[notarget]
+|-fail|p2b: Basculegion
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

@@ -2,8 +2,8 @@
 
 Tyranitar was built to tune spreads; the pilot that plays its tuning games looks one turn ahead. This is a separate player for real
 games at full thinking time. Versions: **v1.0** is the one-turn pilot, **v1.1** is 28d4b24f, the player of the
-open-team match, and **v1.2** is c44e8f9f, which added the ladder network, hidden sets and picks at preview. Dragonite's v1.4 and v1.5 used to
-be called v1.3.1 and v1.3.2.
+open-team match, **v1.2** is c44e8f9f, which added the ladder network, hidden sets and picks at preview, and **v1.3** adds what people do.
+Dragonite's v1.4 and v1.5 used to be called v1.3.1 and v1.3.2.
 
 The first match (`versus/results`), which v1.0 played, was lost with 33%.
 
@@ -11,6 +11,10 @@ The first match (`versus/results`), which v1.0 played, was lost with 33%.
 its ladder strength. In the open-team match program Dragonite's own networks reach its moves but not its team preview, which used
 the repository's small default evaluation unless two environment variables were set, and they weren't. Every open-team score against
 Dragonite below has this flaw, in Tyranitar's favour, by an amount not yet measured. The hidden-team matches in Showdown don't.
+
+**The fair match.** Versus then played v1.1 (28d4b24f) against Dragonite v1.5 with its own networks at preview too: open teams, 2 s a
+move, 2,250 games: **1,346-904, 59.8%** (95% range 57.6-62.0). Tyranitar had learned from 7,421 of Dragonite's decisions; Dragonite hasn't
+studied it back.
 
 ```rust
 let mind = Mind::standard();                                              // the networks, once
@@ -26,16 +30,17 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 - **Values** (`src/net.rs`, `data/value.net`). A small network trained on self-play. A larger one (`src/value.rs`, `tools/train.py`)
   judges held-out positions better (loss 0.375 against 0.388) and is four times slower: 52.0% ± 2.0 with the same number of positions,
   45.0% ± 2.4 with the same time, so it isn't used.
-- **Predictions** (`src/foresee.rs`). Two small networks give the chance of each action of the other side, from how it does against
+- **Predictions** (`src/foresee.rs`). Three small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
-  opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices.
-- **Who is it?** Before the first move the opponent is one of the ladder's regulars (0.4), Dragonite (0.4) or somebody else (0.2). Each action seen moves
-  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the two predictions,
+  opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
+  replays with open team sheets.
+- **Who is it?** Before the first move the opponent is one of the ladder's regulars (0.3), Dragonite (0.3), an ordinary player (0.25) or somebody else (0.15). Each action seen moves
+  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the three predictions,
   mixed by those chances, with a share of at most 0.95, less the chance of somebody else; otherwise it plays its best answer.
-- **What they'll bring** (`src/picks.rs`). At team preview two more networks give the chance of each of the other side's 90 ways to bring four,
+- **What they'll bring** (`src/picks.rs`). At team preview three more networks give the chance of each of the other side's 90 ways to bring four,
   from how the plan does in our own table of the matchup, what each Pokémon can do in it, and what players do with that species and
   item, alone and in pairs. `data/ladder.picks` learned from our opponents and `data/dragonite.picks` from our own bots, both in our ladder
-  games. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
+  games; `data/people.picks` learned from the replays. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
 - **Hidden sets** (`search_worlds`). `ladder/` gets guesses at the full sets from the harness, weighed as the first engine weighs them.
   The search runs in eight of them at once (six at preview). Ours is one mix for all of them, because we can't tell them apart; the
   opponent knows its sets, so it answers in each.
@@ -83,10 +88,11 @@ same code, 2 s a move.
 |---|---|---|
 | Dragonite v1.4, ladder settings, 2.4 s at preview; Tyranitar before the ladder network | 118-82, 59.0% | 52-66% |
 | Dragonite v1.5, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
-| the same, now predicting picks; 7.5 s at preview for Tyranitar | **121-79, 60.5%** | 54-67% |
+| the same, now predicting picks; 7.5 s at preview for Tyranitar (v1.2) | **121-79, 60.5%** | 54-67% |
+| the same pairings with v1.3 | 119-81, 59.5% | 53-66% |
 
-No decision needed a fallback in any (2,070, 4,017 and 1,966). The third match had the pairings of the second's first 200 games, of which
-the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. In the last two both guess sets from the same file of real teams, with our own 15 taken
+No decision needed a fallback in any (2,070, 4,017, 1,966 and 1,981). The third match had the pairings of the second's first 200 games, of which
+the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. v1.3 scored 1 point less than v1.2, ± 9.5. In all but the first both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
 ## Is it fit for the ladder?
@@ -101,7 +107,11 @@ Hidden teams in Showdown through `engine/harness`, 10 games at once on four core
 | 200 at 0.5 s | `random`, awkward teams | 1,402 | 0 |
 | 60 at 0.5 s, engine restarted 151 times in mid-game | `heuristic`, awkward teams | 458 | 0 |
 
-At 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
+v1.3 went through the same games and 290 more after the last merge: 5,360 decisions, no illegal move and no fallback. Ten times Showdown refused a move
+that a hidden Imprison had sealed; the harness then asks again. Its slowest move took 2.06 s, its slowest preview 7.9 s at `pv=7500`, and its
+largest process was 102 MB.
+
+For v1.2: at 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
 was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. It doesn't use the harness's
 memory of opponents (`mem=`). The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
 foresee a transformation.
@@ -118,7 +128,7 @@ On the newest 1,006 of our ladder games (6,497 decisions, none of them used to t
 | | surprise |
 |---|---|
 | guessing evenly | 2.986 |
-| Dragonite's `human` model (`human_policy_v131`) | 2.549 |
+| Dragonite's `human` model (`human_policy_v14`) | 2.549 |
 | **`ladder.net`** | **2.127** (first guess right 35% of the time) |
 
 Is it worth anything? `replies` takes ladder turns where the opponent's whole action was seen (1,622 of them), lets each player choose for
@@ -159,15 +169,44 @@ hindsight give the answer away, because a Pokémon that stayed home shows a defa
 | Dragonite v1.4's preview, 1 s | +0.9 | +0.1 to +1.7 |
 
 Always playing the likeliest plan does no better than drawing from the mix (+1.2 with the ladder at 76%), so it draws. For the ladder,
-`TYR_TRUST=0.8/0.1/0.95` starts from the expectation of one of the regulars.
+v1.2 used `TYR_TRUST=0.8/0.1/0.95`, which starts from the expectation of one of the regulars; for v1.3 see below.
 
 It knows teams, not team-building. On teams met at least ten times before (1,073 of the newest 1,216 games) the first guess is right 24% of
 the time; on teams never met (64 games), 5%, with a surprise of 4.01, hardly better than guessing evenly. The ranges above treat
 games as independent, though few opponents play most of them, so the real uncertainty is larger.
 
+## Predicting people
+
+v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
+team sheets, where moves, items, abilities and natures are shown and only stat points must be guessed. `people.picks` learned from 10,622 previews and
+`people.net` from 61,711 decisions, starting from `ladder.net`. On the newest fifth of the matches, which neither saw:
+
+| First guess right | what they bring, of 90 | what they do in a turn |
+|---|---|---|
+| `ladder` networks | 5.9% (surprise 4.22) | 27.5% (2.56) |
+| **`people` networks** | **10.1% (3.77)** | **30.2% (2.40)** |
+
+**Knowing people better is worth very little in play.** The replay tests above, with v1.3's settings against v1.2's over the same games, in points of win chance:
+
+| | v1.3 over v1.2 | 95% range |
+|---|---|---|
+| picks against people, 4,645 previews (other games than above) | +0.16 a game | +0.03 to +0.29 |
+| moves against people, 3,909 turns | -0.09 a turn | -0.29 to +0.11 |
+| picks against our ladder's regulars, 1,006 previews | -0.12 a game | -0.39 to +0.15 |
+| moves against our ladder's regulars, 2,433 turns | -0.08 a turn | -0.32 to +0.16 |
+
+With people the settings are those a game starts with (1.2: ladder 0.4, Dragonite 0.4; 1.3: 0.3, 0.3, people 0.25); against the regulars, the ones for the ladder (1.2: 0.8/0.1; 1.3:
+0.65/0.05/0.2). Counting on *some* sensible prediction gives nearly all of the gain, +1.4 points a preview over none; which one matters little. So v1.3
+should play about as well as v1.2.
+
+Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyranitar did (0.0 points apart, 95% -0.8 to +0.8).
+
+`TYR_TRUST` now has four values, `LADDER/DRAGONITE/PEOPLE/CAP`. For the ladder: `TYR_TRUST=0.65/0.05/0.2/0.95`.
+
 ## Limits
 
-- **It hasn't played on the ladder, or against ordinary players.** The ladder results above are replayed turns and previews, not games.
+- **It hardly plays ordinary players.** v1.2 is on the ladder, where nearly all opponents are bots. The results against people above are replayed
+  turns and previews, not games. On the ladder v1.2 won 73 of 110 (66%) while Dragonite v1.5 won 68 of 100 on the same account in the same two hours.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
 - It always Mega Evolves as soon as it can.

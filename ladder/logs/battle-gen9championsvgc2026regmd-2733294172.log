@@ -1,0 +1,127 @@
+|t:|1798025990
+|gametype|doubles
+|player|p1|Opponent|101|1621
+|player|p2|Stockvishy|266|1576
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798026017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798026046
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|112/155
+|cant|p2b: Sneasler|flinch
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|113/207
+|-damage|p2b: Sneasler|18/155
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p2b: Sneasler|27/155|[from] Grassy Terrain
+|-heal|p2a: Kingambit|125/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798026065
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit
+|-damage|p2a: Kingambit|5/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798026077
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798026089
+|move|p2a: Incineroar|Fake Out|p1a: Floette
+|-damage|p1a: Floette|85/100
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|cant|p1a: Floette|flinch
+|
+|-heal|p2b: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p1a: Floette|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798026089
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798026097
+|move|p1b: Sneasler|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|174/202
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Floette|Dazzling Gleam|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Incineroar|111/202
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|cant|p2a: Incineroar|flinch
+|
+|-heal|p1b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1a: Floette|98/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|123/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798026100
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|
+|win|Opponent

@@ -1375,3 +1375,30 @@ See the log at the end of this file.
   networks) +2.7±1.5 points on one guess at their sets, +2.5±1.5 on 16, **+2.8±1.5 on 16 with every other game played by
   v1.4's human model (`rh=`)**, +3.7±1.5 if it knew their sets. All five judges put each of them ahead. v1.6 takes `rc=6` with `rh=`:
   the differences among them are noise, and two models can't be fooled by the same mistake.
+- Dec 23, **the same on games between people**: 300 previews (open sheets) from held-out Reg M-D games. Over v1.5's preview: the race
+  +1.2±1.1 points, with `rh=` **+1.5±1.1**. The judges don't agree as they did on ladder previews: the three that play games out give
+  the `rh=` version +2.4 to +3.4, the two that solve turn 1 and play three turns on give it -0.3 to -0.5 (±1.7). Kept: better on the
+  ladder's previews by all five, and at worst even here.
+- Dec 23, **v1.6 against v1.5, the final match**: 600 games between the two at full ladder settings through the harness (closed
+  sheets, 2 s a move, 8 s at preview, both with their memory), ten pairings of teams, sides and teams swapped: **342-258, 57.0%
+  [53.0, 61.0], +49 Elo [+21, +78]**. No errors and no fallbacks. By meeting of the same pairing: 1-20 56%, 21-40 63.5%, 41-60 51.5%, so
+  this doesn't show `own` growing with time (both sides learn here, and these are two engines that change what they do; on the
+  ladder regulars repeat themselves). The match was planned at 400 games and set to 600 after its first four, before any other
+  look at the score. It was played before the Aurora Veil fix below.
+- Dec 23, **what Tyranitar shows us**. Versus: Dragonite v1.5 904-1,346 Tyranitar v1.1 with open sheets, 40.2% ± 2.2. v1.5's turn-1
+  value averaged 0.60 in games it won 40% of: against a player that predicts it, our reply model is wrong and our value hopeful.
+  Tyranitar's predictions read how well each reply does in its own search, not only what kind of action it is, and are
+  much sharper on our ladder's replies than v1.4's human model by its session's measure (2.13 against 2.55). That is the first
+  thing to try for v1.7 (`search::reply`, a network over the human model's chances and the search's first pass).
+- Dec 23, **a blind spot: Aurora Veil as Froslass Mega Evolves** (fixed in v1.6). `slot_useless` threw out Aurora Veil whenever it
+  wasn't snowing at the start of the turn, for us and for them. Mega Froslass brings the snow itself, so its teams' usual
+  turn 1 was neither played by us nor expected of others; it faced us on turn 1 in about 9% of ladder games. The same
+  filter dropped a Mega's attacks into a Ghost on the turn it evolves (Mega Salamence's Double-Edge, Aerilate) and Weather
+  Ball into a Ghost in any weather. Found by asking which real replies the search never considers (605 of 10,686; 395
+  are a second Protect in a row, still left out). On real ladder turns with an unevolved Froslass on the field, the new
+  filter against the old one, v1.6's settings, 1 s, `play:human`: **with our own Froslass +3.4 ±2.5 points (132 turns; turn 1
+  +4.3 ±2.9), against theirs +1.3 ±1.4 (320; turn 1 +1.8 ±1.5)**. Every version up to v1.5 has the blind spot. Test:
+  `moves_that_the_turn_makes_work`.
+- Dec 23, **v1.6 as proposed**: `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own`
+  (paths absolute, in `data/candidates/`). The final build played 16 more games in Showdown without an error or a fallback.
+
