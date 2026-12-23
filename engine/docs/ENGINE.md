@@ -1498,3 +1498,22 @@ See the log at the end of this file.
   later than its training games; surprise per decision, lower is better): the human model alone 2.33, v1.7's network 2.06, refitted on newer
   ladder games counted three times 2.05, with a learned vector per regular (those with 80 decisions or more) 2.015. A bigger network or other ways of
   comparing the actions do no better. A small, real gain; next: 5,000 newer open-sheet replays for the human model under it.
+- Dec 23, **the opponent model for v1.8** (`human_policy`; not adopted yet, the play test comes next). Four changes, each scored on games no model saw: the ladder
+  games of Dec 23 (306 games, 3,195 choices of the opponents'), people's replays of Dec 20-23 (711 games, 15,876 choices) and the older
+  held-out replays (370 games, 8,104). Surprise a choice, lower is better:
+
+  | model | ladder | newest replays | older replays |
+  |---|---|---|---|
+  | v1.7's (`human_policy_v16.json`) | 1.383 | 1.441 | 1.442 |
+  | the same network on newer replays and ladder games | 1.363 | 1.414 | 1.422 |
+  | and told who the opponent is | 1.336 | 1.412 | 1.421 |
+  | and a layer that compares the slot's options, smaller training steps | 1.307 | 1.384 | 1.402 |
+  | and 1.5 million choices of Reg M-A and M-B players, then a last round on M-D and the ladder | **1.302** | **1.351** | **1.370** |
+
+  - *Who the opponent is.* A learned vector for each of the 22 regulars with 60 games or more, one for the ladder's others, one for replays and one
+    for each older regulation. It moves the hidden layer and the linear part, so it costs nothing a move. Names in the model are the codes of
+    `games.json`; live, `who=FILE` turns a name into its code from a file that stays on the ladder machine (`oppWho` in the state). With
+    everyone taken for "ladder" an earlier version had 1.348 on regulars (1.326 knowing them, v1.7's 1.399) and 1.189 on the others (v1.7's
+    1.285, only 435 choices): most of the gain needs no name.
+  - *Comparing options* (`human::Pool`): each option's score sees the maximum and mean of all of the slot's options through a second layer. It costs
+    about half as much again as the scoring before, after the sums were kept in registers.

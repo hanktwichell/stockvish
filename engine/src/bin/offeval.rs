@@ -336,11 +336,11 @@ fn main() {
                 continue;
             }
             let mut closed = v.get("closed").cloned().unwrap_or(serde_json::Value::Null);
-            if let Some(n) = who.get(&g) {
-                closed["who"] = n.clone().into();
-            }
             if !closed.is_null() && closed["side"].as_u64() != Some(s as u64) {
                 continue;
+            }
+            if let Some(n) = who.get(&g) {
+                closed["who"] = n.clone().into();
             }
             pos.push((b, s, theirs, op.clone(), hb.clone(), closed, real));
             names.push(g.clone());
