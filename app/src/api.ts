@@ -222,8 +222,8 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   }
   if (method === 'POST' && p === '/api/quick-preview') {
     // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
-    // body.seen: your logged games against them (opp-history.ts), which count too. Null when those games can't play one of the teams.
-    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality], seen: body.seen }));
+    // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality], seen: body.seen, last: body.last }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
