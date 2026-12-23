@@ -55,6 +55,12 @@ assert.deepEqual([open.guesses, closed.guesses], [0, 16]);
 assert.deepEqual((await quickPreview(factory, mine, theirs, false))!.picks, open.picks, 'the same question, the same answer');
 const knows = (await quickPreview(factory, mine, theirs, false, undefined, { seen: [{ ...seen, won: true }] }))!;
 assert.deepEqual([[...knows.theirs[0].lead].sort(), [...knows.theirs[0].back].sort()], [['Rillaboom', 'Sneasler'], ['Gholdengo', 'Regidrago']], 'their last winning four is what it expects');
+// Last game's pick is judged beside the new ones, however bad it is.
+const poor = open.picks[5], asked = (await quickPreview(factory, mine, theirs, false, undefined, { last: { lead: [...poor.back].reverse(), back: poor.lead } }))!;
+assert.equal(asked.picks.length, 6);
+assert.ok(asked.last && asked.last.games >= 100 && asked.last.winChance <= asked.picks[0].winChance, `${JSON.stringify(asked.last)}`);
+assert.deepEqual([[...asked.last!.lead].sort(), [...asked.last!.back].sort()], [[...poor.back].sort(), [...poor.lead].sort()]);
+assert.equal((await quickPreview(factory, mine, theirs, false, undefined, { last: { lead: ['Pikachu', 'Garchomp'], back: ['Rillaboom', 'Gholdengo'] } }))!.last, undefined, "a pick this team can't make");
 // Hopeless members stay home: a level-50 team with two Pokémon that can't do anything brings the other four.
 const weak = mine.map((s, i) => (i > 3 ? { ...s, moves: ['Protect'], item: '', evs: { hp: 1, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } } : s));
 const w4 = (await quickPreview(factory, weak, theirs, false))!.picks[0];
