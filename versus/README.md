@@ -2,7 +2,7 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.3.2 against Tyranitar before v0.1](#dragonite-v132-against-tyranitar-before-v01), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
+- [Dragonite v1.3.2 against Tyranitar v1.0](#dragonite-v132-against-tyranitar-v10), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.3.2 against v1.3.1](#dragonite-v132-against-v131), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
 - [Dragonite against Tyranitar](#dragonite-against-tyranitar), open teams in one simulator (`src/`, `results/`, `site/`)
 
@@ -13,9 +13,9 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
-## Dragonite v1.3.2 against Tyranitar before v0.1
+## Dragonite v1.3.2 against Tyranitar v1.0
 
-Tyranitar's searching player (`28d4b24f`, `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
+Tyranitar v1.0 (`28d4b24f`, the first with a search; `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
 every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
 
 - This Tyranitar can't guess hidden sets, so this can't be played as on the ladder. v1.3.2's set guesses and memory have
