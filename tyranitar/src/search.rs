@@ -9,8 +9,9 @@ use crate::pilot::*;
 use crate::rng::Rng;
 use std::time::{Duration, Instant};
 
-pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; }
-impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } }
+/// `quick` is what the predictions of the other side see of a position. They were trained on one network's values and keep to it when `value` is another's
+pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.value(b, c) } }
+impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { (**self).quick(b, c) } }
 /// The fitted linear evaluation
 pub struct Linear;
 impl Judge for Linear { fn value(&self, b: &Battle, c: &Chart) -> f32 { eval(b, c, &WEIGHTS) } }
@@ -230,7 +231,7 @@ pub fn replace_worlds<J: Judge>(judge: &J, worlds: &[(Battle, Chart, [bool; 4])]
 /// Chances of `me`'s team by its plan (rows) and the other's, one look each with both pairs of leads out and no dice
 pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
     use crate::bring::{pick, plans}; let (pa, pb, big) = (plans(team.len()), plans(foe.len()), chart6(team, foe)); let mut v = Vec::with_capacity(pa.len() * pb.len());
-    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.value(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
+    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.quick(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
 }
 type Big = Vec<Vec<[(f32, [f32; 4]); 2]>>;
 fn meet(big: &Big, x: &crate::bring::Plan, y: &crate::bring::Plan, me: usize) -> Chart { let mut c = Chart::default(); for i in 0..4 { for j in 0..4 { let [u, v] = big[x[i] as usize][y[j] as usize]; (c.best[me][i][j], c.more[me][i][j]) = u; (c.best[1 - me][j][i], c.more[1 - me][j][i]) = v; } } c }
