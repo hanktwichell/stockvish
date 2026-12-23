@@ -1375,3 +1375,7 @@ See the log at the end of this file.
   networks) +2.7±1.5 points on one guess at their sets, +2.5±1.5 on 16, **+2.8±1.5 on 16 with every other game played by
   v1.4's human model (`rh=`)**, +3.7±1.5 if it knew their sets. All five judges put each of them ahead. v1.6 takes `rc=6` with `rh=`:
   the differences among them are noise, and two models can't be fooled by the same mistake.
+- Dec 23, **the same on games between people**: 300 previews (open sheets) from held-out Reg M-D games. Over v1.5's preview: the race
+  +1.2±1.1 points, with `rh=` **+1.5±1.1**. The judges don't agree as they did on ladder previews: the three that play games out give
+  the `rh=` version +2.4 to +3.4, the two that solve turn 1 and play three turns on give it -0.3 to -0.5 (±1.7). Kept: better on the
+  ladder's previews by all five, and at worst even here.
