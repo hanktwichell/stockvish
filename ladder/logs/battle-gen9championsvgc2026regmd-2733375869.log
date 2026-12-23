@@ -1,0 +1,169 @@
+|t:|1798040392
+|gametype|doubles
+|player|p1|Opponent|266|1154
+|player|p2|StockvishTyranitar|170|1221
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798040401
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798040403
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|90/100
+|move|p1a: Regieleki|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|78/207
+|-damage|p1a: Regieleki|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|90/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798040404
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1798040406
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Heatran|Earth Power|p2b: Staraptor
+|-immune|p2b: Staraptor
+|
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798040408
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|1/100
+|-damage|p2a: Staraptor|130/189|[from] Recoil
+|move|p1a: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-damage|p2a: Staraptor|40/189
+|
+|-heal|p1b: Sneasler|6/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798040410
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Rillaboom
+|-damage|p1b: Rillaboom|78/100
+|move|p1a: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|64/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|101/150|[from] item: Sitrus Berry
+|
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|110/150|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798040413
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Raichu|Fake Out|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-heal|p1b: Rillaboom|90/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798040416
+|switch|p2b: Staraptor|Staraptor, L50, M|40/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1798040418
+|switch|p1a: Sneasler|Sneasler, L50, M|6/100
+|move|p2a: Raichu|Focus Blast|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|57/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|move|p1b: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798040418
+|switch|p2b: Kingambit|Kingambit, L50, F|90/207
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|7
+|
+|t:|1798040420
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|28/100
+|-status|p1a: Heatran|par
+|move|p1b: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|16/137
+|-damage|p1b: Rillaboom|37/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|turn|8
+|
+|t:|1798040423
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|StockvishTyranitar

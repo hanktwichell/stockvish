@@ -1,0 +1,140 @@
+|t:|1798040424
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1241
+|player|p2|Opponent|265|1138
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|teampreview|4
+|
+|t:|1798040432
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798040435
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Raichu|Focus Blast|p2a: Kangaskhan
+|-supereffective|p2a: Kangaskhan|1
+|-damage|p2a: Kangaskhan|21/100
+|move|p2a: Kangaskhan|Hammer Arm|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Kangaskhan|spe|1
+|faint|p1b: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798040437
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1798040440
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kangaskhan|Double-Edge|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Farigiraf|Psychic Noise|p1b: Ninetales
+|-damage|p1b: Ninetales|96/150
+|-start|p1b: Ninetales|move: Heal Block
+|move|p1b: Ninetales|Blizzard|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|0 fnt
+|-damage|p2b: Farigiraf|59/100
+|faint|p2a: Kangaskhan
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798040440
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798040443
+|move|p2b: Farigiraf|Helping Hand|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p2a: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-end|p1b: Ninetales|move: Heal Block
+|upkeep
+|
+|t:|1798040443
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1798040445
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p1b: Ninetales|21/150
+|move|p2b: Farigiraf|Psychic Noise|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Sylveon|72/100
+|-damage|p2b: Farigiraf|22/100
+|-status|p2b: Farigiraf|frz
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|47/100 frz|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798040448
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|115/160
+|-curestatus|p2b: Farigiraf|frz|[msg]
+|move|p2b: Farigiraf|Psychic Noise|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798040450
+|move|p2a: Sylveon|Quick Attack|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent
