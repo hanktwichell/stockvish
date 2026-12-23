@@ -1434,3 +1434,7 @@ See the log at the end of this file.
     be led.
   - `data/candidates/reply_v17.json` is the same network fitted on the ladder's test half too (people's test games still
     kept out: 2.422).
+- Dec 23, **a guess the dex doesn't know** (fixed in v1.7; found by Tyranitar's session, once in 2,445 decisions against people's
+  teams). `data/teams_md.json` lists two Berries and an ability the regulation doesn't have; a guess at a hidden set that drew one
+  made the engine refuse the position ("unknown item"), and the harness's fallback player moved. An unknown item or ability of
+  theirs now counts as not known; in our own sets it is still an error. Test: `unknown_guesses_are_not_known`.
