@@ -21,6 +21,25 @@ export interface TunedSets {
   /** `base`: the most common set (its item, then its moves), which the others are measured against. */
   pokemon: Record<string, { base: string; sets: TunedSet[] }>;
 }
+/**
+ * Stat points that win more games than a set's usual ones (src/data/spreads/<format>.json, from scripts/tune-spreads.ts),
+ * by Pokémon and setKey. Lists show natures but no points, so the usual ones are a guess, and some guesses are poor.
+ */
+export interface TunedSpread {
+  /** What it was measured against, and what to run: "Adamant:32/32/0/0/2/0". */
+  usual: string;
+  best: string;
+  /** What that wins over the usual points, over all games the Pokémon is brought to, and its standard error. */
+  gain: number;
+  error: number;
+}
+export interface TunedSpreads {
+  games: number;
+  /** Sets measured; only those with something better are listed. */
+  measured: number;
+  pokemon: Record<string, Record<string, TunedSpread>>;
+}
+
 const id = (x: string) => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 /** The same for the same item and moves. */
 export const setKey = (item: string, moves: string[]): string => `${id(item)}: ${moves.map(id).sort().join(' ')}`;

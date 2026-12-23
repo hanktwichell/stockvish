@@ -63,6 +63,8 @@ export interface KnownInfo {
 
 /** One version of a Pokémon's set, against its most common one: see SetFactory.tunedSets. */
 export interface TunedVersion { set: PokemonSet; gain: number; error: number; value: number }
+/** A set with better stat points, and what they win over its usual ones (win rate in games it's brought to). */
+export interface BetterPoints { set: PokemonSet; gain: number; error: number }
 
 /** How much a set counts for each move, item, ability or nature it lacks that was seen. */
 const UNSEEN = 0.02;
@@ -421,6 +423,17 @@ export class SetFactory {
     }
     this.tunedCache.set(species, out.sort((a, b) => b.value - a.value));
     return out;
+  }
+
+  /**
+   * The set with the stat points that won the most for it, if any beat the usual ones, and by how much. `species`: the Mega,
+   * for one holding its stone. `fits`: they were measured against the points it has now. Only for teams the app builds or
+   * tests: what other people run stays the usual points.
+   */
+  betterPoints(species: string, set: PokemonSet): (BetterPoints & { fits: boolean }) | undefined {
+    const x = this.usage?.spreads?.[toID(species)]?.[setKey(set.item, set.moves)], now = `${set.nature}:${STATS.map(s => set.evs?.[s] || 0).join('/')}`;
+    if (!x || x.best === now) return undefined;
+    return { set: { ...set, ...parseSpread(x.best, this.champions) }, gain: x.gain, error: x.error, fits: x.usual === now };
   }
 
   /** How usual its moves are: the average log of the share of its players who run each (0 if they all do). */

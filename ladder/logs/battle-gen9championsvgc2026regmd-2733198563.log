@@ -1,0 +1,170 @@
+|t:|1798002827
+|gametype|doubles
+|player|p1|Opponent|169|1635
+|player|p2|Stockvishy|266|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798002835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798002837
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|135/150
+|-status|p2a: Ninetales|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|11/189
+|-unboost|p1b: Regidrago|spa|2
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|117/150 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798002839
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Staraptor|Brave Bird|p1a: Farigiraf
+|-damage|p1a: Farigiraf|43/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|67/100|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|45/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|51/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|99/150 psn|[from] psn
+|upkeep
+|
+|t:|1798002842
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1798002844
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|52/100
+|-damage|p1b: Primarina|36/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|29/150 psn
+|-damage|p2b: Ceruledge|40/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|77/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|42/100|[from] item: Leftovers
+|-damage|p2a: Ninetales|11/150 psn|[from] psn
+|upkeep
+|
+|t:|1798002844
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798002847
+|switch|p1a: Farigiraf|Farigiraf, L50, F|67/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Farigiraf|40/100
+|-damage|p1b: Primarina|25/100
+|-status|p1a: Farigiraf|frz
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|31/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798002847
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|5
+|
+|t:|1798002849
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Glimmora|Power Gem|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|cant|p1a: Farigiraf|frz
+|
+|-weather|none
+|-heal|p1b: Primarina|37/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798002851
+|-curestatus|p1a: Farigiraf|frz|[msg]
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798002852
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798002854
+|move|p1b: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Sludge Bomb|p1b: Regidrago
+|-damage|p1b: Regidrago|41/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent
