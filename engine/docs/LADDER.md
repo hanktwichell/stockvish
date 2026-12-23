@@ -7,6 +7,10 @@ the opponents met would give that many wins. ± is two standard deviations: two 
 larger than either. **Wins over expectation** says whether a row beat the ratings it was playing with; once the
 account's rating settles it goes to zero for any version, so it can't show which version is stronger.
 
+**Who the opponents are:** almost all other bots. Showdown pairs a registered bot with other bots and with players who
+opted in to meeting them; of 1,300 recent games the integrator counted 1,245 (96%) against 24 bot accounts. So this
+table says how a version does against that field, not against people.
+
 Between versions, performance ratings mislead when the opponents' averages differ: on our games a rating gap is worth
 about a third of what Elo assumes. `tools/ladder_diff.py` compares two versions with opponents and teams accounted for.
 

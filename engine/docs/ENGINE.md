@@ -1309,3 +1309,9 @@ See the log at the end of this file.
   the search's best six against the same replies and dice, a few turns played like people and then the evaluation. On top
   of the new networks +0.1 to +0.3 ±0.55 at 0.6 s: not shown yet; being tested at 2 s. Its say grows with its games
   (`RACE_DOUBT`): with closed sheets the search's first pass (every pair twice, about 27,000 turns) can leave it few.
+- Dec 23, **our ladder field is bots.** The integrator's count: of our last 1,300 games, 1,245 (96%) were against 24 accounts
+  with Showdown's bot rank and 55 against 19 ordinary ones (62% and 67% won), as Showdown pairs a registered bot with
+  other bots and players who opted in. (The logs in the repo hide names, so this session couldn't check it.) So a ladder
+  result, a judge calibrated on it and a "human" model trained on it speak about that field. From here on every change
+  is measured twice: on our unseen ladder turns, and on people's games (`rev_pos.jsonl`: 370 held-out Reg M-D Bo3
+  replays, both players' turns, the other player's real reply). The goal, Champion rank, is against people.
