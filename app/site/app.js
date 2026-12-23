@@ -455,10 +455,10 @@ function historyForPreview() {
   const seen = games.map(g => ({ lead: onTeam(g.theirLead), brought: onTeam(g.theirBrought), won: g.result === 'L', sameSet: Math.abs(Date.now() - g.at) < 3 * 3600e3 }));
   // What the last game of the set says (measured: docs/BENCHMARKS.md, "What earlier games say").
   const last = games.map((g, i) => ({ g, now: seen[i].sameSet })).filter(x => x.now && x.g.result).sort((a, b) => a.g.at - b.g.at).pop()?.g;
-  const habit = !last ? '' : last.result === 'L' ? ' They won the last one: people then keep the same lead nearly half the time.' : ' They lost the last one: people then keep the same lead only one time in five.';
+  const habit = !last ? '' : last.result === 'L' ? ' They won the last one: people then bring and lead exactly the same about two times in five.' : ' They lost the last one: people then change something four times in five.';
   return {
     lead, seen,
-    html: `<p class="notice small">From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b> in ${usual.n} of ${games.length}.` : ''}${t.brought.length ? ` Usually brought: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}${habit}</p>`,
+    html: `<p class="notice small">From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b>${games.length > 1 ? ` in ${usual.n} of ${games.length}` : ''}.` : ''}${t.brought.length ? ` ${games.length > 1 ? 'Usually brought' : 'Brought'}: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}${habit}</p>`,
   };
 }
 const actives = mons => [0, 1].map(slot => mons.find(m => m.slot === slot && !m.fainted)?.species).filter(Boolean);
