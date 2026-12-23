@@ -1,0 +1,191 @@
+|t:|1798056348
+|gametype|doubles
+|player|p1|Opponent|101|1622
+|player|p2|Stockvishy|266|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798056375
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798056388
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Basculegion|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Basculegion|76/100|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798056391
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798056404
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|60/100
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1b: Regidrago|66/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798056416
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|42/100
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|80/202
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|108/207
+|-damage|p2b: Milotic|29/202
+|-damage|p1b: Regidrago|33/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1a: Charizard
+|-status|p1a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Regidrago|39/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|120/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|41/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|53/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798056429
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|14/100
+|cant|p1a: Charizard|slp
+|move|p1b: Regidrago|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Rillaboom
+|-damage|p1b: Regidrago|4/100|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Charizard|76/100 slp
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|65/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|77/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798056441
+|switch|p1b: Basculegion|Basculegion, L50, M|76/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|5
+|
+|t:|1798056452
+|cant|p1a: Charizard|slp
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|44/100 slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2b: Milotic|89/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|101/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798056452
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100 slp
+|turn|6
+|
+|t:|1798056463
+|cant|p1b: Whimsicott|slp
+|-curestatus|p1a: Charizard|slp|[msg]
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|91/100 slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|97/100 slp|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|164/164|[from] Grassy Terrain
+|-heal|p2b: Milotic|113/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|125/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798056472
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|cant|p1b: Whimsicott|slp
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798056476
+|-curestatus|p1b: Whimsicott|slp|[msg]
+|move|p1b: Whimsicott|Encore|p2a: Gholdengo
+|-immune|p2a: Gholdengo|[from] ability: Good as Gold
+|move|p1a: Charizard|Heat Wave|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent
