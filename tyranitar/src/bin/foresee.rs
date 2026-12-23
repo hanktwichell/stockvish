@@ -8,7 +8,7 @@ fn main() {
     let recs: Vec<&[u8]> = raw.chunks_exact(4 + 2 * SIZE + 14).collect(); let part = recs.len().div_ceil(threads);
     let out: Vec<(Vec<u8>, usize)> = std::thread::scope(|s| recs.chunks(part).map(|l| { let net = &net; s.spawn(move || { let mut out = vec![]; let mut miss = 0; for z in l {
         let mk = |x: &[u8]| -> Battle { unsafe { std::mem::transmute::<[u8; SIZE], Battle>(x.try_into().unwrap()) } }; let (zero, b) = (mk(&z[4..4 + SIZE]), mk(&z[4 + SIZE..4 + 2 * SIZE])); let e = &z[4 + 2 * SIZE..]; let s = e[0] as usize; let did: Joint = [got(&e[1..]), got(&e[4..])];
-        let c = chart(&zero.sides[0].mons[..zero.sides[0].n as usize], &zero.sides[1].mons[..zero.sides[1].n as usize]); let v = view(&**net, &c, &b, s); let f = features(&b, &v, s);
+        let c = chart(&zero.sides[0].mons[..zero.sides[0].n as usize], &zero.sides[1].mons[..zero.sides[1].n as usize]); let v = view(&**net, &c, &b, s); let f = features(&b, &c, &v, s);
         // what they did, by action; a target that makes no difference may be named differently
         let same = |x: &Joint| (0..2).all(|i| match (x[i], did[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: q, target: t, .. }) => slot == q && (target == t || { let m = b.mv(s * 2 + i, slot); m.target != tyranitar::dex::Target::Normal }), (x, y) => x == y });
         let k = v.js[s].iter().position(|x| alike(&x.0, &did)).or_else(|| v.js[s].iter().position(|x| same(&x.0))); if k.is_none() { miss += 1; if miss < 6 { eprintln!("not listed: {:?} {:?}", did, [0, 1].map(|i| b.up(2 * s + i).then(|| (b.m(2 * s + i).moves.map(|m| tyranitar::dex::dex().moves[m as usize].id.clone()), b.usable(2 * s + i))))); } }

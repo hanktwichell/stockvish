@@ -4,7 +4,9 @@
 //!
 //! Each decision is made for several guesses at once (`dets N`, else $TYR_WORLDS, else 8): one mix of ours for all, their best
 //! answer in each. `ad` in the harness's spec sends `oppdid`, which the trust in the predictions needs.
-//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=START/CAP, 0/0 for no predictions.
+//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=PEOPLE/DRAGONITE/CAP: the chances that
+//! the opponent plays like either, before it has moved, and how far to count on a prediction at most; 0/0/0 for none.
+#[allow(dead_code)]
 mod convert;
 use serde_json::Value;
 use std::collections::HashMap;
@@ -51,11 +53,11 @@ impl Table {
         }
         let slots = [0, 1].map(|k| b.slot_options(me, k, false));
         let choice = |j: &Joint| -> Option<Choice> { let c = Choice { slots: [convert::action(me, 0, j[0], &slots[0])?, convert::action(me, 1, j[1], &slots[1])?] }; open.contains(&c).then_some(c) };
-        let ok = |j: &Joint| choice(j).is_some(); let f = g.p.choose_worlds(&worlds, Some(&ok)); let trust = g.p.trust.last().copied().unwrap_or(0.0); g.last = worlds.iter().map(|w| w.0).collect();
+        let ok = |j: &Joint| choice(j).is_some(); let f = g.p.choose_worlds(&worlds, Some(&ok)); let trust = g.p.trust.last().copied().unwrap_or(0.0); let who = g.p.watch.odds[0]; g.last = worlds.iter().map(|w| w.0).collect();
         let mix: Vec<(Choice, f32)> = f.mix[me].iter().filter_map(|(j, p)| choice(j).map(|c| (c, *p))).collect();
         if mix.is_empty() { return Ok(format!("info odd nothing allowed among {:?}\nbestmove {}", f.mix[me].iter().map(|x| x.0).collect::<Vec<_>>(), text(&open[0]))); }
         let z: f32 = mix.iter().map(|x| x.1).sum(); let mix: Vec<(Choice, f32)> = mix.into_iter().map(|(c, p)| (c, p / z)).collect(); let c = self.take(&mix); let mut pol = mix.clone(); pol.sort_by(|x, y| y.1.total_cmp(&x.1));
-        Ok(format!("info sims {} nodes {} worlds {} depth {:.1} value {:.3} trust {trust:.2}\nbestmove {}\npolicy [{}]", f.sims, f.nodes, worlds.len(), f.mean_depth, if me == 0 { f.value } else { 1.0 - f.value }, text(&c), pol.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", text(c))).collect::<Vec<_>>().join(",")))
+        Ok(format!("info sims {} nodes {} worlds {} depth {:.1} value {:.3} trust {trust:.2} people {:.2}\nbestmove {}\npolicy [{}]", f.sims, f.nodes, worlds.len(), f.mean_depth, if me == 0 { f.value } else { 1.0 - f.value }, who, text(&c), pol.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", text(c))).collect::<Vec<_>>().join(",")))
     }
     /// What the other side's two Pokémon were seen doing on the turn last decided
     fn did(&mut self, game: &str, seen: &[&str]) -> String {
@@ -65,7 +67,7 @@ impl Table {
     }
 }
 fn main() {
-    let mut mind = Mind::standard(); if let Some((a, b)) = std::env::var("TYR_TRUST").ok().as_deref().and_then(|x| x.split_once('/')) { mind.start = a.parse().unwrap(); mind.cap = b.parse().unwrap(); if mind.cap == 0.0 { mind.reader = None; } }
+    let mut mind = Mind::standard(); if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=PEOPLE/DRAGONITE/CAP")).collect(); mind.start = [v[0], v[1], (1.0 - v[0] - v[1]).max(0.0)]; mind.cap = v[2]; if mind.cap == 0.0 { mind.readers.clear(); } }
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8) };
     let mut out = std::io::stdout();

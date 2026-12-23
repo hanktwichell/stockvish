@@ -13,6 +13,10 @@ path = "src/main.rs"
 name = "decisions"
 path = "src/decisions.rs"
 
+[[bin]]
+name = "replies"
+path = "src/replies.rs"
+
 [dependencies]
 vgc = { path = "../../engine" }
 tyranitar = { path = ".." }

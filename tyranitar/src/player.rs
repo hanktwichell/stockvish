@@ -6,18 +6,20 @@
 //! guesses at the position instead (`ladder/` does that).
 use crate::battle::*;
 use crate::bring::Plan;
-use crate::foresee::{expect, Reader, Watch};
+use crate::foresee::{expect, Reader, Watch, KINDS};
 use crate::pilot::{chart, Chart, Joint};
 use crate::rng::Rng;
 use crate::search::{self, draw, search_worlds, Found, Judge, Lean, Limits, World, LIMITS};
 use std::time::{Duration, Instant};
 
 /// The networks, shared by any number of games
-pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, pub reader: Option<Reader>, /// trust in the predictions before the first move, and the most it can reach
-    pub start: f32, pub cap: f32 }
+pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: people on the ladder, and Dragonite
+    pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
+    pub start: [f32; KINDS], pub cap: f32 }
 impl Mind {
-    /// The networks in `data/`: values from self-play, predictions from Dragonite's recorded decisions
-    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), reader: Some(Reader::load(include_bytes!("../data/foresee.net"))), start: 0.8, cap: 0.95 } }
+    /// The networks in `data/`: values from self-play, predictions from the opponents of our ladder games and from Dragonite's recorded
+    /// decisions
+    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/dragonite.net"))], start: [0.4, 0.4, 0.2], cap: 0.95 } }
 }
 pub struct Player<'a> { mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], chart: Chart, pub watch: Watch, /// time for a turn; team preview takes a fifth more, a replacement a quarter
     pub time: Duration, seed: u64, asked: u64, pub trust: Vec<f32> }
@@ -37,8 +39,8 @@ impl<'a> Player<'a> {
     /// The mix to draw from when the position could be any of these, all alike to us. `ok`: the actions the rules allow
     pub fn choose_worlds(&mut self, w: &[(Battle, Chart)], ok: Option<&dyn Fn(&Joint) -> bool>) -> Found {
         let t0 = Instant::now(); let (o, sd) = (1 - self.side, self.dice()); let mind = self.mind;
-        let e: Vec<_> = match &mind.reader { Some(r) => w.iter().map(|(b, c)| expect(r, &mind.judge, c, b, o)).collect(), None => vec![] }; let trust = self.watch.trust(); if !e.is_empty() { self.trust.push(trust); }
-        let worlds: Vec<World> = w.iter().enumerate().map(|(z, (b, c))| World { b: *b, chart: *c, lean: e.get(z).map(|e| Lean { side: o, mix: e.iter().map(|x| (x.0, x.1)).collect(), trust }) }).collect(); self.watch.guess_worlds(e);
+        let e: Vec<_> = if mind.readers.is_empty() { vec![] } else { w.iter().map(|(b, c)| expect(&mind.readers, &mind.judge, c, b, o)).collect() }; let trust = self.watch.trust(); if !e.is_empty() { self.trust.push(trust); }
+        let worlds: Vec<World> = w.iter().enumerate().map(|(z, (b, c))| World { b: *b, chart: *c, lean: e.get(z).map(|e| Lean { side: o, mix: self.watch.mix(e), trust }) }).collect(); self.watch.guess_worlds(e);
         search_worlds(&mind.judge, &worlds, self.side, ok, self.limits(self.time.saturating_sub(t0.elapsed())), sd)
     }
     /// What the other side did in the position last given to `choose`

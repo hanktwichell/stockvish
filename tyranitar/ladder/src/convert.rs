@@ -112,3 +112,18 @@ pub fn read(p: &vgc::position::Position, seed: u64) -> (tb::Battle, tyranitar::p
     let base = [0, 1].map(|s| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(mon).collect::<Vec<_>>());
     (position(&p.battle, &base, seed), tyranitar::pilot::chart(&base[0], &base[1]))
 }
+/// Whether an action fits what one slot was seen doing; `strict`: its target too
+pub fn fits(g: &tb::Battle, p: usize, a: &tb::Act, seen: &serde_json::Value, strict: bool) -> bool {
+    let t = td::dex(); if seen.is_null() { return true; }
+    if let Some(to) = seen["switchTo"].as_str() { let to = to.to_lowercase().replace(|c: char| !c.is_ascii_alphanumeric(), ""); return matches!(a, tb::Act::Switch(i) if { let id = &t.species[g.sides[p >> 1].mons[*i as usize].sp as usize].id; *id == to || to.starts_with(id.as_str()) || id.starts_with(&to) }); }
+    match *a { tb::Act::Move { slot, target, .. } if slot < 4 => { let m = &t.moves[g.m(p).moves[slot as usize] as usize]; Some(m.id.as_str()) == seen["move"].as_str() && (!strict || m.target != td::Target::Normal || seen["target"].as_array().map_or(true, |x| match (x[0].as_u64(), x[1].as_u64()) { (Some(s), Some(k)) => s * 2 + k == target as u64, _ => true })) } _ => false }
+}
+/// The referee's choice as Tyranitar's actions
+pub fn back(b: &vs::Battle, g: &tb::Battle, side: usize, c: &vgc::sim::choice::Choice) -> Option<[tb::Act; 2]> {
+    let mut out = [tb::Act::Pass; 2];
+    for k in 0..2 { let opts = b.slot_options(side, k, false); let p = side * 2 + k; if !g.up(p) { continue; } if let SlotChoice::Switch(i) = c.slots[k] { out[k] = tb::Act::Switch(i); continue; }
+        let mut found = None; 'f: for mega in [false, true] { for slot in 0..5u8 { for target in [(1 - side) * 2, (1 - side) * 2 + 1, side * 2 + (1 - k), p] { let a = tb::Act::Move { slot, target: target as u8, mega }; let want = c.slots[k];
+            if opts.len() == 1 || matches!(want, SlotChoice::Move { slot: s, mega: m, .. } if s == slot && m == mega) { if action(side, k, a, &opts) == Some(want) && (target < 4) && (slot >= 4 || g.usable(p) >> slot & 1 == 1 || opts.len() == 1) { found = Some(a); if g.up(target) { break 'f; } } } } } }
+        out[k] = found?; }
+    Some(out)
+}
