@@ -1,0 +1,602 @@
+{
+ "name": "team-a",
+ "started": "2026-12-23T14:01:00.644Z",
+ "seed": "c29461f9e1",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "c29461f9e1",
+   "singles": 43,
+   "confirm": {
+    "incumbent": {
+     "id": "c29461f9e1",
+     "w": 422,
+     "n": 720,
+     "p": 0.5861111111111111,
+     "se": 0.01835547437805264
+    },
+    "finalists": [
+     {
+      "id": "95d7d5c6d1",
+      "label": "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+      "w": 494,
+      "n": 720,
+      "p": 0.6861111111111111,
+      "se": 0.02202937962936193,
+      "diff": 0.09833333333333333,
+      "fast": {
+       "n": 720,
+       "diff": 0.1,
+       "se": 0.0237447553842887
+      },
+      "guard": {
+       "n": 300,
+       "diff": 0.09666666666666666,
+       "se": 0.03711281260102066
+      },
+      "guardRate": 0.6666666666666666
+     },
+     {
+      "id": "474903db49",
+      "label": "Sneasler: Rock Slide → Fake Out",
+      "w": 496,
+      "n": 720,
+      "p": 0.6888888888888889,
+      "se": 0.021970955972901135,
+      "diff": 0.09138888888888888,
+      "fast": {
+       "n": 720,
+       "diff": 0.10277777777777777,
+       "se": 0.023522756447850575
+      },
+      "guard": {
+       "n": 300,
+       "diff": 0.08,
+       "se": 0.037115651072664006
+      },
+      "guardRate": 0.65
+     },
+     {
+      "id": "5bfc34d587",
+      "label": "Sneasler: Rock Slide → Fake Out + Basculegion: Liquidation → Flip Turn",
+      "w": 475,
+      "n": 720,
+      "p": 0.6597222222222222,
+      "se": 0.02209864376062944,
+      "diff": 0.0801388888888889,
+      "fast": {
+       "n": 720,
+       "diff": 0.07361111111111111,
+       "se": 0.02372837422284236
+      },
+      "guard": {
+       "n": 300,
+       "diff": 0.08666666666666667,
+       "se": 0.03728759151484011
+      },
+      "guardRate": 0.6566666666666666
+     }
+    ]
+   },
+   "adopted": "95d7d5c6d1"
+  }
+ ],
+ "chain": [
+  {
+   "id": "c29461f9e1",
+   "label": "seed",
+   "changes": []
+  },
+  {
+   "id": "95d7d5c6d1",
+   "label": "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+   "changes": [
+    "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect"
+   ],
+   "round": 1,
+   "confirm": {
+    "diff": 0.09833333333333333,
+    "se": 0.02202937962936193,
+    "p": 0.6861111111111111,
+    "n": 720
+   }
+  }
+ ],
+ "searchGames": 19320,
+ "heldOut": {
+  "95d7d5c6d1": {
+   "ok": true,
+   "mean": {
+    "diff": 0.10625000000000001,
+    "se": 0.022959680383007445
+   }
+  }
+ },
+ "best": "95d7d5c6d1",
+ "finalGames": 5100,
+ "finals": {
+  "fit": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 600,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 860008,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 359,
+     "n": 600,
+     "p": 0.5983333333333334,
+     "se": 0.02001376840892104,
+     "bySet": {
+      "ladder-field": {
+       "w": 359,
+       "n": 600,
+       "p": 0.5983333333333334,
+       "se": 0.02001376840892104
+      }
+     },
+     "vsFinal": {
+      "n": 600,
+      "diff": -0.04,
+      "se": 0.026559264785157057
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 383,
+     "n": 600,
+     "p": 0.6383333333333333,
+     "se": 0.019615635298102077,
+     "bySet": {
+      "ladder-field": {
+       "w": 383,
+       "n": 600,
+       "p": 0.6383333333333333,
+       "se": 0.019615635298102077
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 600,
+      "diff": 0.04,
+      "se": 0.026559264785157057
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 349,
+     "n": 600,
+     "p": 0.5816666666666667,
+     "se": 0.020138295010400604,
+     "bySet": {
+      "ladder-field": {
+       "w": 349,
+       "n": 600,
+       "p": 0.5816666666666667,
+       "se": 0.020138295010400604
+      }
+     },
+     "vsFinal": {
+      "n": 600,
+      "diff": -0.056666666666666664,
+      "se": 0.026529081488334716
+     },
+     "vsSeed": {
+      "n": 600,
+      "diff": -0.016666666666666666,
+      "se": 0.026240705100036493
+     }
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 300,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 860009,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 202,
+     "n": 300,
+     "p": 0.6733333333333333,
+     "se": 0.027077392510823216,
+     "bySet": {
+      "ladder-field": {
+       "w": 202,
+       "n": 300,
+       "p": 0.6733333333333333,
+       "se": 0.027077392510823216
+      }
+     },
+     "vsFinal": {
+      "n": 300,
+      "diff": -0.03333333333333333,
+      "se": 0.03630483882962616
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 212,
+     "n": 300,
+     "p": 0.7066666666666667,
+     "se": 0.026286174369104437,
+     "bySet": {
+      "ladder-field": {
+       "w": 212,
+       "n": 300,
+       "p": 0.7066666666666667,
+       "se": 0.026286174369104437
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 300,
+      "diff": 0.03333333333333333,
+      "se": 0.03630483882962616
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 181,
+     "n": 300,
+     "p": 0.6033333333333334,
+     "se": 0.02824430457173164,
+     "bySet": {
+      "ladder-field": {
+       "w": 181,
+       "n": 300,
+       "p": 0.6033333333333334,
+       "se": 0.02824430457173164
+      }
+     },
+     "vsFinal": {
+      "n": 300,
+      "diff": -0.10333333333333333,
+      "se": 0.03709431009496
+     },
+     "vsSeed": {
+      "n": 300,
+      "diff": -0.07,
+      "se": 0.0373381379445003
+     }
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 860010,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 115,
+     "n": 200,
+     "p": 0.575,
+     "se": 0.03495532863527391,
+     "bySet": {
+      "holdout-dec": {
+       "w": 115,
+       "n": 200,
+       "p": 0.575,
+       "se": 0.03495532863527391
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.05,
+      "se": 0.04498559663357215
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 125,
+     "n": 200,
+     "p": 0.625,
+     "se": 0.03423265984407288,
+     "bySet": {
+      "holdout-dec": {
+       "w": 125,
+       "n": 200,
+       "p": 0.625,
+       "se": 0.03423265984407288
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.05,
+      "se": 0.04498559663357215
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 109,
+     "n": 200,
+     "p": 0.545,
+     "se": 0.035211858797853886,
+     "bySet": {
+      "holdout-dec": {
+       "w": 109,
+       "n": 200,
+       "p": 0.545,
+       "se": 0.035211858797853886
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.08,
+      "se": 0.04465569467097102
+     },
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.03,
+      "se": 0.044748485047570695
+     }
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 860011,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 100,
+     "n": 200,
+     "p": 0.5,
+     "se": 0.035355339059327376,
+     "bySet": {
+      "holdout-official": {
+       "w": 100,
+       "n": 200,
+       "p": 0.5,
+       "se": 0.035355339059327376
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.1,
+      "se": 0.046860756169572866
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 120,
+     "n": 200,
+     "p": 0.6,
+     "se": 0.034641016151377546,
+     "bySet": {
+      "holdout-official": {
+       "w": 120,
+       "n": 200,
+       "p": 0.6,
+       "se": 0.034641016151377546
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.1,
+      "se": 0.046860756169572866
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 98,
+     "n": 200,
+     "p": 0.49,
+     "se": 0.03534826728426727,
+     "bySet": {
+      "holdout-official": {
+       "w": 98,
+       "n": 200,
+       "p": 0.49,
+       "se": 0.03534826728426727
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.11,
+      "se": 0.046383290177763
+     },
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.01,
+      "se": 0.04630140832035405
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 860012,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 103,
+     "n": 200,
+     "p": 0.515,
+     "se": 0.03533942557541082,
+     "bySet": {
+      "holdout-dec": {
+       "w": 103,
+       "n": 200,
+       "p": 0.515,
+       "se": 0.03533942557541082
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.13,
+      "se": 0.04539770354663203
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 129,
+     "n": 200,
+     "p": 0.645,
+     "se": 0.033836001536824645,
+     "bySet": {
+      "holdout-dec": {
+       "w": 129,
+       "n": 200,
+       "p": 0.645,
+       "se": 0.033836001536824645
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.13,
+      "se": 0.04539770354663203
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 112,
+     "n": 200,
+     "p": 0.56,
+     "se": 0.035099857549568486,
+     "bySet": {
+      "holdout-dec": {
+       "w": 112,
+       "n": 200,
+       "p": 0.56,
+       "se": 0.035099857549568486
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.085,
+      "se": 0.04485782561963539
+     },
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.045,
+      "se": 0.044685325765468714
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 860013,
+   "rows": [
+    {
+     "id": "c29461f9e1",
+     "label": "seed",
+     "w": 91,
+     "n": 200,
+     "p": 0.455,
+     "se": 0.035211858797853886,
+     "bySet": {
+      "holdout-official": {
+       "w": 91,
+       "n": 200,
+       "p": 0.455,
+       "se": 0.035211858797853886
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.145,
+      "se": 0.04640867281087883
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "95d7d5c6d1",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+     "w": 120,
+     "n": 200,
+     "p": 0.6,
+     "se": 0.034641016151377546,
+     "bySet": {
+      "holdout-official": {
+       "w": 120,
+       "n": 200,
+       "p": 0.6,
+       "se": 0.034641016151377546
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.145,
+      "se": 0.04640867281087883
+     }
+    },
+    {
+     "id": "b10b9bb76d",
+     "label": "compare: team-a-volcarona",
+     "w": 115,
+     "n": 200,
+     "p": 0.575,
+     "se": 0.03495532863527391,
+     "bySet": {
+      "holdout-official": {
+       "w": 115,
+       "n": 200,
+       "p": 0.575,
+       "se": 0.03495532863527391
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.025,
+      "se": 0.04669037776709815
+     },
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.12,
+      "se": 0.047041221050343605
+     }
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-23T14:30:43.058Z",
+ "gamesUsed": 19320,
+ "finalGamesUsed": 5100
+}
