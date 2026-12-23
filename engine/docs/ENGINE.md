@@ -1477,3 +1477,10 @@ See the log at the end of this file.
     +0.0059 ±0.0057 (higher is worse); on people's 2,564, +0.0060 ±0.0092 and -0.0018 ±0.0100. Half labels and half results: -0.0020 ±0.0032 and
     +0.0004 ±0.0074. What the two turns add is what a glance can't hold, so it has to be played: the lever is how the search spends its time on
     played-on games (`mr`), which now cost half as much.
+- Dec 23, **v1.7 went 4-11 against one ladder regular** (34-13 against the rest; v1.6 was 30-12 against it with the same team and style). Asked by
+  the integrator whether the second look or `ag=1` misreads that bot. On 13 of those games: the second look predicts its replies better
+  than the human model alone (by 0.28 ±0.19 a decision; 0.32 ±0.09 against everyone else); replayed against its real replies, v1.6's
+  settings, each new part alone and both are worth the same (53.1% to 53.6%, ±3, 53 turns); the moves really played gained as much over
+  random ones as v1.6's did (14.9 and 14.1 points a turn); the rolls cost 7.5 points a game (3.6 for v1.6). At a true rate of 60% a 4-11
+  comes up about 1% of the time for one named opponent, more for the worst of several. So: probably luck, a small real drop not excluded,
+  preview not examined. Nothing changed. To be counted again with more games.
