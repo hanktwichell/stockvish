@@ -8,6 +8,11 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
+## Elo
+
+`python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
+between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
 ## Dragonite v1.3.2 against the new Tyranitar
 
 Tyranitar's searching player (`28d4b24f`, `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
