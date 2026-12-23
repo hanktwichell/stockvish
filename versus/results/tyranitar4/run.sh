@@ -13,4 +13,4 @@ export ROUNDS=10 SPLIT=2
 export A_SPEC="eng:2000:cts:pv=8000:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=ENGINE:op:hb:tp=$W/book/book.json:own:rp=$N/reply_v17.json:ag=1"
 export B_SPEC="eng:2000:cts:pv=7500:ad:mem=MEM:mw=0.9/4:own:tp=$W/book/book.json:path=$W/$TYR/tyranitar/ladder/target/release/tyranitar-engine"
 [ -n "$MINUTES" ] && export UNTIL=$(($(date +%s) + MINUTES * 60))
-seq 0 1 | xargs -P 2 -n 1 node ../../ladder/match.js
+echo ${PARTS:-0 1} | xargs -P 2 -n 1 node ../../ladder/match.js   # PARTS=0 plays only the first half
