@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:18:50.393Z",
+ "updated": "2026-12-23T10:19:22.529Z",
  "versions": [
   {
    "version": "1.0",
@@ -561,6 +561,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733272916",
+   "date": "2026-12-23T10:18:10.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1832,
+   "ratingAfter": 1808,
+   "oppRating": 1770,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Indeedee-F",
+    "Incineroar",
+    "Gardevoir",
+    "Regidrago"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Golisopod",
+    "Primarina"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733272916",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733272916.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733272916.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733272343",
    "date": "2026-12-23T10:15:49.000Z",

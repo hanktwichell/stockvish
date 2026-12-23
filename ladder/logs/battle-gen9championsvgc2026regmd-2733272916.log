@@ -1,0 +1,134 @@
+|t:|1798021090
+|gametype|doubles
+|player|p1|Stockvishy|266|1832
+|player|p2|Opponent|169|1770
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798021098
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798021101
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|10/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-status|p1b: Incineroar|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|53/172 psn|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|-damage|p1b: Incineroar|32/172 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798021103
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Golisopod|Leech Life|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1798021105
+|switch|p1b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1b: Gardevoir|Emergency Exit|Trace|[from] ability: Trace|[of] p2b: Golisopod
+|turn|3
+|
+|t:|1798021108
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Golisopod|Leech Life|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Golisopod|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p2a: Primarina|Hyper Voice|p1b: Gardevoir
+|-damage|p1b: Gardevoir|107/171
+|move|p1b: Gardevoir|Expanding Force|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Primarina|38/100
+|-damage|p2b: Golisopod|52/100
+|
+|-heal|p2a: Primarina|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798021108
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1798021111
+|move|p2b: Golisopod|Leech Life|p1b: Gardevoir
+|-damage|p1b: Gardevoir|26/171
+|-heal|p2b: Golisopod|79/100|[from] drain|[of] p1b: Gardevoir
+|move|p2a: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|65/275
+|move|p1a: Regidrago|Earth Power|p2b: Golisopod
+|-damage|p2b: Golisopod|48/100
+|-damage|p1a: Regidrago|38/275|[from] item: Life Orb
+|move|p1b: Gardevoir|Expanding Force|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Primarina|0 fnt
+|-damage|p2b: Golisopod|17/100
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798021111
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798021113
+|move|p2b: Golisopod|Leech Life|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2b: Golisopod|30/100|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|move|p1b: Gardevoir|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Sneasler|36/100
+|-damage|p2b: Golisopod|8/100
+|move|p2a: Sneasler|Dire Claw|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|win|Opponent
