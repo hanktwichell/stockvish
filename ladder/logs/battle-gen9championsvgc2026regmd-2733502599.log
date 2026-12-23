@@ -1,0 +1,175 @@
+|t:|1798058498
+|gametype|doubles
+|player|p1|Opponent|170|1704
+|player|p2|Stockvish Bot|266|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798058506
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798058513
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|13/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2b: Sneasler|115/155|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Dragonite|114/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|
+|t:|1798058515
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798058519
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Basculegion|Last Respects|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|
+|t:|1798058523
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798058528
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Dragonite|Dragon Pulse|p1b: Basculegion
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|15/100
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|18/100
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|
+|upkeep
+|turn|4
+|
+|t:|1798058530
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, F|100/100
+|move|p2a: Dragonite|Dragon Pulse|p1a: Gardevoir
+|-immune|p1a: Gardevoir
+|move|p1b: Basculegion|Last Respects|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798058531
+|switch|p2a: Basculegion|Basculegion, L50, M|1/210
+|turn|5
+|
+|t:|1798058533
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|154/207
+|move|p2b: Kingambit|Iron Head|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798058536
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Gardevoir
+|-damage|p1a: Gardevoir|53/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798058538
+|switch|p1a: Regidrago|Regidrago, L50|18/100
+|turn|7
+|
+|t:|1798058541
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798058544
+|move|p1a: Regidrago|Protect||[still]
+|-fail|p1a: Regidrago
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|106/207
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798058546
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent
