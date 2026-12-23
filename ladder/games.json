@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:03:38.993Z",
+ "updated": "2026-12-23T13:09:11.428Z",
  "versions": [
   {
    "version": "1.0",
@@ -615,6 +615,44 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733320127",
+   "date": "2026-12-23T13:07:58.000Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1950,
+   "ratingAfter": 1920,
+   "oppRating": 1769,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Volcarona",
+    "Dragonite",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Golisopod",
+    "Heatran",
+    "Cobalion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733320127",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733320127.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733320127.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733318324",
    "date": "2026-12-23T13:02:08.000Z",
    "result": "win",
@@ -692,6 +730,45 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733318165",
    "file": "replays/battle-gen9championsvgc2026regmd-2733318165.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733318165.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733317872-09n2gqmyhyn15vufp6lqnykcqj6yndhpw",
+   "date": "2026-12-23T13:00:38.000Z",
+   "result": "win",
+   "turns": 3,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1913,
+   "ratingAfter": 1924,
+   "oppRating": 1756,
+   "opp": "643d40aca8",
+   "oppBot": null,
+   "ourBrought": [
+    "Gardevoir",
+    "Indeedee-F",
+    "Regidrago"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Charizard",
+    "Incineroar",
+    "Regidrago",
+    "Sneasler",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Whimsicott",
+    "Regidrago",
+    "Basculegion"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733317872-09n2gqmyhyn15vufp6lqnykcqj6yndhpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733317872-09n2gqmyhyn15vufp6lqnykcqj6yndhpw.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733316020-i8pr2mhgc3os3p6vleyl6ikqslyt2h6pw",
