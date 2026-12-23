@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The strength of one version against another on the ladder, in Elo, with what they met accounted for.
 
-  python3 tools/ladder_diff.py ladder/games.json [1.3,1.3.1,1.3.2] [all|bots|others]
+  python3 tools/ladder_diff.py ladder/games.json [1.3,1.4,1.5] [all|bots|others]
 
 A logistic fit of win or loss on the opponent's rating, the opponent itself (`opp`, the integrator's anonymous label of
 the account), our team and style, the opponent's six and the version; `bots` and `others` take only the games against
@@ -11,7 +11,7 @@ Opponent ratings get their own slope: on our games it is about a third of Elo's.
 import json, collections, math, sys
 import numpy as np
 F = sys.argv[3] if len(sys.argv) > 3 else 'all'
-V = (sys.argv[2] if len(sys.argv) > 2 else '1.3,1.3.1,1.3.2').split(',')
+V = (sys.argv[2] if len(sys.argv) > 2 else '1.3,1.4,1.5').split(',')
 d=json.load(open(sys.argv[1]))
 G=[g for g in d['games'] if g['version'] in V and g['result'] in('win','loss') and g.get('oppRating')
    and (F == 'all' or g.get('oppBot') is (F == 'bots'))]

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The ladder results of the versions being compared, in one table (docs/LADDER.md):
 
-    python3 -I tools/ladder_table.py GAMES_JSON [--versions 1.3,1.3.1] [--out docs/LADDER.md]
+    python3 -I tools/ladder_table.py GAMES_JSON [--versions 1.3,1.4] [--out docs/LADDER.md]
 
 GAMES_JSON is ladder/games.json. One row per version, team and style, the same team and style of each version next to
-each other, and every row says its version. Versions match exactly: "1.3" never takes in "1.3.1".
+each other, and every row says its version. Versions match exactly.
 
 Two measures, each with two standard deviations:
 - Performance rating: the rating at which the opponents met would give that many wins. The one to compare versions by.
@@ -26,7 +26,7 @@ def main():
             del a[i:i + 2]
             return v
         return d
-    versions = opt('--versions', '1.3,1.3.1').split(',')
+    versions = opt('--versions', '1.3,1.4').split(',')
     out = opt('--out', '')
     data = json.load(open(a[0]))
     games = data['games'] if isinstance(data, dict) else data
