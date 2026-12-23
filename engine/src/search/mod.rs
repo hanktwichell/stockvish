@@ -165,8 +165,24 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     false
 }
 
+thread_local! {
+    /// Whether the root's search tries a second Protect in a row (a one in three chance): 0 never, 1 for them, 2 for us
+    /// too. A player's own setting (`ag=`), over $VGC_AGAIN. People do it on about one turn in 25.
+    pub static AGAIN: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+fn again() -> u8 {
+    static ENV: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    AGAIN.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_AGAIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0)))
+}
+
 /// Joint choices worth searching for `side` at the current request.
 pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
+    candidates_again(b, side, false)
+}
+
+/// The same, with a second Protect in a row among them if `again`.
+fn candidates_again(b: &Battle, side: usize, again: bool) -> Vec<Choice> {
     if b.request != RequestKind::Move {
         return b.legal_choices(side, false);
     }
@@ -175,7 +191,8 @@ pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
     for slot in 0..2 {
         let p = Pos::new(side, slot);
         let opts = b.slot_options(side, slot, true);
-        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o)).collect();
+        let twice = |o: &SlotChoice| matches!(*o, SlotChoice::Move { slot, .. } if slot < 4 && dex().mv(b.m(p).moves[slot as usize]).stalling);
+        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o) || (again && twice(o))).collect();
         per[slot] = if kept.is_empty() { opts } else { kept };
         can_mega[slot] = per[slot].iter().any(|o| matches!(o, SlotChoice::Move { mega: true, .. }));
     }
@@ -630,7 +647,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         }
         None => p,
     };
-    let mut mine = candidates(b, side);
+    let mut mine = candidates_again(b, side, again() >= 2);
     for c in extra {
         if !mine.contains(c) {
             mine.push(*c);
@@ -640,7 +657,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut blocks: Vec<(usize, usize, f32)> = vec![];
     let mut col_of: Vec<(u16, u16)> = vec![];
     for (k, d) in dets.iter().enumerate() {
-        let t = candidates(d, 1 - side);
+        let t = candidates_again(d, 1 - side, again() >= 1);
         blocks.push((col_of.len(), t.len(), 1.0));
         for j in 0..t.len() {
             col_of.push((k as u16, j as u16));
@@ -843,7 +860,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                     let v = (sum[x] / cnt[x].max(1) as f64) as f32;
                     if side == 0 { v } else { 1.0 - v }
                 };
-                let f = reply::features(&dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
+                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
                 if let Some(r) = reply::model() {
                     q_human[start..start + len].copy_from_slice(&r.probs(&f));
                 }

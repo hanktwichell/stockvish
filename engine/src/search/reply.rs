@@ -3,17 +3,26 @@
 //! People and bots lean towards actions that work, against what we are likely to play as much as against our best, so
 //! a small network fitted on recorded replies (`tools/train/fit_reply.py`) puts the two together. (The idea is Stockvish
 //! Tyranitar's `foresee`, whose predictions of our ladder's replies were much sharper than ours.)
-use super::nash;
+use super::{human, nash};
 use crate::dex::dex;
 use crate::sim::choice::{Choice, SlotChoice};
 use crate::state::Battle;
 
+/// The human model's own features the second look reads too, both Pokémon's added up.
+const READ: [&str; 33] = [
+    "mega", "protect_repeat", "protect_threatened", "fakeout_ok", "tailwind_set", "trickroom_good", "speed_drop", "redirect",
+    "helping_hand", "setup", "heal", "damage", "ko", "best", "dmg_rel", "hits_ally", "spread", "no_effect", "target_hp",
+    "target_faster", "repeat_move", "switch_low_user", "switch_threatened", "switch_resist", "attack_threatened", "target_danger",
+    "target_protected", "ko_first", "switch_threat", "switch_deal", "ctx_hit_first", "ctx_hit_sum", "ctx_alive_diff",
+];
+/// How it does in the search, and what kind of action it is.
+const F0: usize = 26;
 /// what is known of one of their joint actions
-pub const F: usize = 26;
+pub const F: usize = F0 + READ.len() + human::PN;
 
 /// One guess at their sets (a block of the matrix): `at(i, j)` is our win chance with our choice i against their j.
 /// `q` is the human model's chance of each of theirs, `ours` of each of ours.
-pub fn features(b: &Battle, side: usize, theirs: &[Choice], q: &[f32], ours: &[f32], at: impl Fn(usize, usize) -> f32) -> Vec<[f32; F]> {
+pub fn features(hm: &human::HumanModel, b: &Battle, side: usize, theirs: &[Choice], q: &[f32], ours: &[f32], at: impl Fn(usize, usize) -> f32) -> Vec<[f32; F]> {
     let (n, m) = (ours.len(), theirs.len());
     // the block from their side, rows theirs
     let u: Vec<f32> = (0..m).flat_map(|j| (0..n).map(move |i| (i, j))).map(|(i, j)| 1.0 - at(i, j)).collect();
@@ -39,6 +48,8 @@ pub fn features(b: &Battle, side: usize, theirs: &[Choice], q: &[f32], ours: &[f
     low.iter_mut().for_each(|x| *x -= ltop);
     let rank = |v: &[f32], j: usize| v.iter().filter(|x| **x > v[j]).count() as f32 / m as f32;
     let o = 1 - side;
+    static WHICH: std::sync::OnceLock<Vec<usize>> = std::sync::OnceLock::new();
+    let more = hm.joint_features(b, o, theirs, WHICH.get_or_init(|| READ.iter().map(|n| human::idx(n)).collect()));
     let left = |s: usize| b.sides[s].mons[..b.sides[s].n as usize].iter().filter(|m| !m.fainted).count() as f32 / 4.0;
     (0..m)
         .map(|j| {
@@ -84,6 +95,7 @@ pub fn features(b: &Battle, side: usize, theirs: &[Choice], q: &[f32], ours: &[f
             }
             f[24] = (aim[0] > 0 && aim[0] == aim[1]) as u8 as f32;
             f[25] = (0.5 - sol.value).abs();
+            f[F0..].copy_from_slice(&more[j]);
             f
         })
         .collect()
@@ -104,19 +116,22 @@ impl Reply {
         let vec = |v: &serde_json::Value| -> Option<Vec<f32>> { v.as_array()?.iter().map(|x| x.as_f64().map(|x| x as f32)).collect() };
         let layers: Option<Vec<_>> = v["layers"].as_array()?.iter().map(|l| Some((vec(&l["w"])?, vec(&l["b"])?))).collect();
         let r = Reply { mean: vec(&v["mean"])?, scale: vec(&v["scale"])?, layers: layers?, prior: v["prior"].as_f64()? as f32 };
-        let mut dim = 2 * F;
+        // fitted on the first features only?
+        let n = r.mean.len();
+        let mut dim = 2 * n;
         for (w, b) in &r.layers {
             if w.len() != dim * b.len() {
                 return None;
             }
             dim = b.len();
         }
-        (r.mean.len() == F && r.scale.len() == F && dim == 1).then_some(r)
+        ((n == F0 || n == F) && r.scale.len() == n && dim == 1).then_some(r)
     }
 
     pub fn probs(&self, f: &[[f32; F]]) -> Vec<f32> {
-        let z: Vec<[f32; F]> = f.iter().map(|x| std::array::from_fn(|i| ((x[i] - self.mean[i]) * self.scale[i]).clamp(-8.0, 8.0))).collect();
-        let mid: [f32; F] = std::array::from_fn(|i| z.iter().map(|x| x[i]).sum::<f32>() / z.len().max(1) as f32);
+        let n = self.mean.len();
+        let z: Vec<Vec<f32>> = f.iter().map(|x| (0..n).map(|i| ((x[i] - self.mean[i]) * self.scale[i]).clamp(-8.0, 8.0)).collect()).collect();
+        let mid: Vec<f32> = (0..n).map(|i| z.iter().map(|x| x[i]).sum::<f32>() / z.len().max(1) as f32).collect();
         let l: Vec<f32> = z
             .iter()
             .zip(f)

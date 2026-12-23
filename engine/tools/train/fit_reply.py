@@ -2,11 +2,12 @@
 """Fits the second look at the other side's reply (`src/search/reply.rs`) on what `offeval --replies 1 --save FILE` wrote:
 for each decision, what the search saw of every action after its first pass, and which one they took.
 
-    fit_reply.py OUT.json --train FILE [FILE ...] --test FILE [...] [--hidden 48] [--epochs 40] [--decay 1e-3] [--seeds 3]
+    fit_reply.py OUT.json --train FILE [FILE ...] --test FILE [...] [--hidden 48] [--epochs 12] [--decay 1e-3] [--seeds 3]
+                 [--lr 1e-3] [--drop 0.1] [--first N]   (only the first N features)
                  [--games FILE]   (only the test games listed there, one id a line)
 
 Prints the log loss per decision (lower is better) of the human model alone and of the second look, on the training games
-held out to choose the stopping point (every tenth) and on the test files, with the difference's error clustered by game.
+held out to choose the seed and epoch (every tenth) and on the test files, with the difference's error clustered by game.
 """
 import json
 import sys
@@ -14,7 +15,8 @@ import sys
 import numpy as np
 import torch
 
-F = 26
+F = 68
+USE = F
 
 
 def read(path):
@@ -24,7 +26,7 @@ def read(path):
     at, X, n, y = 0, [], [], []
     while at < len(raw):
         k, t = int(raw[at]), int(raw[at + 1])
-        X.append(fl[at + 2:at + 2 + k * F].reshape(k, F))
+        X.append(fl[at + 2:at + 2 + k * F].reshape(k, F)[:, :USE])
         n.append(k)
         y.append(t)
         at += 2 + k * F
@@ -34,7 +36,7 @@ def read(path):
 
 def batch(X, y, idx):
     k = max(len(X[i]) for i in idx)
-    b = np.zeros((len(idx), k, F), np.float32)
+    b = np.zeros((len(idx), k, USE), np.float32)
     m = np.zeros((len(idx), k), bool)
     for r, i in enumerate(idx):
         b[r, :len(X[i])] = X[i]
@@ -43,10 +45,11 @@ def batch(X, y, idx):
 
 
 class Net(torch.nn.Module):
-    def __init__(self, mean, scale, hidden):
+    def __init__(self, mean, scale, hidden, drop):
         super().__init__()
         self.mean, self.scale = torch.tensor(mean), torch.tensor(scale)
-        self.l = torch.nn.ModuleList([torch.nn.Linear(2 * F, hidden), torch.nn.Linear(hidden, hidden), torch.nn.Linear(hidden, 1)])
+        self.l = torch.nn.ModuleList([torch.nn.Linear(2 * USE, hidden), torch.nn.Linear(hidden, hidden), torch.nn.Linear(hidden, 1)])
+        self.drop = torch.nn.Dropout(drop)
         torch.nn.init.zeros_(self.l[2].weight)
         self.prior = torch.nn.Parameter(torch.tensor(1.0))
 
@@ -54,8 +57,8 @@ class Net(torch.nn.Module):
         z = ((x - self.mean) * self.scale).clamp(-8, 8) * m[..., None]
         mid = z.sum(1, keepdim=True) / m.sum(1)[:, None, None]
         h = torch.cat([z, mid.expand_as(z)], -1)
-        h = torch.relu(self.l[0](h))
-        h = torch.relu(self.l[1](h))
+        h = self.drop(torch.relu(self.l[0](h)))
+        h = self.drop(torch.relu(self.l[1](h)))
         s = self.l[2](h)[..., 0] + self.prior * x[..., 0]
         return torch.log_softmax(s.masked_fill(~m, -1e9), -1)
 
@@ -92,7 +95,7 @@ def show(name, b, bt, l, lt, games):
 
 def main():
     a, cur, lists = sys.argv[1:], None, {'--train': [], '--test': []}
-    o = {'--hidden': 48, '--epochs': 40, '--decay': 1e-3, '--seeds': 3, '--games': None}
+    o = {'--hidden': 48, '--epochs': 12, '--lr': 1e-3, '--drop': 0.1, '--first': 0, '--threads': 2, '--decay': 1e-3, '--seeds': 3, '--games': None}
     out, i = a[0], 1
     while i < len(a):
         if a[i] in lists:
@@ -103,7 +106,9 @@ def main():
         else:
             cur.append(a[i])
         i += 1
-    torch.set_num_threads(2)
+    torch.set_num_threads(int(o['--threads']))
+    global USE
+    USE = int(o['--first']) or F
     X, y, G = [], [], []
     for p in lists['--train']:
         x, _, t, g = read(p)
@@ -120,28 +125,38 @@ def main():
     best = None
     for seed in range(int(o['--seeds'])):
         torch.manual_seed(seed)
-        net = Net(mean, scale, int(o['--hidden']))
-        opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=float(o['--decay']))
-        rng, wait, mine = np.random.default_rng(seed), 0, None
-        for ep in range(int(o['--epochs'])):
+        net = Net(mean, scale, int(o['--hidden']), float(o['--drop']))
+        # what is kept is a running average of the weights: as good as several networks at the price of one
+        avg = {k: p.clone() for k, p in net.state_dict().items()}
+        lr, epochs = float(o['--lr']), int(o['--epochs'])
+        opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=float(o['--decay']))
+        rng, mine, step, steps = np.random.default_rng(seed), None, 0, epochs * ((len(tr) + 127) // 128)
+        for ep in range(epochs):
             net.train()
             # batches of like length, in random order: less padding
             order = rng.permutation(tr)
             size = np.array([len(X[i]) for i in order])
             order = np.concatenate([w[np.argsort(z, kind='stable')] for w, z in ((order[k:k + 5120], size[k:k + 5120]) for k in range(0, len(order), 5120))])
             for k in rng.permutation(range(0, len(order), 128)):
+                for g in opt.param_groups:
+                    g['lr'] = lr * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * step / steps)))
                 x, m, t = batch(X, y, order[k:k + 128])
                 loss = torch.nn.functional.nll_loss(net(x, m), t)
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
+                step += 1
+                d = min(0.998, step / (step + 20))
+                with torch.no_grad():
+                    for k2, p in net.state_dict().items():
+                        avg[k2].mul_(d).add_(p, alpha=1 - d)
+            raw = {k: p.clone() for k, p in net.state_dict().items()}
+            net.load_state_dict(avg)
             v = losses(net, X, y, va)[0].mean()
-            if mine is None or v < mine[0] - 1e-4:
-                mine, wait = (v, {k: p.clone() for k, p in net.state_dict().items()}, ep), 0
-            else:
-                wait += 1
-                if wait >= 6:
-                    break
+            if mine is None or v < mine[0]:
+                mine = (v, {k: p.clone() for k, p in avg.items()}, ep)
+            net.load_state_dict(raw)
+            print(f'  epoch {ep + 1}: {v:.4f}', flush=True)
         print(f'seed {seed}: held-out loss {mine[0]:.4f} after {mine[2] + 1} epochs', flush=True)
         if best is None or mine[0] < best[0]:
             best = mine
