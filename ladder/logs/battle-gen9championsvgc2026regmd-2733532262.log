@@ -1,0 +1,143 @@
+|t:|1798062848
+|gametype|doubles
+|player|p1|Stockvishy|266|1585
+|player|p2|Opponent|1|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798062856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798062858
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragapult|Draco Meteor|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|58/168
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|152/207|[from] Recoil
+|
+|-heal|p2a: Dragapult|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|164/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798062861
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|-enditem|p2b: Farigiraf|Grassy Seed
+|-boost|p2b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798062863
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1b: Rillaboom|U-turn|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|36/100
+|
+|t:|1798062864
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177|[from] U-turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Milotic|Scald|p2b: Farigiraf
+|-damage|p2b: Farigiraf|4/100
+|-status|p2b: Farigiraf|brn
+|move|p2b: Farigiraf|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|135/177
+|
+|-damage|p2b: Farigiraf|0 fnt|[from] brn
+|faint|p2b: Farigiraf
+|upkeep
+|
+|t:|1798062864
+|switch|p2b: Dragapult|Dragapult, L50, F|96/100
+|turn|3
+|
+|t:|1798062867
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Dragapult|Draco Meteor|p1b: Indeedee|[miss]
+|-miss|p2b: Dragapult|p1b: Indeedee
+|move|p2a: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|2/177
+|-damage|p2a: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2a: Rillaboom|62/100|[from] Recoil
+|move|p1a: Milotic|Icy Wind|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Rillaboom|36/100
+|-damage|p2b: Dragapult|63/100
+|-unboost|p2a: Rillaboom|spe|1
+|-unboost|p2b: Dragapult|spe|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798062869
+|move|p2b: Dragapult|Draco Meteor|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Indeedee
+|-damage|p2b: Dragapult|53/100|[from] item: Life Orb
+|move|p1a: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Rillaboom|3/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798062873
+|switch|p1a: Rillaboom|Rillaboom, L50, M|164/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798062875
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|119/207
+|move|p1a: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy
