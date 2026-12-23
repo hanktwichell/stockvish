@@ -2,20 +2,21 @@
 // tune-spreads.ts [format...] [--games 20000] [--hold FILE]. Each set is tuned over up to 40 real tournament teams that run the
 // Pokémon, against the metagame Tyranitar expects, by games/src/bin/spreads.rs (needs Rust). About an hour a format on
 // four cores; run it after tune-sets.ts, then rebuild the site. `--hold`: tune on half the lists only and write the other
-// half to FILE, to test on.
+// half to FILE, to test on. `--since FILE`: src/data/sets/<format>.json as it was when this last ran; only sets the finder didn't
+// give out then are measured, and added to what's there.
 import { execFileSync, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SetFactory, exportTeam, makeRng } from '../src/data/sets.ts';
 import { loadUsage } from '../src/data/usage.ts';
-import { setKey, type TunedSpreads } from '../src/data/tuned-sets.ts';
+import { setKey, type TunedSets, type TunedSpreads } from '../src/data/tuned-sets.ts';
 import { regulationOf } from '../src/data/curated.ts';
 import { toID, type PokemonSet } from '../src/ps.ts';
 import { fullSet, realLists } from './real-lists.ts';
 
 const args = process.argv.slice(2), option = (name: string) => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; };
-const GAMES = Number(option('--games') || 20_000), hold = option('--hold');
+const GAMES = Number(option('--games') || 20_000), hold = option('--hold'), since = option('--since');
 /** Lists a Pokémon needs (at least, and as a share of them all), teams to tune it on, versions of its set (the finder picks among its best five), and the share of players a nature needs. */
 const LISTS = 12, SHARE = 0.0075, HOMES = 40, VERSIONS = 5, NATURE = 0.04;
 /**
@@ -37,7 +38,11 @@ function trust(all: Answer[]) {
 }
 
 for (const format of formats) {
-  const factory = new SetFactory(format, (await loadUsage(format))!), rng = makeRng(5), t0 = Date.now();
+  const usage = (await loadUsage(format))!, factory = new SetFactory(format, usage), rng = makeRng(5), t0 = Date.now();
+  const file = path.join(import.meta.dirname, '../src/data/spreads', `${format}.json`), before: TunedSpreads | null = since ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  if (since && !before?.trust) throw new Error(`${file} doesn't say how far to believe a search: run without --since`);
+  const then = since ? new SetFactory(format, { ...usage, tuned: (JSON.parse(fs.readFileSync(since, 'utf8')) as TunedSets).pokemon }) : null;
+  const given = (f: SetFactory, name: string) => f.tunedSets(name).slice(0, VERSIONS).filter(v => !v.gain || v.value > -0.012).map(v => v.set);
   const lists = (await realLists(format, factory)).teams, all = lists.map(t => ({ names: t.sets.map(s => s.name), sets: t.sets.map(s => fullSet(factory, s)) }));
   const teams = hold ? all.filter((_, i) => i % 2 === 0) : all;
   if (hold) fs.writeFileSync(hold, all.filter((_, i) => i % 2).map((t, i) => `=== [${format}] held out ${i} ===\n\n${exportTeam(t.sets)}\n`).join('\n'));
@@ -46,7 +51,8 @@ for (const format of formats) {
   const questions = [...counts].filter(([, n]) => n >= Math.max(LISTS / (hold ? 2 : 1), SHARE * teams.length)).sort((a, b) => b[1] - a[1]).flatMap(([name]) => {
     const homes = teams.filter(t => t.names.includes(name)).map(t => [rng(), t] as const).sort((a, b) => a[0] - b[0]).slice(0, HOMES).map(x => x[1]);
     const natures = (factory.entriesFor(name)[0]?.natures || []).filter(([, p]) => p >= NATURE).map(([n]) => n);
-    return factory.tunedSets(name).slice(0, VERSIONS).filter(v => !v.gain || v.value > -0.012).map(({ set }) => {
+    const known = new Set(then ? given(then, name).map(s => setKey(s.item, s.moves)) : []);
+    return given(factory, name).filter(s => !known.has(setKey(s.item, s.moves))).map(set => {
       const on = homes.map(t => { const k = t.names.indexOf(name); return `${k}@${line(t.sets.map((x, i) => (i === k ? { ...set, name: x.name } : x)))}`; });
       return [`${name}|${setKey(set.item, set.moves)}`, [...new Set([set.nature, ...natures])].join(','), line([set]), on.join('|')].join('\t');
     });
@@ -65,7 +71,10 @@ for (const format of formats) {
     if (answers.length % 20 === 0) console.log(`${((Date.now() - t0) / 1000).toFixed(0).padStart(5)}s ${answers.length}/${questions.length} ${name}: ${usual} -> ${best} ${(+won * 100).toFixed(1)}±${(+error * 196).toFixed(1)}`);
   }
   // A spread's worth: what the search said, as far as such guesses held up, and what the checking games said.
-  const { slope, from, spread } = trust(answers), out: TunedSpreads = { games: answers.reduce((t, a) => t + a.games, 0), measured: answers.length, pokemon: {} };
+  const { slope, from, spread } = before?.trust || trust(answers), out: TunedSpreads = {
+    games: answers.reduce((t, a) => t + a.games, before?.games || 0), measured: answers.length + (before?.measured || 0),
+    trust: { slope: +slope.toFixed(4), from: +from.toFixed(5), spread: +spread.toFixed(7) }, pokemon: before?.pokemon || {},
+  };
   let used = 0;
   for (const a of answers) {
     const p = 1 / spread, q = 1 / a.error ** 2, gain = ((from + slope * a.guess) * p + a.won * q) / (p + q), error = Math.sqrt(1 / (p + q));
@@ -73,7 +82,6 @@ for (const format of formats) {
     used++;
     (out.pokemon[toID(a.name)] ||= {})[a.key] = { usual: a.usual, best: a.best, gain: +gain.toFixed(4), error: +error.toFixed(4) };
   }
-  const file = path.join(import.meta.dirname, '../src/data/spreads', `${format}.json`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(out));
   console.log(`${format}: ${used} of ${answers.length} sets have better points; checks = ${(from * 100).toFixed(2)} + ${slope.toFixed(2)} x search, ${(Math.sqrt(spread) * 100).toFixed(2)} left over; ${out.games} games, ${((Date.now() - t0) / 60_000).toFixed(0)} min; ${(fs.statSync(file).size / 1024).toFixed(0)} KB`);
