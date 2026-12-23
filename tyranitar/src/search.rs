@@ -20,8 +20,10 @@ pub struct Limits { pub time: Duration, pub nodes: usize, /// actions a side in 
     pub root: usize, /// single actions per Pokémon and joint actions a side in the games below
     pub one: usize, pub joint: usize, /// how much the static value of a cell counts against one position reached through it
     pub trust: f32, /// how fast a cell gets new rolls instead of a deeper look at old ones
-    pub widen: f32, pub explore: f32 }
-pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1 };
+    pub widen: f32, pub explore: f32, /// how many of a side's best Mega turns are also tried without the Mega Evolution, on the first turn of the tree
+    pub hold: usize, /// how much better, in win chance, holding it back has to look
+    pub shy: f32 }
+pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0 };
 
 struct Node { b: Battle, js: [Vec<Joint>; 2], fixed: Vec<f32>, val: Vec<f32>, n: Vec<u32>, kids: Vec<Vec<u32>>, p: [Vec<f32>; 2], v: f32, visits: u32, since: u32 }
 
@@ -46,6 +48,10 @@ pub fn nash(a: &[f32], n: usize, m: usize, iters: usize) -> ([Vec<f32>; 2], f32)
 
 pub struct Search<'a, J: Judge> { judge: &'a J, c: &'a Chart, lim: Limits, nodes: Vec<Node>, r: Rng, pub sims: u64, deepest: u32, lean: Option<Lean>, q: Vec<f32>, /// one of several worlds: the first game is solved with the others'
     shared: bool, ok: Option<&'a dyn Fn(&Joint) -> bool>, me: usize }
+/// The same action with the Mega Evolution kept for later, if it has one
+pub fn plain(j: &Joint) -> Option<Joint> { let mut out = *j; let mut any = false; for a in &mut out { if let Act::Move { mega, .. } = a { any |= *mega; *mega = false; } } any.then_some(out) }
+/// Whether `side` passes up a Mega Evolution with this action
+pub fn late(b: &Battle, side: usize, j: &Joint) -> bool { !j.iter().any(|a| matches!(a, Act::Move { mega: true, .. })) && (0..2).any(|k| matches!(j[k], Act::Move { .. }) && b.up(side * 2 + k) && b.can_mega(side * 2 + k)) }
 /// What `side` is expected to do, and how much to count on it: that share of the time it does that, else its best against us
 #[derive(Clone)] pub struct Lean { pub side: usize, pub mix: Vec<(Joint, f32)>, pub trust: f32 }
 /// What a search found: both sides' actions with their shares, the value, and how far it looked
@@ -85,6 +91,7 @@ impl<'a, J: Judge> Search<'a, J> {
         let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
         if root { if let Some(ok) = self.ok { let me = self.me; if j[me].iter().any(|x| ok(&x.0)) { j[me].retain(|x| ok(&x.0)); } } }
         self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint });
+        if root && self.lim.hold > 0 { for s in 0..2 { if self.shared && s != self.me { continue; } let l: Vec<(Joint, f32)> = j[s].iter().filter_map(|x| plain(&x.0).map(|y| (y, x.1))).take(self.lim.hold).collect(); for x in l { if self.ok.map_or(true, |ok| s != self.me || ok(&x.0)) && !j[s].iter().any(|y| y.0 == x.0) { j[s].push(x); } } } }
         if root { if let Some(l) = &self.lean { let mut o: Vec<&(Joint, f32)> = l.mix.iter().collect(); o.sort_by(|x, y| y.1.total_cmp(&x.1)); for x in o.iter().take(12) { if !j[l.side].iter().any(|y| y.0 == x.0) { j[l.side].push((x.0, 0.0)); } } } self.expect(&j); }
         let (mut n, mut m) = (j[0].len(), j[1].len()); let mut a = vec![0.0f32; n * m];
         for x in 0..n { for y in 0..m { a[x * m + y] = self.ahead(&b, &j[0][x].0, &j[1][y].0); } }
@@ -169,8 +176,8 @@ pub fn search_worlds<J: Judge>(judge: &J, worlds: &[World], me: usize, ok: Optio
     let mut all: Vec<(Joint, f32)> = vec![]; for s in &t { let x = &s.nodes[0]; for (j, p) in x.js[me].iter().zip(&x.p[me]) { match all.iter_mut().find(|y| y.0 == *j) { Some(y) => y.1 += p + 0.01, None => all.push((*j, p + 0.01)) } } }
     let none = |t: &[Search<J>]| Found { mix: [vec![], vec![]], value: t.iter().map(|s| s.nodes[0].v).sum::<f32>() / t.len() as f32, nodes: t.len(), sims: 0, depth: 0, mean_depth: 0.0 };
     t.retain(|s| !s.nodes[0].val.is_empty()); if t.is_empty() || all.is_empty() { return none(&t); }
-    all.sort_by(|x, y| y.1.total_cmp(&x.1)); all.truncate(lim.root); let list: Vec<Joint> = all.iter().map(|x| x.0).collect(); let n = list.len(); for s in &mut t { if s.nodes[0].js[me] != list { s.offer(me, &list); } }
-    let solve = |t: &mut Vec<Search<J>>, iters: usize| -> Vec<f32> { let a: Vec<Vec<f32>> = t.iter().map(|s| s.mine(me)).collect(); let (p, q, v) = nash_worlds(&a, n, iters); for (z, s) in t.iter_mut().enumerate() { s.set(me, &p, &q[z], v[z]); } p };
+    all.sort_by(|x, y| y.1.total_cmp(&x.1)); all.truncate(lim.root); let list: Vec<Joint> = all.iter().map(|x| x.0).collect(); let n = list.len(); let late: Vec<bool> = list.iter().map(|x| lim.hold > 0 && late(&worlds[0].b, me, x)).collect(); for s in &mut t { if s.nodes[0].js[me] != list { s.offer(me, &list); } }
+    let solve = |t: &mut Vec<Search<J>>, iters: usize| -> Vec<f32> { let a: Vec<Vec<f32>> = t.iter().map(|s| { let mut a = s.mine(me); let m = a.len() / n; if lim.shy > 0.0 { for (r, l) in a.chunks_exact_mut(m).zip(&late) { if *l { r.iter_mut().for_each(|x| *x -= lim.shy); } } } a }).collect(); let (p, q, v) = nash_worlds(&a, n, iters); for (z, s) in t.iter_mut().enumerate() { s.set(me, &p, &q[z], v[z]); } p };
     solve(&mut t, 400); let (mut k, mut total) = (0usize, 0u64);
     if t.iter().any(|s| s.nodes[0].val.len() > 1) { while t0.elapsed() < lim.time && k < lim.nodes { let z = k % t.len(); let d = t[z].walk(0, 0); t[z].deepest = t[z].deepest.max(d); total += d as u64; k += 1; if k % 6 == 0 { solve(&mut t, 150); } } }
     let p = solve(&mut t, 1000); let top = p.iter().cloned().fold(0.0, f32::max); let v: Vec<(Joint, f32)> = list.iter().zip(&p).filter(|x| *x.1 >= 0.1 * top).map(|(j, &w)| (*j, w)).collect(); let z: f32 = v.iter().map(|x| x.1).sum();
@@ -195,7 +202,7 @@ pub fn replace<J: Judge>(judge: &J, c: &Chart, b: &Battle, open: [bool; 4], me: 
 pub fn replace_worlds<J: Judge>(judge: &J, worlds: &[(Battle, Chart, [bool; 4])], me: usize, lim: Limits, seed: u64) -> [u8; 2] {
     let opts = |b: &Battle, open: &[bool; 4], s: usize| -> Vec<[u8; 2]> { let v: Vec<u8> = b.bench(s).collect(); match (open[s * 2], open[s * 2 + 1]) {
         (false, false) => vec![[NONE; 2]], (true, true) if v.len() > 1 => vec![[v[0], v[1]], [v[1], v[0]]], _ if v.is_empty() => vec![[NONE; 2]], (true, _) => v.iter().map(|&i| [i, NONE]).collect(), _ => v.iter().map(|&i| [NONE, i]).collect() } };
-    let mine = opts(&worlds[0].0, &worlds[0].2, me); if mine.len() == 1 { return mine[0]; } let theirs: Vec<Vec<[u8; 2]>> = worlds.iter().map(|w| opts(&w.0, &w.2, 1 - me)).collect(); let cells = mine.len() * theirs.iter().map(|x| x.len()).sum::<usize>(); let l = Limits { time: lim.time / cells as u32, root: 12, ..lim }; let mut k = 0;
+    let mine = opts(&worlds[0].0, &worlds[0].2, me); if mine.len() == 1 { return mine[0]; } let theirs: Vec<Vec<[u8; 2]>> = worlds.iter().map(|w| opts(&w.0, &w.2, 1 - me)).collect(); let cells = mine.len() * theirs.iter().map(|x| x.len()).sum::<usize>(); let l = Limits { time: lim.time / cells as u32, root: 12, hold: 0, ..lim }; let mut k = 0;
     let a: Vec<Vec<f32>> = worlds.iter().zip(&theirs).map(|((b, c, _), o)| { let mut a = vec![]; for x in &mine { for y in o { k += 1; let (x, y) = if me == 0 { (x, y) } else { (y, x) }; let mut g = *b; g.dice = Dice::Fixed(0.5); g.send([x[0], x[1], y[0], y[1]], &mut Sends { judge, c }); let v = if g.over() { 1.0 - g.winner.min(1) as f32 } else { Search::new(judge, c, l, seed ^ k).run(&g).value }; a.push(if me == 0 { v } else { 1.0 - v }); } } a }).collect();
     let (p, ..) = nash_worlds(&a, mine.len(), 500); let mut k = 0; for i in 0..p.len() { if p[i] > p[k] { k = i; } } mine[k]
 }
@@ -224,7 +231,7 @@ pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: u
     // the other side brings what is expected of it with that share, and its best answer otherwise
     let t = lean.iter().map(|x| x.1).sum::<f32>(); let solve = |fs: &[Foe], iters: usize| { let l: Vec<Vec<f32>> = fs.iter().map(|f| { let m = f.pb.len(); f.val.chunks_exact(m).zip(&extra).flat_map(|(r, a)| { let e: f32 = r.iter().zip(&f.held).map(|(x, y)| x * y).sum(); r.iter().map(move |x| (1.0 - t) * x + e + a) }).collect() }).collect();
         let (p, mut q, v) = nash_worlds(&l, n, iters); if t > 0.0 { for (q, f) in q.iter_mut().zip(fs) { for (q, h) in q.iter_mut().zip(&f.held) { *q = (1.0 - t) * *q + h; } } } (p, q, v) }; let (mut p, mut q, mut v) = solve(&fs, 300); let mut k = 0usize;
-    let l = Limits { nodes: 24, root: 12, time: Duration::from_millis(100), ..lim };
+    let l = Limits { nodes: 24, root: 12, time: Duration::from_millis(100), hold: 0, ..lim };
     while t0.elapsed() < lim.time { let z = k % foes.len(); k += 1; let m = fs[z].pb.len(); let f = &fs[z];
         let near = |v: Vec<f32>, p: &[f32]| -> Vec<f32> { let top = v.iter().cloned().fold(f32::MIN, f32::max); let w: Vec<f32> = v.iter().map(|x| ((x - top) / 0.01).exp()).collect(); let t: f32 = w.iter().sum(); w.iter().zip(p).map(|(w, p)| 0.8 * p + 0.2 * w / t).collect() };
         let px = near((0..n).map(|i| (0..m).map(|j| f.val[i * m + j] * q[z][j]).sum::<f32>() + extra[i]).collect(), &p); let py = near((0..m).map(|j| -(0..n).map(|i| f.val[i * m + j] * p[i]).sum::<f32>()).collect(), &q[z]);
