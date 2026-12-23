@@ -1,0 +1,208 @@
+|t:|1798057449
+|gametype|doubles
+|player|p1|Opponent|170|1713
+|player|p2|StockvishTyranitar|170|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798057456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798057464
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|33/207
+|-damage|p1b: Basculegion|71/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Floette|67/100
+|-damage|p1b: Basculegion|51/100
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Ninetales|54/150
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798057466
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1798057471
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Ninetales|Blizzard|p1a: Floette
+|-damage|p1a: Floette|27/100
+|move|p1a: Floette|Draining Kiss|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|-heal|p1a: Floette|54/100|[from] drain|[of] p2a: Ninetales
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798057476
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|3
+|
+|t:|1798057480
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|77/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798057483
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|80/189
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798057485
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Sneasler|Dire Claw|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|105/150
+|move|p2b: Staraptor|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|52/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798057487
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|23/189
+|move|p1a: Salamence|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Staraptor
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|45/100
+|-heal|p2a: Ceruledge|148/150|[from] drain|[of] p1b: Sneasler
+|
+|upkeep
+|turn|7
+|
+|t:|1798057489
+|switch|p1a: Floette|Floette-Mega, L50, F|54/100
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Dire Claw|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|102/150
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|138/150|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798057493
+|switch|p1b: Salamence|Salamence, L50, F|52/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|turn|8
+|
+|t:|1798057497
+|move|p1b: Salamence|Draco Meteor|p2a: Ceruledge
+|-damage|p2a: Ceruledge|38/150
+|-unboost|p1b: Salamence|spa|2
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|75/150|[from] item: Sitrus Berry
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|22/100
+|-heal|p2a: Ceruledge|100/150|[from] drain|[of] p1a: Floette
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798057499
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Ceruledge|[miss]
+|-miss|p1b: Salamence|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798057501
+|move|p1b: Salamence|Draco Meteor|p2a: Ceruledge
+|-damage|p2a: Ceruledge|54/150
+|-unboost|p1b: Salamence|spa|2
+|move|p1a: Floette|Draining Kiss|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|-heal|p1a: Floette|49/100|[from] drain|[of] p2a: Ceruledge
+|faint|p2a: Ceruledge
+|
+|win|Opponent
