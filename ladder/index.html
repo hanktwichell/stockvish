@@ -93,9 +93,9 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvishy, Stockvish Bot and Stockvish 1.0 (paused), in [Gen 9 Champions] VGC 2026 Reg M-D. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
     <div class="filters">
-      <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">Both bots</button></div>
+      <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">All accounts</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
     </div>
     <dl class="facts">
@@ -204,7 +204,7 @@ function aceTable(v) {
   if (!v.aces) return '';
   const x = v.aces, name = vname(v.version), mine = r => games.filter(g => g.version === v.version && g.arm === r.arm && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot)).sort((a, b) => a.date < b.date ? -1 : 1);
   return `<section class="part"><h2>${esc(x.account)}: ${esc(name)}’s picks</h2>
-    <p class="note">One team and play style at a time, chosen as the best fit for ${esc(name)} from the results so far, for ${x.per} games on its own account. Then the next pick from the pairs still in contention. Performance is the rating at which the expected wins against the opponents met equal the actual wins, ± one standard error. ${x.rounds.some(r => r.start) ? '' : 'The first round starts when the account has Showdown’s bot rank.'}</p>
+    <p class="note">One team and play style at a time, chosen as the best fit for ${esc(name)} from the results so far, for ${x.per} games${x.standIn ? '' : ' on its own account'}. ${x.standIn ? `${esc(x.standIn)} plays these rounds until ${esc(x.account)} has Showdown’s bot rank. ` : ''}Then the next pick from the pairs still in contention. Performance is the rating at which the expected wins against the opponents met equal the actual wins, ± one standard error. ${x.rounds.some(r => r.start) ? '' : 'The first round starts when the account has Showdown’s bot rank.'}</p>
     <div class="scroll"><table><thead><tr><th class="num">Round</th><th>Team</th><th>Style</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Performance</th><th class="num">Ladder rating</th><th class="num">Games</th></tr></thead><tbody>${x.rounds.map((r, i) => { const gs = mine(r), w = gs.filter(g => g.result === 'win').length, p = performance(gs), e = gs.filter(g => g.ratingAfter != null), hi = Math.max(...e.map(g => g.ratingAfter));
       return `<tr><td class="num">${i + 1}</td><td>${esc(r.team)}<div class="small">${esc(r.why)}</div></td><td>${esc(r.style)}</td><td class="num">${gs.length ? `${w}-${gs.length - w}` : '–'}</td><td class="num">${pct(w, gs.length)}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${e.length ? `${e[e.length - 1].ratingAfter}<div class="small">highest ${hi}</div>` : '–'}</td><td class="num">${gs.length}/${x.per}</td></tr>`; }).join('')}</tbody></table></div></section>`;
 }
