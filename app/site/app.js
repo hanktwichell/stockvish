@@ -106,6 +106,16 @@ async function init() {
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
+  Picture.init({
+    api, format: () => S.format,
+    areas: { mine: $('#my-paste'), opp: $('#opp-paste') },
+    paste: { mine: () => $('#my-paste').value, opp: () => (S.sheets === 'open' ? $('#opp-paste').value : '') },
+    noteAt: { mine: () => $('#my-read'), opp: () => $('#opp-read') },
+    use: {
+      mine: paste => { $('#my-paste').value = paste; localStorage.setItem('vgc.myPaste', paste); parseMine(); },
+      opp: paste => setOpponent({ paste }),
+    },
+  });
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -261,6 +271,7 @@ function deleteSavedTeam() {
 }
 
 async function parseMine() {
+  Picture.note('mine');
   const paste = $('#my-paste').value.trim();
   if (!paste) { S.my = { team: [], summaries: [], problems: [] }; teamStrip($('#my-team'), []); renderKeepRow(); return; }
   try {
@@ -275,6 +286,7 @@ async function parseMine() {
 }
 
 async function parseOpp() {
+  Picture.note('opp');
   try {
     if (S.sheets === 'open') {
       const paste = $('#opp-paste').value.trim();

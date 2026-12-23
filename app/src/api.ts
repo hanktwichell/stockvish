@@ -171,6 +171,19 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/parse-team') {
         return send(200, await parseTeamFor(body.format, body.paste || ''));
   }
+  if (method === 'POST' && p === '/api/read-team') {
+    // A team from the text the page read off a picture of the game's team screen (web/team-image.js).
+    const { languageOf, readTeam } = await import('./data/team-image.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Team pictures come from Pokémon Champions. Choose one of its regulations at the top first.');
+    const script = String(body.script || 'eng');
+    if (body.names) return send(200, languageOf(script, (body.names as unknown[]).map(String)));
+    const r = readTeam(f, script, body.moves || [], body.stats);
+    return send(200, {
+      lang: r.lang, notes: r.notes, paste: exportTeam(r.mons.map(m => m.set)),
+      mons: r.mons.map(m => ({ species: m.set.species, unsure: m.unsure, exactPoints: m.exactPoints })),
+    });
+  }
   if (method === 'POST' && p === '/api/likely-sets') {
     // Closed team sheets: most likely sets for a list of species (with any revealed info).
         const f = await factoryFor(body.format);
