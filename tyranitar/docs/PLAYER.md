@@ -115,6 +115,8 @@ largest process was 102 MB.
 v1.4, with its memory on, went through the four rows again: 3,317 decisions, no illegal move and no fallback; slowest move 2.04 s, slowest preview 7.9 s, largest process 96 MB.
 It also fixes a fallback v1.3 could have: when the team file names an item or ability the engine doesn't know, it now plans without that item or ability.
 
+v1.5 went through them too: 3,227 decisions, no illegal move and no fallback; slowest move 2.03 s, slowest preview 7.7 s, largest process 95 MB.
+
 For v1.2: at 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
 was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
 foresee a transformation.
@@ -221,6 +223,8 @@ v1.4 remembers what they brought. v1.5 also uses what the harness remembers of t
 
 On 759 first turns from the ladder against teams met before, the surprise falls from 2.91 to 2.51, and playing the turns on to the end against the real reply gives
 **+1.0 point of win chance a game** (+0.3 to +1.7). The same for turn 2 gave -0.3 ± 0.5 and was taken out.
+
+In the 400 games against six returning teams above it won 336-64 (84.0%), v1.4 326-74 on the same pairings: +2.5 points ± 5.3, so no loss and no proven gain.
 
 ### Dragonite's predictions, learned again
 
