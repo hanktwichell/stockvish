@@ -1,14 +1,16 @@
 # The player
 
 Tyranitar was built to tune spreads; the pilot that plays its tuning games looks one turn ahead. This is a separate player for real
-games at full thinking time. The first match (`versus/results`), which the one-turn pilot played, was lost with 33%.
+games at full thinking time. Versions: **v1.0** is the player of the open-team match (28d4b24f), **v1.1** added the ladder
+network, hidden sets and picks at preview (c44e8f9f), **v1.2** adds what people do.
+The first match (`versus/results`), which the one-turn pilot played, was lost with 33%.
 
 **Correction.** This page used to lead with a 303-147 win (67.3%) over Dragonite v1.3.1 "at its ladder settings". That wasn't quite
 its ladder strength. In the open-team match program Dragonite's own networks reach its moves but not its team preview, which used
 the repository's small default evaluation unless two environment variables were set, and they weren't. Every open-team score against
 Dragonite below has this flaw, in Tyranitar's favour, by an amount not yet measured. The hidden-team matches in Showdown don't.
 
-**The fair match.** Versus then played the same version (28d4b24f) against Dragonite v1.3.2 with its own networks at preview too: open teams, 2 s a
+**The fair match.** Versus then played v1.0 (28d4b24f) against Dragonite v1.3.2 with its own networks at preview too: open teams, 2 s a
 move, **994-671, 59.7%** (95% range 57.3-62.1). It was planned for 2,250 games and stopped at 1,665 at the owner's request.
 
 ```rust
@@ -44,7 +46,7 @@ from expecting the right things, not from depth.
 
 ## Results with open teams
 
-These are from the version before the ladder network and hidden sets (28d4b24f); see the correction at the top.
+These are from v1.0, before the ladder network and hidden sets (28d4b24f); see the correction at the top.
 
 Every ± is one standard error; the 95% range is about twice as wide.
 
