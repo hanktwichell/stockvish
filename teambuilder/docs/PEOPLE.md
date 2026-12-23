@@ -69,7 +69,7 @@ About half of the simulator's matchup differences are luck in 10 games, so the l
 
 ## Matchups of the best teams
 
-`scripts/match-prep.py` combines the two for six teams, after about 590 simulated games each against the tournament field: [`results/matches/prep.md`](../results/matches/prep.md). Mega Raichu Y + Mega Salamence with the core comes first by both: 63% by the matches (59% after the search's correction) and 66.5 ± 1.8% in the simulator. Our Salamence / Kingambit / Arcanine-Hisui team is 62% and 64%. Mega Charizard Y + Mega Metagross + Regidrago is the one they disagree on: 58% corrected against 42%.
+`scripts/match-prep.py` combines the two for six teams, after about 590 simulated games each against the tournament field: [`results/matches/prep.md`](../results/matches/prep.md). Mega Raichu Y + Mega Salamence with the core is the best new team by both: 59% by the matches after the search's correction (63% before) and 66.5 ± 1.8% in the simulator. Our Salamence / Kingambit / Arcanine-Hisui team is level with it at 62% and 64%. Mega Charizard Y + Mega Metagross + Regidrago is the one they disagree on: 58% corrected against 42%.
 
 Most of the six have trouble with Kingambit and Indeedee-F, and with rain or Archaludon teams. All do well against Rillaboom, Primarina and Heatran, which are most of the Froslass teams.
 
