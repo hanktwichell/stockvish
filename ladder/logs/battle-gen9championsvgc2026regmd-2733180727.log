@@ -1,0 +1,170 @@
+|t:|1797999157
+|gametype|doubles
+|player|p1|Opponent|265|1575
+|player|p2|Stockvishy|266|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797999194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797999210
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|94/100
+|cant|p1a: Excadrill|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Excadrill|[spread] p1a,p1b
+|-damage|p1a: Excadrill|47/100
+|-damage|p1b: Tyranitar|76/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|-damage|p2a: Ninetales|141/150|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797999230
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Excadrill|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|178/189|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797999244
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|183/207
+|-damage|p2b: Staraptor|10/189
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p1a: Milotic|94/100|[from] Sandstorm
+|faint|p2b: Staraptor
+|upkeep
+|
+|t:|1797999247
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|141/150
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ninetales|atk|1
+|turn|4
+|
+|t:|1797999259
+|move|p2b: Ninetales|Blizzard|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Milotic|81/100
+|-damage|p1b: Staraptor|4/100
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Milotic|Scald|p2b: Ninetales
+|-damage|p2b: Ninetales|92/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797999259
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|129/137
+|turn|5
+|
+|t:|1797999271
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2b: Ninetales|Blizzard|p1a: Milotic|[spread] p1b
+|-activate|p1a: Milotic|move: Protect
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797999272
+|switch|p1b: Excadrill|Excadrill, L50, M|47/100
+|turn|6
+|
+|t:|1797999283
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p2b: Ninetales|Blizzard|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797999288
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Ninetales|Blizzard|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|win|Stockvishy
