@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:54:45.097Z",
+ "updated": "2026-12-23T23:57:20.684Z",
  "versions": [
   {
    "version": "1.0",
@@ -712,6 +712,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733577224",
+   "date": "2026-12-23T23:54:48.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "tyranitar-1.5",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1821,
+   "ratingAfter": 1830,
+   "oppRating": 1608,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Raichu",
+    "Staraptor",
+    "Gholdengo",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Raichu",
+    "Staraptor"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733577224",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733577224.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733577224.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733576829-ml88dt542u5cfw45ubqroyp2b1v3q9mpw",
+   "date": "2026-12-23T23:53:38.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Floette Goodstuff (Kingambit)",
+   "teamId": null,
+   "rating": 1810,
+   "ratingAfter": 1785,
+   "oppRating": 1725,
+   "opp": "0c7effcaec",
+   "oppBot": false,
+   "ourBrought": [
+    "Rillaboom",
+    "Sneasler",
+    "Kingambit",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Gengar",
+    "Incineroar",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Gengar",
+    "Dragonite",
+    "Incineroar",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733576829-ml88dt542u5cfw45ubqroyp2b1v3q9mpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733576829-ml88dt542u5cfw45ubqroyp2b1v3q9mpw.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733574945",
    "date": "2026-12-23T23:48:09.000Z",
