@@ -1,0 +1,150 @@
+|t:|1798050713
+|gametype|doubles
+|player|p1|Stockvishy|266|1775
+|player|p2|Opponent|1|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798050721
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798050724
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Froslass|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Basculegion|155/210
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|168/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798050726
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|2
+|
+|t:|1798050728
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Rock Slide|p1b: Indeedee|[spread] p1a,p1b
+|-crit|p1b: Indeedee
+|-damage|p1a: Basculegion|119/210
+|-damage|p1b: Indeedee|120/177
+|move|p2b: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Basculegion|63/100|[from] Recoil
+|cant|p1a: Basculegion|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798050729
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798050731
+|move|p1b: Sneasler|Rock Slide|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|75/100
+|-damage|p2b: Basculegion|27/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|48/155
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|cant|p2b: Basculegion|flinch
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798050731
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1798050733
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798050736
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Sneasler|33/155|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|20/100y
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|45/100|[from] item: Sitrus Berry
+|move|p2a: Archaludon|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798050738
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|win|Stockvishy
