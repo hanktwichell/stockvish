@@ -5,7 +5,7 @@
 //!
 //! Writes OUT_PREFIX.x (f32 rows of `human::N` features, little-endian) and OUT_PREFIX.g (per row, two i32: the
 //! decision's number and 1 if chosen) OUT_PREFIX.ex (per row, `human::option_ids`' five i32) and OUT_PREFIX.id (per row, two i32: the Pokémon's base species and the
-//! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
+//! option's move, -1 a switch, -2 pass, -3 Struggle), and OUT_PREFIX.d (per decision, a line "BATTLE_ID SIDE TURN"). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
 //!
 //! With LOGACTS_SIDE_RATING=LO[:HI] set, only the choices of a side whose own rating is in [LO, HI) (0 for an
@@ -89,6 +89,7 @@ fn main() {
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
     let mut oe = std::io::BufWriter::new(std::fs::File::create(format!("{}.ex", a[2])).unwrap());
     let mut oi = std::io::BufWriter::new(std::fs::File::create(format!("{}.id", a[2])).unwrap());
+    let mut od = std::io::BufWriter::new(std::fs::File::create(format!("{}.d", a[2])).unwrap());
     let (mut opx, mut opg) = if pairs {
         (
             Some(std::io::BufWriter::new(std::fs::File::create(format!("{}.px", a[2])).unwrap())),
@@ -300,6 +301,7 @@ fn main() {
                     }
                     rows += 1;
                 }
+                writeln!(od, "{g} {s} {turn}").unwrap();
                 decisions += 1;
             }
             if score && hm.is_some() {
