@@ -1,0 +1,362 @@
+|t:|1798046722
+|gametype|doubles
+|player|p1|Opponent|1|1737
+|player|p2|StockvishTyranitar|170|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798046729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798046732
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Politoed|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|103/189
+|move|p2b: Staraptor|Close Combat|p1a: Politoed
+|-damage|p1a: Politoed|29/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p1b: Annihilape|Drain Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|74/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798046732
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798046735
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798046737
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|3
+|
+|t:|1798046740
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|36/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|61/100|[from] item: Sitrus Berry
+|move|p2b: Ninetales|Encore|p1b: Annihilape
+|-start|p1b: Annihilape|Encore
+|move|p1b: Annihilape|Protect||[still]
+|-fail|p1b: Annihilape
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798046742
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p2b: Ninetales|Blizzard|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|70/100
+|-damage|p1b: Golisopod|83/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Ceruledge|Bitter Blade|p1a: Archaludon
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|11/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2a: Ceruledge
+|-damage|p2a: Ceruledge|90/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|17/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798046744
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Ninetales|Encore|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|none
+|-heal|p1a: Archaludon|23/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798046746
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-damage|p1a: Archaludon|14/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Flash Cannon|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-heal|p1a: Archaludon|20/100y|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798046748
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2b: Ninetales|Blizzard|p1b: Golisopod|[spread] 
+|-activate|p1a: Archaludon|move: Protect
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p1a: Archaludon|26/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798046750
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1a: Archaludon|Flash Cannon|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|51/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|88/150|[from] item: Sitrus Berry
+|
+|-heal|p1a: Archaludon|32/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798046753
+|switch|p1b: Annihilape|Annihilape, L50, F|61/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|18/100
+|move|p1a: Archaludon|Dragon Pulse|p2b: Ceruledge
+|-damage|p2b: Ceruledge|30/150
+|
+|-heal|p1a: Archaludon|38/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798046755
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Ninetales|Encore|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p1b: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|15/207
+|-heal|p1b: Annihilape|63/100|[from] drain|[of] p2b: Kingambit
+|
+|-heal|p1a: Archaludon|44/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798046757
+|move|p2b: Kingambit|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|16/100
+|move|p2a: Ninetales|Encore|p1a: Archaludon
+|-start|p1a: Archaludon|Encore
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p1b: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Annihilape|19/100|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Archaludon|50/100g|[from] item: Leftovers
+|upkeep
+|
+|t:|1798046757
+|switch|p2b: Ceruledge|Ceruledge, L50, M|30/150
+|turn|12
+|
+|t:|1798046760
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p2b: Ceruledge|Bitter Blade|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-heal|p1a: Archaludon|56/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798046760
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|83/100
+|turn|13
+|
+|t:|1798046762
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p1a: Archaludon|62/100|[from] item: Leftovers
+|-end|p1a: Archaludon|Encore
+|upkeep
+|turn|14
+|
+|t:|1798046764
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Golisopod|Sucker Punch|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|104/150
+|move|p2b: Ninetales|Blizzard|p1b: Golisopod|[spread] p1a
+|-miss|p2b: Ninetales|p1b: Golisopod
+|-damage|p1a: Archaludon|30/100
+|-status|p1a: Archaludon|frz
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p1a: Archaludon|frz
+|
+|-heal|p1a: Archaludon|36/100 frz|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798046766
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-damage|p1a: Archaludon|31/100 frz
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Blizzard|p1a: Archaludon|[spread] 
+|-miss|p2b: Ninetales|p1a: Archaludon
+|-miss|p2b: Ninetales|p1b: Golisopod
+|cant|p1a: Archaludon|frz
+|
+|-heal|p1a: Archaludon|37/100 frz|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798046768
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-damage|p1a: Archaludon|32/100 frz
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Ninetales|Blizzard|p1a: Archaludon|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|upkeep
+|turn|17
+|
+|t:|1798046770
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|69/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|
+|upkeep
+|turn|18
+|
+|t:|1798046772
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|54/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Freeze-Dry|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|40/100
+|
+|upkeep
+|turn|19
+|
+|t:|1798046774
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|26/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Blizzard|p1b: Golisopod|[miss]
+|-miss|p2b: Ninetales|p1b: Golisopod
+|
+|upkeep
+|turn|20
+|
+|t:|1798046776
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|4/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Freeze-Dry|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishTyranitar
