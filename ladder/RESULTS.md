@@ -89763,6 +89763,17 @@ Team preview: Heatran, Rillaboom, Froslass, Kingambit, Basculegion, Salamence
 - Basculegion (fainted): Wave Crash, Last Respects
 - Heatran (fainted)
 
+## Tyranitar v0.1 against Dragonite v1.3.2, on the ladder
+
+The same teams, played by each in one shuffled run against the ladder's opponents (not each other): 100 games each.
+
+| Team | Tyranitar v0.1 | Dragonite v1.3.2 |
+|---|---|---|
+| Team A (run5 built-02) | 0-0 | 0-0 |
+| Recommended S (ladder Snow) | 0-0 | 0-0 |
+| Mega Floette + Mega Garchomp-Z (Dragapult) | 0-0 | 0-0 |
+| **All** | 0-0 | 0-0 |
+
 ## Stockvish Dragonite v1.3.2: old spreads against new
 
 The same teams with their original spreads and with spreads tuned by Stockvish Tyranitar, shuffled together, 125 games each, all greedy.
