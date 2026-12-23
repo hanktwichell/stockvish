@@ -6,12 +6,12 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'t12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'t13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
 MATCHES = [('d16', 'd15', 342, 258),                                                                # engine/docs/ENGINE.md, before v1.6's last fix
            ('d15', 't11', *score('results/tyranitar2/games.jsonl')), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
-           ('t12', 'd15', 121, 79),                                                                 # tyranitar/docs/PLAYER.md, hidden teams
+           ('t13', 'd15', 119, 81), ('t12', 'd15', 121, 79),                                                                 # tyranitar/docs/PLAYER.md, hidden teams
            ('d15', 'd14', 219, 181), ('d14', 'd13', 313, 287),                                        # engine/docs/ENGINE.md
            ('models13', 'd12', 99, 101), ('d13', 'models13', 97, 103),                                 # ladder/versions.json: v1.3 in two steps
            ('d11', 'd10', 36, 24), ('d11', 'd10', 50, 30)]
@@ -19,7 +19,7 @@ def who(g):
     v, a = g['version'], g['arm']
     v = {'1.3.1': '1.4', '1.3.2': '1.5', 'tyranitar-0.1': 'tyranitar-1.2', 'tyranitar-1.1': 'tyranitar-1.2'}.get(v, v)   # their names until Dec 23, 2026
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
-    return 'pilots' if v == 'pilots' else 't12' if v == 'tyranitar-1.2' else 'd' + v.replace('.', '')
+    return 'pilots' if v == 'pilots' else ('t' + v[10:] if v.startswith('tyranitar-') else 'd' + v).replace('.', '')
 G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
