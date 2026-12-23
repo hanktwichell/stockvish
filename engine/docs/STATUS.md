@@ -46,16 +46,16 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Dragonite v1.7 (finished Dec 23; not on the ladder: the owner decides)
+## Dragonite v1.7 (finished Dec 23; on the ladder from 19:00 UTC the same day, Team A greedy first)
 
 - Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
 - New since v1.6: a second look at what the opponent will do, once the search knows how well each of their options does (`rp`);
   a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
-- Not yet measured against Tyranitar or on the ladder. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Next measurements: the ladder, and Versus's 2,250 games against Tyranitar v1.3 (from about 20:10 UTC). Spec and measurements: docs/ENGINE.md, Dec 23.
 
-## Dragonite v1.6 (finished Dec 23; on the ladder from the same day)
+## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
 
-- On the ladder since 11:28 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
+- On the ladder from 11:28 to 19:00 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
   and style search on another account.
   Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
@@ -82,7 +82,7 @@ regularly (`docs/agent2/STATUS.md`).
 ## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
 
 **Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on gets
-a number of its own (v1.4, v1.5, ...; called 1.3.1, 1.3.2 until the owner renumbered them on Dec 23), each frozen by the integrator before it plays; changes to logging, docs or tools that
+a number of its own (v1.4, v1.5, ...), each frozen by the integrator before it plays; changes to logging, docs or tools that
 change no decision keep the version. v1.3 as tested is b91ef07's.**
 
 The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on

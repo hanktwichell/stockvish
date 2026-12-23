@@ -3,8 +3,10 @@
 **Names (the owner, Dec 22, 2026).** Stockvish is the engine, and each model that plays has a name of its own. This
 folder's is **Stockvish Dragonite v1.x**: the search with its settings, value network and human model, frozen under
 one number. The numbers v1.0 to v1.3 are as they were; the owner renumbered the later ones on
-Dec 23: **v1.4** was called 1.3.1 (d26eae8d), **v1.5** 1.3.2 (059d7bc3, on the ladder now) and **v1.6** 1.3.3 (the candidate).
-Their data files were renamed with them (`vnet_v14.json`, `human_policy_v14.json`, which v1.5 uses too; `vnet_v16.json`,
+Dec 23: **v1.4** was called 1.3.1 (d26eae8d), **v1.5** 1.3.2 (059d7bc3; on the ladder as Stockvishy) and **v1.6** 1.3.3 (14e7b1fa).
+**v1.7** (6a9105eb) is on the ladder as Stockvish Bot. A version gets its number once it has passed its tests, is a candidate until then, and never
+changes it (`../docs/WORKING_TOGETHER.md`).
+The renumbered versions' data files were renamed too (`vnet_v14.json`, `human_policy_v14.json`, which v1.5 uses too; `vnet_v16.json`,
 `human_policy_v16.json`); commits and game records from before Dec 23 have the old names (`..._v131.json`, `..._v133.json`). The new engine rebuild, another session's, is **Stockvish Tyranitar
 vX.Y**. (In the team lists, Dragonite and Tyranitar are the Pokémon.)
 
@@ -1446,7 +1448,7 @@ See the log at the end of this file.
   measured against Tyranitar or on the ladder.
 - Dec 23, **v1.7 as proposed**: v1.6's spec with `:rp=…/data/candidates/reply_v17.json:ag=1` added:
   `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own:rp=…/reply_v17.json:ag=1`.
-- Dec 23, **the human model 2.4 times faster** (v1.8; the version constant is 1.8 from here). Nine tenths of a played-on game was
+- Dec 23, **the human model 2.4 times faster** (the v1.8 candidate; the engine calls itself `1.8-candidate` from here). Nine tenths of a played-on game was
   the model choosing the players' moves. It now works its embeddings and standardization out once as it loads, skips features that are 0,
   uses eight-wide instructions where the processor has them (x86-64 with AVX2, tested for at run time; elsewhere as before), finds
   features by number instead of by name, makes one damage estimate for both Pokémon, and has no hash maps. `bench_search`: `joint_probs`
