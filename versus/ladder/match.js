@@ -10,6 +10,9 @@
 //     UNTIL         unix time after which no new game starts
 //
 // A block is every ordered pairing of the teams once, shuffled; A is player 1 in even blocks. Both memories start empty.
+// With ROUNDS=10 SPLIT=2 the argument is a part (0 or 1) instead: all ten blocks one after the other, of the pairings where
+// B's team is in this part, with one memory from start to end. What A remembers of a team of B's is then what it would
+// remember in one process, for a version that learns from its own earlier games in a pairing.
 // Stopped, it carries on where it left off, with the memories as they were after the last game on record.
 const fs = require('fs'), path = require('path');
 const E = process.env, block = +process.argv[2], at = (d, f) => require(path.join(path.resolve(d), 'harness', f));
@@ -17,12 +20,17 @@ const {runBattle} = at(E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/teams'), {r
 const K = [E.A_KEY, E.B_KEY], teams = loadTeams(E.TEAMS), out = f => path.join(E.OUT, f);
 fs.mkdirSync(out('mem'), {recursive: true});
 
+const rounds = +(E.ROUNDS || 0), split = +(E.SPLIT || 1);
 const mem = K.map(k => path.resolve(out(`mem/${k}.${block}.json`)));
 const lines = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }) : [];
-const done = new Set(lines(out('games.jsonl')).filter(r => r.game === block).map(r => r.at));
-const order = teams.flatMap((_, i) => teams.map((_, j) => [i, j]));
-const r = rng(hashSeed('block:' + block));
-for (let k = order.length - 1; k > 0; k--) { const x = r.int(k + 1); [order[k], order[x]] = [order[x], order[k]]; }
+const key = (b, x) => rounds ? b * 1000 + x : x;   // of a game in this process
+const done = new Set(lines(out('games.jsonl')).filter(r => rounds ? r.j % split === block : r.game === block).map(r => key(r.game, r.at)));
+function shuffled(block) {
+  const order = teams.flatMap((_, i) => teams.map((_, j) => [i, j])), r = rng(hashSeed('block:' + block));
+  for (let k = order.length - 1; k > 0; k--) { const x = r.int(k + 1); [order[k], order[x]] = [order[x], order[k]]; }
+  return order.map(([i, j], x) => ({b: block, x, i, j}));
+}
+const order = rounds ? Array.from({length: rounds}, (_, b) => shuffled(b)).flat().filter(g => g.j % split === block) : shuffled(block);
 // a game cut short after it was remembered and before it was recorded: take the memories from before it
 for (const m of mem) for (const f of fs.readdirSync(path.dirname(m))) {
   const x = f.startsWith(path.basename(m) + '.before') && +f.split('.before')[1];
@@ -83,11 +91,11 @@ function recorder() {
 }
 
 (async () => {
-  for (let x = 0; x < order.length; x++) {
-    if (done.has(x)) continue;
+  for (const {b: block, x, i, j} of order) {
+    const id = key(block, x); if (done.has(id)) continue;
     if (Date.now() / 1000 > +(E.UNTIL || Infinity)) break;
-    const [i, j] = order[x], ap = block % 2, sides = ap ? [1, 0] : [0, 1], rec = recorder(), memo = [];
-    for (const m of mem) fs.writeFileSync(`${m}.before${x}`, fs.existsSync(m) ? fs.readFileSync(m) : '');
+    const ap = block % 2, sides = ap ? [1, 0] : [0, 1], rec = recorder(), memo = [];
+    for (const m of mem) fs.writeFileSync(`${m}.before${id}`, fs.existsSync(m) ? fs.readFileSync(m) : '');
     const before = player.map(p => ({...p.stats})), t0 = Date.now();
     const spy = z => ({choose: (q, c) => (memo[z] = c.memo, player[z].choose(q, c)), endGame: (c, w) => player[z].endGame(c, w)});
     const spec = sides.map(z => ({name: K[z], team: teams[z ? j : i].sets, player: spy(z)}));
@@ -108,7 +116,7 @@ function recorder() {
     fs.appendFileSync(out('games.logs.jsonl'), JSON.stringify({i, j, game: block, log: rec.raw}) + '\n');   // Showdown's own log, step by step
     fs.appendFileSync(out('games.replays.jsonl'), JSON.stringify({i, j, game: block, steps: rec.steps}) + '\n');
     fs.appendFileSync(out('games.jsonl'), JSON.stringify(row) + '\n');
-    for (const m of mem) fs.rmSync(`${m}.before${x}`);
+    for (const m of mem) fs.rmSync(`${m}.before${id}`);
     if (E.TELL) console.log(JSON.stringify(row));
   }
   for (const p of player) await p.close();

@@ -2,9 +2,13 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.3.2 against Tyranitar before v0.1](#dragonite-v132-against-tyranitar-before-v01), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
-- [Dragonite v1.3.2 against v1.3.1](#dragonite-v132-against-v131), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
-- [Dragonite against Tyranitar](#dragonite-against-tyranitar), open teams in one simulator (`src/`, `results/`, `site/`)
+- [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
+- [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
+- [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
+
+The owner renumbered the versions on December 23, 2026: Dragonite v1.3.1, v1.3.2 and v1.3.3 are now v1.4, v1.5 and v1.6. Tyranitar's
+first pilot is v1.0, the player after it v1.1, and the first on the ladder, called v0.1 until then, v1.2. The networks' files
+(`vnet_v131.json`), the keys in the saved games of `results/v15/` and older commit messages keep the old numbers.
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
@@ -13,37 +17,37 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
-## Dragonite v1.3.2 against Tyranitar before v0.1
+## Dragonite v1.5 against Tyranitar v1.1
 
-Tyranitar's searching player (`28d4b24f`, `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
+Tyranitar v1.1 (`28d4b24f`, the first with a search; `tyranitar/docs/PLAYER.md`) against v1.5 (`059d7bc3`) in the match program below, with
 every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
 
-- This Tyranitar can't guess hidden sets, so this can't be played as on the ladder. v1.3.2's set guesses and memory have
+- This Tyranitar can't guess hidden sets, so this can't be played as on the ladder. v1.5's set guesses and memory have
   nothing to do here; what is left of it is the longer preview.
 - Tyranitar learned to predict from 7,421 of Dragonite's own decisions. Dragonite hasn't studied it back.
 - At team preview Dragonite takes 8 s and Tyranitar 2.4 s.
 - The networks are also given by environment (`run.sh`): at this commit the spec's `m=` and `hm=` don't reach team preview.
 
-## Dragonite v1.3.2 against v1.3.1
+## Dragonite v1.5 against v1.4
 
-**v1.3.2 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v132/RESULTS.md`.
+**v1.5 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v15/RESULTS.md`.
 
 
-v1.3.2's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
+v1.5's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
 match is played as on the ladder, unlike the one below.
 
 - **Referee:** Pokémon Showdown (`6b6a5c7b`), Regulation M-D, through `engine/harness/battle.js`.
-- **Players:** v1.3.2 at `059d7bc3` and v1.3.1 at `d26eae8d`, each from its own checkout with its own harness, network files
-  and ladder settings (`results/v132/run.sh`): 2 s a move for both, at team preview 8 s for v1.3.2 and 2.4 s for v1.3.1.
-- **Closed sheets:** neither sees the other's sets, spreads or picks. v1.3.2 guesses sets from a file of real teams; our own
+- **Players:** v1.5 at `059d7bc3` and v1.4 at `d26eae8d`, each from its own checkout with its own harness, network files
+  and ladder settings (`results/v15/run.sh`): 2 s a move for both, at team preview 8 s for v1.5 and 2.4 s for v1.4.
+- **Closed sheets:** neither sees the other's sets, spreads or picks. v1.5 guesses sets from a file of real teams; our own
   15 are taken out of it, or it would look them up.
 - **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
-  nothing and meet each team 15 times in it, on both sides equally often. v1.3.2 is player 1 in every other block.
+  nothing and meet each team 15 times in it, on both sides equally often. v1.5 is player 1 in every other block.
 
 `ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
 match's page every five minutes.
 
-## Dragonite against Tyranitar
+## Dragonite v1.4 against Tyranitar v1.0
 
 Between the repository's two engines.
 
@@ -60,7 +64,7 @@ Read a result with these in mind (the first three are from Dragonite's session):
 - Dragonite searches with the simulator that referees, so any rule that simulator gets wrong favours Dragonite.
 - `hp=0.9` makes Dragonite expect a human-like opponent, which is tuned for the ladder and costs it a little here; `ad`
   corrects for it during a game.
-- Its team preview used the repository's default networks, not v1.3.1's: the spec's `m=` and `hm=` don't reach it at this commit.
+- Its team preview used the repository's default networks, not v1.4's: the spec's `m=` and `hm=` don't reach it at this commit.
   Found after the match; what it cost Dragonite wasn't measured.
 - Ten games say little about one pairing (about ±30 points). The total over all pairings is the result.
 - Open teams and no memory of opponents aren't ladder conditions.
@@ -99,6 +103,6 @@ Recording changes nothing in the games: 225 games against `greedy` were identica
 ### The match of December 22, 2026
 
 `results/` holds it: `teams.txt` (the 15 teams on `main` that day), `run.sh` (the exact settings), `games.jsonl` (one line a game).
-Dragonite is v1.3.1 (`d26eae8d`), Tyranitar `3b5b5abc` with the setting its own session measured as its best (`width=12:200:0`,
+Dragonite is v1.4 (`d26eae8d`), Tyranitar `3b5b5abc` with the setting its own session measured as its best (`width=12:200:0`,
 5,000 preview games). **Dragonite won 1,507-743 (67.0% ± 1.9)**; see `results/RESULTS.md`. 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
 looks one turn ahead and takes about 10 ms a move against Dragonite's 2 s, so this measures the two pilots, not Tyranitar's spreads.
