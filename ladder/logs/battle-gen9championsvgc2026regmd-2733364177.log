@@ -1,0 +1,148 @@
+|t:|1798038651
+|gametype|doubles
+|player|p1|Opponent|265|1566
+|player|p2|Stockvishy|266|1777
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798038659
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798038675
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|90/100
+|cant|p1a: Staraptor|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Gholdengo|78/100
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798038675
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798038689
+|move|p1a: Excadrill|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Dazzling Gleam|p1a: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Excadrill|65/100
+|-damage|p1b: Gholdengo|56/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798038691
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1798038705
+|move|p2b: Basculegion|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Basculegion|170/205|[from] Recoil
+|move|p1a: Excadrill|High Horsepower|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|
+|t:|1798038706
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798038718
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-heal|p1a: Excadrill|71/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798038728
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Excadrill|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|-damage|p2b: Rillaboom|160/204|[from] Recoil
+|move|p1b: Milotic|Icy Wind|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|126/204
+|-unboost|p2b: Rillaboom|spe|1
+|
+|-heal|p2b: Rillaboom|138/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798038735
+|move|p2b: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|27/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|52/100|[from] item: Sitrus Berry
+|move|p2a: Floette|Dazzling Gleam|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy

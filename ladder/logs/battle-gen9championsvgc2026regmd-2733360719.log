@@ -1,0 +1,160 @@
+|t:|1798038111
+|gametype|doubles
+|player|p1|Stockvishy|266|1815
+|player|p2|Opponent|1|1772
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798038119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|turn|1
+|
+|t:|1798038122
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dondozo|Earthquake|p1b: Sneasler|[spread] p1b
+|-immune|p1a: Dragonite
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Heat Wave|p2a: Dondozo
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|88/100
+|
+|-heal|p2a: Dondozo|94/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798038124
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798038128
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798038130
+|move|p2a: Dondozo|Order Up|p1b: Basculegion
+|-damage|p1b: Basculegion|92/210
+|-boost|p2a: Dondozo|atk|1
+|move|p1a: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|70/100
+|move|p1b: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|46/100
+|
+|-heal|p2a: Dondozo|52/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798038132
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Dondozo|Order Up|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|67/168
+|-boost|p2a: Dondozo|atk|1
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2a: Dondozo|58/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798038134
+|move|p1a: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|26/100
+|move|p1b: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|1/100
+|move|p2a: Dondozo|Order Up|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p2a: Dondozo|6/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798038135
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|
+|t:|1798038138
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Basculegion|Liquidation|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|12/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798038140
+|move|p1b: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1a: Indeedee|Psychic|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|58/100
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798038140
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|8
+|
+|t:|1798038142
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1b: Basculegion
+|move|p2a: Golisopod|Leech Life|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Golisopod|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|Opponent
