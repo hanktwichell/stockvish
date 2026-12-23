@@ -5,7 +5,7 @@
 # match is complete.
 cd "$(dirname "$0")" || exit 1
 exec 9>"/tmp/versus-live-$2.lock"; flock -n 9 || { echo "already running"; exit 1; }
-LIVE=https://raw.githubusercontent.com/hanktwichell/stockvish/claude/optimistic-fermi-8y2jab/versus/$2/; R=$1; P=$2; saved=0
+B=$(git branch --show-current); LIVE=https://raw.githubusercontent.com/hanktwichell/stockvish/$B/versus/$2/; R=$1; P=$2; saved=0
 while :; do
   t=$(date +%s); nice python3 viz/export.py $R/games.jsonl $P --site --planned 2250 --live $LIVE || echo "export failed"
   n=$(grep -c '}$' $R/games.jsonl)
@@ -14,7 +14,7 @@ while :; do
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_012Cc21WvDnHApJk7EsvzbvR" -- $P $R/saved
-  for w in 2 4 8 16; do git push -q origin claude/optimistic-fermi-8y2jab 2>/dev/null && break; echo "push failed, again in $w s"; sleep $w; done
+  for w in 2 4 8 16; do git push -q origin "$B" 2>/dev/null && break; echo "push failed, again in $w s"; sleep $w; done
   [ "$n" -ge 2250 ] && { echo "all games in"; exit; }
   sleep $((300 - ($(date +%s) - t) % 300)) 9>&-   # not holding the lock
 done
