@@ -7,32 +7,35 @@
 use crate::battle::*;
 use crate::bring::Plan;
 use crate::foresee::{expect, Reader, Watch, KINDS};
+use crate::memory::Memory;
 use crate::pilot::{chart, Chart, Joint};
 use crate::picks;
 use crate::rng::Rng;
-use crate::search::{self, draw, search_worlds, Found, Judge, Lean, Limits, World, LIMITS};
+use crate::search::{self, draw, search_worlds_with, Found, Judge, Lean, Limits, World, LIMITS};
 use std::time::{Duration, Instant};
 
 /// The networks, shared by any number of games
 pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: the ladder's regulars (nearly all of them bots), Dragonite, and people (public replays)
     pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
-    pub start: [f32; KINDS], pub cap: f32, /// what each kind brings to a game
+    pub start: [f32; KINDS], pub cap: f32, /// see `Limits::hold`
+    pub hold: usize, pub shy: f32, pub race: search::Race, /// what each kind brings to a game
     pub picks: Vec<picks::Reader> }
 impl Mind {
     /// The networks in `data/`: values from self-play, predictions from the opponents of our ladder games and from Dragonite's recorded
     /// decisions
-    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net"))], start: [0.3, 0.3, 0.25, 0.15], cap: 0.95, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))] } }
+    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net"))], start: [0.3, 0.3, 0.25, 0.15], cap: 0.95, hold: LIMITS.hold, shy: LIMITS.shy, race: LIMITS.race, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))] } }
     /// How far to count on each prediction at team preview, before anything is known
     pub fn lean(&self) -> Vec<(&picks::Reader, f32)> { self.picks.iter().zip(self.start).map(|(r, w)| (r, w * self.cap)).filter(|x| x.1 > 0.0).collect() }
 }
 pub struct Player<'a> { mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], chart: Chart, pub watch: Watch, /// time for a turn; team preview takes a fifth more, a replacement a quarter
-    pub time: Duration, seed: u64, asked: u64, pub trust: Vec<f32> }
+    pub time: Duration, seed: u64, asked: u64, pub trust: Vec<f32>, /// earlier games against the same player
+    pub memory: Memory }
 impl<'a> Player<'a> {
     /// Plays `side`; `teams` are the full sixes, side 0's first
-    pub fn new(mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], time: Duration, seed: u64) -> Self { Player { mind, side, teams, chart: Chart::default(), watch: Watch::new(mind.start, mind.cap), time, seed, asked: 0, trust: vec![] } }
+    pub fn new(mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], time: Duration, seed: u64) -> Self { Player { mind, side, teams, chart: Chart::default(), watch: Watch::new(mind.start, mind.cap), time, seed, asked: 0, trust: vec![], memory: Memory::default() } }
     pub fn side(&self) -> usize { self.side }
     fn dice(&mut self) -> u64 { self.asked += 1; Rng::new(self.seed ^ self.asked << 40).next() }
-    fn limits(&self, time: Duration) -> Limits { Limits { time, ..LIMITS } }
+    fn limits(&self, time: Duration) -> Limits { Limits { time, hold: self.mind.hold, shy: self.mind.shy, race: self.mind.race, ..LIMITS } }
     pub fn preview(&mut self) -> Plan {
         let sd = self.dice(); let (mix, _) = search::preview(&self.mind.judge, &self.teams[self.side], &self.teams[1 - self.side..2 - self.side], self.side, &self.mind.lean(), self.limits(self.time * 6 / 5), sd);
         let mut x = Rng::new(sd ^ 0x5EED).f() as f32; let m = &mix[self.side]; for (p, w) in m { x -= w; if x < 0.0 { return *p; } } m[0].0
@@ -44,8 +47,8 @@ impl<'a> Player<'a> {
     pub fn choose_worlds(&mut self, w: &[(Battle, Chart)], ok: Option<&dyn Fn(&Joint) -> bool>) -> Found {
         let t0 = Instant::now(); let (o, sd) = (1 - self.side, self.dice()); let mind = self.mind;
         let e: Vec<_> = if mind.readers.is_empty() { vec![] } else { w.iter().map(|(b, c)| expect(&mind.readers, &mind.judge, c, b, o)).collect() }; let trust = self.watch.trust(); if !e.is_empty() { self.trust.push(trust); }
-        let worlds: Vec<World> = w.iter().enumerate().map(|(z, (b, c))| World { b: *b, chart: *c, lean: e.get(z).map(|e| Lean { side: o, mix: self.watch.mix(e), trust }) }).collect(); self.watch.guess_worlds(e);
-        search_worlds(&mind.judge, &worlds, self.side, ok, self.limits(self.time.saturating_sub(t0.elapsed())), sd)
+        let worlds: Vec<World> = w.iter().enumerate().map(|(z, (b, c))| World { b: *b, chart: *c, lean: e.get(z).map(|e| { let mut mix = self.watch.mix(e); self.memory.recall(b, o, &mut mix); Lean { side: o, mix, trust } }) }).collect(); self.watch.guess_worlds(e);
+        let more = self.memory.worth(&w[0].0, self.side); search_worlds_with(&mind.judge, &worlds, self.side, ok, more.as_ref().map(|f| f as &dyn Fn(&Joint) -> f32), self.limits(self.time.saturating_sub(t0.elapsed())), sd)
     }
     /// What the other side did in the position last given to `choose`
     pub fn saw(&mut self, b: &Battle, did: &Joint) { self.watch.saw(b, 1 - self.side, did); }

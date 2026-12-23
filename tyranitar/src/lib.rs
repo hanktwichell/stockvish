@@ -2,6 +2,7 @@ pub mod battle;
 pub mod bring;
 pub mod dex;
 pub mod explain;
+pub mod memory;
 pub mod meta;
 pub mod net;
 pub mod opt;
