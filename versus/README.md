@@ -70,7 +70,7 @@ match is played as on the ladder, unlike the one below.
 - **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
   nothing and meet each team 15 times in it, on both sides equally often. v1.5 is player 1 in every other block.
 
-`ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
+`setup.sh` builds all of this on a new machine. `ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
 match's page every five minutes.
 
 ## Dragonite v1.4 against Tyranitar v1.0
