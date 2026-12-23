@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:05:27.228Z",
+ "updated": "2026-12-23T22:06:54.246Z",
  "versions": [
   {
    "version": "1.0",
@@ -682,6 +682,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733536333",
+   "date": "2026-12-23T22:04:31.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.7",
+   "arm": "ace1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1919,
+   "ratingAfter": 1926,
+   "oppRating": 1643,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Indeedee-F",
+    "Dragonite",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal"
+   ],
+   "archetype": "Mega Delphox / Mega Staraptor / Sneasler / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733536333",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733536333.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733536333.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733535865",
    "date": "2026-12-23T22:03:14.000Z",
