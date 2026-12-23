@@ -1,0 +1,186 @@
+|t:|1798014282
+|gametype|doubles
+|player|p1|Opponent|169|1656
+|player|p2|Stockvishy|266|1767
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798014290
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798014294
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Rillaboom|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|77/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|2/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|cant|p1a: Whimsicott|flinch
+|move|p1b: Metagross|Psychic Fangs|p2b: Dragapult
+|-damage|p2b: Dragapult|2/165
+|
+|-heal|p2b: Dragapult|12/165|[from] Grassy Terrain
+|-heal|p1a: Whimsicott|8/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798014296
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Metagross|atk|1
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Psychic Fangs|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|
+|-heal|p1a: Whimsicott|13/100|[from] Grassy Terrain
+|-heal|p2b: Dragapult|22/165|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798014298
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p1b: Metagross|Body Press|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|80/172
+|move|p2a: Incineroar|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|1/100
+|-damage|p2a: Incineroar|29/172|[from] Recoil
+|
+|-heal|p1b: Metagross|6/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|39/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798014300
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|77/100
+|move|p1b: Metagross|Psychic Fangs|p2b: Rillaboom
+|-damage|p2b: Rillaboom|129/204
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p1b: Metagross|12/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|83/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|141/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798014303
+|move|p2b: Rillaboom|Grassy Glide|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|42/100
+|-status|p1a: Sneasler|par
+|
+|-heal|p1a: Sneasler|48/100 par|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798014304
+|switch|p1b: Whimsicott|Whimsicott, L50, M|13/100
+|switch|p2b: Dragapult|Dragapult, L50, M|22/165
+|turn|6
+|
+|t:|1798014307
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Dragapult|6/165|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798014307
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798014310
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|78/100
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-damage|p2a: Sneasler|60/187
+|
+|upkeep
+|turn|8
+|
+|t:|1798014312
+|move|p2a: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|26/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|17/187
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1798014313
+|switch|p2b: Incineroar|Incineroar, L50, F|39/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|turn|9
+|
+|t:|1798014315
+|move|p2b: Incineroar|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|10/100
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Regidrago
+|
+|win|Stockvishy
