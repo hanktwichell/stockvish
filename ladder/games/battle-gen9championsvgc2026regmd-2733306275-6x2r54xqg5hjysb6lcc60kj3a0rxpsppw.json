@@ -1,0 +1,323 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733306275-6x2r54xqg5hjysb6lcc60kj3a0rxpsppw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T12:22:12.000Z",
+ "version": "1.6",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1926,
+  "ratingAfter": 1937,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head",
+     "Sucker Punch"
+    ],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1752,
+  "preview": [
+   "Gengar",
+   "Incineroar",
+   "Rillaboom",
+   "Floette-Eternal",
+   "Dragonite",
+   "Kommo-o"
+  ],
+  "brought": [
+   "Gengar",
+   "Kommo-o",
+   "Dragonite",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Gengar",
+   "Kommo-o"
+  ],
+  "revealed": [
+   {
+    "species": "Gengar",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kommo-o",
+    "moves": [
+     "Aura Sphere"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Extreme Speed",
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.6.json:pick=max:style=greedy:te=5:op:hb:tp:own:path=v1.6/engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1623",
+   "engine": true,
+   "info": [
+    "playouts 5848 value 0.759",
+    "own -0.000",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.519,\"bring\":0.749},{\"name\":\"Incineroar\",\"lead\":0.285,\"bring\":0.618},{\"name\":\"Rillaboom\",\"lead\":0.287,\"bring\":0.651},{\"name\":\"Floette-Eternal\",\"lead\":0.287,\"bring\":0.651},{\"name\":\"Dragonite\",\"lead\":0.195,\"bring\":0.515},{\"name\":\"Kommo-o\",\"lead\":0.427,\"bring\":0.815}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.147},{\"lead\":[\"Gengar\",\"Kommo-o\"],\"p\":0.144},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.095},{\"lead\":[\"Gengar\",\"Floette-Eternal\"],\"p\":0.095},{\"lead\":[\"Rillaboom\",\"Kommo-o\"],\"p\":0.084}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1623",
+     "p": 0.569
+    },
+    {
+     "choice": "team 1523",
+     "p": 0.228
+    },
+    {
+     "choice": "team 2615",
+     "p": 0.169
+    },
+    {
+     "choice": "team 1625",
+     "p": 0.02
+    },
+    {
+     "choice": "team 1526",
+     "p": 0.011
+    }
+   ],
+   "memory": 2
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 30424 rows 61 cols 61 dets 4 value 0.750 time 2004 human 0.823"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.808
+    },
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.056
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.024
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.013
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.563",
+    "sims 25229 rows 35 cols 44 dets 4 value 0.878 time 2005 human 0.507"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.468
+    },
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.298
+    },
+    {
+     "choice": "move 1 1, move 2",
+     "p": 0.089
+    },
+    {
+     "choice": "move 1 2, move 2",
+     "p": 0.07
+    },
+    {
+     "choice": "move 3 1, move 2",
+     "p": 0.064
+    },
+    {
+     "choice": "move 2 1, move 2",
+     "p": 0.011
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.564",
+    "sims 55218 rows 78 cols 16 dets 4 value 0.999 time 2002 human 0.508"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.209
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.207
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.191
+    },
+    {
+     "choice": "switch 3, move 2",
+     "p": 0.184
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.144
+    },
+    {
+     "choice": "move 1 2, switch 3",
+     "p": 0.065
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 -2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.564",
+    "sims 170486 rows 34 cols 8 dets 4 value 1.000 time 2001 human 0.508"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, move 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 3 -2, move 1 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 3 -2, move 3 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.167
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
