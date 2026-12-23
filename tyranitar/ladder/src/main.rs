@@ -24,10 +24,13 @@ use vgc::state::RequestKind;
 struct Game { p: Player<'static>, last: Vec<tb::Battle> }
 struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize }
 
+/// Makes an item in the state one to be guessed
+fn reopen(v: &mut Value, item: &str) { match v { Value::Object(o) => for (k, x) in o.iter_mut() { if k == "item" && x.as_str() == Some(item) { *x = "?".into(); } else { reopen(x, item); } }, Value::Array(l) => l.iter_mut().for_each(|x| reopen(x, item)), _ => {} } }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 impl Table {
-    /// Positions with their hidden sets filled in: the likeliest first
-    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let v = determinizations(&self.state, n, self.r.next())?; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
+    /// Positions with their hidden sets filled in: the likeliest first. An item the engine doesn't know (the harness's guesses come from
+    /// lists that hold a few) is left open instead of failing the decision
+    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let mut tries = 0; let v = loop { match determinizations(&self.state, n, self.r.next()) { Ok(v) => break v, Err(e) => match e.split_once("unknown item ") { Some((_, i)) if tries < 8 => { tries += 1; reopen(&mut self.state, i.trim()); } _ => return Err(e) } } }; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
     fn take<T: Copy>(&mut self, mix: &[(T, f32)]) -> T { if self.max { return mix.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0; } let mut x = self.r.f() as f32; for (a, w) in mix { x -= w; if x < 0.0 { return *a; } } mix.last().unwrap().0 }
     fn preview(&mut self, ms: u64, dets: usize) -> Result<String, String> {
         let v = self.guesses(dets)?; let me = v[0].side; let team = |p: &Position, s: usize| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>();
