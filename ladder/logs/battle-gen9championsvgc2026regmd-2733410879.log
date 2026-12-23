@@ -1,0 +1,149 @@
+|t:|1798045393
+|gametype|doubles
+|player|p1|Opponent|102|1748
+|player|p2|Stockvishy|266|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798045401
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798045403
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Arcanine|atk|1
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|38/100
+|move|p1b: Kingambit|Iron Head|p2a: Annihilape
+|-damage|p2a: Annihilape|124/187
+|
+|upkeep
+|turn|2
+|
+|t:|1798045405
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|114/202
+|move|p1a: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|73/202
+|move|p2b: Arcanine|Head Smash|p1a: Salamence|[miss]
+|-miss|p2b: Arcanine|p1a: Salamence
+|
+|upkeep
+|turn|3
+|
+|t:|1798045407
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Kingambit|167/207
+|faint|p2a: Annihilape
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|126/207
+|
+|upkeep
+|
+|t:|1798045410
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798045412
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Salamence|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Salamence
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Kingambit|106/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798045412
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|73/202
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798045414
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Arcanine|Head Smash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|6
+|
+|t:|1798045416
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|42/100
+|-damage|p2b: Kingambit|86/207|[from] item: Life Orb
+|move|p1a: Salamence|Draco Meteor|p2a: Arcanine
+|-damage|p2a: Arcanine|3/202
+|-unboost|p1a: Salamence|spa|2
+|move|p1b: Heatran|Heat Wave|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Arcanine
+|faint|p2b: Kingambit
+|-damage|p1b: Heatran|32/100|[from] item: Life Orb
+|
+|win|Opponent
