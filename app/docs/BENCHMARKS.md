@@ -362,6 +362,8 @@ The largest in Reg M-D (win rate in the games the Pokémon is brought to):
 | New sixes: before | 73.2% | 58.7% | 28.6% | 53.2% |
 | New sixes: by team (used) | **78.0%** | **65.5%** | **35.7%** | **62.8%** |
 
+With the lists of 23 December added (4,798 lists and the same ladder teams, 12,570 different), whole sets are right 54.7% of the time, moves 85.9% and items 77.4%.
+
 It stays ahead once something was seen: with two moves and the item known, the whole set is right 77% of the time, 66% before (first 320 teams).
 
 **Against our own ladder games.** The average log-probability of what opposing Pokémon showed on 21-22 December, every opposing team counted once (415 sixes, 1,859 moves and 681 items). The weights were chosen on 20 December's games:

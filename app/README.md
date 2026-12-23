@@ -107,7 +107,7 @@ Each result shows:
 1. **Teams.** Choose **Open** or **Closed** team sheets.
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
-   - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 10,671 real teams; elsewhere usage stats).
+   - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 14,147 real teams; elsewhere usage stats).
    - **Speed tiers** (under the teams): your team, theirs and the metagame's 30 most-used Pokémon by actual Speed, with Mega Speed (and the Speed before Mega Evolving), Choice Scarf, and views for your Tailwind, their Tailwind and Trick Room.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
    - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview counts them in: what they brought before raises its odds in their likely picks, more so if they won, and your picks are ranked against that. A game from the last three hours counts as an earlier one of the same set.
