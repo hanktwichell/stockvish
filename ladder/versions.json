@@ -336,6 +336,139 @@
      }
     ],
     "standIn": "Stockvish Bot"
+   },
+   "grid": {
+    "start": "2026-12-23T08:35:32Z",
+    "end": null,
+    "teams": [
+     "Recommended S (ladder Snow)",
+     "Team A (run5 built-02)",
+     "Team B (run3 built-02)",
+     "Team A-Volcarona (run6 built-04)",
+     "Mega Froslass + Regieleki Aurora Veil",
+     "Mega Gardevoir + Indeedee Trick Room",
+     "Mega Raichu-Y + Mega Salamence Offense",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+     "Mega Salamence + Kingambit + Arcanine-Hisui",
+     "Mega Tyranitar Sand",
+     "Mega Floette Goodstuff (Kingambit)",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)"
+    ],
+    "arms": [
+     "greedy",
+     "lookahead",
+     "aggressive",
+     "cautious",
+     "minimax",
+     "erratic"
+    ],
+    "rounds": [
+     {
+      "target": 30,
+      "keep": 84
+     },
+     {
+      "target": 60,
+      "keep": 42
+     },
+     {
+      "target": 120,
+      "keep": 21
+     },
+     {
+      "target": 250,
+      "keep": 8
+     }
+    ],
+    "round": 1,
+    "active": [
+     "Recommended S (ladder Snow)|greedy",
+     "Recommended S (ladder Snow)|lookahead",
+     "Recommended S (ladder Snow)|aggressive",
+     "Recommended S (ladder Snow)|cautious",
+     "Recommended S (ladder Snow)|minimax",
+     "Recommended S (ladder Snow)|erratic",
+     "Team A (run5 built-02)|greedy",
+     "Team A (run5 built-02)|lookahead",
+     "Team A (run5 built-02)|aggressive",
+     "Team A (run5 built-02)|cautious",
+     "Team A (run5 built-02)|minimax",
+     "Team A (run5 built-02)|erratic",
+     "Team B (run3 built-02)|greedy",
+     "Team B (run3 built-02)|lookahead",
+     "Team B (run3 built-02)|aggressive",
+     "Team B (run3 built-02)|cautious",
+     "Team B (run3 built-02)|minimax",
+     "Team B (run3 built-02)|erratic",
+     "Team A-Volcarona (run6 built-04)|greedy",
+     "Team A-Volcarona (run6 built-04)|lookahead",
+     "Team A-Volcarona (run6 built-04)|aggressive",
+     "Team A-Volcarona (run6 built-04)|cautious",
+     "Team A-Volcarona (run6 built-04)|minimax",
+     "Team A-Volcarona (run6 built-04)|erratic",
+     "Mega Froslass + Regieleki Aurora Veil|greedy",
+     "Mega Froslass + Regieleki Aurora Veil|lookahead",
+     "Mega Froslass + Regieleki Aurora Veil|aggressive",
+     "Mega Froslass + Regieleki Aurora Veil|cautious",
+     "Mega Froslass + Regieleki Aurora Veil|minimax",
+     "Mega Froslass + Regieleki Aurora Veil|erratic",
+     "Mega Gardevoir + Indeedee Trick Room|greedy",
+     "Mega Gardevoir + Indeedee Trick Room|lookahead",
+     "Mega Gardevoir + Indeedee Trick Room|aggressive",
+     "Mega Gardevoir + Indeedee Trick Room|cautious",
+     "Mega Gardevoir + Indeedee Trick Room|minimax",
+     "Mega Gardevoir + Indeedee Trick Room|erratic",
+     "Mega Raichu-Y + Mega Salamence Offense|greedy",
+     "Mega Raichu-Y + Mega Salamence Offense|lookahead",
+     "Mega Raichu-Y + Mega Salamence Offense|aggressive",
+     "Mega Raichu-Y + Mega Salamence Offense|cautious",
+     "Mega Raichu-Y + Mega Salamence Offense|minimax",
+     "Mega Raichu-Y + Mega Salamence Offense|erratic",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|greedy",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|lookahead",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|aggressive",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|cautious",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|minimax",
+     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|erratic",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|aggressive",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|minimax",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
+     "Mega Tyranitar Sand|greedy",
+     "Mega Tyranitar Sand|lookahead",
+     "Mega Tyranitar Sand|aggressive",
+     "Mega Tyranitar Sand|cautious",
+     "Mega Tyranitar Sand|minimax",
+     "Mega Tyranitar Sand|erratic",
+     "Mega Floette Goodstuff (Kingambit)|greedy",
+     "Mega Floette Goodstuff (Kingambit)|lookahead",
+     "Mega Floette Goodstuff (Kingambit)|aggressive",
+     "Mega Floette Goodstuff (Kingambit)|cautious",
+     "Mega Floette Goodstuff (Kingambit)|minimax",
+     "Mega Floette Goodstuff (Kingambit)|erratic",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|greedy",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|lookahead",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|aggressive",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|minimax",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|erratic",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|greedy",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|aggressive",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|cautious",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|minimax",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|erratic",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|greedy",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|lookahead",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|aggressive",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|cautious",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|minimax",
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|erratic"
+    ]
    }
   },
   {
@@ -485,6 +618,11 @@
    "date": "2026-12-23T08:15:00Z",
    "takes_effect": "now",
    "change": "New version numbers, chosen by the owner. Dragonite v1.3.1 is now v1.4 and v1.3.2 is v1.5. Tyranitar's first pilot is now v1.0, the player after it v1.1, and v0.1, the one on the ladder, v1.2. Only the names change."
+  },
+  {
+   "date": "2026-12-23T08:35:32Z",
+   "takes_effect": "now",
+   "change": "Looking for the best team and play style, asked for by the owner: all 14 teams in all six play styles on Dragonite v1.5, shuffled together. Every pair plays 30 games; the best 42 go on to 60, the best 21 to 120 and the best 8 to 250. The spreads test waits until then."
   }
  ]
 }
