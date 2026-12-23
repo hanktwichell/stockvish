@@ -93,7 +93,7 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. These games are played by Dragonite, its battling model. Its other model, Tyranitar, tunes EV spreads and doesn’t play here. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvish 1.0 and Stockvishy, in [Gen 9 Champions] VGC 2026 Reg M-D.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">Both bots</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -155,6 +155,8 @@ const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
 const mons = (all, brought) => '<div class="mons">' + all.map(m =>
   `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
 
+const vname = n => { const v = versions.find(v => v.version === n); return v && v.kind === 'tyranitar' ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
+
 const view = () => games.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
 
 function versTable() {
@@ -195,9 +197,23 @@ function spreadTable(v) {
     x.pairs.map(p => row(esc(p.team), wl([p.team]), wl([p.tuned]))).join('') + row('All teams', wl(x.pairs.map(p => p.team)), wl(x.pairs.map(p => p.tuned)), true) + '</tbody></table></div></section>';
 }
 
+// A version with `trial` ({start, per, teams, sides: [{name, version, arm}, …]}): two models on the same teams, dealt together from `start`.
+function trialTable(v) {
+  if (!v.trial || !v.trial.start) return '';
+  const x = v.trial, S = x.sides.map(s => games.filter(g => g.version === s.version && g.arm === s.arm && g.date >= x.start && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot)));
+  const cell = gs => { const w = gs.filter(g => g.result === 'win').length; return `<td class="num">${w}-${gs.length - w}</td><td class="num">${pct(w, gs.length)}</td>`; };
+  const rate = gs => { const p = gs.length > 9 ? performance(gs) : null; return `<td class="num" colspan="2">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td>`; };
+  const p = S.map(gs => gs.filter(g => g.result === 'win').length / (gs.length || 1)), d = 100 * (p[0] - p[1]), se = 100 * Math.sqrt(p.reduce((a, q, i) => a + q * (1 - q) / (S[i].length || 1), 0));
+  const n = S.map(gs => gs.length), names = x.sides.map(s => esc(s.name));
+  return `<section class="part"><h2>${names.join(' against ')}, on the ladder</h2>
+    <p class="note">Both play the same ${x.teams.length} teams, shuffled together in one run. They face the ladder’s opponents, not each other: ${n[0]} and ${n[1]} games so far, aiming for ${x.per} each. ${Math.min(...n) > 9 ? `${names[0]}’s win rate is ${Math.abs(d).toFixed(1)} points ${d < 0 ? 'lower' : 'higher'}, ±${se.toFixed(1)} (one standard error); a difference smaller than about twice that could be luck. ` : ''}Performance is the rating at which the expected wins against the opponents met equal the actual wins.</p>
+    <div class="scroll"><table><thead><tr><th>Team</th>${names.map(s => `<th class="num">${s}</th><th class="num">Win rate</th>`).join('')}</tr></thead><tbody>` +
+    x.teams.map(t => `<tr><td>${esc(t)}</td>${S.map(gs => cell(gs.filter(g => g.team === t))).join('')}</tr>`).join('') + `<tr><td><b>All teams</b></td>${S.map(cell).join('')}</tr><tr><td>Performance</td>${S.map(rate).join('')}</tr></tbody></table></div></section>`;
+}
+
 // A version with `combos` ([{team, arm}], dealt in a shuffle) gets one ranked row per combo; `keep` marks how many go on. A combo with `trial` plays on its own after them and is listed last, unranked.
 function comboTable() {
-  $('combo-cards').innerHTML = versions.filter(v => v.combos).reverse().map(v => { // newest version first
+  $('combo-cards').innerHTML = [...versions].reverse().map(trialTable).join('') + versions.filter(v => v.combos).reverse().map(v => { // newest version first
     const goal = v.target ? v.target.perCell : 0;
     const vg = games.filter(g => g.version === v.version && (!v.comboEnd || g.date < v.comboEnd) && (!state.bot || g.bot === state.bot)), trials = v.combos.filter(c => c.trial);
     const nq = vg.filter(g => !trials.some(c => c.team === g.team && c.arm === g.arm)).length;
@@ -303,7 +319,7 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm) : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.kind === 'tyranitar' && v.version === g.version) || g.arm === 'dragonite' ? ` · ${esc(vname(g.version))}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';
@@ -318,7 +334,7 @@ function setup() {
   $('f-bot').insertAdjacentHTML('beforeend', bots.map(b => `<button data-v="${esc(b)}">${esc(b)}</button>`).join(''));
   $('f-bot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.bot = b.dataset.v; for (const x of $('f-bot').children) press(x, x === b); render(); });
-  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">${v.kind === 'pilots' ? 'Pilots' : 'Dragonite v' + esc(v.version)}</button>`).join(''));
+  $('f-ver').insertAdjacentHTML('beforeend', versions.map(v => `<button data-v="${esc(v.version)}">${v.kind === 'pilots' ? 'Pilots' : esc(vname(v.version))}</button>`).join(''));
   $('f-ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     state.ver = b.dataset.v; for (const x of $('f-ver').children) press(x, x === b); render(); });
   opts($('f-team'), [...new Set(games.map(g => g.team))].sort());
