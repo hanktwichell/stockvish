@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Our teams' results on the real ladder, for the top of the site page.
-//   node scripts/ladder-board.mjs [--games ../ladder/games.json] [--out site/ladder.json]
+//   node scripts/ladder-board.mjs [--games ../ladder/games.json] [--versions ../ladder/versions.json] [--out site/ladder.json]
 // One row per team and pilot style. "Now" is the newest engine version (the rotation of the best combos), "before" is
 // the qualifier (v1.3.1, 100 games each). Versions are kept apart: they play differently (docs/FORGE.md).
 // The rating is a performance rating: the one at which the expected wins against the opponents met equal the actual
-// wins. ± is one standard error. Opponents are listed by team only, never by name.
+// wins. ± is one standard error. The spread test that follows the rotation on v1.3.2 (teams named "...; Tyranitar
+// spreads", and everything from the version's `comboEnd` on) is left out: /ladder/ has its own table for it.
+// Opponents are listed by team only, never by name.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseTeam, exportTeam } from '../src/team.mjs';
@@ -23,7 +25,7 @@ for (const f of [path.join(dir, 'showdown-teams.txt'), ...fs.readdirSync(path.jo
 	for (let i = 0; i < parts.length; i += 2) pastes[parts[i]] = parts[i + 1];
 }
 const pasteName = n => n.replace('Recommended S', 'Team S');
-const shown = n => (/ladder Snow/.test(n) ? 'Snow' : n.replace(/ \((run\d+ built-\d+|Dragapult|Pereira|Taoka|MetaVGC Arena 6)\)$/, ''));
+const shown = n => (/ladder Snow/.test(n) ? 'Team S (Snow)' : n.replace(/ \((run\d+ built-\d+|Dragapult|Pereira|Taoka|MetaVGC Arena 6)\)$/, ''));
 
 const expect = (o, r) => 1 / (1 + 10 ** ((o - r) / 400));
 function perf(games) {
@@ -34,7 +36,9 @@ function perf(games) {
 	return { rating: Math.round(lo), se: Math.round(1 / Math.sqrt(info)), w, l: games.length - w };
 }
 const ver = g => String(g.version).replace(/^v/, '');
-const played = raw.games.filter(g => [NOW, BEFORE].includes(ver(g)) && g.oppRating && g.team);
+const vs = JSON.parse(fs.readFileSync(path.resolve(args.versions ?? path.join(ROOT, '../ladder/versions.json')), 'utf8'));
+const end = Date.parse((vs.versions ?? vs).find(v => ver(v) === NOW)?.comboEnd ?? '') || Infinity;
+const played = raw.games.filter(g => [NOW, BEFORE].includes(ver(g)) && g.oppRating && g.team && !g.team.includes(';') && Date.parse(g.date) < end);
 const by = (games, key) => { const m = new Map(); for (const g of games) { const k = key(g); if (!m.has(k)) m.set(k, []); m.get(k).push(g); } return m; };
 
 // the opponents a team does worst against, for its rating at the time: at least 5 games, at least 1.5 wins short
