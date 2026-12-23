@@ -1,0 +1,187 @@
+|t:|1798040664
+|gametype|doubles
+|player|p1|Opponent|ghetsis|1182
+|player|p2|StockvishTyranitar|170|1325
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Hydreigon, L50, M, shiny|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798040681
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798040691
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798040706
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|92/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Sneasler|Rock Slide|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|40/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|77/150|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798040708
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|3
+|
+|t:|1798040728
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|95/189
+|-damage|p2b: Kingambit|192/207
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|43/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798040742
+|switch|p1b: Hydreigon|Hydreigon, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1798040749
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Hydreigon|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|70/207
+|-unboost|p2b: Kingambit|spd|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1b: Hydreigon
+|-damage|p1b: Hydreigon|0 fnt
+|faint|p1b: Hydreigon
+|
+|upkeep
+|
+|t:|1798040761
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|turn|5
+|
+|t:|1798040775
+|switch|p2a: Ceruledge|Ceruledge, L50, M|77/150
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Delphox|Nasty Plot|p1b: Delphox
+|-boost|p1b: Delphox|spa|2
+|
+|upkeep
+|turn|6
+|
+|t:|1798040791
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|54/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798040791
+|switch|p2a: Staraptor|Staraptor, L50, F|43/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Delphox|atk|1
+|turn|7
+|
+|t:|1798040810
+|move|p1b: Delphox|Protect||[still]
+|-fail|p1b: Delphox
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798040826
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798040839
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

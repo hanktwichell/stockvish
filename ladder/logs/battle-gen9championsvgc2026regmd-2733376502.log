@@ -1,0 +1,158 @@
+|t:|1798040480
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1231
+|player|p2|Opponent|266|1369
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|teampreview|4
+|
+|t:|1798040487
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798040489
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|55/160
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|40/100
+|-damage|p2b: Sylveon|72/100
+|move|p1b: Glimmora|Sludge Bomb|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|7/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Ninetales|68/150
+|-damage|p1b: Glimmora|2/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798040492
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|36/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798040494
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|-damage|p2b: Kingambit|26/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798040496
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Staraptor|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798040498
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|141/207
+|-damage|p2b: Kingambit|16/100|[from] item: Life Orb
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|2/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798040499
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|-status|p2b: Arcanine|tox
+|turn|5
+|
+|t:|1798040501
+|switch|p2b: Sylveon|Sylveon, L50, M|7/100
+|-status|p2b: Sylveon|tox
+|move|p1b: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|none
+|-damage|p2b: Sylveon|1/100 tox|[from] psn
+|upkeep
+|
+|t:|1798040501
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100 tox
+|turn|6
+|
+|t:|1798040503
+|move|p2a: Arcanine|Extreme Speed|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|122/207
+|move|p2b: Sylveon|Hyper Beam|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1b: Kingambit
+|
+|win|Opponent

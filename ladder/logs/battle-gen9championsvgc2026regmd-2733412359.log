@@ -1,0 +1,153 @@
+|t:|1798045598
+|gametype|doubles
+|player|p1|Opponent|parasollady|1585
+|player|p2|Stockvishy|266|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798045611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798045643
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|185/275
+|move|p1b: Charizard|Heat Wave|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Indeedee|75/154
+|-damage|p2b: Regidrago|113/275
+|move|p2b: Regidrago|Dragon Energy|p1b: Charizard|[spread] p1a,p1b
+|-damage|p1a: Basculegion|47/100
+|-damage|p1b: Charizard|57/100
+|-damage|p2b: Regidrago|86/275|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798045674
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p1a: Basculegion
+|move|p2b: Regidrago|Draco Meteor|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Charizard
+|-damage|p2b: Regidrago|59/275|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798045705
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|3
+|
+|t:|1798045736
+|switch|p2b: Indeedee|Indeedee-F, L50, F|75/154
+|move|p1b: Incineroar|Flare Blitz|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Incineroar|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Incineroar|71/100|[from] Recoil
+|move|p2a: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|8/100
+|-damage|p2a: Incineroar|146/172|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|104/172
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798045736
+|switch|p2b: Regidrago|Regidrago, L50|59/275
+|turn|4
+|
+|t:|1798045767
+|move|p1b: Incineroar|Flare Blitz|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Incineroar|61/100|[from] Recoil
+|move|p2a: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Incineroar|99/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798045768
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798045799
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|41/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|84/172|[from] item: Sitrus Berry
+|-damage|p1b: Incineroar|52/100|[from] Recoil
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798045830
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Incineroar
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Opponent

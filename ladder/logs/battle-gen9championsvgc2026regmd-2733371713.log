@@ -1,0 +1,183 @@
+|t:|1798039793
+|gametype|doubles
+|player|p1|Stockvishy|266|1792
+|player|p2|Opponent|2|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798039812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p2a: Regidrago
+|turn|1
+|
+|t:|1798039825
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Raichu|Zap Cannon|p1a: Gardevoir
+|-damage|p1a: Gardevoir|89/171
+|-status|p1a: Gardevoir|par
+|move|p1a: Gardevoir|Expanding Force|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|63/100
+|-damage|p2b: Raichu|3/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798039839
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798039839
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798039849
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|115/172
+|-unboost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798039853
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-damage|p2b: Regidrago|26/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Regidrago|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Regidrago|16/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798039855
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1798039858
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Whimsicott|[spread] 
+|-activate|p2b: Regidrago|move: Protect
+|-immune|p2a: Whimsicott
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798039861
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Indeedee
+|-damage|p2b: Regidrago|6/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798039861
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, F|89/171 par
+|turn|7
+|
+|t:|1798039864
+|move|p2a: Whimsicott|Light Screen|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2b: Regidrago|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|54/275
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|move|p1b: Regidrago|Earth Power|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|85/100
+|-damage|p1b: Regidrago|27/275|[from] item: Life Orb
+|cant|p1a: Gardevoir|par
+|
+|upkeep
+|
+|t:|1798039865
+|switch|p2b: Gholdengo|Gholdengo, L50|63/100
+|turn|8
+|
+|t:|1798039867
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Gholdengo|Shadow Ball|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798039869
+|move|p2a: Whimsicott|Moonblast|p1a: Gardevoir
+|-damage|p1a: Gardevoir|49/171 par
+|move|p2b: Gholdengo|Shadow Ball|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|Opponent

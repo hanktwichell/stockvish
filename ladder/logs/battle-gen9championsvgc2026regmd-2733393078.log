@@ -1,0 +1,131 @@
+|t:|1798042873
+|gametype|doubles
+|player|p1|Opponent|170|1643
+|player|p2|Stockvishy|266|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798042942
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798042957
+|switch|p1b: Flamigo|Flamigo, L50, F|100/100
+|-copyboost|p1b: Flamigo|p1a: tatsugiristretchy|[from] ability: Costar
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|move|p1a: tatsugiristretchy|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|104/207
+|-damage|p2b: Rillaboom|159/204
+|move|p2b: Rillaboom|Wood Hammer|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|0 fnt
+|faint|p1a: tatsugiristretchy
+|-damage|p2b: Rillaboom|111/204|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Flamigo
+|-resisted|p1b: Flamigo|1
+|-damage|p1b: Flamigo|57/100
+|-damage|p2a: Kingambit|84/207|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|123/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|96/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798042973
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798042988
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|79/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Kingambit|76/207|[from] item: Life Orb
+|move|p1b: Flamigo|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Flamigo|31/100|[from] Recoil
+|
+|-heal|p2a: Kingambit|88/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798042990
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Flamigo|atk|1
+|turn|3
+|
+|t:|1798043005
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|158/172
+|cant|p2b: Salamence|flinch
+|move|p1b: Flamigo|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Flamigo|def|1
+|-unboost|p1b: Flamigo|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798043005
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|4
+|
+|t:|1798043021
+|move|p1b: Flamigo|Protect|p1b: Flamigo
+|-singleturn|p1b: Flamigo|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Flamigo|[spread] p1a
+|-activate|p1b: Flamigo|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|33/100
+|move|p2a: Annihilape|Drain Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|turn|5
+|
+|t:|1798043036
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Flamigo
+|-supereffective|p1b: Flamigo|1
+|-damage|p1b: Flamigo|0 fnt
+|faint|p1b: Flamigo
+|
+|win|Stockvishy
