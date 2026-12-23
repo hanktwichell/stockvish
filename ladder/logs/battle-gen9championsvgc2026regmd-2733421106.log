@@ -1,0 +1,167 @@
+|t:|1798046835
+|gametype|doubles
+|player|p1|Opponent|1|1714
+|player|p2|Stockvish Bot|266|1855
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798046843
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798046846
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-enditem|p1a: Armarouge|Focus Sash
+|-damage|p1a: Armarouge|1/100
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|move|p1a: Armarouge|Expanding Force|p2b: Dragonite|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Dragonite|123/168
+|move|p1b: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|69/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798046848
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Armarouge|Wide Guard|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Wide Guard
+|move|p2b: Dragonite|Heat Wave|p1b: Sneasler|[spread] 
+|-activate|p1a: Armarouge|move: Wide Guard
+|-activate|p1b: Sneasler|move: Wide Guard
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|17/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798046850
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Armarouge|Armor Cannon|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|132/210
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|
+|upkeep
+|
+|t:|1798046852
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|4
+|
+|t:|1798046854
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Sneasler|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|190/207
+|-damage|p2b: Farigiraf|178/224
+|move|p1a: Armarouge|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-resisted|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|119/224
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798046857
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798046859
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798046859
+|switch|p1a: Armarouge|Armarouge, L50, M|1/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|7
+|
+|t:|1798046861
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|3/100
+|-damage|p2a: Kingambit|156/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2b: Farigiraf|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Armarouge|Armor Cannon|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798046862
+|switch|p2a: Basculegion|Basculegion, L50, M|132/210
+|turn|8
+|
+|t:|1798046864
+|move|p2b: Farigiraf|Psychic|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|win|Stockvish Bot
