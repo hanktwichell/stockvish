@@ -179,21 +179,23 @@ impl<J: Judge> Search<'_, J> {
 }
 /// What `me` does when the sets behind the position could be any of `worlds`: a tree for each, one first move for all.
 /// `ok` tells which of `me`'s actions are allowed.
-pub fn search_worlds<J: Judge>(judge: &J, worlds: &[World], me: usize, ok: Option<&dyn Fn(&Joint) -> bool>, lim: Limits, seed: u64) -> Found {
+pub fn search_worlds<J: Judge>(judge: &J, worlds: &[World], me: usize, ok: Option<&dyn Fn(&Joint) -> bool>, lim: Limits, seed: u64) -> Found { search_worlds_with(judge, worlds, me, ok, None, lim, seed) }
+/// The same with something known of some of `me`'s actions that the search can't see: `more` is added to their win chances
+pub fn search_worlds_with<J: Judge>(judge: &J, worlds: &[World], me: usize, ok: Option<&dyn Fn(&Joint) -> bool>, more: Option<&dyn Fn(&Joint) -> f32>, lim: Limits, seed: u64) -> Found {
     let t0 = Instant::now(); let mut t: Vec<Search<J>> = worlds.iter().enumerate().map(|(z, w)| { let mut s = Search::new(judge, &w.chart, lim, seed ^ (z as u64) << 32).leaning(w.lean.clone()); s.shared = true; s.ok = ok; s.me = me; let mut g = w.b; g.dice = Dice::Fixed(0.5); s.grow(g, true); s }).collect();
     let mut all: Vec<(Joint, f32)> = vec![]; for s in &t { let x = &s.nodes[0]; for (j, p) in x.js[me].iter().zip(&x.p[me]) { match all.iter_mut().find(|y| y.0 == *j) { Some(y) => y.1 += p + 0.01, None => all.push((*j, p + 0.01)) } } }
     let none = |t: &[Search<J>]| Found { mix: [vec![], vec![]], value: t.iter().map(|s| s.nodes[0].v).sum::<f32>() / t.len() as f32, nodes: t.len(), sims: 0, depth: 0, mean_depth: 0.0, raced: 0 };
     t.retain(|s| !s.nodes[0].val.is_empty()); if t.is_empty() || all.is_empty() { return none(&t); }
     all.sort_by(|x, y| y.1.total_cmp(&x.1)); all.truncate(lim.root); let list: Vec<Joint> = all.iter().map(|x| x.0).collect(); let n = list.len(); let late: Vec<bool> = list.iter().map(|x| lim.hold > 0 && late(&worlds[0].b, me, x)).collect(); for s in &mut t { if s.nodes[0].js[me] != list { s.offer(me, &list); } }
-    let mut push = vec![0.0f32; n]; let mut raced = 0; for i in 0..n { if late[i] { push[i] -= lim.shy; } }
+    let mut push = vec![0.0f32; n]; let mut raced = 0; for i in 0..n { if late[i] { push[i] -= lim.shy; } if let Some(more) = more { push[i] += more(&list[i]); } }
     let solve = |t: &mut Vec<Search<J>>, push: &[f32], iters: usize| -> Vec<f32> { let a: Vec<Vec<f32>> = t.iter().map(|s| { let mut a = s.mine(me); let m = a.len() / n; for (r, l) in a.chunks_exact_mut(m).zip(push) { if *l != 0.0 { r.iter_mut().for_each(|x| *x += l); } } a }).collect(); let (p, q, v) = nash_worlds(&a, n, iters); for (z, s) in t.iter_mut().enumerate() { s.set(me, &p, &q[z], v[z]); } p };
     solve(&mut t, &push, 400); let (mut k, mut total) = (0usize, 0u64);
     if t.iter().any(|s| s.nodes[0].val.len() > 1) { let race = lim.time.mul_f32(1.0 - lim.race.share); while t0.elapsed() < race && k < lim.nodes { let z = k % t.len(); let d = t[z].walk(0, 0); t[z].deepest = t[z].deepest.max(d); total += d as u64; k += 1; if k % 6 == 0 { solve(&mut t, &push, 150); } } }
     let mut p = solve(&mut t, &push, 1000);
     if lim.race.share > 0.0 && n > 1 {
         let q: Vec<Vec<f32>> = t.iter().map(|s| s.nodes[0].p[1 - me].clone()).collect(); let at = |s: &Search<J>, i: usize, k: usize| { let x = &s.nodes[0]; let m = x.js[1].len(); if me == 0 { x.val[i * m + k] } else { 1.0 - x.val[k * m + i] } };
-        let u: Vec<f32> = (0..n).map(|i| t.iter().zip(&q).map(|(s, q)| q.iter().enumerate().map(|(k, w)| w * at(s, i, k)).sum::<f32>()).sum::<f32>() / t.len() as f32 - if late[i] { lim.shy } else { 0.0 }).collect();
-        let mut o: Vec<usize> = (0..n).collect(); o.sort_by(|&x, &y| (u[y] + 0.02 * p[y]).total_cmp(&(u[x] + 0.02 * p[x]))); o.truncate(lim.race.keep); let mut sum = vec![0.0f32; o.len()]; let mut r = Rng::new(seed ^ 0xACE); let mut g = 0usize;
+        let u: Vec<f32> = (0..n).map(|i| t.iter().zip(&q).map(|(s, q)| q.iter().enumerate().map(|(k, w)| w * at(s, i, k)).sum::<f32>()).sum::<f32>() / t.len() as f32).collect();
+        let mut o: Vec<usize> = (0..n).collect(); o.sort_by(|&x, &y| (u[y] + push[y] + 0.02 * p[y]).total_cmp(&(u[x] + push[x] + 0.02 * p[x]))); o.truncate(lim.race.keep); let mut sum = vec![0.0f32; o.len()]; let mut r = Rng::new(seed ^ 0xACE); let mut g = 0usize;
         if o.len() > 1 { while t0.elapsed() < lim.time { let z = g % t.len(); g += 1; let s = &t[z]; let x = &s.nodes[0]; let k = { let mut f = r.f() as f32; q[z].iter().position(|w| { f -= w; f < 0.0 }).unwrap_or(0) }; let dice = r.next();
             for (y, &i) in sum.iter_mut().zip(&o) { let (a, c) = (list[i], x.js[1 - me][k]); let mut b = x.b; b.dice = Dice::Keyed(dice); b.play_turn(if me == 0 { [a[0], a[1], c[0], c[1]] } else { [c[0], c[1], a[0], a[1]] }, &mut Bench(s.c));
                 for _ in 0..lim.race.turns { if b.over() || b.turn >= MAX_TURNS { break; } let a = choose(&b, s.c, [&WEIGHTS; 2], [FAST; 2]); b.play_turn(a, &mut Bench(s.c)); } let v = s.score(&b); *y += if me == 0 { v } else { 1.0 - v }; } } }

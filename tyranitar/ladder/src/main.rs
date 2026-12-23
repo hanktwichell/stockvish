@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
 use tyranitar::battle as tb;
+use tyranitar::memory::Memory;
 use tyranitar::pilot::{Chart, Joint};
 use tyranitar::player::{Mind, Player};
 use tyranitar::rng::Rng;
@@ -48,7 +49,7 @@ impl Table {
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
         let mut worlds: Vec<(tb::Battle, Chart)> = vec![]; let mut from: Vec<&Position> = vec![]; for p in &v { let w = convert::read(p, self.r.next()); worlds.push(w); from.push(p); }
         let seed = self.r.next(); let mind = self.mind;
-        let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms);
+        let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms); g.p.memory = Memory::read(&self.state);
         if b.request != RequestKind::Move {
             let l: Vec<_> = worlds.iter().zip(&from).map(|((x, c), p)| (*x, *c, [0, 1, 2, 3].map(|q: usize| p.battle.switch_mask[q >> 1] >> (q & 1) & 1 == 1))).collect(); let mut lim = LIMITS; lim.time = left(ms / 4);
             let q = search::replace_worlds(&mind.judge, &l, me, lim, seed); let mut c = Choice::PASS; for k in 0..2 { if b.switch_mask[me] >> k & 1 == 1 && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
