@@ -30,7 +30,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
 - **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
 - **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview learns from: their likely picks lean toward what they did before, most of all after a game they won ([BENCHMARKS.md](BENCHMARKS.md#what-earlier-games-say)).
-- **Next game** of a best-of-three: from a logged game straight to the next preview, with the score and your last pick beside the new ones.
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
 - **Test my team:** your own team against the metagame, with every matchup, its biggest threats, the swaps worth trying and set tweaks (another item, or one attack for another), all played with the same luck as your team.
 - **Revealed sets in the game log:** what their Pokémon showed in your logged games, which closed-sheet set guesses then start from.
@@ -73,6 +72,7 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Stat points aren't on any sheet. Damage and turn order during the game say something about them; the Engine's ladder player already infers them.
 6. **Team preview follow-ups.**
    - Use it for the built-in engine as well, which still solves its own damage-and-speed table.
+   - Between games of a set: a button that goes straight from "I lost" to the next preview, with your own last picks shown beside the new ones.
    - Learn from teams nobody has logged: public battles say what people really bring with a given six, which predicts better than the model does.
    - Opponents learn too: they saw your picks. How much a real one adjusts to yours hasn't been measured.
    - Tried and dropped: four drawn teams for the engine's preview search (0.9 points for four times the wait, within the noise).
@@ -89,7 +89,6 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
-   - Tune sets and stat points again for Reg M-D: 39 more tournaments arrived on 23 December (4,798 lists, 1,322 before). 22 of the 68 better stat points were for sets that are no longer the usual ones and were dropped. Tyranitar's player changed as well, so rebuild `web/games.wasm` and repeat the finder benchmarks first.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 
