@@ -153,9 +153,7 @@ impl Pool {
         let mut q = vec![0f32; p];
         for j in 0..n {
             q.copy_from_slice(&self.a_b);
-            for (k, &x) in hs[j * h..(j + 1) * h].iter().enumerate() {
-                add(&mut q, &self.a[k * p..(k + 1) * p], x);
-            }
+            add_rows(&mut q, &self.a, &hs[j * h..(j + 1) * h]);
             for k in 0..p {
                 let x = q[k].max(0.0);
                 mx[k] = mx[k].max(x);
@@ -169,9 +167,7 @@ impl Pool {
         }
         for (j, o) in out.iter_mut().enumerate() {
             q.copy_from_slice(&base);
-            for (k, &x) in hs[j * h..(j + 1) * h].iter().enumerate() {
-                add(&mut q, &self.b[k * p..(k + 1) * p], x);
-            }
+            add_rows(&mut q, &self.b[..h * p], &hs[j * h..(j + 1) * h]);
             *o += q.iter().zip(&self.w).map(|(a, w)| a.max(0.0) * w).sum::<f32>();
         }
     }
@@ -219,6 +215,49 @@ fn through(t: &[f32], dim: usize, w: &[f32], at: usize, h: usize) -> Vec<f32> {
 fn add(o: &mut [f32], row: &[f32], x: f32) {
     for (a, r) in o.iter_mut().zip(row) {
         *a += r * x;
+    }
+}
+
+/// `o` += `x` (one weight a row) times `m` (rows of `o`'s width).
+fn add_rows(o: &mut [f32], m: &[f32], x: &[f32]) {
+    assert!(m.len() >= x.len() * o.len());
+    #[cfg(target_arch = "x86_64")]
+    if std::arch::is_x86_feature_detected!("avx2") {
+        return unsafe { add_rows_avx2(o, m, x) };
+    }
+    for (k, &x) in x.iter().enumerate() {
+        add(o, &m[k * o.len()..(k + 1) * o.len()], x);
+    }
+}
+
+/// The same sums in the same order, 32 columns at a time, so that they stay in registers.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn add_rows_avx2(o: &mut [f32], m: &[f32], x: &[f32]) {
+    use std::arch::x86_64::*;
+    let p = o.len();
+    let mut at = 0;
+    while at + 32 <= p {
+        let to = o.as_mut_ptr().add(at);
+        let mut s = [_mm256_loadu_ps(to), _mm256_loadu_ps(to.add(8)), _mm256_loadu_ps(to.add(16)), _mm256_loadu_ps(to.add(24))];
+        let mut r = m.as_ptr().add(at);
+        for &x in x {
+            let v = _mm256_set1_ps(x);
+            s[0] = _mm256_add_ps(s[0], _mm256_mul_ps(v, _mm256_loadu_ps(r)));
+            s[1] = _mm256_add_ps(s[1], _mm256_mul_ps(v, _mm256_loadu_ps(r.add(8))));
+            s[2] = _mm256_add_ps(s[2], _mm256_mul_ps(v, _mm256_loadu_ps(r.add(16))));
+            s[3] = _mm256_add_ps(s[3], _mm256_mul_ps(v, _mm256_loadu_ps(r.add(24))));
+            r = r.wrapping_add(p);
+        }
+        for (k, s) in s.into_iter().enumerate() {
+            _mm256_storeu_ps(to.add(8 * k), s);
+        }
+        at += 32;
+    }
+    if at < p {
+        for (k, &x) in x.iter().enumerate() {
+            add(&mut o[at..], &m[k * p + at..(k + 1) * p], x);
+        }
     }
 }
 
@@ -1785,7 +1824,7 @@ mod emb_tests {
     /// The scores with the second layer (`Pool`) and a known player (`Who`), against the sums written out plainly.
     #[test]
     fn pool_and_who_as_written() {
-        let (dim, h, p, d) = (3usize, 10usize, 4usize, N + 1);
+        let (dim, h, p, d) = (3usize, 10usize, 36usize, N + 1);
         let mut seed = 7u64;
         let mut rnd = || {
             seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
