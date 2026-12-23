@@ -53,6 +53,10 @@ struct Setting {
     deep: Option<f32>,
     /// the tree's prior weight (`tp=X`)
     tp: Option<f32>,
+    /// the second look at their reply (`rp=PATH`, `search::reply`)
+    rp: Option<&'static vgc::search::reply::Reply>,
+    /// a second Protect in a row (`ag=N`, `search::AGAIN`)
+    ag: Option<u8>,
     /// its own human model (`hm=PATH`)
     hm: Option<&'static vgc::search::human::HumanModel>,
     /// its own value network or evaluation (`w=PATH`; the judge keeps $VGC_EVAL_WEIGHTS)
@@ -70,7 +74,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -96,6 +100,10 @@ fn parse(s: &str) -> Setting {
             x.st = Some(vgc::search::style::Style::parse(v).expect("style"));
         } else if let Some(v) = p.strip_prefix("w=") {
             x.w = Some(vgc::search::eval::load_model(v).expect("evaluation file"));
+        } else if let Some(v) = p.strip_prefix("rp=") {
+            x.rp = Some(vgc::search::reply::load(v).expect("reply network"));
+        } else if let Some(v) = p.strip_prefix("ag=") {
+            x.ag = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("tp=") {
             x.tp = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("d=") {
@@ -177,6 +185,53 @@ fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice
     won / k as f32
 }
 
+/// `--replies 1 --save FILE`: what the search saw of each of their actions after its first pass (`search::reply`), and
+/// which one they took: training data for `tools/train/fit_reply.py`. Per decision, FILE gets the row count, the
+/// taken row (u32 each) and the rows (f32); FILE.g a line "BATTLE SIDE TURN" for each.
+#[allow(clippy::type_complexity)]
+fn write_replies(pos: &[(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>, serde_json::Value)], names: &[String], threads: usize, st: &Setting, file: &str) {
+    use std::io::Write;
+    use vgc::search::reply::TAP;
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let out = std::sync::Mutex::new((std::io::BufWriter::new(std::fs::File::create(file).unwrap()), std::io::BufWriter::new(std::fs::File::create(format!("{file}.g")).unwrap()), 0u32, 0u32));
+    std::thread::scope(|sc| {
+        for _ in 0..threads {
+            sc.spawn(|| loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some((b, s, theirs, op, hb, closed)) = pos.get(i) else { return };
+                vgc::search::AGAIN.with(|c| c.set(st.ag));
+                vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
+                vgc::search::eval::MODEL.with(|c| c.set(st.w));
+                vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
+                vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
+                TAP.with(|t| *t.borrow_mut() = Some(vec![]));
+                let p = SearchParams { time_ms: 1, threads: 1, seed: i as u64, human: 0.9, deep: 0.0, ..Default::default() };
+                let r = match &st.cl {
+                    Some(name) => search_multi(&determinizations(&closed[name], 1, i as u64).unwrap().into_iter().map(|q| q.battle).collect::<Vec<_>>(), *s, &p),
+                    None => search(b, *s, &p),
+                };
+                let f = TAP.with(|t| t.borrow_mut().take()).unwrap();
+                let mega = |c: &Choice| c.slots.map(|x| match x { SlotChoice::Move { slot, target, .. } => SlotChoice::Move { slot, target, mega: false }, x => x });
+                let at = r.opp_choices.iter().position(|c| c == theirs).or_else(|| r.opp_choices.iter().position(|c| mega(c) == mega(theirs)));
+                let mut o = out.lock().unwrap();
+                let Some(at) = at.filter(|_| f.len() == r.opp_choices.len()) else {
+                    o.3 += 1;
+                    continue;
+                };
+                o.2 += 1;
+                o.0.write_all(&(f.len() as u32).to_le_bytes()).unwrap();
+                o.0.write_all(&(at as u32).to_le_bytes()).unwrap();
+                for x in f.iter().flatten() {
+                    o.0.write_all(&x.to_le_bytes()).unwrap();
+                }
+                writeln!(o.1, "{} {} {}", names[i], s, b.turn).unwrap();
+            });
+        }
+    });
+    let o = out.lock().unwrap();
+    eprintln!("{} decisions, {} without the action they took among those searched", o.2, o.3);
+}
+
 fn main() {
     let mut a: Vec<String> = std::env::args().skip(1).collect();
     let looks = a.iter().position(|x| x == "--looks").map(|i| {
@@ -199,6 +254,7 @@ fn main() {
         }
     };
     let ms = opt("--ms", 100);
+    let replies = opt("--replies", 0) == 1;
     let k = opt("--k", 16) as u32;
     let threads = opt("--threads", 4) as usize;
     let seed0 = opt("--seed", 0);
@@ -268,6 +324,30 @@ fn main() {
     }
     pos.truncate(max);
     eprintln!("{} positions, {} settings, {ms} ms, {k} samples, judge {judge}", pos.len(), settings.len());
+    // $MISSING: only which real replies aren't among the actions searched, and why
+    if std::env::var_os("MISSING").is_some() {
+        let mega = |c: &Choice| c.slots.map(|x| match x { SlotChoice::Move { slot, target, .. } => SlotChoice::Move { slot, target, mega: false }, x => x });
+        let mut n = 0;
+        for (i, p) in pos.iter().enumerate() {
+            let c = vgc::search::candidates(&p.0, 1 - p.1);
+            if c.iter().any(|c| mega(c) == mega(&p.2)) { continue }
+            n += 1;
+            let o = 1 - p.1;
+            let mut why = String::new();
+            for k in 0..2 {
+                if c.iter().any(|c| mega(c)[k] == mega(&p.2)[k]) { continue }
+                let SlotChoice::Move { slot, target, .. } = p.2.slots[k] else { why += "switch "; continue };
+                let m = p.0.m(Pos::new(o, k));
+                why += &format!("{}>{}{} ", dex().mv(m.moves[slot as usize]).name, target, if vgc::search::slot_useless(&p.0, Pos::new(o, k), &p.2.slots[k]) { " useless" } else { "" });
+            }
+            println!("{} t{} {} | {}", names[i], p.0.turn, p.0.choice_string(o, &p.2), why);
+        }
+        println!("missing {n} of {}", pos.len());
+        return;
+    }
+    if replies {
+        return write_replies(&pos.iter().map(|p| (p.0, p.1, p.2, p.3.clone(), p.4.clone(), p.5.clone())).collect::<Vec<_>>(), &names, threads, &settings[0], save.as_ref().expect("--save FILE"));
+    }
     // per position, per setting: (value, attacks, into a stall, our stalls)
     let chunk = pos.len().div_ceil(threads.max(1)).max(1);
     let res: Vec<Vec<(f32, u32, u32, u32)>> = std::thread::scope(|sc| {
@@ -295,6 +375,8 @@ fn main() {
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
                                     TREE_PRIOR.with(|c| c.set(st.tp));
+                                    vgc::search::reply::MODEL.with(|c| c.set(st.rp));
+                                    vgc::search::AGAIN.with(|c| c.set(st.ag));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
                                     vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
@@ -317,6 +399,8 @@ fn main() {
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));
                                     TREE_PRIOR.with(|c| c.set(None));
+                                    vgc::search::reply::MODEL.with(|c| c.set(None));
+                                    vgc::search::AGAIN.with(|c| c.set(None));
                                     vgc::search::MOVE_RACE.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
