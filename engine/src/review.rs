@@ -122,6 +122,25 @@ pub fn review_record(v: &Value, params: &SearchParams, only_side: Option<usize>)
     out
 }
 
+/// Each side's win chance before a record's turn, whether or not the log shows what it chose. `review_record` needs the
+/// choice, so it leaves out the turns where a Pokémon fainted or was stopped before it moved: the ones that went badly.
+/// Compare values with results on these, never on the reviewed turns alone.
+pub fn value_record(v: &Value, params: &SearchParams, only_side: Option<usize>) -> Vec<Value> {
+    let Ok(pos) = from_json(&v["state"]) else { return vec![] };
+    let b = &pos.battle;
+    if b.ended || b.request != RequestKind::Move {
+        return vec![];
+    }
+    (0..2usize)
+        .filter(|&s| only_side.map_or(true, |x| x == s))
+        .map(|s| {
+            let r = search_multi_with(std::slice::from_ref(b), s, params, &[]);
+            json!({"g": v["g"].as_str().unwrap_or(""), "turn": v["turn"].as_i64().unwrap_or(0), "side": s, "value": r.value,
+                "known": actual_choice(b, s, &v["acts"]).is_some()})
+        })
+        .collect()
+}
+
 /// The teams of a record's position, by species name (`[p1, p2]`).
 pub fn teams(v: &Value) -> Option<[Vec<String>; 2]> {
     let pos = from_json(&v["state"]).ok()?;

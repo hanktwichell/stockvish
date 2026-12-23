@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The ladder results of the versions being compared, in one table (docs/LADDER.md):
 
-    python3 -I tools/ladder_table.py GAMES_JSON [--versions 1.3,1.3.1] [--out docs/LADDER.md]
+    python3 -I tools/ladder_table.py GAMES_JSON [--versions 1.3,1.4] [--out docs/LADDER.md]
 
 GAMES_JSON is ladder/games.json. One row per version, team and style, the same team and style of each version next to
-each other, and every row says its version. Versions match exactly: "1.3" never takes in "1.3.1".
+each other, and every row says its version. Versions match exactly.
 
 Two measures, each with two standard deviations:
 - Performance rating: the rating at which the opponents met would give that many wins. The one to compare versions by.
@@ -26,7 +26,7 @@ def main():
             del a[i:i + 2]
             return v
         return d
-    versions = opt('--versions', '1.3,1.3.1').split(',')
+    versions = opt('--versions', '1.3,1.4').split(',')
     out = opt('--out', '')
     data = json.load(open(a[0]))
     games = data['games'] if isinstance(data, dict) else data
@@ -67,13 +67,23 @@ def main():
         pf = performance(o, r['rw'])
         return (f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | {sum(o) / len(o):,.0f} | " if o else f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | - | ") + (
             f"**{pf[0]:,.0f}** ±{pf[1]:.0f}" if pf else '-') + f" | {r['over']:+.1f} ±{2 * math.sqrt(r['var']):.1f}"
+    def bots(v):
+        x = [g for g in games if g.get('version') == v and g['result'] in ('win', 'loss')]
+        return f"{100 * sum(bool(g.get('oppBot')) for g in x) / max(1, len(x)):.0f}%"
     head = 'Games | Record | Won | Average opponent | Performance rating | Wins over expectation'
-    L = ['# Ladder results: ' + ' and '.join(f'Stockvish Dragonite v{v}' for v in versions), '',
+    L = ['# Ladder results: ' + 'Stockvish Dragonite ' + ', '.join(f'v{v}' for v in versions), '',
          f'Made by `tools/ladder_table.py` from `ladder/games.json` (games up to {max(g["date"] for g in games)[:16].replace("T", " ")} UTC). Don\'t edit by hand.', '',
          'Every row says which version played it; no row mixes two. Compare the **performance rating**: the rating at which',
          'the opponents met would give that many wins. ± is two standard deviations: two rows differ only if the gap is clearly',
          'larger than either. **Wins over expectation** says whether a row beat the ratings it was playing with; once the',
          "account's rating settles it goes to zero for any version, so it can't show which version is stronger.", '',
+         '**Who the opponents are:** almost all other bots. Showdown pairs a registered bot with other bots and with players who',
+         'opted in to meeting them. '
+         + ', '.join(f'v{v} {bots(v)}' for v in versions)
+         + ' of the games were against accounts with the bot rank (`oppBot`).',
+         'So this table says how a version does against that field, not against people.', '',
+         "Between versions, performance ratings mislead when the opponents' averages differ: on our games a rating gap is worth",
+         'about a third of what Elo assumes. `tools/ladder_diff.py` compares two versions with opponents and teams accounted for.', '',
          '## By version', '', f'| Version | {head} |', '|---|---|---|---|---|---|---|']
     for v in versions:
         r = rows.get((None, v))

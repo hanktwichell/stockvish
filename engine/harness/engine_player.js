@@ -17,6 +17,11 @@
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
 //              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
+//   bk         with mem=, closed sheets: which two they have in the back, from the games they led as they do now
+//              (`backs` on their side of the state, src/position.rs), not from how often each was brought
+//   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
+//              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
+//              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -29,6 +34,11 @@
 //   bring      closed sheets: the human preview model's odds for which unseen Pokémon the opponent brought
 //   t1=W[/S]   team preview: the last share S (0.6) of its time looks at the likely picks' real first turn, weight W
 //              ($VGC_PREVIEW_T1, src/search/preview.rs); worth it with a longer pv= (docs/ENGINE.md)
+//   rc=TURNS[/PLAYER[/LOOK]]   team preview: our plans raced over the same games, TURNS long, played like people play
+//              ($VGC_PREVIEW_RACE, src/search/preview.rs), instead of the matrix and t1=
+//   rh=FILE    team preview's race: every other pair of games is played by this human model ($VGC_RACE_HUMAN2)
+//   mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]   moves: the search's best few raced over the same games, TURNS further turns played
+//              like people play ($VGC_MOVE_RACE, src/search/mod.rs)
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -197,6 +207,40 @@ function legalize(choice, request) {
 const toIDLocal = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** The opponent's name and their six at team preview, from the room's log (null before the preview). */
+/** Puts the chances of what they have in the back (opp_memory.js `backs`) on their side of the state. */
+function addBacks(m, state, ctx) {
+  const {backs, baseId, factsFromLog, sixKey} = require('./opp_memory');
+  const me = ctx.side === 'p1' ? 0 : 1;
+  const foe = state.sides[1 - me];
+  if (foe.pokemon.length !== 6) return;
+  const ids = foe.pokemon.map(p => baseId(p.baseSpecies || p.species));
+  if (!m.foeLeads) {
+    const f = factsFromLog(ctx.log(), ctx.side === 'p1' ? 'p2' : 'p1');
+    m.foeLeads = ((f && f.leads) || []).map(x => ids.indexOf(baseId(x)));
+    m.ourSix = f && sixKey(m.sb.tracker.sides[ctx.side].preview.map(p => p.species));
+  }
+  if (m.foeLeads.length !== 2 || m.foeLeads.includes(-1)) return;
+  const seen = foe.pokemon.map((p, i) => (p.revealed ? i : -1)).filter(i => i >= 0);
+  const b = backs(m.memEntry, ids, m.foeLeads, seen, m.ourSix);
+  if (b) foe.backs = b;
+}
+
+/** What our two chose on turn 1, as `opp_memory.js`'s `turnFromLog` writes an opponent's: from the choice itself, as the
+ * log says nothing of one knocked out before it moved. `foe`: their leads (dexId), by position. */
+function chosenActs(request, choice, foe) {
+  const {dexId} = require('./opp_memory');
+  const mons = request.side.pokemon;
+  const who = p => dexId(p.details.split(',')[0]);
+  return choice.split(',').map(x => x.trim().split(/\s+/)).map(([what, n, ...rest], i) => {
+    if (!mons[i] || !request.active || !request.active[i]) return null;
+    if (what === 'switch') return mons[n - 1] ? [who(mons[i]), `switch:${who(mons[n - 1])}`, '', 0] : null;
+    if (what !== 'move') return null;
+    const mv = request.active[i].moves[n - 1] || request.active[i].moves.find(v => v.id === n);
+    const t = +(rest.find(r => /^[+-]?\d+$/.test(r)) || 0);
+    return mv ? [who(mons[i]), mv.id, t < 0 ? 'own' : t > 0 ? foe[t - 1] || '' : '', rest.some(r => /^mega/.test(r)) ? 1 : 0] : null;
+  }).filter(Boolean);
+}
+
 /** A memory entry's leads and brought counts by the opponent's preview indexes (`oppPreview` for the engine). */
 function previewHistory(entry, pokemon) {
   const {baseId} = require('./opp_memory');
@@ -208,6 +252,27 @@ function previewHistory(entry, pokemon) {
   }
   const brought = pokemon.map(p => (entry.brought || {})[baseId(p.baseSpecies || p.species)] || 0);
   return {n: entry.n, leads, brought};
+}
+
+/** Our six as the log shows them at team preview (their order is the choice's). */
+function ourPreview(ctx) {
+  const pre = `|poke|${ctx.side}|`;
+  const out = [];
+  for (const l of (ctx.log && ctx.log()) || []) if (l.startsWith(pre)) out.push(l.split('|')[3].split(',')[0]);
+  return out;
+}
+
+/** Keeps what we chose for the memory: our four, and what our leads did on turn 1. */
+function noteOurs(m, request, choice, ctx) {
+  const {baseId, factsFromLog} = require('./opp_memory');
+  if (request.teamPreview) {
+    const picks = /^team (\d{4})/.exec(choice);
+    const six = ourPreview(ctx);
+    if (picks && six.length === 6) m.four = [...picks[1]].map(d => baseId(six[d - 1]));
+  } else if (!request.forceSwitch && request.active && !(ctx.log() || []).some(l => l.startsWith('|turn|2'))) {
+    const them = factsFromLog(ctx.log() || [], ctx.side === 'p1' ? 'p2' : 'p1');
+    m.acts = chosenActs(request, choice, (them && them.dexLeads) || []);
+  }
 }
 
 function oppIdentity(ctx) {
@@ -291,10 +356,21 @@ function enginePlayer(o = {}) {
         entry = weighted(entry, sixKey(us.pokemon.map(p => p.baseSpecies || p.species)), o.memWeights);
       }
       if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
+      if (o.own !== undefined && us && us.pokemon) {
+        const {ownResults, baseId} = require('./opp_memory');
+        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)));
+        if (games.length) state.ownResults = {hope: o.own, games};
+      }
     }
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
       const past = require('./opp_memory').openings(m.memEntry);
       if (past.length) state.oppOpenings = past;
+    }
+    if (o.own !== undefined && m.memEntry && !request.teamPreview && !request.forceSwitch && state.turn === 1) {
+      const {ownOpenings, sixKey} = require('./opp_memory');
+      const mine = ourPreview(ctx);
+      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || []);
+      if (past) state.ownOpenings = past;
     }
     if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
       const {habits, factsFromLog} = require('./opp_memory');
@@ -303,6 +379,7 @@ function enginePlayer(o = {}) {
       const h = habits(m.memEntry, state.turn, them, us);
       if (h) state.oppHabits = h;
     }
+    if (o.backs && m.memEntry && !request.teamPreview) addBacks(m, state, ctx);
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -415,6 +492,7 @@ function enginePlayer(o = {}) {
       stats.engine++;
     }
     m.sb.chose(request, choice);
+    if (mem) noteOurs(m, request, choice, ctx);
     // what the engine thought, per decision, for the game's record (the ladder client saves ctx.memo.thinking)
     const turnLine = (ctx.log() || []).filter(l => l.startsWith('|turn|')).pop();
     (m.thinking ||= []).push({turn: turnLine ? +turnLine.slice(6) : 0, preview: !!request.teamPreview, choice,
@@ -439,6 +517,9 @@ function enginePlayer(o = {}) {
       if (!opp) return;
       const foe = ctx.side === 'p1' ? 'p2' : 'p1';
       const mine = factsFromLog(lines, ctx.side);
+      // our four and our turn 1 as we chose them: the log only shows those that came in, and moves that happened
+      if (mine && ctx.memo.four) mine.brought = ctx.memo.four;
+      if (mine && ctx.memo.acts && ctx.memo.acts.length) mine.opening = ctx.memo.acts;
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
       mem.record(opp.name, factsFromLog(lines, foe), mine, won,
@@ -504,6 +585,8 @@ function single(spec) {
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
+    else if (p === 'bk') o.backs = true;
+    else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
@@ -515,14 +598,16 @@ function single(spec) {
     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
     else if (/^t1=[\d.]+(\/[\d.]+)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_T1: p.slice(3)};   // preview's turn-1 look
+    else if (/^rc=\d+(\/(human|greedy)(\/[\d.]+)?)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_RACE: p.slice(3)};   // preview by racing our plans
+    else if (/^mr=\d+(\/[\d.]+){0,3}$/.test(p)) o.env = {...(o.env || {}), VGC_MOVE_RACE: p.slice(3)};   // our best moves raced
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
-    else if (/^(u|h|w|pick|pvpick|style)=/.test(p)) {
+    else if (/^(u|h|w|rh|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
-      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
+      const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', rh: 'VGC_RACE_HUMAN2', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
         style: 'VGC_STYLE'};
       // relative files are the engine folder's (where data/ is), wherever the client runs from
-      o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
+      o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w|rh)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
     }
     else if (p.startsWith('fault=') && isStub) {
       const [f, at] = p.slice(6).split('@');

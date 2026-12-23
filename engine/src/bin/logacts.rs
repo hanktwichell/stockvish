@@ -4,7 +4,7 @@
 //!   logacts IN.jsonl OUT_PREFIX [KEEP_ONE_IN] [MIN_RATING] [--pairs]
 //!
 //! Writes OUT_PREFIX.x (f32 rows of `human::N` features, little-endian) and OUT_PREFIX.g (per row, two i32: the
-//! decision's number and 1 if chosen) and OUT_PREFIX.id (per row, two i32: the Pokémon's base species and the
+//! decision's number and 1 if chosen) OUT_PREFIX.ex (per row, `human::option_ids`' five i32) and OUT_PREFIX.id (per row, two i32: the Pokémon's base species and the
 //! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
 //!
@@ -29,7 +29,7 @@ use std::io::{BufRead, Write};
 use vgc::dex::dex;
 use vgc::logmatch::match_act;
 use vgc::position::from_json;
-use vgc::search::human::{model, threatened, option_features, pair_features, N, PN};
+use vgc::search::human::{Dmg, model, threatened, option_features, option_ids, pair_features, N, PN};
 use vgc::sim::choice::SlotChoice;
 use vgc::state::Pos;
 
@@ -46,6 +46,8 @@ fn main() {
     let pairs = a.iter().any(|x| x == "--pairs");
     let score = a.iter().any(|x| x == "--score");
     a.retain(|x| x != "--pairs" && x != "--score");
+    // LOGACTS_DMG=1: the first way of measuring damage (`human::Dmg`)
+    let how = if std::env::var("LOGACTS_DMG").map_or(false, |x| x == "1") { Dmg::V1 } else { Dmg::V2 };
     let hm = if pairs || score { model() } else { None };
     let (mut ll_sum, mut ll_n) = (0f64, 0u64);
     let (mut top1, mut joint_n, mut joint_top1, mut joint_opts) = (0u64, 0u64, 0u64, 0u64);
@@ -85,6 +87,7 @@ fn main() {
     let inp = std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap());
     let mut ox = std::io::BufWriter::new(std::fs::File::create(format!("{}.x", a[2])).unwrap());
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
+    let mut oe = std::io::BufWriter::new(std::fs::File::create(format!("{}.ex", a[2])).unwrap());
     let mut oi = std::io::BufWriter::new(std::fs::File::create(format!("{}.id", a[2])).unwrap());
     let (mut opx, mut opg) = if pairs {
         (
@@ -277,7 +280,7 @@ fn main() {
                     matched.push((k, opts, c));
                     continue;
                 }
-                let f = option_features(b, p, &opts);
+                let f = option_features(b, p, &opts, how);
                 for (i, row) in f.iter().enumerate() {
                     for x in row {
                         ox.write_all(&x.to_le_bytes()).unwrap();
@@ -292,6 +295,9 @@ fn main() {
                     };
                     oi.write_all(&(m.base_species as i32).to_le_bytes()).unwrap();
                     oi.write_all(&mv.to_le_bytes()).unwrap();
+                    for x in option_ids(b, p, &opts[i]) {
+                        oe.write_all(&(x as i32).to_le_bytes()).unwrap();
+                    }
                     rows += 1;
                 }
                 decisions += 1;

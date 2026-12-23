@@ -98,6 +98,12 @@ pub enum Learned {
 
 /// Loads a model file (for a player that brings its own evaluation); leaked, as players live for the process.
 pub fn load_model(path: &str) -> Option<&'static Learned> {
+    // once per file: players are made anew for every game
+    static LOADED: std::sync::Mutex<Vec<(String, &'static Learned)>> = std::sync::Mutex::new(Vec::new());
+    let mut all = LOADED.lock().unwrap();
+    if let Some(x) = all.iter().find(|x| x.0 == path) {
+        return Some(x.1);
+    }
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
     let l = if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
         Learned::Net(super::mlp::Mlp::from_json(&v)?)
@@ -108,7 +114,9 @@ pub fn load_model(path: &str) -> Option<&'static Learned> {
         w.resize(super::features::N, 0.0);
         Learned::Linear(w)
     };
-    Some(Box::leak(Box::new(l)))
+    let l: &'static Learned = Box::leak(Box::new(l));
+    all.push((path.to_string(), l));
+    Some(l)
 }
 
 pub fn learned() -> Option<&'static Learned> {
