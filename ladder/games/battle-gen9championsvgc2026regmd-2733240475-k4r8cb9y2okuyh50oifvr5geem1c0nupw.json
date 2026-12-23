@@ -1,0 +1,163 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733240475-k4r8cb9y2okuyh50oifvr5geem1c0nupw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:02:21.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1206,
+  "ratingAfter": 1221,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Dragonite"
+  ],
+  "leads": [
+   "Kingambit",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": "Simple",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1066,
+  "preview": [
+   "Dondozo",
+   "Tatsugiri",
+   "Latios",
+   "Indeedee-F",
+   "Froslass",
+   "Camerupt"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Latios"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Latios"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": "Colbur Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Latios",
+    "moves": [
+     "Simple Beam"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.2.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1523",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.682",
+    "oppbring {\"mons\":[{\"name\":\"Dondozo\",\"lead\":0.388,\"bring\":0.750},{\"name\":\"Tatsugiri\",\"lead\":0.417,\"bring\":0.740},{\"name\":\"Latios\",\"lead\":0.378,\"bring\":0.769},{\"name\":\"Indeedee-F\",\"lead\":0.417,\"bring\":0.740},{\"name\":\"Froslass\",\"lead\":0.306,\"bring\":0.460},{\"name\":\"Camerupt\",\"lead\":0.095,\"bring\":0.542}],\"leads\":[{\"lead\":[\"Tatsugiri\",\"Indeedee-F\"],\"p\":0.113},{\"lead\":[\"Dondozo\",\"Tatsugiri\"],\"p\":0.101},{\"lead\":[\"Dondozo\",\"Indeedee-F\"],\"p\":0.101},{\"lead\":[\"Tatsugiri\",\"Latios\"],\"p\":0.100},{\"lead\":[\"Latios\",\"Indeedee-F\"],\"p\":0.100}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1523",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 2 1 mega",
+   "engine": true,
+   "info": [
+    "sims 55507 rows 68 cols 40 dets 4 value 0.780 time 2045 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 55846 rows 68 cols 52 dets 4 value 0.836 time 2009 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3",
+     "p": 0.505
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.495
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733240071-6okvhfp3d5381diqlec7xja1ygv38qipw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:00:37.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1115,
+  "ratingAfter": 1132,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Kingambit",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind",
+     "Dragon Pulse",
+     "Heat Wave"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1000,
+  "preview": [
+   "Regigigas",
+   "Starmie",
+   "Ariados",
+   "Arcanine-Hisui",
+   "Flamigo",
+   "Manectric"
+  ],
+  "brought": [
+   "Regigigas",
+   "Starmie",
+   "Flamigo"
+  ],
+  "leads": [
+   "Regigigas",
+   "Starmie"
+  ],
+  "revealed": [
+   {
+    "species": "Regigigas",
+    "moves": [
+     "Drain Punch",
+     "Darkest Lariat",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Starmie",
+    "moves": [
+     "Skill Swap",
+     "Ice Spinner"
+    ],
+    "item": "Starminite",
+    "ability": null,
+    "mega": "Starmie-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Flamigo",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.3.2.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.776",
+    "oppbring {\"mons\":[{\"name\":\"Regigigas\",\"lead\":0.352,\"bring\":0.774},{\"name\":\"Starmie\",\"lead\":0.403,\"bring\":0.697},{\"name\":\"Ariados\",\"lead\":0.275,\"bring\":0.600},{\"name\":\"Arcanine-Hisui\",\"lead\":0.300,\"bring\":0.713},{\"name\":\"Flamigo\",\"lead\":0.374,\"bring\":0.791},{\"name\":\"Manectric\",\"lead\":0.297,\"bring\":0.424}],\"leads\":[{\"lead\":[\"Starmie\",\"Flamigo\"],\"p\":0.102},{\"lead\":[\"Starmie\",\"Ariados\"],\"p\":0.093},{\"lead\":[\"Regigigas\",\"Flamigo\"],\"p\":0.089},{\"lead\":[\"Starmie\",\"Arcanine-Hisui\"],\"p\":0.087},{\"lead\":[\"Regigigas\",\"Starmie\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1536",
+     "p": 0.59
+    },
+    {
+     "choice": "team 1534",
+     "p": 0.409
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2, move 3 mega",
+   "engine": true,
+   "info": [
+    "sims 56876 rows 68 cols 70 dets 4 value 0.800 time 2026 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 40536 rows 58 cols 38 dets 4 value 0.838 time 2028 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.433
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.248
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.227
+    },
+    {
+     "choice": "move 3 2, move 2 2",
+     "p": 0.092
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.966",
+    "sims 39028 rows 46 cols 22 dets 4 value 0.927 time 2023 human 0.869"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.334
+    },
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.222
+    },
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.213
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.183
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.023
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.02
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.966",
+    "sims 62560 rows 54 cols 53 dets 4 value 0.880 time 2019 human 0.869"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.678
+    },
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.321
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.966",
+    "sims 62243 rows 54 cols 44 dets 4 value 0.739 time 2047 human 0.869"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.557
+    },
+    {
+     "choice": "move 4, move 3",
+     "p": 0.443
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}
