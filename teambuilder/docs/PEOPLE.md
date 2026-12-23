@@ -50,8 +50,12 @@ Building with the events up to Dec 12 and rating with the later ones gives 43, 5
 
 The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
 
+## Moves and natures
+
+Adding every set's moves and nature to the model helps about as much as items and teammates did (log loss 0.6625, z 3.8). `scripts/match-sets.py` uses that to look for sets that beat the most used one. For most Pokémon there is nothing to gain: a changed set was worth only 0.2 to 0.4 points on unseen events, against 0.9 by its own rating. The clearest are Jolly over Adamant on Basculegion, and Gunk Shot and Rock Tomb over Dire Claw and Fake Out on a White Herb Sneasler. The list is in [`results/matches/sets.md`](../results/matches/sets.md), and the eight teams use it.
+
 ## What this cannot tell
 
-- Moves and stat points are not in the model. It can't see that an item needs a partner either; the search has a rule for the terrain seeds.
+- Stat points are not in the data, and the team ratings above don't use moves. The model can't see that an item needs a partner either; the search has a rule for the terrain seeds.
 - Players choose their teams. Skill is taken out as far as each player's other results show it, but a team that good players like still looks a little better than it is.
 - Those events are online and mostly small. The field moves, and the ratings are only for the field in `meta/tour-field`.

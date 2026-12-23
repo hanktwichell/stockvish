@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Writes the sixes found by match-search.py as full team files. The model knows Pokemon and items only, so each set's
 // ability, nature and moves are the ones people used most with that item, counting a team more the more of its other
-// Pokemon it shares with ours. Of the same six with other items, only the best stays.
+// Pokemon it shares with ours, unless match-sets.py found a better one. Of the same six with other items, only the best stays.
 // Tournaments don't publish stat points: each set gets the most used spread that fits.
 //   node scripts/match-teams.mjs [--dir meta/match-teams]     reads DIR/search.json, writes DIR/mNN-*.txt
 import fs from 'node:fs';
@@ -22,19 +22,23 @@ for (const line of JSON.parse(fs.readFileSync(path.join(DIR, 'search.json'), 'ut
 	const last = line.at(-1), k = last.team.map(([s]) => s).sort().join('/');
 	if (!found.has(k) || found.get(k).wr < last.wr) found.set(k, { ...last, start: line[0] });
 }
+const file = path.join(ROOT, 'results/matches/sets.json');
+const better = new Map(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).filter(x => x.gain > 0).map(({ set }) => [`${set[0]}@${set[1]}`, set]) : []);
+const RAIN = new Set(['Pelipper', 'Politoed']);
 let n = 0;
 for (const { team, wr, se, start } of [...found.values()].sort((a, b) => b.wr - a.wr)) {
 	const names = new Set(team.map(([s]) => s)), sets = team.map(([species, item]) => {
 		const votes = new Map();
 		for (const t of people) {
 			const s = t.find(x => x[0] === species && x[1] === item);
-			if (!s) continue;
+			if (!s || t.some(x => RAIN.has(x[0]) && !names.has(x[0]))) continue; // a rain team's sets need the rain
 			const k = [s[2], s[3], s[4].split(',').sort().join(',')].join(';'), v = votes.get(k) ?? { w: 0, s };
 			v.w += 3 ** (t.filter(x => names.has(x[0])).length - 1);
 			votes.set(k, v);
 		}
-		const [, , ability, nature, moves] = [...votes.values()].sort((a, b) => b.w - a.w)[0].s;
-		return { species, item, ability, nature, moves: moves.split(',') };
+		const used = [...votes.values()].sort((a, b) => b.w - a.w)[0].s, ability = used[2]; // the ability is the team's business: weather, terrain
+		const [, , , nature, moves] = better.get(`${species}@${item}`) ?? used;
+		return { species, item, ability, nature, moves: [moves].flat().join(',').split(',') };
 	});
 	const full = F.listedTeam(usage, sets), problems = full ? F.legal(full) : ['no spread known for a set'];
 	if (problems.length) { console.log('left out:', key(team), problems.join('; ')); continue; }

@@ -36,6 +36,7 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `scripts/collect-matches.mjs`, `meta/matches/` | Every match of 140 Limitless Reg M-D events with both full teams (players only as numbers) |
 | `scripts/match_model.py`, `scripts/match-model.py` | A model of those matches between people: rates a team against the tournament field at equal skill ([`docs/PEOPLE.md`](docs/PEOPLE.md)). Needs Python with numpy |
 | `scripts/match-search.py`, `scripts/match-teams.mjs`, `meta/match-teams/` | Builds teams from it: the best real teams with up to two swaps, checked on events the search did not see |
+| `scripts/match-sets.py` | Natures and moves that win more than the most used set in those matches |
 | `scripts/sim-vs-people.py` | Checks the Engine simulator against those matches |
 | `scripts/record-rating.py`, `results/records/` | Ratings of Pokémon, and of teams, from real tournament records in `meta/events`. A check on a team that uses no simulator; the forge can use it to order its swaps |
 | `scripts/ladder-teams.mjs` | Per-team record on the Showdown ladder against real players (`ladder/games.json`), beside each team's simulator and Engine ratings, with its worst archetypes: the evidence for which teams to rebuild in each improvement cycle |

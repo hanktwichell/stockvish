@@ -2,9 +2,9 @@
 // Our teams' results on the real ladder, for the top of the site page.
 //   node scripts/ladder-board.mjs [--games ../ladder/games.json] [--versions ../ladder/versions.json] [--out site/ladder.json]
 // One row per team and pilot style. "Now" is the newest engine version (the rotation of the best combos), "before" is
-// the qualifier (v1.3.1, 100 games each). Versions are kept apart: they play differently (docs/FORGE.md).
+// the qualifier (Dragonite v1.4, 100 games each). Versions are kept apart: they play differently (docs/FORGE.md).
 // The rating is a performance rating: the one at which the expected wins against the opponents met equal the actual
-// wins. ± is one standard error. The spread test that follows the rotation on v1.3.2 (teams named "...; Tyranitar
+// wins. ± is one standard error. The spread test that follows the rotation on Dragonite v1.5 (teams named "...; Tyranitar
 // spreads", and everything from the version's `comboEnd` on) is left out: /ladder/ has its own table for it.
 // Opponents are listed by team only, never by name.
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ import { Dex } from '../src/dex.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? a.push([x.slice(2), all[i + 1]]) : 0, a), []));
 const raw = JSON.parse(fs.readFileSync(path.resolve(args.games ?? path.join(ROOT, '../ladder/games.json')), 'utf8'));
-const NOW = '1.3.2', BEFORE = '1.3.1', MIN = 50;
+const NOW = '1.5', BEFORE = '1.4', MIN = 50;
 
 // every ladder team's paste, by its name on the ladder
 const pastes = {};

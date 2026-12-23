@@ -3,6 +3,7 @@
 A match's chance (log odds) is the difference of the players' skills and the teams' strengths, plus the matchup:
   skill[player] + sum over the six of mon[species] and held[species, item]
   + six[the exact six]
+  + move[species, move] and nature[species, nature]          only with full sets, load(sets=True)
   + sum over the 15 pairs of duo[a, b]                      how well two Pokemon go together
   + sum over the 36 cross pairs of versus[a, b] = -versus[b, a]   who beats whom
 Every weight is pulled to 0 by its block's ridge, chosen by predicting events the model has not seen (match-model.py).
@@ -11,15 +12,18 @@ import collections, glob, json, os, random, re
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-BLOCKS = ('skill', 'mon', 'held', 'duo', 'six', 'versus')
-RIDGE = dict(skill=4.0, mon=50.0, held=200.0, duo=500.0, six=30.0, versus=300.0)
+BLOCKS = ('skill', 'mon', 'held', 'duo', 'six', 'versus', 'move', 'nature')
+RIDGE = dict(skill=4.0, mon=50.0, held=200.0, duo=500.0, six=30.0, versus=300.0, move=600.0, nature=300.0)
 
 
-def load(folder=os.path.join(ROOT, 'meta/matches')):
+def load(folder=os.path.join(ROOT, 'meta/matches'), sets=False):
+    """[(event, date, (player, team), (player, team), 1 if the first won)]; a team is [(species, item)], with `sets`
+    [(species, item, ability, nature, moves)]."""
+    one = lambda x: (*x[:4], tuple(sorted(x[4].split(',')))) if sets else tuple(x[:2])
     out = []
     for f in sorted(glob.glob(os.path.join(folder, '*.json'))):
         d = json.load(open(f))
-        teams = [(t[0], [tuple(s.split(';')[:2]) for s in t[1:]]) for t in d['teams']]
+        teams = [(t[0], [one(s.split(';')) for s in t[1:]]) for t in d['teams']]
         for a, b, x, y, _ in d['matches']:
             out.append((d['id'], d['date'], teams[a], teams[b], 1.0 if x > y else 0.0))
     return out
@@ -47,16 +51,21 @@ class Model:
         return -1 if i is None else i
 
     def features(self, p, A, q, B, grow=False):
-        """[(weight id, sign)], always the same number of them for a given set of blocks; id -1 is an unseen weight."""
+        """[(weight id, sign)], id -1 is an unseen weight."""
         out, add = [], lambda key, v: out.append((self._id(key, grow), v))
-        a, b = [s for s, _ in A], [s for s, _ in B]
+        a, b = [x[0] for x in A], [x[0] for x in B]
         if 'skill' in self.blocks:
             add(('skill', p), 1); add(('skill', q), -1)
         for T, t, v in ((A, a, 1), (B, b, -1)):
             if 'mon' in self.blocks:
                 for s in t: add(('mon', s), v)
             if 'held' in self.blocks:
-                for x in T: add(('held',) + x, v)
+                for x in T: add(('held',) + x[:2], v)
+            if 'nature' in self.blocks:
+                for x in T: add(('nature', x[0], x[3]), v)
+            if 'move' in self.blocks:
+                for x in T:
+                    for y in x[4]: add(('move', x[0], y), v)
             if 'six' in self.blocks: add(('six', '/'.join(sorted(t))), v)
             if 'duo' in self.blocks:
                 u = sorted(t)
@@ -127,6 +136,26 @@ def lbfgs(f, w, steps, m=8):
         w, loss, g = w2, l2, g2
         if done: break
     return w
+
+
+def common_sets(rows):
+    """{(species, item): {set: how many entries used it}} from rows loaded with sets"""
+    out = {}
+    for t in {(r[k][0], r[0], tuple(r[k][1])) for r in rows for k in (2, 3)}:
+        for x in t[2]: out.setdefault(x[:2], collections.Counter())[x] += 1
+    return out
+
+
+def best_set(models, sets):
+    """The most used set, or a set at least a tenth as common that is better by more than one standard error over the
+    refits. models: [fit, refit, ...]"""
+    val = lambda x: np.array([m.weight('nature', x[0], x[3]) + sum(m.weight('move', x[0], y) for y in x[4]) for m in models])
+    top, n = sets.most_common(1)[0]; base, best, gain = val(top), top, 0.0
+    for x, k in sets.items():
+        if k < max(8, n / 10): continue
+        d = val(x) - base; g = d[0] - d[1:].std()
+        if g > gain: best, gain = x, g
+    return best, top, float((val(best) - base)[0])
 
 
 def resamples(rows, n, seed):
