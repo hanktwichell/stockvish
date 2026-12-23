@@ -243,7 +243,8 @@
    "start": "2026-12-22T19:59:18Z",
    "end": null,
    "accounts": [
-    "Stockvishy"
+    "Stockvishy",
+    "StockvishDragonite"
    ],
    "engine": "059d7bc",
    "player": "v1.3.1 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models",
@@ -317,6 +318,72 @@
      {
       "team": "Mega Tyranitar Sand",
       "tuned": "Mega Tyranitar Sand; Tyranitar spreads"
+     }
+    ]
+   },
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A (run5 built-02)",
+      "style": "greedy",
+      "start": null,
+      "end": null,
+      "why": "149-50 on the ladder, our best record"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-0.1",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v0.1",
+   "start": "2026-12-23T06:33:51Z",
+   "end": null,
+   "accounts": [
+    "Stockvishy",
+    "StockvishTyranitar"
+   ],
+   "engine": "c44e8f9",
+   "player": "Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents",
+   "team": "Team A, Team S and Garchomp-Z Floette with their original spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games with hidden teams it won 121 of 200 (60.5%) against Dragonite v1.3.2 without its memory of opponents.",
+   "notes": "Its first games on the ladder: 10 games on its own to check that it works, then a run with Dragonite v1.3.2, the two playing the same three teams in one shuffle.",
+   "trial": {
+    "start": "2026-12-23T06:41:59Z",
+    "per": 100,
+    "teams": [
+     "Team A (run5 built-02)",
+     "Recommended S (ladder Snow)",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)"
+    ],
+    "sides": [
+     {
+      "name": "Tyranitar v0.1",
+      "version": "tyranitar-0.1",
+      "arm": "tyranitar"
+     },
+     {
+      "name": "Dragonite v1.3.2",
+      "version": "1.3.2",
+      "arm": "dragonite"
+     }
+    ]
+   },
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": null,
+      "end": null,
+      "why": "73-33 with it in simulated games against Dragonite v1.3.2, and 12-3 in its first ladder games"
      }
     ]
    }
@@ -396,6 +463,21 @@
    "date": "2026-12-23T05:54:08Z",
    "takes_effect": "now",
    "change": "Old against new spreads, asked for by the owner: Recommended S (ladder Snow); Mega Floette + Mega Garchomp-Z (Dragapult); Mega Gardevoir + Indeedee Trick Room; Mega Tyranitar Sand, each with its original spreads and with the ones Stockvish Tyranitar tuned, 125 games each way, greedy, on Dragonite v1.3.2."
+  },
+  {
+   "date": "2026-12-23T06:33:51Z",
+   "takes_effect": "now",
+   "change": "Stockvish Tyranitar v0.1 plays on the ladder for the first time, asked for by the owner: 10 games to check it, then 100 games each for it and Dragonite v1.3.2 on Team A, Team S and Garchomp-Z Floette, shuffled together. The spreads test pauses until then."
+  },
+  {
+   "date": "2026-12-23T07:38:25Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 1: Recommended S (ladder Snow), mixed, for 250 games (73-33 with it in simulated games against Dragonite v1.3.2, and 12-3 in its first ladder games)."
+  },
+  {
+   "date": "2026-12-23T07:38:25Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 1: Team A (run5 built-02), greedy, for 250 games (149-50 on the ladder, our best record)."
   }
  ]
 }

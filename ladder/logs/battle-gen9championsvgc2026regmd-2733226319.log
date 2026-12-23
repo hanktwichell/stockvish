@@ -1,0 +1,146 @@
+|t:|1798009272
+|gametype|doubles
+|player|p1|Opponent|169|1749
+|player|p2|Stockvishy|266|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798009281
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798009283
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|172/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|52/100
+|-damage|p1b: Primarina|85/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|91/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798009285
+|move|p1a: Sneasler|Coaching|p1b: Primarina
+|-boost|p1b: Primarina|atk|1
+|-boost|p1b: Primarina|def|1
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|46/100
+|-damage|p2b: Staraptor|144/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798009286
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798009288
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|72/150
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|2/100
+|-damage|p1b: Regidrago|19/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798009290
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p1b: Regidrago|Draco Meteor|p2b: Ceruledge|[miss]
+|-miss|p1b: Regidrago|p2b: Ceruledge
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798009292
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Glimmora|Power Gem|p1a: Golisopod
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|10/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798009292
+|switch|p1a: Sneasler|Sneasler, L50, M|2/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798009293
+|switch|p1b: Golisopod|Golisopod, L50, M|10/100
+|turn|6
+|
+|t:|1798009295
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|149/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|cant|p2a: Glimmora|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798009297
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|144/189
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

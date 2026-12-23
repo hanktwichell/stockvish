@@ -1,0 +1,213 @@
+|t:|1798009765
+|gametype|doubles
+|player|p1|Opponent|169|1670
+|player|p2|Stockvishy|266|1865
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Registeel, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798009774
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Registeel|Registeel, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|turn|1
+|
+|t:|1798009799
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|87/100
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|cant|p1a: Incineroar|flinch
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-heal|p1a: Incineroar|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798009829
+|move|p2a: Floette|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|1/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|26/100|[from] item: Sitrus Berry
+|move|p2b: Rillaboom|High Horsepower|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|upkeep
+|
+|t:|1798009831
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798009852
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798009874
+|move|p1a: Floette|Moonblast|p2a: Floette
+|-damage|p2a: Floette|121/173
+|move|p2a: Floette|Moonblast|p1b: Registeel
+|-resisted|p1b: Registeel|1
+|-damage|p1b: Registeel|47/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-damage|p1a: Floette|13/100
+|-damage|p2b: Rillaboom|158/204|[from] Recoil
+|move|p1b: Registeel|Body Press|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Floette|20/100r|[from] Grassy Terrain
+|-heal|p2a: Floette|131/173|[from] Grassy Terrain
+|-heal|p1b: Registeel|52/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|58/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798009876
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798009895
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Registeel|[spread] p1a
+|-activate|p1b: Registeel|move: Protect
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2a: Floette|Moonblast|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p2a: Floette|141/173|[from] Grassy Terrain
+|-heal|p1b: Registeel|64/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|70/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798009897
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798009912
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-fail|p1b: Registeel|unboost|[from] ability: Clear Body|[of] p1b: Registeel
+|move|p1a: Basculegion|Last Respects|p2a: Floette
+|-damage|p2a: Floette|15/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Registeel|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Registeel|36/100
+|faint|p1a: Basculegion
+|move|p1b: Registeel|Body Press|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1b: Registeel|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798009912
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|7
+|
+|t:|1798009916
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|48/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798009920
+|move|p2a: Sneasler|Close Combat|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|27/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|7/100
+|-damage|p2b: Incineroar|159/172|[from] Recoil
+|move|p1b: Registeel|Body Press|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Registeel|13/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798009922
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|19/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798009924
+|move|p2b: Incineroar|Flare Blitz|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|2/100
+|-damage|p2b: Incineroar|148/172|[from] Recoil
+|move|p1b: Registeel|Body Press|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

@@ -1,0 +1,107 @@
+|t:|1798009828
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1596
+|player|p2|Stockvishy|266|1887
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798009841
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Nepo Baby|Charizard, L50, F, shiny|100/100
+|switch|p1b: Trixie|Whimsicott, L50, M, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798009846
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Trixie|Protect|p1b: Trixie
+|-singleturn|p1b: Trixie|Protect
+|move|p1a: Nepo Baby|Protect|p1a: Nepo Baby
+|-singleturn|p1a: Nepo Baby|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Nepo Baby
+|-activate|p1a: Nepo Baby|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798009856
+|detailschange|p1a: Nepo Baby|Charizard-Mega-Y, L50, F, shiny
+|-mega|p1a: Nepo Baby|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Nepo Baby
+|move|p1b: Trixie|Tailwind|p1b: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Nepo Baby|Weather Ball|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ceruledge|Bitter Blade|p1a: Nepo Baby
+|-resisted|p1a: Nepo Baby|1
+|-damage|p1a: Nepo Baby|58/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798009859
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798009870
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Trixie|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Nepo Baby|Scorching Sands|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|64/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|101/150|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Nepo Baby
+|-resisted|p1a: Nepo Baby|1
+|-damage|p1a: Nepo Baby|18/100
+|-heal|p2a: Ceruledge|138/150|[from] drain|[of] p1a: Nepo Baby
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798009881
+|switch|p1a: Houndfish|Basculegion, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Trixie|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|140/207
+|move|p2a: Ceruledge|Bitter Blade|p1b: Trixie
+|-supereffective|p1b: Trixie|1
+|-enditem|p1b: Trixie|Focus Sash
+|-damage|p1b: Trixie|1/100
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1b: Trixie
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

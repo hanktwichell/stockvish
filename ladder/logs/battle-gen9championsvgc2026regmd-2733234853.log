@@ -1,0 +1,204 @@
+|t:|1798011447
+|gametype|doubles
+|player|p1|Opponent|169|1645
+|player|p2|Stockvishy|266|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798011455
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798011458
+|move|p1a: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|176/204
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Golisopod|[miss]
+|-miss|p2b: Dragapult|p1b: Golisopod
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p2a: Rillaboom|188/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798011461
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Golisopod
+|-status|p1b: Golisopod|brn
+|move|p1a: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|121/172
+|-status|p2a: Incineroar|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p2a: Incineroar|131/172 psn|[from] Grassy Terrain
+|-damage|p2a: Incineroar|110/172 psn|[from] psn
+|-damage|p1b: Golisopod|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798011463
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Sneasler
+|-status|p1a: Sneasler|brn
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|72/172 psn
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-damage|p1b: Golisopod|40/100 brn
+|-damage|p2a: Incineroar|45/172 psn|[from] Recoil
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798011464
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|
+|-heal|p2a: Incineroar|55/172 psn|[from] Grassy Terrain
+|-damage|p2a: Incineroar|34/172 psn|[from] psn
+|-damage|p1a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798011467
+|move|p2b: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Incineroar|Parting Shot|p1b: Farigiraf
+|-unboost|p1b: Farigiraf|atk|1
+|-unboost|p1b: Farigiraf|spa|1
+|
+|t:|1798011470
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798011470
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1798011473
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Primarina|Moonblast|p2a: Floette
+|-damage|p2a: Floette|80/173
+|move|p1b: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|49/173
+|move|p2a: Floette|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|30/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Dragapult|143/165|[from] item: Life Orb
+|
+|-heal|p2a: Floette|59/173|[from] Grassy Terrain
+|-heal|p2b: Dragapult|153/165|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798011473
+|switch|p1a: Golisopod|Golisopod, L50, M|40/100 brn
+|turn|6
+|
+|t:|1798011476
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|32/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Golisopod|move: Protect
+|-damage|p1b: Farigiraf|61/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-damage|p1a: Golisopod|34/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798011478
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|4/173
+|-heal|p1a: Golisopod|43/100 brn|[from] drain|[of] p2a: Floette
+|move|p1b: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Dragapult|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|6/100 brn
+|-damage|p2b: Dragapult|137/165|[from] item: Life Orb
+|
+|-damage|p1a: Golisopod|1/100 brn|[from] brn
+|upkeep
+|
+|t:|1798011482
+|switch|p2a: Incineroar|Incineroar, L50, F|34/172 psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|8
+|
+|t:|1798011484
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-heal|p1a: Golisopod|12/100 brn|[from] drain|[of] p2a: Incineroar
+|faint|p2a: Incineroar
+|move|p1b: Farigiraf|Psychic|p2b: Dragapult
+|-damage|p2b: Dragapult|88/165
+|move|p2b: Dragapult|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Dragapult|72/165|[from] item: Life Orb
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798011485
+|switch|p2a: Rillaboom|Rillaboom, L50, M|188/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798011487
+|move|p2b: Dragapult|Draco Meteor|p1b: Farigiraf|[miss]
+|-miss|p2b: Dragapult|p1b: Farigiraf
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Rillaboom|142/204|[from] Recoil
+|
+|win|Stockvishy

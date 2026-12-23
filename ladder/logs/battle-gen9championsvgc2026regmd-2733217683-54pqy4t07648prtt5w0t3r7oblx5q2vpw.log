@@ -1,0 +1,113 @@
+|t:|1798007200
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1550
+|player|p2|Stockvishy|266|1770
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798007219
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Trixie|Whimsicott, L50, F, shiny|100/100
+|switch|p1b: Fat Man|Regidrago, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Trixie
+|turn|1
+|
+|t:|1798007228
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Trixie|Tailwind|p1a: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Fat Man|Dragon Energy|p2b: Indeedee|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Indeedee|10/154
+|-damage|p1b: Fat Man|90/100|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1b: Fat Man|[spread] p1a,p1b
+|-supereffective|p1b: Fat Man|1
+|-damage|p1a: Trixie|16/100
+|-damage|p1b: Fat Man|0 fnt
+|faint|p1b: Fat Man
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798007236
+|switch|p1b: Harambe|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Harambe
+|turn|2
+|
+|t:|1798007240
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Trixie|atk|1
+|-unboost|p1b: Harambe|atk|1
+|move|p1a: Trixie|Encore|p2b: Incineroar
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Incineroar
+|move|p2a: Gardevoir|Hyper Voice|p1a: Trixie|[spread] p1a,p1b
+|-damage|p1a: Trixie|0 fnt
+|-damage|p1b: Harambe|42/100
+|faint|p1a: Trixie
+|move|p1b: Harambe|Wood Hammer|p2a: Gardevoir
+|-damage|p2a: Gardevoir|42/171
+|-damage|p1b: Harambe|22/100|[from] Recoil
+|
+|-heal|p2a: Gardevoir|52/171|[from] Grassy Terrain
+|-heal|p1b: Harambe|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798007243
+|switch|p1a: Houndfish|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798007248
+|switch|p2b: Indeedee|Indeedee-F, L50, F|10/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1b: Harambe|[spread] p1a,p1b
+|-damage|p1a: Houndfish|47/100
+|-damage|p1b: Harambe|0 fnt
+|faint|p1b: Harambe
+|move|p1a: Houndfish|Wave Crash|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Houndfish|30/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1a: Houndfish|29/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798007250
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1798007254
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Houndfish|atk|1
+|move|p2b: Regidrago|Dragon Energy|p1a: Houndfish
+|-damage|p1a: Houndfish|0 fnt
+|faint|p1a: Houndfish
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|win|Stockvishy
