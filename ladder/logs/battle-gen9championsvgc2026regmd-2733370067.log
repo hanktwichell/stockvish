@@ -1,0 +1,153 @@
+|t:|1798039551
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1940
+|player|p2|Opponent|2|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798039572
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798039588
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Basculegion|126/210
+|
+|upkeep
+|turn|2
+|
+|t:|1798039603
+|move|p2b: Salamence|Draco Meteor|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|75/168
+|-unboost|p2b: Salamence|spa|2
+|move|p2a: Sneasler|Gunk Shot|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Basculegion|Liquidation|p2a: Sneasler
+|-damage|p2a: Sneasler|20/100y
+|
+|upkeep
+|
+|t:|1798039605
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798039618
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|69/155
+|-damage|p1b: Basculegion|80/210
+|move|p1a: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|47/100
+|-damage|p1a: Sneasler|54/155|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798039618
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798039620
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Archaludon
+|-damage|p1a: Sneasler|39/155|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1798039621
+|switch|p2a: Sneasler|Sneasler, L50, M|20/100y
+|turn|5
+|
+|t:|1798039623
+|move|p2a: Sneasler|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798039623
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798039626
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Kingambit|Low Kick|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798039628
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798039630
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvish Bot
