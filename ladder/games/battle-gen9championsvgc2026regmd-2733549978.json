@@ -1,0 +1,224 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733549978",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T22:40:11.000Z",
+ "version": "1.5",
+ "arm": "minimax",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733549978",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1666,
+  "ratingAfter": 1681,
+  "preview": [
+   "Raichu",
+   "Sneasler",
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Heatran"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Heat Wave",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1582,
+  "preview": [
+   "Gengar",
+   "Kingambit",
+   "Rillaboom",
+   "Sneasler",
+   "Sableye",
+   "Zoroark-Hisui"
+  ],
+  "brought": [
+   "Gengar",
+   "Kingambit"
+  ],
+  "leads": [
+   "Gengar",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Gengar",
+    "moves": [
+     "Protect",
+     "Disable"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Will-O-Wisp",
+     "Memento"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=minimax:te=5:op:hb:tp",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5623",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.533",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.603,\"bring\":0.850},{\"name\":\"Kingambit\",\"lead\":0.112,\"bring\":0.554},{\"name\":\"Rillaboom\",\"lead\":0.240,\"bring\":0.623},{\"name\":\"Sneasler\",\"lead\":0.335,\"bring\":0.677},{\"name\":\"Sableye\",\"lead\":0.470,\"bring\":0.673},{\"name\":\"Zoroark-Hisui\",\"lead\":0.240,\"bring\":0.623}],\"leads\":[{\"lead\":[\"Gengar\",\"Sableye\"],\"p\":0.259},{\"lead\":[\"Gengar\",\"Sneasler\"],\"p\":0.165},{\"lead\":[\"Gengar\",\"Zoroark-Hisui\"],\"p\":0.076},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.076},{\"lead\":[\"Rillaboom\",\"Sableye\"],\"p\":0.062}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2356",
+     "p": 0.335
+    },
+    {
+     "choice": "team 3625",
+     "p": 0.122
+    },
+    {
+     "choice": "team 1256",
+     "p": 0.121
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.114
+    },
+    {
+     "choice": "team 2635",
+     "p": 0.105
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.096
+    },
+    {
+     "choice": "team 1623",
+     "p": 0.051
+    },
+    {
+     "choice": "team 1526",
+     "p": 0.051
+    }
+   ],
+   "memory": 4
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 1",
+   "engine": true,
+   "info": [
+    "sims 65994 rows 70 cols 70 dets 4 value 0.727 time 2037 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.391
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.14
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.102
+    },
+    {
+     "choice": "move 4 1, move 2 2",
+     "p": 0.098
+    },
+    {
+     "choice": "move 4 1, move 1",
+     "p": 0.077
+    },
+    {
+     "choice": "switch 3, move 1",
+     "p": 0.075
+    },
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.063
+    },
+    {
+     "choice": "move 4 2, move 2 1",
+     "p": 0.048
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 71828 rows 36 cols 54 dets 4 value 0.549 time 2014 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 2 2",
+     "p": 0.702
+    },
+    {
+     "choice": "move 4 1, move 1",
+     "p": 0.291
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}
