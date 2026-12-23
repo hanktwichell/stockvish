@@ -1335,3 +1335,8 @@ See the log at the end of this file.
   turns so far): new networks +0.7 ±0.7, with the race +1.2 ±0.7, over v1.3.2. Seeing the real sets would be worth another
   +0.9 ±0.7. Eight guesses at their sets instead of four +0.2 ±0.5, two -0.2 ±0.6, the back two from their leads (`bk`)
   -0.2 ±0.4: nothing shown.
+- Dec 23, **how good the guesses at hidden sets are**, counting only items and moves really shown later in the game
+  (1,000 ladder games, the chance our turn-1 guesses gave them; the opponent's six met before 0 / 1-4 / 5-19 / 20+ times):
+  items 0.76 / 0.90 / 0.98 / **0.99**, moves 0.87 / 0.93 / 0.97 / **0.99**. Against regulars there is nothing left to gain
+  from sets; against someone new there is. (The records' unseen sets are filled in, and measured against those the
+  guesses look worse than they are, as does the "cost of closed sheets" above, which searches and judges with them.)
