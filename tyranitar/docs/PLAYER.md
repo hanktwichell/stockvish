@@ -1,8 +1,12 @@
 # The player
 
 Tyranitar was built to tune spreads; the pilot that plays its tuning games looks one turn ahead. This is a separate player for real
-games at full thinking time. **Over 450 games at 2 s a move it beat Dragonite v1.3.1 at its ladder settings 303-147, 67.3% ± 2.4**, the
-reverse of the first match (`versus/results`), which the one-turn pilot lost with 33%.
+games at full thinking time. The first match (`versus/results`), which the one-turn pilot played, was lost with 33%.
+
+**Correction.** This page used to lead with a 303-147 win (67.3%) over Dragonite v1.3.1 "at its ladder settings". That wasn't quite
+its ladder strength. In the open-team match program Dragonite's own networks reach its moves but not its team preview, which used
+the repository's small default evaluation unless two environment variables were set, and they weren't. Every score against Dragonite
+below has this flaw, in Tyranitar's favour, by an amount not yet measured. Every ± is one standard error.
 
 ```rust
 let mind = Mind::standard();                                              // the networks, once
@@ -31,7 +35,7 @@ from expecting the right things, not from depth.
 
 ## Results
 
-Dragonite is `search:2000:hp=0.9:p=2400:max:ad:te=5` with the v1.3.1 networks; 2 s a move each, the 15 teams of the first match with the same
+Dragonite is `search:2000:hp=0.9:p=2400:max:ad:te=5` with the v1.3.1 networks (but not at preview); 2 s a move each, the 15 teams of the first match with the same
 spreads on both sides, `engine/`'s simulator as referee. No action had to be replaced and no rule was read differently.
 The games are in `results/`.
 
