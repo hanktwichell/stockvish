@@ -24,6 +24,9 @@ assert max(beats, key=lambda k: abs(beats[k])) == ('M02', 'M03') and beats['M02'
 back = [(e, d, B, A, 1 - y) for e, d, A, B, y in rows[:200]]
 assert np.allclose(m.logit(rows[:200]), -m.logit(back)), 'the two sides are not treated alike'
 assert abs(m.logit([(0, '', (-1, [('new', 'x')] * 6), (-2, [('other', 'y')] * 6), 0)])[0]) < 1e-9
+keep = [r[2][0] != 3 and r[3][0] != 3 for r in rows]
+a, b = m.refit(keep), mm.Model(m.blocks).fit([r for r, k in zip(rows, keep) if k])
+assert np.abs(a.logit(rows[:200]) - b.logit(rows[:200])).max() < 0.02, 'refit differs from a fresh fit'
 with tempfile.TemporaryDirectory() as d:
     f = os.path.join(d, 't.txt'); open(f, 'w').write('# note\n=== [fmt] a ===\n\nRaichu @ Raichunite Y\nAbility: X\n\nNick (Indeedee-F) (F) @ Focus Sash\n- Trick Room\n\nBasculegion (M) @ Life Orb\n')
     assert mm.paste(f) == [('Raichu', 'Raichunite Y'), ('Indeedee-F', 'Focus Sash'), ('Basculegion', 'Life Orb')], mm.paste(f)

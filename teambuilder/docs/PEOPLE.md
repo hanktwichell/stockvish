@@ -12,7 +12,7 @@ The simulators play our teams with programs, and nearly all our ladder opponents
 | Players only | 0.6739 | 56.7% |
 | + Pokémon | 0.6671 | 59.0% |
 | + who beats whom | 0.6639 | 59.3% |
-| + items and teammates | 0.6634 | 59.7% |
+| + items and teammates | 0.6634 | 59.6% |
 
 So the team adds about half as much as the players do, and most of a match stays unpredictable. A six's own win-loss record adds nothing once its members are known: it is mostly noise.
 
@@ -32,6 +32,8 @@ So the team adds about half as much as the players do, and most of a match stays
 
 An average tournament team scores about 44, because the field is made of top-8 lists.
 
+Could one strong player be behind a rating? Nobody in the data has brought our Salamence / Kingambit six, and one player has 89 of the 122 wins by teams that share five of its Pokémon. Leaving that player out only moves it to 60.5, because the model had already put those wins down to the player. The table has this figure for every team.
+
 ## Building a team
 
 `scripts/match-search.py` starts from the best teams people brought and makes the swaps the model likes best. The question is whether that is more than fitting noise, so `--check` builds with half the events and rates the result with the other half:
@@ -44,7 +46,7 @@ An average tournament team scores about 44, because the field is made of top-8 l
 | **After 2 swaps** | **56** |
 | After 3 to 5 swaps | 55–56 |
 
-Building with the events up to Dec 12 and rating with the later ones gives 43, 51.5, 53.6 and 54.0. So two swaps help and more do not. The search's own rating is about 5 to 8 points too high. Searching freely, without a real team to start from, only reached 51 to 54.
+Building with the events up to Dec 12 and rating with the later ones gives 43, 51.5, 53.6 and 53.9. So two swaps help and more do not. The search's own rating is about 5 to 8 points too high. Searching freely, without a real team to start from, only reached 51 to 54.
 
 The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
 

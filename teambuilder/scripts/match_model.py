@@ -7,7 +7,7 @@ A match's chance (log odds) is the difference of the players' skills and the tea
   + sum over the 36 cross pairs of versus[a, b] = -versus[b, a]   who beats whom
 Every weight is pulled to 0 by its block's ridge, chosen by predicting events the model has not seen (match-model.py).
 Games are not independent within a match, so a match counts as one result."""
-import glob, json, os, re
+import collections, glob, json, os, random, re
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -79,15 +79,25 @@ class Model:
         return np.where(I < 0, 0, I), V
 
     def fit(self, rows, steps=200):
-        I, V = self._matrix(rows, True)
-        y = np.array([r[4] for r in rows]); lam = np.array(self.lam); n = len(lam)
+        self.data = (*self._matrix(rows, True), np.array([r[4] for r in rows]))
+        self.w = self._solve(np.ones(len(rows)), np.zeros(len(self.lam)), steps)
+        return self
+
+    def refit(self, count, steps=200):
+        """The same model with match k counted count[k] times (0 leaves it out). Starts from this fit, so it is quick."""
+        m = Model(self.blocks, self.ridge); m.ix, m.lam = self.ix, self.lam
+        keep = np.asarray(count) > 0; I, V, y = self.data; m.data = (I[keep], V[keep], y[keep])
+        m.w = m._solve(np.asarray(count, float)[keep], self.w, steps)
+        return m
+
+    def _solve(self, count, w, steps):
+        I, V, y = self.data; lam = np.array(self.lam); n = len(lam); ids, C = I.ravel(), count
 
         def f(w):
             z = (w[I] * V).sum(1); p = 1 / (1 + np.exp(-z))
-            loss = np.logaddexp(0, z).sum() - (y * z).sum() + 0.5 * (lam * w * w).sum()
-            return loss, np.bincount(I.ravel(), ((p - y)[:, None] * V).ravel(), n) + lam * w
-        self.w = lbfgs(f, np.zeros(n), steps)
-        return self
+            loss = (C * (np.logaddexp(0, z) - y * z)).sum() + 0.5 * (lam * w * w).sum()
+            return loss, np.bincount(ids, ((C * (p - y))[:, None] * V).ravel(), n) + lam * w
+        return lbfgs(f, w, steps)
 
     def logit(self, rows):
         I, V = self._matrix(rows, False)
@@ -113,10 +123,18 @@ def lbfgs(f, w, steps, m=8):
             t /= 2
         if (w2 - w) @ (g2 - g) > 1e-12: S.append(w2 - w); Y.append(g2 - g)
         S, Y = S[-m:], Y[-m:]
-        done = loss - l2 < 1e-6 * abs(loss)
+        done = loss - l2 < 1e-8 * abs(loss)
         w, loss, g = w2, l2, g2
         if done: break
     return w
+
+
+def resamples(rows, n, seed):
+    """n times how often each match counts when the events are drawn again with replacement"""
+    ev = sorted({r[0] for r in rows}); rng = random.Random(seed); at = [r[0] for r in rows]
+    for _ in range(n):
+        c = collections.Counter(rng.choices(ev, k=len(ev)))
+        yield np.array([c[e] for e in at], float)
 
 
 def logloss(z, y): return float(np.mean(np.logaddexp(0, z) - y * z))

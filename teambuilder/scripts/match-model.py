@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Rates teams from real matches between people: the expected win rate against the tournament field at equal skill.
 
-  python3 scripts/match-model.py TEAM.txt|DIR ... [--field meta/tour-field] [--boot 40] [--out results/matches/teams]
+  python3 scripts/match-model.py TEAM.txt|DIR|site/ladder.json ... [--field meta/tour-field] [--boot 40] [--out results/matches/teams]
   python3 scripts/match-model.py --test          cross-validation by event: what each part of the model adds
 
 See scripts/match_model.py for the model. It knows species and held items (so which Mega), not moves or stat points. The
-± is from refitting on resampled events."""
-import argparse, glob, json, os, random, sys
+± is from refitting on resampled events. "Without its main player" leaves out whoever played teams like it most."""
+import argparse, collections, glob, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import match_model as mm
@@ -37,31 +37,45 @@ if A.test:
     sys.exit()
 
 files = [f for t in A.teams for f in (sorted(glob.glob(os.path.join(t, '*.txt'))) if os.path.isdir(t) else [t])]
-teams = {os.path.basename(f)[:-4]: mm.paste(f) for f in files}
+teams = {}
+for f in files:
+    if f.endswith('.json'): teams.update({r['team']: [(m['species'], m['item']) for m in r['members']] for r in json.load(open(f))['rows']})
+    else: teams[os.path.basename(f)[:-4]] = mm.paste(f)
 W = json.load(open(os.path.join(A.field, 'weights.json')))['weights']
 field = {i: mm.paste(os.path.join(A.field, i + '.txt')) for i in W}
 w = np.array(list(W.values())); w = w / w.sum()
 
 
-def table(rows):
-    m = mm.Model(MODEL).fit(rows)
-    return np.array([1 / (1 + np.exp(-m.logit([(0, 0, (-1, t), (-2, f), 0) for f in field.values()]))) for t in teams.values()])
+def table(m, names=None):
+    return np.array([1 / (1 + np.exp(-m.logit([(0, 0, (-1, t), (-2, f), 0) for f in field.values()]))) for t in (teams[n] for n in names or teams)])
 
 
-P = table(R); byev = {}
-for r in R: byev.setdefault(r[0], []).append(r)
-rng, B = random.Random(7), []
-for _ in range(A.boot): B.append(table([r for e in rng.choices(list(byev), k=len(byev)) for r in byev[e]]))
+full = mm.Model(MODEL).fit(R)
+P, B = table(full), [table(full.refit(c)) for c in mm.resamples(R, A.boot, 7)]
 se = np.std([b @ w for b in B], axis=0) if B else np.zeros(len(teams))
 known = {r[k][1][j][0] for r in R for k in (2, 3) for j in range(6)}
+
+
+def without(name, i):
+    """The rating when the player with the most matches on teams like this one (4 or more of its six) is left out."""
+    six, n = {x for x, _ in teams[name]}, collections.Counter()
+    for r in R:
+        for k in (2, 3):
+            if len(six & {x for x, _ in r[k][1]}) >= 4: n[r[k][0]] += 1
+    if not n: return P[i] @ w
+    who = n.most_common(1)[0][0]
+    return table(full.refit([who not in (r[2][0], r[3][0]) for r in R]), [name])[0] @ w
+
+
+drop = {n: without(n, i) for i, n in enumerate(teams)}
 rows = sorted(zip(teams, P @ w, se, P), key=lambda t: -t[1])
 ids = list(field)
-md = ['| Team | Expected win rate | ± | Best matchups | Worst matchups |', '|---|---|---|---|---|']
+md = ['| Team | Expected win rate | ± | Without its main player | Best matchups | Worst matchups |', '|---|---|---|---|---|---|']
 for n, p, s, q in rows:
     o = np.argsort(q); miss = [x for x, _ in teams[n] if x not in known]
-    md.append(f"| {n}{' (no data: ' + ', '.join(miss) + ')' if miss else ''} | {100 * p:.1f} | {100 * s:.1f} | {', '.join(f'{ids[i]} {100 * q[i]:.0f}' for i in o[::-1][:2])} | {', '.join(f'{ids[i]} {100 * q[i]:.0f}' for i in o[:2])} |")
+    md.append(f"| {n}{' (no data: ' + ', '.join(miss) + ')' if miss else ''} | {100 * p:.1f} | {100 * s:.1f} | {100 * drop[n]:.1f} | {', '.join(f'{ids[i]} {100 * q[i]:.0f}' for i in o[::-1][:2])} | {', '.join(f'{ids[i]} {100 * q[i]:.0f}' for i in o[:2])} |")
 print('\n'.join(md))
 if A.out:
     os.makedirs(os.path.dirname(A.out), exist_ok=True)
-    open(A.out + '.md', 'w').write(f'# Our teams by real matches between people\n\nMade by `scripts/match-model.py` from {len(R)} matches at {len(byev)} events: expected win rate against `{os.path.relpath(A.field, mm.ROOT)}` at equal skill.\n\n' + '\n'.join(md) + '\n')
-    json.dump({'matches': len(R), 'events': len(byev), 'rows': [{'id': n, 'wr': round(100 * p, 1), 'se': round(100 * s, 1), 'per': {i: round(100 * x, 1) for i, x in zip(ids, q)}} for n, p, s, q in rows]}, open(A.out + '.json', 'w'), indent=1)
+    open(A.out + '.md', 'w').write(f'# Our teams by real matches between people\n\nMade by `scripts/match-model.py` from {len(R)} matches at {len({r[0] for r in R})} events: expected win rate against `{os.path.relpath(A.field, mm.ROOT)}` at equal skill.\n\n' + '\n'.join(md) + '\n')
+    json.dump({'matches': len(R), 'events': len({r[0] for r in R}), 'rows': [{'id': n, 'wr': round(100 * p, 1), 'se': round(100 * s, 1), 'without': round(100 * float(drop[n]), 1), 'per': {i: round(100 * x, 1) for i, x in zip(ids, q)}} for n, p, s, q in rows]}, open(A.out + '.json', 'w'), indent=1)

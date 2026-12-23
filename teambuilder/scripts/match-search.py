@@ -30,13 +30,6 @@ w = np.array(list(W.values())); w = w / w.sum()
 MEGA = lambda item: item.rstrip(' XYZ').endswith('ite') and item != 'Eviolite'
 
 
-def resample(rows, n, seed):
-    by = {}
-    for r in rows: by.setdefault(r[0], []).append(r)
-    rng = random.Random(seed)
-    return [[r for e in rng.choices(list(by), k=len(by)) for r in by[e]] for _ in range(n)]
-
-
 class Search:
     """The model's weights as tables, so a team's expected win rate in every refit is a few lookups."""
     def __init__(self, rows, boot, seed):
@@ -50,7 +43,7 @@ class Search:
         self.it = np.array([items.index(i) for _, i in self.C]); self.mega = np.array([MEGA(i) for _, i in self.C])
         n = len(self.sp)
         self.ok = np.array([[a != b and duo[min(a, b), max(a, b)] >= A.min_duo for b in self.sp] for a in self.sp])
-        M = [mm.Model(MODEL).fit(r) for r in [rows] + resample(rows, boot, seed)]
+        full = mm.Model(MODEL).fit(rows); M = [full] + [full.refit(c) for c in mm.resamples(rows, boot, seed)]
         self.solo = np.array([[m.weight('mon', s) + m.weight('held', s, i) for s, i in self.C] for m in M])
         self.duo = np.array([[[m.weight('duo', min(a, b), max(a, b)) if a != b else 0 for b in self.sp] for a in self.sp] for m in M])
         vs = lambda m, a, b: 0 if a == b else m.weight('versus', a, b) if a < b else -m.weight('versus', b, a)
