@@ -436,6 +436,21 @@ export const comboLabel = chs => chs.map(c => c.label).join(' + ');
 
 // ---------- paired statistics on teameval matrices ----------
 
+// Splits `games` over lists by weight, in pairs of games (each side once). Systematic sampling: every list gets its
+// expected number of pairs rounded down or up, and exactly that number on average over seeds, so the plain win rate over
+// the games is an unbiased estimate of the weighted one.
+export function allot(weights, games, seed) {
+	const sum = weights.reduce((a, x) => a + x, 0), pairs = Math.max(1, Math.round(games / 2));
+	const u = crypto.createHash('sha1').update(`allot ${seed}`).digest().readUInt32BE(0) / 2 ** 32;
+	let c = 0, done = 0;
+	return weights.map((w, i) => {
+		c += w / sum * pairs;
+		const upto = i === weights.length - 1 ? pairs : Math.min(pairs, Math.floor(c + u)), n = upto - done;
+		done = upto;
+		return 2 * n;
+	});
+}
+
 // A matrix as teameval writes it: header "team\t<list>...", rows "<team>\tw/n...". Returns { lists, rows: {team: [[w,n]...]} }.
 export function parseMatrix(text) {
 	const L = text.trim().split('\n').map(l => l.split('\t'));

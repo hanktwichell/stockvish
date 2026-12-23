@@ -20,7 +20,8 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `teams/specs.mjs` | Team definitions plus the benchmarks each spread is optimized for |
 | `src/battle.mjs` | Doubles battle simulator (team preview, Megas, speed/priority, Trick Room, Tailwind, Protect, Fake Out, redirection, weather/terrain, items, Champions status rules) |
 | `src/ai.mjs` | Pilots for the simulator: `HeuristicAI` (greedy), `SearchAI` (1-turn lookahead) and a pool of six play styles built from them (`PILOTS`: greedy, lookahead, aggressive, cautious, minimax, erratic) |
-| `scripts/site.mjs`, `site/` | Builds the web page from the tournament results (`site/template.html` + data) |
+| `scripts/site.mjs`, `site/` | Builds the web page from the ladder results (`site/ladder.json`), the tournament results and `site/template.html` |
+| `scripts/ladder-board.mjs` | Writes `site/ladder.json`: every ladder team's record, performance rating, sets and hardest opponents, from `ladder/games.json` |
 | `src/prep.mjs` | Matchup preparation: solves the bring / lead / Mega choice for a pairing as a zero-sum game, so team preview mixes its picks |
 | `src/tournament.mjs`, `scripts/tournament.mjs` | Parallel round-robin tournaments with Wilson confidence intervals |
 | `scripts/member-search.mjs` | Member search by simulation: screens every legal single swap of a team's open slots (sets from the gauntlet, our teams and `meta/sets-extra.txt`) against the strongest half of the gauntlet under the pilot pool, then replays the best swaps and pairs of them against all 17 lists (`results/members/`) |
