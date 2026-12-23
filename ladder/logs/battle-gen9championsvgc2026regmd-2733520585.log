@@ -1,0 +1,158 @@
+|t:|1798061122
+|gametype|doubles
+|player|p1|Opponent|169|1805
+|player|p2|Stockvish Bot|266|1854
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798061130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Absol|Absol, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Absol|Pressure
+|turn|1
+|
+|t:|1798061136
+|detailschange|p1b: Absol|Absol-Mega-Z, L50, M
+|-mega|p1b: Absol|Absol|Absolite Z
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Absol|Shadow Claw|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|132/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798061139
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798061142
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-heal|p2b: Sneasler|149/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798061146
+|switch|p1b: Absol|Absol-Mega-Z, L50, M|100/100
+|turn|4
+|
+|t:|1798061152
+|move|p1b: Absol|Protect|p1b: Absol
+|-singleturn|p1b: Absol|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|70/100
+|-damage|p2b: Sneasler|134/155|[from] item: Life Orb
+|move|p1a: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Dragonite|72/168
+|-damage|p2b: Sneasler|107/155
+|move|p2a: Dragonite|Dragon Pulse|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Sneasler|116/155|[from] Grassy Terrain
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798061157
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798061166
+|move|p1b: Absol|Night Slash|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Sneasler|Dire Claw|p1b: Absol
+|-resisted|p1b: Absol|1
+|-damage|p1b: Absol|44/100
+|-damage|p2b: Sneasler|101/155|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2b: Sneasler
+|-damage|p2b: Sneasler|8/155
+|
+|-heal|p1b: Absol|50/100y|[from] Grassy Terrain
+|-heal|p2b: Sneasler|17/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798061168
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798061170
+|move|p1b: Absol|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Floette|Light of Ruin|p2a: Kingambit|[miss]
+|-miss|p1a: Floette|p2a: Kingambit
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Absol
+|-damage|p1b: Absol|0 fnt
+|faint|p1b: Absol
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798061171
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798061173
+|move|p2a: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|72/100
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|107/210
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Stockvish Bot
