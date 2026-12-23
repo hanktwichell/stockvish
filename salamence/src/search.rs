@@ -33,14 +33,16 @@ pub struct Params {
     pub base: usize,
     pub depth: usize,
     pub oracle: bool,
-    /// The weights of the opponent's types (see `Search::people`): like a person, like an engine that expects people.
-    /// The rest is best play. All zero: best play from both.
-    pub types: [f32; 2],
+    /// The weights of the opponent's types (see `Search::people`): like a person; like an engine that expects people;
+    /// like a strong player who is not exact (our own policy). The rest is best play. All zero: best play from both.
+    pub types: [f32; 3],
     /// How sharply the engine type picks what it thinks best (win chance).
     pub temp: f32,
+    /// How much the engine type also keeps to what our policy finds likely (a power of it).
+    pub sway: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 2], temp: 0.03 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -181,8 +183,8 @@ pub struct Found {
     pub sims: u64,
     pub steps: usize,
     pub depth: f32,
-    /// Per world, each of the opponent's choices with its chance under every type: person, engine, best play.
-    pub types: Vec<Vec<(Choice, [f32; 3])>>,
+    /// Per world, each of the opponent's choices with its chance under every type: person, engine, strong, best play.
+    pub types: Vec<Vec<(Choice, [f32; 4])>>,
 }
 
 impl<'a> Search<'a> {
@@ -219,11 +221,20 @@ impl<'a> Search<'a> {
         let mut g = Game::new(n);
         let seeds: Vec<u64> = (0..base).map(|_| self.r.next_u64()).collect();
         let mut cells = Vec::with_capacity(n[0] * n[1]);
-        for i in 0..n[0] { for j in 0..n[1] {
-            let mut l = Vec::with_capacity(base); let mut t = 0.0;
-            for &seed in &seeds { let (_, v) = self.sample(&b, [a[0][i], a[1][j]], seed); l.push(Sample { v, node: LEAF, seed, n: 0 }); t += v }
-            g.m[i * n[1] + j] = t / base as f32; cells.push(l);
-        } }
+        if self.judge.is_some() {
+            for i in 0..n[0] { for j in 0..n[1] { let l: Vec<Sample> = seeds.iter().map(|&seed| Sample { v: self.sample(&b, [a[0][i], a[1][j]], seed).1, node: LEAF, seed, n: 0 }).collect(); cells.push(l); } }
+        } else {
+            // the network looks at a row's outcomes together
+            let mut out: Vec<Battle> = Vec::with_capacity(n[1] * base);
+            for i in 0..n[0] {
+                out.clear();
+                for j in 0..n[1] { for &seed in &seeds { let mut t = b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), [a[0][i], a[1][j]]); out.push(t); } }
+                self.sims += out.len() as u64;
+                let v = self.net.values(&out.iter().collect::<Vec<_>>(), self.st);
+                for j in 0..n[1] { cells.push(seeds.iter().zip(&v[j * base..]).map(|(&seed, &v)| Sample { v, node: LEAF, seed, n: 0 }).collect()) }
+            }
+        }
+        for (m, l) in g.m.iter_mut().zip(&cells) { *m = l.iter().map(|x: &Sample| x.v).sum::<f32>() / base as f32 }
         // start from the policy, so that ties and noise fall its way
         for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
         let visits = vec![0; n[0] * n[1]];
@@ -292,8 +303,8 @@ impl<'a> Search<'a> {
         if mine.is_empty() { mine = worlds[0].1.legal_choices(me, false) }
         if worlds.len() > 1 { let ls: Vec<Vec<Choice>> = worlds[1..].iter().map(|w| w.1.legal_choices(me, false)).collect(); let all: Vec<Choice> = mine.iter().filter(|c| ls.iter().all(|l| l.contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
         let mut pm = vec![0f32; mine.len()];
-        let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
-        let ty = if self.people.is_some() { self.p.types } else { [0.0; 2] }; let lean = ty[0] + ty[1]; let known = self.people.is_some();
+        let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut strong: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
+        let ty = if self.people.is_some() { self.p.types } else { [0.0; 3] }; let lean = ty[0] + ty[1] + ty[2]; let known = self.people.is_some();
         for (w, b) in worlds {
             let z = self.net.see(b, self.st);
             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
@@ -304,10 +315,11 @@ impl<'a> Search<'a> {
                 let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);
                 for (x, y) in ours.iter_mut().zip(net.policy(b, &z, st, me, &mine)) { *x += w / tot * y }
                 // the menu holds what either thinks likely
+                let own = p.clone();
                 for (a, b) in p.iter_mut().zip(&q) { *a = 0.5 * *a + 0.5 * b }
                 let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
-                let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m);
-                person.push(m); opp.push((c, r)); continue;
+                let on = |q: &[f32]| { let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m); m };
+                person.push(on(&q)); strong.push(on(&own)); opp.push((c, r)); continue;
             }
             opp.push(match HINT.get() { Some(c) if self.p.oracle => (vec![c], vec![1.0]), _ => self.cut(ch, p, self.p.theirs) });
         }
@@ -323,10 +335,10 @@ impl<'a> Search<'a> {
         }
         let n = mine.len();
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect(); let mut mix = vec![1.0 / n as f32; n];
-        let temp = self.p.temp;
+        let (temp, sway) = (self.p.temp, self.p.sway);
         // the engine type, as the values stand: near its best answer to a person in our place
-        let engine = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { w.iter().map(|(_, nd)| { let k = nd.g.n[1 - me]; let mut q: Vec<f32> = (0..k).map(|j| (0..n).map(|i| ours[i] * if me == 0 { 1.0 - nd.g.m[i * k + j] } else { nd.g.m[j * n + i] }).sum::<f32>() / temp).collect(); softmax(&mut q); q }).collect() };
-        let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } let e = engine(w); person.iter().zip(e).map(|(h, e)| h.iter().zip(e).map(|(a, b)| (ty[0] * a + ty[1] * b) / lean).collect()).collect() };
+        let engine = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { w.iter().zip(&strong).map(|((_, nd), s)| { let k = nd.g.n[1 - me]; let mut q: Vec<f32> = (0..k).map(|j| (0..n).map(|i| ours[i] * if me == 0 { 1.0 - nd.g.m[i * k + j] } else { nd.g.m[j * n + i] }).sum::<f32>() / temp + sway * s[j].max(1e-4).ln()).collect(); softmax(&mut q); q }).collect() };
+        let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } let e = engine(w); (0..w.len()).map(|q| (0..e[q].len()).map(|j| (ty[0] * person[q][j] + ty[1] * e[q][j] + ty[2] * strong[q][j]) / lean).collect()).collect() };
         let mut model = blend(&w);
         let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
         let (mut steps, mut deep) = (0usize, 0usize);
@@ -351,7 +363,7 @@ impl<'a> Search<'a> {
         }
         if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
-        let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
+        let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
         let out = Found { types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
         self.nodes.clear();
         out
@@ -373,24 +385,28 @@ pub fn take(mix: &[(Choice, f32)], floor: f32, r: &mut Xoshiro) -> Choice {
     mix[draw(&l, r)].0
 }
 
-/// Which type an opponent is, from what it does: chances of person, engine, best play.
+/// Which type an opponent is, from what it does: chances of person, engine, strong player, best play.
 #[derive(Clone, Debug)]
-pub struct Belief { pub odds: [f32; 3], pub cap: f32 }
+pub struct Belief { pub odds: [f32; 4], pub cap: f32 }
 impl Belief {
-    pub fn new(start: [f32; 3], cap: f32) -> Belief { Belief { odds: start, cap } }
+    pub fn new(start: [f32; 4], cap: f32) -> Belief { Belief { odds: start, cap } }
     /// What the search should lean on.
-    pub fn types(&self) -> [f32; 2] { let l = self.odds[0] + self.odds[1]; let c = if l > self.cap { self.cap / l } else { 1.0 }; [self.odds[0] * c, self.odds[1] * c] }
+    pub fn types(&self) -> [f32; 3] { let o = &self.odds; let l = o[0] + o[1] + o[2]; let c = if l > self.cap { self.cap / l } else { 1.0 }; [o[0] * c, o[1] * c, o[2] * c] }
     /// An action seen: `fits` says which choices look like it. Every type also makes a tenth of its moves anyhow, so
     /// that one odd move proves little, and no type is ever ruled out.
-    pub fn saw(&mut self, worlds: &[(f32, &Vec<(Choice, [f32; 3])>)], fits: impl Fn(&Choice) -> bool) {
-        let mut l = [0f32; 3]; let mut t = 0.0;
-        for (w, m) in worlds { let u = 0.1 * m.iter().filter(|x| fits(&x.0)).count() as f32 / m.len() as f32; t += w; for k in 0..3 { l[k] += w * (0.9 * m.iter().filter(|x| fits(&x.0)).map(|x| x.1[k]).sum::<f32>() + u + 0.002) } }
+    pub fn saw(&mut self, worlds: &[(f32, &Vec<(Choice, [f32; 4])>)], fits: impl Fn(&Choice) -> bool) {
+        let m: Vec<(f32, Vec<(Choice, [f32; 4], bool)>)> = worlds.iter().map(|(w, m)| (*w, m.iter().map(|x| (x.0, x.1, fits(&x.0))).collect())).collect();
+        self.saw_marked(&m.iter().map(|(w, m)| (*w, m)).collect::<Vec<_>>());
+    }
+    pub fn saw_marked(&mut self, worlds: &[(f32, &Vec<(Choice, [f32; 4], bool)>)]) {
+        let mut l = [0f32; 4]; let mut t = 0.0;
+        for (w, m) in worlds { let u = 0.1 * m.iter().filter(|x| x.2).count() as f32 / m.len() as f32; t += w; for k in 0..4 { l[k] += w * (0.9 * m.iter().filter(|x| x.2).map(|x| x.1[k]).sum::<f32>() + u + 0.002) } }
         if t <= 0.0 { return; }
-        { let mut z = SEEN.lock().unwrap(); z.0 += 1.0; for k in 0..3 { z.1[k] += (l[k] / t).ln() as f64 } let o = self.odds; z.2 += ((0..3).map(|k| o[k] * l[k] / t).sum::<f32>()).ln() as f64; for k in 0..3 { z.3[k] += o[k] as f64 } }
-        for k in 0..3 { self.odds[k] *= l[k] / t }
+        { let mut z = SEEN.lock().unwrap(); z.0 += 1.0; for k in 0..4 { z.1[k] += (l[k] / t).ln() as f64 } let o = self.odds; z.2 += ((0..4).map(|k| o[k] * l[k] / t).sum::<f32>()).ln() as f64; for k in 0..4 { z.3[k] += o[k] as f64 } }
+        for k in 0..4 { self.odds[k] *= l[k] / t }
         norm(&mut self.odds); for x in self.odds.iter_mut() { *x = x.max(0.03) } norm(&mut self.odds);
     }
 }
 
 /// For the arena's report: actions seen, how likely each type and the running mix made them (log), mean odds.
-pub static SEEN: std::sync::Mutex<(f64, [f64; 3], f64, [f64; 3])> = std::sync::Mutex::new((0.0, [0.0; 3], 0.0, [0.0; 3]));
+pub static SEEN: std::sync::Mutex<(f64, [f64; 4], f64, [f64; 4])> = std::sync::Mutex::new((0.0, [0.0; 4], 0.0, [0.0; 4]));

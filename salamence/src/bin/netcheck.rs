@@ -31,6 +31,7 @@ fn main() {
     let time = |name: &str, f: &mut dyn FnMut(&Battle)| { let t = Instant::now(); let mut n = 0; while t.elapsed().as_millis() < 400 { for b in &bs { f(b); n += 1 } } println!("{name}: {:.2} us", t.elapsed().as_secs_f64() * 1e6 / n as f64) };
     time("facts", &mut |b| { std::hint::black_box(salamence::enc::snap(b, &mut st, |m| net.card(m))); });
     time("see", &mut |b| { std::hint::black_box(net.see(b, &mut st)); });
+    time("value, eight together", &mut |b| { std::hint::black_box(net.values(&[b; 8], &mut st)); });
     time("value", &mut |b| { std::hint::black_box(net.value(b, &mut st)); });
     time("policy, both sides", &mut |b| { let z = net.see(b, &mut st); for s in 0..2 { let ch = b.legal_choices(s, false); std::hint::black_box(net.policy(b, &z, &st, s, &ch)); } });
     let mut q = Xoshiro::new(1);

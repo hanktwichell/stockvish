@@ -131,7 +131,7 @@ class Net(nn.Module):
         ctx = (self.pc(u)[:, :, None] + self.pu(x[:, :, :2])).reshape(-1, P)
         tg = torch.cat([self.pt_own(x), self.pt_foe(x.flip(1)), torch.zeros(B, 2, 1, P)], 2).reshape(-1, P)
         h = F.relu(self.po(b['of']) + ctx[b['osl']] + self.pm(mv)[b['om']] + tg[b['otk']])
-        l = self.pl(h)[:, 0]; e = self.pe(h)
+        l = self.pl(h)[:, 0].float(); e = self.pe(h).float()
         return v, aux, l[b['p0']] + l[b['p1']] + (e[b['p0']] * self.pair * e[b['p1']]).sum(-1)
 
     def save(self, path):
@@ -146,6 +146,7 @@ class Net(nn.Module):
 def losses(net, b, lam, policy=True):
     """Per-record value loss (nats), policy loss and its weight, auxiliary loss."""
     v, aux, j = net(b, policy)
+    v, aux, j = v.float(), aux.float(), None if j is None else j.float()   # the sums below need all the digits
     y = lam * b['value'] + (1 - lam) * b['outcome']
     y = torch.stack([y, 1 - y], 1)
     lv = F.binary_cross_entropy_with_logits(v, y, reduction='none').mean(1)
@@ -206,7 +207,7 @@ class Big(nn.Module):
         mv = torch.cat([torch.zeros(1, mv.shape[1]), mv[1:]])
         ids = b['ids']; B = len(ids); D, HD = self.D, self.HD
         x = torch.cat([self.species(ids[..., 0]), self.item(ids[..., 1]), self.itf[ids[..., 1]], self.ability(ids[..., 2]), mv[ids[..., 3:]].sum(-2), b['stat']], -1)
-        x = self.stat2(F.relu(self.stat1(x))) + self.dyn(b['dyn'])
+        x = self.stat2(F.relu(self.stat1(x))).float() + self.dyn(b['dyn']).float()
         on = ids[..., 0] > 0
         x = torch.cat([x, self.fld(b['field'])[:, :, None]], 2).reshape(B, 10, D)
         on = torch.cat([on, torch.ones(B, 2, 1, dtype=torch.bool)], 2).reshape(B, 10)
@@ -217,18 +218,18 @@ class Big(nn.Module):
         bias = bias.permute(0, 1, 4, 2, 3).masked_fill(~on[:, None, None, None], -1e9)
         for l in range(self.L):
             q, k, v = self.qkv[l](self.n1[l](x)).view(B, 10, 3, HD, D // HD).permute(2, 0, 3, 1, 4)
-            a = torch.softmax(q @ k.transpose(-1, -2) * (D // HD) ** -.5 + bias[:, l], -1)
-            x = x + self.out[l]((a @ v).transpose(1, 2).reshape(B, 10, D))
-            x = x + self.f2[l](F.relu(self.f1[l](self.n2[l](x))))
+            a = torch.softmax((q @ k.transpose(-1, -2)).float() * (D // HD) ** -.5 + bias[:, l], -1)
+            x = x + self.out[l]((a @ v).transpose(1, 2).reshape(B, 10, D)).float()
+            x = x + self.f2[l](F.relu(self.f1[l](self.n2[l](x)))).float()
         x = self.nf(x) * on[..., None]
         return x.view(B, 2, 5, D), mv, on
 
     def forward(self, b, policy=True):
         x, mv, on = self.trunk(b); B = len(x)
         s = torch.cat([x[:, :, 4], x[:, :, :4].sum(2)], -1)
-        v = self.val(F.relu(self.v1(torch.cat([s, s.flip(1)], -1))))[..., 0]
+        v = self.val(F.relu(self.v1(torch.cat([s, s.flip(1)], -1))))[..., 0].float()
         v = (v - v.flip(1)) * .5
-        a = self.aux(x[:, :, :4])[..., 0]; aux = torch.cat([a, a.flip(1)], -1)
+        a = self.aux(x[:, :, :4])[..., 0].float(); aux = torch.cat([a, a.flip(1)], -1)
         if not policy:
             return v, aux, None
         P = self.pc.out_features
@@ -236,7 +237,7 @@ class Big(nn.Module):
         m = x[:, :, :4]
         tg = torch.cat([self.pt_own(m), self.pt_foe(m.flip(1)), torch.zeros(B, 2, 1, P)], 2).reshape(-1, P)
         h = F.relu(self.po(b['of']) + ctx[b['osl']] + self.pm(mv)[b['om']] + tg[b['otk']])
-        l = self.pl(h)[:, 0]; e = self.pe(h)
+        l = self.pl(h)[:, 0].float(); e = self.pe(h).float()
         return v, aux, l[b['p0']] + l[b['p1']] + (e[b['p0']] * self.pair * e[b['p1']]).sum(-1)
 
     save = Net.save

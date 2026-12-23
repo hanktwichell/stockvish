@@ -13,7 +13,7 @@ ap.add_argument('--data', nargs='+'); ap.add_argument('--init'); ap.add_argument
 ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type=int, default=2048); ap.add_argument('--lr', type=float, default=2e-3)
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
-ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--f32', action='store_true', help='no 16-bit floats'); ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
 # one process a core, each with its share of every batch: small batches fit the cache, and PyTorch's own threads scale badly here
@@ -76,7 +76,8 @@ for step in range(a.steps):
     k = rng.choice(len(src), p=prob)
     b = batch(T, draw(k, 0, a.bs), tuple(rng.integers(0, 2, 4)))
     pol = rng.random() >= a.valonly
-    lv, lp, w, la, _, _ = losses(net, b, a.lam, pol)
+    with torch.autocast('cpu', dtype=torch.bfloat16, enabled=not a.f32):
+        lv, lp, w, la, _, _ = losses(net, b, a.lam, pol)
     loss = lv.mean() + a.aux * la.mean() + (a.pw * lp.sum() / w.sum().clamp(min=1) if pol else 0)
     opt.zero_grad(); loss.backward()
     if W > 1:

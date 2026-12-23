@@ -16,7 +16,8 @@ pub fn options(n: usize) -> Vec<TeamChoice> {
 }
 pub fn start(b: &Battle, picks: [TeamChoice; 2], seed: u64) -> Battle { let mut t = *b; let mut g = Xoshiro::new(seed); t.team_preview(&mut Ctx::new(&mut g), picks); t }
 
-pub struct Picked { pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub refined: usize }
+/// `guess`: how likely each of their options is if they pick much as a strong player would, without being exact.
+pub struct Picked { pub guess: Vec<(TeamChoice, f32)>, pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub refined: usize }
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
 pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64) -> Picked {
@@ -30,7 +31,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     let k = n[1];
     // the net's value of every start; one chance sample per world (only entry effects are random here)
     let s0 = r.next_u64();
-    for (w, b) in worlds { for i in 0..n[0] { for j in 0..k { let t = start(b, [a[0][i], a[1][j]], s0); g.m[i * k + j] += w / tot * net.value(&t, st); } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
+    for (w, b) in worlds { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w / tot * v } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
     let mut v = solve(&mut g, 600);
     let mut refined = 0;
     if time > Duration::from_millis(0) {
@@ -59,8 +60,11 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
         }
         v = if refined > 0 { solve(&mut g, 600) } else { v };
     }
+    let u: Vec<f32> = (0..n[1 - me]).map(|q| if me == 0 { -(0..n[0]).map(|i| g.mix[0][i] * g.m[i * k + q]).sum::<f32>() } else { (0..k).map(|j| g.mix[1][j] * g.m[q * k + j]).sum::<f32>() } / 0.05).collect();
+    let mut q = u; softmax(&mut q);
+    let guess = a[1 - me].iter().enumerate().map(|(j, c)| (*c, 0.4 * g.mix[1 - me][j] + 0.5 * q[j] + 0.1 / q.len() as f32)).collect();
     let list = |s: usize| a[s].iter().copied().zip(g.mix[s].iter().copied()).collect::<Vec<_>>();
-    Picked { mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, refined }
+    Picked { guess, mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, refined }
 }
 fn draw_w(w: &[(f32, Battle)], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 * w.iter().map(|x| x.0).sum::<f32>(); for (i, x) in w.iter().enumerate() { u -= x.0; if u < 0.0 { return i; } } 0 }
 /// How close an option is to a best answer to the other side's mix: 1 at the best, 0 from 5 points below it.

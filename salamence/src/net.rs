@@ -133,8 +133,8 @@ impl Net {
             let ns: Vec<[Norm; 2]> = layers.iter().map(|(l, _)| ["n1", "n2"].map(|n| norm(format!("{n}.{l}")))).collect();
             let nf = norm("nf".into());
             let layers: Vec<Layer> = ls.into_iter().zip(ns).enumerate().map(|(l, (w, [n1, n2]))| { let mut k = ["qkv", "out", "f1", "f2"].iter(); let [qkv, out, f1, f2] = w.map(|x| Pack::new(&x, vec(format!("{}.{l}.bias", k.next().unwrap())))); Layer { n1, n2, qkv, out, f1, f2 } }).collect();
-            let hd = edge.o / layers.len();
-            Some(Big { d: fld.o, hd, layers, nf, rel: vec("rel".into()), edge, fld, fldb: vec("fld.bias".into()), v1: Pack::new(&v1, vec("v1.bias".into())), val: val.w })
+            let layers_n = layers.len(); let hd = edge.o / layers_n;
+            Some(Big { d: fld.o, hd, layers, nf, rel: { let v = vec("rel".into()); let nl = layers_n; (0..7).map(|k| { let mut r = [0f32; 48]; for l in 0..nl { for h in 0..hd { r[l * hd + h] = v[(l * 7 + k) * hd + h] } } r }).collect() }, edge: (0..7).map(|k| { let mut r = [0f32; 48]; r[..edge.o].copy_from_slice(&edge.w[k * edge.o..(k + 1) * edge.o]); r }).collect(), fld, fldb: vec("fld.bias".into()), v1: Pack::new(&v1, vec("v1.bias".into())), val: val.w })
         } else { None };
         let mut vec = |n: &str| m.remove(n).unwrap_or_else(|| panic!("{n}"));
         let mut emb = |n: &str| { let (s, v) = vec(&format!("{n}.weight")); Mat { i: s[0], o: s[1], w: v } };
@@ -168,20 +168,26 @@ impl Net {
         let mut o = self.stat2b.clone(); addmul(&self.stat2, &h, &mut o); o.into()
     }
 
-    pub fn see(&self, b: &Battle, st: &mut Store) -> Seen {
+    pub fn see(&self, b: &Battle, st: &mut Store) -> Seen { self.see_many(&[b], st).pop().unwrap() }
+    pub fn see_many(&self, bs: &[&Battle], st: &mut Store) -> Vec<Seen> {
+        let mut v: Vec<Seen> = bs.iter().map(|b| self.start(b, st)).collect();
+        if let Some(g) = &self.big { let (mut x, z): (Vec<&mut [f32]>, Vec<&Snap>) = v.iter_mut().map(|z| (&mut z.x[..], &z.snap)).unzip(); g.run(&mut x, &z) }
+        v
+    }
+    /// Win chances of side 0.
+    pub fn values(&self, bs: &[&Battle], st: &mut Store) -> Vec<f32> {
+        let on: Vec<&Battle> = bs.iter().filter(|b| !b.ended).copied().collect();
+        let z = self.see_many(&on, st);
+        let l: Vec<f32> = match &self.big { Some(g) if !z.is_empty() => g.logits(&z.iter().map(|z| &z.x[..]).collect::<Vec<_>>()), _ => on.iter().zip(&z).map(|(b, z)| self.logit(b, z, 0)).collect() };
+        let mut l = l.into_iter();
+        bs.iter().map(|b| if b.ended { match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 } } else { 1.0 / (1.0 + (-l.next().unwrap()).exp()) }).collect()
+    }
+    fn start(&self, b: &Battle, st: &mut Store) -> Seen {
         let snap = snap(b, st, |m| self.card(m));
         let d = self.dynw.o; let step = if self.big.is_some() { 5 } else { 4 };
         let mut x = vec![0.0; 2 * step * d];
         for s in 0..2 { for i in 0..4 { if snap.at[s][i] != EMPTY { let v = &mut x[(s * step + i) * d..(s * step + i + 1) * d]; v.copy_from_slice(&st.list[snap.card[s][i] as usize].1); addmul(&self.dynw, &snap.dynf[s][i], v); if self.big.is_none() { relu(v) } } } }
-        if let Some(g) = &self.big {
-            let mut on = [true; 10];
-            for s in 0..2 {
-                for i in 0..4 { on[s * 5 + i] = snap.at[s][i] != EMPTY }
-                let mut f = [0f32; NF]; field_feats(b, s, &mut f);
-                let v = &mut x[(s * 5 + 4) * d..(s * 5 + 5) * d]; v.copy_from_slice(&g.fldb); addmul(&g.fld, &f, v);
-            }
-            g.run(&mut x, &on, |s, i, j| snap.dynf[s][i][REL + j * 7..REL + j * 7 + 7].try_into().unwrap());
-        }
+        if let Some(g) = &self.big { for s in 0..2 { let mut f = [0f32; NF]; field_feats(b, s, &mut f); let v = &mut x[(s * 5 + 4) * d..(s * 5 + 5) * d]; v.copy_from_slice(&g.fldb); addmul(&g.fld, &f, v); } }
         Seen { snap, x, d, step }
     }
     fn trunk(&self, b: &Battle, z: &Seen, me: usize, u: &mut [f32; MAXT]) {
