@@ -23,7 +23,7 @@ import type { MatchItem } from './fast-games.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
 import { loadCurated, type EventTop } from '../data/curated.ts';
-import { USUAL, setKey } from '../data/tuned-sets.ts';
+import { LEAST_GAIN, USUAL, setKey } from '../data/tuned-sets.ts';
 import { expectedWinRate, ratingBonus, type Results } from '../data/results.ts';
 
 const STAT_LABELS = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
@@ -908,7 +908,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     // With the sets it has here, not the usual ones.
     const asPlayed = t.map((i, k) => ({ ...pool[i], set: finalistSets[ti][k], traits: undefined, logLift: undefined }));
     const changes = testing || aiming ? [] : t.flatMap((i, k) => {
-      const set = finalistSets[ti][k], known = factory.tunedSets(pool[i].species).find(x => x.gain > 0 && setKey(x.set.item, x.set.moves) === setKey(set.item, set.moves));
+      const set = finalistSets[ti][k], known = factory.tunedSets(pool[i].species).find(x => x.gain >= LEAST_GAIN && setKey(x.set.item, x.set.moves) === setKey(set.item, set.moves));
       return known && !pool[i].key.startsWith('keep:') ? [{ species: pool[i].species, what: setChange(usualSet(factory, pool[i].species), set), gain: points(known.gain), margin: points(1.96 * known.error) }] : [];
     });
     const respread = testing ? [] : t.flatMap((i, k) => { const x = respreads.get(`${megaOf(pool[i])} ${pointsText(finalistSets[ti][k])}`); return x && !pool[i].key.startsWith('keep:') ? [x] : []; }).sort((a, b) => b.gain - a.gain);

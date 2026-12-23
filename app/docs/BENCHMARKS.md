@@ -302,6 +302,17 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 | Tyranitar's full pilot | 52.3% | 53.9% | +1.5 ±1.3 |
 | The Rust engine's human-like player | 50.4% | 53.0% | **+2.6 ±1.2** |
 
+**Tuned again on the lists of 23 December.** With 4,798 Reg M-D lists instead of 1,322: 705 versions of 121 Pokémon, 2.94 million games in 35 minutes. The average is the same 0.9 points lost and the spread is 2.0. For 46 Pokémon a version is clearly ahead of the most common set. Among the largest gains:
+
+| Pokémon | Change | Gain (95%) |
+|---|---|---|
+| Snorlax | Double-Edge for Stockpile | +5.0 ±0.9 |
+| Tatsugiri | Focus Sash and Protect for Choice Scarf and Icy Wind | +4.8 ±1.1 |
+| Meowscarada | Low Kick and Triple Axel for Play Rough and U-turn | +3.9 ±1.1 |
+| Armarouge | Focus Sash, Protect and Wide Guard for Weakness Policy, Aura Sphere and Endure | +3.6 ±1.1 |
+
+These are gains over the most common sets. How the new versions compare with the old tuned ones is [below](#the-second-tuning-against-the-first).
+
 **In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
 
 ## Tuning stat points
@@ -324,30 +335,43 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 - The new games are needed: taking the search's favourite every time, whatever the check said, is the first row.
 - The search promised 0.97 points a set on average and the new games gave 0.31 ±0.08. So a gain counts what the search said only as far as such promises held up.
 
-**What ships.** The 220 most used sets of each regulation, from all its lists:
+**What ships.** The most used sets of each regulation, about 220, from all its lists:
 
 | | Sets measured | Better points | Pokémon | Games | Time on 4 cores |
 |---|---|---|---|---|---|
-| Reg M-D | 220 | 68 | 36 | 7.1 million | 54 min |
+| Reg M-D, first tuning (replaced) | 220 | 68 | 36 | 7.1 million | 54 min |
+| Reg M-D, lists of 23 December | 219 | 74 | 41 | 6.8 million | 46 min |
 | Reg M-C | 220 | 33 | 23 | 6.6 million | 68 min |
 
-Of the 68, 46 still apply after the lists of 23 December; the others were for sets that are no longer the usual ones.
-
-Reg M-C has usage stats with real stat points, so its usual spreads are what people run, and its largest gain is 1.6 points. Reg M-D's are borrowed or made up, and its largest is 4.2.
+Reg M-C has usage stats with real stat points, so its usual spreads are what people run, and its largest gain is 1.6 points. Reg M-D's are borrowed or made up, and its largest is 3.3.
 
 The largest in Reg M-D (win rate in the games the Pokémon is brought to):
 
 | Set | Usual | Tuned | Gain |
 |---|---|---|---|
-| Registeel, Leftovers, Iron Defense + Body Press | Adamant 2 HP / 32 Atk / 32 Spe | Careful 32 HP / 32 Def / 2 SpD | +4.2 ±0.8 |
-| Archaludon, Assault Vest, Electro Shot | Modest 2 HP / 32 SpA / 32 Spe | Modest 32 HP / 13 SpA / 21 SpD | +3.6 ±0.8 |
-| Annihilape, Sitrus Berry, Bulk Up | Adamant 2 HP / 32 Atk / 32 Spe | Careful 24 HP / 3 Atk / 16 Def / 23 SpD | +3.3 ±0.9 |
-| Gallade, Life Orb, Trick Room | Adamant 2 HP / 32 Atk / 32 Spe | Adamant 30 HP / 30 Def / 6 Spe | +3.2 ±0.8 |
-| Mega Heatran | Sassy 32 HP / 2 SpA / 32 SpD | Modest 22 HP / 12 SpD / 32 Spe | +2.8 ±0.7 |
-| Indeedee-F, Psychic Seed, Trick Room | Sassy 32 HP / 2 SpA / 32 SpD | Relaxed 32 HP / 32 Def / 2 SpA | +2.8 ±0.7 |
-| Armarouge, Focus Sash | Calm 32 HP / 2 SpA / 32 SpD | Modest 4 HP / 32 SpA / 30 Spe | +2.6 ±0.8 |
+| Archaludon, Assault Vest, Electro Shot, Snarl | Modest 2 HP / 32 SpA / 32 Spe | Modest 31 HP / 1 Def / 13 SpA / 21 SpD | +3.3 ±0.8 |
+| Mega Heatran, Heavy Slam | Quiet 32 HP / 32 SpA / 2 SpD | Modest 32 HP / 16 Def / 18 Spe | +3.2 ±0.8 |
+| Regieleki, Magnet | Timid 2 HP / 32 SpA / 32 Spe | Modest 13 HP / 21 SpA / 32 SpD | +3.1 ±0.8 |
+| Pelipper, Sitrus Berry, Wide Guard | Mild 2 HP / 32 SpA / 32 Spe | Calm 32 HP / 2 Def / 22 SpD / 10 Spe | +2.9 ±0.8 |
+| Milotic, Sitrus Berry, Ice Beam, Muddy Water | Bold 32 HP / 11 Def / 19 SpD / 4 Spe | Modest 27 HP / 2 Def / 32 SpA / 5 Spe | +2.7 ±0.8 |
 
 **What it doesn't show.** This is simulated play. The gain is about one win in a hundred games on the teams it changes, too small to see in real results. Even the strongest simulated player is weaker than a good human, so bulk may still be flattered a little.
+
+### The second tuning against the first
+
+178 teams (the finder's, and real ones with a newly covered Pokémon), each with the best sets from the first tuning and from the second, against 80 real lists. ± is one standard error here, in points of win rate.
+
+| Change | Human-like player, 178 teams | The same, on the 90 | Tyranitar's strongest player, 90 teams |
+|---|---|---|---|
+| Items and moves only, usual points on both sides | not run | not run | -0.2 ±0.3 |
+| New points on the new sets | +0.6 ±0.2 | +0.4 ±0.3 | **+1.2 ±0.3** |
+| **New sets and points against the old sets and points** | **+1.1 ±0.3** | +0.8 ±0.4 | +0.2 ±0.3 |
+
+- The 90 are drawn from the teams whose points change (153 of 178).
+- **At least as good, and only the weaker player says clearly better.** In smaller tests of items and moves alone, the human-like player had them at +0.1 ±0.2 on the finder's teams and +0.4 ±0.3 on real teams with a new Pokémon.
+- **The points are the sure part.** They hold up with the strongest player, so the extra bulk isn't only flattery from weak ones.
+- **What the new sets add is reach:** 121 Pokémon instead of 70, taken from lists people play now. More games on the same sets have little left to give.
+- The 80 opponents are real lists that were also in the tuning data, so all of this may be slightly flattered.
 
 ## Guessing a closed team's sets
 

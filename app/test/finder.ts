@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { findTeams, testTeam } from '../src/engine/teamfinder.ts';
 import { race } from '../src/engine/race.ts';
-import { exportTeam, importTeam } from '../src/data/sets.ts';
+import { SetFactory, exportTeam, importTeam } from '../src/data/sets.ts';
+import { loadUsage } from '../src/data/usage.ts';
 import { loadFastGames } from '../src/engine/games-file.ts';
 import { rateResults, ratingBonus, type Standing } from '../src/data/results.ts';
 import { Dex, toID } from '../src/ps.ts';
@@ -55,6 +56,12 @@ for (const { t, x } of changed) {
   assert.ok(!item || t.paste.includes(item), `${x.species}'s set has the change: ${x.what}`);
 }
 assert.ok(changed.every(({ x }) => x.gain > 0 && x.margin > 0));
+// No Pokémon gets another set for a gain that rounds to nothing (Dragapult's did, and the card said +0).
+const MD = 'gen9championsvgc2026regmd', mdUsage = (await loadUsage(MD))!, mdSets = new SetFactory(MD, mdUsage);
+for (const name of Object.keys(mdUsage.tuned!)) {
+  const [first] = mdSets.tunedSets(name);
+  assert.ok(first.gain === 0 || first.gain >= 0.0005, `${name}: ${first.gain}`);
+}
 
 // Better stat points are on the team it hands out, not just on the card.
 const respread = tuned.teams.flatMap(t => (t.points || []).map(x => ({ t, x })));
