@@ -208,6 +208,8 @@ fn main() {
                     // brought [count per preview index])
                     let hist = state_hist(parsed.as_ref().ok());
                     vgc::search::preview::OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = hist);
+                    // and of how our own plans did against them (`ownResults`: hope, games [[leads], [brought], won])
+                    vgc::search::preview::OWN_RESULTS.with(|x| *x.borrow_mut() = own_results(parsed.as_ref().ok()));
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -308,6 +310,17 @@ fn state_hist(v: Option<&Value>) -> Option<vgc::search::preview::PreviewHistory>
     Some(out)
 }
 
+/// Our own earlier results against this opponent in a team preview's JSON (`ownResults`), if any.
+fn own_results(v: Option<&Value>) -> Option<vgc::search::preview::OwnResults> {
+    let o = v?.get("ownResults")?;
+    let ids = |x: &Value| -> Option<Vec<u8>> { x.as_array()?.iter().map(|i| i.as_u64().filter(|&i| i < 6).map(|i| i as u8)).collect() };
+    let games = o.get("games")?.as_array()?.iter().filter_map(|g| {
+        let l = ids(g.get(0)?)?;
+        Some(([*l.first()?, *l.get(1)?], ids(g.get(1)?)?, g.get(2)?.as_f64()? as f32))
+    });
+    Some(vgc::search::preview::OwnResults { games: games.collect(), hope: o.get("hope").and_then(|x| x.as_f64()).unwrap_or(0.0) as f32 })
+}
+
 /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
 /// "Human players' habits"): `$VGC_HUMAN_WEIGHT`, else this.
 const DEFAULT_HUMAN_WEIGHT: f32 = 0.9;
@@ -396,6 +409,11 @@ fn go(
             r.pick(rng)
         };
         writeln!(out, "info playouts {} value {:.3}", r.playouts, r.value).ok();
+        // what our own earlier results against them added to this plan's value
+        if let Some(o) = vgc::search::preview::own_bonus(&r.options) {
+            let i = r.options.iter().position(|x| x.0 == pick.0).unwrap_or(0);
+            writeln!(out, "info own {:+.3}", o[i]).ok();
+        }
         let mut pol: Vec<(f32, String)> =
             r.options.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(o, &q)| (q, team_choice_string(p, &o.0))).collect();
         pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());

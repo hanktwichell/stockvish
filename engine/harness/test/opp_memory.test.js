@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -131,4 +131,21 @@ test('the back follows the leads they show, and what they have shown since', () 
   assert.deepEqual([c.length, c[0][0]], [3, [2]]);
   assert.equal(backs(e, ids, [0, 5], [0, 2, 3, 5], sixKey(US)), null);
   assert.equal(backs(null, ids, [0, 5], [0, 5], ''), null);
+});
+
+test('how our own plans did, for the games with these two teams', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'oppmem-')), 'mem.json');
+  const m = new OppMemory(file);
+  const us = US.map(x => x.toLowerCase().replace(/[^a-z]/g, ''));
+  const plan = (l, b, preview = US) => ({leads: l, brought: [...l, ...b], preview});
+  m.record('someone', facts('basculegion', 'pikachu'), plan(['rillaboom', 'sneasler'], ['garchomp', 'dragapult']), false);
+  m.record('someone', facts('basculegion', 'pikachu'), plan(['tyranitar', 'sneasler'], ['garchomp', 'dragapult'], ['Tyranitar', ...US.slice(1)]), true);
+  m.record('someone', facts('basculegion', 'pikachu'), plan(['incineroar', 'floetteeternal'], ['rillaboom']), true);
+  const e = m.lookup('someone', SIX);
+  const want = [[[0, 1], [0, 1, 2, 4], 0], [[3, 5], [3, 5, 0], 1]];
+  assert.deepEqual(ownResults(e, us), want);
+  // an entry from before `ours` kept our six: taken from the latest games', which may be fewer
+  const old = {...e, ours: [{leads: ['rillaboom', 'sneasler'], brought: [], won: true}, ...e.ours.map(({us: _, ...g}) => g)]};
+  assert.deepEqual(ownResults(old, us), want);
+  assert.deepEqual(ownResults(null, us), []);
 });

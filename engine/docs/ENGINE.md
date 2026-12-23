@@ -1340,3 +1340,16 @@ See the log at the end of this file.
   items 0.76 / 0.90 / 0.98 / **0.99**, moves 0.87 / 0.93 / 0.97 / **0.99**. Against regulars there is nothing left to gain
   from sets; against someone new there is. (The records' unseen sets are filled in, and measured against those the
   guesses look worse than they are, as does the "cost of closed sheets" above, which searches and judges with them.)
+- Dec 23, **learning from our own results** (`own`, v1.3.3; the integrator's finding). On the ladder the same few opponents
+  come back again and again (60% of v1.3.2's games are the 11th or later with the same two teams), and until now nothing
+  remembered how our own plans did against them. Over 6,576 games in 803 repeated pairings a lead pair's true chance differs
+  from its pairing's by about 12 points (one standard deviation) and so does a four's, well beyond luck (+23 log units
+  for the leads alone). `preview::OwnResults` is a regression over the last 60 results with the same two teams (standard
+  deviations: pairing 0.115, leads 0.122, four 0.122, one game 0.458; a game's say about a plan fades by 0.97 a game), and
+  each plan's part is added to its value while the preview still compares plans. A plan never tried gets a little extra
+  (`hope`, 0.3 standard deviations of what is unknown): worth 1 to 2 points in a simulation. Walking forward through the ladder
+  games, a point of forecast was worth 1.23±0.32 real ones (v1.3.2 alone 1.12±0.64); plans within a point of its favourite
+  scored 5.7 points over the pairing's forecast (917 games), those 5 or more below 2.5 under (1,801). Its favourite was on
+  average 5 points above the plan played, so **up to about +5 points of win rate against regulars**; less in play, as
+  the evaluation has its say too. Results alone say more than results less the preview's value, so older memory files serve as
+  they are. Next: plans carry over a little to opponents with similar teams (+4 log units), which would help against new ones.

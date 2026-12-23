@@ -6,7 +6,7 @@
 //   sets     per Pokémon (base species id): the item, ability, Mega and moves it revealed (moves merged over games)
 //   brought  how often each Pokémon was brought, leads how often each pair led, n games, w our wins
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
-//   ours     our brought four (leads first) and the result, per game
+//   ours     our leads, the four we brought, our six and the result, per game (`ownResults`)
 //   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
 //            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1
 //            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
@@ -229,6 +229,22 @@ function backs(entry, ids, leads, seen, ourSix, {decay = 0.93, same = 8, one = 0
   return all > 0 ? out.map(([p, c]) => [p, +(c / all).toFixed(4)]).sort((a, b) => b[1] - a[1]) : null;
 }
 
+/**
+ * How our own plans did in the entry's last RECENT games with the team we have now (`ours`: our preview, baseId, in its
+ * order), for the engine (`ownResults` in the state, `preview::OwnResults`): [[leads, brought, won 1 | 0], ...] as indexes
+ * of `ours`, oldest first. An entry written before `ours` kept our six takes it from `recent`, whose games are its last.
+ */
+function ownResults(entry, ours) {
+  const at = new Map(ours.map((id, i) => [id, i]));
+  const six = sixKey(ours);
+  const all = (entry && entry.ours) || [], recent = (entry && entry.recent) || [];
+  const idx = ids => ids.map(x => at.get(baseId(x)));
+  return all.map((g, i) => ({g, us: g.us || (recent[recent.length - all.length + i] || {}).us}))
+    .filter(x => x.us === six && x.g.leads.length === 2)
+    .map(({g}) => [idx(g.leads), idx([...new Set([...g.leads, ...g.brought])]), g.won ? 1 : 0])
+    .filter(g => [...g[0], ...g[1]].every(i => i !== undefined)).slice(-RECENT);
+}
+
 class OppMemory {
   constructor(file) {
     this.file = file;
@@ -286,7 +302,7 @@ class OppMemory {
       for (const mv of s.moves) if (!o.moves.includes(mv)) o.moves.push(mv);
       if (o.moves.length > 4) o.moves = o.moves.slice(-4);   // a changed set: keep the latest four
     }
-    if (ours) e.ours.push({leads: ours.leads || [], brought: ours.brought || [], won: !!won});
+    if (ours) e.ours.push({leads: ours.leads || [], brought: ours.brought || [], won: !!won, us: g.us});
     if (typeof belief === 'number') e.belief = belief;   // the adaptive prior's belief at the game's end
     this.save();
   }
@@ -322,4 +338,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults};

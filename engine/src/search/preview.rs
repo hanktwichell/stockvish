@@ -136,6 +136,84 @@ impl PreviewHistory {
 }
 
 thread_local! {
+    /// How our own earlier plans did against this opponent with these two teams (the client's per-opponent memory,
+    /// `ownResults` in the state): each plan's `OwnResults::bonus` is added to its value.
+    pub static OWN_RESULTS: std::cell::RefCell<Option<OwnResults>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Our earlier games against this opponent with the same six on both sides, oldest first: (leads, the four or as many
+/// as were seen, won 1 / lost 0), as our preview indexes. `hope`: standard deviations of what is still unknown about a
+/// plan counted in its favour, so a plan never tried gets its turn against one known to be middling.
+#[derive(Clone, Debug, Default)]
+pub struct OwnResults {
+    pub games: Vec<([u8; 2], Vec<u8>, f32)>,
+    pub hope: f32,
+}
+
+impl OwnResults {
+    // A regression over the results with these standard deviations: the pairing's own, what a lead pair and what the four
+    // brought add to it beyond the evaluation, and one game's; and how much of a plan's part still holds a game later.
+    // Fitted on 6,576 ladder games in 803 repeated pairings (docs/ENGINE.md, Dec 23).
+    const PAIRING: f64 = 0.115;
+    const LEAD: f64 = 0.122;
+    const FOUR: f64 = 0.122;
+    const GAME: f64 = 0.458;
+    const KEEP: f64 = 0.97;
+    const MEAN: f64 = 0.49;
+
+    /// What the results say each plan is worth beyond its value; 0 for one like none played (or with no games).
+    pub fn bonus(&self, opts: &[TeamChoice]) -> Vec<f32> {
+        let n = self.games.len();
+        if n == 0 {
+            return vec![0.0; opts.len()];
+        }
+        let same = |a: &[u8], b: &[u8]| (a.contains(&b[0]) && a.contains(&b[1])) as u8 as f64;
+        let share = |a: &[u8], b: &[u8]| a.iter().filter(|x| b.contains(x)).count() as f64 / 4.0;
+        let like = |al: &[u8], af: &[u8], bl: &[u8], bf: &[u8]| Self::LEAD.powi(2) * same(al, bl) + Self::FOUR.powi(2) * share(af, bf);
+        // K = L L', the games' covariance
+        let mut l = vec![vec![0f64; n]; n];
+        for i in 0..n {
+            for j in 0..=i {
+                let (a, b) = (&self.games[i], &self.games[j]);
+                let mut k = Self::PAIRING.powi(2) + like(&a.0, &a.1, &b.0, &b.1) * Self::KEEP.powi((i - j) as i32);
+                if i == j {
+                    k += Self::GAME.powi(2);
+                }
+                let s: f64 = (0..j).map(|x| l[i][x] * l[j][x]).sum();
+                l[i][j] = if i == j { (k - s).max(1e-9).sqrt() } else { (k - s) / l[j][j] };
+            }
+        }
+        let solve = |v: &mut Vec<f64>| {
+            for i in 0..n {
+                let s: f64 = (0..i).map(|x| l[i][x] * v[x]).sum();
+                v[i] = (v[i] - s) / l[i][i];
+            }
+        };
+        let mut y: Vec<f64> = self.games.iter().map(|g| g.2 as f64 - Self::MEAN).collect();
+        solve(&mut y);
+        let whole = Self::LEAD.powi(2) + Self::FOUR.powi(2);
+        opts.iter()
+            .map(|t| {
+                let mut k: Vec<f64> = self.games.iter().enumerate().map(|(j, g)| like(&t.0[..2], &t.0, &g.0, &g.1) * Self::KEEP.powi((n - j) as i32)).collect();
+                solve(&mut k);
+                let mean: f64 = k.iter().zip(&y).map(|(a, b)| a * b).sum();
+                let left = (whole - k.iter().map(|x| x * x).sum::<f64>()).max(0.0).sqrt();
+                (mean + self.hope as f64 * (left - whole.sqrt())) as f32
+            })
+            .collect()
+    }
+}
+
+/// `OWN_RESULTS`' bonus for each of `mine`, if it is set, less their mean: how the plans compare, not how the pairing goes
+/// (the preview's value stays the evaluation's).
+pub fn own_bonus(mine: &[TeamChoice]) -> Option<Vec<f32>> {
+    let mut b = OWN_RESULTS.with(|x| x.borrow().as_ref().filter(|o| !o.games.is_empty()).map(|o| o.bonus(mine)))?;
+    let mean = b.iter().sum::<f32>() / b.len().max(1) as f32;
+    b.iter_mut().for_each(|x| *x -= mean);
+    Some(b)
+}
+
+thread_local! {
     /// The turn-1 look (`$VGC_PREVIEW_T1=W[:SHARE]`, the player's `t1=`): the last SHARE of the time (default 0.6)
     /// re-scores the pairings that matter with the turn's matrix game (`player::quick_value`), which knows Tailwind,
     /// Trick Room, Fake Out, Protect and redirection where the greedy playouts don't; a pairing's value is then W of
@@ -229,7 +307,8 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
     let mut sol = nash::Solution { row: vec![1.0 / rows as f32; rows], col: vec![1.0 / cols as f32; cols], value: 0.5 };
     let (t1w, t1share) = preview_t1();
     let play_ms = if t1w > 0.0 { (time_ms as f32 * (1.0 - t1share)) as u64 } else { time_ms };
-    // the opponent as the human model has it, with the prior's weight
+    let own = own_bonus(&mine);
+    // the opponent as the human model has it, with the prior's weight, and what our own results say of each plan
     let with_prior = |m: &mut Vec<f32>| {
         if lam > 0.0 {
             for i in 0..rows {
@@ -238,6 +317,11 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
                 for x in r.iter_mut() {
                     *x = lam * v + (1.0 - lam) * *x;
                 }
+            }
+        }
+        if let Some(own) = &own {
+            for (r, &o) in m.chunks_mut(cols).zip(own) {
+                r.iter_mut().for_each(|x| *x += o);
             }
         }
     };
@@ -468,6 +552,29 @@ mod history_tests {
 }
 
 #[cfg(test)]
+mod own_tests {
+    use super::*;
+
+    #[test]
+    fn a_plan_that_keeps_losing_is_worth_less() {
+        let opts = preview_options(6);
+        let at = |l: [u8; 2], b: [u8; 2]| opts.iter().position(|t| t.0 == [l[0], l[1], b[0], b[1]]).unwrap();
+        let game = |l: [u8; 2], b: [u8; 2], won: f32| (l, vec![l[0], l[1], b[0], b[1]], won);
+        assert!(OwnResults::default().bonus(&opts).iter().all(|&x| x == 0.0));
+        // 0+1 lost six in a row, 2+3 won three of three
+        let mut games: Vec<_> = (0..6).map(|_| game([1, 0], [2, 3], 0.0)).collect();
+        games.extend((0..3).map(|_| game([2, 3], [4, 5], 1.0)));
+        let b = OwnResults { games: games.clone(), hope: 0.0 }.bonus(&opts);
+        let (lost, won, other) = (b[at([0, 1], [2, 3])], b[at([2, 3], [4, 5])], b[at([0, 4], [1, 5])]);
+        assert!(lost < -0.05 && lost > -0.3, "{lost}");
+        assert!(won > 0.03 && won < 0.3 && lost < other && other < won, "{lost} {other} {won}");
+        // hope counts against what is known, never for more than nothing is
+        let h = OwnResults { games, hope: 0.5 }.bonus(&opts);
+        assert!(h.iter().zip(&b).all(|(h, b)| h <= b) && b[at([0, 1], [2, 3])] - h[at([0, 1], [2, 3])] > b[at([0, 4], [1, 5])] - h[at([0, 4], [1, 5])]);
+    }
+}
+
+#[cfg(test)]
 mod t1_tests {
     use super::*;
 
@@ -583,6 +690,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
     let t0 = Instant::now();
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
+    let own = own_bonus(&mine);
     let (mut sum, mut cnt) = (vec![0f64; mine.len()], vec![0u32; mine.len()]);
     let mut alive: Vec<usize> = (0..mine.len()).collect();
     let mut rate = vec![0.5f64; mine.len()];
@@ -638,6 +746,9 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
             }
         }
         rate = smooth(&mine, &sum, &cnt, 24.0);
+        if let Some(own) = &own {
+            rate.iter_mut().zip(own).for_each(|(r, &o)| *r += o as f64);
+        }
     }
     if race.look > 0.0 {
         // the eight best over the same opposing plans by the turn-1 look, 0.6 of it and 0.4 of the race
@@ -670,7 +781,8 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
             res.iter().for_each(|r| tot.iter_mut().zip(r).for_each(|(a, &x)| *a += x as f64));
         }
         for (&i, t) in alive.iter().zip(&tot) {
-            rate[i] = 0.4 * rate[i] + 0.6 * t / k as f64;
+            let own = own.as_ref().map_or(0.0, |o| o[i] as f64);
+            rate[i] = 0.4 * (rate[i] - own) + 0.6 * t / k as f64 + own;
         }
         if std::env::var_os("VGC_RACE_DEBUG").is_some() {
             eprintln!("race: {games} games, {k} opposing plans looked at");

@@ -19,6 +19,8 @@
 //              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
 //   bk         with mem=, closed sheets: which two they have in the back, from the games they led as they do now
 //              (`backs` on their side of the state, src/position.rs), not from how often each was brought
+//   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
+//              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -316,6 +318,11 @@ function enginePlayer(o = {}) {
         entry = weighted(entry, sixKey(us.pokemon.map(p => p.baseSpecies || p.species)), o.memWeights);
       }
       if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
+      if (o.own !== undefined && us && us.pokemon) {
+        const {ownResults, baseId} = require('./opp_memory');
+        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)));
+        if (games.length) state.ownResults = {hope: o.own, games};
+      }
     }
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
       const past = require('./opp_memory').openings(m.memEntry);
@@ -459,12 +466,16 @@ function enginePlayer(o = {}) {
     }
     if (!mem || !ctx || !ctx.log) return;
     try {
-      const {factsFromLog} = require('./opp_memory');
+      const {factsFromLog, baseId} = require('./opp_memory');
       const lines = ctx.log() || [];
       const opp = oppIdentity(ctx);
       if (!opp) return;
       const foe = ctx.side === 'p1' ? 'p2' : 'p1';
       const mine = factsFromLog(lines, ctx.side);
+      // our four as we chose them: the log only shows those that came in
+      const four = ((ctx.memo.thinking || []).find(x => x.preview) || {}).choice;
+      const picks = /^team (\d{4})/.exec(four || '');
+      if (mine && picks && mine.preview.length === 6) mine.brought = [...picks[1]].map(d => baseId(mine.preview[d - 1]));
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
       mem.record(opp.name, factsFromLog(lines, foe), mine, won,
@@ -531,6 +542,7 @@ function single(spec) {
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
