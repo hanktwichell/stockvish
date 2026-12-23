@@ -1,0 +1,217 @@
+|t:|1798020736
+|gametype|doubles
+|player|p1|Stockvishy|266|1818
+|player|p2|Opponent|1|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798020744
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798020751
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798020754
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798020756
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|81/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798020758
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|40/100
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|64/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|15/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798020764
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798020768
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Flip Turn|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|t:|1798020770
+|switch|p2b: Salamence|Salamence, L50, F|100/100|[from] Flip Turn
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798020772
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|6
+|
+|t:|1798020775
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|59/100
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|92/137
+|-damage|p1b: Kingambit|165/207
+|cant|p2a: Kingambit|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798020780
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Salamence|Draco Meteor|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|106/207
+|-unboost|p2b: Salamence|spa|2
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798020788
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|8
+|
+|t:|1798020794
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|79/189
+|-damage|p2a: Basculegion|81/100|[from] Recoil
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Staraptor|25/189
+|move|p1a: Staraptor|Brave Bird|p2b: Salamence
+|-damage|p2b: Salamence|62/100
+|-damage|p1a: Staraptor|4/189|[from] Recoil
+|
+|upkeep
+|turn|9
+|
+|t:|1798020797
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Salamence|Hyper Voice|p1a: Staraptor|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Kingambit|86/207
+|faint|p1a: Staraptor
+|
+|upkeep
+|turn|10
+|
+|t:|1798020802
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|11
+|
+|t:|1798020805
+|move|p1b: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Stockvishy

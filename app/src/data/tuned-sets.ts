@@ -44,5 +44,8 @@ const id = (x: string) => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 /** The same for the same item and moves. */
 export const setKey = (item: string, moves: string[]): string => `${id(item)}: ${moves.map(id).sort().join(' ')}`;
 
+/** A smaller gain than this shows as +0: no reason to change a set. */
+export const LEAST_GAIN = 0.0005;
+
 /** What a team with the usual moves wins over its quick games' result, per unit of SetFactory.usualness (docs/BENCHMARKS.md). */
 export const USUAL = 0.25;

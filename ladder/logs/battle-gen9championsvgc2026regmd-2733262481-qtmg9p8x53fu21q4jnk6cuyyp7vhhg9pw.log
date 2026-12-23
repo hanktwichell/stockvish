@@ -1,0 +1,143 @@
+|t:|1798018513
+|gametype|doubles
+|player|p1|Stockvishy|266|1671
+|player|p2|Opponent|266|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798018577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|137/137
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798018607
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Gengar|Sludge Bomb|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798018636
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1b: Incineroar|[spread] p1a
+|-activate|p1b: Incineroar|move: Protect
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798018638
+|switch|p1a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|3
+|
+|t:|1798018668
+|move|p2b: Whimsicott|Moonblast|p1b: Incineroar
+|-damage|p1b: Incineroar|133/202
+|move|p2a: Regidrago|Dragon Energy|p1a: Politoed|[spread] p1a,p1b
+|-damage|p1a: Politoed|45/197
+|-damage|p1b: Incineroar|0 fnt
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|94/197|[from] item: Sitrus Berry
+|faint|p1b: Incineroar
+|-damage|p2a: Regidrago|80/100|[from] item: Life Orb
+|move|p1a: Politoed|Hypnosis|p2a: Regidrago|[miss]
+|-miss|p1a: Politoed|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798018668
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|turn|4
+|
+|t:|1798018693
+|move|p1a: Politoed|Protect|p1a: Politoed
+|-singleturn|p1a: Politoed|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|140/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Regidrago|Dragon Energy|p1a: Politoed|[spread] p1b
+|-activate|p1a: Politoed|move: Protect
+|-damage|p1b: Archaludon|22/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Regidrago|70/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|53/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|34/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798018718
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Archaludon|[spread] p1a
+|-activate|p1b: Archaludon|move: Protect
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|-damage|p2a: Regidrago|61/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|46/197|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798018744
+|switch|p2a: Whimsicott|Whimsicott, L50, F|53/100
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Archaludon
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|win|Opponent

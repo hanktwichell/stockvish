@@ -1,0 +1,207 @@
+|t:|1798021814
+|gametype|doubles
+|player|p1|Stockvishy|266|1803
+|player|p2|Opponent|1|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798021822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|137/137
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798021825
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798021828
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Annihilape|Rage Fist|p1a: Archaludon
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|107/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|134/202
+|move|p1b: Incineroar|Parting Shot|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|t:|1798021830
+|switch|p1b: Gengar|Gengar-Mega, L50, M|137/137|[from] Parting Shot
+|
+|-heal|p1a: Archaludon|119/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|131/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798021832
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|29/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|5/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2a: Annihilape
+|-damage|p2a: Annihilape|64/100
+|-unboost|p1a: Archaludon|spa|2
+|
+|-heal|p2a: Annihilape|70/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|17/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|29/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798021835
+|switch|p1a: Incineroar|Incineroar, L50, M|134/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1b: Gengar|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Rage Fist|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|-heal|p2a: Annihilape|76/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|146/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798021837
+|switch|p1b: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1798021839
+|move|p1b: Swampert|Protect|p1b: Swampert
+|-singleturn|p1b: Swampert|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Incineroar
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|41/202
+|move|p1a: Incineroar|Parting Shot|p2b: Archaludon
+|-unboost|p2b: Archaludon|atk|1
+|-unboost|p2b: Archaludon|spa|1
+|
+|t:|1798021840
+|switch|p1a: Archaludon|Archaludon, L50, M|29/197|[from] Parting Shot
+|
+|-heal|p2a: Annihilape|82/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|41/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|53/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798021842
+|move|p1b: Swampert|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|31/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Annihilape|Rage Fist|p1b: Swampert
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|move|p2b: Archaludon|Flash Cannon|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|34/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Archaludon
+|
+|-heal|p1a: Archaludon|46/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798021842
+|switch|p1b: Incineroar|Incineroar, L50, M|41/202
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Golisopod|atk|1
+|turn|7
+|
+|t:|1798021844
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|95/100
+|move|p2a: Annihilape|Rage Fist|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|cant|p2b: Golisopod|flinch
+|
+|-heal|p1a: Archaludon|58/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798021847
+|move|p2a: Annihilape|Drain Punch|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-heal|p2a: Annihilape|96/100|[from] drain|[of] p1a: Archaludon
+|faint|p1a: Archaludon
+|
+|win|Opponent

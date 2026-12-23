@@ -1,0 +1,147 @@
+|t:|1798019555
+|gametype|doubles
+|player|p1|Stockvishy|266|1648
+|player|p2|Opponent|2|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Gengar, L50, M, shiny|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kommo-o, L50, F, shiny|
+|poke|p2|Rillaboom, L50, F, shiny|
+|poke|p2|Incineroar, L50, F, shiny|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798019563
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F, shiny|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|1
+|
+|t:|1798019566
+|switch|p2b: Rillaboom|Rillaboom, L50, F, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Rillaboom|63/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-heal|p2b: Rillaboom|69/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798019568
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|149/275
+|-damage|p2b: Rillaboom|48/100|[from] Recoil
+|move|p1a: Gardevoir|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|59/100
+|-damage|p2b: Rillaboom|16/100
+|
+|-heal|p2a: Primarina|65/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|166/275|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|22/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798019570
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Primarina|[spread] p2b
+|-immune|p2a: Primarina
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|139/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Hyper Voice|p2a: Primarina
+|-damage|p2a: Primarina|26/100
+|
+|-heal|p2a: Primarina|32/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|156/275|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798019570
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|4
+|
+|t:|1798019572
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Raichu|Fake Out|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Psychic Terrain
+|move|p2a: Primarina|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|66/154
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Primarina|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Primarina
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798019573
+|switch|p2a: Incineroar|Incineroar, L50, F, shiny|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|5
+|
+|t:|1798019575
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|move|p2a: Incineroar|Helping Hand|p2: Raichu|[notarget]
+|-fail|p2a: Incineroar
+|move|p1a: Gardevoir|Hyper Voice|p2a: Incineroar
+|-damage|p2a: Incineroar|48/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|73/100|[from] item: Sitrus Berry
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798019577
+|switch|p1a: Indeedee|Indeedee-F, L50, F|66/154
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|win|Stockvishy

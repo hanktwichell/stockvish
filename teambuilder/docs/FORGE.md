@@ -4,6 +4,8 @@
 
 The Engine's `teameval` is the only rating used. The JS simulator in `src/` is never used for fitness.
 
+**For tournaments, don't choose teams with this.** Tested on 2,531 real matches between people, the simulator's view of which team is strong adds nothing to what those matches say ([PEOPLE.md](PEOPLE.md)). Use the forge for the ladder, and `scripts/match-search.py` for tournaments.
+
 ## Version 3 (Dec 23)
 
 The defaults changed after the simulator was compared with the ladder ([below](#does-the-simulator-predict-the-ladder-dec-22)):

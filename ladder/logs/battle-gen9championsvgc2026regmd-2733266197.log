@@ -1,0 +1,150 @@
+|t:|1798019459
+|gametype|doubles
+|player|p1|Opponent|2|1572
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798019467
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p1a: Raichu
+|turn|1
+|
+|t:|1798019469
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Rillaboom
+|-damage|p1b: Rillaboom|64/100
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-heal|p1b: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798019471
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Rillaboom|Wood Hammer|p2b: Indeedee
+|-damage|p2b: Indeedee|13/154
+|-damage|p1b: Rillaboom|54/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1b: Rillaboom|31/100|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1a: Primarina|[spread] p1a,p1b
+|-damage|p1a: Primarina|58/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Primarina|64/100|[from] Grassy Terrain
+|-heal|p2b: Indeedee|22/154|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798019471
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|3
+|
+|t:|1798019473
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|160/171
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|cant|p2a: Gardevoir|flinch
+|
+|-heal|p1a: Primarina|70/100|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|170/171|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798019476
+|move|p2b: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|60/100
+|cant|p1a: Primarina|flinch
+|move|p2a: Gardevoir|Hyper Voice|p1a: Primarina|[spread] p1a,p1b
+|-damage|p1a: Primarina|32/100
+|-damage|p1b: Raichu|33/100
+|move|p1b: Raichu|Zap Cannon|p2a: Gardevoir
+|-crit|p2a: Gardevoir
+|-damage|p2a: Gardevoir|47/171
+|-status|p2a: Gardevoir|par
+|
+|-heal|p2a: Gardevoir|57/171 par|[from] Grassy Terrain
+|-heal|p1a: Primarina|37/100|[from] Grassy Terrain
+|-heal|p1b: Raichu|39/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798019478
+|switch|p2b: Indeedee|Indeedee-F, L50, F|22/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Gardevoir|Expanding Force|p1a: Primarina|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798019478
+|switch|p1a: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|turn|6
+|
+|t:|1798019481
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1a: Kommo-o|Clangorous Soul|p1a: Kommo-o
+|-boost|p1a: Kommo-o|atk|1
+|-boost|p1a: Kommo-o|def|1
+|-boost|p1a: Kommo-o|spa|1
+|-boost|p1a: Kommo-o|spd|1
+|-boost|p1a: Kommo-o|spe|1
+|-damage|p1a: Kommo-o|67/100
+|move|p2a: Gardevoir|Expanding Force|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Kommo-o
+|faint|p1b: Raichu
+|
+|win|Stockvishy
