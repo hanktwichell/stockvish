@@ -1,0 +1,202 @@
+|t:|1798010580
+|gametype|doubles
+|player|p1|Stockvishy|266|1831
+|player|p2|Opponent|102|1754
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798010587
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798010590
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|121/173
+|-damage|p1b: Rillaboom|82/204
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Froslass|52/100
+|-damage|p2b: Kingambit|51/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|3/100
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|58/100|[from] Grassy Terrain
+|-heal|p1a: Floette|131/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|94/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|9/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798010592
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|79/173
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Moonblast|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|89/173|[from] Grassy Terrain
+|-heal|p2b: Kingambit|14/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798010594
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798010596
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|157/187
+|move|p1b: Incineroar|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1798010597
+|switch|p1b: Floette|Floette-Mega, L50, F|89/173|[from] Parting Shot
+|-ability|p1b: Floette|Fairy Aura
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|168/187|[from] Grassy Terrain
+|-heal|p1b: Floette|99/173|[from] Grassy Terrain
+|-heal|p2b: Kingambit|20/100y|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798010599
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|3/173
+|-status|p1b: Floette|par
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|179/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|26/100|[from] Grassy Terrain
+|-heal|p1b: Floette|13/173 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798010599
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|5
+|
+|t:|1798010601
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|154/187
+|move|p2b: Kingambit|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|cant|p1a: Sneasler|flinch
+|
+|-weather|none
+|-heal|p1a: Sneasler|165/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|32/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798010602
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|6
+|
+|t:|1798010604
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|86/100
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|cant|p2a: Rillaboom|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798010606
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|94/172
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|35/172|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798010609
+|move|p2b: Kingambit|Sucker Punch|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent
