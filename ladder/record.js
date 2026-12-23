@@ -11,6 +11,7 @@
 //   node ladder/record.js GAMES_DIR [--team FILE --team-index N]
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const OUT = __dirname;
 const args = process.argv.slice(2);
@@ -134,6 +135,10 @@ function main() {
   for (const d of ['logs', 'replays', 'games']) fs.mkdirSync(path.join(OUT, d), {recursive: true});
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
   const games = [];
+  // who we met, without names: opponents.json gets a scrambled label per account (salted, the salt stays on the ladder machine) and whether the account has Showdown's bot rank
+  const oppFile = path.join(OUT, 'opponents.json'), labelFile = path.join(dir, '..', 'opp-labels.json');
+  const labels = fs.existsSync(labelFile) ? JSON.parse(fs.readFileSync(labelFile, 'utf8')) : null;
+  const met = fs.existsSync(oppFile) ? JSON.parse(fs.readFileSync(oppFile, 'utf8')).games : {};
   for (const f of files) {
     const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     const us = g.side, them = us === 'p1' ? 'p2' : 'p1';
@@ -162,11 +167,15 @@ function main() {
     // v1.3 and later by the player that played it (its value net, and `tp` for v1.3.2, which has v1.3.1's nets), so a game running at a switch keeps its own version; earlier ones by start time
     rec.version = /vnet_v131\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.3.2' : /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
+    const oppId = String(oppName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (labels && oppId) met[g.room] = [crypto.createHash('sha256').update(labels.salt + oppId).digest('hex').slice(0, 10), labels.ranks[oppId] ?? null];
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
     games.push(rec);
   }
   games.sort((a, b) => a.date.localeCompare(b.date));
+  const rooms = Object.keys(met).sort();
+  if (rooms.length) fs.writeFileSync(oppFile, '{"about": "Each game\'s opponent: a scrambled label for the account, and whether it has Showdown\'s bot rank (true, false, or null when not known). Written by ladder/record.js.",\n"games": {\n' + rooms.map(r => JSON.stringify(r) + ': ' + JSON.stringify(met[r])).join(',\n') + '\n}}\n');
   fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games));
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
   console.log(`recorded ${games.length} games`);
