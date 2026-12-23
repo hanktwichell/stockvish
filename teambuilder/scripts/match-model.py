@@ -6,7 +6,7 @@
 
 See scripts/match_model.py for the model. It knows species and held items (so which Mega), not moves or stat points. The
 ± is from refitting on resampled events."""
-import argparse, glob, json, os, random, re, sys
+import argparse, glob, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import match_model as mm
@@ -20,15 +20,6 @@ ap.add_argument('--test', action='store_true')
 A = ap.parse_args()
 MODEL = ('skill', 'mon', 'held', 'duo', 'versus')
 R = mm.load()
-
-
-def paste(f):
-    t = '\n'.join(l for l in open(f).read().split('\n') if not l.startswith('#'))
-    out = []
-    for b in re.split(r'\n\s*\n', t.strip()):
-        m = re.match(r'(?:.*\(([^()]{3,})\)|([^@(]+?))(?:\s*\([MF]\))?\s*(?:@\s*(.+))?$', b.split('\n')[0].strip())
-        out.append(((m[1] or m[2]).strip(), (m[3] or '').strip()))
-    return out
 
 
 if A.test:
@@ -46,9 +37,9 @@ if A.test:
     sys.exit()
 
 files = [f for t in A.teams for f in (sorted(glob.glob(os.path.join(t, '*.txt'))) if os.path.isdir(t) else [t])]
-teams = {os.path.basename(f)[:-4]: paste(f) for f in files}
+teams = {os.path.basename(f)[:-4]: mm.paste(f) for f in files}
 W = json.load(open(os.path.join(A.field, 'weights.json')))['weights']
-field = {i: paste(os.path.join(A.field, i + '.txt')) for i in W}
+field = {i: mm.paste(os.path.join(A.field, i + '.txt')) for i in W}
 w = np.array(list(W.values())); w = w / w.sum()
 
 

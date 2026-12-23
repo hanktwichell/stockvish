@@ -1,0 +1,55 @@
+# Teams from real matches between people (Dec 23)
+
+The simulators play our teams with programs, and nearly all our ladder opponents are programs too. This is the evidence that involves only people: 17,737 matches between 3,402 players at 140 Limitless Reg M-D events, with both players' full teams (`meta/matches`, collected by `scripts/collect-matches.mjs`).
+
+## The model
+
+`scripts/match_model.py` predicts a match from who plays and what they brought: a skill for each player, a strength for each Pokémon and for the item it holds, a bonus for each pair of teammates, and who beats whom for each pair of opposing Pokémon. Everything is pulled toward zero unless many matches support it. Tested on events it had not seen (`match-model.py --test`):
+
+| Model | Log loss (lower is better) | Right |
+|---|---|---|
+| Coin flip | 0.6931 | 50.0% |
+| Players only | 0.6739 | 56.7% |
+| + Pokémon | 0.6671 | 59.0% |
+| + who beats whom | 0.6639 | 59.3% |
+| + items and teammates | 0.6634 | 59.7% |
+
+So the team adds about half as much as the players do, and most of a match stays unpredictable. A six's own win-loss record adds nothing once its members are known: it is mostly noise.
+
+## Rating a team
+
+`scripts/match-model.py TEAM.txt` gives the expected win rate against the tournament field (`meta/tour-field`) for two players of equal skill. The full table is in [`results/matches/teams.md`](../results/matches/teams.md).
+
+| Our team | People | |
+|---|---|---|
+| Salamence / Kingambit | 61.8 ± 2.8 | |
+| Floette / Kingambit | 57.7 ± 1.6 | |
+| Gardevoir | 53.5 ± 2.5 | |
+| Team S (Snow) | 49.9 ± 2.6 | |
+| Garchomp-Z / Floette | 49.2 ± 2.4 | |
+| Team A | 48.4 ± 2.4 | our best on the ladder |
+| Froslass / Staraptor | 43.2 ± 2.2 | near the top in the simulator |
+
+An average tournament team scores about 44, because the field is made of top-8 lists.
+
+## Building a team
+
+`scripts/match-search.py` starts from the best teams people brought and makes the swaps the model likes best. The question is whether that is more than fitting noise, so `--check` builds with half the events and rates the result with the other half:
+
+| | Rated by unseen events |
+|---|---|
+| Average real team | 43–44 |
+| Best 25 real teams | 52 |
+| After 1 swap | 54–55 |
+| **After 2 swaps** | **56** |
+| After 3 to 5 swaps | 55–56 |
+
+Building with the events up to Dec 12 and rating with the later ones gives 43, 51.5, 53.6 and 54.0. So two swaps help and more do not. The search's own rating is about 5 to 8 points too high. Searching freely, without a real team to start from, only reached 51 to 54.
+
+The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
+
+## What this cannot tell
+
+- Moves and stat points are not in the model. It can't see that an item needs a partner either; the search has a rule for the terrain seeds.
+- Players choose their teams. Skill is taken out as far as each player's other results show it, but a team that good players like still looks a little better than it is.
+- Those events are online and mostly small. The field moves, and the ratings are only for the field in `meta/tour-field`.

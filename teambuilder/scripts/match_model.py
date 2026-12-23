@@ -25,6 +25,16 @@ def load(folder=os.path.join(ROOT, 'meta/matches')):
     return out
 
 
+def paste(f):
+    """[(species, item)] of a team file"""
+    t = '\n'.join(l for l in open(f).read().split('\n') if not l.startswith(('#', '===')))
+    out = []
+    for b in re.split(r'\n\s*\n', t.strip()):
+        m = re.match(r'(?:.*\(([^()]{3,})\)|([^@(]+?))(?:\s*\([MF]\))?\s*(?:@\s*(.+))?$', b.split('\n')[0].strip())
+        out.append(((m[1] or m[2]).strip(), (m[3] or '').strip()))
+    return out
+
+
 class Model:
     def __init__(self, blocks=BLOCKS, ridge=None):
         self.blocks, self.ridge, self.ix, self.lam = blocks, {**RIDGE, **(ridge or {})}, {}, []
