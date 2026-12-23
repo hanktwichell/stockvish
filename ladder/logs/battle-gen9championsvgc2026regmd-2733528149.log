@@ -1,0 +1,133 @@
+|t:|1798062234
+|gametype|doubles
+|player|p1|Opponent|169|1753
+|player|p2|Stockvishy|266|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798062242
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1798062256
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|17/100
+|move|p1b: Sneasler|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|47/197
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798062276
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|49/100
+|-damage|p2b: Basculegion|17/197|[from] Recoil
+|move|p2a: Froslass|Shadow Ball|p1a: Charizard
+|-damage|p1a: Charizard|12/100
+|-unboost|p1a: Charizard|spd|1
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798062279
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798062282
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|38/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Incineroar|5/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Incineroar|11/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798062285
+|move|p2a: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Incineroar|Darkest Lariat|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|174/207
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Incineroar|17/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|186/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798062289
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1798062293
+|switch|p1a: Sneasler|Sneasler, L50, M|17/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|win|Opponent
