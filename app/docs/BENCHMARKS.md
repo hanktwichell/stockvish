@@ -331,6 +331,8 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 | Reg M-D | 220 | 68 | 36 | 7.1 million | 54 min |
 | Reg M-C | 220 | 33 | 23 | 6.6 million | 68 min |
 
+Of the 68, 46 still apply after the lists of 23 December; the others were for sets that are no longer the usual ones.
+
 Reg M-C has usage stats with real stat points, so its usual spreads are what people run, and its largest gain is 1.6 points. Reg M-D's are borrowed or made up, and its largest is 4.2.
 
 The largest in Reg M-D (win rate in the games the Pokémon is brought to):
@@ -359,6 +361,8 @@ The largest in Reg M-D (win rate in the games the Pokémon is brought to):
 | All teams: by team (used) | **85.7%** | **77.2%** | **53.8%** | **75.2%** |
 | New sixes: before | 73.2% | 58.7% | 28.6% | 53.2% |
 | New sixes: by team (used) | **78.0%** | **65.5%** | **35.7%** | **62.8%** |
+
+With the lists of 23 December added (4,798 lists and the same ladder teams, 12,570 different), whole sets are right 54.7% of the time, moves 85.9% and items 77.4%.
 
 It stays ahead once something was seen: with two moves and the item known, the whole set is right 77% of the time, 66% before (first 320 teams).
 
@@ -459,6 +463,15 @@ The model's likeliest lead is right 14% of the time, so the last game says more 
 - So the gain is after a game they won, which is also when you need it. After one they lost, it changes nothing: the better prediction doesn't turn into wins there.
 - Quick games overstate an edge (see above), so expect a bit less than half of this in real battles.
 - The weights were fitted on these battles too, though they're only a handful of numbers and the predictions above were checked on players left out.
+
+**Should you change your own pick?** The same battles don't say. How often a player won the next game:
+
+| | Kept the same lead | Changed the lead |
+|---|---|---|
+| After winning the last one | 47% ±11 (86 games) | 50% ±10 (102) |
+| After losing it | 56% ±16 (36) | 51% ±8 (152) |
+
+So the preview shows your last pick's win chance beside the others and gives no rule about it.
 
 ## Team Finder: does it find strong teams?
 

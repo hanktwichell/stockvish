@@ -2,8 +2,10 @@
 
 **Names (the owner, Dec 22, 2026).** Stockvish is the engine, and each model that plays has a name of its own. This
 folder's is **Stockvish Dragonite v1.x**: the search with its settings, value network and human model, frozen under
-one number. The numbers are the same as before: Stockvish Dragonite v1.3 is on the ladder, v1.3.1 is the candidate,
-and "v1.0" to "v1.3" below are Dragonite's. The new engine rebuild, another session's, is **Stockvish Tyranitar
+one number. The numbers v1.0 to v1.3 are as they were; the owner renumbered the later ones on
+Dec 23: **v1.4** was called 1.3.1 (d26eae8d), **v1.5** 1.3.2 (059d7bc3, on the ladder now) and **v1.6** 1.3.3 (the candidate).
+Their data files were renamed with them (`vnet_v14.json`, `human_policy_v14.json`, which v1.5 uses too; `vnet_v16.json`,
+`human_policy_v16.json`); commits and game records from before Dec 23 have the old names (`..._v131.json`, `..._v133.json`). The new engine rebuild, another session's, is **Stockvish Tyranitar
 vX.Y**. (In the team lists, Dragonite and Tyranitar are the Pokémon.)
 
 Agent 1's part (`src/`, `tools/`). The interfaces are in `docs/ARCHITECTURE.md`; agent 2's harness in
@@ -844,7 +846,7 @@ See the log at the end of this file.
     38.8% (5,572 choices; no worse on the review set, 1.6712 against 1.6735). It doesn't play better: on our 2,491
     positions in those games, judged against the real reply with playouts to the end, 0.5051 against 0.5069,
     -0.0018 [-0.0068, +0.0032]. A better guess at what people do no longer moves the engine's choice: the choices
-    it changes are near-ties. Not shipped; no v1.3.1. (Recipe: `lad5/build.sh` and `fit.sh` in the session cache;
+    it changes are near-ties. Not shipped; no v1.4. (Recipe: `lad5/build.sh` and `fit.sh` in the session cache;
     the Taoka and Garchomp-Z lists from `teams/added/` need their `#` lines stripped for `fill_closed.js`.)
   - Play styles can't be told apart offline (Dec 21, the new `st=` option): the five styles' picks on 2,000 of our
     ladder positions, each judged against the real reply with 20 playouts to the end (300 ms a move): greedy 0.4988,
@@ -853,7 +855,7 @@ See the log at the end of this file.
     against greedy's 102-98), comes out last here. The ladder's own gap is about one standard deviation of a
     200-game record (±7 wins). So no style is shown better than another, on either test, and there is nothing to tune
     a stronger aggressive against: the offline test is blind to what styles change (they pick among near-ties of the
-    search's own values), and the ladder needs far more games per style to separate them. No v1.3.x. Styles stay a
+    search's own values), and the ladder needs far more games per style to separate them. No new version. Styles stay a
     per-team choice from the ladder's settled ratings (`STYLES.md`).
   - The Indeedee-F hole is a matchup, not a misplay (Dec 21, 3,188 ladder games). Against opponents who brought
     Indeedee-F, our engine versions won 20 games fewer than their ratings predicted in 168 (z about -3, after our
@@ -870,7 +872,7 @@ See the log at the end of this file.
     the human model playing their side instead, Floette wins 0.85: that player plays like the engine, not like the
     average ladder player the human prior describes. The fix is in the teams (and the bring-four at preview), not
     in the search.
-- Dec 21, the review against real results (v1.3's ladder games, `review ms=600 threads=2 --json`, both sides of
+- Dec 21 (see Dec 22: the turns `review` leaves out make the "won" columns too high), the review against real results (v1.3's ladder games, `review ms=600 threads=2 --json`, both sides of
   every turn). Two samples: the 547 games against opponents rated 1,650 or more (3,817 turns; we won 42.7%), and 436
   against opponents under 1,450 (2,983 turns; we won 68.8%). The engine's win chance at each turn (the review's value
   of the position for our side) against the game's result:
@@ -904,7 +906,7 @@ See the log at the end of this file.
     So a called loss is real, at about 56% of its size [43%, 70%] (attacks 76%, Protects 53%, switches 44%, with
     overlapping intervals). The engine's own turns: 69% [42%, 91%], though its 7-15 point ones don't show (-1.0
     [-5.3, +3.0], 630 turns). The review's 3 / 7 / 15 thresholds stand.
-- Dec 21, **three things the engine's positions left out** (CODE, changes decisions: v1.3.1's, not v1.3's; found by
+- Dec 21, **three things the engine's positions left out** (CODE, changes decisions: v1.4's, not v1.3's; found by
   `paircheck`, new: it values the two choices really played and compares that with the next turn's position). After a
   Protect the next position was 5.1 points better for the protecting side than the simulated turn said, relative to
   an attack, for us and for them alike (1,994 games), with HP and the Protect counter matching. The cause:
@@ -954,33 +956,33 @@ See the log at the end of this file.
     So it stays off. A better guess at single pairings didn't make better picks across teams: one reason may be that
     the looks take 60% of the time from the playouts, on a loaded machine. Untested: more preview time, and the look
     only against a repeat opponent whose lead we know.
-- Dec 22, **the models refit on the corrected records** (last move, Choice lock, Unburden; `vnet_v131.json`,
-  `human_policy_v131.json`; the v1.3 recipes, the human model with 80% of 3,883 ladder games).
+- Dec 22, **the models refit on the corrected records** (last move, Choice lock, Unburden; `vnet_v14.json`,
+  `human_policy_v14.json`; the v1.3 recipes, the human model with 80% of 3,883 ladder games).
   - Human model, on opponents' choices in 401 held-out v1.3 ladder games: log loss 1.5306 against v1.3's 1.5916, a
     slot's move 41.7% against 37.6%, both slots' 22.0% against 17.8%. On held-out Reg M-D Bo3 games: 1.6326 against
     1.6699, 38.3% against 36.4%. The largest step the human model has made; earlier refits moved the log loss by
     0.02. Two things changed at once: `repeat_move` now has data, and there are 3,100 ladder games in the fit instead
     of 1,132. Better prediction hasn't always played better, so the match below decides.
   - Value net: 0.4459 against 0.4482 on the corrected Reg M-D test (2,564 positions): the same, within noise.
-- Dec 22, **v1.3.1's candidate against v1.3** (the record fixes, the desktop project's two patches and both refit
+- Dec 22, **v1.4's candidate against v1.3** (the record fixes, the desktop project's two patches and both refit
   models; the ladder player, closed sheets, 600 ms a move, our 11 ladder teams, Showdown's sim): 313-287, 52.2%
   [48.2, 56.1], +15 Elo [-13, +43], no fallbacks, errors or timeouts. Not proven stronger. The opponent is our own
   engine, so this can't show what a better model of people is worth: next, Team S (whose Encore v1.3 can't click)
   with either engine, and both versions' choices against real opponents' replies on 401 held-out ladder games.
-  - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.3.1 177-123
+  - Team S with either engine against v1.3 playing the pool (300 games each, the same teams and seeds): v1.4 177-123
     (59.0%), v1.3 163-137 (54.3%); paired, +4.7 points [-2.4, +11.7]. Its Ninetales used Encore 71 times in 644
-    moves, against 4 in 551. Both tests lean v1.3.1's way (z 1.1 and 1.3); together they still aren't proof.
+    moves, against 4 in 551. Both tests lean v1.4's way (z 1.1 and 1.3); together they still aren't proof.
   - Both versions' models on our 1,923 positions in 401 held-out v1.3 ladder games, judged against the opponents'
     real replies (`offeval`, 300 ms, `--judge play:quick --k 16`; both on the fixed code and records, so this is the
     refits alone): v1.3's 0.4825; the new human model with v1.3's value net 0.4804 (-0.0021 [-0.0061, +0.0019]); both
     new models 0.4838 (+0.0014 [-0.0041, +0.0068]). Flat: predicting people four points better doesn't choose better
-    moves. What v1.3.1 gains, if anything, is the fixes'.
-  - **v1.3.1 as proposed**: this code with `eng:2000:cts:pv=2400:w=data/candidates/vnet_v131.json:`
-    `h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5`. The engine and harness both
+    moves. What v1.4 gains, if anything, is the fixes'.
+  - **v1.4 as proposed**: this code with `eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:`
+    `h=data/candidates/human_policy_v14.json:ad:mem=FILE:pick=max:style=X:te=5`. The engine and harness both
     changed: freeze them together. Preview's turn-1 look is in the code and off. The matches above were played by
     e229b653's code; since then only that switch and the id line. 20 games of the final build with the ladder's player
     (1 s a move, a fresh memory file): no fallbacks, errors or timeouts. It fixes real bugs, leans ahead in both
-    matches and isn't proven stronger. The owner's decision (Dec 22): "yes, start v1.3.1 after The Martyrs". Frozen
+    matches and isn't proven stronger. The owner's decision (Dec 22): "yes, start v1.4 after The Martyrs". Frozen
     at d26eae8d, it replaces v1.3 from the qualifier after that team's runs.
   - What the harness sends and `position.rs` ignores, over v1.3's 14,354 logged positions: only Slow Start (two
     Pokémon). That kind of bug is used up in these records.
@@ -1035,7 +1037,7 @@ See the log at the end of this file.
     earlier game counts D for each game since, and S times as much if we had the team we have now; the memory now keeps
     each entry's last 60 games for it (older files work, their games counting as old ones). Through the preview
     search's own mix, on the leads of 1,994 v1.3 games (by the six alone, each from the games before it): every game
-    equal, as v1.3 and v1.3.1 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
+    equal, as v1.3 and v1.4 have it, log loss 1.756 and 46.4% right; `0.9/1` 1.679 and 55.5%; `0.9/4` **1.433 and
     59.3%** (-0.323 ±0.028); 0.8 to 0.98 with 4 are all within 0.04 of it. **It doesn't by itself pick better
     fours**: on another 500 fresh previews, same judge, against v1.3's preview exactly (flat memory, 2.4 s, 0.5105):
 
@@ -1061,29 +1063,69 @@ See the log at the end of this file.
     partly luck: it is also the best of seven settings on one sample. Take +4 to +5 as the size of the change, not +7.
     The look with the flat memory gained only +0.9 [-2.0, +3.9] over v1.3's preview, and every other look test used the
     recent-games history, so the look goes with `mw=0.9/4`. That rests on this one lucky sample, so it is queued again
-    on fresh previews: v1.3.1's preview against the 8 s look with each memory.
-  - The look in full games, against v1.3.1 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
+    on fresh previews: v1.4's preview against the 8 s look with each memory.
+  - The look in full games, against v1.4 (600 in Showdown's sim, 600 ms a move, closed sheets, no opponent memory):
     305-295, 50.8% [46.8, 54.8]. So no harm, and no gain where the opponent is the engine itself with no history: the
-    gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.3.1's (which side got
+    gain above is against people's real picks. 38 decisions there ran past 5.6 s, 33 of them v1.4's (which side got
     them isn't explained), nearly all while a compile and another test ran beside it; without the 31 games they were in
     it is 289-280. A turn-1 decision needs 1 to 1.5 s of processor time whatever its limit (every pair is sampled at
     least once), so on a crowded machine a 600 ms limit means little; the ladder's 2 s covers it.
-- Dec 22, **v1.3.2 against v1.3.1: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
+- Dec 22, **where the win chance is off: v1.4's 1,401 ladder games of the qualifier so far** (`review --values`, new: each
+  side's win chance before every turn; 300 ms, both teams known; 10,133 turns, 1,395 games; intervals by game).
+  - **`review` alone gives the wrong answer here.** It needs the log to show what we chose, so it leaves out turns where a
+    Pokémon of ours fainted or was stopped before it moved: 2,910 of 10,185, and we won 40% of those games against 59% of
+    the rest. On the reviewed turns alone the engine looks right (-1.4 points ±1.9). The table of Dec 21 below (547 games
+    against 1,650+) has the same fault; its gap against strong players is, if anything, too small.
+  - On every turn: predicted 0.581, won 0.532, **4.9 points too high (±1.8)**: 5 to 6.5 on turns 1 to 6, 2 to 3 from turn 8.
+    So long games aren't a weakness of their own. In the middle (0.5 to 0.8) it's 7 to 11 too high.
+  - By opponent: under 1,500 none or the other way, 1,600 and up 7 to 9 points. The value and the human model stand for an
+    average player.
+  - **By Pokémon, only what shows up twice counts**: the same on 3,839 other ladder games (v1.0 to v1.3, turns 1 and 3, 200 ms;
+    8 points too high overall). Opponents who bring **Indeedee-F: 17 points too high there (±5) and 17 here (±8)**, over at
+    least five different teams, with or without Whimsicott, in the lead or behind; about 7% of games. The rain team of
+    Pelipper, Golisopod, Archaludon, Basculegion and Charizard or Gardevoir: 15 and 16. Golisopod, our Froslass and
+    our Regieleki stood out in one set only. Next: what the evaluation misses with Indeedee (Psychic Terrain, Follow Me,
+    Psychic Seed with Unburden Sneasler).
+- Dec 22, **which two a regular has in the back, from the leads they show** (`bk`, `opp_memory.js` `backs`, `backs` in the
+  state; off by default, not in v1.5). Until now memory gave each Pokémon's overall rate of being brought, and the
+  engine drew the unseen two one after the other from those, so even a pair known at 70% was drawn about 38% of the time.
+  Now whole pairs are weighed by the earlier games: fully with the same leads, 0.15 with one of them, 0.05 with neither,
+  0.93 for each game since, eight times as much with our team of now; and the engine draws whole pairs.
+  - On 7,502 ladder games, 6,725 with both back Pokémon seen, first tuned on the earlier half, on the 3,363 later ones: the
+    true pair got a chance of 0.30 before and 0.51 now, the likeliest pair was right 46% and 64% of the time, log loss 1.417
+    to 0.997 (gain [0.394, 0.447]). Met 1-9 times: 1.462 to 1.272; new sixes: no change. (Published names are hidden, so
+    this goes by the six alone; the ladder's memory also knows the name.) The final weights are slightly better still.
+  - Is it worth anything in play? `offeval` has a new setting for it, `cl=NAME`: the engine searches what the player knew
+    at the time (closed sheets, the memory of the games before) and is judged against the true four and the real reply.
+    2,500 positions of turns 1 to 3 (v1.2 and v1.3 games of Dec 21, 300 ms, `play:quick`, 12 samples):
+
+    | The engine knows | Value | Against today's guesses (95%) |
+    |---|---|---|
+    | today's guesses | 0.4861 | |
+    | `bk` | 0.4880 | +0.0019 [-0.0030, +0.0069] |
+    | the true back two, sets still guessed | 0.4908 | +0.0047 [-0.0006, +0.0100] |
+    | everything | 0.4960 | +0.0099 [+0.0032, +0.0166] |
+
+    **Everything hidden costs about 1 point of win chance a turn, the back two about half of it**, and `bk` recovers some
+    of that half: too little to measure on its own. It waits for the next version as a change that is likelier right
+    than wrong, not as a reason for one. Better guesses at hidden information have little left to give; what the
+    opponent will *do* (openings +2.5 points on turn 1) and preview (+5.8) are worth several times more.
+- Dec 22, **v1.5 against v1.4: 219-181 over 400 games, 54.75% [49.9, 59.6], about +33 Elo [-1, +67].** Both exactly
   as they run on the ladder (closed sheets, 2 s a move, `greedy`, each learning the other in its own memory), our own 11
-  teams, sides and teams swapped in pairs, our teams taken out of v1.3.2's team file. Two independent halves: 112-88 and
+  teams, sides and teams swapped in pairs, our teams taken out of v1.5's team file. Two independent halves: 112-88 and
   107-93. No fallback, rejection, timeout or crash in 7,499 decisions. The number of games was set at 400 before the
   start. The interval just touches even, so this alone doesn't prove it; each part was also measured better on real
   ladder replies. What the match can't show: the opponent here is another engine with 11 teams, not the ladder.
-  - **Spec**: `eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=FILE:pick=max:style=X:te=5:op:hb:tp`,
-    models as in v1.3.1. The memory must be rebuilt with the current `opp_memory.js` (`op` and `hb` read what it adds).
+  - **Spec**: `eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=FILE:pick=max:style=X:te=5:op:hb:tp`,
+    models as in v1.4. The memory must be rebuilt with the current `opp_memory.js` (`op` and `hb` read what it adds).
     Preview takes 8 s instead of 2.4; every other decision 2 s as before. **The owner said yes (Dec 22), the 8 s preview
-    included: it starts on the best six combos after v1.3.1's 1,600-game qualifier.** Code: 059d7bc3.
+    included: it starts on the best six combos after v1.4's 1,600-game qualifier.** Code: 059d7bc3.
   - The memory rebuild, tried on all 7,502 ladder games: 2 min 18 s, 3.4 MB, 4,414 of the 4,459 recent games kept have
     their turn 1 and 2. It needs the ladder client's own files (opponent, side, result, log in one); the published
     `ladder/games/*.json` have no log in them and give "0 games".
-- Dec 22, **the preview for v1.3.2 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
+- Dec 22, **the preview for v1.5 is settled: `pv=8000:t1=0.6/0.8:mw=0.9/4`.** A last run on 571 fresh previews, scored
   as before (what the opponent really brought, then played out):
-  - 8 s with the turn-1 look and the weighted memory against v1.3.1's preview: +4.8 points [+1.5, +8.0]; with the 500
+  - 8 s with the turn-1 look and the weighted memory against v1.4's preview: +4.8 points [+1.5, +8.0]; with the 500
     previews of the run before, **+5.8 [+3.5, +8.2]**.
   - Weighted against flat memory, both with the look: -0.3 [-3.0, +2.4] here, +6.0 [+3.1, +9.0] before, +2.7
     [+0.7, +4.7] together. The first run overstated it; it stays in, as the likelier of the two.
@@ -1097,13 +1139,13 @@ See the log at the end of this file.
   - On our ladder games of Dec 21-22, each opposing six once (418), what they went on to show was given these chances
     at turn 1: item 0.60 before, 0.70 now (log loss 0.959 to 0.685); moves 0.75 to 0.81 (0.480 to 0.406). Sixes in the
     file (30% of them) gain most (item 0.61 to 0.78), new ones less (0.59 to 0.66). At turns 3 and 5 the gain is as big.
-  - Does it win more? v1.3.1 against itself with `tp`, 600 closed-sheet games with real ladder teams, 70% of them taken
+  - Does it win more? v1.4 against itself with `tp`, 600 closed-sheet games with real ladder teams, 70% of them taken
     out of the file, 1 s a move: **317-283, 52.8% [48.8, 56.8]**. Not proof by itself, but it fits the App's own 53.1%
-    of 414 [49.3, 57.2], and the rule set beforehand was to keep it if it won or did no harm. It goes into v1.3.2.
+    of 414 [49.3, 57.2], and the rule set beforehand was to keep it if it won or did no harm. It goes into v1.5.
 - Dec 22, **a move sealed by Imprison is asked of the engine again** (`hiddenRejection`, `harness/lib/choices.js`). On our
   right-hand Pokémon Showdown only shows the seal by rejecting the choice, as with a hidden trap; the player took that
   for a fault and let the fallback choose. It also made the harness's fault test fail about once in 50 runs. It never
-  came up in 6,746 ladder games (four hidden traps did), so no result is affected. In v1.3.2.
+  came up in 6,746 ladder games (four hidden traps did), so no result is affected. In v1.5.
 - Dec 22, **the turn-1 memory stays out of the preview (`op`, not `op=2`).** Over all 2,968 first turns, does preview's
   turn-1 look at the leads really played know what they were worth against the real replies (judged by playouts)?
   Correlation without the openings 0.523, with them 0.513 (difference -0.010 [-0.022, +0.003]); against a six met five
@@ -1175,3 +1217,161 @@ See the log at the end of this file.
   against the full matrix at 300 ms a move came out 493-507 (49.3% [46.2, 52.4]), so the time it saves buys no
   strength there. It stays on for the turn-1 look, where it is what makes the look affordable. The harness takes the
   look as `t1=W[/SHARE]` with a longer `pv=`.
+- Dec 22, **both models were reading the position wrong** (`search/matchup.rs`, `vnet::Enc::V2`, `human::Dmg::V2`; the
+  v1.5 models keep the old reading and evaluate exactly as before). Found by following the engine's blind spots
+  (Indeedee-F, rain) into what the networks are told:
+  - **The value network's Speed and damage inputs left out items, abilities, weather, terrain and screens.** 83% of
+    v1.4's 1,401 ladder games had a Pokémon whose Speed it could get wrong: Unburden in 67%, Choice Scarf in 35%,
+    Sand Rush in 11%. `matchup::estimate` now has all of these, moves of varying power, several hits, and a Mega
+    Evolution still to come (it happens before anyone moves). Against the simulator's own calculation over 16,495
+    attacks (`tests/matchup.rs`), the mean error falls from 6.3 points of the target's HP to 1.1, attacks off by more
+    than 15 points from 15% to 1%, and Speed is right every time. An encoding costs 8.7 us against 5.4.
+  - **The human model** missed the same kind of thing (Pixilate and kin, Weather Ball, several hits, absorbing
+    abilities) and, worse, was told almost nothing of the position: not who moves first, who is about to faint, the
+    field, or who it aims at. It now has 28 more inputs and embeddings of the target, ally, foes and own item.
+
+  Log loss of the human model on choices from games it wasn't fitted on (lower is better), and how often its first guess
+  is right:
+
+  | | v1.4 / v1.5 | new |
+  |---|---|---|
+  | ladder opponents, 804 games to v1.3 (8,503 choices) | 1.554, 41.2% | **1.342, 49.8%** |
+  | v1.4's ladder opponents, 294 games (3,183) | 1.567, 41.0% | **1.376, 48.5%** |
+  | other people's Reg M-D games (8,104) | 1.635, 38.2% | **1.442, 45.9%** |
+  | the same, both Pokémon's choices right | 19.1% | **25.5%** |
+
+  Step by step on the first row: right damage 1.534, the threat to a Pokémon switching in 1.531, v1.4's games as
+  data 1.523, the position's inputs 1.418, a network of 128 for 64 1.404, embeddings 1.361, a network of 256 1.342.
+  - **Self-play as people play.** `vgen` with the new human model on both sides (`human human`) makes 200 games a second
+    against 15 for `quick`. A network trained on 40,000 such games, and on no human result at all, predicts who wins
+    human games as well as v1.4's (log loss 0.447 against 0.447 on 2,564 held-out positions, 0.458 against 0.454 on
+    v1.4's ladder games). With the human records beside them: **0.432 and 0.448**.
+  - Embeddings of species, items, abilities and moves in the value network (`train_vnet.py --ids 1`) did worse on
+    human records alone: too few results to learn from. The data files carry the IDs (`XROW`) for a larger try.
+
+  - **Move choices judged against real replies: no clear difference.** 2,400 turns of 1,098 held-out ladder games, 300 ms
+    a move, scored by quick play to the end (`offeval`, which keeps the old models as its judge). Against today's
+    models: the new human model +0.0002 a turn [-0.0056, +0.0060], the new value net -0.0039 [-0.0100, +0.0022], both
+    +0.0021 [-0.0046, +0.0088]. An interval that wide is about ±5 points over a nine-turn game, so this test can't
+    settle a gain of the size we expect; matches of whole games can, for the same time. Both models read Protect a
+    little better (attacks into one: 21.1% to 19.0% with the new human model).
+  - **How far the value net's data goes** (log loss on 2,564 held-out positions of others' games / 10,122 of v1.4's
+    ladder games; v1.4's net 0.447 / 0.454). Two seeds of one recipe differ by up to 0.006, so one run proves little:
+
+    | trained on | log loss |
+    |---|---|
+    | 40,000 self-play games and the human records | 0.432 / 0.448 |
+    | 100,000 and the human records, three seeds | 0.434 / 0.442, 0.432 / 0.443, 0.438 / 0.448 |
+    | 220,000 and the human records | 0.444 / 0.448 |
+    | the same, twice the network (64 and 128) | 0.443 / 0.453 |
+    | the same, with ID embeddings | 0.435 / 0.451 |
+    | 220,000 self-play games alone | 0.450 / 0.457 |
+    | that one, then two epochs on the human records | **0.434 / 0.443** |
+
+    More games or a bigger network don't help past this. Mixed in, self-play drowns the human records once there is much
+    more of it; learned first, with the human records after, it doesn't. The last row is the candidate.
+- Dec 22, **how v1.6 will be judged.** The Teams agent found that a team's win rate in games between two engines says
+  nearly nothing about its ladder rating (r = -0.09 over 14 teams; single matchups carry some signal, 0.43 ± 0.13).
+  So the tests that count are the ones with people's play in them: real replies, real previews (`previeweval`), and
+  matches against the human model's player (`human`); an engine-against-engine match only shows nothing got worse.
+  The integrator also asked for proof that v1.5's models play the same on the new code: whole games with a fixed
+  number of simulated turns (no clock), every winner, length and final HP compared. **Done: 156 of 156 games the same.**
+- Dec 23, **which simulations predict real wins** (the most useful measuring tool so far). Each of 1,889 finished
+  v1.4 and v1.5 ladder games was simulated from the fours both players really brought, by several kinds of player,
+  and the simulated win rate held against who really won. "Pick" compares our four with our average four in the same
+  matchup, so it says what a better preview by that judge's measure is worth. Noise in the simulations is corrected
+  for (two independent halves, each the other's instrument); intervals are 95%.
+
+  | who plays the simulated games | one point of a better pick is worth, in real points |
+  |---|---|
+  | people against people (the human model on both sides), to the end or 6 turns and the evaluation | **0.76 [0.56, 0.98]** |
+  | the engine (`quick`) against people | 0.72 [0.42, 1.10] |
+  | most damage now, both sides (`greedy`), 3 turns | 0.08 [-0.01, 0.19] |
+
+  `preview_search`'s matrix, the part v1.5's turn-1 look corrects, is made of the last kind.
+  - **Moves.** The same for 7,355 of our turns (their real reply, then human-like play to the end, `offeval real any
+    --judge play:human`): a point of a better move is worth **0.88 [0.79, 0.99]** real points, a point of the position
+    0.98 [0.95, 1.01]. So `--judge play:human` is the judge to use, with a human model the settings don't use
+    themselves: a setting judged by its own model is flattered (the race's gain read +4.9 by its own, +3.5 to +4.5 by
+    others).
+  - **The race** (`rc=6:ms=8000`) against v1.5's preview, 172 ladder previews, five judges: +4.5 ±1.4 (v1.3's human
+    model, used by neither), +3.8 ±1.5, +3.5 ±1.7, and with the engine against people +2.7 ±2.4 and +3.6 ±3.2.
+    Shared between two human models (`rh=`): +1.7 to +4.5. With 2 s instead of 8: about a point less.
+  - The fours really played scored 2 to 3 points below the same version's preview run on the opponent's true sets: what
+    closed sheets cost at preview. The race can now play over 16 guesses at their sets (`previeweval cl=16`).
+- Dec 23, **v1.5 against v1.4**: the Versus project's 2,250 games, 1,184-1,066 (52.6% ± 1.9), about +18 Elo. On the
+  ladder, adjusted for opponents' ratings and sixes, they are level so far (0 [-40, +41] after 705 games). A rating gap
+  between opponents is worth about a third of what Elo assumes on our games, so performance ratings of versions that met
+  different opponents don't compare. The next version should alternate with v1.5 game by game.
+- Dec 23, **the new networks on unseen turns.** 2,066 of our turns from ladder games neither network was trained on, the
+  opponent's real reply, `--judge play:human` with v1.3's human model, 0.6 s a move, against v1.5's networks: the new
+  human model +0.6 ±0.4 points a move, with the new value network too **+1.0 ±0.5**. (On games they may have been trained
+  on they look better, so only unseen ones count.)
+- Dec 23, **the move race** (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, off by default): the last share of a move's time replays
+  the search's best six against the same replies and dice, a few turns played like people and then the evaluation. On top
+  of the new networks +0.1 to +0.3 ±0.55 at 0.6 s: not shown yet; being tested at 2 s. Its say grows with its games
+  (`RACE_DOUBT`): with closed sheets the search's first pass (every pair twice, about 27,000 turns) can leave it few.
+- Dec 23, **our ladder field is bots.** The integrator's count: of our last 1,300 games, 1,245 (96%) were against 24 accounts
+  with Showdown's bot rank and 55 against 19 ordinary ones (62% and 67% won), as Showdown pairs a registered bot with
+  other bots and players who opted in. (The logs in the repo hide names, so this session couldn't check it.) So a ladder
+  result, a judge calibrated on it and a "human" model trained on it speak about that field. From here on every change
+  is measured twice: on our unseen ladder turns, and on people's games (`rev_pos.jsonl`: 370 held-out Reg M-D Bo3
+  replays, both players' turns, the other player's real reply). The goal, Champion rank, is against people.
+  - The integrator then labelled every account (anonymous) and whether it has the bot rank: bots are 80% of v1.3's games,
+    90% of v1.4's, 96% of v1.5's, and **five bots make up 71% of v1.5's games against bots**. With the opponent itself
+    accounted for (`tools/ladder_diff.py`), the versions order as before; the tool prints the current numbers, and
+    `bots` or `others` as its last argument splits them.
+- Dec 23, **the parts of v1.6 on games between people**: 3,734 turns of 369 held-out Reg M-D Bo3 games (`rev_pos.jsonl`,
+  both players, the other's real reply), 1 s a move, `te=5`, `play:human` with v1.3's human model as judge. Points of
+  win chance a move over v1.5's networks and search:
+
+  | | gain |
+  |---|---|
+  | new human model (`human_policy_v16.json`) | +0.85 ±0.32 |
+  | and new value network (`vnet_v16.json`) | +0.79 ±0.36 |
+  | and the move race (`mr=4/0.5/1`) | **+1.39 ±0.37** |
+
+  The race adds +0.59 ±0.28. The value network adds nothing against people here (-0.06 ±0.27); on our ladder turns it
+  added +0.40 ±0.44 on top of the human model.
+- Dec 23, **closed sheets**, the same test on our unseen ladder turns with only what the engine knew then (2 s a move, 846
+  turns so far): new networks +0.7 ±0.7, with the race +1.2 ±0.7, over v1.5. Seeing the real sets would be worth another
+  +0.9 ±0.7. Eight guesses at their sets instead of four +0.2 ±0.5, two -0.2 ±0.6, the back two from their leads (`bk`)
+  -0.2 ±0.4: nothing shown.
+- Dec 23, **how good the guesses at hidden sets are**, counting only items and moves really shown later in the game
+  (1,000 ladder games, the chance our turn-1 guesses gave them; the opponent's six met before 0 / 1-4 / 5-19 / 20+ times):
+  items 0.76 / 0.90 / 0.98 / **0.99**, moves 0.87 / 0.93 / 0.97 / **0.99**. Against regulars there is nothing left to gain
+  from sets; against someone new there is. (The records' unseen sets are filled in, and measured against those the
+  guesses look worse than they are, as does the "cost of closed sheets" above, which searches and judges with them.)
+- Dec 23, **learning from our own results** (`own`, v1.6; the integrator's finding). On the ladder the same few opponents
+  come back again and again (60% of v1.5's games are the 11th or later with the same two teams), and until now nothing
+  remembered how our own plans did against them. Over 6,576 games in 803 repeated pairings a lead pair's true chance differs
+  from its pairing's by about 12 points (one standard deviation) and so does a four's, well beyond luck (+23 log units
+  for the leads alone). `preview::OwnResults` is a regression over the last 60 results with the same two teams (standard
+  deviations: pairing 0.115, leads 0.122, four 0.122, one game 0.458; a game's say about a plan fades by 0.97 a game), and
+  each plan's part is added to its value while the preview still compares plans. A plan never tried gets a little extra
+  (`hope`, 0.3 standard deviations of what is unknown): worth 1 to 2 points in a simulation. Walking forward through the ladder
+  games, a point of forecast was worth 1.23±0.32 real ones (v1.5 alone 1.12±0.64); plans within a point of its favourite
+  scored 5.7 points over the pairing's forecast (917 games), those 5 or more below 2.5 under (1,801). Its favourite was on
+  average 5 points above the plan played, so **up to about +5 points of win rate against regulars**; less in play, as
+  the evaluation has its say too. Results alone say more than results less the preview's value, so older memory files serve as
+  they are. Next: plans carry over a little to opponents with similar teams (+4 log units), which would help against new ones.
+- Dec 23, **are we too hopeful against Indeedee and Dondozo?** The integrator found our turn-1 value about 11 points too
+  high in those games. Mostly it is who plays them: with the same opponents compared with and without it (v1.3 to v1.5),
+  Indeedee's gap falls from -11 to -6.8±5.4 and Dondozo's from -7 to -2.9±3.9. Games played out from those positions by the
+  human model run as high as the network does, so the network isn't the cause; v1.6's reads them 4 to 5 points lower.
+  Nothing to fix in the simulator from this; `own` learns the rest opponent by opponent.
+- Dec 23, **and on turn 1** (`own` too; `human::OwnOpenings`). Where both sides lead as they did in earlier games of the same
+  pairing (35% of v1.5's games had that three times or more before), what we chose on turn 1 is worth more or less than
+  the search thinks by about 17 points (one standard deviation, +14 to +16 log units over the leads alone). Walking forward
+  through 2,283 games, a point of forecast was worth 2.2±0.8 real ones (v1.5 alone 1.9±1.1, though it already predicts
+  their turn 1 from memory): choices within a point of the best one tried scored 2.8 points over forecast, those 5 or more below
+  3.0 under. The best tried was about 2 points above the one played, so about +2 to +4 points in those games. Each
+  choice's part is added to its row of the matrix game and carried through the move race; a choice never tried gets nothing.
+  The memory keeps what we chose, not only what the log shows: one knocked out before it moved never appears there,
+  and those are the choices to learn from. Older memory files have no turn 1s of ours until rebuilt from the games
+  (`node harness/opp_memory.js build`), which takes them from the logs.
+- Dec 23, **v1.6's preview with closed sheets**: 200 ladder previews of games no candidate network was trained on, each version's
+  preview choosing from what it knew then, five judges on the true sets. Over v1.5's preview: the race (`rc=6`, new
+  networks) +2.7±1.5 points on one guess at their sets, +2.5±1.5 on 16, **+2.8±1.5 on 16 with every other game played by
+  v1.4's human model (`rh=`)**, +3.7±1.5 if it knew their sets. All five judges put each of them ahead. v1.6 takes `rc=6` with `rh=`:
+  the differences among them are noise, and two models can't be fooled by the same mistake.

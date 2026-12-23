@@ -122,10 +122,10 @@ fn main() {
                     FORCE_HEURISTIC.with(|f| f.set(false));
                 }
                 {
-                    let mut x = vec![0f32; vgc::search::vnet::ROW + 2];
+                    let mut x = vec![0f32; vgc::search::vnet::XROW + 2];
                     x[0] = tot / k as f32;
                     x[1] = pos.turn as f32;
-                    vgc::search::vnet::encode(&pos, &mut x[2..]);
+                    vgc::search::vnet::encode_full(&pos, vgc::search::vnet::Enc::V2, &mut x[2..]);
                     let bytes: Vec<u8> = x.iter().flat_map(|v| v.to_le_bytes()).collect();
                     wb.lock().unwrap().write_all(&bytes).unwrap();
                 }

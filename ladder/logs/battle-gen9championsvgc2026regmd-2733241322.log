@@ -1,0 +1,130 @@
+|t:|1798013164
+|gametype|doubles
+|player|p1|Opponent|1|1224
+|player|p2|Stockvish Bot|266|1329
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798013172
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798013175
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|148/224
+|-damage|p2b: Sneasler|52/155
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|64/100
+|-damage|p2b: Sneasler|37/155|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Farigiraf|162/224|[from] Grassy Terrain
+|-heal|p2b: Sneasler|46/155|[from] Grassy Terrain
+|-heal|p1b: Basculegion|70/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798013177
+|move|p2a: Farigiraf|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|60/100
+|move|p2b: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Basculegion|36/100
+|faint|p1a: Froslass
+|-damage|p2b: Sneasler|31/155|[from] item: Life Orb
+|move|p1b: Basculegion|Wave Crash|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Basculegion|9/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|40/155|[from] Grassy Terrain
+|-heal|p1b: Basculegion|15/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798013179
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798013182
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|168/210
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|181/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798013182
+|switch|p1a: Basculegion|Basculegion, L50, M|15/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798013184
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|195/207
+|cant|p2b: Kingambit|flinch
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|150/210
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2a: Basculegion|163/210|[from] Grassy Terrain
+|-heal|p1a: Basculegion|21/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798013187
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvish Bot

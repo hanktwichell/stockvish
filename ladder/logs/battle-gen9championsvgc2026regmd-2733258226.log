@@ -1,0 +1,168 @@
+|t:|1798017453
+|gametype|doubles
+|player|p1|Opponent|169|1661
+|player|p2|Stockvishy|266|1683
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798017461
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|1
+|
+|t:|1798017463
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|move|p2a: Froslass|Blizzard|p1a: Dragapult|[spread] p1b
+|-miss|p2a: Froslass|p1a: Dragapult
+|-damage|p1b: Sneasler|47/100
+|move|p1b: Sneasler|Gunk Shot|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|100/147
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798017465
+|move|p2b: Regieleki|Thunderbolt|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragapult|Phantom Force|p2a: Froslass|[from] lockedmove
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798017467
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798017470
+|move|p2b: Regieleki|Thunderbolt|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|64/100
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|move|p2a: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|43/100
+|-damage|p2a: Garchomp|167/185|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Regieleki
+|-supereffective|p2b: Regieleki|1
+|-enditem|p2b: Regieleki|Focus Sash
+|-damage|p2b: Regieleki|1/157
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regieleki|10/157|[from] Grassy Terrain
+|-heal|p2a: Garchomp|178/185|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|49/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798017472
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|move|p1b: Rillaboom|Grassy Glide|p2a: Garchomp
+|-damage|p2a: Garchomp|109/185
+|-damage|p1b: Rillaboom|37/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1a: Dragapult|Phantom Force|p2b: Heatran|[from] lockedmove
+|-damage|p2b: Heatran|77/198
+|move|p2a: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Garchomp|91/185|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dragapult|70/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|102/185|[from] Grassy Terrain
+|-heal|p2b: Heatran|89/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017472
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798017474
+|move|p1b: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|move|p2b: Heatran|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|59/100
+|
+|-weather|none
+|-heal|p1b: Basculegion|65/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|101/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017475
+|switch|p2a: Regieleki|Regieleki, L50|10/157
+|turn|6
+|
+|t:|1798017477
+|move|p2a: Regieleki|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Dragapult|Phantom Force|p2b: Heatran|[from] lockedmove
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p2a: Regieleki|19/157|[from] Grassy Terrain
+|-heal|p1a: Dragapult|76/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798017479
+|move|p2a: Regieleki|Thunderbolt|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|42/100
+|-status|p1a: Dragapult|par
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|
+|-heal|p2a: Regieleki|28/157|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798017481
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Dragapult|Phantom Force|p2a: Regieleki|[from] lockedmove
+|-activate|p2a: Regieleki|move: Phantom Force|[broken]
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|win|Opponent

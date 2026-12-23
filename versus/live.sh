@@ -1,5 +1,5 @@
 #!/bin/bash
-# live.sh RESULTS PAGE NAME (e.g. results/tyranitar2 tyranitar2 "Dragonite v1.3.2 against Tyranitar"), run in versus/.
+# live.sh RESULTS PAGE NAME (e.g. results/tyranitar2 tyranitar2 "Dragonite v1.5 against Tyranitar"), run in versus/.
 # Every five minutes: the running match's new games into PAGE, committed and pushed to this branch, where the live page
 # reads them; every hour also a copy of the games and the memories, to carry on from if this machine goes. Stops when the
 # match is complete.

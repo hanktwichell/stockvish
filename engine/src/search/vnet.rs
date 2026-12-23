@@ -5,13 +5,25 @@
 //! `vgen`'s self-play positions.
 
 use super::features::{side_pair, N as LIN_N};
+use super::matchup::Matchup;
 use crate::dex::*;
 use crate::ids::ids;
 use crate::state::*;
 use serde_json::Value;
 
 /// Features of one Pokémon.
-pub const MF: usize = 64;
+pub const MF: usize = 72;
+/// The first encoding's: its networks' weights for the rest are zeros.
+pub const MF_V1: usize = 64;
+
+/// How a position is written down. V1's Speeds and damage leave out items, abilities, weather, terrain and screens
+/// (`rough_hit`, `eff_speed`); V2 takes them from `matchup::estimate` and adds eight features. A network says which
+/// one it was trained on (`"enc": 2`; without it, V1).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Enc {
+    V1,
+    V2,
+}
 /// Features of one side beyond its Pokémon: its conditions and the linear evaluation's 28 features.
 pub const SG: usize = 6 + LIN_N;
 /// Features of the field (the same for both sides): the weather and terrain, Trick Room's turns, the turn, and
@@ -21,6 +33,12 @@ pub const FG: usize = 12;
 pub const FG_OLD: usize = 10;
 /// One position, as stored by `vgen`: side 0's Pokémon (4 x MF), side 1's, side 0's SG, side 1's SG, FG.
 pub const ROW: usize = 8 * MF + 2 * SG + FG;
+/// Who each Pokémon is, beside the features (since Dec 22): species, item, ability and four moves, by dex number plus
+/// one (0: none), for side 0's four and side 1's. Data files hold them after the ROW features.
+pub const MON_IDS: usize = 7;
+pub const IDS: usize = 8 * MON_IDS;
+/// A position in a data file.
+pub const XROW: usize = ROW + IDS;
 
 fn stage_mult(b: i8) -> f32 {
     if b >= 0 {
@@ -32,7 +50,7 @@ fn stage_mult(b: i8) -> f32 {
 
 /// Rough damage fraction (of the target's current HP, capped at 1) of `a`'s best attack on `t`: level 50 formula,
 /// mid roll, STAB, type chart (no abilities), boosts, burn, spread moves at 0.75.
-fn rough_hit(a: &Mon, t: &Mon) -> f32 {
+pub fn rough_hit(a: &Mon, t: &Mon) -> f32 {
     let d = dex();
     let k = ids();
     let thp = t.hp.max(1) as f32;
@@ -89,8 +107,9 @@ fn eff_speed(b: &Battle, s: usize, m: &Mon) -> f32 {
     }
 }
 
-/// `hit[s][i][j]`: `rough_hit` of side s's Pokémon i on the other side's j.
-fn mon_features(b: &Battle, s: usize, i: usize, hit: &[[[f32; 4]; 4]; 2], out: &mut [f32]) {
+/// One Pokémon's features, from the estimates `mu`.
+fn mon_features(b: &Battle, s: usize, i: usize, mu: &Matchup, enc: Enc, out: &mut [f32]) {
+    let hit = &mu.hit;
     let k = ids();
     let d = dex();
     let side = &b.sides[s];
@@ -118,7 +137,7 @@ fn mon_features(b: &Battle, s: usize, i: usize, hit: &[[[f32; 4]; 4]; 2], out: &
     for (j, st) in [ATK, DEF, SPA, SPD, SPE].iter().enumerate() {
         out[13 + j] = m.stats[*st] as f32 / 200.0;
     }
-    let my_speed = eff_speed(b, s, m);
+    let my_speed = mu.speed[s][i];
     out[18] = my_speed / 200.0;
     let on = b.sides[o].n as usize;
     let mut foe_alive = 0f32;
@@ -135,7 +154,7 @@ fn mon_features(b: &Battle, s: usize, i: usize, hit: &[[[f32; 4]; 4]; 2], out: &
             continue;
         }
         foe_alive += 1.0;
-        if f.active && my_speed > eff_speed(b, o, f) {
+        if f.active && my_speed > mu.speed[o][j] {
             faster += 1.0;
         }
         let x = hit[s][i][j];
@@ -189,6 +208,76 @@ fn mon_features(b: &Battle, s: usize, i: usize, hit: &[[[f32; 4]; 4]; 2], out: &
             out[46 + t] = 1.0;
         }
     }
+    if enc == Enc::V1 {
+        return;
+    }
+    // V2: who falls first against the foes on the field, and what the end of the turn brings
+    let (mut first, mut loses, mut taken, mut taken_first, mut weakest, mut prio) = (0f32, 0f32, 0f32, 0f32, 1f32, 0f32);
+    let mut foes = 0;
+    for j in 0..on.min(4) {
+        let f = &b.sides[o].mons[j];
+        if !f.alive() || !f.active {
+            continue;
+        }
+        foes += 1;
+        let (x, y) = (hit[s][i][j], hit[o][j][i]);
+        let (px, py) = (mu.prio[s][i][j], mu.prio[o][j][i]);
+        let faster = my_speed > mu.speed[o][j];
+        let slower = my_speed < mu.speed[o][j];
+        if px >= 1.0 || (x >= 1.0 && faster) {
+            first += 1.0;
+        }
+        if py >= 1.0 || (y >= 1.0 && slower) {
+            loses += 1.0;
+        }
+        taken += y;
+        taken_first += if slower { y } else { py };
+        weakest = weakest.min(x);
+        prio = prio.max(px);
+    }
+    out[64] = first / 2.0;
+    out[65] = loses / 2.0;
+    out[66] = taken / 2.0;
+    out[67] = if foes > 1 { weakest } else { 0.0 };
+    out[68] = prio;
+    out[69] = residual(b, s, m) * 4.0;
+    out[70] = (m.vol.yawn > 0 || m.vol.perish > 0 || m.vol.recharge || m.vol.disable_turns > 0 || m.vol.leech_seed.is_some()) as u8 as f32;
+    out[71] = (taken_first >= 1.0) as u8 as f32;
+}
+
+/// The end of the turn's HP change, as a share of the maximum.
+fn residual(b: &Battle, s: usize, m: &Mon) -> f32 {
+    let k = ids();
+    let _ = s;
+    let ab = if m.vol.ability_suppressed { NO_ABILITY } else { m.ability };
+    let mut r = 0f32;
+    if m.item == k.i_leftovers || (m.item == k.i_blacksludge && m.has_type(Type::Poison)) {
+        r += 1.0 / 16.0;
+    }
+    if b.field.terrain == Terrain::Grassy && !m.has_type(Type::Flying) && ab != k.a_levitate && ab != k.a_eelevate {
+        r += 1.0 / 16.0;
+    }
+    if ab == k.a_magicguard {
+        return r;
+    }
+    match m.status {
+        Status::Brn => r -= 1.0 / 16.0,
+        Status::Psn | Status::Tox if ab == k.a_poisonheal => r += 1.0 / 8.0,
+        Status::Psn => r -= 1.0 / 8.0,
+        Status::Tox => r -= (m.status_turns as f32 + 1.0).min(15.0) / 16.0,
+        _ => {}
+    }
+    if b.field.weather == Weather::Sand
+        && !(m.has_type(Type::Rock) || m.has_type(Type::Ground) || m.has_type(Type::Steel))
+        && ![k.a_sandrush, k.a_sandforce, k.a_sandveil, k.a_overcoat].contains(&ab)
+        && m.item != k.i_safetygoggles
+    {
+        r -= 1.0 / 16.0;
+    }
+    if m.vol.leech_seed.is_some() || m.vol.salt_cure {
+        r -= 1.0 / 8.0;
+    }
+    r.max(-0.5)
 }
 
 fn side_global(b: &Battle, s: usize, lin: &[f32; LIN_N], out: &mut [f32]) {
@@ -202,31 +291,70 @@ fn side_global(b: &Battle, s: usize, lin: &[f32; LIN_N], out: &mut [f32]) {
     out[6..6 + LIN_N].copy_from_slice(lin);
 }
 
-/// The position as the network reads it (`ROW` floats, see `ROW`).
-pub fn encode(b: &Battle, out: &mut [f32]) {
-    out[..ROW].fill(0.0);
-    let mut hit = [[[0f32; 4]; 4]; 2];
+/// V1's estimates.
+fn rough(b: &Battle) -> Matchup {
+    let mut mu = Matchup::default();
     for s in 0..2 {
         for i in 0..(b.sides[s].n as usize).min(4) {
             let m = &b.sides[s].mons[i];
             if !m.alive() {
                 continue;
             }
+            mu.speed[s][i] = eff_speed(b, s, m);
             for j in 0..(b.sides[1 - s].n as usize).min(4) {
                 let f = &b.sides[1 - s].mons[j];
                 if f.alive() {
-                    hit[s][i][j] = rough_hit(m, f);
+                    mu.hit[s][i][j] = rough_hit(m, f);
                 }
             }
         }
     }
+    mu
+}
+
+/// The linear evaluation's features of the active matchup (faster pairs, pressure, KO threats, fast KO threats),
+/// from V2's estimates.
+fn matchup_features(b: &Battle, mu: &Matchup, s: usize, lin: &mut [f32; LIN_N]) {
+    let o = 1 - s;
+    lin[14..18].fill(0.0);
+    for i in 0..(b.sides[s].n as usize).min(4) {
+        let m = &b.sides[s].mons[i];
+        if !m.alive() || !m.active {
+            continue;
+        }
+        for j in 0..(b.sides[o].n as usize).min(4) {
+            let f = &b.sides[o].mons[j];
+            if !f.alive() || !f.active {
+                continue;
+            }
+            let faster = mu.speed[s][i] > mu.speed[o][j];
+            let x = mu.hit[s][i][j];
+            lin[14] += faster as u8 as f32;
+            lin[15] += x;
+            lin[16] += (x >= 1.0) as u8 as f32;
+            lin[17] += ((x >= 1.0 && faster) || mu.prio[s][i][j] >= 1.0) as u8 as f32;
+        }
+    }
+}
+
+/// The position as a network of that encoding reads it (`ROW` floats, see `ROW`).
+pub fn encode(b: &Battle, enc: Enc, out: &mut [f32]) {
+    out[..ROW].fill(0.0);
+    let mu = match enc {
+        Enc::V1 => rough(b),
+        Enc::V2 => super::matchup::estimate(b),
+    };
     for s in 0..2 {
         for i in 0..(b.sides[s].n as usize).min(4) {
             let at = (s * 4 + i) * MF;
-            mon_features(b, s, i, &hit, &mut out[at..at + MF]);
+            mon_features(b, s, i, &mu, enc, &mut out[at..at + MF]);
         }
     }
-    let (la, lc) = side_pair(b);
+    let (mut la, mut lc) = side_pair(b);
+    if enc == Enc::V2 {
+        matchup_features(b, &mu, 0, &mut la);
+        matchup_features(b, &mu, 1, &mut lc);
+    }
     side_global(b, 0, &la, &mut out[8 * MF..8 * MF + SG]);
     side_global(b, 1, &lc, &mut out[8 * MF + SG..8 * MF + 2 * SG]);
     let f = &mut out[8 * MF + 2 * SG..ROW];
@@ -254,12 +382,83 @@ pub fn encode(b: &Battle, out: &mut [f32]) {
     }
 }
 
+/// The Pokémon's IDs (`IDS`), for networks with embeddings.
+pub fn encode_ids(b: &Battle, out: &mut [u16; IDS]) {
+    out.fill(0);
+    for s in 0..2 {
+        for i in 0..(b.sides[s].n as usize).min(4) {
+            let m = &b.sides[s].mons[i];
+            if !m.alive() {
+                continue;
+            }
+            let o = &mut out[(s * 4 + i) * MON_IDS..(s * 4 + i + 1) * MON_IDS];
+            o[0] = m.species + 1;
+            o[1] = if m.item == NO_ITEM { 0 } else { m.item + 1 };
+            o[2] = if m.ability == NO_ABILITY { 0 } else { m.ability + 1 };
+            for k in 0..(m.nmoves as usize).min(4) {
+                o[3 + k] = m.moves[k] + 1;
+            }
+        }
+    }
+}
+
+/// A position for a data file: the features, then the IDs (`XROW` floats).
+pub fn encode_full(b: &Battle, enc: Enc, out: &mut [f32]) {
+    encode(b, enc, out);
+    let mut ids = [0u16; IDS];
+    encode_ids(b, &mut ids);
+    for (o, x) in out[ROW..XROW].iter_mut().zip(ids) {
+        *o = x as f32;
+    }
+}
+
+/// Rows as bytes for a data file: f32s, or f16s where the file's name ends in `.f16` (half the space; every feature is
+/// small and every ID is below 2,048, so nothing that matters is lost).
+pub fn row_bytes(x: &[f32], half: bool) -> Vec<u8> {
+    if !half {
+        return x.iter().flat_map(|v| v.to_le_bytes()).collect();
+    }
+    x.iter().flat_map(|&v| to_f16(v).to_le_bytes()).collect()
+}
+
+fn to_f16(v: f32) -> u16 {
+    if v.is_nan() {
+        return 0x7E00;
+    }
+    let b = v.to_bits();
+    let sign = ((b >> 16) & 0x8000) as u16;
+    let a = v.abs();
+    if a < 6.2e-5 {
+        return sign | (a * 16_777_216.0).round() as u16; // subnormal steps of 2^-24
+    }
+    let r = (b & 0x7FFF_FFFF) + 0x1000; // round the 13 bits dropped, half up
+    let e = (r >> 23) as i32 - 112;
+    if e >= 31 {
+        return sign | 0x7BFF;
+    }
+    sign | ((e as u16) << 10) | ((r >> 13) & 0x3FF) as u16
+}
+
+#[test]
+fn f16_round_trip() {
+    let back = |h: u16| {
+        let (s, e, m) = (if h & 0x8000 != 0 { -1f32 } else { 1.0 }, (h >> 10 & 31) as i32, (h & 1023) as f32);
+        s * if e == 0 { m * 2f32.powi(-24) } else { (1.0 + m / 1024.0) * 2f32.powi(e - 15) }
+    };
+    for v in [0.0f32, 1.0, -1.0, 0.5, 0.1, -3.3, 1387.0, 2047.0, 0.0625, 1e-5, 0.9999] {
+        assert!((back(to_f16(v)) - v).abs() <= v.abs() * 0.0006 + 1e-7, "{v} {}", back(to_f16(v)));
+    }
+}
+
 /// Hidden sizes (the trainer's defaults; other sizes are refused).
 pub const H1: usize = 32;
 pub const H2: usize = 64;
 
 /// The network's weights (`train_vnet.py`'s JSON).
 pub struct VNet {
+    enc: Enc,
+    /// Embeddings by species, item, ability and move (`encode_ids`), added to a Pokémon's encoding.
+    ids: Option<[Vec<[f32; H1]>; 4]>,
     w1c: Vec<[f32; H1]>,
     b1c: [f32; H1],
     w2c: Vec<[f32; H2]>,
@@ -290,7 +489,35 @@ impl VNet {
             }
             Some(out)
         };
+        let ids = match v.get("ids") {
+            None => None,
+            Some(t) => {
+                let table = |k: &str| -> Option<Vec<[f32; H1]>> {
+                    t.get(k)?
+                        .as_array()?
+                        .iter()
+                        .map(|row| {
+                            let r = row.as_array()?;
+                            let mut o = [0f32; H1];
+                            if r.is_empty() {
+                                return Some(o); // never seen in training
+                            }
+                            if r.len() != H1 {
+                                return None;
+                            }
+                            for (o, x) in o.iter_mut().zip(r) {
+                                *o = x.as_f64()? as f32;
+                            }
+                            Some(o)
+                        })
+                        .collect()
+                };
+                Some([table("species")?, table("items")?, table("abilities")?, table("moves")?])
+            }
+        };
         let n = VNet {
+            ids,
+            enc: if v.get("enc").and_then(|x| x.as_u64()) == Some(2) { Enc::V2 } else { Enc::V1 },
             w1c: vec![],
             b1c: [0.0; H1],
             w2c: vec![],
@@ -307,6 +534,22 @@ impl VNet {
             v: f("v")?,
         };
         let mut n = n;
+        // V1's networks: nothing for the features added since
+        let old_row = 8 * MF_V1 + 2 * SG;
+        if n.w1.len() == MF_V1 * n.h1 && (n.mean.len() == old_row + FG || n.mean.len() == old_row + FG_OLD) && n.std.len() == n.mean.len() {
+            n.w1.extend(std::iter::repeat(0.0).take((MF - MF_V1) * n.h1));
+            let widen = |v: &[f32], pad: f32| -> Vec<f32> {
+                let mut w = vec![];
+                for c in v[..8 * MF_V1].chunks(MF_V1) {
+                    w.extend_from_slice(c);
+                    w.extend(std::iter::repeat(pad).take(MF - MF_V1));
+                }
+                w.extend_from_slice(&v[8 * MF_V1..]);
+                w
+            };
+            n.mean = widen(&n.mean, 0.0);
+            n.std = widen(&n.std, 1.0);
+        }
         let new = FG - FG_OLD;
         if n.mean.len() == ROW - new && n.std.len() == ROW - new && n.w2.len() == (4 * n.h1 + 2 * SG + FG_OLD) * n.h2 {
             n.mean.extend(std::iter::repeat(0.0).take(new));
@@ -369,7 +612,7 @@ impl VNet {
     }
 
     /// Per side: [sum of the encoded Pokémon, sum of the encoded active ones], 2 H1 each.
-    fn sides(&self, x: &[f32]) -> [[f32; 2 * H1]; 2] {
+    fn sides(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> [[f32; 2 * H1]; 2] {
         let mut out = [[0f32; 2 * H1]; 2];
         for s in 0..2 {
             for i in 0..4 {
@@ -378,6 +621,15 @@ impl VNet {
                     continue; // fainted or absent: encodes as nothing
                 }
                 let mut hid = self.b1c;
+                if let (Some(t), Some(ids)) = (&self.ids, ids) {
+                    for (n, &id) in ids[(s * 4 + i) * MON_IDS..(s * 4 + i + 1) * MON_IDS].iter().enumerate() {
+                        if let Some(row) = t[n.min(3)].get(id as usize).filter(|_| id > 0) {
+                            for k in 0..H1 {
+                                hid[k] += row[k];
+                            }
+                        }
+                    }
+                }
                 for j in 0..MF {
                     let z = x[at + j];
                     if z == 0.0 {
@@ -422,8 +674,8 @@ impl VNet {
     }
 
     /// Win probability for side 0 of an encoded position.
-    pub fn value_encoded(&self, x: &[f32]) -> f32 {
-        let [a, c] = self.sides(x);
+    pub fn value_encoded(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+        let [a, c] = self.sides(x, ids);
         let ga = &x[8 * MF..8 * MF + SG];
         let gc = &x[8 * MF + SG..8 * MF + 2 * SG];
         let f = &x[8 * MF + 2 * SG..ROW];
@@ -433,7 +685,12 @@ impl VNet {
 
     pub fn value(&self, b: &Battle) -> f32 {
         let mut x = [0f32; ROW];
-        encode(b, &mut x);
-        self.value_encoded(&x)
+        encode(b, self.enc, &mut x);
+        if self.ids.is_none() {
+            return self.value_encoded(&x, None);
+        }
+        let mut ids = [0u16; IDS];
+        encode_ids(b, &mut ids);
+        self.value_encoded(&x, Some(&ids))
     }
 }

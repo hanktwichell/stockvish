@@ -1,0 +1,179 @@
+|t:|1798019149
+|gametype|doubles
+|player|p1|Opponent|101|1591
+|player|p2|Stockvishy|266|1609
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Talonflame, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798019175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Talonflame|Talonflame, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-ability|p1a: Gardevoir|Cursed Body|Trace|[from] ability: Trace|[of] p2a: Froslass
+|turn|1
+|
+|t:|1798019187
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gardevoir|Hyper Voice|p2b: Regieleki|[spread] p2a,p2b
+|-damage|p2a: Froslass|44/147
+|-enditem|p2b: Regieleki|Focus Sash
+|-damage|p2b: Regieleki|1/157
+|move|p2b: Regieleki|Electroweb|p1a: Gardevoir|[spread] p1b
+|-miss|p2b: Regieleki|p1a: Gardevoir
+|-supereffective|p1b: Talonflame|1
+|-damage|p1b: Talonflame|25/100
+|-unboost|p1b: Talonflame|spe|1
+|move|p2a: Froslass|Shadow Ball|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|18/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798019200
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2a: Froslass|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798019202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798019213
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|move|p2b: Rillaboom|Grassy Glide|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p1b: Garchomp|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Primarina|125/187
+|-damage|p2b: Rillaboom|155/207
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|-heal|p2a: Primarina|136/187|[from] Grassy Terrain
+|-heal|p2a: Primarina|147/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798019224
+|switch|p1a: Talonflame|Talonflame, L50, F|25/100
+|turn|4
+|
+|t:|1798019235
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Talonflame|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Talonflame|0 fnt|[from] Recoil
+|faint|p1a: Talonflame
+|move|p2a: Primarina|Moonblast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Garchomp|100/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|158/187|[from] Grassy Terrain
+|-heal|p2a: Primarina|169/187|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798019235
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Froslass|Froslass-Mega, L50, F|44/147
+|turn|5
+|
+|t:|1798019242
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Froslass|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Garchomp|2
+|-crit|p1b: Garchomp
+|-damage|p1a: Basculegion|75/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Basculegion|Last Respects|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-weather|none
+|-heal|p2b: Froslass|53/147|[from] Grassy Terrain
+|-heal|p1a: Basculegion|82/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|180/187|[from] Grassy Terrain
+|-heal|p2a: Primarina|187/187|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798019246
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Primarina|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|22/100
+|
+|-heal|p2b: Froslass|62/147|[from] Grassy Terrain
+|-heal|p1a: Basculegion|28/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798019249
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Froslass|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Primarina|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p2b: Froslass|71/147|[from] Grassy Terrain
+|-heal|p1a: Basculegion|34/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798019251
+|move|p1a: Basculegion|Aqua Jet|p2b: Froslass
+|-damage|p2b: Froslass|1/147
+|move|p2b: Froslass|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

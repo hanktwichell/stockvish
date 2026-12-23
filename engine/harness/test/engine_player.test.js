@@ -84,6 +84,12 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(o.openings, 1);
   assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
+  assert.strictEqual(fromSpec('eng:500:cts:pv=8000:rc=3').options.env.VGC_PREVIEW_RACE, '3');
+  assert.strictEqual(fromSpec('eng:500:cts:rc=3/human/0.5').options.env.VGC_PREVIEW_RACE, '3/human/0.5');
+  assert.strictEqual(fromSpec('eng:500:cts:mr=4/0.5/0.6').options.env.VGC_MOVE_RACE, '4/0.5/0.6');
+  assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rc=6:rh=data/x.json').options.env.VGC_RACE_HUMAN2));
+  assert.throws(() => fromSpec('eng:500:mr=x'), /unknown option/);
+  assert.throws(() => fromSpec('eng:500:rc=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);
 });
 

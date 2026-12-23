@@ -1,0 +1,206 @@
+|t:|1798012622
+|gametype|doubles
+|player|p1|Stockvishy|266|1745
+|player|p2|Opponent|265|1599
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798012632
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798012666
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|73/100|[from] Recoil
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragonite|158/168|[from] Sandstorm
+|-damage|p2b: Staraptor|67/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798012668
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798012686
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|move|p1a: Dragonite|Heat Wave|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-resisted|p2b: Milotic|1
+|-crit|p2b: Milotic
+|-damage|p2a: Tyranitar|91/100
+|-damage|p2b: Milotic|86/100
+|move|p1b: Basculegion|Liquidation|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragonite|148/168|[from] Sandstorm
+|-damage|p1b: Basculegion|197/210|[from] Sandstorm
+|-damage|p2b: Milotic|80/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798012686
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Milotic|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|3
+|
+|t:|1798012700
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p2b: Milotic|Icy Wind|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Kingambit|197/207
+|-damage|p1b: Basculegion|187/210
+|-unboost|p1a: Kingambit|spe|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|174/210|[from] Sandstorm
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798012716
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|67/100
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|1/100
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|133/207
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|161/210|[from] Sandstorm
+|-damage|p2b: Milotic|88/100|[from] Sandstorm
+|-damage|p1a: Kingambit|121/207 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798012718
+|switch|p2a: Sinistcha|Sinistcha, L50|94/100
+|-heal|p2b: Milotic|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|5
+|
+|t:|1798012728
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|64/207 brn
+|move|p1b: Basculegion|Last Respects|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|none
+|-damage|p1a: Kingambit|52/207 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798012739
+|move|p1a: Kingambit|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|65/100
+|move|p2b: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|125/210
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Kingambit|28/207 brn
+|-heal|p2a: Sinistcha|100/100|[from] drain|[of] p1a: Kingambit
+|-damage|p1b: Basculegion|11/210
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-damage|p1a: Kingambit|16/207 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798012745
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|148/168
+|move|p1a: Kingambit|Sucker Punch|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|29/100
+|-damage|p1a: Kingambit|0 fnt|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p1a: Kingambit
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Dragonite
+|-resisted|p1b: Dragonite|2
+|-damage|p1b: Dragonite|136/168
+|-heal|p2a: Sinistcha|32/100|[from] drain|[of] p1b: Dragonite
+|
+|upkeep
+|
+|t:|1798012745
+|switch|p1a: Basculegion|Basculegion, L50, M|11/210
+|turn|8
+|
+|t:|1798012749
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798012754
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sinistcha|Protect||[still]
+|-fail|p2a: Sinistcha
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sinistcha
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|
+|win|Stockvishy

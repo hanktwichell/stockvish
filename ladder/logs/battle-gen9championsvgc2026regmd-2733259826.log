@@ -1,0 +1,341 @@
+|t:|1798017860
+|gametype|doubles
+|player|p1|Opponent|102|1588
+|player|p2|Stockvishy|266|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798017868
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798017871
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|20/137
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|28/100
+|-status|p1b: Kingambit|par
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Raichu|28/137|[from] Grassy Terrain
+|-heal|p1b: Kingambit|34/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798017873
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1a: Salamence
+|-immune|p1a: Salamence
+|
+|-heal|p1b: Kingambit|40/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798017876
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|28/137
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Raichu|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Kingambit|Iron Head|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p1b: Kingambit|45/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017878
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798017880
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Annihilape|67/187
+|-damage|p2b: Kingambit|165/207
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|113/187|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Kingambit|145/207|[from] item: Life Orb
+|
+|-heal|p2a: Annihilape|124/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|157/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017880
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798017882
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Annihilape|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Annihilape|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2a: Annihilape|135/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|169/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798017884
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Rillaboom|76/204
+|faint|p2a: Annihilape
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[miss]
+|-miss|p1b: Heatran|p2b: Rillaboom
+|
+|-heal|p2b: Rillaboom|88/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017885
+|switch|p2a: Kingambit|Kingambit, L50, M|169/207
+|turn|7
+|
+|t:|1798017888
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|92/100
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|131/207
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p1b: Heatran|flinch
+|move|p2a: Kingambit|Brick Break|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Kingambit|111/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|123/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017888
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798017891
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Flip Turn|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|135/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798017893
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|115/207|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|58/207
+|
+|-heal|p2a: Kingambit|70/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798017896
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|82/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798017898
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|30/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|18/100
+|-damage|p2a: Kingambit|10/207|[from] item: Life Orb
+|
+|upkeep
+|turn|12
+|
+|t:|1798017901
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|13
+|
+|t:|1798017903
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1798017905
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|15
+|
+|t:|1798017908
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|16
+|
+|t:|1798017911
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|17
+|
+|t:|1798017913
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|18
+|
+|t:|1798017915
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|19
+|
+|t:|1798017917
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|20
+|
+|t:|1798017919
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|21
+|
+|t:|1798017922
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|
+|upkeep
+|turn|22
+|
+|t:|1798017925
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|
+|upkeep
+|turn|23
+|
+|t:|1798017927
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

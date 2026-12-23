@@ -1,0 +1,165 @@
+|t:|1798014077
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1496
+|player|p2|Opponent|169|1609
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Baxcalibur, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798014103
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|turn|1
+|
+|t:|1798014114
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|131/155
+|cant|p1b: Sneasler|flinch
+|move|p2b: Volcarona|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|174/210
+|-damage|p1b: Sneasler|61/155
+|move|p1a: Basculegion|Liquidation|p2b: Volcarona
+|-supereffective|p2b: Volcarona|1
+|-damage|p2b: Volcarona|0 fnt
+|-status|p1a: Basculegion|brn|[from] ability: Flame Body|[of] p2b: Volcarona
+|faint|p2b: Volcarona
+|
+|-damage|p1a: Basculegion|161/210 brn|[from] brn
+|upkeep
+|
+|t:|1798014115
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798014125
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798014128
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798014138
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|35/100
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|47/207
+|move|p1b: Dragonite|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Rillaboom|36/100
+|faint|p2a: Raichu
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798014139
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Dragonite|atk|1
+|turn|4
+|
+|t:|1798014149
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-heal|p2b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798014160
+|move|p1b: Dragonite|Heat Wave|p2a: Incineroar|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Incineroar
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Incineroar|Darkest Lariat|p1b: Dragonite
+|-damage|p1b: Dragonite|144/168
+|
+|upkeep
+|turn|6
+|
+|t:|1798014170
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Incineroar|Darkest Lariat|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798014181
+|move|p1b: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|63/100
+|move|p2a: Incineroar|Darkest Lariat|p1b: Dragonite
+|-damage|p1b: Dragonite|95/168
+|
+|upkeep
+|turn|8
+|
+|t:|1798014191
+|move|p1b: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|25/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|50/100g|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Darkest Lariat|p1b: Dragonite
+|-damage|p1b: Dragonite|46/168
+|
+|upkeep
+|turn|9
+|
+|t:|1798014202
+|move|p1b: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|8/100
+|move|p2a: Incineroar|Darkest Lariat|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

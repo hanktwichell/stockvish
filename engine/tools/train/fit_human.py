@@ -161,7 +161,7 @@ def main():
     base, mv_rate, rate = table
     rates = {f'{sp[k // 4096]}|{mname(k % 4096 - 8)}': round(float(np.log(r)), 4) for k, r in rate.items()}
     move_rates = {mname(k - 8): round(float(np.log(r)), 4) for k, r in mv_rate.items()}
-    json.dump({'names': names[:-1], 'w': [round(float(v), 5) for v in w[:-1]], 'w_rate': round(float(w[-1]), 5),
+    json.dump({'dmg': 2, 'names': names[:-1], 'w': [round(float(v), 5) for v in w[:-1]], 'w_rate': round(float(w[-1]), 5),
                'base_rate': round(float(np.log(base)), 4), 'move_rates': move_rates, 'rates': rates, 'l2': l2,
                'metrics': res}, open(out, 'w'), indent=1)
 

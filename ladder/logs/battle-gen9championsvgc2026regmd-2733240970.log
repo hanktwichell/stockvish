@@ -1,0 +1,162 @@
+|t:|1798013069
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1251
+|player|p2|Opponent|cynthia-gen4|1342
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798013078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|turn|1
+|
+|t:|1798013081
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|162/168
+|cant|p1a: Dragonite|flinch
+|move|p2b: Golisopod|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798013085
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Golisopod|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|5/100
+|move|p2b: Golisopod|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798013089
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798013091
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|21/100
+|
+|-heal|p2a: Primarina|27/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798013093
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-heal|p2a: Primarina|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798013094
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798013096
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798013097
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|6
+|
+|t:|1798013099
+|move|p2a: Raichu|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|149/168
+|cant|p1a: Dragonite|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|18/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|100/168
+|-damage|p1b: Basculegion|171/210
+|-damage|p2b: Regidrago|8/100|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798013101
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Raichu|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-miss|p1a: Dragonite|p2b: Regidrago
+|move|p1b: Basculegion|Liquidation|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Regidrago|Dragon Pulse|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-sideend|p1: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798013101
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798013104
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|41/100
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Stockvish Bot

@@ -1,0 +1,51 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733240148",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:00:54.000Z",
+ "version": "1.5",
+ "arm": null,
+ "result": "win",
+ "turns": 0,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733240148",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1000,
+  "ratingAfter": 1044,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1037,
+  "preview": [
+   "Latias",
+   "Meganium",
+   "Basculegion-F",
+   "Heatran",
+   "Regieleki",
+   "Sneasler"
+  ],
+  "brought": [],
+  "leads": [],
+  "revealed": []
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 0,
+  "rejected": 0
+ },
+ "thinking": null
+}

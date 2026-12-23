@@ -1,0 +1,291 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733239959",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:00:09.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733239959",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1202,
+  "ratingAfter": 1214,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Heat Wave",
+     "Tailwind",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1000,
+  "preview": [
+   "Flygon",
+   "Virizion",
+   "Lucario",
+   "Latias",
+   "Porygon-Z",
+   "Polteageist-Antique"
+  ],
+  "brought": [
+   "Porygon-Z",
+   "Lucario",
+   "Flygon",
+   "Virizion"
+  ],
+  "leads": [
+   "Porygon-Z",
+   "Lucario"
+  ],
+  "revealed": [
+   {
+    "species": "Porygon-Z",
+    "moves": [
+     "Tri Attack"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Lucario",
+    "moves": [
+     "Aura Sphere",
+     "Flash Cannon",
+     "Detect"
+    ],
+    "item": "Lucarionite Z",
+    "ability": null,
+    "mega": "Lucario-Mega-Z",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Flygon",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Virizion",
+    "moves": [
+     "Zen Headbutt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2513",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.825",
+    "oppbring {\"mons\":[{\"name\":\"Flygon\",\"lead\":0.255,\"bring\":0.593},{\"name\":\"Virizion\",\"lead\":0.293,\"bring\":0.681},{\"name\":\"Lucario\",\"lead\":0.388,\"bring\":0.731},{\"name\":\"Latias\",\"lead\":0.255,\"bring\":0.593},{\"name\":\"Porygon-Z\",\"lead\":0.361,\"bring\":0.737},{\"name\":\"Polteageist-Antique\",\"lead\":0.448,\"bring\":0.666}],\"leads\":[{\"lead\":[\"Lucario\",\"Polteageist-Antique\"],\"p\":0.130},{\"lead\":[\"Porygon-Z\",\"Polteageist-Antique\"],\"p\":0.115},{\"lead\":[\"Virizion\",\"Polteageist-Antique\"],\"p\":0.097},{\"lead\":[\"Lucario\",\"Porygon-Z\"],\"p\":0.078},{\"lead\":[\"Lucario\",\"Latias\"],\"p\":0.062}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2513",
+     "p": 0.857
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.143
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2, move 4 mega",
+   "engine": true,
+   "info": [
+    "sims 49586 rows 47 cols 70 dets 4 value 0.917 time 2007 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 4 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 67376 rows 2 cols 1 dets 4 value 0.964 time 2003 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 57386 rows 41 cols 19 dets 4 value 0.962 time 2031 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.600",
+    "sims 53048 rows 39 cols 41 dets 4 value 0.985 time 2025 human 0.540"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.81
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.189
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.600",
+    "sims 65851 rows 39 cols 24 dets 4 value 0.996 time 2009 human 0.540"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.986
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.014
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.600",
+    "sims 181441 rows 24 cols 7 dets 4 value 1.000 time 2002 human 0.540"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.2
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.2
+    },
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.2
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.2
+    },
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 0.2
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

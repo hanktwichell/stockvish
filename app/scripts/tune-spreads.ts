@@ -1,6 +1,6 @@
 // Finds better stat points for the sets the Team Finder gives out, into src/data/spreads/<format>.json:
 // tune-spreads.ts [format...] [--games 20000] [--hold FILE]. Each set is tuned over up to 40 real tournament teams that run the
-// Pokémon, against the metagame Tyranitar expects, by games/src/bin/spreads.rs (needs Rust). About 45 minutes a format on
+// Pokémon, against the metagame Tyranitar expects, by games/src/bin/spreads.rs (needs Rust). About an hour a format on
 // four cores; run it after tune-sets.ts, then rebuild the site. `--hold`: tune on half the lists only and write the other
 // half to FILE, to test on.
 import { execFileSync, spawn } from 'node:child_process';
@@ -16,8 +16,8 @@ import { fullSet, realLists } from './real-lists.ts';
 
 const args = process.argv.slice(2), option = (name: string) => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; };
 const GAMES = Number(option('--games') || 20_000), hold = option('--hold');
-/** Lists a Pokémon needs, teams to tune it on, versions of its set (the finder picks among its best five), and the share of players a nature needs. */
-const LISTS = 12, HOMES = 40, VERSIONS = 5, NATURE = 0.04;
+/** Lists a Pokémon needs (at least, and as a share of them all), teams to tune it on, versions of its set (the finder picks among its best five), and the share of players a nature needs. */
+const LISTS = 12, SHARE = 0.0075, HOMES = 40, VERSIONS = 5, NATURE = 0.04;
 /**
  * A change has to be worth this much (win rate in games it's brought to), and this many of its own errors. Less sure ones
  * won too, but mostly by giving up Speed, which only weak simulated players let you do (docs/BENCHMARKS.md).
@@ -43,7 +43,7 @@ for (const format of formats) {
   if (hold) fs.writeFileSync(hold, all.filter((_, i) => i % 2).map((t, i) => `=== [${format}] held out ${i} ===\n\n${exportTeam(t.sets)}\n`).join('\n'));
   const counts = new Map<string, number>(), line = (sets: PokemonSet[]) => exportTeam(sets).replace(/\n/g, '\x01');
   for (const t of teams) for (const n of t.names) counts.set(n, (counts.get(n) || 0) + 1);
-  const questions = [...counts].filter(([, n]) => n >= LISTS / (hold ? 2 : 1)).sort((a, b) => b[1] - a[1]).flatMap(([name]) => {
+  const questions = [...counts].filter(([, n]) => n >= Math.max(LISTS / (hold ? 2 : 1), SHARE * teams.length)).sort((a, b) => b[1] - a[1]).flatMap(([name]) => {
     const homes = teams.filter(t => t.names.includes(name)).map(t => [rng(), t] as const).sort((a, b) => a[0] - b[0]).slice(0, HOMES).map(x => x[1]);
     const natures = (factory.entriesFor(name)[0]?.natures || []).filter(([, p]) => p >= NATURE).map(([n]) => n);
     return factory.tunedSets(name).slice(0, VERSIONS).filter(v => !v.gain || v.value > -0.012).map(({ set }) => {
