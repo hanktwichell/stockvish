@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const {labels: teamLabels} = require('./labels.js');
+const {labels: teamLabels, own} = require('./labels.js');
 const Grid = require('./grid.js');
 
 const OUT = __dirname;
@@ -144,10 +144,16 @@ function main() {
   const oppFile = path.join(OUT, 'opponents.json'), labelFile = path.join(dir, '..', 'opp-labels.json');
   const labels = fs.existsSync(labelFile) ? JSON.parse(fs.readFileSync(labelFile, 'utf8')) : null;
   const met = fs.existsSync(oppFile) ? JSON.parse(fs.readFileSync(oppFile, 'utf8')).games : {};
+  let ownGames = 0;
   const dealt = teamLabels(), seen = new Map();   // the team each game was really played with (labels.js)
   for (const f of files) { const i = dealt.info(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))); dealt.add(i); seen.set(f, i); }
   for (const f of files) {
     const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (own(g.opponent)) {   // two of our accounts met (Dec 23, 2026, before they took turns searching): left out everywhere
+      ownGames++; delete met[g.room];
+      for (const p of [`games/${g.room}.json`, `logs/${g.room}.log`, `replays/${g.room}.html`]) fs.rmSync(path.join(OUT, p), {force: true});
+      continue;
+    }
     const played = dealt.of(seen.get(f));
     const us = g.side, them = us === 'p1' ? 'p2' : 'p1';
     const first = parse(g.log || []);
@@ -187,12 +193,12 @@ function main() {
   games.sort((a, b) => a.date.localeCompare(b.date));
   const rooms = Object.keys(met).sort();
   if (rooms.length) fs.writeFileSync(oppFile, '{"about": "Each game\'s opponent: a scrambled label for the account, and whether it has Showdown\'s bot rank (true, false, or null when not known). Written by ladder/record.js.",\n"games": {\n' + rooms.map(r => JSON.stringify(r) + ': ' + JSON.stringify(met[r])).join(',\n') + '\n}}\n');
-  fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games));
+  fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games, ownGames));
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
   console.log(`recorded ${games.length} games`);
 }
 
-function results(games) {
+function results(games, ownGames = 0) {
   const team = ourPaste();
   const bot = g => String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, '');
   const record = gs => {
@@ -207,8 +213,8 @@ function results(games) {
   out.push(`Stockvish plays the Pokémon Showdown ladder with these accounts: ${bots.map(b => `**${b}**`).join(' and ')}: ` +
     `${games[0] ? games[0].format : '[Gen 9 Champions] VGC 2026 Reg M-D'}, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. ` +
     'Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, ' +
-    'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Showdown never pairs two players from the same address, ' +
-    'so our accounts do not meet each other. Written by `ladder/record.js` from the ladder client\'s game files.', '');
+    'and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Our accounts take turns searching, so they don\'t meet each other' +
+    `${ownGames ? `; ${ownGames} games in which they did, on December 23, are left out` : ''}. ` + 'Written by `ladder/record.js` from the ladder client\'s game files.', '');
   { const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length, t = games.length - w - l;
     out.push(`**Record: ${w}-${l}${t ? '-' + t : ''}** in ${games.length} game${games.length === 1 ? '' : 's'} (all accounts).`, ''); }
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
