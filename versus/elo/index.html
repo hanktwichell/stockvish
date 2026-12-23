@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockvish engine Elo</title>
+<meta name="description" content="Estimated Elo of every version of the Stockvish engines, Dragonite and Tyranitar.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../app/web/img/icon-32.png">
+<link rel="stylesheet" href="../../app/web/brand.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 var(--body)}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) 24px 64px}
+h1{font:600 clamp(32px,5vw,46px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 24px}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--text)}
+th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+thead th{color:var(--muted);font-size:15px;padding-block:6px}
+.pic{width:76px}.pic img{display:block;max-width:60px;height:44px;object-fit:contain;margin:auto}
+tbody th{font-weight:600}
+.elo{text-align:right;font:600 27px/1.2 var(--display);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.pm{text-align:right;color:var(--muted);width:4.2em;font-variant-numeric:tabular-nums;white-space:nowrap}
+thead .elo{font:inherit;font-size:15px}
+p{color:var(--muted);font-size:16px;margin:20px 0 0}a{color:var(--accent)}
+@media(max-width:480px){.pic{width:56px}.pic img{max-width:46px}.elo{font-size:23px}.pm{width:3.4em}}
+</style></head>
+<body>
+<header class="site-head"><div class="in"><a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
+<nav aria-label="Stockvish"><a href="../../app/">App</a><a href="../../review/">Game review</a><a href="../../teams/">Team ratings</a><a href="../../ladder/">Ladder</a><a href="../" aria-current="true">Versus</a></nav></div></header>
+<main><h1>Engine Elo</h1>
+<table><thead><tr><th class="pic"></th><th scope="col">Engine</th><th scope="col" class="elo">Elo</th><th scope="col" class="pm">95% ±</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Estimated from our <a href="../../ladder/">Showdown ladder games</a> and the <a href="../">matches between versions</a>, on the ladder’s scale. Each ± is against Dragonite v1.3.2. <span id="when"></span></p>
+<p>“Tyranitar before v0.1” and “first pilot” never played the ladder. Their ratings come only from matches where both sides saw full teams.</p>
+</main>
+<script>
+fetch('elo.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const body=document.getElementById('rows');
+  for(const e of d.engines){const tr=body.insertRow(),shiny=e.key==='d132'?'ani-shiny':'ani',mon=e.key[0]==='d'?'dragonite':'tyranitar';
+    const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/${shiny}/${mon}.gif`;im.alt='';pic.append(im);
+    const th=document.createElement('th');th.scope='row';th.textContent=e.name;tr.append(th);
+    const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo;const pm=tr.insertCell();pm.className='pm';pm.textContent='±'+e.pm}
+  document.getElementById('when').textContent='Updated '+new Date(d.updated*1000).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
+});
+</script></body></html>
