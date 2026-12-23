@@ -32,9 +32,12 @@ pub struct Params {
     /// Samples of every root cell before the tree grows.
     pub base: usize,
     pub depth: usize,
+    pub oracle: bool,
+    /// How far to count on the opponent playing as `model` (0: not at all, best play from both).
+    pub lean: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, lean: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -80,7 +83,7 @@ fn from_regrets(r: &[f32], x: &mut [f32]) { let t: f32 = r.iter().sum(); if t > 
 
 /// Several games (worlds with weights) in which side `me` must play one mix. Leaves the mixes in the games and
 /// returns the value for side 0.
-fn solve_worlds(w: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize) -> f32 {
+fn solve_worlds(w: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, lean: f32, model: &[Vec<f32>]) -> f32 {
     let n = reg.len();
     let mut x = vec![0f32; n]; let mut sx = vec![0f32; n]; let mut u = vec![0f32; n];
     let sign = if me == 0 { 1.0 } else { -1.0 };
@@ -100,6 +103,7 @@ fn solve_worlds(w: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f3
             let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
             for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
             from_regrets(r, y);
+            if lean > 0.0 { for (a, b) in y.iter_mut().zip(&model[q]) { *a = (1.0 - lean) * *a + lean * b } }
             for i in 0..n { u[i] += z.0 * m[i * k..(i + 1) * k].iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>() }
             for j in 0..k { sy[q][j] += (t + 1) as f32 * y[j] }
         }
@@ -123,6 +127,30 @@ fn draw(p: &[f32], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 *
 /// What to do with a position's value: the network, or a stand-in (Stage 1's tests).
 pub trait Judge { fn value(&mut self, b: &Battle, st: &mut Store) -> f32; }
 
+/// Stage 1's stand-in for a better evaluation: the mean of `k` games played out by the bare policy on both sides.
+pub struct Playouts { pub net: &'static Net, pub k: usize, pub r: Xoshiro }
+impl Judge for Playouts {
+    fn value(&mut self, b: &Battle, st: &mut Store) -> f32 {
+        let mut t = 0.0;
+        for _ in 0..self.k {
+            let mut x = *b; let mut n = 0;
+            while !x.ended && n < 60 {
+                n += 1;
+                let l = [0, 1].map(|s| x.legal_choices(s, false));
+                let z = self.net.see(&x, st);
+                let c = [0, 1].map(|s| if l[s].len() == 1 { l[s][0] } else { let p = self.net.policy(&x, &z, st, s, &l[s]); l[s][draw(&p, &mut self.r)] });
+                x.choose(&mut Ctx::new(&mut self.r), c);
+            }
+            t += match x.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
+        }
+        t / self.k as f32
+    }
+}
+thread_local! {
+    /// Stage 1's perfect prediction: the opponent's choice this turn, told to a searcher with `oracle` on.
+    pub static HINT: std::cell::Cell<Option<Choice>> = const { std::cell::Cell::new(None) };
+}
+
 pub struct Search<'a> {
     pub net: &'a Net,
     pub st: &'a mut Store,
@@ -131,6 +159,8 @@ pub struct Search<'a> {
     nodes: Vec<Node>,
     pub sims: u64,
     pub judge: Option<&'a mut dyn Judge>,
+    /// How this opponent may play: another network's policy, with its own cache.
+    pub model: Option<(&'a Net, &'a mut Store)>,
 }
 
 pub struct Found {
@@ -147,7 +177,7 @@ pub struct Found {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None } }
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, model: None } }
 
     fn leaf(&mut self, b: &Battle) -> f32 {
         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
@@ -253,13 +283,23 @@ impl<'a> Search<'a> {
         if mine.is_empty() { mine = worlds[0].1.legal_choices(me, false) }
         if worlds.len() > 1 { let ls: Vec<Vec<Choice>> = worlds[1..].iter().map(|w| w.1.legal_choices(me, false)).collect(); let all: Vec<Choice> = mine.iter().filter(|c| ls.iter().all(|l| l.contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
         let mut pm = vec![0f32; mine.len()];
-        let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![];
+        let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut model: Vec<Vec<f32>> = vec![];
+        let lean = if self.model.is_some() { self.p.lean } else { 0.0 };
         for (w, b) in worlds {
             let z = self.net.see(b, self.st);
             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
             let ch = b.legal_choices(1 - me, false);
-            let p = self.net.policy(b, &z, self.st, 1 - me, &ch);
-            opp.push(self.cut(ch, p, self.p.theirs));
+            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
+            if let Some((net, st)) = self.model.as_mut().filter(|_| lean > 0.0) {
+                if st.full() { **st = Store::new() }
+                let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);
+                // the menu holds what either thinks likely
+                for (a, b) in p.iter_mut().zip(&q) { *a = 0.5 * *a + 0.5 * b }
+                let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
+                let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); let t: f32 = m.iter().sum(); for x in m.iter_mut() { *x /= t.max(1e-6) }
+                model.push(m); opp.push((c, r)); continue;
+            }
+            opp.push(match HINT.get() { Some(c) if self.p.oracle => (vec![c], vec![1.0]), _ => self.cut(ch, p, self.p.theirs) });
         }
         let (mine, pm) = self.cut(mine, pm, self.p.mine);
         let mut w: Vec<(f32, Node)> = vec![];
@@ -271,7 +311,7 @@ impl<'a> Search<'a> {
         }
         let n = mine.len();
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect(); let mut mix = vec![1.0 / n as f32; n];
-        let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2);
+        let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
         let (mut steps, mut deep) = (0usize, 0usize);
         let alone = n == 1 && self.p.steps == 0;
         let ws: Vec<f32> = w.iter().map(|x| x.0).collect();
@@ -288,10 +328,10 @@ impl<'a> Search<'a> {
             nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
             if steps % 16 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
-                v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] / 2);
+                v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] / 2, lean, &model);
             }
         }
-        if steps > 0 { for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2); }
+        if steps > 0 { for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
         let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
         self.nodes.clear();

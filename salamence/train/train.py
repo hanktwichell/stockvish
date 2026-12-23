@@ -1,6 +1,7 @@
 """Trains Salamence's network: train.py TABLES OUT --data REC[:weight] ... [--init PT] [--lam .5] [--steps N] [--bs 2048] [--lr 1e-3] ...
 
 One record in 20 (by game) is held out. Writes OUT.pt (to train on from) and OUT.bin (for the engine)."""
+import warnings; warnings.filterwarnings("ignore")
 import argparse, json, os, sys, time
 import numpy as np
 import torch
@@ -13,8 +14,22 @@ ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
 ap.add_argument('--H', type=int, default=96); ap.add_argument('--TT', type=int, default=160); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
-torch.set_num_threads(a.threads); torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
+# one process a core, each with its share of every batch: small batches fit the cache, and PyTorch's own threads scale badly here
+import subprocess
+W = a.threads
+if W > 1 and a.rank < 0:
+    os.environ['OMP_NUM_THREADS'] = '1'
+    a.port = 20000 + os.getpid() % 20000
+    ps = [subprocess.Popen([sys.executable, *sys.argv, '--rank', str(i), '--port', str(a.port)], stdout=None if i == 0 else subprocess.DEVNULL) for i in range(W)]
+    sys.exit(max(p.wait() for p in ps))
+rank = max(0, a.rank)
+if W > 1:
+    import torch.distributed as dist
+    dist.init_process_group('gloo', init_method=f'tcp://127.0.0.1:{a.port}', rank=rank, world_size=W)
+    a.bs //= W
+torch.set_num_threads(1); torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed * 100 + rank)
 T = Tables(a.tables)
 src, prob = [], []
 for d in a.data:
@@ -28,7 +43,8 @@ net = Net(T, H=a.H, TT=a.TT)
 if a.init:
     net.load_state_dict(torch.load(a.init))
 params = sum(p.numel() for p in net.parameters())
-print(f'{n} records to train on, {sum(len(s[2]) for s in src)} held out; {params} parameters', flush=True)
+torch.manual_seed(a.seed * 100 + rank)
+if rank == 0: print(f'{n} records to train on, {sum(len(s[2]) for s in src)} held out; {params} parameters', flush=True)
 opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.98))
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * min(1, i / a.steps)))))
 
@@ -62,9 +78,16 @@ for step in range(a.steps):
     pol = rng.random() >= a.valonly
     lv, lp, w, la, _, _ = losses(net, b, a.lam, pol)
     loss = lv.mean() + a.aux * la.mean() + (a.pw * lp.sum() / w.sum().clamp(min=1) if pol else 0)
-    opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()
+    opt.zero_grad(); loss.backward()
+    if W > 1:
+        for p in net.parameters():
+            if p.grad is None: p.grad = torch.zeros_like(p)
+        g = torch.cat([p.grad.view(-1) for p in net.parameters()]); dist.all_reduce(g); g /= W; i = 0
+        for p in net.parameters(): p.grad.copy_(g[i:i + p.numel()].view_as(p)); i += p.numel()
+    torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()
     run['v'] = 0.98 * run.get('v', lv.mean().item()) + 0.02 * lv.mean().item()
     if pol: x = (lp.sum() / w.sum().clamp(min=1)).item(); run['p'] = 0.98 * run.get('p', x) + 0.02 * x
+    if rank: continue
     if (step + 1) % 100 == 0 and (step + 1) % 500 == 0 or step == 20:
         print(f'{step + 1} {time.time() - t0:.0f}s value {run["v"]:.4f} policy {run.get("p", 0):.4f}', flush=True)
     if a.every and (step + 1) % a.every == 0 or step + 1 == a.steps:
