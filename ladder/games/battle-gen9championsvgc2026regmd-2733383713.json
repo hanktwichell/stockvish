@@ -1,0 +1,254 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733383713",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T15:58:40.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733383713",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+  "ratingBefore": 1676,
+  "ratingAfter": 1655,
+  "preview": [
+   "Basculegion",
+   "Kingambit",
+   "Raichu",
+   "Incineroar",
+   "Salamence",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler",
+   "Basculegion",
+   "Incineroar"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1666,
+  "preview": [
+   "Basculegion",
+   "Floette-Eternal",
+   "Ninetales-Alola",
+   "Sneasler",
+   "Incineroar",
+   "Charizard"
+  ],
+  "brought": [
+   "Sneasler",
+   "Charizard"
+  ],
+  "leads": [
+   "Sneasler",
+   "Charizard"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Heat Wave",
+     "Solar Beam",
+     "Protect"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2614",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.730",
+    "oppbring {\"mons\":[{\"name\":\"Basculegion\",\"lead\":0.289,\"bring\":0.787},{\"name\":\"Floette-Eternal\",\"lead\":0.403,\"bring\":0.729},{\"name\":\"Ninetales-Alola\",\"lead\":0.128,\"bring\":0.356},{\"name\":\"Sneasler\",\"lead\":0.531,\"bring\":0.816},{\"name\":\"Incineroar\",\"lead\":0.149,\"bring\":0.386},{\"name\":\"Charizard\",\"lead\":0.501,\"bring\":0.927}],\"leads\":[{\"lead\":[\"Sneasler\",\"Charizard\"],\"p\":0.202},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.146},{\"lead\":[\"Floette-Eternal\",\"Charizard\"],\"p\":0.140},{\"lead\":[\"Basculegion\",\"Sneasler\"],\"p\":0.125},{\"lead\":[\"Basculegion\",\"Floette-Eternal\"],\"p\":0.065}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2614",
+     "p": 0.922
+    },
+    {
+     "choice": "team 3614",
+     "p": 0.078
+    }
+   ],
+   "memory": 4
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 50935 rows 70 cols 62 dets 4 value 0.601 time 2015 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 3",
+     "p": 0.653
+    },
+    {
+     "choice": "switch 3, move 4 2",
+     "p": 0.347
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 77490 rows 2 cols 1 dets 4 value 0.079 time 2028 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 89276 rows 55 cols 33 dets 4 value 0.152 time 2004 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 66743 rows 35 cols 46 dets 4 value 0.009 time 2034 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, pass",
+   "engine": true,
+   "info": [
+    "belief 0.848",
+    "sims 162501 rows 5 cols 28 dets 4 value 0.000 time 2002 human 0.763"
+   ],
+   "policy": [
+    {
+     "choice": "move 3",
+     "p": 0.979
+    },
+    {
+     "choice": "move 4 2",
+     "p": 0.017
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

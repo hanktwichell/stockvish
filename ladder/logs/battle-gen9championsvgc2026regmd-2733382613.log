@@ -1,0 +1,185 @@
+|t:|1798041357
+|gametype|doubles
+|player|p1|Opponent|101|1711
+|player|p2|StockvishTyranitar|170|1553
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798041383
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798041395
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|165/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Floette|67/100
+|-damage|p1b: Sneasler|51/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798041407
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|110/207
+|-damage|p2b: Ceruledge|116/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798041419
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|51/150
+|-status|p2b: Ceruledge|psn
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|88/150 psn|[from] item: Sitrus Berry
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|55/150 psn
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|7/100
+|-heal|p2b: Ceruledge|105/150 psn|[from] drain|[of] p1a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Ceruledge|87/150 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798041431
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Ceruledge|69/150 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798041443
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|14/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|-damage|p2b: Ceruledge|51/150 psn|[from] psn
+|upkeep
+|
+|t:|1798041456
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|turn|6
+|
+|t:|1798041467
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|47/100
+|-damage|p2a: Kingambit|85/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|27/100
+|-heal|p2b: Ceruledge|126/150 psn|[from] drain|[of] p1a: Kingambit
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-damage|p2b: Ceruledge|108/150 psn|[from] psn
+|upkeep
+|
+|t:|1798041470
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|7
+|
+|t:|1798041482
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|165/189
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Garchomp|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798041483
+|switch|p1b: Floette|Floette-Mega, L50, F|7/100
+|-ability|p1b: Floette|Fairy Aura
+|turn|8
+|
+|t:|1798041488
+|move|p1a: Kingambit|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|64/150
+|-damage|p1a: Kingambit|17/100|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Ninetales|Freeze-Dry|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|StockvishTyranitar
