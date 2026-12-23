@@ -1,0 +1,97 @@
+|t:|1797977619
+|gametype|doubles
+|player|p1|Opponent|169|1520
+|player|p2|Stockvishy|266|1661
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797977645
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797977656
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|31/100
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1797977658
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1797977669
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797977671
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1797977681
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797977692
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|33/160
+|-status|p2a: Glimmora|par
+|move|p1b: Gholdengo|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|-damage|p1b: Gholdengo|81/100|[from] item: Life Orb
+|
+|win|Opponent

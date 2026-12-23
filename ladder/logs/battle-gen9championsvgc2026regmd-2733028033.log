@@ -1,0 +1,86 @@
+|t:|1797973932
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1586
+|player|p2|Stockvishy|266|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797973970
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797973992
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Ceruledge|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797974004
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797974016
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p2b: Ceruledge|Bitter Blade|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|25/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797974028
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797974040
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

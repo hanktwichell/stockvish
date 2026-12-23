@@ -1,0 +1,138 @@
+|t:|1797945843
+|gametype|doubles
+|player|p1|Opponent|1|1657
+|player|p2|Stockvishy|266|1828
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797945846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1797945849
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Farigiraf|74/100
+|-status|p1a: Farigiraf|brn
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|143/168
+|
+|-damage|p1a: Farigiraf|67/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797945851
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|129/226
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|61/100
+|move|p1a: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|95/168
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|14/100
+|-boost|p1b: Staraptor|spd|1
+|
+|-damage|p1a: Farigiraf|61/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797945853
+|move|p1a: Farigiraf|Helping Hand|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797945855
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1797945857
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Basculegion|161/210
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-unboost|p1a: Sneasler|def|1
+|
+|upkeep
+|turn|5
+|
+|t:|1797945859
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|14/210
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1797945860
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|6
+|
+|t:|1797945862
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|29/100
+|move|p2a: Basculegion|Last Respects|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|win|Stockvishy

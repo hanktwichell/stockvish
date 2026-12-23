@@ -1,0 +1,235 @@
+|t:|1797938438
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|1|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1797938442
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1797938445
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|62/100
+|-damage|p2b: Raichu|49/100
+|move|p2b: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|90/150
+|-status|p1b: Ceruledge|par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|21/100
+|-heal|p1b: Ceruledge|137/150 par|[from] drain|[of] p2a: Farigiraf
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797938447
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|150/150 par|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|move|p2b: Raichu|Zap Cannon|p1b: Ceruledge|[miss]
+|-miss|p2b: Raichu|p1b: Ceruledge
+|move|p1a: Ninetales|Blizzard|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797938447
+|switch|p2a: Camerupt|Camerupt, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1797938450
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Camerupt|Earth Power|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Glimmora
+|-damage|p1b: Glimmora|70/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797938453
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150 par
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Camerupt|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Glimmora|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797938456
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Camerupt|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|5
+|
+|t:|1797938460
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Camerupt|Ancient Power|p1a: Staraptor
+|-damage|p1a: Staraptor|126/189
+|move|p2b: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Glimmora|Earth Power|p2a: Camerupt
+|-supereffective|p2a: Camerupt|1
+|-damage|p2a: Camerupt|35/100
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797938461
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|6
+|
+|t:|1797938464
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Camerupt|[spread] p2b
+|-activate|p2a: Camerupt|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|80/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797938466
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Ninetales|Blizzard|p2a: Camerupt|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Camerupt|0 fnt
+|-damage|p2b: Kingambit|61/100
+|faint|p2a: Camerupt
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797938468
+|move|p1a: Ninetales|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797938470
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1797938472
+|move|p2b: Kingambit|Sucker Punch|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|99/150
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|36/100
+|
+|-weather|none
+|-end|p2b: Kingambit|Encore
+|upkeep
+|turn|11
+|
+|t:|1797938476
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|
+|upkeep
+|turn|12
+|
+|t:|1797938478
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|13
+|
+|t:|1797938480
+|move|p2b: Kingambit|Sucker Punch|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|29/150
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|12/100
+|
+|-end|p2b: Kingambit|Encore
+|upkeep
+|turn|14
+|
+|t:|1797938483
+|move|p1a: Ninetales|Freeze-Dry|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

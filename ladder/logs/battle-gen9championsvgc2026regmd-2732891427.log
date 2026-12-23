@@ -1,0 +1,163 @@
+|t:|1797954935
+|gametype|doubles
+|player|p1|Opponent|102|1671
+|player|p2|Stockvishy|266|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797955002
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|1
+|
+|t:|1797955017
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|34/100
+|-status|p1a: Dondozo|par
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797955032
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797955048
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|29/100
+|move|p1a: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797955050
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797955065
+|switch|p1a: Flamigo|Flamigo, L50, M|100/100
+|-copyboost|p1a: Flamigo|p1b: tatsugiristretchy|[from] ability: Costar
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2a: Ninetales|Freeze-Dry|p1b: tatsugiristretchy
+|-supereffective|p1b: tatsugiristretchy|2
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|move|p2b: Glimmora|Earth Power|p1a: Flamigo
+|-immune|p1a: Flamigo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797955066
+|switch|p1b: Heatran|Heatran-Mega, L50, M|29/100
+|turn|4
+|
+|t:|1797955081
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Flamigo|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Flamigo|1
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|move|p1a: Flamigo|Tailwind|p1a: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Glimmora|Power Gem|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797955096
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p2a: Ninetales|Encore|p1b: Heatran
+|-start|p1b: Heatran|Encore
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797955111
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Flamigo|Close Combat|p2b: Glimmora
+|-damage|p2b: Glimmora|58/160
+|-unboost|p1a: Flamigo|def|1
+|-unboost|p1a: Flamigo|spd|1
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Ninetales|Freeze-Dry|p1a: Flamigo
+|-supereffective|p1a: Flamigo|1
+|-damage|p1a: Flamigo|0 fnt
+|faint|p1a: Flamigo
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797955114
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2a: Ninetales|Encore|p2b: Glimmora
+|-start|p2b: Glimmora|Encore
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

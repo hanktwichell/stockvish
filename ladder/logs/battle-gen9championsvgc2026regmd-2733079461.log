@@ -1,0 +1,138 @@
+|t:|1797981515
+|gametype|doubles
+|player|p1|Opponent|169|1604
+|player|p2|Stockvishy|266|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regirock, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797981541
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1797981552
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|21/100
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Liquidation|p2b: Staraptor
+|-damage|p2b: Staraptor|141/189
+|
+|upkeep
+|
+|t:|1797981554
+|switch|p1b: Regirock|Regirock, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1797981565
+|move|p1a: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|96/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|29/100
+|-damage|p2b: Staraptor|95/189|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Regirock|Rock Slide|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|60/160
+|-damage|p2b: Staraptor|71/189
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|
+|t:|1797981565
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-status|p1a: Incineroar|tox
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|3
+|
+|t:|1797981576
+|move|p1a: Incineroar|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|51/160
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|cant|p2a: Glimmora|flinch
+|move|p1b: Regirock|Body Press|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1797981576
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797981587
+|move|p2b: Staraptor|Close Combat|p1b: Regirock
+|-supereffective|p1b: Regirock|1
+|-damage|p1b: Regirock|30/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regirock
+|-resisted|p1b: Regirock|1
+|-damage|p1b: Regirock|19/100
+|move|p1b: Regirock|Iron Defense|p1b: Regirock
+|-boost|p1b: Regirock|def|2
+|
+|upkeep
+|turn|5
+|
+|t:|1797981597
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Regirock
+|-damage|p1b: Regirock|14/100
+|move|p2b: Staraptor|Close Combat|p1b: Regirock
+|-supereffective|p1b: Regirock|1
+|-damage|p1b: Regirock|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Regirock
+|
+|win|Stockvishy

@@ -1,0 +1,160 @@
+|t:|1797936042
+|gametype|doubles
+|player|p1|Opponent|169|1592
+|player|p2|Stockvishy|266|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797936073
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797936083
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Garchomp|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Garchomp|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797936085
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|turn|2
+|
+|t:|1797936096
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Primarina|158/187
+|-damage|p2b: Heatran|182/198
+|-status|p2a: Primarina|frz
+|move|p1a: Garchomp|Dragon Claw|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|135/198
+|-damage|p1a: Garchomp|86/100|[from] item: Life Orb
+|cant|p2a: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Garchomp|92/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|147/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|169/187 frz|[from] Grassy Terrain
+|-heal|p2a: Primarina|180/187 frz|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797936106
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Garchomp|Earthquake|p2b: Heatran|[spread] p1b,p2a,p2b
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Froslass|85/100
+|-damage|p2a: Primarina|122/187 frz
+|-damage|p2b: Heatran|59/198
+|-damage|p1a: Garchomp|83/100|[from] item: Life Orb
+|move|p2b: Heatran|Heat Wave|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Garchomp|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Garchomp|67/100
+|-damage|p1b: Froslass|28/100
+|cant|p2a: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|34/100|[from] Grassy Terrain
+|-heal|p1a: Garchomp|73/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|71/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|133/187 frz|[from] Grassy Terrain
+|-heal|p2a: Primarina|144/187 frz|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797936117
+|move|p1b: Froslass|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|87/187 frz
+|move|p1a: Garchomp|Earthquake|p2a: Primarina|[spread] p1b,p2a,p2b
+|-supereffective|p2b: Heatran|2
+|-damage|p1b: Froslass|19/100
+|-damage|p2a: Primarina|29/187 frz
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Garchomp|64/100|[from] item: Life Orb
+|-curestatus|p2a: Primarina|frz|[msg]
+|move|p2a: Primarina|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|25/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|40/187|[from] Grassy Terrain
+|-heal|p2a: Primarina|51/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1797936118
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1797936128
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|move|p1b: Froslass|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|cant|p1a: Sneasler|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|32/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|90/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797936131
+|move|p1b: Froslass|Blizzard|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|61/207
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

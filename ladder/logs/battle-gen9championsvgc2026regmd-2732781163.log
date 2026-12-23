@@ -1,0 +1,171 @@
+|t:|1797935305
+|gametype|doubles
+|player|p1|Opponent|169|1535
+|player|p2|Stockvishy|266|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797935331
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|1
+|
+|t:|1797935341
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Armarouge|Expanding Force|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-damage|p1a: Armarouge|90/100|[from] item: Life Orb
+|move|p2a: Ninetales|Blizzard|p1a: Armarouge|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-crit|p1a: Armarouge
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Armarouge|55/100
+|-damage|p1b: Staraptor|29/100
+|move|p2b: Glimmora|Sludge Bomb|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797935342
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1797935352
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Armarouge|Armor Cannon|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Glimmora
+|-damage|p1a: Armarouge|45/100|[from] item: Life Orb
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797935355
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1797935365
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|96/100
+|move|p1a: Armarouge|Armor Cannon|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Raichu
+|-damage|p1a: Armarouge|35/100|[from] item: Life Orb
+|cant|p1b: Kingambit|flinch
+|move|p2a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797935365
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797935376
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|3/100
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797935386
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Ninetales|Blizzard|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Indeedee|67/100
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Indeedee
+|-damage|p1a: Indeedee|14/100
+|-damage|p2b: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|-weather|none
+|upkeep
+|
+|t:|1797935387
+|switch|p1b: Armarouge|Armarouge, L50, F|35/100
+|turn|6
+|
+|t:|1797935397
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Armarouge|[spread] p1b
+|-activate|p1a: Indeedee|move: Protect
+|-resisted|p1b: Armarouge|1
+|-damage|p1b: Armarouge|12/100
+|move|p1b: Armarouge|Armor Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-unboost|p1b: Armarouge|def|1
+|-unboost|p1b: Armarouge|spd|1
+|faint|p2a: Ninetales
+|-damage|p1b: Armarouge|2/100|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1797935408
+|move|p1b: Armarouge|Expanding Force|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Armarouge|0 fnt|[from] item: Life Orb
+|faint|p1b: Armarouge
+|
+|win|Opponent

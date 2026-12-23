@@ -1,0 +1,117 @@
+|t:|1797938976
+|gametype|doubles
+|player|p1|Stockvishy|266|1705
+|player|p2|Opponent|2|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797938981
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1797938993
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Swampert|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|47/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Swampert
+|-damage|p1a: Swampert|93/177
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797938995
+|move|p2a: Froslass|Blizzard|p1a: Swampert|[spread] p1a,p1b
+|-damage|p1a: Swampert|6/177
+|-damage|p1b: Archaludon|110/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Swampert|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Archaludon|Electro Shot|p2a: Froslass|[from] lockedmove
+|-damage|p2a: Froslass|62/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|122/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1797939002
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797939004
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|180/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|134/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797939015
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|171/207
+|-damage|p2a: Basculegion|93/100|[from] Recoil
+|move|p1b: Archaludon|Draco Meteor|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|146/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|158/197|[from] item: Leftovers
+|-heal|p1a: Rillaboom|183/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|player|p2|
+|-message|Opponent lost due to inactivity.
+|
+|win|Stockvishy

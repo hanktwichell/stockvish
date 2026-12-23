@@ -1,0 +1,210 @@
+|t:|1797968255
+|gametype|doubles
+|player|p1|Opponent|266|1704
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797968258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797968263
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Froslass|30/177
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Sneasler|Dire Claw|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|9/177
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|19/100
+|-damage|p1b: Regidrago|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797968266
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797968268
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, F|168/168
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|163/168
+|-damage|p2b: Rillaboom|183/199
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|14/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|168/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|195/199|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797968271
+|switch|p1b: Sneasler|Sneasler, L50, F|19/100
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|199/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797968271
+|switch|p1b: Regidrago|Regidrago, L50|14/100
+|turn|4
+|
+|t:|1797968274
+|move|p1b: Regidrago|Draco Meteor|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a
+|-miss|p2a: Heatran|p1b: Regidrago
+|-damage|p1a: Farigiraf|70/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Farigiraf|76/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797968275
+|switch|p2b: Froslass|Froslass-Mega, L50, F|9/177
+|turn|5
+|
+|t:|1797968277
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|move|p1a: Farigiraf|Thunderbolt|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1b
+|-miss|p2a: Heatran|p1a: Farigiraf
+|-damage|p1b: Golisopod|58/100
+|-status|p1b: Golisopod|brn
+|
+|-weather|none
+|-heal|p1b: Golisopod|64/100 brn|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|82/100|[from] Grassy Terrain
+|-damage|p1b: Golisopod|58/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797968279
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Heatran
+|-damage|p2a: Heatran|129/168
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Farigiraf|51/100
+|
+|-heal|p1b: Golisopod|64/100 brn|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|58/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|139/168|[from] Grassy Terrain
+|-damage|p1b: Golisopod|58/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797968282
+|move|p1b: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|116/168
+|move|p1a: Farigiraf|Thunderbolt|p2a: Heatran
+|-damage|p2a: Heatran|73/168
+|-status|p2a: Heatran|par
+|move|p2a: Heatran|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|27/100
+|-damage|p1b: Golisopod|15/100 brn
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|51/100|[from] item: Sitrus Berry
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1797968282
+|switch|p1b: Regidrago|Regidrago, L50|20/100y
+|
+|upkeep
+|turn|8
+|
+|t:|1797968284
+|switch|p1b: Golisopod|Golisopod, L50, F|15/100 brn
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797968285
+|switch|p1b: Regidrago|Regidrago, L50|20/100y
+|turn|9
+|
+|t:|1797968287
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797968289
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

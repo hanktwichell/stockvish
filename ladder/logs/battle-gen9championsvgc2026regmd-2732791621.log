@@ -1,0 +1,196 @@
+|t:|1797937727
+|gametype|doubles
+|player|p1|Opponent|1|1587
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797937730
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797937733
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Froslass|Blizzard|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Indeedee|99/177
+|-status|p2a: Indeedee|frz
+|move|p1a: Archaludon|Dragon Pulse|p2a: Indeedee
+|-damage|p2a: Indeedee|38/177 frz
+|-curestatus|p2a: Indeedee|frz|[msg]
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797937736
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Indeedee|Psychic|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|90/210
+|move|p2b: Basculegion|Last Respects|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797937738
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Indeedee|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|55/100
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|17/210
+|move|p2b: Basculegion|Liquidation|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|17/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797937742
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Indeedee|Psychic|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797937744
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|5
+|
+|t:|1797937746
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Archaludon|Dragon Pulse|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|113/168
+|move|p1b: Basculegion|Last Respects|p2b: Dragonite
+|-damage|p2b: Dragonite|55/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797937750
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797937753
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Archaludon
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1797937753
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|8
+|
+|t:|1797937755
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1797937757
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Froslass|Blizzard|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797937758
+|switch|p2b: Indeedee|Indeedee-F, L50, F|38/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|10
+|
+|t:|1797937760
+|move|p1b: Froslass|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Indeedee
+|
+|win|Opponent

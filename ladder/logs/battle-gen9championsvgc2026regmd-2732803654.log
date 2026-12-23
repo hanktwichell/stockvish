@@ -1,0 +1,141 @@
+|t:|1797940325
+|gametype|doubles
+|player|p1|Opponent|2|1727
+|player|p2|Stockvishy|266|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797940328
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797940332
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|cant|p1b: Sneasler|flinch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797940336
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|57/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Froslass|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|40/137
+|-damage|p2b: Kingambit|137/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797940337
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797940339
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|53/100
+|-status|p1b: Kingambit|par
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Kingambit|86/207
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-sideend|p1: Opponent|move: Aurora Veil
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|3/100 par
+|-damage|p2b: Kingambit|66/207|[from] item: Life Orb
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797940341
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|turn|4
+|
+|t:|1797940344
+|move|p1b: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|117/202
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Annihilape|Rage Fist|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Arcanine|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|24/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797940345
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797940347
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p1a: Froslass|Shadow Ball|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797940350
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

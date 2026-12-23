@@ -1,0 +1,159 @@
+|t:|1797954247
+|gametype|doubles
+|player|p1|Opponent|2|1728
+|player|p2|Stockvishy|266|1742
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797954250
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|-ability|p1b: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Salamence
+|-ability|p1b: Gardevoir|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797954255
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Excadrill|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|119/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Talonflame|94/100|[from] Sandstorm
+|-damage|p1b: Gardevoir|93/100|[from] Sandstorm
+|-damage|p2b: Salamence|162/172|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797954257
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Gardevoir|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Excadrill|49/187
+|-damage|p2b: Gholdengo|126/183
+|move|p2a: Excadrill|Iron Head|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797954260
+|switch|p1b: Talonflame|Talonflame, L50, M|94/100
+|turn|3
+|
+|t:|1797954264
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Talonflame|Brave Bird|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Talonflame|88/100|[from] Sandstorm
+|-damage|p1a: Basculegion|87/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797954266
+|switch|p2b: Salamence|Salamence-Mega, L50, F|162/172
+|turn|4
+|
+|t:|1797954268
+|move|p1b: Talonflame|Brave Bird|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|-damage|p1b: Talonflame|78/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|68/172
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Talonflame|72/100|[from] Sandstorm
+|-damage|p2b: Salamence|58/172|[from] Sandstorm
+|-damage|p1a: Basculegion|81/100|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797954269
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|turn|5
+|
+|t:|1797954271
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Salamence|Draco Meteor|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Talonflame|2
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|-weather|none
+|upkeep
+|
+|t:|1797954272
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797954275
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Salamence|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Regidrago
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-enditem|p1a: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

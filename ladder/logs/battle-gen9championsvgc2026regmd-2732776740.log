@@ -1,0 +1,118 @@
+|t:|1797934249
+|gametype|doubles
+|player|p1|Opponent|2|1466
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Scrafty, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797934252
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|turn|1
+|
+|t:|1797934261
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Gengar|Shadow Ball|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797934261
+|switch|p1b: Regice|Regice, L50|100/100
+|turn|2
+|
+|t:|1797934270
+|move|p2a: Sneasler|Dire Claw|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|81/100
+|move|p2b: Gengar|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Regice|Blizzard|p2b: Gengar|[spread] p2a,p2b
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|63/187
+|-damage|p2b: Gengar|69/135
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797934270
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797934276
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|31/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Regice|Weakness Policy
+|-boost|p1b: Regice|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Regice|spa|2|[from] item: Weakness Policy
+|move|p1a: Basculegion|Flip Turn|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Regice|Blizzard|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|37/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797934278
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797934282
+|move|p1a: Basculegion|Flip Turn|p2b: Gengar
+|-crit|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Regice|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Regice
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|win|Stockvishy

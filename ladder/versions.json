@@ -127,14 +127,15 @@
     "Mega Gengar + Incineroar Perish Trap (Taoka)"
    ],
    "also": [
-    "1.3.1"
+    "1.3.1",
+    "1.3.2"
    ]
   },
   {
    "version": "1.3.1",
    "label": "Stockvish Dragonite v1.3.1 (qualifier)",
    "start": "2026-12-22T08:32:16Z",
-   "end": null,
+   "end": "2026-12-22T19:59:18Z",
    "accounts": [
     "Stockvishy"
    ],
@@ -159,7 +160,7 @@
    "team": "16 team and play style pairs, shuffled together",
    "settings": "Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious",
    "evidence": "313-287 against v1.3 in Showdown's simulator (52.2%, 95% range 48.2 to 56.1); Team S 59.0% against v1.3's 54.3% on the same 300 matchups. Not proven stronger.",
-   "notes": "The qualifier (the owner, Dec 22): v1.3's five best pairs by performance rating, plus the ten circuit teams v1.3 had not played and Mega Floette Goodstuff with Life Orb Kingambit in place of Mega Garchomp-Z (added by the owner), each on greedy. 100 games each, dealt in rounds of all 16 in random order, with no early stop. The best six go on.",
+   "notes": "The qualifier (the owner, Dec 22): v1.3's five best pairs by performance rating, plus the ten circuit teams v1.3 had not played and Mega Floette Goodstuff with Life Orb Kingambit in place of Mega Garchomp-Z (added by the owner), each on greedy. 100 games each, dealt in rounds of all 16 in random order, with no early stop. The best six go on. After it, a 100-game trial (the owner, Dec 22) of Mega Froslass + Mega Staraptor, the list that won MetaVGC Arena 6, on greedy; it isn't one of the 16.",
    "combos": [
     {
      "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
@@ -224,11 +225,76 @@
     {
      "team": "Mega Floette Goodstuff (Kingambit)",
      "arm": "greedy"
+    },
+    {
+     "team": "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
+     "arm": "greedy",
+     "trial": true
     }
    ],
    "keep": 6,
    "target": {
     "perCell": 100
+   }
+  },
+  {
+   "version": "1.3.2",
+   "label": "Stockvish Dragonite v1.3.2 (the best six)",
+   "start": "2026-12-22T19:59:18Z",
+   "end": null,
+   "accounts": [
+    "Stockvishy"
+   ],
+   "engine": "059d7bc",
+   "player": "v1.3.1 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models",
+   "arms": {
+    "greedy": "style greedy",
+    "lookahead": "style lookahead",
+    "minimax": "style minimax",
+    "aggressive": "style aggressive",
+    "cautious": "style cautious",
+    "erratic": "style erratic"
+   },
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp",
+    "lookahead": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp",
+    "minimax": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp",
+    "aggressive": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp",
+    "cautious": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp",
+    "erratic": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v131.json:h=data/candidates/human_policy_v131.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp"
+   },
+   "team": "the qualifier's best six team and play style pairs, shuffled together",
+   "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
+   "evidence": "219-181 against v1.3.1 in Showdown's simulator (54.8%, 95% range 49.9 to 59.6). Very likely stronger, not proven.",
+   "notes": "The owner, Dec 22: \"yes, start v1.3.2 after the qualifier\". The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop.",
+   "combos": [
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "cautious"
+    },
+    {
+     "team": "Recommended S (ladder Snow)",
+     "arm": "erratic"
+    },
+    {
+     "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Team A (run5 built-02)",
+     "arm": "greedy"
+    },
+    {
+     "team": "Mega Gardevoir + Indeedee Trick Room",
+     "arm": "greedy"
+    }
+   ],
+   "target": {
+    "perCell": 200
    }
   },
   {
@@ -291,6 +357,16 @@
    "date": "2026-12-22T08:32:16Z",
    "takes_effect": "after The Martyrs",
    "change": "The owner replaced the rest of v1.3's circuit with a 16-combo qualifier on Stockvish Dragonite v1.3.1: 100 games each, shuffled, the best six go on. Entrants: Mega Floette + Mega Garchomp-Z (Dragapult) (greedy); Recommended S (ladder Snow) (minimax); Recommended S (ladder Snow) (cautious); Recommended S (ladder Snow) (erratic); Recommended S (ladder Snow) (greedy); Team A (run5 built-02) (greedy); Team B (run3 built-02) (greedy); Team A-Volcarona (run6 built-04) (greedy); Mega Froslass + Regieleki Aurora Veil (greedy); Mega Gardevoir + Indeedee Trick Room (greedy); Mega Raichu-Y + Mega Salamence Offense (greedy); Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) (greedy); Mega Salamence + Kingambit + Arcanine-Hisui (greedy); Mega Tyranitar Sand (greedy); Mega Gengar + Incineroar Perish Trap (Taoka) (greedy); Mega Floette Goodstuff (Kingambit) (greedy)."
+  },
+  {
+   "date": "2026-12-22T17:54:02Z",
+   "takes_effect": "after the v1.3.1 qualifier",
+   "change": "The owner added a 100-game ladder trial on v1.3.1 greedy of Mega Froslass + Mega Staraptor (MetaVGC Arena 6), a real tournament team that beat our best team in simulated games on lists not used to choose it (65.3% against 57.1%, 424 games each)."
+  },
+  {
+   "date": "2026-12-22T19:59:18Z",
+   "takes_effect": "now",
+   "change": "The owner approved Stockvish Dragonite v1.3.2, with an 8 s team preview, for the qualifier's best six: Recommended S (ladder Snow) (greedy); Recommended S (ladder Snow) (cautious); Recommended S (ladder Snow) (erratic); Mega Floette + Mega Garchomp-Z (Dragapult) (greedy); Team A (run5 built-02) (greedy); Mega Gardevoir + Indeedee Trick Room (greedy)."
   }
  ]
 }

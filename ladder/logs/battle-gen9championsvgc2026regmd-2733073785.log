@@ -1,0 +1,134 @@
+|t:|1797980611
+|gametype|doubles
+|player|p1|Opponent|169|1527
+|player|p2|Stockvishy|266|1746
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regice, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797980619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797980644
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|134/207
+|-damage|p2b: Staraptor|120/189
+|
+|upkeep
+|
+|t:|1797980646
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1797980668
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|54/100
+|-damage|p2a: Kingambit|109/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|97/189|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1797980671
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1797980687
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|73/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|41/100
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|4/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|41/150|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797980687
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1797980698
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|21/100
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797980703
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Glimmora|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797980708
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Glimmora|Power Gem|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

@@ -1,0 +1,180 @@
+|t:|1797937387
+|gametype|doubles
+|player|p1|Opponent|266|1764
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797937391
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797937394
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|166/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Power Gem|p1b: Heatran
+|-damage|p1b: Heatran|57/100
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-unboost|p2a: Glimmora|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797937397
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|114/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1797937399
+|switch|p1a: Heatran|Heatran, L50, M|57/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1797937401
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Raichu|Fake Out|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797937403
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-status|p1a: Tatsugiri|psn
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Raichu|Zap Cannon|p1b: Dondozo|[miss]
+|-miss|p2a: Raichu|p1b: Dondozo
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|80/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Dondozo|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Dondozo|60/100|[from] Recoil
+|
+|-heal|p1b: Dondozo|66/100|[from] item: Leftovers
+|-damage|p1a: Tatsugiri|88/100 psn|[from] psn
+|upkeep
+|
+|t:|1797937404
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1797937406
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|46/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Dondozo|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Dondozo|29/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|7/100
+|
+|-heal|p1b: Dondozo|14/100|[from] item: Leftovers
+|-damage|p1a: Tatsugiri|76/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797937408
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-heal|p1b: Dondozo|20/100y|[from] item: Leftovers
+|-damage|p1a: Tatsugiri|64/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797937410
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|2/100
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|9/207
+|
+|-heal|p1b: Dondozo|8/100|[from] item: Leftovers
+|-damage|p1a: Tatsugiri|52/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797937412
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-damage|p1a: Tatsugiri|40/100 psn|[from] psn
+|upkeep
+|
+|t:|1797937413
+|switch|p1b: Heatran|Heatran, L50, M|57/100
+|turn|9
+|
+|t:|1797937415
+|move|p2a: Kingambit|Sucker Punch|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|move|p1b: Heatran|Flamethrower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

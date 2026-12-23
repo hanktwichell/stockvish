@@ -37,12 +37,14 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Beat their team:** teams built to beat a given opponent's team.
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
+- **Real sets:** new regulations use the full lists from their own online tournaments, in every part of the app, and top cuts load with their exact lists.
+- **Tuned sets:** the finder gives each Pokémon the version of its set that won the most over thousands of games, and says what it changed. Test my team tries every common set, item and move, status moves included.
 - **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck. **Practice mode:** the engine picks their replies in secret, so you can play a game out against it, with **grades** for each of your plays and a running accuracy.
 - **Game plan:** a printable one-page plan for a matchup after team preview: the bring and lead, plan B, their likely leads, the speed order, and how to handle each of their Pokémon.
 - **Puzzles:** guess the play on real turns from top-rated games, scored against the engine and the player, plus a **daily puzzle** with a streak.
 - **Browse top games** for the selected regulation in the app (top 30 public replays by rating), no links to paste.
 - **Stockvish on the web:** a static build at the project site's `/app/`, with the engine in Web Workers and no server ([DESIGN.md](DESIGN.md#static-web-build-app)). It works offline after the first visit.
-- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses it too: its pick, plus the opponent's likely pick from the same search on their side. So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
+- **Two engines:** Best move can use the Engine project's Rust simulator (WebAssembly, in the tab) for Champions regulations; boards typed in by hand become a Showdown log + request for it. Team preview uses its model of human play for the opponent's likely picks, and quick games against those for yours: 58.1% against the engine's own preview over 480 games ([BENCHMARKS.md](BENCHMARKS.md#team-preview-which-four-to-bring)). So do the game and player reviews (in the desktop app and the web build alike). It's the default since the benchmark scored it through our converter: 26.6% / 29.3% top-1 (open / closed) against 17.6% / 20.7% for the TS search.
 - **UI pass:** a one-row top bar, recommendation callouts, sprite chips in pick tables, a sticky board action bar, compact bench cards, HP-coloured sliders, board keyboard shortcuts, sprite strips for opposing teams in the finder and Test my team, and no sideways scrolling on phones ([DESIGN.md](DESIGN.md#layout-and-ui-conventions)).
 - **Finish my team:** the Team Finder keeps the Pokémon you pick from your pasted team, with your exact sets, and fills the other places. Any number of fixed Pokémon now gives several different teams (two or more used to give one), and the results say how far luck alone can move a win rate.
 - **Surer, faster team ranking:** finalists race, so the leading teams get most of the games, and each win rate shows its margin of luck.
@@ -63,18 +65,30 @@ This is a living plan. Move items between sections as they land or get repriorit
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
    - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
-5. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
-6. **Player review follow-ups.**
+5. **Closed-sheet follow-ups.**
+   - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
+   - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).
+   - Stat points aren't on any sheet. Damage and turn order during the game say something about them; the Engine's ladder player already infers them.
+6. **Team preview follow-ups.**
+   - Use it for the built-in engine as well, which still solves its own damage-and-speed table.
+   - Count your own logged games: how this opponent really leads should weigh on their likely picks.
+   - Best-of-three: after game 1 people change their picks, and what they showed is known.
+   - Tried and dropped: four drawn teams for the engine's preview search (0.9 points for four times the wait, within the noise).
+7. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
+8. **Player review follow-ups.**
    - Patterns that need board context, such as "Protected into a setup move" or "attacked into Wide Guard". They need the opponent's actual action on that turn, which the replay has.
-7. **Team Finder follow-ups.**
+9. **Team Finder follow-ups.**
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
-   - Real sets: the tournament files link to team lists. With them, ratings could tell sets apart, not only species.
+   - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.
+   - Done: the Engine project's set data. Its usage file wasn't better than the app's, but the ladder teams behind it are, weighted by how many Pokémon they share with the opponent (see [BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)).
+   - Use the ladder teams in the finder too: for what's most common (then re-run `tune-sets.ts`) and for the metagame it tests against.
+   - Ratings by set: the lists make it possible, but few sets have enough teams yet.
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
-   - The set tweaks in Test my team are still picked by the fast score, which doesn't predict results. Their effects are small, so testing many needs far more games.
+   - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
+   - Stat points: lists don't give them. Tune those too, from the usual spreads.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
-   - The finder's sets for newcomers are the most common ones; try the tweak search on the winner.
 
 ## Later
 

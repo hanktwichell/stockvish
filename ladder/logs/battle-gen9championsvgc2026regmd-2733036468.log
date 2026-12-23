@@ -1,0 +1,175 @@
+|t:|1797975111
+|gametype|doubles
+|player|p1|Opponent|169|1532
+|player|p2|Stockvishy|266|1834
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Latias, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797975119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Latias|Latias, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797975143
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Latias
+|-supereffective|p1b: Latias|1
+|-enditem|p1b: Latias|Kasib Berry|[eat]
+|-enditem|p1b: Latias|Kasib Berry|[weaken]
+|-damage|p1b: Latias|78/100
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|38/100
+|-status|p1a: Heatran|par
+|move|p1b: Latias|Tailwind|p1b: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1797975145
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1797975165
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|15/100
+|
+|-heal|p1b: Rillaboom|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797975167
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797975188
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|200/207
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-immune|p2b: Staraptor
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p1b: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797975210
+|switch|p1b: Latias|Latias, L50, F|78/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797975230
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|41/100
+|-damage|p2b: Staraptor|151/189|[from] Recoil
+|move|p1b: Latias|Icy Wind|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|196/207
+|-damage|p2b: Staraptor|93/189
+|-unboost|p2a: Kingambit|spe|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|spe|1
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|25/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797975231
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1a: Rillaboom|Rillaboom, L50, M|26/100
+|turn|6
+|
+|t:|1797975243
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|197/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Latias|Tailwind|p1b: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797975248
+|move|p1b: Latias|Protect|p1b: Latias
+|-singleturn|p1b: Latias|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1797975252
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Latias|Tailwind||[still]
+|-fail|p1b: Latias
+|move|p2b: Kingambit|Iron Head|p1b: Latias
+|-damage|p1b: Latias|0 fnt
+|faint|p1b: Latias
+|
+|win|Stockvishy

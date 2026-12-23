@@ -1,0 +1,124 @@
+|t:|1797979581
+|gametype|doubles
+|player|p1|Opponent|101|1516
+|player|p2|Stockvishy|266|1746
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797979590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797979592
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|59/150
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|96/150 par|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|13/100
+|-heal|p2b: Ceruledge|150/150 par|[from] drain|[of] p1a: Raichu
+|
+|upkeep
+|
+|t:|1797979593
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1797979596
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|30/100
+|-status|p1b: Heatran|par
+|move|p1b: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Heatran|20/100y par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797979598
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797979600
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Glimmora|Power Gem|p1b: Basculegion
+|-damage|p1b: Basculegion|48/100
+|
+|upkeep
+|
+|t:|1797979601
+|switch|p1a: Heatran|Heatran, L50, F|20/100y par
+|turn|4
+|
+|t:|1797979605
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1797979607
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797979609
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2a: Glimmora|Power Gem|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

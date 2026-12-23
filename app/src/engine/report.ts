@@ -214,7 +214,7 @@ export function boardReport(board: Board, factory: SetFactory, opts: ReportOptio
       notes.push(`Speed tie (${speed[i].speed}): ${who(speed[i - 1])} and ${who(speed[i])} move in random order.`);
     }
   }
-  if (closed) notes.push("Opponent damage and Speed assume each one's most likely set from usage stats.");
+  if (closed) notes.push("Opponent damage and Speed assume each one's most likely set.");
   const assumed = closed ? world.sides[1].mons.filter(m => m.board.slot === 0 || m.board.slot === 1).map(m => {
     const p = battle.sides[1].pokemon.find((q: PSPokemon) => q.set === m.set || q.set.species === m.set.species);
     return {

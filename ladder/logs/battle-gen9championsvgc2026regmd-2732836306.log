@@ -1,0 +1,140 @@
+|t:|1797946607
+|gametype|doubles
+|player|p1|Opponent|2|1694
+|player|p2|Stockvishy|266|1639
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Meganium, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797946613
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Lycanroc|Lycanroc-Dusk, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Lycanroc|atk|1
+|turn|1
+|
+|t:|1797946641
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Latias|Latias-Mega, L50, F
+|-mega|p1a: Latias|Latias|Latiasite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Latias|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Latias|40/100
+|-damage|p1b: Basculegion|82/100
+|move|p1a: Latias|Mist Ball|p2a: Ninetales
+|-damage|p2a: Ninetales|59/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797946655
+|move|p1b: Basculegion|Aqua Jet|p2a: Ninetales
+|-damage|p2a: Ninetales|3/150
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|18/100
+|-damage|p2b: Staraptor|146/189|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Latias|[spread] p1a,p1b
+|-supereffective|p1a: Latias|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Latias|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Latias
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797946656
+|switch|p1a: Lycanroc|Lycanroc-Dusk, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797946663
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Lycanroc|Protect|p1a: Lycanroc
+|-singleturn|p1a: Lycanroc|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797946665
+|move|p1a: Lycanroc|Accelerock|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Staraptor|Close Combat|p1a: Lycanroc
+|-supereffective|p1a: Lycanroc|1
+|-enditem|p1a: Lycanroc|Focus Sash
+|-damage|p1a: Lycanroc|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797946667
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797946670
+|move|p1a: Lycanroc|Protect|p1a: Lycanroc
+|-singleturn|p1a: Lycanroc|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Lycanroc
+|-activate|p1a: Lycanroc|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797946672
+|move|p1a: Lycanroc|Protect||[still]
+|-fail|p1a: Lycanroc
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Lycanroc
+|-resisted|p1a: Lycanroc|1
+|-damage|p1a: Lycanroc|0 fnt
+|faint|p1a: Lycanroc
+|-damage|p2b: Staraptor|145/189|[from] Recoil
+|
+|win|Stockvishy

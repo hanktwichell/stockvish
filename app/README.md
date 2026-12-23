@@ -16,7 +16,7 @@ Supported regulations: every current Showdown VGC format from 2024 on. That incl
 
 Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/stockvish/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
 
-- **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus about 1 MB of usage stats per regulation.
+- **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus 1 to 2 MB of usage stats and teams per regulation.
 - **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
@@ -50,7 +50,7 @@ Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top b
 
 Click **Find best teams**. You can optionally:
 
-- **Build around** Pokémon by name (their most common sets), or **leave out** others.
+- **Build around** Pokémon by name (the finder chooses their sets), or **leave out** others.
 - **Keep from your team:** paste one or more Pokémon under **Your team** in the Battle Assistant, then click the ones to keep. Their exact sets stay and the finder fills the other places.
 
 Each result shows:
@@ -59,6 +59,7 @@ Each result shows:
   - its win rate in simulated games against the metagame: recent tournament top-cut teams plus teams sampled from usage stats
   - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
 - just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
+- **tuned sets:** where another set people run did better than a Pokémon's most common one, what's different and what that won over thousands of games in real tournament teams
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
 - its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
@@ -71,7 +72,7 @@ Each result shows:
 - **Biggest threats:** the metagame Pokémon that beat most of your team one-on-one, with your answers to each (or "none") and how many metagame teams bring them
 - **Every matchup**, worst first, naming each tournament team's player, placing and event
 - **Swaps worth trying:** the three single swaps the model likes best, each played against the same teams, with the win-rate change and which threats the newcomer answers. **Use this version** puts it under **Your team**.
-- **Set tweaks worth trying:** another common item, or one attack for another common one, on one of your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
+- **Set tweaks worth trying:** other sets, items and moves people run on your Pokémon. Each is played with the same luck as your team, so the change in win rate is the change's. **Use this version** edits that set in your paste.
 - **Compare with a saved team:** pick one of your saved teams next to the button, and both play the same metagame teams. You get both win rates, both top threats, and every matchup with the change, biggest gains first.
 
 **Beat their team** searches for teams built to beat the opponent in the Battle Assistant, e.g. the event winner you expect to face (their open sheet, or their likeliest sets on closed sheets). Teams are scored mostly against that team, with a little of the wider metagame so they stay playable, then each plays 16+ simulated games against it.
@@ -79,7 +80,7 @@ Each result shows:
 **Tournament teams**, below the results, come from the repo's team builder (`../teambuilder`):
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
-- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones; usage stats supply the rest of each set.
+- **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** loads that player's exact list as an open sheet, and **Use as my team** loads it as yours (stat points aren't published, so those are the usual ones). Where a list isn't available, **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones.
 
 ### Battle Assistant
 
@@ -90,7 +91,7 @@ Each result shows:
      - Effects such as Encore, Substitute and Perish Song
      - Weather, terrain, Trick Room, Tailwind and screens, with turns left
      - Everything each Pokémon revealed so far
-   - Sets nobody showed are inferred from what was revealed plus usage stats. Games with open team sheets use the real sets.
+   - Sets nobody showed are guessed from what was revealed and from teams like theirs. Games with open team sheets use the real sets.
    - After **Find best move**, the result shows what the player actually clicked on that turn and where the engine ranks it.
    - **Review the game** grades every turn of the chosen player's game, like a chess engine's analysis.
      - Each turn gets a verdict: ★ Best, ! Excellent, ✓ Good, ?! Inaccuracy, ? Mistake or ?? Blunder.
@@ -105,11 +106,11 @@ Each result shows:
 1. **Teams.** Choose **Open** or **Closed** team sheets.
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
-   - **Closed sheets:** type the six Pokémon from team preview. The engine infers their sets from usage stats.
+   - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 10,671 real teams; elsewhere usage stats).
    - **Speed tiers** (under the teams): your team, theirs and the metagame's 30 most-used Pokémon by actual Speed, with Mega Speed (and the Speed before Mega Evolving), Choice Scarf, and views for your Tailwind, their Tailwind and Trick Room.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
    - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
-2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a simulated win chance and the alternatives. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
+2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a win chance and the alternatives. In Champions regulations all 90 ways to bring and lead play thousands of quick games against what people tend to bring with the opponent's team. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
    - HP %, status and stat boosts
@@ -144,7 +145,9 @@ What the numbers mean:
 | Piece | File | What it does |
 |---|---|---|
 | Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
-| Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats. |
+| Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats, corrected by their own tournament lists. |
+| Tournament lists | `src/data/lists.ts`, `src/data/lists/` | What players really brought: items, moves, natures and whole sets from the full lists of online tournaments. `npx tsx scripts/fetch-lists.ts` collects them after new events. |
+| Tuned sets | `src/data/tuned-sets.ts`, `src/data/sets/` | What each common version of a set wins over the most common one. `npx tsx scripts/tune-sets.ts` measures them, about 15 minutes a regulation. |
 | Replay import | `src/data/replay.ts` | Replays a Showdown protocol log into per-turn board snapshots, plus what each side did each turn. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
 | Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |
@@ -157,13 +160,14 @@ What the numbers mean:
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
+| Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
-| Fast games | `games/`, `src/engine/fast-games.ts` | The finder's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
+| Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
 | Tournament ratings | `src/data/results.ts` | How each Pokémon has really done, from the standings in `teambuilder/meta/events`. Worked out when the app loads them, so new events count by themselves. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
-`npm test` runs four tests:
+`npm test` runs these tests:
 
 - the replay parser
 - player-review mistake classification

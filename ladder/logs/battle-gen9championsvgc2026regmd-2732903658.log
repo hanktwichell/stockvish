@@ -1,0 +1,134 @@
+|t:|1797956695
+|gametype|doubles
+|player|p1|Opponent|266|1744
+|player|p2|Stockvishy|266|1747
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797956699
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1797956701
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|28/187
+|faint|p2a: Salamence
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|13/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|upkeep
+|
+|t:|1797956704
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|2
+|
+|t:|1797956706
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|173/183
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Gholdengo|Trick|p1b: Farigiraf
+|-activate|p2a: Gholdengo|move: Trick|[of] p1b: Farigiraf
+|-item|p1b: Farigiraf|Choice Specs|[from] move: Trick
+|-item|p2a: Gholdengo|Sitrus Berry|[from] move: Trick
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1797956707
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|turn|3
+|
+|t:|1797956709
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2a: Gholdengo|Power Gem|p1b: Primarina
+|-damage|p1b: Primarina|75/100
+|move|p2b: Excadrill|Rock Slide|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Primarina|49/100
+|faint|p1a: Regidrago
+|
+|-heal|p1b: Primarina|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797956709
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1797956711
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|45/183
+|-enditem|p2a: Gholdengo|Sitrus Berry|[eat]
+|-heal|p2a: Gholdengo|90/183|[from] item: Sitrus Berry
+|move|p1b: Primarina|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-crit|p2a: Gholdengo
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|0 fnt
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|faint|p2a: Gholdengo
+|move|p2b: Excadrill|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|55/100
+|
+|-heal|p1b: Primarina|61/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797956714
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Primarina|Hyper Voice|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-heal|p1b: Primarina|67/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797956716
+|move|p1a: Golisopod|Leech Life|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|-heal|p1a: Golisopod|56/100|[from] drain|[of] p2b: Excadrill
+|faint|p2b: Excadrill
+|
+|win|Opponent

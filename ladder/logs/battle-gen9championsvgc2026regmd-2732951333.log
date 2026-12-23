@@ -1,0 +1,107 @@
+|t:|1797963284
+|gametype|doubles
+|player|p1|Opponent|169|1529
+|player|p2|Stockvishy|266|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797963287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797963289
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Dragapult|Dragon Darts|p2a: Indeedee
+|-damage|p2a: Indeedee|78/154
+|-anim|p1a: Dragapult|Dragon Darts|p2a: Indeedee
+|-damage|p2a: Indeedee|8/154
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Dragapult|1
+|-crit|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Dragapult
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797963291
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1797963293
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|70/275
+|move|p2a: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Regidrago|Dragon Energy|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|82/100
+|-damage|p2b: Regidrago|43/275|[from] item: Life Orb
+|move|p1b: Kingambit|Low Kick|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1797963294
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p1b: Kingambit
+|turn|3
+|
+|t:|1797963296
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|22/100
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Regidrago|16/275|[from] item: Life Orb
+|
+|win|Stockvishy

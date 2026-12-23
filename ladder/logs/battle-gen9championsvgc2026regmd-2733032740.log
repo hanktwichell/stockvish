@@ -1,0 +1,133 @@
+|t:|1797974577
+|gametype|doubles
+|player|p1|Opponent|265|1535
+|player|p2|Stockvishy|266|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797974605
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1797974622
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|4/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|149/207
+|-damage|p2b: Dragonite|125/168
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|5/168
+|
+|upkeep
+|
+|t:|1797974623
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Dragonite|atk|1
+|turn|2
+|
+|t:|1797974641
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|45/100
+|move|p1b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p1a: Milotic|Scald|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1797974643
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|3
+|
+|t:|1797974661
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1797974662
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|4
+|
+|t:|1797974676
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|20/100y
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|45/100|[from] item: Sitrus Berry
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|131/155|[from] Sandstorm
+|-damage|p2a: Basculegion|197/210|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797974681
+|switch|p2a: Kingambit|Kingambit, L50, F|149/207
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2b: Sneasler|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tyranitar
+|-damage|p2b: Sneasler|116/155|[from] item: Life Orb
+|
+|win|Stockvishy

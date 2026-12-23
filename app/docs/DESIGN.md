@@ -55,7 +55,9 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
+- **`share`** on a `best` question (0.25) says it is one of several that make up one search, so `ms` is that share of the usual time.
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
+- **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
 
 ## Layout and UI conventions
@@ -105,6 +107,16 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 - **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
 - **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
 
+## Guessing closed teams
+
+A closed opponent's sets come from whole teams people played (`src/data/teams/<format>.json`, `src/data/teams.ts`), not from each Pokémon's usage:
+
+- **Teams like theirs count most:** each Pokémon a team shares multiplies its weight by e^2.5. All teams together still count like 100 that share two others, so an unusual six falls back to what's common.
+- **Whole sets, never mixed ones.** The likeliest set is the real one with the most in common with the rest, and the search's other worlds draw real sets by weight. Averages of moves that nobody runs together are gone.
+- **What was seen stays**, and sets without it count 1/50 for each thing missing. No item is used twice.
+- `KnownInfo.team` turns it on: the closed-sheet search, preview, likely sets, replay import and reviews pass the six. The Team Finder doesn't; its metagame uses real lists already.
+- The file holds teams only, no players or ratings. It adds about 0.2 MB to the browser's download for Reg M-D. Regulations without a file guess from usage as before.
+
 ## Two engines: Stockvish and the Engine project's simulator
 
 For Champions regulations, an **Engine** selector in the top bar switches **Best move**, **Team preview** and the **game and player reviews** between the Engine project's simulator (the default, since it agrees with strong players more often: [BENCHMARKS.md](BENCHMARKS.md#shared-reg-m-d-set-with-the-engine)) and Stockvish's own search. The Engine project's simulator is Rust compiled to WebAssembly (`engine/`). It runs in a worker in the tab, as Stockvish's own engine does. It appears when the app can serve that build: the web build copies `engine/web/dist` into `site/engine/` (`--engine-dist <dir>` to pick another build), and the local server serves `../engine/web/dist` at `/engine/` when it exists.
@@ -120,7 +132,17 @@ For Champions regulations, an **Engine** selector in the top bar switches **Best
 
 Its card ranks a replay's actual play the same way the TS card does. The benchmark runs the same worker in Node (`scripts/rust-host.cjs`, `src/engine/rust-host.ts`, `npm run benchmark -- --engine rust`), so both engines are scored on identical positions.
 
-**Team preview** uses it too (`POST /api/engine-preview`, `previewPosition()`). The position is the log up to `|teampreview|` plus Showdown's team-preview request. Its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back; its mix over picks becomes the options table. The same search from the opponent's chair gives "Opponent's likely picks" and the lead the board starts with: on closed sheets they're given their likeliest sets, and we're shown as species only. The matchup heat table is ours (calcs only, instant). The two searches run at once in two workers (the page keeps worker slots for this), so preview takes about as long as one search.
+**Closed sheets: several open guesses.** The engine has its own guesses for unseen sets, but takes each item and move apart and doesn't look at the teammates. So the app draws four whole teams for the opponent (`guessedBoards()`, from the teams most like theirs, keeping everything revealed), asks `best` about each as if it were their open sheet, with a quarter of the time each, and averages the mixes and win chances (`closedGuesses()`, `mergeAnswers()`; the page's `askBest()`). It gives up about as little as with the real sheet in hand, and won 53.1% of 414 games against the engine's own guesses ([BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)). Reviews and puzzles do the same. Each of those messages carries `share` (0.25), so the desktop app can tell it's part of one search.
+
+**Team preview** takes two steps. First the engine's `policy` op says what people tend to bring with the opponent's team, asked from their chair (`POST /api/engine-preview`, `previewPosition()`). That is "Opponent's likely picks", and its first row is the lead the board starts with. Then quick games find your answer (`POST /api/quick-preview`, `src/engine/quick-preview.ts`):
+
+- All 90 ways to bring and lead play the same games: the same dice against the same opposing four, drawn from those likely picks. The better ones play on, in four rounds. So luck cancels between picks, and most games go to the ones worth telling apart.
+- A pick's rate is pulled toward what its leads and backs did in the other picks, so a plan isn't chosen for eight lucky games.
+- On closed sheets, 16 teams drawn from the teams most like theirs take turns.
+- The win chance shown is scaled down to match real battles (`realChance()`), because quick games overstate an edge.
+- Quality sets the number of games: about 2,350 on Fast, twice that on Normal, six times on Deep.
+
+It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480 Showdown games ([measurements](BENCHMARKS.md#team-preview-which-four-to-bring)). That search still answers when the quick games lack something in a team, when a team isn't six Pokémon, or when the engine build has no `policy` op: its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back. The matchup heat table is ours (calcs only, instant).
 
 **Opponent's likely plays on the Rust card.** While its search runs, a second worker answers the `policy` op for the opponent: how people tend to play in this spot, mapped to our labels by what they do. That fills the same panel the Stockvish card has, at no extra wait.
 
@@ -210,7 +232,7 @@ Choices:
 - **Team finder (`teamfinder.ts`).**
   - The metagame is up to half real teams: the most recent tournament top cuts for the regulation (`teambuilder/meta/events`, newest first, no repeats, each Pokémon as its Mega forme when it Mega Evolved in that run). Their Pokémon join the candidate pool even when usage stats rank them low. The rest are sampled by teammate lift. The two kinds alternate, so the simulated games cover both, and results name the event teams ("Tzegu's team (1st)").
   - **Games decide, not a score.** The finder starts from recent tournament teams and teams drawn the way people build (each member by its usage and how often it's seen with the others). All play the metagame. Then, for a few generations, the best few get one-member changes, and parents and changes play again. The best of all race for the final order.
-    - A beam search by a fast score (damage and speed table plus composition bonuses) used to pick the finalists. Measured against its own games and against real ladder teams, its picks were no better than usage draws, so it's gone ([measurements](BENCHMARKS.md#team-finder-does-it-find-strong-teams)). The score still picks which set tweaks Test my team tries.
+    - A beam search by a fast score (damage and speed table plus composition bonuses) used to pick the finalists. Measured against its own games and against real ladder teams, its picks were no better than usage draws, so it's gone ([measurements](BENCHMARKS.md#team-finder-does-it-find-strong-teams)). The score still picks which set tweaks Test my team tries when the slower simulator plays (Scarlet/Violet formats).
     - Several small generations beat one large one for the same games: each step starts from a better team.
     - Parents, and the versions in the last race, can't all be one team's near copies, so the results keep some variety.
   - **Real results count too** (`src/data/results.ts`). Simulated games alone let the search win by whatever the simulated players handle badly. So every comparison adds how teams with each Pokémon really did, from the full standings of the regulation's online tournaments.
@@ -220,6 +242,15 @@ Choices:
     - The weights (0.8 per unit of win rate, 0.7 per unit of rating, in log-odds) are near the best for players left out of the fit in both regulations ([measurements](BENCHMARKS.md#what-predicts-real-results)).
     - Pairs of Pokémon and player skill were tried. Pairs made it worse and skill changed little.
     - "Beat their team" doesn't use them: general results say little about one opponent.
+  - **Tuned sets** (`src/data/tuned-sets.ts`, `src/data/sets/<format>.json`). Each team gets the best version of each member's set, not the most common one.
+    - `scripts/tune-sets.ts` measures them ahead of time: every whole set, item or attack people commonly run on a Pokémon, up to 5,000 quick games each, in real tournament teams against real tournament teams, with the same luck as the most common set.
+    - Doing it while someone waits was tried first and found almost nothing: the effects are 1 to 3 points, and a live race can only spare each version a few hundred games. Most of what a set is worth is the same in any team, so it only has to be measured once.
+    - Measurements are pulled toward the average by their error, or the best of ten versions would mostly be the luckiest.
+    - Unusual moves cost a little (`USUAL`): real players with the usual moves win more than games say, likely because the quick pilots undervalue moves like Protect and Swords Dance.
+    - The whole team is chosen together, so no item is used twice. Your own sets (`keep`) never change.
+    - The card lists every set that beat the most common one, with what it gained. Changing the lists changes what's most common, so run `tune-sets.ts` after `fetch-lists.ts`. Until then the old measurements are compared with the new most common set's own, or not used.
+    - "Beat their team" starts from the most common sets: what's good against the whole metagame says little about one team.
+  - **Real opponents bring their real lists:** tournament teams play their exact sets, and drawn teams get sets drawn from the lists.
   - **The headline is the expected real win rate**, not the simulated one. 57% for the best team looks less exciting than 65%, but it's what the records support.
   - **The games are Tyranitar's** (`games/`, `fast-games.ts`) in Champions regulations: about 15 times as many in the same time as the app's own simulator, and they predict real results better. Its quick pilots look one turn ahead.
     - Each side brings any four of its six, equally often. Learning first what to bring predicts better, but costs too much against a whole metagame. "Beat their team" plays one matchup many times, so it does that (48 quick games first).
@@ -237,7 +268,13 @@ Choices:
 - **Faster games (`ps-fast.ts`).** Showdown asks every effect on the field for a handler at each event, and nearly all have none. Those failed lookups were nearly half of a simulated game. Each effect's handlers are now listed once, which makes games 1.8 times as fast, for the built-in search too. `test/ps-fast.ts` plays the same games both ways and compares every log line, so a Showdown update that changes this code fails the test. The browser build has its own `ps.ts`, so the module installs itself wherever battles are made, and `build-web.ts` fails if it's missing.
 - **Usage data (`usage.ts`).**
   - Uses the largest-sample month among the 6 most recent, at the highest rating cutoff whose file is at least min(1.5 MB, 50% of the largest).
-  - New regulations with no stats yet borrow the previous regulation's stats.
+  - New regulations with no stats yet borrow the previous regulation's stats, corrected by the regulation's own tournament lists.
+- **Tournament lists (`lists.ts`, `src/data/lists/<format>.json`).** A new regulation has no ladder stats for a month or more, and the ones it borrows don't know its new items. In Reg M-D, 742 of 830 Rillaboom hold Assault Vest; the borrowed stats said Miracle Seed.
+  - `scripts/fetch-lists.ts` collects every full list from the online events in `teambuilder/meta/events` (public standings on play.limitlesstcg.com). The file keeps counts, common whole sets and the top cuts' lists, without names.
+  - They're used while the stats are borrowed. Borrowed stats still count, but only as much as five teams.
+  - A guessed set starts from a whole set people ran, not from separate averages, so its item and moves fit together. What's known of the set stays.
+  - Lists give no stat points. Those are the usual ones for the set's nature.
+  - Everything that guesses sets uses this: closed sheets, team preview, the damage panel, reviews and the finder.
 
 ## Damage & speed panel
 
@@ -393,7 +430,10 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 ## Testing
 
-- `npm test` runs four tests:
+- `npm test` runs these tests:
+  - `test/lists.ts`: tournament lists, tuned sets, and sets guessed from teams alike.
+  - `test/closed.ts`: drawn teams for closed sheets, and the engine's answers for them as one.
+  - `test/preview.ts`: team preview by quick games: the 90 picks, their weights and rates, open and closed sheets.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
@@ -421,8 +461,8 @@ The Tournament teams card starts with the ten Pokémon whose teams did best and 
 - **Game log.** Opponent notes entries hold `games: [{at, source, vs, result, theirLead, theirBrought, myLead, myBrought, theirSets}]` (last 30). `theirSets` is what each of their Pokémon showed (moves, item, ability), from the replay's last turn or the board's known fields. The notes list it merged across games ("Seen:", up to four moves, the latest item and ability). On closed sheets it goes to `/api/likely-sets` as `known` for that team, so game 2 of a set starts from what game 1 showed; item hints typed into the closed-sheet form still win over it. The board keeps `leads` from turn 1 (set by "Start with this", replay import, or changing positions on turn 1), because by the end of a game the actives aren't the leads. "Brought" on the board is what the opponent showed: on the field, fainted, or damaged. A replay gives both exactly. Team preview (both engines) then shows their most common lead that's on this team, and "Start with this" uses it instead of the model's guess. A real player's habit beats a model of players in general.
 - **Worst-case reply.** `RankedAction.worstReply` is the opponent column behind `worst`, from the one-turn table or, for plays scored two turns deep, the lookahead's. The TS card names it when it costs the top play 3+ points (`.risk`), and the Worst case cells show it on hover.
 - **Test my team** (`testTeam()`, `POST /api/jobs/test-team`). It reuses `findTeams()` with `opts.mine`. Your exact sets join the pool after the metagame is drawn, so they're never in it. The team plays every metagame team (not just the first `simMeta`) with twice the games per matchup. Threats come from the pool's one-on-one table (damage and speed). For each metagame Pokémon: which of your six lose to it (m < −0.3) and which beat it (m > 0.3). They're ranked by (losers − answers) × √(share of metagame teams), and only shown when it beats more of yours than it loses to.
-- **Swaps.** Newcomers are drawn by usage and how often they're seen with the other five, across all six places. A short race picks three (different newcomers), which then play new games against the same metagame: your sets plus the newcomer's most common set, with another item on an Item Clause clash. With tournament records, swaps are ranked by the change in the expected win rate. Only swaps that did better are listed, with how far luck could move the change in the simulated games. The fast score used to choose them, with the same problem as in the finder. A team over the finder's own limits (three Mega Stones, say) can still be tested; its swaps just add no more.
-- **Set tweaks.** For each of your Pokémon: its usage entry's three most common other items (not Mega Stones, not held by a teammate), and each of its attacks swapped for one of the five most common attacks it doesn't run. Status moves, Fake Out and speed-control attacks (Icy Wind, Electroweb) stay put, because the damage-and-speed table can't value them: a table that only sees damage would trade Protect for another attack every time. Each variant is a `tweak:` pool entry with its own matchup row against every metagame Pokémon (`matchupTable()` in blocks of 12, because one battle calcs both directions and the simulator stops a battle whose log passes 1000 lines; blocks under four are padded). The three best by fitness (at most two per Pokémon) are played like the swaps.
+- **Swaps.** Newcomers are drawn by usage and how often they're seen with the other five, across all six places. A short race picks three (different newcomers), which then play new games against the same metagame: your sets plus the newcomer's best measured set that doesn't hold an item of yours. With tournament records, swaps are ranked by the change in the expected win rate. Only swaps that did better are listed, with how far luck could move the change in the simulated games. The fast score used to choose them, with the same problem as in the finder. A team over the finder's own limits (three Mega Stones, say) can still be tested; its swaps just add no more.
+- **Set tweaks.** Every other set, item or attack people run on your Pokémon plays a short race, on top of what it was worth in other teams (`tuned-sets.ts`). Up to three, two per Pokémon at most, then play new games with the same luck as your team. Your nature, stat points and ability stay. The damage-and-speed table used to choose them, and it couldn't value status moves, so those were never tried. It still does for formats without quick games: the three most common other items, and each attack swapped for one of the five most common it doesn't run, scored by a `tweak:` pool entry's matchup row.
 - **Same luck for every version.** When testing, game g against metagame team o uses the same seed (for the preview pick and the battle) for your team, each swap and each tweak, and a version's change is the mean paired difference over those games only. A version that changes one attack plays out the same as yours until that attack matters, so its difference is mostly the change, not the dice. Before, a swap's delta compared win rates over different games.
 - **Beat their team** (`findTeams(…, {target})`). The opponent's exact sets join the pool as `target:` entries, which no found team may use. The search is the same, but every test game is against it: one game per metagame team becomes that many games against this one.
 - **Species Clause by Pokédex number.** `legalTeam()` also compares dex numbers, so Basculegion and Basculegion-F (different base names in the pool) can't share a team. Before this, an event team's Basculegion-F could join a team that already had Basculegion.

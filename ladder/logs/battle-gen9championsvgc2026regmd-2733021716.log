@@ -1,0 +1,263 @@
+|t:|1797973042
+|gametype|doubles
+|player|p1|Opponent|265|1476
+|player|p2|Stockvishy|266|1671
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797973051
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1797973068
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Milotic
+|-damage|p1a: Milotic|68/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797973083
+|move|p2b: Garchomp|Dragon Pulse|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|80/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|1/100
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2b: Garchomp|[spread] p2a
+|-miss|p1b: Gholdengo|p2b: Garchomp
+|-damage|p2a: Dragapult|28/165
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Icy Wind|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|145/183
+|-unboost|p2b: Garchomp|spe|1
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1797973086
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-heal|p1a: Milotic|93/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|3
+|
+|t:|1797973102
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Garchomp|Power Gem|p1b: Sinistcha
+|-damage|p1b: Sinistcha|70/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|180/204
+|-heal|p1b: Sinistcha|77/100|[from] drain|[of] p2a: Rillaboom
+|-damage|p2b: Garchomp|112/183
+|-heal|p1b: Sinistcha|87/100|[from] drain|[of] p2b: Garchomp
+|
+|-heal|p1a: Milotic|99/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|192/204|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|93/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797973117
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|61/100
+|-damage|p2a: Rillaboom|168/204|[from] Recoil
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Rillaboom|142/204
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Rillaboom
+|-damage|p2b: Sneasler|154/187
+|-status|p2b: Sneasler|brn
+|
+|-heal|p2b: Sneasler|165/187 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|154/204|[from] Grassy Terrain
+|-damage|p2b: Sneasler|154/187 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797973134
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|47/100
+|move|p1a: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|45/204
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|29/100
+|-damage|p2a: Rillaboom|34/204|[from] Recoil
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Rillaboom|7/204
+|-damage|p2b: Sneasler|121/187 brn
+|
+|-heal|p2b: Sneasler|132/187 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|19/204|[from] Grassy Terrain
+|-damage|p2b: Sneasler|121/187 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797973149
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, M|112/183
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-damage|p1b: Sinistcha|94/100
+|cant|p1b: Sinistcha|flinch
+|
+|-heal|p2b: Sneasler|132/187 brn|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|100/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|121/187 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797973163
+|move|p2b: Sneasler|Rock Slide|p1b: Sinistcha|[spread] p1a,p1b
+|-damage|p1a: Staraptor|25/100
+|-damage|p1b: Sinistcha|94/100
+|move|p2a: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Garchomp|79/183
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Garchomp
+|-damage|p2b: Sneasler|90/187 brn
+|
+|-heal|p2b: Sneasler|101/187 brn|[from] Grassy Terrain
+|-damage|p2b: Sneasler|90/187 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797973164
+|switch|p1a: Milotic|Milotic, L50, F|99/100
+|turn|8
+|
+|t:|1797973175
+|move|p2b: Sneasler|Rock Slide|p1b: Sinistcha|[spread] p1a,p1b
+|-crit|p1b: Sinistcha
+|-damage|p1a: Milotic|93/100
+|-damage|p1b: Sinistcha|88/100
+|move|p2a: Garchomp|Dragon Pulse|p1b: Sinistcha
+|-damage|p1b: Sinistcha|38/100
+|move|p1a: Milotic|Ice Beam|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|54/187 brn
+|-heal|p1b: Sinistcha|49/100|[from] drain|[of] p2b: Sneasler
+|
+|-damage|p2b: Sneasler|43/187 brn|[from] brn
+|upkeep
+|
+|t:|1797973175
+|switch|p2a: Rillaboom|Rillaboom, L50, F|19/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1797973187
+|move|p2a: Rillaboom|Fake Out|p1a: Milotic
+|-damage|p1a: Milotic|79/100
+|move|p2b: Sneasler|Rock Slide|p1a: Milotic|[spread] p1a,p1b
+|-damage|p1a: Milotic|72/100
+|-damage|p1b: Sinistcha|43/100
+|cant|p1a: Milotic|flinch
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Sinistcha|49/100|[from] drain|[of] p2a: Rillaboom
+|-damage|p2b: Sneasler|7/187 brn
+|-heal|p1b: Sinistcha|59/100|[from] drain|[of] p2b: Sneasler
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Sneasler|18/187 brn|[from] Grassy Terrain
+|-heal|p1a: Milotic|78/100|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|65/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|7/187 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797973194
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|18/187 brn|[from] Grassy Terrain
+|-heal|p1a: Milotic|84/100|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|70/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|7/187 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1797973202
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Milotic|[spread] p1a
+|-activate|p1b: Sinistcha|move: Protect
+|-damage|p1a: Milotic|77/100
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

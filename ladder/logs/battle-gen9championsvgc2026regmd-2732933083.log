@@ -1,0 +1,145 @@
+|t:|1797960784
+|gametype|doubles
+|player|p1|Opponent|1|1741
+|player|p2|Stockvishy|266|1748
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797960787
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1797960789
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|2/202
+|-status|p2a: Milotic|par
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|52/202 par|[from] item: Sitrus Berry
+|move|p1a: Arcanine|Head Smash|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|
+|t:|1797960791
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|turn|2
+|
+|t:|1797960793
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Indeedee|Psychic|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|122/168
+|-status|p2a: Dragonite|par
+|
+|upkeep
+|turn|3
+|
+|t:|1797960796
+|move|p2a: Dragonite|Dragon Pulse|p1a: Arcanine
+|-damage|p1a: Arcanine|37/100
+|move|p2b: Indeedee|Psychic|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|26/168 par
+|
+|upkeep
+|
+|t:|1797960796
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1797960798
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|34/100
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1797960800
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1797960802
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Sneasler|Dire Claw|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797960802
+|switch|p1b: Kingambit|Kingambit, L50, F|83/100
+|turn|6
+|
+|t:|1797960805
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Gholdengo|Shadow Ball|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797960808
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|move|p1a: Gholdengo|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|
+|win|Opponent

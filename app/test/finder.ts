@@ -31,6 +31,7 @@ for (const t of r.teams) {
   assert.deepEqual(b.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim()), odd.moves, 'your moves stay');
   const items = t.paste.split('\n').filter(l => l.includes(' @ ')).map(l => l.split(' @ ')[1].trim());
   assert.equal(new Set(items).size, items.length, 'no item twice');
+  assert.ok(!t.tuned?.some(x => keep.some(s => s.species === x.species)), 'your sets aren’t tuned');
 }
 console.log(`Finder, 4 fixed: ${r.teams.length} teams in ${(r.ms / 1000).toFixed(1)}s; fills ${fills.join(' | ')}`);
 
@@ -42,6 +43,28 @@ for (const t of open.teams) assert.ok(stones(t.paste) <= 2, `${stones(t.paste)} 
 assert.deepEqual(open.teams.map(t => t.expected), open.teams.map(t => t.expected).sort((a, b) => b! - a!), 'best first, by games and tournament records');
 assert.ok(open.quick, 'played with the quick games');
 assert.ok(open.teams.every(t => t.expected! > 40 && t.expected! < 65), `real matches are never this one-sided: ${open.teams.map(t => t.expected)}`);
+
+// Sets that aren't the most common ones say so, and only win: each was measured to do better.
+const itemsOf = (paste: string) => importTeam(paste).map(s => toID(s.item)).filter(Boolean);
+const tuned = await findTeams('gen9championsvgc2026regmd', { quality: 'fast' }), changed = tuned.teams.flatMap(t => (t.tuned || []).map(x => ({ t, x })));
+assert.ok(changed.length >= 3, `tuned sets, got ${changed.length}`);
+for (const t of tuned.teams) assert.equal(new Set(itemsOf(t.paste)).size, itemsOf(t.paste).length, `no item twice: ${t.paste}`);
+for (const { t, x } of changed) {
+  assert.ok(t.species.includes(x.species), x.species);
+  const item = /^(.+?) instead of [^;,]+(;|$)/.exec(x.what)?.[1];
+  assert.ok(!item || t.paste.includes(item), `${x.species}'s set has the change: ${x.what}`);
+}
+assert.ok(changed.every(({ x }) => x.gain > 0 && x.margin > 0));
+
+// Set changes on a tested team: moves people run, on top of what's known of them, and no item twice.
+const listed = importTeam(tuned.teams[0].paste).map(s => (toID(s.species) === toID(tuned.teams[0].species[0]) ? { ...s, moves: ['Protect', ...s.moves.filter(m => m !== 'Protect').slice(0, 3)] } : s));
+const own = await testTeam('gen9championsvgc2026regmd', listed, 'fast');
+assert.ok(own.tweaks && own.tweaks.length <= 3);
+for (const x of own.tweaks!) {
+  assert.ok(x.margin > 0 && x.margin < 8, `known better than a few games alone would say: ±${x.margin}`);
+  const [set] = importTeam(x.paste), before = listed.find(s => s.species === set.species)!;
+  assert.ok(set.nature === before.nature && set.ability === before.ability && !listed.some(s => s !== before && s.item && toID(s.item) === toID(set.item)), x.what);
+}
 
 // The quick games: the same seed is the same luck, and a stronger team wins more.
 const fast = await loadFastGames(), paste = (s: typeof mine) => exportTeam(s);

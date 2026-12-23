@@ -1,0 +1,179 @@
+|t:|1797947396
+|gametype|doubles
+|player|p1|Opponent|2|1743
+|player|p2|Stockvishy|266|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797947417
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797947444
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1a: Gengar
+|-immune|p1a: Gengar
+|move|p2a: Glimmora|Sludge Bomb|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|87/100
+|
+|-heal|p1a: Gengar|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797947469
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|39/100
+|move|p1b: Raichu|Focus Blast|p2a: Glimmora
+|-damage|p2a: Glimmora|105/160
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Raichu|perish3|[silent]
+|-start|p2a: Glimmora|perish3|[silent]
+|-start|p2b: Raichu|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2a: Glimmora|Power Gem|p1a: Gengar
+|-damage|p1a: Gengar|53/100
+|
+|-heal|p1b: Raichu|45/100|[from] Grassy Terrain
+|-heal|p1a: Gengar|59/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|115/160|[from] Grassy Terrain
+|-start|p2b: Raichu|perish3
+|-start|p1b: Raichu|perish3
+|-start|p1a: Gengar|perish3
+|-start|p2a: Glimmora|perish3
+|upkeep
+|turn|3
+|
+|t:|1797947481
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Glimmora|Earth Power|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-heal|p1a: Gengar|65/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|125/160|[from] Grassy Terrain
+|-start|p2b: Raichu|perish2
+|-start|p1a: Gengar|perish2
+|-start|p2a: Glimmora|perish2
+|upkeep
+|
+|t:|1797947484
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1797947491
+|move|p1b: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|98/137
+|cant|p2b: Raichu|flinch
+|move|p1a: Gengar|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|26/160
+|-unboost|p2a: Glimmora|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|33/100
+|
+|-heal|p2b: Raichu|106/137|[from] Grassy Terrain
+|-heal|p1a: Gengar|71/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|36/160|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|39/100|[from] Grassy Terrain
+|-start|p2b: Raichu|perish1
+|-start|p1a: Gengar|perish1
+|-start|p2a: Glimmora|perish1
+|upkeep
+|turn|5
+|
+|t:|1797947493
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|move|p2b: Raichu|Zap Cannon|p1a: Incineroar
+|-damage|p1a: Incineroar|35/100
+|-status|p1a: Incineroar|par
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|60/100 par|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Raichu|114/137|[from] Grassy Terrain
+|-heal|p2a: Glimmora|46/160|[from] Grassy Terrain
+|-heal|p1a: Incineroar|66/100 par|[from] Grassy Terrain
+|-start|p2b: Raichu|perish0
+|-start|p2a: Glimmora|perish0
+|-fieldend|move: Grassy Terrain
+|upkeep
+|faint|p2b: Raichu
+|faint|p2a: Glimmora
+|
+|t:|1797947495
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Gengar|Gengar-Mega, L50, M|71/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Gengar|atk|1
+|turn|6
+|
+|t:|1797947498
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|17/100
+|move|p2a: Staraptor|Brave Bird|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|-damage|p2a: Staraptor|179/189|[from] Recoil
+|move|p1a: Incineroar|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|112/189
+|-damage|p1a: Incineroar|55/100 par|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1797947500
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|6/100 par
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

@@ -19,11 +19,11 @@ export function inferReplaySets(r: ReplayData, f: SetFactory): [PokemonSet[], Po
     const used = new Set<string>();
     return r.teams[s].map(species => {
       const seen = last?.sides[s].mons.find(m => m.species === species);
-      const known = seen ? { item: seen.known.item || undefined, ability: seen.known.ability || undefined, moves: seen.known.moves, teraType: seen.known.tera || undefined } : {};
+      const known = seen ? { item: seen.known.item || undefined, ability: seen.known.ability || undefined, moves: seen.known.moves, teraType: seen.known.tera || undefined, team: r.teams[s] } : { team: r.teams[s] };
       // Infer from the battle forme when it has its own usage entry (Zamazenta-Crowned, Megas).
       const forme = seen && seen.forme !== species && f.entriesFor(seen.forme).length ? seen.forme : species;
       let set: PokemonSet;
-      try { set = f.likelySet(forme, known, used); } catch { set = f.likelySet(species, {}, used); }
+      try { set = f.likelySet(forme, known, used); } catch { set = f.likelySet(species, { team: r.teams[s] }, used); }
       if (set.item) used.add(toID(set.item));
       return set;
     });

@@ -10,7 +10,7 @@ Stockvish is the engine. Each model of it has its own name and version numbers:
 | Model | What it is |
 |---|---|
 | **Stockvish Dragonite v1.x** | The current engine. It plays on the ladder ([record](ladder/RESULTS.md)) and runs in the app. |
-| **Stockvish Tyranitar vX.Y** | The rebuild, a second engine written from scratch with one job: it tunes a team's EV (stat point) spreads against the metagame expected this week. A command-line tool ([`tyranitar/`](tyranitar), 0.1.0); it doesn't play on the ladder. |
+| **Stockvish Tyranitar vX.Y** | The rebuild, a second engine written from scratch with one job: it tunes a team's EV (stat point) spreads by playing simulated games against the teams expected this week. A command-line tool ([`tyranitar/`](tyranitar), 0.1.0); it doesn't play on the ladder. |
 
 Four projects live here, one folder each. Each one keeps its own README, docs, build and tests: `cd` into its folder
 before you run anything.
@@ -20,7 +20,8 @@ before you run anything.
 | [`engine/`](engine) | **Stockvish Engine** | Fast doubles simulator (differential-tested against Showdown), simultaneous-move search, value network, human-habits model, team building, game review in the browser (WebAssembly). Champions Reg M-D. | Rust, Python and Node tools |
 | [`app/`](app) | **Stockvish App** | The app people use: Team Finder, team preview advisor, Battle Assistant with replay import, damage & speed panel, game and player review. Every VGC regulation from 2024 on. | TypeScript (Node server + web UI) |
 | [`teambuilder/`](teambuilder) | **Stockvish Teams** | Champions damage calculator and spread optimizer, team validator, tournament simulations against real event lists, holdout tests, team ratings and meta forecast. | JavaScript (no dependencies) |
-| [`tyranitar/`](tyranitar) | **Stockvish Tyranitar** | EV (stat point) spread tuning by simulated doubles games against the expected metagame. In held-out tests its spreads won about 1 more game in 100. | Rust and Python tools |
+| [`tyranitar/`](tyranitar) | **Stockvish Tyranitar** | EV (stat point) spread tuning by simulated doubles games against the expected metagame. In held-out tests its spreads won about 1 more game in 100. That gain comes from tuning itself: following the current metagame was not shown to add to it. | Rust and Python tools |
+| [`versus/`](versus) | **Stockvish Versus** | Internal matches between our engines and their versions (Dragonite v1.3.2 against v1.3.1, Dragonite against Tyranitar) for every pairing of our teams, and the pages that play the games back. | Rust and Python |
 
 How they fit together, who owns what and how changes reach `main`: [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md).
 

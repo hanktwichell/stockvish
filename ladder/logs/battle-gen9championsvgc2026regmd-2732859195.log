@@ -1,0 +1,174 @@
+|t:|1797950293
+|gametype|doubles
+|player|p1|Opponent|alder|1444
+|player|p2|Stockvishy|266|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797950321
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Shakky|Gardevoir, L50, F|100/100
+|switch|p1b: Pudding|Indeedee-F, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Shakky|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1a: Shakky|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Shakky|atk|1
+|-unboost|p1b: Pudding|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Pudding
+|-ability|p2a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p1a: Shakky
+|-ability|p2a: Gardevoir|Intimidate|boost
+|-unboost|p1a: Shakky|atk|1
+|-unboost|p1b: Pudding|atk|1
+|turn|1
+|
+|t:|1797950330
+|detailschange|p1a: Shakky|Gardevoir-Mega, L50, F
+|-mega|p1a: Shakky|Gardevoir|Gardevoirite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Shakky|Hyper Voice|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|101/171
+|-damage|p2b: Incineroar|81/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|124/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Flare Blitz|p1b: Pudding
+|-damage|p1b: Pudding|60/100
+|-damage|p2b: Incineroar|96/172|[from] item: Rocky Helmet|[of] p1b: Pudding
+|-damage|p2b: Incineroar|73/172|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1b: Pudding|[spread] p1a,p1b
+|-damage|p1a: Shakky|57/100
+|-damage|p1b: Pudding|11/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797950352
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Shakky|Hyper Voice|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-resisted|p2b: Gengar|1
+|-damage|p2b: Gengar|78/135
+|-start|p1a: Shakky|Disable|Hyper Voice|[from] ability: Cursed Body|[of] p2b: Gengar
+|move|p1b: Pudding|Heal Pulse|p1a: Shakky
+|-heal|p1a: Shakky|100/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797950363
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p2b: Gengar|Shadow Ball|p1b: Pudding
+|-immune|p1b: Pudding
+|move|p1a: Shakky|Expanding Force|p2b: Gengar|[spread] p2a,p2b
+|-resisted|p2a: Gardevoir|1
+|-supereffective|p2b: Gengar|1
+|-damage|p2a: Gardevoir|49/171
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Gardevoir|Expanding Force|p1a: Shakky|[spread] p1a,p1b
+|-resisted|p1a: Shakky|1
+|-resisted|p1b: Pudding|1
+|-damage|p1a: Shakky|64/100
+|-damage|p1b: Pudding|0 fnt
+|faint|p1b: Pudding
+|
+|upkeep
+|
+|t:|1797950373
+|switch|p2b: Incineroar|Incineroar, L50, F|73/172
+|switch|p1b: Metagross|Metagross, L50|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Shakky|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|4
+|
+|t:|1797950386
+|move|p1a: Shakky|Protect|p1a: Shakky
+|-singleturn|p1a: Shakky|Protect
+|move|p1b: Metagross|Stomping Tantrum|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1797950386
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1797950401
+|move|p2b: Regidrago|Earth Power|p1a: Shakky
+|-damage|p1a: Shakky|25/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Shakky|0 fnt
+|-damage|p1b: Metagross|70/100
+|faint|p1a: Shakky
+|move|p1b: Metagross|Iron Head|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797950407
+|switch|p1a: Lucci|Sneasler, L50, M, shiny|100/100
+|turn|6
+|
+|t:|1797950415
+|move|p1a: Lucci|Protect|p1a: Lucci
+|-singleturn|p1a: Lucci|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Lucci|[spread] p1b
+|-activate|p1a: Lucci|move: Protect
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|16/100
+|-damage|p2b: Regidrago|221/275|[from] item: Life Orb
+|move|p1b: Metagross|Psychic Fangs|p2b: Regidrago
+|-damage|p2b: Regidrago|71/275
+|
+|upkeep
+|turn|7
+|
+|t:|1797950434
+|move|p2b: Regidrago|Draco Meteor|p1a: Lucci
+|-damage|p1a: Lucci|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Lucci
+|-damage|p2b: Regidrago|44/275|[from] item: Life Orb
+|move|p1b: Metagross|Psychic Fangs|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Opponent

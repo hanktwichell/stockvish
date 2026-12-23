@@ -1,0 +1,135 @@
+|t:|1797966853
+|gametype|doubles
+|player|p1|Opponent|102|1859
+|player|p2|Stockvishy|266|1661
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797966920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797966935
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|93/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|51/177
+|-damage|p2b: Rillaboom|22/199
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Heatran|86/100
+|faint|p1a: Regidrago
+|cant|p1b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|62/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|34/199|[from] Grassy Terrain
+|-heal|p1b: Heatran|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966950
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|2
+|
+|t:|1797966966
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|5/199
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|44/100
+|-damage|p1b: Heatran|86/100
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p1b: Heatran|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966968
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|3
+|
+|t:|1797966983
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|51/197
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|154/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|63/197|[from] Grassy Terrain
+|-heal|p1b: Heatran|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797966984
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|4
+|
+|t:|1797966999
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p2a: Staraptor|Brave Bird|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|-damage|p2a: Staraptor|126/189|[from] Recoil
+|move|p1a: Dondozo|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Dondozo|50/100g|[from] Recoil
+|
+|win|Opponent

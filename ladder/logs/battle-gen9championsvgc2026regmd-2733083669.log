@@ -1,0 +1,131 @@
+|t:|1797982188
+|gametype|doubles
+|player|p1|Opponent|169|1622
+|player|p2|Stockvishy|266|1801
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797982197
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|turn|1
+|
+|t:|1797982199
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|48/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797982200
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1797982202
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2b: Garchomp|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Metagross
+|-status|p1b: Metagross|brn
+|move|p1b: Metagross|Psychic Fangs|p2a: Dragapult
+|-crit|p2a: Dragapult
+|-damage|p2a: Dragapult|39/165
+|
+|-damage|p1b: Metagross|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1797982202
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1797982204
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p1b: Metagross|88/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797982206
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|31/100
+|move|p2a: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Dragapult|23/165|[from] item: Life Orb
+|move|p1b: Metagross|Psychic Fangs|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-damage|p1b: Metagross|82/100 brn|[from] brn
+|upkeep
+|
+|t:|1797982208
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Metagross|atk|1
+|turn|5
+|
+|t:|1797982211
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-damage|p1b: Metagross|77/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797982213
+|move|p2b: Garchomp|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|3/100 brn
+|move|p1b: Metagross|Psychic Fangs|p2b: Garchomp
+|-damage|p2b: Garchomp|144/183
+|move|p2a: Incineroar|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Incineroar|170/172|[from] Recoil
+|
+|win|Stockvishy

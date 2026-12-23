@@ -1,0 +1,224 @@
+|t:|1797938900
+|gametype|doubles
+|player|p1|Opponent|169|1714
+|player|p2|Stockvishy|266|1713
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797938904
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1797938907
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|82/160
+|-damage|p2b: Raichu|58/137
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|14/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797938910
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Glimmora|Power Gem|p1b: Rillaboom
+|-damage|p1b: Rillaboom|66/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|66/137|[from] Grassy Terrain
+|-heal|p2a: Glimmora|92/160|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938910
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1797938913
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|41/100
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|74/137|[from] Grassy Terrain
+|-heal|p1a: Heatran|47/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938916
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1797938918
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|48/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|73/100
+|-heal|p2a: Ceruledge|110/150|[from] drain|[of] p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|52/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|119/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|79/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797938921
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1a: Heatran|58/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|128/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|85/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797938923
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|39/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|18/150
+|-damage|p2b: Kingambit|135/207
+|
+|-heal|p2a: Ceruledge|27/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|90/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|147/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797938923
+|switch|p1a: Rillaboom|Rillaboom, L50, F|79/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1797938925
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1a: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|36/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|96/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|159/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797938928
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Rillaboom
+|-damage|p1a: Rillaboom|60/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|51/207
+|move|p1b: Primarina|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Rillaboom|66/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|45/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797938928
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|74/137
+|turn|9
+|
+|t:|1797938930
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Rillaboom|High Horsepower|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-heal|p2b: Raichu|82/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|54/150|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797938932
+|move|p2b: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|47/100
+|-status|p1a: Rillaboom|par
+|move|p2a: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2a: Ceruledge|100/150|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

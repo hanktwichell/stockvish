@@ -11,7 +11,7 @@
     "postinstall": "node scripts/build-showdown.mjs",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web-src",
-    "test": "tsx test/offline.ts && tsx test/replay.ts && tsx test/profile.ts && tsx test/effects.ts && tsx test/ps-fast.ts && tsx test/finder.ts && tsx test/smoke.ts",
+    "test": "tsx test/lists.ts && tsx test/closed.ts && tsx test/preview.ts && tsx test/offline.ts && tsx test/replay.ts && tsx test/profile.ts && tsx test/effects.ts && tsx test/ps-fast.ts && tsx test/finder.ts && tsx test/smoke.ts",
     "benchmark": "tsx scripts/benchmark.ts",
     "test:ui": "node test/ui.cjs",
     "choose-selftest": "tsx scripts/choose-selftest.ts",

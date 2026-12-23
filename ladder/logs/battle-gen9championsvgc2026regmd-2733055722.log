@@ -1,0 +1,221 @@
+|t:|1797977883
+|gametype|doubles
+|player|p1|Opponent|265|1599
+|player|p2|Stockvishy|266|1566
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797977893
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|165/165
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797977909
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Tyranitar
+|-status|p1a: Tyranitar|brn
+|move|p1a: Tyranitar|Knock Off|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|47/165
+|-enditem|p2a: Dragapult|Life Orb|[from] move: Knock Off|[of] p1a: Tyranitar
+|move|p1b: Milotic|Ice Beam|p2b: Sneasler
+|-damage|p2b: Sneasler|141/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragapult|37/165|[from] Sandstorm
+|-damage|p2b: Sneasler|130/187|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-damage|p1a: Tyranitar|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797977924
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Milotic|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-damage|p1b: Milotic|74/100
+|move|p1b: Milotic|Icy Wind|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Dragapult|move: Protect
+|-damage|p2b: Sneasler|108/187
+|-unboost|p2b: Sneasler|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragapult|27/165|[from] Sandstorm
+|-damage|p1b: Milotic|68/100|[from] Sandstorm
+|-damage|p2b: Sneasler|97/187|[from] Sandstorm
+|-damage|p1a: Tyranitar|87/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1797977941
+|move|p2a: Dragapult|Draco Meteor|p1a: Tyranitar
+|-damage|p1a: Tyranitar|56/100 brn
+|-unboost|p2a: Dragapult|spa|2
+|move|p1a: Tyranitar|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Sneasler|77/187
+|faint|p2a: Dragapult
+|move|p1b: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|16/187
+|cant|p2b: Sneasler|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|62/100|[from] Sandstorm
+|-damage|p2b: Sneasler|5/187|[from] Sandstorm
+|-damage|p1a: Tyranitar|50/100g brn|[from] brn
+|upkeep
+|
+|t:|1797977944
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1797977962
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|56/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Tyranitar|56/100 brn|[from] Grassy Terrain
+|-heal|p1b: Milotic|62/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-damage|p1a: Tyranitar|50/100g brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797977978
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Earth Power|p1a: Staraptor
+|-immune|p1a: Staraptor
+|move|p1b: Milotic|Icy Wind|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Rillaboom|170/204
+|-damage|p2b: Garchomp|137/183
+|-unboost|p2a: Rillaboom|spe|1
+|-unboost|p2b: Garchomp|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|128/204|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Rillaboom|140/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797977978
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|turn|6
+|
+|t:|1797977992
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, M|50/100g brn
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Rillaboom|Grassy Glide|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|16/100 brn
+|move|p1a: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Staraptor|75/100|[from] Recoil
+|move|p2b: Garchomp|Earth Power|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|69/100|[from] Sandstorm
+|-damage|p2b: Garchomp|126/183|[from] Sandstorm
+|upkeep
+|
+|t:|1797977993
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|5/187
+|turn|7
+|
+|t:|1797978005
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Garchomp|Power Gem|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|64/100|[from] Sandstorm
+|-damage|p2b: Garchomp|115/183|[from] Sandstorm
+|-damage|p2a: Sneasler|0 fnt|[from] Sandstorm
+|faint|p2a: Sneasler
+|upkeep
+|turn|8
+|
+|t:|1797978012
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Excadrill|Iron Head|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|58/100|[from] Sandstorm
+|-damage|p2b: Garchomp|104/183|[from] Sandstorm
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797978018
+|move|p1b: Excadrill|Rock Slide|p2b: Garchomp
+|-damage|p2b: Garchomp|45/183
+|move|p1a: Staraptor|Brave Bird|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1a: Staraptor|50/100g|[from] Recoil
+|
+|win|Opponent

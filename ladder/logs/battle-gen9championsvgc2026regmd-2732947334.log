@@ -1,0 +1,135 @@
+|t:|1797962733
+|gametype|doubles
+|player|p1|Opponent|169|1522
+|player|p2|Stockvishy|266|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797962759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1797962769
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|121/168
+|-status|p2b: Dragonite|par
+|move|p1b: Latios|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1b: Latios|spa|2
+|faint|p2b: Dragonite
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797962771
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797962782
+|move|p2a: Farigiraf|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|58/100
+|move|p2b: Basculegion|Last Respects|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-status|p2b: Basculegion|par
+|
+|upkeep
+|
+|t:|1797962783
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1797962793
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|6/100
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Farigiraf|163/226
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1b: Primarina|12/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797962793
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1797962804
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Farigiraf|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Sneasler|Dire Claw|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1797962805
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1797962815
+|move|p2a: Farigiraf|Thunderbolt|p1b: Heatran
+|-damage|p1b: Heatran|80/100
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Heatran|70/100|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/226
+|-status|p2a: Farigiraf|par
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|84/226 par|[from] item: Sitrus Berry
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1797962817
+|move|p1a: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

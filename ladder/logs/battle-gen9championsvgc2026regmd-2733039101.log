@@ -1,0 +1,153 @@
+|t:|1797975487
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1621
+|player|p2|Stockvishy|266|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797975525
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797975547
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|42/154
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Kingambit|45/100
+|faint|p1a: Sneasler
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|28/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1797975550
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1797975571
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|move|p2a: Incineroar|Throat Chop|p1a: Dragapult|[miss]
+|-miss|p2a: Incineroar|p1a: Dragapult
+|
+|upkeep
+|turn|3
+|
+|t:|1797975585
+|move|p1a: Dragapult|Phantom Force|p2b: Regidrago|[from] lockedmove
+|-damage|p2b: Regidrago|29/275
+|move|p2a: Incineroar|Throat Chop|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p2b: Regidrago|Draco Meteor|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Kingambit
+|-damage|p2b: Regidrago|2/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797975597
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797975619
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797975642
+|move|p1a: Charizard|Heat Wave|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Incineroar|112/172
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Incineroar|Throat Chop|p1a: Charizard
+|-damage|p1a: Charizard|50/100g
+|-start|p1a: Charizard|Throat Chop|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797975642
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2b: Gardevoir|Drought|Trace|[from] ability: Trace|[of] p1a: Charizard
+|turn|6
+|
+|t:|1797975654
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Charizard|Heat Wave|p2b: Gardevoir|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|49/172
+|-damage|p2b: Gardevoir|84/171
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|92/172|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Incineroar|64/172|[from] Recoil
+|
+|win|Stockvishy

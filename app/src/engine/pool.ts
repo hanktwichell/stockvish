@@ -5,7 +5,7 @@
 import { Worker } from 'node:worker_threads';
 import os from 'node:os';
 
-type Task = { type: 'pairs' | 'rollouts' | 'games' | 'matches' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
+type Task = { type: 'pairs' | 'rollouts' | 'games' | 'matches' | 'picks' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
 interface Job { msg: any; resolve: (v: number[]) => void; reject: (e: Error) => void }
 
 /** Worker threads: VGC_THREADS if it's a whole number from 1 to 64, else one fewer than the cores (at most 16). */

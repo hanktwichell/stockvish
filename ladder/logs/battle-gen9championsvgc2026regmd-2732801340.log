@@ -1,0 +1,180 @@
+|t:|1797939853
+|gametype|doubles
+|player|p1|Opponent|266|1820
+|player|p2|Stockvishy|266|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797939856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797939860
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Regidrago|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Golisopod|Swords Dance|p1a: Golisopod
+|-boost|p1a: Golisopod|atk|2
+|
+|upkeep
+|
+|t:|1797939862
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|2
+|
+|t:|1797939865
+|move|p1a: Golisopod|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|37/172
+|move|p1b: Regidrago|Draco Meteor|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Arcanine
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1797939867
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|turn|3
+|
+|t:|1797939869
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p2a: Milotic|Hypnosis|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797939871
+|move|p1a: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Primarina|Haze|p1b: Primarina
+|-clearallboost
+|
+|upkeep
+|turn|5
+|
+|t:|1797939874
+|move|p2a: Milotic|Hypnosis|p1a: Golisopod
+|-status|p1a: Golisopod|slp|[from] move: Hypnosis
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|136/202
+|cant|p1a: Golisopod|slp
+|
+|-heal|p2a: Milotic|148/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797939876
+|move|p2a: Milotic|Hypnosis|p1b: Primarina
+|-status|p1b: Primarina|slp|[from] move: Hypnosis
+|cant|p1b: Primarina|slp
+|cant|p1a: Golisopod|slp
+|
+|-heal|p2a: Milotic|160/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797939878
+|-curestatus|p1a: Golisopod|slp|[msg]
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|-curestatus|p1b: Primarina|slp|[msg]
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|97/202
+|
+|-heal|p2a: Milotic|109/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797939880
+|move|p2a: Milotic|Hypnosis|p1a: Golisopod
+|-status|p1a: Golisopod|slp|[from] move: Hypnosis
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|46/202
+|cant|p1a: Golisopod|slp
+|
+|-heal|p2a: Milotic|58/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797939882
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Milotic|Hypnosis|p1b: Primarina|[miss]
+|-miss|p2a: Milotic|p1b: Primarina
+|move|p1b: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|1/202
+|-unboost|p2a: Milotic|spa|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|
+|-heal|p2a: Milotic|13/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797939884
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|25/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797939886
+|move|p1a: Regidrago|Dragon Energy|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

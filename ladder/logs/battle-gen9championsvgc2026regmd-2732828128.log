@@ -1,0 +1,214 @@
+|t:|1797945128
+|gametype|doubles
+|player|p1|Stockvishy|266|1771
+|player|p2|Opponent|2|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797945145
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1797945164
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Primarina|Grassy Seed
+|-boost|p2b: Primarina|def|1|[from] item: Grassy Seed
+|move|p2a: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|185/207
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p1b: Rillaboom|197/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797945178
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Froslass|Blizzard|p2b: Primarina|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|32/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|38/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797945196
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|180/207
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Primarina|Hyper Voice|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Froslass|93/147
+|-damage|p1b: Rillaboom|156/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|102/147|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|43/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797945202
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Froslass|Blizzard|p2b: Primarina|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|82/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|111/147|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|180/207|[from] Grassy Terrain
+|-heal|p2a: Incineroar|88/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797945215
+|move|p2a: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|167/207
+|move|p1a: Froslass|Shadow Ball|p2b: Primarina
+|-damage|p2b: Primarina|72/100
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Primarina|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Froslass|52/147
+|-damage|p1b: Rillaboom|142/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|61/147|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|154/207|[from] Grassy Terrain
+|-heal|p2b: Primarina|78/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|94/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797945223
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Froslass|Blizzard|p2b: Primarina|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|76/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Incineroar|66/100|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1797945225
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|turn|7
+|
+|t:|1797945230
+|switch|p2a: Kommo-o|Kommo-o, L50, M|100/100
+|move|p1a: Garchomp|Rock Slide|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Kommo-o|1
+|-damage|p2a: Kommo-o|88/100
+|-damage|p2b: Primarina|61/100
+|-damage|p1a: Garchomp|167/185|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|3/100
+|-damage|p1b: Rillaboom|120/207|[from] Recoil
+|move|p2b: Primarina|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-heal|p2a: Kommo-o|95/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Aurora Veil
+|upkeep
+|
+|t:|1797945230
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|turn|8
+|
+|t:|1797945233
+|switch|p2b: Incineroar|Incineroar, L50, M|66/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p2a: Kommo-o|Aura Sphere|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|76/198
+|move|p1b: Rillaboom|Wood Hammer|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|54/100
+|-damage|p1b: Rillaboom|112/207|[from] Recoil
+|move|p1a: Heatran|Flash Cannon|p2a: Kommo-o
+|-damage|p2a: Kommo-o|47/100
+|
+|-heal|p2a: Kommo-o|53/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797945235
+|move|p2a: Kommo-o|Aura Sphere|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|26/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|51/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Incineroar|33/100|[from] Recoil
+|
+|win|Opponent

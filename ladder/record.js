@@ -159,8 +159,8 @@ function main() {
     };
     fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
-    // v1.3 and later by the player that played it (its value net), so a game running at a switch keeps its own version; earlier ones by start time
-    rec.version = /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
+    // v1.3 and later by the player that played it (its value net, and `tp` for v1.3.2, which has v1.3.1's nets), so a game running at a switch keeps its own version; earlier ones by start time
+    rec.version = /vnet_v131\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.3.2' : /vnet_v131\.json/.test(String(g.player || '')) ? '1.3.1' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     const {p1, p2, ...data} = rec;
     fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
@@ -235,10 +235,10 @@ function results(games) {
       const w = r.filter(g => g.result === 'win').length, p = x => r.map(g => 1 / (1 + 10 ** ((g.them.rating - x) / 400)));
       let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
       const perf = w && w < r.length ? {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))} : null;
-      return {...c, perf, n: xs.length, w: xs.filter(g => g.result === 'win').length, l: xs.filter(g => g.result === 'loss').length}; }).sort((a, b) => (b.perf ? b.perf.r : -1) - (a.perf ? a.perf.r : -1));
-    out.push(`## ${v.label || 'Stockvish Dragonite v' + v.version}`, '', `${v.combos.length} team and play style pairs, shuffled together, ${v.target.perCell} games each.${v.keep ? ` The best ${v.keep} go on.` : ''} Performance is the rating at which a pair's expected wins against the opponents it met equal its actual wins; ± is one standard error.`, '');
+      return {...c, perf, n: xs.length, w: xs.filter(g => g.result === 'win').length, l: xs.filter(g => g.result === 'loss').length}; }).sort((a, b) => !!a.trial - !!b.trial || (b.perf ? b.perf.r : -1) - (a.perf ? a.perf.r : -1));
+    out.push(`## ${v.label || 'Stockvish Dragonite v' + v.version}`, '', `${v.combos.filter(c => !c.trial).length} team and play style pairs, shuffled together, ${v.target.perCell} games each.${v.keep ? ` The best ${v.keep} go on.` : ''} Performance is the rating at which a pair's expected wins against the opponents it met equal its actual wins; ± is one standard error.${v.combos.some(c => c.trial) ? ' The trial team plays on its own after the qualifier, so it is not ranked with the others.' : ''}`, '');
     out.push('| # | Team | Style | Version | Performance | Record | Games |', '|---|---|---|---|---|---|---|');
-    rows.forEach((c, i) => out.push(`| ${i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
+    rows.forEach((c, i) => out.push(`| ${c.trial ? 'trial' : i + 1} | ${c.team} | ${c.arm} | v${v.version} | ${c.perf ? `${c.perf.r} ±${c.perf.se}` : '–'} | ${c.w}-${c.l} | ${c.n}/${v.target.perCell} |`));
     out.push(''); }
   for (const pv of VERSIONS.filter(v => (v.kind === 'pilots' || v.pilots) && !v.combos)) { const pg = games.filter(g => g.version === pv.version);
     if (pg.length || pv.circuit) {

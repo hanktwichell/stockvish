@@ -76,6 +76,11 @@ async function waitForServer() {
     assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
     assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    if (previewEngine === 'Rust') {
+      const card = await page.locator('#preview-results .result-grid').innerText();
+      assert.match(card, /From [\d,]+ quick games/, 'your picks come from quick games');
+      assert.match(card, /model of human play/, "and the opponent's from how people pick");
+    }
     console.log(`  preview [${previewEngine}]: ${lead}`);
     // Game plan: one row per opposing Pokémon, with the bring and the speed order.
     await page.click('#plan-btn');
@@ -293,12 +298,25 @@ async function waitForServer() {
 
     // 4. Tournament teams (from teambuilder/, when present): an event top cut as the opponent.
     if (await page.locator('#curated .event-table').count()) {
-      await page.locator('#curated [data-ev-opp]').first().click();
-      await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
-      await page.waitForSelector('#opp-team details pre', { state: 'attached' });
-      const sets = await page.locator('#opp-team details pre').textContent();
-      assert.match(sets, /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
-      console.log(`  tournament teams: opponent from ${await page.locator('#curated .event summary b').first().innerText()}`);
+      // An event that published lists: their exact one, as an open sheet.
+      const listed = page.locator('#curated .event:has([data-ev-mine])').first();
+      if (!await listed.evaluate(e => e.open)) await listed.locator('summary').click();
+      await listed.locator('[data-ev-opp]').first().click();
+      await page.waitForFunction(() => document.querySelector('input[name=sheets][value=open]').checked);
+      const list = await page.locator('#opp-paste').inputValue();
+      assert.match(list, /@ [\w ]+ite( [XYZ])? *\n/, 'their Mega Stone');
+      assert.equal(list.split('\n').filter(l => l.startsWith('- ')).length, 24, 'all their moves');
+      // One that didn't: their six on closed sheets.
+      await page.click('[data-tab=finder]');
+      const unlisted = page.locator('#curated .event:not(:has([data-ev-mine]))').first();
+      if (await unlisted.count()) {
+        if (!await unlisted.evaluate(e => e.open)) await unlisted.locator('summary').click();
+        await unlisted.locator('[data-ev-opp]').first().click();
+        await page.waitForFunction(() => document.querySelector('input[name=sheets][value=closed]').checked);
+        await page.waitForSelector('#opp-team details pre', { state: 'attached' });
+        assert.match(await page.locator('#opp-team details pre').textContent(), /@ [\w ]+ite( [XYZ])? *\n/, 'event team keeps its Mega Stone');
+      }
+      console.log(`  tournament teams: opponents from ${await listed.locator('summary b').innerText()}${await unlisted.count() ? ` and ${await unlisted.locator('summary b').innerText()}` : ''}`);
     } else console.log('  tournament teams: none for this regulation (teambuilder/ missing?)');
 
     // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
@@ -377,6 +395,27 @@ async function waitForServer() {
     await page.waitForFunction(() => document.querySelector('#opp-notes')?.value.includes('Kingambit'), null, { timeout: 60000 });
     assert.ok(await page.locator('#opp-notes-wrap[open]').count(), 'notes open when the team has some');
     console.log('  opponent notes: kept for this team after a reload');
+
+    // 9. Closed sheets in a regulation whose teams were collected: sets guessed from the teams most like theirs.
+    await page.selectOption('#format', 'gen9championsvgc2026regmd');
+    await page.waitForFunction(() => S.source?.teams, null, { timeout: 60000 });
+    await page.click('text=Battle Assistant');
+    await page.check('input[name=sheets][value=closed]');
+    const six = ['Charizard', 'Whimsicott', 'Rillaboom', 'Regidrago', 'Gholdengo', 'Sneasler'];
+    for (let i = 0; i < 6; i++) { await page.locator('#opp-species input').nth(i).fill(six[i]); await page.locator('#opp-species input').nth(i).dispatchEvent('change'); }
+    await page.waitForFunction(() => /Regidrago @ Life Orb/.test(document.querySelector('#opp-team pre')?.textContent || ''));
+    const guessed = await page.locator('#opp-team details').textContent();
+    assert.match(guessed, /teams most like theirs, of [\d,.]+ played/, 'says where the guesses come from');
+    assert.match(guessed, /Charizardite Y/, 'the stone this team brings');
+    await page.click('#analyse-preview');
+    await page.waitForSelector('#preview-results [data-lead-best]', { timeout: 240000 });
+    await page.click('#preview-results [data-lead-best]');
+    await page.click('#best-move');
+    await page.waitForSelector('#move-results .recommend', { timeout: 240000 });
+    const how = await page.locator('#move-results').innerText();
+    if (/Dragonite/.test(await page.locator('#move-results h2').first().innerText())) assert.match(how, /average over 4 guesses/, 'the engine answers several guesses');
+    else assert.match(how, /guessed from [\d,.]+ teams/, 'the search says so too');
+    console.log(`  closed sheets: ${(await page.locator('#move-results .recommend').innerText()).split('\n').join(' / ')}`);
 
     assert.deepEqual(errors, [], 'no page errors');
     console.log(SITE ? 'Web build test passed.' : 'UI test passed.');

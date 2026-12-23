@@ -1,0 +1,153 @@
+|t:|1797947551
+|gametype|doubles
+|player|p1|Opponent|1|1629
+|player|p2|Stockvishy|266|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797947554
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797947557
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Tyranitar|Knock Off|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|60/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|17/100
+|-damage|p2b: Rillaboom|175/207|[from] Recoil
+|move|p1a: Kingambit|Low Kick|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|11/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|163/207|[from] Sandstorm
+|-heal|p1b: Farigiraf|17/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|175/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797947559
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|turn|2
+|
+|t:|1797947561
+|move|p1a: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|82/207
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|25/207
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit|[miss]
+|-miss|p2b: Rillaboom|p1a: Kingambit
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit|[miss]
+|-miss|p2a: Excadrill|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|11/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|13/207|[from] Sandstorm
+|-heal|p1b: Farigiraf|17/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797947563
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Excadrill
+|-damage|p2a: Excadrill|52/187
+|move|p1b: Farigiraf|Thunderbolt|p2b: Gholdengo
+|-damage|p2b: Gholdengo|131/183
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|14/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|11/100|[from] Sandstorm
+|-heal|p1a: Kingambit|20/100y|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|17/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|142/183|[from] Grassy Terrain
+|-heal|p2a: Excadrill|63/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797947566
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1b: Farigiraf|Psychic|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|17/187
+|move|p2a: Excadrill|High Horsepower|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1a: Kingambit|26/100|[from] Grassy Terrain
+|-heal|p2a: Excadrill|28/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797947566
+|switch|p1b: Camerupt|Camerupt, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|25/207
+|turn|5
+|
+|t:|1797947568
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Camerupt
+|-damage|p1b: Camerupt|85/100
+|cant|p1b: Camerupt|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|none
+|-heal|p1b: Camerupt|91/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|32/100|[from] Grassy Terrain
+|-heal|p2a: Excadrill|39/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797947570
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|win|Opponent

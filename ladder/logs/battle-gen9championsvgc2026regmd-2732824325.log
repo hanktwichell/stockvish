@@ -1,0 +1,203 @@
+|t:|1797944425
+|gametype|doubles
+|player|p1|Opponent|2|1731
+|player|p2|Stockvishy|266|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797944446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1797944474
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|128/207
+|-damage|p1a: Basculegion|86/100|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1a: Basculegion|92/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|140/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797944491
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|cant|p1b: Kingambit|slp
+|
+|-heal|p1a: Basculegion|98/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|152/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797944511
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Archaludon|[miss]
+|-miss|p2b: Milotic|p1a: Archaludon
+|
+|-heal|p2a: Rillaboom|164/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797944521
+|move|p1a: Archaludon|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|4/207
+|-unboost|p1a: Archaludon|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|47/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|cant|p1b: Kingambit|slp
+|
+|-heal|p1a: Archaludon|53/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|16/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797944531
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Milotic|Hypnosis|p1a: Salamence
+|-status|p1a: Salamence|slp|[from] move: Hypnosis
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797944538
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|65/172
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|cant|p1a: Salamence|slp
+|move|p2a: Arcanine|Head Smash|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1797944538
+|switch|p1a: Basculegion|Basculegion, L50, M|98/100
+|turn|7
+|
+|t:|1797944542
+|switch|p1b: Archaludon|Archaludon, L50, M|53/100
+|move|p1a: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Milotic|Muddy Water|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Basculegion|72/100
+|-damage|p1b: Archaludon|33/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|upkeep
+|
+|t:|1797944545
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|8
+|
+|t:|1797944549
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|114/202
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797944550
+|switch|p1b: Kingambit|Kingambit, L50, M|90/100 slp
+|turn|9
+|
+|t:|1797944552
+|cant|p1a: Basculegion|slp
+|cant|p1b: Kingambit|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Staraptor|115/162|[from] Recoil
+|move|p2b: Milotic|Muddy Water|p1b: Kingambit
+|-damage|p1b: Kingambit|32/100 slp
+|
+|-heal|p2b: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797944554
+|switch|p2a: Rillaboom|Rillaboom, L50, M|16/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|cant|p1b: Kingambit|slp
+|move|p2b: Milotic|Muddy Water|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

@@ -45,7 +45,7 @@
     <section id="tab-finder" class="tab-panel">
       <div class="card">
         <h2>Find the best teams for this regulation</h2>
-        <p class="muted">Starts from recent tournament teams and teams built from usage, with common sets. Simulated games against the metagame, together with how each Pokémon's teams really did in tournaments, pick the best, change them one Pokémon at a time, and rank the results.</p>
+        <p class="muted">Starts from recent tournament teams and teams built from usage, in the sets that do best of those people run. Simulated games against the metagame, together with how each Pokémon's teams really did in tournaments, pick the best, change them one Pokémon at a time, and rank the results.</p>
         <div class="row wrap">
           <div class="grow picker"><label for="include">Build around (optional)</label>
             <div class="tokens" data-picker="include"><input id="include" list="species-list" placeholder="e.g. Sneasler" autocomplete="off"></div>
@@ -94,7 +94,7 @@
         <div class="row">
           <span>Team sheets:</span>
           <label class="radio"><input type="radio" name="sheets" value="open" checked> Open (opponent's sets known)</label>
-          <label class="radio"><input type="radio" name="sheets" value="closed"> Closed (sets inferred from usage)</label>
+          <label class="radio"><input type="radio" name="sheets" value="closed"> Closed (sets guessed)</label>
         </div>
         <div class="two-col">
           <div>
@@ -115,7 +115,7 @@
               <textarea id="opp-paste" rows="14" placeholder="Paste the opponent's open team sheet (moves, items, abilities). Stat spreads are filled in from usage data if missing."></textarea>
             </div>
             <div id="opp-closed" class="hidden">
-              <p class="muted small">Enter the six Pokémon from team preview. Their sets are inferred from usage statistics; add anything revealed during the game on the battle board.</p>
+              <p class="muted small">Enter the six Pokémon from team preview. Their sets are guessed for you; add anything revealed during the game on the battle board.</p>
               <div id="opp-species" class="species-grid"></div>
             </div>
             <div id="opp-team" class="team-strip"></div>

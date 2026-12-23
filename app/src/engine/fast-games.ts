@@ -15,11 +15,23 @@ export interface MatchItem {
   /** Quick games that first decide what each side likes to bring; 0: any four are as likely. */
   scout: number;
 }
+/** One game's luck for several ways to bring team `a`: the same dice and the same four from `b` for each. */
+export interface PickItem {
+  a: string;
+  b: string;
+  /** Which of the 90 plans play (quick-preview.ts PLANS). */
+  plans: number[];
+  /** How often `b` brings each of the 90. */
+  weights: number[];
+  seed: number;
+  game: number;
+}
 interface Exports {
   memory: WebAssembly.Memory;
   buffer(n: number): number;
   team(len: number): number;
   play_games(a: number, b: number, seed: number, lo: number, hi: number, scout: number): number;
+  play_picks(a: number, b: number, seed: number, game: number, n: number): number;
 }
 
 export class FastGames {
@@ -50,6 +62,18 @@ export class FastGames {
       if (x < 0 || y < 0) return new Array<number>(hi - lo).fill(NaN);
       const at = this.x.play_games(x, y, seed, lo, hi, scout);
       return Array.from(new Float32Array(this.x.memory.buffer, at, hi - lo));
+    });
+  }
+
+  /** 1 for a win, 0 for a loss, for each item's plans in turn. NaN when a team can't be read or isn't six. */
+  picks(items: PickItem[]): number[] {
+    return items.flatMap(({ a, b, plans, weights, seed, game }) => {
+      const x = this.team(a), y = this.team(b), n = plans.length;
+      if (x < 0 || y < 0) return new Array<number>(n).fill(NaN);
+      const into = this.x.buffer((weights.length + n) * 4);
+      new Float32Array(this.x.memory.buffer, into, weights.length + n).set([...weights, ...plans]);
+      const at = this.x.play_picks(x, y, seed, game, n);
+      return at ? Array.from(new Float32Array(this.x.memory.buffer, at, n)) : new Array<number>(n).fill(NaN);
     });
   }
 }

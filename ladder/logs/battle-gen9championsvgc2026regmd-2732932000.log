@@ -1,0 +1,186 @@
+|t:|1797960638
+|gametype|doubles
+|player|p1|Opponent|1|1782
+|player|p2|Stockvishy|266|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797960641
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1797960643
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Arcanine|Flare Blitz|p1a: Indeedee
+|-damage|p1a: Indeedee|38/100
+|-status|p1a: Indeedee|brn
+|-damage|p2a: Arcanine|144/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-damage|p1a: Indeedee|32/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797960645
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Arcanine|Flare Blitz|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Arcanine|116/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1797960645
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1797960647
+|move|p1a: Sneasler|Rock Slide|p2b: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Milotic|178/202
+|faint|p2a: Arcanine
+|cant|p2b: Milotic|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|57/202
+|
+|-heal|p2b: Milotic|69/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797960649
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1797960651
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|27/162
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|81/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797960654
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Sneasler|slp
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-fail|p1a: Sneasler|slp
+|
+|-heal|p2b: Milotic|93/202|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797960654
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|6
+|
+|t:|1797960656
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|cant|p1a: Sneasler|slp
+|move|p1b: Raichu|Zap Cannon|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Staraptor|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|1/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1797960656
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|7
+|
+|t:|1797960659
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|-curestatus|p1a: Sneasler|slp|[msg]
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|34/164
+|-status|p2b: Gholdengo|par
+|move|p2b: Gholdengo|Make It Rain|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Sneasler|34/100
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Raichu
+|-damage|p2b: Gholdengo|18/164 par|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1797960663
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Make It Rain|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Sneasler
+|-damage|p2b: Gholdengo|2/164 par|[from] item: Life Orb
+|
+|win|Stockvishy
