@@ -7,16 +7,17 @@
 //! ROWS: {"g", "state": a `teampreview` state (both sixes, ours side 0), "their": [lead, lead, back, back] (indexes
 //! into the opponent's six), "hist": the opponent's earlier previews ({"n", "leads": [[i, j, count]...], "brought":
 //! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2", another account
-//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `rh=FILE` (`preview::RACE_HUMAN2`), `hp=X` (the prior's weight, default 0.9). Or `our`: the
+//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `rh=FILE` (`preview::RACE_HUMAN2`), `hp=X` (the prior's weight, default 0.9). `cl=N`: the preview sees
+//! the row's "closed" state (what the player knew), as N guesses at their sets (the matrix uses the likeliest). Or `our`: the
 //! row's "our", the four we really brought, so the judge can be held against how those games ended; or `any`: a plan of ours at random in each game. The first
 //! is the baseline; the others as their mean difference from it with a 95% interval, in all and by how often the
 //! opponent's six had been seen. The judge: a player for both sides (`US|THEM`: one each), or `rc=TURNS[/PLAYER]`, the race's own games. With `--save`, each preview's scores (`v`) and picks (`p`) are appended to FILE as they finish, and a run
 //! with the same arguments goes on from there after a stop.
 use std::io::{BufRead, Write};
-use vgc::position::from_json;
+use vgc::position::{determinizations, from_json};
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::preview::{parse_race, parse_t1, preview_options, preview_search, race_game, PreviewHistory, Race, OPP_PREVIEW_HISTORY, PREVIEW_RACE, PREVIEW_T1, RACE_HUMAN2};
+use vgc::search::preview::{parse_race, parse_t1, preview_options, preview_search_over, race_game, PreviewHistory, Race, OPP_PREVIEW_HISTORY, PREVIEW_RACE, PREVIEW_T1, RACE_HUMAN2};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::Ctx;
 use vgc::state::*;
@@ -92,7 +93,7 @@ fn main() {
             hist
         });
         let four = |t: &[f32]| (t.len() == 4).then(|| TeamChoice([t[0] as u8, t[1] as u8, t[2] as u8, t[3] as u8]));
-        rows.push((p.battle, four(&t).unwrap(), hist, v["seen"].as_u64().unwrap_or(0), four(&nums(&v["our"]))));
+        rows.push((p.battle, four(&t).unwrap(), hist, v["seen"].as_u64().unwrap_or(0), four(&nums(&v["our"])), v["closed"].clone()));
     }
     rows.truncate(max);
     eprintln!("{} previews, {} settings, {k} games a pick, judge {spec}", rows.len(), settings.len());
@@ -130,7 +131,7 @@ fn main() {
                     let mut out = vec![];
                     loop {
                         let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                        let Some((b, theirs, hist, _, our)) = rows.get(i) else { return out };
+                        let Some((b, theirs, hist, _, our, closed)) = rows.get(i) else { return out };
                         if old.contains_key(&i) {
                             continue;
                         }
@@ -161,7 +162,11 @@ fn main() {
                                 let mine = if *st == "our" {
                                     our.expect("rows with \"our\"")
                                 } else {
-                                    preview_search(b, 0, ms, 1, sd, 3, hp).pick(&mut Xoshiro::new(sd ^ 0x99))
+                                    let boards: Vec<Battle> = match get("cl=").map(|n| n.parse().unwrap()) {
+                                        Some(n) => determinizations(closed, n, sd ^ 0xC1).expect("rows with \"closed\"").into_iter().map(|q| q.battle).collect(),
+                                        None => vec![*b],
+                                    };
+                                    preview_search_over(&boards, 0, ms, 1, sd, 3, hp).pick(&mut Xoshiro::new(sd ^ 0x99))
                                 };
                                 // the order within the leads and the back doesn't matter
                                 let same = |x: &TeamChoice| {

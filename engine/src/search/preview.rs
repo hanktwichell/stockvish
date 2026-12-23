@@ -184,6 +184,18 @@ fn blend_t1(play: &[f32], looks: &[f32], rows: usize, cols: usize, w: f32) -> Ve
 /// With `human` > 0, the opponent brings and leads as human players do (`human::HumanModel::preview_probs`) with that
 /// probability, and plays its best otherwise (a restricted Nash response, as in the turn search).
 pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, horizon: u16, human: f32) -> PreviewResult {
+    preview_search_over(std::slice::from_ref(b), side, time_ms, threads, seed, horizon, human)
+}
+
+/// Whether the preview's settings make use of several boards (`preview_search_over`).
+pub fn over_boards() -> bool {
+    race_setting().turns > 0
+}
+
+/// `preview_search` where the opponent's sets are guesses: `boards` differ only in those, the likeliest first. The race
+/// takes them in turn, game by game; the matrix reads the first.
+pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads: usize, seed: u64, horizon: u16, human: f32) -> PreviewResult {
+    let b = &boards[0];
     let t0 = Instant::now();
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
@@ -205,7 +217,7 @@ pub fn preview_search(b: &Battle, side: usize, time_ms: u64, threads: usize, see
     }
     let race = race_setting();
     if race.turns > 0 && !q_human.is_empty() && b.sides[side].n == 6 {
-        return preview_race(b, side, time_ms, threads, seed, &q_human, race);
+        return preview_race(boards, side, time_ms, threads, seed, &q_human, race);
     }
     let lam = if q_human.is_empty() { 0.0 } else { human.min(1.0) };
     let n = rows * cols;
@@ -564,9 +576,10 @@ fn smooth(opts: &[TeamChoice], sum: &[f64], cnt: &[u32], prior: f64) -> Vec<f64>
 }
 
 /// Our plans raced against each other: every plan still in plays the same games (the same opposing plan, drawn from
-/// `theirs_q`, and the same dice), and the better ones play on (all, then 40, 16 and 6 of them, a quarter of the time
+/// `theirs_q`, the same guess at their sets, and the same dice), and the better ones play on (all, then 40, 16 and 6 of them, a quarter of the time
 /// each).
-fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64, theirs_q: &[f32], race: Race) -> PreviewResult {
+fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, seed: u64, theirs_q: &[f32], race: Race) -> PreviewResult {
+    let b = &boards[0];
     let t0 = Instant::now();
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
@@ -600,7 +613,7 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
             let play = |k: u64| -> Vec<f32> {
                 let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
                 let was = super::human::MODEL_OVERRIDE.with(|c| c.replace(if k % 2 == 1 && second.is_some() { second } else { first }));
-                let r = alive.iter().map(|&i| race_game(b, side, mine[i], them, sd, race)).collect();
+                let r = alive.iter().map(|&i| race_game(&boards[(k / 2) as usize % boards.len()], side, mine[i], them, sd, race)).collect();
                 super::human::MODEL_OVERRIDE.with(|c| c.set(was));
                 r
             };
@@ -637,7 +650,7 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
                 .iter()
                 .map(|&i| {
                     let mut rng = Xoshiro::new(sd);
-                    let mut t = *b;
+                    let mut t = boards[k as usize % boards.len()];
                     t.team_preview(&mut Ctx::new(&mut rng), if side == 0 { [mine[i], them] } else { [them, mine[i]] });
                     super::player::quick_value_with(&t, side, 1, &mut rng, None)
                 })

@@ -12,7 +12,7 @@ use serde_json::Value;
 use std::io::{BufRead, Write};
 use vgc::position::{determinizations, from_json, team_choice_string, Position};
 use vgc::rng::Xoshiro;
-use vgc::search::preview::preview_search;
+use vgc::search::preview::{over_boards, preview_search_over};
 use vgc::search::player::obs_likelihoods;
 use vgc::search::{search_multi, SearchParams};
 use vgc::state::RequestKind;
@@ -30,6 +30,9 @@ struct BringPrior {
     /// the opponent's leads, from the game's first move request
     leads: Option<[u8; 2]>,
 }
+
+/// How many guesses at the opponent's sets the preview's race plays over.
+const PREVIEW_BOARDS: usize = 16;
 
 /// The model that plays, Stockvish Dragonite v1.x, as the ladder counts its versions (the crate's own version stays put: other
 /// builds lock it).
@@ -378,7 +381,12 @@ fn go(
     let human = if vgc::search::style::Style::from_env() == Some(vgc::search::style::Style::Minimax) { 0.0 } else { human };
     let b = &p.battle;
     if b.request == RequestKind::TeamPreview {
-        let r = preview_search(b, p.side, ms, threads, rng.next_u64(), 3, human);
+        // closed sheets: the race plays several guesses at their sets
+        let boards: Vec<vgc::state::Battle> = match over_boards().then(|| determinizations(json, PREVIEW_BOARDS, rng.next_u64())) {
+            Some(Ok(ps)) => ps.into_iter().map(|q| q.battle).collect(),
+            _ => vec![*b],
+        };
+        let r = preview_search_over(&boards, p.side, ms, threads, rng.next_u64(), 3, human);
         // `$VGC_PICK_PREVIEW=max`: the likeliest team choice instead of a draw from the mix
         let greedy = std::env::var("VGC_PICK_PREVIEW").as_deref() == Ok("max");
         let pick = if greedy {
