@@ -1,0 +1,208 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733339521-usobtdfs56fjw59bx356258h03t8pw7pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T14:05:27.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1739,
+  "ratingAfter": 1755,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1674,
+  "preview": [
+   "Primarina",
+   "Regidrago",
+   "Farigiraf",
+   "Annihilape",
+   "Charizard",
+   "Incineroar"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Annihilape",
+   "Charizard",
+   "Regidrago"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Annihilape"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Annihilape",
+    "moves": [
+     "Rage Fist"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Weather Ball"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1426",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.765",
+    "oppbring {\"mons\":[{\"name\":\"Primarina\",\"lead\":0.159,\"bring\":0.801},{\"name\":\"Regidrago\",\"lead\":0.276,\"bring\":0.613},{\"name\":\"Farigiraf\",\"lead\":0.549,\"bring\":0.705},{\"name\":\"Annihilape\",\"lead\":0.195,\"bring\":0.497},{\"name\":\"Charizard\",\"lead\":0.247,\"bring\":0.598},{\"name\":\"Incineroar\",\"lead\":0.574,\"bring\":0.786}],\"leads\":[{\"lead\":[\"Farigiraf\",\"Incineroar\"],\"p\":0.280},{\"lead\":[\"Annihilape\",\"Incineroar\"],\"p\":0.091},{\"lead\":[\"Farigiraf\",\"Charizard\"],\"p\":0.087},{\"lead\":[\"Regidrago\",\"Incineroar\"],\"p\":0.079},{\"lead\":[\"Charizard\",\"Incineroar\"],\"p\":0.070}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1436",
+     "p": 0.479
+    },
+    {
+     "choice": "team 1426",
+     "p": 0.289
+    },
+    {
+     "choice": "team 1624",
+     "p": 0.225
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 54804 rows 47 cols 54 dets 4 value 0.847 time 2066 human 0.835"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.984",
+    "sims 47535 rows 47 cols 48 dets 4 value 0.950 time 2018 human 0.885"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.955",
+    "sims 46021 rows 54 cols 30 dets 4 value 0.995 time 2009 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
