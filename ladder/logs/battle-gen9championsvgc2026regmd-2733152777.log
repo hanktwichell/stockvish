@@ -1,0 +1,119 @@
+|t:|1797994060
+|gametype|doubles
+|player|p1|Opponent|265|1779
+|player|p2|Stockvishy|266|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797994068
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1797994072
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1797994072
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|2
+|
+|t:|1797994074
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|44/100
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Pelipper|Weather Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797994076
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797994078
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Raichu|31/137
+|-damage|p2b: Kingambit|104/207
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797994081
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797994084
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Basculegion|Ice Beam|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|76/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

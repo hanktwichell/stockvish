@@ -1,0 +1,191 @@
+|t:|1797991997
+|gametype|doubles
+|player|p1|Opponent|265|1634
+|player|p2|Stockvishy|266|1670
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797992005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797992021
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2a: Incineroar|Flare Blitz|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|6/100
+|-status|p1a: Sinistcha|brn
+|-damage|p2a: Incineroar|144/172|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|-damage|p2a: Incineroar|90/172|[from] Recoil
+|
+|-damage|p1a: Sinistcha|1/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797992040
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Incineroar|[spread] p2a
+|-miss|p1b: Gholdengo|p2b: Regidrago
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Incineroar
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797992042
+|switch|p2a: Gengar|Gengar, L50, M|135/135
+|turn|3
+|
+|t:|1797992058
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|6/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Gengar|127/135|[from] Sandstorm
+|-damage|p2b: Regidrago|231/275|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797992075
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Excadrill|High Horsepower|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p1b: Tyranitar|Knock Off|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|131/187
+|-enditem|p2b: Sneasler|White Herb|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|120/187|[from] Sandstorm
+|upkeep
+|
+|t:|1797992075
+|switch|p2a: Regidrago|Regidrago, L50|231/275
+|turn|5
+|
+|t:|1797992093
+|move|p2b: Sneasler|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Tyranitar|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Regidrago|137/275
+|-damage|p2b: Sneasler|87/187
+|move|p2a: Regidrago|Earth Power|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|62/100
+|-damage|p2a: Regidrago|110/275|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|76/187|[from] Sandstorm
+|-damage|p2a: Regidrago|93/275|[from] Sandstorm
+|upkeep
+|
+|t:|1797992093
+|switch|p1a: Gholdengo|Gholdengo, L50|90/100
+|turn|6
+|
+|t:|1797992103
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Tyranitar|Knock Off|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Regidrago|[spread] 
+|-activate|p2a: Regidrago|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|65/187|[from] Sandstorm
+|-damage|p2a: Regidrago|76/275|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1797992113
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Regidrago|[spread] p2b
+|-miss|p1a: Gholdengo|p2a: Regidrago
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|-damage|p1a: Gholdengo|80/100|[from] item: Life Orb
+|move|p2a: Regidrago|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|13/100
+|-damage|p2a: Regidrago|49/275|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1797992119
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Tyranitar|Knock Off|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797992125
+|move|p1b: Tyranitar|Knock Off|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-enditem|p2a: Regidrago|Life Orb|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2a: Regidrago
+|
+|win|Opponent

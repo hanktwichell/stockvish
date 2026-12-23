@@ -314,9 +314,24 @@ The qualifier gave 13 teams 100 ladder games each with the same engine version a
 | Raichu / Salamence | 1635 | 51.7 | 41.0 |
 | Froslass veil | 1632 | 52.9 | 52.9 |
 
-- **Averaged over our lists, the simulator says nothing about the ladder order:** correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
+- **Averaged over our lists, we found no link between the simulator and the ladder order** (14 teams can't rule out a modest one): correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
 - **Single matchups carry some signal.** In 726 qualifier and trial games with an opponent from our lists, the simulator's view of that matchup (beyond how hard the list is for everyone) predicts the result: coefficient 0.43 ± 0.13. Older games agree less: 0.28 ± 0.16 in v1.2 and 0.08 ± 0.09 in v1.3 (two teams each). Pooled, it is real but modest.
 - **Which lists are hard in the simulator does not match** which opponents are hard on the ladder (−0.28 ± 0.16). People play those teams, not our engine.
 - **The ladder is a small field.** 107 different sixes made up 1,881 games, and the 50 most common made up 92.6%.
 
-**What changes.** `scripts/ladder-opponents.py --field meta/ladder-field --since 2026-12-22T08:32 --top 50` rebuilds those 50 teams with a weight for each (`weights.json`). A ladder estimate should be the weighted average over this field, not an even average over tournament lists. Running now: the 14 teams, Floette Goodstuff and the Martyrs against it, 200 games each (seed 9601). Until that shows a useful correlation, a simulator score alone is not a reason to put a team on the ladder.
+**The follow-up (Dec 23): against the teams we really meet.** `scripts/ladder-opponents.py --field meta/ladder-field --since 2026-12-22T08:32 --top 50` rebuilds the 50 most-met teams with a weight for each (`weights.json`) and how they really open (`previews.json`). `engine-rate.mjs --weights` plays each list as often as we meet it. `scripts/sim-vs-ladder.py` then compares a simulator setting with 2,191 ladder games (v1.3.1 and v1.3.2) in two ways: does it rank the 14 teams, and does it know which matchups are good for which team, beyond the team's and the opponent's general strength (1 would be perfect, 0 useless)?
+
+| Simulator setting (`results/engine/field-*`) | Games per team | Ranks teams (correlation) | Knows matchups (coefficient) | z |
+|---|---|---|---|---|
+| **Full strength** (`search:200:hp=0.9:max:p=480:te=5`) | 396 | 0.33 | **0.35 ± 0.08** | **4.6** |
+| Middle (`search:20`, the forge's screening player) | 404 | 0.45 | 0.04 ± 0.06 | 0.7 |
+| Fast (`quick`) | 488 | 0.44 | -0.03 ± 0.05 | -0.6 |
+| Fast against human-like play (`opp=human`) | 488 | 0.25 | 0.15 ± 0.06 | 2.5 |
+
+- **Full strength knows matchups; the cheaper players don't.** The result holds without any one team (0.30 to 0.41). When each team is given another team's simulator record, 300 shuffles average z = -0.35 with a spread of 1.26 and never pass 3.4, so the real z is nearer 4 than 4.6.
+- **No setting is good at ranking teams.** The correlations are too close, with 14 teams, to prefer one setting (90% intervals run from about 0 to 0.7). Real differences between the teams are about 40 rating points (standard deviation), so a perfect simulator would reach about 0.78. Most of these teams were picked with a simulator in the first place, which hides some of its skill. Every setting puts Perish last.
+- **Real openings did not help** at the fast setting: letting the lists pick their four as the real teams do (`--leads`) gave 0.26 for ranking, and 0.08 together with `--opp human`, inside the noise of the 0.44 without.
+- **Mind the engine version.** Against Charizard / Garchomp / Kingambit / Regidrago / Sneasler / Whimsicott all our teams together went 22-110 with v1.3 and 50-66 with v1.3.1, where ratings predicted 49 wins both times. Matchup records from different versions must not be pooled.
+- **Two faults found on the way.** Without `--weights` the Engine draws lists at random: with 200 games, 8 of the 50 lists got none in `field-strong-a`. And 16 sets on the rebuilt lists had a usage spread for the wrong attack stat (Garchomp with four physical moves and 32 Sp. Atk); fixed in `ladder-field`, `ladder-fit`, `ladder-hold` and `ladder-gardevoir`. Results before Dec 23 on those lists used the wrong spreads.
+
+**What this means for the forge.** It screens with a player that does not see real matchups, so its early rounds partly sort by noise. Teams go on the ladder on ladder evidence; the full-strength simulator is for matchups and for checking changes. Being tested now: whether a cheaper player that expects human-like opponents keeps the matchup signal and can take over the screening.

@@ -1,0 +1,151 @@
+|t:|1797990139
+|gametype|doubles
+|player|p1|Stockvishy|266|1816
+|player|p2|Opponent|1|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1797990147
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1797990150
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, F
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|31/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1797990150
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1797990153
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1a: Dragonite|Dragon Pulse|p2a: Camerupt
+|-damage|p2a: Camerupt|50/100g
+|move|p2a: Camerupt|Heat Wave|p1a: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|149/168
+|-damage|p1b: Farigiraf|119/224
+|
+|-heal|p1b: Farigiraf|133/224|[from] Grassy Terrain
+|-heal|p2a: Camerupt|57/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797990155
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Camerupt
+|-activate|p2a: Camerupt|move: Protect
+|move|p2b: Rillaboom|U-turn|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|115/168
+|
+|t:|1797990156
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100|[from] U-turn
+|
+|-heal|p1b: Farigiraf|147/224|[from] Grassy Terrain
+|-heal|p2a: Camerupt|63/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797990158
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Camerupt|Protect||[still]
+|-fail|p2a: Camerupt
+|move|p1a: Dragonite|Dragon Pulse|p2a: Camerupt
+|-crit|p2a: Camerupt
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|40/168
+|
+|-heal|p1b: Farigiraf|161/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797990159
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|5
+|
+|t:|1797990161
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Rillaboom|Grassy Glide||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom
+|move|p1a: Dragonite|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|3/100
+|-damage|p2b: Kingambit|14/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-heal|p2a: Rillaboom|9/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|175/224|[from] Grassy Terrain
+|-heal|p2b: Kingambit|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797990163
+|switch|p1a: Sneasler|Sneasler, L50, F|140/155
+|turn|6
+|
+|t:|1797990166
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-damage|p1a: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

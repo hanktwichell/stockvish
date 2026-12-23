@@ -1,0 +1,143 @@
+|t:|1797991132
+|gametype|doubles
+|player|p1|Opponent|101|1529
+|player|p2|Stockvishy|266|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797991141
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797991144
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Gengar|Sludge Bomb|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Basculegion|Liquidation|p2a: Indeedee
+|-damage|p2a: Indeedee|44/154
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797991144
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797991147
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Gengar|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Gengar|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|236/275
+|-damage|p2b: Gengar|62/135
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797991149
+|move|p2b: Gengar|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Heat Wave|p2b: Gengar|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|197/275
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Regidrago|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|35/100
+|-damage|p2a: Regidrago|170/275|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797991151
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Gardevoir|atk|1
+|-ability|p2b: Gardevoir|Flash Fire|Trace|[from] ability: Trace|[of] p1b: Heatran
+|turn|4
+|
+|t:|1797991155
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Gardevoir
+|-supereffective|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|15/171
+|move|p2b: Gardevoir|Expanding Force|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Heatran|11/100
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797991158
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Gardevoir|Trick Room|p2b: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2b: Gardevoir
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797991160
+|switch|p2a: Indeedee|Indeedee-F, L50, F|44/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Gardevoir|Expanding Force|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

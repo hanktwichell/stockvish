@@ -1,0 +1,183 @@
+|t:|1797992872
+|gametype|doubles
+|player|p1|Opponent|1|1808
+|player|p2|Stockvishy|266|1824
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797992884
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797992890
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Incineroar
+|-damage|p2b: Incineroar|118/172
+|
+|upkeep
+|turn|2
+|
+|t:|1797992893
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|move|p1a: Sneasler|Dire Claw|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|131/165
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|18/100
+|-damage|p2b: Incineroar|73/172|[from] Recoil
+|move|p1b: Primarina|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Dragapult|95/165
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1797992895
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1797992900
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|106/204
+|-status|p2b: Rillaboom|slp
+|move|p2a: Dragapult|Shadow Ball|p1b: Salamence
+|-damage|p1b: Salamence|53/100
+|-unboost|p1b: Salamence|spd|1
+|-damage|p2a: Dragapult|79/165|[from] item: Life Orb
+|cant|p2b: Rillaboom|slp
+|
+|-heal|p1a: Sneasler|24/100|[from] Grassy Terrain
+|-heal|p2a: Dragapult|89/165|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|118/204 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797992903
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Sneasler|Throat Chop|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|5/165
+|-start|p2a: Dragapult|Throat Chop|[silent]
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Indeedee
+|-status|p1b: Indeedee|brn
+|cant|p2b: Rillaboom|slp
+|
+|-damage|p1b: Indeedee|93/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797992906
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|69/173
+|-status|p2a: Floette|psn
+|-curestatus|p2b: Rillaboom|slp|[msg]
+|move|p2b: Rillaboom|High Horsepower|p1b: Indeedee
+|-damage|p1b: Indeedee|72/100 brn
+|-damage|p2b: Rillaboom|84/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|-damage|p2a: Floette|48/173 psn|[from] psn
+|-damage|p1b: Indeedee|66/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1797992912
+|switch|p2b: Dragapult|Dragapult, L50, F|5/165
+|move|p1a: Sneasler|Dire Claw|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Indeedee|16/100 brn
+|faint|p1a: Sneasler
+|move|p1b: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-damage|p1b: Indeedee|10/100 brn|[from] brn
+|upkeep
+|
+|t:|1797992917
+|switch|p1a: Salamence|Salamence, L50, M|53/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|84/204
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1797992922
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|
+|-heal|p2a: Rillaboom|96/204|[from] Grassy Terrain
+|-heal|p1b: Indeedee|16/100 brn|[from] Grassy Terrain
+|-damage|p1b: Indeedee|10/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1797992925
+|move|p2a: Rillaboom|Grassy Glide|p1a: Salamence
+|-resisted|p1a: Salamence|2
+|-damage|p1a: Salamence|48/100
+|move|p1a: Salamence|Double-Edge|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Salamence|29/100|[from] Recoil
+|
+|win|Opponent

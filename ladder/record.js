@@ -229,9 +229,13 @@ function results(games) {
       out.push('');
     });
   }
+  // the same teams with their original and with tuned spreads
+  for (const v of VERSIONS.filter(v => v.spreads)) {
+    const x = v.spreads, wl = t => { const gs = games.filter(g => g.version === v.version && g.date >= x.start && g.arm === x.arm && g.us.team === t); return `${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length}`; };
+    out.push(`## Stockvish Dragonite v${v.version}: old spreads against new`, '', `The same teams with their original spreads and with spreads tuned by Stockvish Tyranitar, shuffled together, ${x.per} games each, all ${x.arm}.`, '', '| Team | Original | Tuned |', '|---|---|---|', ...x.pairs.map(p => `| ${p.team} | ${wl(p.team)} | ${wl(p.tuned)} |`), ''); }
   // a shuffled set of combos (the qualifier): ranked by performance rating, the rating at which the expected wins equal the actual ones
   for (const v of VERSIONS.filter(v => v.combos)) {
-    const rows = v.combos.map(c => { const xs = games.filter(g => g.version === v.version && g.us.team === c.team && g.arm === c.arm), r = xs.filter(g => g.them.rating != null && (g.result === 'win' || g.result === 'loss'));
+    const rows = v.combos.map(c => { const xs = games.filter(g => g.version === v.version && (!v.comboEnd || g.date < v.comboEnd) && g.us.team === c.team && g.arm === c.arm), r = xs.filter(g => g.them.rating != null && (g.result === 'win' || g.result === 'loss'));
       const w = r.filter(g => g.result === 'win').length, p = x => r.map(g => 1 / (1 + 10 ** ((g.them.rating - x) / 400)));
       let lo = 0, hi = 4000; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
       const perf = w && w < r.length ? {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))} : null;

@@ -12,11 +12,12 @@ def rec(rs, of=KA):
     return f"{w}-{len(rs)-w-t}" + (f"-{t}" if t else "")
 def pct(rs, of=KA):
     p = sum(map(pts, rs)) / len(rs); return 100 * (p if of == KA else 1 - p)
-# games of one pairing share both teams, so the error is taken over pairings
-cell = collections.defaultdict(list)
-for r in R: cell[r["i"], r["j"]].append(r)
+# Every pairing is played both ways round, so what one team has over the other cancels between (i, j) and (j, i): the error
+# is taken over pairs of teams, both ways round together
+cell = collections.defaultdict(list); pair = collections.defaultdict(list)
+for r in R: cell[r["i"], r["j"]].append(r); pair[tuple(sorted((r["i"], r["j"])))].append(r)
 p = sum(map(pts, R)) / n
-m = [sum(map(pts, c)) - p * len(c) for c in cell.values()]
+m = [sum(map(pts, c)) - p * len(c) for c in pair.values()]
 se = math.sqrt(sum(x * x for x in m)) / n
 print(f"# {who['title']}\n")
 print(f"**{A} {rec(R)} {B}** ({100*p:.1f}% ± {196*se:.1f} for {A}, 95%) over {n} games, {len(cell)} pairings of {len(T)} teams.\n")
