@@ -61,7 +61,7 @@ impl Reader {
 /// The same action, whether or not it Mega Evolves on the way
 pub fn alike(a: &Joint, b: &Joint) -> bool { (0..2).all(|i| match (a[i], b[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: s, target: t, .. }) => slot == s && target == t, (x, y) => x == y }) }
 /// An action of the other side: how likely each of the fitted players is to take it, then some other sensible player
-pub const KINDS: usize = 3;
+pub const KINDS: usize = 4;
 pub type Guess = (Joint, [f32; KINDS]);
 /// What `side` might do here, by each kind of player
 pub fn expect<J: Judge + ?Sized>(r: &[Reader], judge: &J, c: &Chart, b: &Battle, side: usize) -> Vec<Guess> {
@@ -79,6 +79,8 @@ pub const LEAST: f32 = 0.018;
 impl Watch {
     /// `start`: the kinds' chances before the first move; `cap`: how far to count on a prediction when it is surely one of them
     pub fn new(start: [f32; KINDS], cap: f32) -> Watch { let mut w = Watch { odds: start, cap, last: vec![] }; w.level(); w }
+    /// Only the first kind or a stranger
+    pub fn one(p: f32, cap: f32) -> Watch { let mut s = [0.0; KINDS]; s[0] = p; s[KINDS - 1] = 1.0 - p; Watch::new(s, cap) }
     /// Chances again, none of those we began with below the least (a kind that began with none stays out)
     fn level(&mut self) { for _ in 0..2 { let t: f32 = self.odds.iter().sum(); for x in &mut self.odds { if *x > 0.0 { *x = (*x / t).max(LEAST); } } } let t: f32 = self.odds.iter().sum(); self.odds.iter_mut().for_each(|x| *x /= t); }
     pub fn trust(&self) -> f32 { self.cap * (1.0 - self.odds[KINDS - 1]) }
