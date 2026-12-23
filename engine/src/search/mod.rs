@@ -537,6 +537,10 @@ pub struct MoveRace {
     pub keep: usize,
 }
 
+/// How many games of the race weigh as much as the search does (a game's result between two choices is about 0.3 off,
+/// the search's difference between them about 0.04).
+const RACE_DOUBT: f64 = 60.0;
+
 pub fn parse_move_race(s: &str) -> Option<MoveRace> {
     let mut it = s.split('/');
     let turns = it.next()?.parse().ok()?;
@@ -901,6 +905,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         let (mut rsum, mut k) = (vec![0f64; rows], 0u64);
         let (sims0, share) = (sims, r.share as f64);
         let raced = alive.clone();
+        // the first half of what time is left for all of them, the second for the best three
+        let from = t0.elapsed().as_millis() as f64;
+        let left = (whole.time_ms as f64 - from).max(0.0);
         let mut halfway = (vec![], 1.0);
         for (stage, keep) in [(1.0, r.keep), (2.0, 3)] {
             if stage > 1.0 {
@@ -928,8 +935,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                         sims += n as u64;
                     }
                 }
-                let part = 1.0 - share * (1.0 - stage / 2.0);
-                let time_up = t0.elapsed().as_millis() as f64 >= whole.time_ms as f64 * part;
+                let time_up = t0.elapsed().as_millis() as f64 >= from + left * stage / 2.0;
                 if time_up || (whole.max_sims > 0 && (sims - sims0) as f64 >= whole.max_sims as f64 * share * stage / 2.0) {
                     break;
                 }
@@ -940,12 +946,19 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         let mean = |v: &[f64], n: f64| alive.iter().map(|&i| v[i]).sum::<f64>() / alive.len() as f64 / n;
         let gap = mean(&rsum, k as f64) - mean(&halfway.0, halfway.1);
         let rate = |i: usize| (if alive.contains(&i) { rsum[i] / k as f64 } else { halfway.0[i] / halfway.1 + gap }) as f32;
+        // a race cut short by the clock says little: its say grows with its games
+        let trust = |i: usize| { let n = if alive.contains(&i) { k as f64 } else { halfway.1 }; r.weight * (n / (n + RACE_DOUBT)) as f32 };
         // the race's differences, at the search's level
-        let shift = raced.iter().map(|&i| row_values[i] - rate(i)).sum::<f32>() / raced.len() as f32;
+        let shift = raced.iter().map(|&i| trust(i) * (row_values[i] - rate(i))).sum::<f32>() / raced.iter().map(|&i| trust(i)).sum::<f32>().max(1e-9);
+        if std::env::var_os("VGC_RACE_DEBUG").is_some() {
+            for &i in &raced {
+                eprintln!("{:<40} search {:.3} race {:.3} weight {:.2} games {k}", b.choice_string(side, &mine[i]), row_values[i], rate(i), trust(i));
+            }
+        }
         for &i in &raced {
-            let d = r.weight * (rate(i) + shift - row_values[i]);
-            row_values[i] += d;
-            row_worst[i] += d;
+            let v = (row_values[i] + trust(i) * (rate(i) + shift - row_values[i])).clamp(0.0, 1.0);
+            row_worst[i] = (row_worst[i] + v - row_values[i]).clamp(0.0, 1.0);
+            row_values[i] = v;
         }
         // the best of them, by any reading of the result
         let top = raced.iter().map(|&i| row_values[i]).fold(f32::MIN, f32::max);

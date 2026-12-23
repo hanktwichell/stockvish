@@ -200,12 +200,14 @@ fn move_race_ranks_the_best_moves() {
         MOVE_RACE.with(|c| c.set(None));
         x
     };
+    let raced_ok = |v: &[f32]| v.iter().all(|x| (-0.001..=1.001).contains(x));
     let (off, zero, on) = (run("0"), run("4/0.5/0"), run("4/0.5/1"));
     for r in [&zero, &on] {
         assert!((r.policy.iter().sum::<f32>() - 1.0).abs() < 1e-3);
         let top = (0..r.choices.len()).max_by(|&a, &b| r.row_values[a].partial_cmp(&r.row_values[b]).unwrap()).unwrap();
         assert_eq!(r.best(), r.choices[top]);
-        assert!(r.row_values.iter().zip(&r.row_worst).all(|(v, w)| v.is_finite() && w.is_finite()));
+        assert!((0.0..=1.0).contains(&r.value));
+        assert!(raced_ok(&r.row_values) && raced_ok(&r.row_worst));
         assert_eq!(r.choices.len(), off.choices.len());
     }
 }

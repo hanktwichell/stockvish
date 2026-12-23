@@ -1301,3 +1301,11 @@ See the log at the end of this file.
   ladder, adjusted for opponents' ratings and sixes, they are level so far (0 [-40, +41] after 705 games). A rating gap
   between opponents is worth about a third of what Elo assumes on our games, so performance ratings of versions that met
   different opponents don't compare. The next version should alternate with v1.3.2 game by game.
+- Dec 23, **the new networks on unseen turns.** 2,066 of our turns from ladder games neither network was trained on, the
+  opponent's real reply, `--judge play:human` with v1.3's human model, 0.6 s a move, against v1.3.2's networks: the new
+  human model +0.6 ±0.4 points a move, with the new value network too **+1.0 ±0.5**. (On games they may have been trained
+  on they look better, so only unseen ones count.)
+- Dec 23, **the move race** (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, off by default): the last share of a move's time replays
+  the search's best six against the same replies and dice, a few turns played like people and then the evaluation. On top
+  of the new networks +0.1 to +0.3 ±0.55 at 0.6 s: not shown yet; being tested at 2 s. Its say grows with its games
+  (`RACE_DOUBT`): with closed sheets the search's first pass (every pair twice, about 27,000 turns) can leave it few.
