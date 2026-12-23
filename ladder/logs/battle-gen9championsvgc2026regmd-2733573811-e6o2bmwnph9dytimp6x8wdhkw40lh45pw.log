@@ -1,0 +1,97 @@
+|t:|1798069486
+|gametype|doubles
+|player|p1|Opponent|101|1725
+|player|p2|Stockvishy|266|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798069509
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798069514
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|38/100
+|move|p1b: Basculegion|Liquidation|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798069516
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798069534
+|move|p1b: Basculegion|Aqua Jet|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|158/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798069547
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798069549
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|38/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Rillaboom|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|51/207
+|-damage|p1a: Rillaboom|28/100|[from] item: Life Orb
+|
+|-heal|p2b: Kingambit|63/207|[from] Grassy Terrain
+|-heal|p1b: Basculegion|44/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
