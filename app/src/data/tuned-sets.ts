@@ -40,6 +40,8 @@ export interface TunedSpreads {
   games: number;
   /** Sets measured; only those with something better are listed. */
   measured: number;
+  /** What the checking games won, from what the search had said: from + slope x that, and the variance left over. */
+  trust?: { slope: number; from: number; spread: number };
   pokemon: Record<string, Record<string, TunedSpread>>;
 }
 

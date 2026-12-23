@@ -361,16 +361,15 @@ The largest in Reg M-D (win rate in the games the Pokémon is brought to):
 
 178 teams (the finder's, and real ones with a newly covered Pokémon), each with the best sets from the first tuning and from the second, against 80 real lists. ± is one standard error here, in points of win rate.
 
-| Change | Human-like player, 178 teams | The same, on the 90 | Tyranitar's strongest player, 90 teams |
-|---|---|---|---|
-| Items and moves only, usual points on both sides | not run | not run | -0.2 ±0.3 |
-| New points on the new sets | +0.6 ±0.2 | +0.4 ±0.3 | **+1.2 ±0.3** |
-| **New sets and points against the old sets and points** | **+1.1 ±0.3** | +0.8 ±0.4 | +0.2 ±0.3 |
+| Change | Human-like player, 178 teams | Tyranitar's strongest player, 90 teams |
+|---|---|---|
+| New points on the new sets | +0.6 ±0.2 | **+1.2 ±0.3** |
+| New sets and points against the old sets and points | **+1.1 ±0.3** | being measured again |
 
-- The 90 are drawn from the teams whose points change (153 of 178).
-- **At least as good, and only the weaker player says clearly better.** In smaller tests of items and moves alone, the human-like player had them at +0.1 ±0.2 on the finder's teams and +0.4 ±0.3 on real teams with a new Pokémon.
-- **The points are the sure part.** They hold up with the strongest player, so the extra bulk isn't only flattery from weak ones.
-- **What the new sets add is reach:** 121 Pokémon instead of 70, taken from lists people play now. More games on the same sets have little left to give.
+- **Corrected:** this table first gave two more results for the strongest player, +0.2 ±0.3 for everything and -0.2 ±0.3 for items and moves alone. Both were wrong. `tyranitar duel` compares stat points only and takes no items or moves from its second file. `games/src/bin/versions.rs` compares whole teams and is what to use for sets. Results for stat points alone, here and above, aren't affected.
+- In smaller tests of items and moves alone, the human-like player had them at +0.1 ±0.2 on the finder's teams and +0.4 ±0.3 on real teams with a new Pokémon.
+- The points hold up with the strongest player, so the extra bulk isn't only flattery from weak ones.
+- The new sets cover 121 Pokémon instead of 70, taken from lists people play now.
 - The 80 opponents are real lists that were also in the tuning data, so all of this may be slightly flattered.
 
 ## Guessing a closed team's sets
