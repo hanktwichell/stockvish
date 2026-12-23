@@ -1,0 +1,112 @@
+|t:|1798007426
+|gametype|doubles
+|player|p1|Opponent|169|1618
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798007434
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798007459
+|switch|p1a: Gardevoir|Gardevoir, L50, M|100/100
+|-ability|p1a: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p2b: Raichu
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Gardevoir
+|-activate|p1a: Gardevoir|ability: Lightning Rod
+|-ability|p1a: Gardevoir|Lightning Rod|boost
+|-boost|p1a: Gardevoir|spa|1
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|59/100
+|-damage|p1b: Indeedee|48/100
+|move|p1b: Indeedee|Expanding Force|p2b: Raichu|[spread] p2a,p2b
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798007461
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798007480
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Staraptor|Brave Bird|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Staraptor|158/189|[from] Recoil
+|move|p1b: Indeedee|Expanding Force|p2a: Staraptor|[spread] p2a
+|-immune|p2b: Kingambit
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798007482
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798007488
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798007491
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|104/207
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent
