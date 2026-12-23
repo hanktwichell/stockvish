@@ -1,0 +1,220 @@
+|t:|1798050279
+|gametype|doubles
+|player|p1|Stockvishy|266|1781
+|player|p2|Opponent|1|1772
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798050287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798050289
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798050289
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798050292
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Basculegion|Muddy Water|p1b: Rillaboom|[spread] 
+|-activate|p1a: Floette|move: Protect
+|-miss|p2a: Basculegion|p1b: Rillaboom
+|move|p2b: Golisopod|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798050294
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|93/100
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|cant|p2b: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Golisopod|99/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798050296
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Charizard
+|-resisted|p2a: Charizard|2
+|-damage|p2a: Charizard|85/100
+|move|p2b: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|30/204
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|42/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798050298
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|move|p2a: Charizard|Weather Ball|p1b: Garchomp
+|-damage|p1b: Garchomp|79/183
+|move|p1a: Floette|Dazzling Gleam|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Charizard|32/100
+|-damage|p2b: Golisopod|66/100
+|move|p2b: Golisopod|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|5/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Garchomp|90/183|[from] Grassy Terrain
+|-heal|p1a: Floette|15/173|[from] Grassy Terrain
+|-heal|p2b: Golisopod|72/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798050301
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Garchomp|Dragon Pulse|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798050301
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|7
+|
+|t:|1798050303
+|switch|p1a: Rillaboom|Rillaboom, L50, F|42/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Basculegion|Muddy Water|p1b: Garchomp|[spread] 
+|-activate|p1b: Garchomp|move: Protect
+|-miss|p2a: Basculegion|p1a: Rillaboom
+|move|p2b: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2b: Golisopod|84/100|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Garchomp|101/183|[from] Grassy Terrain
+|-heal|p2b: Golisopod|90/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798050306
+|switch|p1a: Floette|Floette-Mega, L50, F|15/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|8
+|
+|t:|1798050308
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Basculegion|Muddy Water|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Floette
+|faint|p1b: Incineroar
+|
+|-weather|none
+|-heal|p2b: Golisopod|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798050311
+|switch|p1a: Garchomp|Garchomp, L50, F|101/183
+|turn|9
+|
+|t:|1798050313
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Basculegion|Ice Beam|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-heal|p1a: Garchomp|112/183|[from] Grassy Terrain
+|-heal|p2b: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798050315
+|move|p2b: Golisopod|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|83/183
+|-damage|p2b: Golisopod|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|62/100
+|move|p2a: Basculegion|Ice Beam|p1a: Garchomp
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent

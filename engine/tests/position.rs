@@ -311,3 +311,23 @@ fn moves_that_the_turn_makes_work() {
     let b = read(serde_json::json!([mon("charizard", "solarpower", "choicescarf", ["weatherball", "heatwave", "solarbeam", "protect"], Some(0)), partner()]), "sunnyday");
     assert!(!useless(&b, 0, 1, false));
 }
+
+/// A guess at their set may name an item or ability this regulation doesn't have (the team book has a few): it counts as
+/// not known, and the search goes on. In our own sets it is an error.
+#[test]
+fn unknown_guesses_are_not_known() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let us = v["side"].as_u64().unwrap_or(0) as usize;
+    for (side, ok) in [(1 - us, true), (us, false)] {
+        for (key, x) in [("item", "aguavberry"), ("ability", "noability")] {
+            let mut v = v.clone();
+            for p in v["sides"][side]["pokemon"].as_array_mut().unwrap() {
+                p[key] = x.into();
+                p.as_object_mut().unwrap().remove("inferred");
+            }
+            assert_eq!(from_json(&v).is_ok(), ok, "{key} of side {side}");
+            assert_eq!(determinizations(&v, 4, 1).is_ok(), ok, "{key} of side {side}");
+        }
+    }
+}

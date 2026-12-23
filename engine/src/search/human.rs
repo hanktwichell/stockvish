@@ -65,7 +65,7 @@ pub fn pair_features(o: &SlotChoice, q: &SlotChoice, f: &[f32; N], g: &[f32; N])
     out
 }
 
-fn idx(name: &str) -> usize {
+pub fn idx(name: &str) -> usize {
     NAMES.iter().position(|n| *n == name).unwrap()
 }
 
@@ -719,6 +719,34 @@ impl HumanModel {
             }
         }
         out
+    }
+}
+
+impl HumanModel {
+    /// What the model knows of each of a side's joint `choices`: the two options' features `which` added up, then the
+    /// pair's features.
+    pub fn joint_features(&self, b: &Battle, side: usize, choices: &[Choice], which: &[usize]) -> Vec<Vec<f32>> {
+        let mut per: [HashMap<SlotChoice, [f32; N]>; 2] = [HashMap::new(), HashMap::new()];
+        for slot in 0..2 {
+            let p = Pos::new(side, slot);
+            if b.is_active_alive(p) {
+                let opts = b.slot_options(side, slot, false);
+                let f = option_features(b, p, &opts, self.dmg);
+                per[slot].extend(opts.into_iter().zip(f));
+            }
+        }
+        choices
+            .iter()
+            .map(|c| {
+                let x = [per[0].get(&c.slots[0]), per[1].get(&c.slots[1])];
+                let mut f: Vec<f32> = which.iter().map(|&i| x.iter().flatten().map(|x| x[i]).sum()).collect();
+                f.extend(match x {
+                    [Some(a), Some(b)] => pair_features(&c.slots[0], &c.slots[1], a, b),
+                    _ => [0.0; PN],
+                });
+                f
+            })
+            .collect()
     }
 }
 

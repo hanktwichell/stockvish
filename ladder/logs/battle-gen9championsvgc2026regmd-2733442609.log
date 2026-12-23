@@ -1,0 +1,174 @@
+|t:|1798049922
+|gametype|doubles
+|player|p1|Opponent|170|1800
+|player|p2|Stockvish Bot|266|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798049989
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798050005
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|57/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|
+|-heal|p1a: Dondozo|90/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798050020
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|76/100
+|move|p1a: Dondozo|Order Up|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|15/207
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|82/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798050035
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Kingambit|Low Kick|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|
+|-heal|p1a: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798050050
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|61/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|33/100
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|83/168
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|40/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798050066
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|27/100
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798050068
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798050083
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|20/100y
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798050085
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798050100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1a: Dondozo|32/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798050115
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion
+|-damage|p2a: Basculegion|62/210
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798050131
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|9
+|
+|t:|1798050146
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: tatsugiristretchy|Muddy Water|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798050161
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

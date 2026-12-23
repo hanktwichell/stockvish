@@ -14,6 +14,7 @@ pub mod mlp;
 pub mod nash;
 pub mod player;
 pub mod preview;
+pub mod reply;
 pub mod style;
 
 use crate::dex::*;
@@ -164,8 +165,24 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     false
 }
 
+thread_local! {
+    /// Whether the root's search tries a second Protect in a row (a one in three chance): 0 never, 1 for them, 2 for us
+    /// too. A player's own setting (`ag=`), over $VGC_AGAIN. People do it on about one turn in 25.
+    pub static AGAIN: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+fn again() -> u8 {
+    static ENV: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    AGAIN.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_AGAIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0)))
+}
+
 /// Joint choices worth searching for `side` at the current request.
 pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
+    candidates_again(b, side, false)
+}
+
+/// The same, with a second Protect in a row among them if `again`.
+fn candidates_again(b: &Battle, side: usize, again: bool) -> Vec<Choice> {
     if b.request != RequestKind::Move {
         return b.legal_choices(side, false);
     }
@@ -174,7 +191,8 @@ pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
     for slot in 0..2 {
         let p = Pos::new(side, slot);
         let opts = b.slot_options(side, slot, true);
-        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o)).collect();
+        let twice = |o: &SlotChoice| matches!(*o, SlotChoice::Move { slot, .. } if slot < 4 && dex().mv(b.m(p).moves[slot as usize]).stalling);
+        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o) || (again && twice(o))).collect();
         per[slot] = if kept.is_empty() { opts } else { kept };
         can_mega[slot] = per[slot].iter().any(|o| matches!(o, SlotChoice::Move { mega: true, .. }));
     }
@@ -629,7 +647,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         }
         None => p,
     };
-    let mut mine = candidates(b, side);
+    let mut mine = candidates_again(b, side, again() >= 2);
     for c in extra {
         if !mine.contains(c) {
             mine.push(*c);
@@ -639,7 +657,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut blocks: Vec<(usize, usize, f32)> = vec![];
     let mut col_of: Vec<(u16, u16)> = vec![];
     for (k, d) in dets.iter().enumerate() {
-        let t = candidates(d, 1 - side);
+        let t = candidates_again(d, 1 - side, again() >= 1);
         blocks.push((col_of.len(), t.len(), 1.0));
         for j in 0..t.len() {
             col_of.push((k as u16, j as u16));
@@ -651,7 +669,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     // the human policy's play, per guess (block); or, with OPP_PRIOR set, that given play
     let lam = if p.human > 0.0 { p.human.min(1.0) } else { 0.0 };
     let prior = OPP_PRIOR.with(|o| o.borrow().clone());
-    let q_human: Vec<f32> = match (&prior, human::model()) {
+    let mut q_human: Vec<f32> = match (&prior, human::model()) {
         (Some(pr), _) if lam > 0.0 => theirs_k
             .iter()
             .flat_map(|t| {
@@ -778,7 +796,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     };
     // what our own turn 1s in earlier games against them say about these choices
     let own = human::own_opening_bonus(b, side, &mine);
-    let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
+    let solve = |q_human: &[f32], sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
         let m: Vec<f32> = (0..n)
             .map(|i| {
                 let v = if dcnt[i] > 0 {
@@ -831,7 +849,28 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         cnt[idx] += 1;
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-    let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt, lam);
+    // the second look (`reply`): the human model's chances again, now that every pair has been tried
+    if lam > 0.0 && prior.is_none() && b.request == RequestKind::Move {
+        let tap = reply::TAP.with(|t| t.borrow().is_some());
+        if let (true, Some(hm)) = (tap || reply::model().is_some(), human::model()) {
+            for (k, &(start, len, _)) in blocks.iter().enumerate() {
+                let ours = hm.joint_probs(&dets[k], side, &mine);
+                let at = |i: usize, j: usize| {
+                    let x = i * cols + start + j;
+                    let v = (sum[x] / cnt[x].max(1) as f64) as f32;
+                    if side == 0 { v } else { 1.0 - v }
+                };
+                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
+                if let Some(r) = reply::model() {
+                    q_human[start..start + len].copy_from_slice(&r.probs(&f));
+                }
+                if k == 0 && tap {
+                    reply::TAP.with(|t| *t.borrow_mut() = Some(f));
+                }
+            }
+        }
+    }
+    let (mut sol, _) = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam);
     let budget = |sims: u64| (p.max_sims == 0 || sims < p.max_sims) && (t0.elapsed().as_millis() as u64) < p.time_ms;
     let shallow_ms = ((1.0 - p.deep.clamp(0.0, 1.0)) * p.time_ms as f32) as u64;
     while budget(sims) {
@@ -875,7 +914,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 dcnt[idx] += 1;
             }
             sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-            sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
+            sol = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam).0;
             continue;
         }
         // spend samples where the equilibrium (and near-equilibrium) play is
@@ -899,9 +938,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             cnt[idx] += 1;
         }
         sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-        sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
+        sol = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam).0;
     }
-    let (sol_m, m_final) = solve(&sum, &cnt, &dsum, &dcnt, lam);
+    let (sol_m, m_final) = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam);
     let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
     let mut row_values: Vec<f32> = (0..rows)
         .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
@@ -1005,7 +1044,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     }
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let (opp_eq, eq_value) = if lam > 0.0 {
-        let e = solve(&sum, &cnt, &dsum, &dcnt, 0.0).0;
+        let e = solve(&q_human, &sum, &cnt, &dsum, &dcnt, 0.0).0;
         (e.col[..theirs.len()].to_vec(), e.value)
     } else {
         (opp_policy.clone(), sol.value)
