@@ -1,0 +1,279 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733243193",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:14:24.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733243193",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p1",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1355,
+  "ratingAfter": 1372,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1304,
+  "preview": [
+   "Pelipper",
+   "Archaludon",
+   "Dragonite",
+   "Sableye",
+   "Sinistcha-Masterpiece",
+   "Swampert"
+  ],
+  "brought": [
+   "Swampert",
+   "Pelipper",
+   "Archaludon",
+   "Sinistcha-Masterpiece"
+  ],
+  "leads": [
+   "Swampert",
+   "Pelipper"
+  ],
+  "revealed": [
+   {
+    "species": "Swampert",
+    "moves": [
+     "Ice Punch"
+    ],
+    "item": "Swampertite",
+    "ability": null,
+    "mega": "Swampert-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "Hurricane"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Archaludon",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sinistcha-Masterpiece",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5623",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.575",
+    "oppbring {\"mons\":[{\"name\":\"Pelipper\",\"lead\":0.434,\"bring\":0.814},{\"name\":\"Archaludon\",\"lead\":0.318,\"bring\":0.913},{\"name\":\"Dragonite\",\"lead\":0.110,\"bring\":0.267},{\"name\":\"Sableye\",\"lead\":0.486,\"bring\":0.620},{\"name\":\"Sinistcha-Masterpiece\",\"lead\":0.083,\"bring\":0.577},{\"name\":\"Swampert\",\"lead\":0.569,\"bring\":0.809}],\"leads\":[{\"lead\":[\"Pelipper\",\"Swampert\"],\"p\":0.263},{\"lead\":[\"Sableye\",\"Swampert\"],\"p\":0.237},{\"lead\":[\"Archaludon\",\"Sableye\"],\"p\":0.169},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.088},{\"lead\":[\"Pelipper\",\"Dragonite\"],\"p\":0.046}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5623",
+     "p": 0.583
+    },
+    {
+     "choice": "team 3516",
+     "p": 0.416
+    }
+   ],
+   "memory": 2
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 36009 rows 54 cols 70 dets 4 value 0.475 time 2070 human 0.149"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 3 1",
+     "p": 0.548
+    },
+    {
+     "choice": "move 2 1 mega, move 4",
+     "p": 0.298
+    },
+    {
+     "choice": "move 2 1 mega, move 1 2",
+     "p": 0.132
+    },
+    {
+     "choice": "move 3 mega, move 4",
+     "p": 0.016
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 97972 rows 2 cols 1 dets 4 value 0.593 time 2025 human 0.149"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.166",
+    "sims 38842 rows 55 cols 61 dets 4 value 0.547 time 2009 human 0.149"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.364
+    },
+    {
+     "choice": "move 4, move 4",
+     "p": 0.177
+    },
+    {
+     "choice": "move 3 2, move 2",
+     "p": 0.11
+    },
+    {
+     "choice": "move 1 1, move 2",
+     "p": 0.101
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.079
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.056
+    },
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.054
+    },
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 0.033
+    },
+    {
+     "choice": "move 2 2, move 2",
+     "p": 0.021
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.618",
+    "sims 110253 rows 31 cols 39 dets 4 value 0.810 time 2006 human 0.556"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.576
+    },
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 0.424
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

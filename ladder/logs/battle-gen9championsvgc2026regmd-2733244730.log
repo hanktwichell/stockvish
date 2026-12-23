@@ -1,0 +1,142 @@
+|t:|1798014072
+|gametype|doubles
+|player|p1|Opponent|2|1471
+|player|p2|Stockvish Bot|266|1503
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798014080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Salamence|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798014082
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Salamence|Hyper Voice|p2a: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Dragonite|143/168
+|-damage|p2b: Basculegion|132/210
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798014083
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798014085
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Rillaboom|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|122/168
+|move|p1b: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|156/207
+|cant|p2a: Dragonite|flinch
+|
+|-heal|p2b: Kingambit|168/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798014089
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Dragonite|Heat Wave|p1a: Rillaboom|[spread] p1a
+|-start|p1b: Heatran|ability: Flash Fire
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|52/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|72/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|51/100
+|
+|-heal|p1b: Heatran|57/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|58/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|84/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798014092
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|132/210
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2a: Dragonite|[spread] p2b
+|-miss|p1b: Heatran|p2a: Dragonite
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|37/210
+|-damage|p1b: Heatran|47/100|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|50/210|[from] Grassy Terrain
+|-heal|p1b: Heatran|53/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798014094
+|move|p2a: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|35/100
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a
+|-miss|p1b: Heatran|p2b: Basculegion
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|65/168
+|-damage|p1b: Heatran|44/100|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|63/210|[from] Grassy Terrain
+|-heal|p1b: Heatran|50/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798014098
+|switch|p1a: Rillaboom|Rillaboom, L50, M|58/100
+|turn|6
+|
+|t:|1798014101
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Dragonite|Heat Wave|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvish Bot
