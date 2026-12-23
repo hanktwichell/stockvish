@@ -65,10 +65,12 @@ struct Setting {
     op: bool,
     /// search what the player knew instead of the truth: the record's `closed` state of this name (`cl=NAME`)
     cl: Option<String>,
+    /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
+    nd: usize,
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, mr: None, st: None, op: false, cl: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -88,6 +90,8 @@ fn parse(s: &str) -> Setting {
             x.op = true;
         } else if let Some(v) = p.strip_prefix("cl=") {
             x.cl = Some(v.to_string());
+        } else if let Some(v) = p.strip_prefix("nd=") {
+            x.nd = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("st=") {
             x.st = Some(vgc::search::style::Style::parse(v).expect("style"));
         } else if let Some(v) = p.strip_prefix("w=") {
@@ -301,9 +305,9 @@ fn main() {
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
                                     let r = if st.fixed == Some(true) { None } else { Some(match &st.cl {
-                                        // four guesses at what was hidden, as the ladder's player searches
+                                        // guesses at what was hidden, as the ladder's player searches
                                         Some(name) => {
-                                            let boards: Vec<Battle> = determinizations(&closed[name], 4, seed).unwrap().into_iter().map(|q| q.battle).collect();
+                                            let boards: Vec<Battle> = determinizations(&closed[name], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
                                             search_multi(&boards, *s, &p)
                                         }
                                         None => search(b, *s, &p),
