@@ -7,16 +7,16 @@
 //! ROWS: {"g", "state": a `teampreview` state (both sixes, ours side 0), "their": [lead, lead, back, back] (indexes
 //! into the opponent's six), "hist": the opponent's earlier previews ({"n", "leads": [[i, j, count]...], "brought":
 //! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2", another account
-//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `hp=X` (the prior's weight, default 0.9). Or `our`: the
+//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `rh=FILE` (`preview::RACE_HUMAN2`), `hp=X` (the prior's weight, default 0.9). Or `our`: the
 //! row's "our", the four we really brought, so the judge can be held against how those games ended; or `any`: a plan of ours at random in each game. The first
 //! is the baseline; the others as their mean difference from it with a 95% interval, in all and by how often the
-//! opponent's six had been seen. The judge: a player for both sides, or `rc=TURNS[/PLAYER]`, the race's own games. With `--save`, each preview's scores (`v`) and picks (`p`) are appended to FILE as they finish, and a run
+//! opponent's six had been seen. The judge: a player for both sides (`US|THEM`: one each), or `rc=TURNS[/PLAYER]`, the race's own games. With `--save`, each preview's scores (`v`) and picks (`p`) are appended to FILE as they finish, and a run
 //! with the same arguments goes on from there after a stop.
 use std::io::{BufRead, Write};
 use vgc::position::from_json;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::preview::{parse_race, parse_t1, preview_options, preview_search, race_game, PreviewHistory, Race, OPP_PREVIEW_HISTORY, PREVIEW_RACE, PREVIEW_T1};
+use vgc::search::preview::{parse_race, parse_t1, preview_options, preview_search, race_game, PreviewHistory, Race, OPP_PREVIEW_HISTORY, PREVIEW_RACE, PREVIEW_T1, RACE_HUMAN2};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::Ctx;
 use vgc::state::*;
@@ -33,7 +33,9 @@ fn judge(spec: &str, b: &Battle, ours: TeamChoice, theirs: TeamChoice, k: u32, s
         let mut t = *b;
         let mut cx = Ctx::new(&mut rng);
         t.team_preview(&mut cx, [ours, theirs]);
-        let (mut p, mut q) = (from_spec(spec, seed ^ (g * 2 + 1)), from_spec(spec, seed ^ (g * 2 + 2) << 9));
+        // `US|THEM`: a player for each side
+        let (us, them) = spec.split_once('|').unwrap_or((spec, spec));
+        let (mut p, mut q) = (from_spec(us, seed ^ (g * 2 + 1)), from_spec(them, seed ^ (g * 2 + 2) << 9));
         let mut steps = 0;
         while !t.ended && steps < 300 {
             steps += 1;
@@ -142,6 +144,7 @@ fn main() {
                                 let hp = get("hp=").map_or(0.9, |x| x.parse().unwrap());
                                 PREVIEW_T1.with(|c| c.set(Some(get("t1=").and_then(parse_t1).unwrap_or((0.0, 0.6)))));
                                 PREVIEW_RACE.with(|c| c.set(Some(get("rc=").and_then(parse_race).unwrap_or(Race { turns: 0, human: true, look: 0.0 }))));
+                                RACE_HUMAN2.with(|c| c.set(get("rh=").map(|f| vgc::search::human::load_model(f).expect("rh= file"))));
                                 let h = match get("h=") {
                                     Some("0") => None,
                                     Some("2") => Some(hist[1].clone()),

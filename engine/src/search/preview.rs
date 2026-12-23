@@ -481,6 +481,9 @@ thread_local! {
     /// LOOK: that share of the time compares the race's eight best by the turn-1 look (`PREVIEW_T1`), 0 by default.
     /// None: the environment's; 0 turns (the default there): off.
     pub static PREVIEW_RACE: std::cell::Cell<Option<Race>> = const { std::cell::Cell::new(None) };
+    /// A second human model (`$VGC_RACE_HUMAN2=FILE`, the player's `rh=FILE`): every other set of the race's games is
+    /// played by it, so the race doesn't pick what one model gets wrong. None: the environment's.
+    pub static RACE_HUMAN2: std::cell::Cell<Option<&'static super::human::HumanModel>> = const { std::cell::Cell::new(None) };
 }
 
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -502,6 +505,13 @@ fn race_setting() -> Race {
     static ENV: std::sync::OnceLock<Race> = std::sync::OnceLock::new();
     PREVIEW_RACE.with(|c| c.get()).unwrap_or_else(|| {
         *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_RACE").ok().and_then(|v| parse_race(&v)).unwrap_or(Race { turns: 0, human: true, look: 0.0 }))
+    })
+}
+
+fn race_human2() -> Option<&'static super::human::HumanModel> {
+    static ENV: std::sync::OnceLock<Option<&'static super::human::HumanModel>> = std::sync::OnceLock::new();
+    RACE_HUMAN2.with(|c| c.get()).or_else(|| {
+        *ENV.get_or_init(|| std::env::var("VGC_RACE_HUMAN2").ok().map(|f| super::human::load_model(&f).expect("$VGC_RACE_HUMAN2")))
     })
 }
 
@@ -579,6 +589,7 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
         }
         theirs[theirs.len() - 1]
     };
+    let (first, second) = (super::human::model(), race_human2());
     for (stage, keep) in [usize::MAX, 40, 16, 6].into_iter().enumerate() {
         if stage > 0 {
             alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
@@ -588,7 +599,10 @@ fn preview_race(b: &Battle, side: usize, time_ms: u64, threads: usize, seed: u64
         loop {
             let play = |k: u64| -> Vec<f32> {
                 let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
-                alive.iter().map(|&i| race_game(b, side, mine[i], them, sd, race)).collect()
+                let was = super::human::MODEL_OVERRIDE.with(|c| c.replace(if k % 2 == 1 && second.is_some() { second } else { first }));
+                let r = alive.iter().map(|&i| race_game(b, side, mine[i], them, sd, race)).collect();
+                super::human::MODEL_OVERRIDE.with(|c| c.set(was));
+                r
             };
             let res: Vec<Vec<f32>> = if threads == 1 {
                 vec![play(col)]

@@ -491,7 +491,15 @@ thread_local! {
 
 /// Loads a human model file for a player that brings its own; leaked, as players live for the process.
 pub fn load_model(path: &str) -> Option<&'static HumanModel> {
-    Some(Box::leak(Box::new(HumanModel::load(path)?)))
+    // once per file: players are made anew for every game
+    static LOADED: std::sync::Mutex<Vec<(String, &'static HumanModel)>> = std::sync::Mutex::new(Vec::new());
+    let mut l = LOADED.lock().unwrap();
+    if let Some(x) = l.iter().find(|x| x.0 == path) {
+        return Some(x.1);
+    }
+    let m: &'static HumanModel = Box::leak(Box::new(HumanModel::load(path)?));
+    l.push((path.to_string(), m));
+    Some(m)
 }
 
 /// The model in `data/human_policy.json` (or `$VGC_HUMAN`), loaded once; a thread's override first.
