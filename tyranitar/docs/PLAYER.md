@@ -79,8 +79,10 @@ same code, 2 s a move.
 |---|---|---|
 | Dragonite v1.3.1, ladder settings, 2.4 s at preview; Tyranitar before the ladder network | 118-82, 59.0% | 52-66% |
 | Dragonite v1.3.2, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
+| the same, now predicting picks; 7.5 s at preview for Tyranitar | **121-79, 60.5%** | 54-67% |
 
-No decision needed a fallback in either (2,070 and 4,017). In the second both guess sets from the same file of real teams, with our own 15 taken
+No decision needed a fallback in any (2,070, 4,017 and 1,966). The third match had the pairings of the second's first 200 games, of which
+the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. In the last two both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
 ## Is it fit for the ladder?
