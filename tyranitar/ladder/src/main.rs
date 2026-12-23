@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
 use tyranitar::battle as tb;
-use tyranitar::pilot::{chart, Chart, Joint};
+use tyranitar::pilot::{Chart, Joint};
 use tyranitar::player::{Mind, Player};
 use tyranitar::rng::Rng;
 use tyranitar::search::{self, LIMITS};
@@ -23,11 +23,6 @@ struct Game { p: Player<'static>, last: Vec<tb::Battle> }
 struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize }
 
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
-/// Both sides of a position as they were before the battle, and the position
-fn read(p: &Position, seed: u64) -> (tb::Battle, Chart) {
-    let base = [0, 1].map(|s| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>());
-    (convert::position(&p.battle, &base, seed), chart(&base[0], &base[1]))
-}
 impl Table {
     /// Positions with their hidden sets filled in: the likeliest first
     fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let v = determinizations(&self.state, n, self.r.next())?; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
@@ -46,7 +41,7 @@ impl Table {
         let opts = self.allowed(); let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect(); let open = if open.is_empty() { legal } else { open };
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
-        let mut worlds: Vec<(tb::Battle, Chart)> = vec![]; let mut from: Vec<&Position> = vec![]; for p in &v { let w = read(p, self.r.next()); worlds.push(w); from.push(p); }
+        let mut worlds: Vec<(tb::Battle, Chart)> = vec![]; let mut from: Vec<&Position> = vec![]; for p in &v { let w = convert::read(p, self.r.next()); worlds.push(w); from.push(p); }
         let seed = self.r.next(); let mind = self.mind;
         let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms);
         if b.request != RequestKind::Move {

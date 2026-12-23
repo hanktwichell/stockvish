@@ -9,6 +9,10 @@ license = "MIT"
 name = "tyranitar-engine"
 path = "src/main.rs"
 
+[[bin]]
+name = "decisions"
+path = "src/decisions.rs"
+
 [dependencies]
 vgc = { path = "../../engine" }
 tyranitar = { path = ".." }

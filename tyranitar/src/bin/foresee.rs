@@ -12,6 +12,6 @@ fn main() {
         // what they did, by action; a target that makes no difference may be named differently
         let same = |x: &Joint| (0..2).all(|i| match (x[i], did[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: q, target: t, .. }) => slot == q && (target == t || { let m = b.mv(s * 2 + i, slot); m.target != tyranitar::dex::Target::Normal }), (x, y) => x == y });
         let k = v.js[s].iter().position(|x| alike(&x.0, &did)).or_else(|| v.js[s].iter().position(|x| same(&x.0))); if k.is_none() { miss += 1; if miss < 6 { eprintln!("not listed: {:?} {:?}", did, [0, 1].map(|i| b.up(2 * s + i).then(|| (b.m(2 * s + i).moves.map(|m| tyranitar::dex::dex().moves[m as usize].id.clone()), b.usable(2 * s + i))))); } }
-        out.extend(&z[..4]); out.extend((f.len() as u32).to_le_bytes()); out.extend(k.map_or(u32::MAX, |k| k as u32).to_le_bytes()); for x in f.iter().flatten() { out.extend(x.to_le_bytes()); } } (out, miss) }) }).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect());
+        out.extend(&z[..4]); out.extend((f.len() as u32).to_le_bytes()); out.extend((k.is_some() as u32).to_le_bytes()); if let Some(k) = k { out.extend((k as u32).to_le_bytes()); } for x in f.iter().flatten() { out.extend(x.to_le_bytes()); } } (out, miss) }) }).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect());
     println!("{} decisions, {} of them not among the options listed", recs.len(), out.iter().map(|x| x.1).sum::<usize>()); std::fs::write(&a[3], out.into_iter().flat_map(|x| x.0).collect::<Vec<u8>>()).unwrap();
 }

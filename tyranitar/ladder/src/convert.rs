@@ -107,3 +107,8 @@ pub fn mon(m: &vs::Mon) -> tb::Mon {
 pub fn shown(g: &tb::Battle, p: usize, a: &tb::Act) -> String {
     let t = td::dex(); match *a { tb::Act::Move { slot, .. } if slot < 4 => format!("move:{}", t.moves[g.m(p).moves[slot as usize] as usize].id), tb::Act::Switch(i) => format!("switch:{}", t.species[g.sides[p >> 1].mons[i as usize].sp as usize].id), _ => String::new() }
 }
+/// Both sides of a position as they were before the battle, and the position
+pub fn read(p: &vgc::position::Position, seed: u64) -> (tb::Battle, tyranitar::pilot::Chart) {
+    let base = [0, 1].map(|s| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(mon).collect::<Vec<_>>());
+    (position(&p.battle, &base, seed), tyranitar::pilot::chart(&base[0], &base[1]))
+}
