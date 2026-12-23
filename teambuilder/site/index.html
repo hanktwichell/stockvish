@@ -379,6 +379,9 @@ $('lad').addEventListener('click', async e => {
 			<span class="avg">${pct(r.wr)}<small>± ${pct(r.se)}</small></span>
 		</button>
 		<div class="detail" id="p-${i}" hidden>${setCards(r)}
+			${r.prep ? `<div class="facts"><div><h5>Hardest of 50 common opponents</h5><ol>${r.prep.hard.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
+			<div><h5>Best matchups</h5><ol>${r.prep.good.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
+			<div><h5>Pokémon that trouble this team most</h5><p style="margin:0">${esc(r.prep.watch.join(', '))}</p><h5 style="margin-top:12px">Pokémon it handles best</h5><p style="margin:0">${esc(r.prep.easy.join(', '))}</p></div></div>` : ''}
 			<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
