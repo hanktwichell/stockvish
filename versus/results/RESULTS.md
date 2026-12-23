@@ -1,6 +1,6 @@
 # Dragonite against Tyranitar
 
-**Dragonite 1507-743 Tyranitar** (67.0% ± 2.4 for Dragonite, 95%) over 2250 games, 225 pairings of 15 teams.
+**Dragonite 1507-743 Tyranitar** (67.0% ± 1.9 for Dragonite, 95%) over 2250 games, 225 pairings of 15 teams.
 
 Games a pairing: 10 in 225 pairings.
 
