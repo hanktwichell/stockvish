@@ -1,0 +1,153 @@
+|t:|1798062513
+|gametype|doubles
+|player|p1|Stockvishy|266|1612
+|player|p2|Opponent|1|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798062521
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798062524
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|74/173
+|move|p1a: Floette|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|47/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798062527
+|move|p1b: Dragapult|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Arcanine|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798062529
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|turn|3
+|
+|t:|1798062531
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Garchomp|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|upkeep
+|turn|4
+|
+|t:|1798062533
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Staraptor
+|-status|p2a: Staraptor|brn
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|128/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|87/100 brn|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|36/100
+|
+|-damage|p2a: Staraptor|82/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798062535
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Kingambit|[miss]
+|-miss|p1b: Dragapult|p2b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-damage|p2a: Staraptor|76/100 brn|[from] brn
+|upkeep
+|
+|t:|1798062535
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|47/100
+|turn|6
+|
+|t:|1798062537
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|74/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|64/100 brn|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Arcanine|Head Smash|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p1a: Garchomp|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-damage|p2a: Staraptor|58/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798062540
+|move|p2a: Staraptor|Brave Bird|p1a: Garchomp
+|-damage|p1a: Garchomp|24/183
+|-damage|p2a: Staraptor|46/100 brn|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2a: Staraptor|37/100 brn|[from] Recoil
+|move|p1b: Dragapult|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Staraptor
+|-damage|p1b: Dragapult|133/165|[from] item: Life Orb
+|
+|win|Stockvishy

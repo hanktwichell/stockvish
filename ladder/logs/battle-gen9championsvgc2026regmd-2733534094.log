@@ -1,0 +1,162 @@
+|t:|1798063126
+|gametype|doubles
+|player|p1|Opponent|1|1661
+|player|p2|Stockvishy|266|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798063134
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1798063136
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|117/183
+|move|p2a: Gholdengo|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|16/100
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|41/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798063139
+|move|p1b: Dragapult|Dragon Darts|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|82/187
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|94/183
+|move|p2b: Sneasler|Dire Claw|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|65/100
+|move|p1a: Annihilape|Rage Fist|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|upkeep
+|
+|t:|1798063141
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|3
+|
+|t:|1798063144
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Dragapult|Dragon Darts|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|98/172
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Sneasler
+|-damage|p2b: Sneasler|10/187
+|move|p2a: Salamence|Hyper Voice|p1a: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|-damage|p1b: Dragapult|5/100
+|faint|p1a: Annihilape
+|move|p2b: Sneasler|Dire Claw|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798063144
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|4
+|
+|t:|1798063146
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Politoed|Ice Beam|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sneasler|Close Combat|p1a: Politoed
+|-damage|p1a: Politoed|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Golisopod|Leech Life|p2b: Sneasler
+|-resisted|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798063148
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1798063150
+|move|p1a: Politoed|Ice Beam|p2a: Excadrill
+|-damage|p2a: Excadrill|124/187
+|move|p2a: Excadrill|Rock Slide|p1a: Politoed|[spread] p1a,p1b
+|-damage|p1a: Politoed|0 fnt
+|-damage|p1b: Golisopod|86/100
+|faint|p1a: Politoed
+|move|p1b: Golisopod|Leech Life|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|35/187
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Excadrill
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798063153
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Golisopod|Leech Life|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798063155
+|move|p2a: Excadrill|Rock Slide|p1b: Golisopod
+|-damage|p1b: Golisopod|81/100
+|move|p1b: Golisopod|Leech Life|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-heal|p1b: Golisopod|91/100|[from] drain|[of] p2a: Excadrill
+|faint|p2a: Excadrill
+|
+|win|Opponent
