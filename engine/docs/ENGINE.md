@@ -1484,3 +1484,9 @@ See the log at the end of this file.
   random ones as v1.6's did (14.9 and 14.1 points a turn); the rolls cost 7.5 points a game (3.6 for v1.6). At a true rate of 60% a 4-11
   comes up about 1% of the time for one named opponent, more for the worst of several. So: probably luck, a small real drop not excluded,
   preview not examined. Nothing changed. To be counted again with more games.
+- Dec 23, **Dragonite v1.6 beat Tyranitar v1.3 1,241-1,009 (55.2% ±2.4)**. Played by the Versus session: 2,250 games, 15 teams each way, hidden
+  sheets, no fallback in 22,519 decisions (`versus/results/tyranitar3/`). Rounds 1-5 53.0%, 6-10 57.3% (+4.4 ±3.9), so the memory of
+  earlier games probably helps. Won out of 150 with each team in Dragonite's hands: Gardevoir Trick Room 110, Floette + Garchomp-Z 105, Team A 102,
+  Floette Goodstuff 98, Raichu + Staraptor 95, Floette + Kingambit 88, A-Volcarona 83, Team S 79, Tyranitar Sand 79, Salamence + Kingambit 75, Team B 70,
+  Raichu + Salamence 67, The Martyrs 66, Froslass Veil 63, Perish Gengar 61. Perish Gengar is the only team Dragonite plays clearly worse than Tyranitar
+  does (-10 points): Perish Song pays three turns later, past the search's two. v1.6 and v1.7 now each play the same games against Tyranitar v1.4.
