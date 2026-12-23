@@ -67,6 +67,9 @@ def main():
         pf = performance(o, r['rw'])
         return (f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | {sum(o) / len(o):,.0f} | " if o else f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | - | ") + (
             f"**{pf[0]:,.0f}** ±{pf[1]:.0f}" if pf else '-') + f" | {r['over']:+.1f} ±{2 * math.sqrt(r['var']):.1f}"
+    def bots(v):
+        x = [g for g in games if g.get('version') == v and g['result'] in ('win', 'loss')]
+        return f"{100 * sum(bool(g.get('oppBot')) for g in x) / max(1, len(x)):.0f}%"
     head = 'Games | Record | Won | Average opponent | Performance rating | Wins over expectation'
     L = ['# Ladder results: ' + 'Stockvish Dragonite ' + ', '.join(f'v{v}' for v in versions), '',
          f'Made by `tools/ladder_table.py` from `ladder/games.json` (games up to {max(g["date"] for g in games)[:16].replace("T", " ")} UTC). Don\'t edit by hand.', '',
@@ -75,8 +78,10 @@ def main():
          'larger than either. **Wins over expectation** says whether a row beat the ratings it was playing with; once the',
          "account's rating settles it goes to zero for any version, so it can't show which version is stronger.", '',
          '**Who the opponents are:** almost all other bots. Showdown pairs a registered bot with other bots and with players who',
-         'opted in to meeting them; of 1,300 recent games the integrator counted 1,245 (96%) against 24 bot accounts. So this',
-         'table says how a version does against that field, not against people.', '',
+         'opted in to meeting them. '
+         + ', '.join(f'v{v} {bots(v)}' for v in versions)
+         + ' of the games were against accounts with the bot rank (`oppBot`).',
+         'So this table says how a version does against that field, not against people.', '',
          "Between versions, performance ratings mislead when the opponents' averages differ: on our games a rating gap is worth",
          'about a third of what Elo assumes. `tools/ladder_diff.py` compares two versions with opponents and teams accounted for.', '',
          '## By version', '', f'| Version | {head} |', '|---|---|---|---|---|---|---|']

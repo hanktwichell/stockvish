@@ -1315,3 +1315,7 @@ See the log at the end of this file.
   result, a judge calibrated on it and a "human" model trained on it speak about that field. From here on every change
   is measured twice: on our unseen ladder turns, and on people's games (`rev_pos.jsonl`: 370 held-out Reg M-D Bo3
   replays, both players' turns, the other player's real reply). The goal, Champion rank, is against people.
+  - The integrator then labelled every account (anonymous) and whether it has the bot rank: bots are 80% of v1.3's games,
+    90% of v1.3.1's, 96% of v1.3.2's, and **five bots make up 71% of v1.3.2's games against bots**. With the opponent itself
+    accounted for (`tools/ladder_diff.py`), the versions order as before; the tool prints the current numbers, and
+    `bots` or `others` as its last argument splits them.
