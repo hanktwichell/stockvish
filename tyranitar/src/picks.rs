@@ -1,6 +1,6 @@
 //! What the other side will probably bring. Each way to bring four gets a score from how the plan does in our own table of the matchup,
 //! what each Pokémon can do in it, and what players do with that species and item, alone and in pairs. Fitted by `tools/picks.py`
-//! on what people, and Dragonite, brought in our ladder games.
+//! on what the regulars of our ladder (nearly all of them bots), and Dragonite, brought in our ladder games.
 use crate::battle::*;
 use crate::bring::Plan;
 use crate::dex::*;

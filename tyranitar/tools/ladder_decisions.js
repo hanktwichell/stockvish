@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Our bots' ladder games as input for engine/tools/logs/ingest.js, to learn from what their human opponents chose:
+// Our bots' ladder games as input for engine/tools/logs/ingest.js, to learn from what their opponents (nearly all of them bots) chose:
 //   node tyranitar/tools/ladder_decisions.js OUT.jsonl [FROM] [TO]      games FROM..TO of ladder/games.json, oldest first
 // PREVIEW=BOOK.json: their sets as guessed at team preview, with that file of real teams, and nothing learned from the game. What they
 // brought must be learned from this: sets known in hindsight show who stayed home.

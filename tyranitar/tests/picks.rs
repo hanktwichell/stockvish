@@ -13,9 +13,9 @@ fn six(k: usize) -> Vec<Mon> { parse_teams(include_str!("../teams/ours.txt"), "o
 }
 #[test] fn preview_expects_what_is_predicted_and_gains_by_it() {
     let (mind, ps, a, b) = (Mind::standard(), plans(6), six(0), six(1)); let mut l = LIMITS; l.time = Duration::ZERO;    // the first look only: no search, no dice
-    let t = openings(&mind.judge, &a, &b, 0); let people = &mind.picks[0]; let q = people.read(&sheet(&t, &ps, &b, &a), &ps);
+    let t = openings(&mind.judge, &a, &b, 0); let ladder = &mind.picks[0]; let q = ladder.read(&sheet(&t, &ps, &b, &a), &ps);
     let worth = |m: &[(tyranitar::bring::Plan, f32)]| -> f32 { m.iter().map(|(p, w)| { let i = ps.iter().position(|x| x == p).unwrap(); w * (0..90).map(|j| q[j] * t[i * 90 + j]).sum::<f32>() }).sum() };
-    let (none, _) = search::preview(&mind.judge, &a, &[b.clone()], 0, &[], l, 1); let (lean, v) = search::preview(&mind.judge, &a, &[b.clone()], 0, &[(people, 0.95)], l, 1);
+    let (none, _) = search::preview(&mind.judge, &a, &[b.clone()], 0, &[], l, 1); let (lean, v) = search::preview(&mind.judge, &a, &[b.clone()], 0, &[(ladder, 0.95)], l, 1);
     assert!(worth(&lean[0]) >= worth(&none[0]) - 1e-3); assert!((0.0..=1.0).contains(&v));
     let top = (0..90).max_by(|x, y| q[*x].total_cmp(&q[*y])).unwrap(); assert!(lean[1].iter().any(|(p, _)| *p == ps[top]), "the likeliest plan is expected");
 }

@@ -1,4 +1,4 @@
-//! `replies GAMES.jsonl TURNS.jsonl [ms=100] [threads=4] [every=1] [other=SPEC] [play=K]`: how our choices would have done against what people really did. On turns of
+//! `replies GAMES.jsonl TURNS.jsonl [ms=100] [threads=4] [every=1] [other=SPEC] [play=K]`: how our choices would have done against what our ladder opponents really did. On turns of
 //! our ladder games where the opponent's whole action was seen, the player chooses for our side with and without its predictions;
 //! each choice is played against the real reply with 16 rolls of the dice and what follows is judged by the value network. Sets are as
 //! known in hindsight, for both. The difference is in win chance a turn. `other` adds a player of the first engine's (`search:...`), and its
@@ -14,7 +14,7 @@ fn main() {
     let a: Vec<String> = std::env::args().collect(); let num = |k: &str, d: usize| a.iter().find_map(|x| x.strip_prefix(k).and_then(|x| x.strip_prefix('='))).map_or(d, |x| x.parse().unwrap()); let (ms, threads, every) = (num("ms", 100), num("threads", 4), num("every", 1)); let get = |f: &str| std::fs::read_to_string(f).unwrap();
     let ours: HashMap<String, usize> = get(&a[1]).lines().map(|l| { let v: Value = serde_json::from_str(l).unwrap(); (v["id"].as_str().unwrap().to_string(), v["reviewed"].as_u64().unwrap() as usize) }).collect();
     let text = get(&a[2]); let lines: Vec<&str> = text.lines().step_by(every).collect(); let mk = |start: [f32; KINDS], none: bool| { let mut m = Mind::standard(); m.start = start; if none { m.readers.clear(); } m };
-    let other = a.iter().find_map(|x| x.strip_prefix("other=")); let play = num("play", 0); let names = ["no prediction", "people", "people and Dragonite", "Dragonite's predictions", "the other player"]; let n = 4 + other.is_some() as usize; let minds = [mk([0.0, 0.0, 1.0], true), mk([0.95, 0.0, 0.05], false), mk([0.4, 0.4, 0.2], false), mk([0.0, 0.95, 0.05], false)];
+    let other = a.iter().find_map(|x| x.strip_prefix("other=")); let play = num("play", 0); let names = ["no prediction", "the ladder", "the ladder and Dragonite", "Dragonite's predictions", "the other player"]; let n = 4 + other.is_some() as usize; let minds = [mk([0.0, 0.0, 1.0], true), mk([0.95, 0.0, 0.05], false), mk([0.4, 0.4, 0.2], false), mk([0.0, 0.95, 0.05], false)];
     let next = std::sync::atomic::AtomicUsize::new(0);
     let rows: Vec<(String, [[f64; 3]; 5])> = std::thread::scope(|s| (0..threads).map(|_| { let (lines, minds, ours, next) = (&lines, &minds, &ours, &next); s.spawn(move || { let mut out = vec![]; let mut foe = other.map(|x| from_spec(x, 7)); loop {
         let z = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); let Some(l) = lines.get(z) else { return out }; let v: Value = serde_json::from_str(l).unwrap(); let id = v["g"].as_str().unwrap(); let me = ours[id]; let o = 1 - me; let seen = &v["acts"][o];

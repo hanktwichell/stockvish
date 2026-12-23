@@ -14,14 +14,14 @@ use crate::search::{self, draw, search_worlds, Found, Judge, Lean, Limits, World
 use std::time::{Duration, Instant};
 
 /// The networks, shared by any number of games
-pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: people on the ladder, and Dragonite
+pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: the ladder's regulars, nearly all of them bots, and Dragonite
     pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
     pub start: [f32; KINDS], pub cap: f32, /// what each kind brings to a game
     pub picks: Vec<picks::Reader> }
 impl Mind {
     /// The networks in `data/`: values from self-play, predictions from the opponents of our ladder games and from Dragonite's recorded
     /// decisions
-    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/dragonite.net"))], start: [0.4, 0.4, 0.2], cap: 0.95, picks: vec![picks::Reader::load(include_bytes!("../data/people.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks"))] } }
+    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net"))], start: [0.4, 0.4, 0.2], cap: 0.95, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks"))] } }
     /// How far to count on each prediction at team preview, before anything is known
     pub fn lean(&self) -> Vec<(&picks::Reader, f32)> { self.picks.iter().zip(self.start).map(|(r, w)| (r, w * self.cap)).filter(|x| x.1 > 0.0).collect() }
 }

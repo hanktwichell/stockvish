@@ -1,4 +1,4 @@
-//! `picks GAMES.jsonl OUT side=people|ours [threads=4]`: what one side of our ladder games brought (tools/ladder_decisions.js), as input for
+//! `picks GAMES.jsonl OUT side=theirs|ours [threads=4]`: what one side of our ladder games brought (tools/ladder_decisions.js), as input for
 //! tools/picks.py. Per game: a number for it, how many plans, how many of them fit what was seen, which; the plans' numbers; six
 //! Pokémon's; both teams' species and items.
 use tyranitar::{battle::Mon, bring::plans, dex::*, picks::*, player::Mind, search::openings, team::*};

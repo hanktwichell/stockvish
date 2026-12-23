@@ -1,4 +1,4 @@
-//! `decisions GAMES.jsonl TURNS.jsonl OUT [threads=3]`: what the human opponents of our ladder games chose, as inputs for `tools/foresee.py`.
+//! `decisions GAMES.jsonl TURNS.jsonl OUT [threads=3]`: what the opponents of our ladder games chose, as inputs for `tools/foresee.py`.
 //! GAMES is from `tools/ladder_decisions.js`, TURNS what the first engine's `tools/logs/ingest.js` makes of it. An action seen only
 //! in part (a Pokémon that fainted before it moved) keeps every joint action that fits. With $VGC_HUMAN set to one of the first
 //! engine's models of human play, says how well that model predicts the same actions.
