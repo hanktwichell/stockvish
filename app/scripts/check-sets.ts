@@ -2,7 +2,8 @@
 // check-sets.ts [format...] [--games 1000]. The quick player's favourites play again with a pilot as good as Tyranitar's best
 // (games/src/bin/sets.rs, needs Rust), always with the Pokémon brought. How well the quick results predict the strong ones is
 // learned over all versions, and each gain becomes the best guess from both. About an hour a format on four cores.
-// Run it after tune-sets.ts and before tune-spreads.ts, then rebuild the site. Running it again starts from the quick results.
+// Not part of the routine: for Reg M-D its picks won no more than the quick player's (docs/BENCHMARKS.md), so the app keeps
+// those. To try it again, run it after tune-sets.ts and compare whole teams with games/src/bin/versions.rs before using the result.
 import { execFileSync, spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import fs from 'node:fs';

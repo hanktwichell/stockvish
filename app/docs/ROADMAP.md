@@ -89,8 +89,9 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
-   - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). The points gained; the items and moves are being measured again with the strongest player (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves.
-   - In progress: a strong player picks among the quick one's favourite items and moves (`scripts/check-sets.ts`). It plays as well as Tyranitar's best at five times the speed; the quick player wins 23% against that. The picks go in once whole teams with them do at least as well (`games/src/bin/versions.rs`).
+   - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). With a strong player they win 1.5 points more than the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves.
+   - Tried: a strong player picking among the quick one's favourite items and moves. It mostly agrees, and its other picks win no more ([BENCHMARKS.md](BENCHMARKS.md#letting-a-strong-player-pick-the-items-and-moves)). Sets are about as good as this kind of tuning gets.
+   - **Next: a better player for the finder's own games.** It picks whole teams with the quick player, which wins 23% against the best pilot. One three times slower wins 45%. Try it for the final rounds, where a few teams play the most games, and check the teams it finds with the strong player.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 

@@ -359,18 +359,43 @@ The largest in Reg M-D (win rate in the games the Pokémon is brought to):
 
 ### The second tuning against the first
 
-178 teams (the finder's, and real ones with a newly covered Pokémon), each with the best sets from the first tuning and from the second, against 80 real lists. ± is one standard error here, in points of win rate.
+The same teams (the finder's, and real ones with a newly covered Pokémon) with the best sets from the first tuning and from the second, against 80 real lists. ± is one standard error here, in points of win rate.
 
-| Change | Human-like player, 178 teams | Tyranitar's strongest player, 90 teams |
+| Change | Human-like player | A strong player |
 |---|---|---|
-| New points on the new sets | +0.6 ±0.2 | **+1.2 ±0.3** |
-| New sets and points against the old sets and points | **+1.1 ±0.3** | being measured again |
+| First tuning's items and moves over the most common sets | | +0.9 ±0.3 (129 teams) |
+| Second tuning's items and moves over the most common sets | | **+2.0 ±0.3** (129) |
+| Second tuning's items and moves over the first's | | +1.1 ±0.3 (129) |
+| New points on the new sets | +0.6 ±0.2 (178) | +1.2 ±0.3 (90) |
+| **New sets and points over the old sets and points** | **+1.1 ±0.3** (178) | **+1.5 ±0.3** (178) |
 
-- **Corrected:** this table first gave two more results for the strongest player, +0.2 ±0.3 for everything and -0.2 ±0.3 for items and moves alone. Both were wrong. `tyranitar duel` compares stat points only and takes no items or moves from its second file. `games/src/bin/versions.rs` compares whole teams and is what to use for sets. Results for stat points alone, here and above, aren't affected.
-- In smaller tests of items and moves alone, the human-like player had them at +0.1 ±0.2 on the finder's teams and +0.4 ±0.3 on real teams with a new Pokémon.
-- The points hold up with the strongest player, so the extra bulk isn't only flattery from weak ones.
-- The new sets cover 121 Pokémon instead of 70, taken from lists people play now.
+- **The strong player** is Tyranitar's BEST pilot for the points on their own, and one as good at five times the speed for the rest (below).
+- **Corrected on 23 December:** this table first said +0.2 ±0.3 for everything and -0.2 ±0.3 for items and moves with the strong player. Both were wrong. `tyranitar duel` compares stat points only and takes no items or moves from its second file. `games/src/bin/versions.rs` compares whole teams and is what to use for sets. Results for stat points alone, here and above, aren't affected.
 - The 80 opponents are real lists that were also in the tuning data, so all of this may be slightly flattered.
+
+### Letting a strong player pick the items and moves
+
+**The quick player is weak.** It tunes the sets and plays the finder's games, and wins 23% against Tyranitar's BEST. How wide a pilot looks (single actions, joint actions, rounds of best answers to narrow them) and what that costs:
+
+| Pilot | Against BEST | Games a second, 4 cores |
+|---|---|---|
+| Quick (4, 3, 1) | 22.7% ±1.3 | 2,420 |
+| FULL (6, 6, 1) | 32.2% ±1.3 | 960 |
+| WIDE (9, 10, 1) | 40.8% ±1.4 | 530 |
+| **7, 10, 2** | 44.8% ±0.9 | 760 |
+| **9, 16, 3** | 49.9% ±1.0 | 290 |
+| BEST (7, 49, 0) | 50% | about 60 |
+
+**It agrees with the quick one.** `scripts/check-sets.ts` had the 9, 16, 3 pilot play 404 of the quick player's favourites, 1.71 million games in 94 minutes. On average a set's gain with the strong player was the quick player's gain less 0.2 points: a slope of 1.00, with 0.95 points left over for each set. It kept the pick for 88 of 121 Pokémon.
+
+**Its other 33 picks aren't better.** Whole teams with them against the same teams with the quick player's picks, played by the strong player:
+
+| Teams | Change |
+|---|---|
+| The teams above, three runs that mostly share teams | -0.6 ±0.2, -0.4 ±0.2, -0.3 ±0.3 |
+| 71 teams found with the quick picks, 71 found with the strong ones, 63 real ones | +0.1 ±0.2 |
+
+The human-like player had them at +0.3 ±0.2. That's level at best, so **the app keeps the quick player's picks**. Its own measurements promised +0.3 on the first teams. Why that didn't show isn't known.
 
 ## Guessing a closed team's sets
 
