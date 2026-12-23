@@ -24,16 +24,19 @@ use vgc::state::RequestKind;
 struct Game { p: Player<'static>, last: Vec<tb::Battle> }
 struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize }
 
+/// Makes an item or ability in the state one to be guessed
+fn reopen(v: &mut Value, key: &str, open: &str, x: &str) { match v { Value::Object(o) => for (k, y) in o.iter_mut() { if k == key && y.as_str() == Some(x) { *y = open.into(); } else { reopen(y, key, open, x); } }, Value::Array(l) => l.iter_mut().for_each(|y| reopen(y, key, open, x)), _ => {} } }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 impl Table {
-    /// Positions with their hidden sets filled in: the likeliest first
-    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let v = determinizations(&self.state, n, self.r.next())?; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
+    /// Positions with their hidden sets filled in: the likeliest first. An item or ability the engine doesn't know (the harness's guesses come from
+    /// lists that hold a few) is left open instead of failing the decision
+    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let mut tries = 0; let v = loop { match determinizations(&self.state, n, self.r.next()) { Ok(v) => break v, Err(e) => { let odd = [("item", "?"), ("ability", "")].into_iter().find_map(|(k, open)| Some((k, open, e.split_once(&format!("unknown {k} "))?.1.trim().to_string()))); match odd { Some((k, open, x)) if tries < 8 => { tries += 1; reopen(&mut self.state, k, open, &x); } _ => return Err(e) } } } }; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
     fn take<T: Copy>(&mut self, mix: &[(T, f32)]) -> T { if self.max { return mix.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0; } let mut x = self.r.f() as f32; for (a, w) in mix { x -= w; if x < 0.0 { return *a; } } mix.last().unwrap().0 }
     fn preview(&mut self, ms: u64, dets: usize) -> Result<String, String> {
         let v = self.guesses(dets)?; let me = v[0].side; let team = |p: &Position, s: usize| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>();
-        let mut l = LIMITS; l.time = Duration::from_millis(ms); let (mix, value) = search::preview(&self.mind.judge, &team(&v[0], me), &v.iter().map(|p| team(p, 1 - me)).collect::<Vec<_>>(), me, &self.mind.lean(), l, self.r.next());
+        let mut l = LIMITS; l.time = Duration::from_millis(ms); let past = tyranitar::picks::Past::read(&self.state); let (mix, value) = search::preview_known(&self.mind.judge, &team(&v[0], me), &v.iter().map(|p| team(p, 1 - me)).collect::<Vec<_>>(), me, &self.mind.lean(), &past, l, self.r.next());
         let c = self.take(&mix[me]); let pol: Vec<String> = mix[me].iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0], c))).collect();
-        Ok(format!("info playouts {} value {:.3}\nbestmove {}\npolicy [{}]", v.len(), if me == 0 { value } else { 1.0 - value }, team_choice_string(&v[0], &c), pol.join(",")))
+        Ok(format!("info playouts {} value {:.3} met {:.0} results {}\nbestmove {}\npolicy [{}]", v.len(), if me == 0 { value } else { 1.0 - value }, past.n, past.ours.len(), team_choice_string(&v[0], &c), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
