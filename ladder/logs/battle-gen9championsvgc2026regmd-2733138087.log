@@ -1,0 +1,120 @@
+|t:|1797991472
+|gametype|doubles
+|player|p1|Opponent|101|1532
+|player|p2|Stockvishy|266|1819
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797991480
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p2a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p1b: Ninetales
+|turn|1
+|
+|t:|1797991483
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Gengar|0 fnt
+|-start|p1a: Regidrago|Disable|Dragon Energy|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Gardevoir|Hyper Voice|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|24/100
+|-damage|p1b: Ninetales|67/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797991485
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|2
+|
+|t:|1797991487
+|-activate|p1a: Regidrago|move: Struggle
+|move|p1a: Regidrago|Struggle|p2b: Indeedee
+|-damage|p2b: Indeedee|133/154
+|-damage|p1a: Regidrago|7/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Regidrago|0 fnt|[from] recoil
+|faint|p1a: Regidrago
+|move|p1b: Ninetales|Blizzard|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|137/171
+|-damage|p2b: Indeedee|103/154
+|move|p2a: Gardevoir|Expanding Force|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797991487
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|3
+|
+|t:|1797991490
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Expanding Force|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Basculegion|48/100
+|move|p1a: Basculegion|Liquidation|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Basculegion|31/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797991490
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797991492
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Staraptor|23/100
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Stockvishy
