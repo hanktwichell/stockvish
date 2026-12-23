@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""elo.py LADDER_GAMES.json OUT.json: one Elo for every version of the engine, from the ladder games and the matches between
+versions together. An opponent on the ladder keeps one strength of its own, found in the same fit (its shown rating is the
+starting guess), and so do our teams and play styles, so versions are compared on equal terms. The scale is set so that
+Dragonite v1.3.2 has the rating it performs at on the ladder. Needs numpy."""
+import collections, json, os, sys, time
+import numpy as np
+K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd132'
+NAMES = {'t01': 'Tyranitar v0.1', 't0': 'Tyranitar before v0.1', 'tp': 'Tyranitar, first pilot', 'd132': 'Dragonite v1.3.2', 'd131': 'Dragonite v1.3.1', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+def score(f):   # wins of the first name in a match of ours
+    w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
+running = 'results/tyranitar2/games.jsonl'
+if not os.path.exists(os.path.join(here, running)): running = 'results/tyranitar2/saved/games.jsonl'
+MATCHES = [('d132', 't0', *score(running)), ('d132', 'd131', 1184, 1066), ('d131', 'tp', 1507, 743),    # versus/results
+           ('t01', 'd132', 121, 79),                                                                   # tyranitar/docs/PLAYER.md, hidden teams
+           ('d132', 'd131', 219, 181), ('d131', 'd13', 313, 287),                                      # engine/docs/ENGINE.md
+           ('models13', 'd12', 99, 101), ('d13', 'models13', 97, 103),                                 # ladder/versions.json: v1.3 in two steps
+           ('d11', 'd10', 36, 24), ('d11', 'd10', 50, 30)]
+def who(g):
+    v, a = g['version'], g['arm']
+    if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
+    return 'pilots' if v == 'pilots' else 't01' if v == 'tyranitar-0.1' else 'd' + v.replace('.', '')
+G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
+unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
+shown = collections.defaultdict(list)
+for g in G: shown[g['opp']].append(g['oppRating'])
+style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd131', 'd132') and g['arm'] else None
+ix, prior, mean = {}, [], []
+def col(n):
+    if n not in ix:
+        ix[n] = len(ix); prior.append({'m': 1e-6, 't': (K / 60) ** 2, 's': (K / 40) ** 2, 'o': (K / 150) ** 2}[n[0]]); mean.append((np.mean(shown[n[1]]) - 1600) / K if n[0] == 'o' else 0)
+    return ix[n]
+rows = [([col(('m', who(g))), col(('t', g['team']))] + ([col(('s', style(g)))] if style(g) else []), [col(('o', g['opp']))], g['result'] == 'win', 1) for g in G]
+rows += [([col(('m', a))], [col(('m', b))], w / (w + l), w + l) for a, b, w, l in MATCHES]
+P = len(ix); X = np.zeros((len(rows), P)); y = np.array([r[2] for r in rows], float); n = np.array([r[3] for r in rows], float); prior, mean = np.array(prior), np.array(mean)
+for i, (p, m, _, _) in enumerate(rows): X[i, p] += 1; X[i, m] -= 1
+b = mean.copy()
+for _ in range(50):
+    p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); b += d
+    if abs(d).max() < 1e-9: break
+C = np.linalg.inv(H)
+r = np.array([g['oppRating'] for g in G if who(g) == REF]); won = np.mean([g['result'] == 'win' for g in G if who(g) == REF]); lo, hi = 0., 4000.
+while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.mean(1 / (1 + 10 ** ((r - mid) / 400))) < won else (lo, mid)
+anchor = lo; perf = np.sqrt(1 / np.sum(1 / (1 + 10 ** ((r - anchor) / 400)) * (1 - 1 / (1 + 10 ** ((r - anchor) / 400))))) * K
+out = []
+for k, name in NAMES.items():
+    v = np.zeros(P); v[ix['m', k]] += 1; v[ix['m', REF]] -= 1
+    out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': sum(who(g) == k for g in G), 'matches': sum(w + l for a, c, w, l in MATCHES if k in (a, c))})
+out.sort(key=lambda e: -e['elo'])
+json.dump({'updated': int(time.time()), 'ref': REF, 'engines': out}, open(sys.argv[2], 'w'), indent=1)
+for e in out: print(f"{e['name']:24} {e['elo']} ± {e['pm']}  ladder {e['ladder']}, matches {e['matches']}")
