@@ -68,12 +68,14 @@ def main():
         return (f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | {sum(o) / len(o):,.0f} | " if o else f"{n:,} | {r['w']:,}-{r['l']:,} | {100 * r['w'] / n:.1f}% | - | ") + (
             f"**{pf[0]:,.0f}** ±{pf[1]:.0f}" if pf else '-') + f" | {r['over']:+.1f} ±{2 * math.sqrt(r['var']):.1f}"
     head = 'Games | Record | Won | Average opponent | Performance rating | Wins over expectation'
-    L = ['# Ladder results: ' + ' and '.join(f'Stockvish Dragonite v{v}' for v in versions), '',
+    L = ['# Ladder results: ' + 'Stockvish Dragonite ' + ', '.join(f'v{v}' for v in versions), '',
          f'Made by `tools/ladder_table.py` from `ladder/games.json` (games up to {max(g["date"] for g in games)[:16].replace("T", " ")} UTC). Don\'t edit by hand.', '',
          'Every row says which version played it; no row mixes two. Compare the **performance rating**: the rating at which',
          'the opponents met would give that many wins. ± is two standard deviations: two rows differ only if the gap is clearly',
          'larger than either. **Wins over expectation** says whether a row beat the ratings it was playing with; once the',
          "account's rating settles it goes to zero for any version, so it can't show which version is stronger.", '',
+         "Between versions, performance ratings mislead when the opponents' averages differ: on our games a rating gap is worth",
+         'about a third of what Elo assumes. `tools/ladder_diff.py` compares two versions with opponents and teams accounted for.', '',
          '## By version', '', f'| Version | {head} |', '|---|---|---|---|---|---|---|']
     for v in versions:
         r = rows.get((None, v))

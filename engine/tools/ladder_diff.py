@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""The strength of one version against another on the ladder, in Elo, with what they met accounted for.
+
+  python3 tools/ladder_diff.py ladder/games.json [1.3,1.3.1,1.3.2]
+
+A logistic fit of win or loss on the opponent's rating, our team and style, the opponent's six and the version; the
+first three as draws from a spread (ridge penalties), so a combination picked because it did well is pulled back.
+Opponent ratings get their own slope: on our games it is about a third of Elo's.
+"""
+import json, collections, math, sys
+import numpy as np
+V = (sys.argv[2] if len(sys.argv) > 2 else '1.3,1.3.1,1.3.2').split(',')
+d=json.load(open(sys.argv[1]))
+G=[g for g in d['games'] if g['version'] in V and g['result'] in('win','loss') and g.get('oppRating')]
+six=collections.Counter(tuple(sorted(g['oppTeam'])) for g in G)
+f={}
+def ix(k): return f.setdefault(k,len(f))
+rows=[]
+for g in G:
+    o=tuple(sorted(g['oppTeam']))
+    r=[(ix('b'),1.0),(ix('rat'),(g['oppRating']-1600)/174),(ix('v'+g['version']),1.0),(ix(('c',g['team'],g['arm'])),1.0),(ix(('t',g['team'])),1.0)]
+    if six[o]>=3: r.append((ix(('o',o)),1.0)); r.append((ix(('ot',o,g['team'])),1.0))
+    rows.append((r,g['result']=='win'))
+n=len(f); X=np.zeros((len(rows),n)); y=np.array([w for _,w in rows],float)
+for i,(r,_) in enumerate(rows):
+    for j,v in r: X[i,j]=v
+pen=np.zeros(n)
+for k,j in f.items():
+    if isinstance(k,tuple): pen[j]=1/{'c':.2,'t':.25,'o':.5,'ot':.5}[k[0]]**2
+    elif k[0]=='v': pen[j]=1e-4
+    elif k=='b': pen[j]=1e-4
+w=np.zeros(n)
+for _ in range(30):
+    p=1/(1+np.exp(-X@w)); H=(X*(p*(1-p))[:,None]).T@X+np.diag(pen); g=X.T@(y-p)-pen*w; s=np.linalg.solve(H,g); w+=s
+    if abs(s).max()<1e-8: break
+C=np.linalg.inv(H)
+print(f"a rating gap between opponents counts for {-w[f['rat']]:.2f} of Elo's")
+for x, a in enumerate(V):
+    for b in V[:x]:
+        i, j = f['v' + a], f['v' + b]
+        e = w[i] - w[j]
+        se = math.sqrt(C[i, i] + C[j, j] - 2 * C[i, j])
+        print(f'v{a} against v{b}: {174 * e:+.0f} Elo [{174 * (e - 1.96 * se):+.0f}, {174 * (e + 1.96 * se):+.0f}]')

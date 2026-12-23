@@ -1274,3 +1274,30 @@ See the log at the end of this file.
   matches against the human model's player (`human`); an engine-against-engine match only shows nothing got worse.
   The integrator also asked for proof that v1.3.2's models play the same on the new code: whole games with a fixed
   number of simulated turns (no clock), every winner, length and final HP compared. **Done: 156 of 156 games the same.**
+- Dec 23, **which simulations predict real wins** (the most useful measuring tool so far). Each of 1,889 finished
+  v1.3.1 and v1.3.2 ladder games was simulated from the fours both players really brought, by several kinds of player,
+  and the simulated win rate held against who really won. "Pick" compares our four with our average four in the same
+  matchup, so it says what a better preview by that judge's measure is worth. Noise in the simulations is corrected
+  for (two independent halves, each the other's instrument); intervals are 95%.
+
+  | who plays the simulated games | one point of a better pick is worth, in real points |
+  |---|---|
+  | people against people (the human model on both sides), to the end or 6 turns and the evaluation | **0.76 [0.56, 0.98]** |
+  | the engine (`quick`) against people | 0.72 [0.42, 1.10] |
+  | most damage now, both sides (`greedy`), 3 turns | 0.08 [-0.01, 0.19] |
+
+  `preview_search`'s matrix, the part v1.3.2's turn-1 look corrects, is made of the last kind.
+  - **Moves.** The same for 7,355 of our turns (their real reply, then human-like play to the end, `offeval real any
+    --judge play:human`): a point of a better move is worth **0.88 [0.79, 0.99]** real points, a point of the position
+    0.98 [0.95, 1.01]. So `--judge play:human` is the judge to use, with a human model the settings don't use
+    themselves: a setting judged by its own model is flattered (the race's gain read +4.9 by its own, +3.5 to +4.5 by
+    others).
+  - **The race** (`rc=6:ms=8000`) against v1.3.2's preview, 172 ladder previews, five judges: +4.5 ±1.4 (v1.3's human
+    model, used by neither), +3.8 ±1.5, +3.5 ±1.7, and with the engine against people +2.7 ±2.4 and +3.6 ±3.2.
+    Shared between two human models (`rh=`): +1.7 to +4.5. With 2 s instead of 8: about a point less.
+  - The fours really played scored 2 to 3 points below the same version's preview run on the opponent's true sets: what
+    closed sheets cost at preview. The race can now play over 16 guesses at their sets (`previeweval cl=16`).
+- Dec 23, **v1.3.2 against v1.3.1**: the Versus project's 2,250 games, 1,184-1,066 (52.6% ± 1.9), about +18 Elo. On the
+  ladder, adjusted for opponents' ratings and sixes, they are level so far (0 [-40, +41] after 705 games). A rating gap
+  between opponents is worth about a third of what Elo assumes on our games, so performance ratings of versions that met
+  different opponents don't compare. The next version should alternate with v1.3.2 game by game.
