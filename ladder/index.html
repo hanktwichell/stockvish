@@ -183,7 +183,7 @@ function performance(gs) {
 
 // A version with `combos` ([{team, arm}], dealt in a shuffle) gets one ranked row per combo; `keep` marks how many go on. A combo with `trial` plays on its own after them and is listed last, unranked.
 function comboTable() {
-  $('combo-cards').innerHTML = versions.filter(v => v.combos).map(v => {
+  $('combo-cards').innerHTML = versions.filter(v => v.combos).reverse().map(v => { // newest version first
     const goal = v.target ? v.target.perCell : 0;
     const vg = games.filter(g => g.version === v.version && (!state.bot || g.bot === state.bot)), trials = v.combos.filter(c => c.trial);
     const nq = vg.filter(g => !trials.some(c => c.team === g.team && c.arm === g.arm)).length;
