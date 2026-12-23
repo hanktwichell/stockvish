@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Fits src/foresee.rs on the files of `foresee`: foresee.py OUT FILE... [--epochs 12] [--held 0.2]
+The last games of the last file are held out. Needs PyTorch and numpy."""
+import sys, numpy as np, torch, torch.nn as nn, torch.nn.functional as fn
+a = sys.argv[1:]
+def opt(k, d):
+    if k in a: i = a.index(k); v = type(d)(a[i + 1]); del a[i:i + 2]; return v
+    return d
+epochs, held = opt("--epochs", 12), opt("--held", 0.2); F, H = 32, 32; torch.manual_seed(1); torch.set_num_threads(2); rows = []
+for f in a[1:]:
+    raw = np.fromfile(f, np.uint32); fl = raw.view(np.float32); at = 0
+    while at < len(raw): g, n, k = raw[at:at + 3]; n = int(n); rows.append((int(g), int(k), fl[at + 3:at + 3 + n * F].reshape(n, F))); at += 3 + n * F
+rows = [r for r in rows if r[1] < 2**31]; games = list(dict.fromkeys(r[0] for r in rows)); last = set(games[int(len(games) * (1 - held)):]); tr = [r for r in rows if r[0] not in last]; te = [r for r in rows if r[0] in last]
+allx = np.concatenate([r[2] for r in tr]); mean = allx.mean(0); scale = 1 / np.maximum(allx.std(0), 1e-2)
+def pack(rs): n = max(len(r[2]) for r in rs); x = np.zeros((len(rs), n, F), np.float32); m = np.zeros((len(rs), n), bool); [(x.__setitem__((i, slice(len(r[2]))), (r[2] - mean) * scale), m.__setitem__((i, slice(len(r[2]))), True)) for i, r in enumerate(rs)]; return torch.from_numpy(x), torch.from_numpy(m), torch.tensor([r[1] for r in rs])
+class Net(nn.Module):
+    def __init__(s): super().__init__(); s.a = nn.Linear(2 * F, H); s.b = nn.Linear(H, H); s.c = nn.Linear(H, 1, bias=False)
+    def forward(s, x, m): mid = (x * m[..., None]).sum(1, keepdim=True) / m.sum(1)[:, None, None]; return s.c(fn.relu(s.b(fn.relu(s.a(torch.cat([x, mid.expand_as(x)], 2))))))[..., 0].masked_fill(~m, -1e9)
+net = Net(); bs = 128; o = torch.optim.AdamW(net.parameters(), 2e-3, weight_decay=1e-3); steps = epochs * (len(tr) // bs + 1); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=steps); rng = np.random.default_rng(1)
+def score(p):   # log loss and how often the likeliest action was the one taken
+    l = c = 0
+    for q, k in p: l -= np.log(max(q[k], 1e-6)); c += q.argmax() == k
+    return "log loss %.3f, first guess right %.1f%%" % (l / len(p), 100 * c / len(p))
+def guess(f):
+    net.eval()
+    with torch.no_grad(): out = [(q[:len(r[2])], r[1]) for i in range(0, len(te), 256) for q, r in zip(torch.softmax(net(*pack(te[i:i + 256])[:2]), 1).numpy(), te[i:i + 256])]
+    net.train(); return out
+soft = lambda x: np.exp(x - x.max()) / np.exp(x - x.max()).sum()
+print(len(tr), "decisions to learn from,", len(te), "held out,", len(games), "games"); print("any option alike:     ", score([(np.full(len(r[2]), 1 / len(r[2])), r[1]) for r in te])); print("balanced play:        ", score([(0.9 * r[2][:, 9] + 0.1 / len(r[2]), r[1]) for r in te]))
+for name, i in (("best against balanced ", 0), ("best against keen play", 2)): print(name + ":", score([(soft(r[2][:, i] * 3), r[1]) for r in te]))
+for e in range(epochs):
+    ix = rng.permutation(len(tr)); tot = 0
+    for i in range(0, len(tr), bs): x, m, k = pack([tr[j] for j in ix[i:i + bs]]); l = fn.cross_entropy(net(x, m), k); o.zero_grad(); l.backward(); o.step(); sch.step(); tot += l.item() * len(k)
+    if e % 3 == 2 or e == epochs - 1: print("round %d: train %.3f; held out %s" % (e + 1, tot / len(tr), score(guess(te))), flush=True)
+p = guess(te); mid = np.array([q.max() for q, _ in p]); ok = np.array([q.argmax() == k for q, k in p])
+for lo, hi in ((0, .2), (.2, .35), (.35, .5), (.5, .7), (.7, 1.01)): s = (mid >= lo) & (mid < hi); print("  sure %.0f-%.0f%%: %.0f%% right in %d" % (100 * lo, 100 * hi, 100 * ok[s].mean() if s.any() else 0, s.sum()))
+np.concatenate([mean, scale] + [(q.T if q.dim() == 2 else q).detach().numpy().reshape(-1) for q in (net.a.weight, net.a.bias, net.b.weight, net.b.bias, net.c.weight)]).astype(np.float32).tofile(a[0])

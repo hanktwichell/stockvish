@@ -27,6 +27,41 @@ the lead over `spreadopt` (0.4% ± 0.4) is within the noise.
 +3.5% ± 1.5 on B and +2.4% ± 0.9 over both (22 up, 12 down). It is noisier but agrees that they gain. The other spreads
 were not run with it, and the search players were too slow for a useful sample.
 
+## The second version: half as much again (Dec 22)
+
+The tests above are of the first version. The second starts each tuning from what 80 other teams taught, has two more
+features, and spends its games on the search and not on checking single changes (METHOD.md). Compared on 40 other
+ladder teams (numbers 81-120 of METATEST.md), 27,720 search games each, 10,000 games a team with the `human` player:
+
+| Against the starting spreads | 53 Reg M-D teams | 400 opponents from our later ladder games |
+|---|---|---|
+| first version | +1.56% ± 0.27 (34 up, 6 down) | +1.64% ± 0.24 (33 up, 6 down) |
+| **second version** | **+2.41% ± 0.24** (40 up) | **+2.44% ± 0.26** (39 up, 1 down) |
+| second, tuned for our earlier ladder opponents | +2.28% ± 0.23 | +2.29% ± 0.22 |
+
+Second less first: +0.85% ± 0.21 and +0.80% ± 0.19. The three changes were not tested apart. Those starting spreads are typical
+ones off the ladder; players' own are harder to beat, and the 38-team test against them was not rerun.
+
+**Our own opponents.** Our bots met only 285 different sixes in 5,086 games rated 1400+, and 90% of the later games were against one
+met earlier. Tuning for exactly those (`tools/ladder_field.py`, `opponents=FILE`, games before Dec 21 18:00) and judging on the later
+games did not beat tuning for the metagame: -0.15% ± 0.19.
+
+**Our own teams** (`teams/ours.txt`: the 11 of `teams/showdown-teams.txt` and the 4 of `teams/added`), 110,000 search games each:
+
+| Tuned less original | Reg M-D teams | later ladder opponents |
+|---|---|---|
+| `human` player, 11 teams | +1.7% ± 0.5 (7 up, 2 down) | +1.6% ± 0.3 (11 up) |
+| `human` player, 4 added teams | +2.3% ± 0.5 (4 up) | +1.6% ± 0.5 (4 up) |
+| `quick` on both sides, all 15, 1,600 games | | +1.9% ± 1.0 (10 up, 4 down) |
+| `quick` against `human` opponents, 11 teams | | +0.5% ± 0.4 (the teams win 90% either way) |
+
+With `quick` on both sides Team A and Team A-Volcarona lost 4.6 and 5.8 points, so they were played again with new seeds, 3,000 games
+each: Team A lost again (-2.0 on the ladder opponents, -1.1 on the M-D teams), A-Volcarona gained (+2.0, +1.3). The file keeps Team A's
+original spreads and has tuned ones for the other 14.
+
+The Martyrs' row values are from a first tuning; the one in the file also tried natures that lower a defence, and scored +4.2% and
++3.4% with the `human` player instead of +2.8% and +1.0%. None of this was measured on the real ladder.
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and

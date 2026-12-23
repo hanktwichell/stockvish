@@ -46,7 +46,10 @@ Both pilots see the whole board, spreads included. A spread is judged by what it
   assumed that exchange rate (1v1 races), which favoured bulk, and its proposals gained nothing in games.
 - **Candidates**: the original, spreads seen in the metagame, the usual shapes, then in each round new ones found by
   climbing along exchange rates drawn from the posterior (Thompson sampling). Each round drops the weaker ones.
-- **Confirmation**: the best candidate of each member meets its original in new games against another draw of the field.
-  The gain Tyranitar prints comes from these games alone, so luck in the search doesn't inflate it. Errors are clustered by
-  opponent. A change is made if it gained there and the search and the confirmation together put it more than one standard
-  error above zero. The search scores a game half by its result and half by its margin; the confirmation counts wins only.
+- **What other teams taught.** The features' worth doesn't start from zero: `data/rates.json` holds its mean over 480
+  Pokémon of 80 ladder teams and how much it differs between them (`tools/rates.py`), and that is the prior. On other teams this,
+  two more features (damage dealt and taken) and no single-change checks raised the gain by half (docs/RESULTS.md).
+- **Check**: the best spread of each member, all together, meets the original team in new games against another draw of the
+  field, a fifth of the budget. If those games and the search together say nothing was gained, nothing changes. Errors are clustered by
+  opponent. The gain printed for each single Pokémon is the search's own estimate. The search scores a game half by its
+  result and half by its margin; the check counts wins only.
