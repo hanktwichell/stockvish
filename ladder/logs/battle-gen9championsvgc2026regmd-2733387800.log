@@ -1,0 +1,123 @@
+|t:|1798042124
+|gametype|doubles
+|player|p1|Opponent|1|1627
+|player|p2|Stockvishy|266|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798042133
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Flash Fire|Trace|[from] ability: Trace|[of] p1b: Heatran
+|turn|1
+|
+|t:|1798042135
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|45/171
+|move|p2a: Gardevoir|Hyper Voice|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|86/100
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798042137
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Heatran|35/100
+|faint|p1a: Salamence
+|move|p1b: Heatran|Heat Wave|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Indeedee|99/154
+|faint|p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1798042139
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798042141
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p2a: Regidrago|Dragon Energy|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Heatran|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Heatran
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798042142
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798042144
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798042146
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2a: Regidrago|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p2a: Regidrago|221/275|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

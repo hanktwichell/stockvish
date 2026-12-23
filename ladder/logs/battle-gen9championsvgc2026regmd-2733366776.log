@@ -1,0 +1,196 @@
+|t:|1798039058
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1957
+|player|p2|Opponent|2|1814
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798039074
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798039090
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|73/100|[from] Recoil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798039092
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798039104
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|105/207
+|-damage|p2b: Basculegion|56/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798039119
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Iron Head|p2a: Volcarona
+|-resisted|p2a: Volcarona|1
+|-damage|p2a: Volcarona|60/100
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|1/207
+|-damage|p2b: Basculegion|38/100|[from] Recoil
+|
+|-heal|p2a: Volcarona|67/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798039124
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|
+|-heal|p1b: Kingambit|13/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798039124
+|switch|p2a: Basculegion|Basculegion, L50, M|38/100
+|turn|5
+|
+|t:|1798039127
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798039128
+|switch|p2a: Basculegion|Basculegion, L50, M|38/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798039130
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|2/100
+|-unboost|p2a: Basculegion|spd|1
+|
+|-heal|p2a: Basculegion|8/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798039132
+|move|p1a: Farigiraf|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Rillaboom|99/100|[from] Recoil
+|
+|-heal|p2a: Basculegion|14/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798039135
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p2b: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|162/224
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|77/100
+|
+|-heal|p2a: Basculegion|20/100y|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|83/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|176/224|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798039137
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p2b: Rillaboom|Grassy Glide|p1a: Farigiraf
+|-damage|p1a: Farigiraf|119/224
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|61/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798039139
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798039141
+|move|p2a: Basculegion|Last Respects|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Rillaboom|41/100|[from] Recoil
+|
+|win|Opponent

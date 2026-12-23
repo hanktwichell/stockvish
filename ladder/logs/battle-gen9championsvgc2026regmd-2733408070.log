@@ -1,0 +1,211 @@
+|t:|1798045003
+|gametype|doubles
+|player|p1|Opponent|170|1666
+|player|p2|Stockvishy|266|1663
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798045070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: tatsugiristretchy|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798045085
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p1a: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1a: tatsugiristretchy|Special Order|boost
+|-boost|p1a: tatsugiristretchy|spa|1
+|move|p2a: Staraptor|Close Combat|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|19/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: tatsugiristretchy|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Staraptor|128/189
+|-damage|p2b: Kingambit|132/207
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Kowtow Cleave|p1a: tatsugiristretchy
+|-damage|p1a: tatsugiristretchy|0 fnt
+|faint|p1a: tatsugiristretchy
+|
+|-heal|p2b: Kingambit|144/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798045101
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798045116
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|43/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|91/189
+|-damage|p2b: Kingambit|34/207
+|
+|-heal|p1b: Rillaboom|49/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|46/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798045131
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|77/189
+|cant|p2a: Staraptor|flinch
+|move|p1a: Heatran|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|43/189
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1b: Rillaboom|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798045133
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|turn|4
+|
+|t:|1798045148
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|103/199
+|
+|t:|1798045149
+|switch|p1b: Regidrago|Regidrago, L50|100/100|[from] U-turn
+|
+|-heal|p2b: Rillaboom|115/199|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798045164
+|switch|p1a: Rillaboom|Rillaboom, L50, M|55/100
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|42/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|37/100
+|move|p1b: Regidrago|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|1/189
+|
+|-heal|p2b: Rillaboom|127/199|[from] Grassy Terrain
+|-heal|p1b: Regidrago|48/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798045180
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|8/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|9/100
+|move|p1b: Regidrago|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|10/199
+|
+|upkeep
+|turn|7
+|
+|t:|1798045195
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p2b: Rillaboom|Wood Hammer|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798045195
+|switch|p1b: Rillaboom|Rillaboom, L50, M|42/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798045211
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Heat Wave|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1a: Heatran|14/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798045213
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|9
+|
+|t:|1798045228
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p1a: Heatran|20/100y|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798045243
+|move|p2a: Basculegion|Wave Crash|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Basculegion|184/197|[from] Recoil
+|
+|win|Stockvishy

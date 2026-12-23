@@ -1,0 +1,305 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733427453",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T17:42:07.000Z",
+ "version": "1.5",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733427453",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1704,
+  "ratingAfter": 1719,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Tyranitar",
+   "Excadrill",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Tyranitar",
+   "Excadrill"
+  ],
+  "revealed": [
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Dragon Dance",
+     "Rock Slide"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Excadrill",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Dire Claw"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1606,
+  "preview": [
+   "Basculegion",
+   "Floette-Eternal",
+   "Ninetales-Alola",
+   "Sneasler",
+   "Incineroar",
+   "Charizard"
+  ],
+  "brought": [
+   "Sneasler",
+   "Charizard",
+   "Incineroar",
+   "Basculegion"
+  ],
+  "leads": [
+   "Sneasler",
+   "Charizard"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=aggressive:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1356",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.783",
+    "oppbring {\"mons\":[{\"name\":\"Basculegion\",\"lead\":0.360,\"bring\":0.843},{\"name\":\"Floette-Eternal\",\"lead\":0.359,\"bring\":0.665},{\"name\":\"Ninetales-Alola\",\"lead\":0.089,\"bring\":0.245},{\"name\":\"Sneasler\",\"lead\":0.485,\"bring\":0.744},{\"name\":\"Incineroar\",\"lead\":0.309,\"bring\":0.617},{\"name\":\"Charizard\",\"lead\":0.397,\"bring\":0.885}],\"leads\":[{\"lead\":[\"Basculegion\",\"Sneasler\"],\"p\":0.150},{\"lead\":[\"Sneasler\",\"Charizard\"],\"p\":0.141},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.123},{\"lead\":[\"Incineroar\",\"Charizard\"],\"p\":0.101},{\"lead\":[\"Floette-Eternal\",\"Charizard\"],\"p\":0.085}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1356",
+     "p": 0.987
+    },
+    {
+     "choice": "team 1346",
+     "p": 0.012
+    }
+   ],
+   "memory": 9
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 74412 rows 47 cols 62 dets 4 value 0.807 time 2081 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 73164 rows 2 cols 1 dets 4 value 0.499 time 2015 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 54262 rows 47 cols 54 dets 4 value 0.734 time 2034 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.723",
+    "sims 44131 rows 41 cols 75 dets 4 value 0.668 time 2042 human 0.650"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.473
+    },
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.459
+    },
+    {
+     "choice": "move 2 1, switch 3",
+     "p": 0.04
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.028
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.723",
+    "sims 86068 rows 30 cols 55 dets 4 value 0.706 time 2004 human 0.650"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.723",
+    "sims 204748 rows 9 cols 8 dets 4 value 0.967 time 2001 human 0.650"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.59
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.41
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

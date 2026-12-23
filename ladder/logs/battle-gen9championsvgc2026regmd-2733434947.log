@@ -1,0 +1,147 @@
+|t:|1798048816
+|gametype|doubles
+|player|p1|Opponent|101|1766
+|player|p2|Stockvish Bot|266|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798048842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798048854
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Indeedee|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|59/207
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|38/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798048867
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|62/100
+|
+|upkeep
+|
+|t:|1798048878
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1798048890
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|116/168
+|move|p2b: Dragonite|Heat Wave|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798048891
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1798048900
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Kingambit|Sucker Punch|p1b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Charizard|56/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|4/100
+|move|p1b: Charizard|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|70/168
+|-status|p2b: Dragonite|brn
+|faint|p2a: Kingambit
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|15/168 brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Dragonite|5/168 brn|[from] brn
+|upkeep
+|
+|t:|1798048902
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|5
+|
+|t:|1798048912
+|move|p1a: Indeedee|Helping Hand|p1b: Charizard
+|-singleturn|p1b: Charizard|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Dragonite|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Indeedee|53/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|31/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Dragonite|0 fnt|[from] brn
+|faint|p2b: Dragonite
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798048912
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798048917
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|175/210|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|Stockvish Bot

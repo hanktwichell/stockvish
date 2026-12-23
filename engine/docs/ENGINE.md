@@ -1402,3 +1402,47 @@ See the log at the end of this file.
 - Dec 23, **v1.6 as proposed**: `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own`
   (paths absolute, in `data/candidates/`). The final build played 16 more games in Showdown without an error or a fallback.
 
+- Dec 23, **the second look** (`rp=FILE`, `$VGC_REPLY`, `src/search/reply.rs`; for v1.7, off without a file). The human model
+  reads what kind of action each of their options is, not what it does this turn. Once the search has run through every pair, a
+  small network (26 numbers for each of their joint actions: how it fares against our balanced play, against anything, against
+  human play, at its worst, its share of the equilibrium, its ranks, what kind of action it is, and the human model's chance)
+  gives each option's chance again, and the search goes on with those. The idea is from Tyranitar's `foresee`. Training:
+  `offeval --replies 1 --save FILE` writes the search's first pass with the real reply marked, `tools/train/fit_reply.py`
+  fits it (two hidden layers of 48; 96 was no better; it overfits after about three passes over the data).
+  - *Prediction*, surprise per decision on games no part was trained on: our ladder 2.434 (v1.6's model alone) to 2.228,
+    people's games 2.571 to 2.440 (±0.02).
+  - *Moves*, v1.6's settings with and without, 1 s, `--judge play:human` with a human model neither uses (v13f), games not trained on:
+    **ladder +0.87 ±0.41 points a move (3,064 turns), people +0.39 ±0.35 (3,731 turns)**. It changes the move on about 32% of turns.
+  - Next: three times the people's games to train on, more trust in the reply model once it is sharper, a match against v1.6.
+- Dec 23, **the second look, refined** (v1.7's candidate). It now also reads 42 of the human model's own numbers on each joint
+  action (both Pokémon's added up, and the pair's): knockouts, damage, danger, who is faster, repeats. 33,858 more decisions
+  of people's games to train on, and 5,591 from the 1,190 ladder games since the last fetch. The trainer keeps a running average of the
+  weights, which ended the overfitting. One network for our ladder and for people is as good on each as one of its own.
+  - *Second Protects in a row* (`ag=1`) are among their options now: they were left out as nearly useless, but the
+    ladder's players choose one on 22% of the turns they could. (`ag=2` considers ours too, untested.)
+  - *Prediction*, surprise per decision, unseen games: newest ladder games 2.473 to 2.213, people's games 2.589 to 2.416 (±0.025). Not
+    comparable with the figures above: second Protects count here, and the ladder games are newer.
+  - *Moves*, against v1.6's settings, 1 s, `play:human` with v13f as the human model, all on games not trained on:
+
+    | | ladder (2,819 turns) | people (3,731 turns) |
+    |---|---|---|
+    | second look | +0.61 ±0.38 | +0.41 ±0.35 |
+    | and second Protects (`ag=1`) | +0.68 ±0.40 | +0.47 ±0.34 |
+    | and full trust in the prediction (`hp=1`) | +0.80 ±0.39 | +0.54 ±0.34 |
+
+    Points of win chance a move. Trust stays at 0.9: the extra isn't clear, and a player who is always predicted can
+    be led.
+  - `data/candidates/reply_v17.json` is the same network fitted on the ladder's test half too (people's test games still
+    kept out: 2.422).
+- Dec 23, **a guess the dex doesn't know** (fixed in v1.7; found by Tyranitar's session, once in 2,445 decisions against people's
+  teams). `data/teams_md.json` lists two Berries and an ability the regulation doesn't have; a guess at a hidden set that drew one
+  made the engine refuse the position ("unknown item"), and the harness's fallback player moved. An unknown item or ability of
+  theirs now counts as not known; in our own sets it is still an error. Test: `unknown_guesses_are_not_known`.
+- Dec 23, **v1.7 against v1.6: 348-252 (58.0% [54.0, 62.0], about +56 Elo)**. 600 games in Showdown's simulator, both at full
+  ladder settings (2 s, 8 s previews, closed sheets, memory), ten pairings of our teams, each side playing each team in turn. v1.7
+  was ahead in nine of the ten pairings, and by the same margin early and late in the match (57%, 59%, 58% by thirds). No errors, no fallbacks.
+  Played before the unknown-guess fix above, which matters about once in 2,400 decisions. The final build, with that fix, passed all tests and
+  played 40 more games (23 won) without an error or a fallback. This is against one opponent that plays our own way: v1.7 is not yet
+  measured against Tyranitar or on the ladder.
+- Dec 23, **v1.7 as proposed**: v1.6's spec with `:rp=…/data/candidates/reply_v17.json:ag=1` added:
+  `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own:rp=…/reply_v17.json:ag=1`.

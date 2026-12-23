@@ -1,0 +1,106 @@
+|t:|1798028740
+|gametype|doubles
+|player|p1|Opponent|1|1837
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798028748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798028750
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|51/154
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|28/100
+|-damage|p2b: Incineroar|133/172|[from] Recoil
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798028751
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798028754
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Dondozo|Earthquake|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2a: Indeedee
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798028757
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Unaware|Trace|[from] ability: Trace|[of] p1b: Dondozo
+|turn|3
+|
+|t:|1798028759
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Dondozo|Wave Crash|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Dondozo|75/100|[from] Recoil
+|
+|-heal|p1b: Dondozo|81/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798028761
+|move|p1b: Dondozo|Order Up|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Opponent

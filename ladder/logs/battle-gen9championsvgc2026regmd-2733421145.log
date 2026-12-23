@@ -1,0 +1,123 @@
+|t:|1798046841
+|gametype|doubles
+|player|p1|Opponent|265|1633
+|player|p2|Stockvishy|266|1656
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798046855
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798046872
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|44/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|90/187|[from] item: Sitrus Berry
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Annihilape|Rage Fist|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798046872
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1798046889
+|move|p2b: Raichu|Focus Blast|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|move|p1a: Excadrill|Iron Head|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|move|p1b: Milotic|Icy Wind|p2b: Raichu
+|-damage|p2b: Raichu|108/137
+|-unboost|p2b: Raichu|spe|1
+|
+|upkeep
+|
+|t:|1798046891
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798046903
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Raichu|Zap Cannon|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Raichu|116/137|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798046909
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Raichu|124/137|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798046914
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Raichu|Focus Blast|p1b: Milotic
+|-damage|p1b: Milotic|67/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|159/204|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,125 @@
+|t:|1798043808
+|gametype|doubles
+|player|p1|Stockvishy|266|1603
+|player|p2|Opponent|1|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|player|p1|
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798043846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798043848
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|62/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798043851
+|switch|p1b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|2
+|
+|t:|1798043854
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798043856
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Gholdengo|128/164
+|-damage|p1b: Staraptor|10/162
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1798043858
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|4
+|
+|t:|1798043860
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|87/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|cant|p2b: Salamence|flinch
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798043862
+|move|p1a: Rillaboom|Wood Hammer|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|64/100
+|-damage|p1a: Rillaboom|194/207|[from] Recoil
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

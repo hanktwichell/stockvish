@@ -1,0 +1,126 @@
+|t:|1798040502
+|gametype|doubles
+|player|p1|Opponent|clair|1243
+|player|p2|StockvishTyranitar|170|1249
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gliscor, L50, F|
+|poke|p1|Meganium, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Slowking, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798040519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gliscor|Gliscor, L50, F|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798040545
+|switch|p1a: Slowking|Slowking, L50, F|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Slowking|[spread] p1a
+|-activate|p1b: Tyranitar|move: Protect
+|-resisted|p1a: Slowking|1
+|-damage|p1a: Slowking|90/100
+|-status|p1a: Slowking|frz
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|-damage|p2a: Ninetales|141/150|[from] Sandstorm
+|-damage|p1a: Slowking|84/100 frz|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798040562
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|18/100
+|move|p2a: Ninetales|Freeze-Dry|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-curestatus|p1a: Slowking|frz|[from] move: Scald
+|move|p1a: Slowking|Scald|p2b: Raichu
+|-damage|p2b: Raichu|45/137
+|-status|p2b: Raichu|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|37/137 brn|[from] Sandstorm
+|-damage|p2a: Ninetales|132/150|[from] Sandstorm
+|-damage|p1a: Slowking|78/100|[from] Sandstorm
+|-damage|p2b: Raichu|29/137 brn|[from] brn
+|upkeep
+|
+|t:|1798040586
+|switch|p1b: Gliscor|Gliscor, L50, F|100/100
+|turn|3
+|
+|t:|1798040594
+|move|p1b: Gliscor|Protect|p1b: Gliscor
+|-singleturn|p1b: Gliscor|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Slowking
+|-supereffective|p1a: Slowking|1
+|-damage|p1a: Slowking|4/100
+|-status|p1a: Slowking|par
+|move|p2a: Ninetales|Blizzard|p1a: Slowking|[spread] p1a
+|-activate|p1b: Gliscor|move: Protect
+|-resisted|p1a: Slowking|1
+|-damage|p1a: Slowking|0 fnt
+|faint|p1a: Slowking
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|21/137 brn|[from] Sandstorm
+|-damage|p2a: Ninetales|123/150|[from] Sandstorm
+|-damage|p2b: Raichu|13/137 brn|[from] brn
+|upkeep
+|
+|t:|1798040606
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|4
+|
+|t:|1798040610
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Gliscor
+|-supereffective|p1b: Gliscor|2
+|-damage|p1b: Gliscor|0 fnt
+|faint|p1b: Gliscor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|5/137 brn|[from] Sandstorm
+|-damage|p2a: Ninetales|114/150|[from] Sandstorm
+|-damage|p2b: Raichu|0 fnt|[from] brn
+|faint|p2b: Raichu
+|upkeep
+|
+|t:|1798040612
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|StockvishTyranitar

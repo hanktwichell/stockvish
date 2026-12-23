@@ -118,14 +118,15 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
     let base = if s(p, "baseSpecies").is_empty() { s(p, "species") } else { s(p, "baseSpecies") };
     let species = d.species_id(base).ok_or(format!("unknown species {base}"))?;
     let u = usage().get_or_base(base);
-    let item = match s(p, "item") {
+    // a guess at their set may name something this regulation doesn't have: the same as not knowing
+    let item = match Some(s(p, "item")).filter(|i| !theirs || i.is_empty() || *i == "?" || d.item_id(i).is_some()).unwrap_or("?") {
         "?" => u
             .and_then(|u| draw(&u.items, |i| d.item_id(i).is_some(), &mut r).and_then(|k| d.item_id(&u.items[k].0)))
             .unwrap_or(NO_ITEM),
         "" => NO_ITEM,
         i => d.item_id(i).ok_or(format!("unknown item {i}"))?,
     };
-    let ability = match s(p, "ability") {
+    let ability = match Some(s(p, "ability")).filter(|a| !theirs || d.ability_id(a).is_some()).unwrap_or("") {
         "" => u
             .and_then(|u| draw(&u.abilities, |a| d.ability_id(a).is_some(), &mut r).and_then(|k| d.ability_id(&u.abilities[k].0)))
             .or_else(|| d.sp(species).abilities.first().copied())

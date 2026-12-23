@@ -1,0 +1,156 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733326392-gt39eb15mnsbk3r9lo2ycglrn4vrj7dpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T13:27:38.000Z",
+ "version": "1.6",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1952,
+  "ratingAfter": 1960,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1718,
+  "preview": [
+   "Gengar",
+   "Incineroar",
+   "Rillaboom",
+   "Floette-Eternal",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "brought": [
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Dragonite",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.6.json:pick=max:style=greedy:te=5:op:hb:tp:own:path=v1.6/engine",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 9132 value 0.705",
+    "own +0.053",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.612,\"bring\":0.791},{\"name\":\"Incineroar\",\"lead\":0.306,\"bring\":0.604},{\"name\":\"Rillaboom\",\"lead\":0.335,\"bring\":0.671},{\"name\":\"Floette-Eternal\",\"lead\":0.335,\"bring\":0.671},{\"name\":\"Dragonite\",\"lead\":0.255,\"bring\":0.538},{\"name\":\"Basculegion\",\"lead\":0.157,\"bring\":0.724}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.201},{\"lead\":[\"Gengar\",\"Floette-Eternal\"],\"p\":0.145},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.145},{\"lead\":[\"Rillaboom\",\"Floette-Eternal\"],\"p\":0.071},{\"lead\":[\"Floette-Eternal\",\"Dragonite\"],\"p\":0.066}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.98
+    },
+    {
+     "choice": "team 5612",
+     "p": 0.02
+    }
+   ],
+   "memory": 20
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1 mega, move 2",
+   "engine": true,
+   "info": [
+    "sims 41734 rows 47 cols 70 dets 4 value 0.808 time 2004 human 0.860"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 2",
+     "p": 0.605
+    },
+    {
+     "choice": "move 2 2 mega, move 2",
+     "p": 0.321
+    },
+    {
+     "choice": "move 3 mega, move 2",
+     "p": 0.048
+    },
+    {
+     "choice": "move 2 1 mega, move 4",
+     "p": 0.021
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

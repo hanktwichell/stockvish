@@ -1,0 +1,136 @@
+|t:|1798044134
+|gametype|doubles
+|player|p1|Opponent|1|1513
+|player|p2|Stockvishy|266|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798044145
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p1a: Kingambit
+|turn|1
+|
+|t:|1798044176
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Kingambit|28/100
+|-damage|p1b: Farigiraf|41/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gardevoir
+|-damage|p2a: Gardevoir|53/171
+|-damage|p1a: Kingambit|18/100|[from] item: Life Orb
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798044207
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Kingambit|2/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1a: Kingambit
+|move|p2a: Gardevoir|Hyper Voice|p1b: Primarina
+|-damage|p1b: Primarina|49/100
+|
+|-heal|p1b: Primarina|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798044238
+|switch|p1a: Farigiraf|Farigiraf, L50, F|41/100
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1798044269
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|191/275
+|move|p1b: Primarina|Moonblast|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a
+|-immune|p1b: Primarina
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Regidrago|164/275|[from] item: Life Orb
+|
+|-heal|p1b: Primarina|61/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798044270
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798044302
+|move|p1b: Primarina|Moonblast|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|137/275|[from] item: Life Orb
+|
+|-heal|p1b: Primarina|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798044302
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1798044334
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1b: Primarina|73/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798044366
+|move|p1b: Primarina|Protect||[still]
+|-fail|p1b: Primarina
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

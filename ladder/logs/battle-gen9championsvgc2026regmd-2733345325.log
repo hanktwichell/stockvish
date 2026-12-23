@@ -1,0 +1,274 @@
+|t:|1798035684
+|gametype|doubles
+|player|p1|Opponent|101|1787
+|player|p2|Stockvishy|266|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798035729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798035749
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Froslass
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1a: Froslass|spa|1
+|
+|t:|1798035751
+|switch|p2b: Swampert|Swampert, L50, M|177/177|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798035769
+|detailschange|p2b: Swampert|Swampert-Mega, L50, M
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p2b: Swampert|Protect|p2b: Swampert
+|-singleturn|p2b: Swampert|Protect
+|move|p1a: Froslass|Blizzard|p2a: Politoed|[spread] p2a
+|-activate|p2b: Swampert|move: Protect
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|172/197
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Swampert
+|-activate|p2b: Swampert|move: Protect
+|move|p2a: Politoed|Hypnosis|p1a: Froslass
+|-status|p1a: Froslass|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798035784
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Swampert|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|34/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Swampert
+|-damage|p2b: Swampert|60/177
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798035800
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|cant|p1b: Kingambit|slp
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|112/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Swampert|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798035813
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798035832
+|switch|p2a: Politoed|Politoed, L50, M|172/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Sucker Punch|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p1a: Basculegion|Liquidation|p2a: Politoed
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|104/197
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798035834
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|6
+|
+|t:|1798035853
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100 slp
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Politoed
+|-activate|p2a: Politoed|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798035873
+|move|p1b: Kingambit|Sucker Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|71/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p1a: Froslass|slp
+|move|p2b: Archaludon|Electro Shot|p1b: Kingambit|[from] lockedmove
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Politoed|Hypnosis|p1a: Froslass|[miss]
+|-miss|p2a: Politoed|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|83/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798035874
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798035889
+|switch|p2a: Incineroar|Incineroar, L50, F|112/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|cant|p1a: Froslass|slp
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|9/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Froslass|59/100 slp
+|-damage|p1b: Basculegion|55/100
+|-unboost|p1a: Froslass|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|21/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798035905
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|-curestatus|p1a: Froslass|slp|[msg]
+|move|p1a: Froslass|Shadow Ball|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|33/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798035905
+|switch|p2a: Politoed|Politoed, L50, M|104/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|10
+|
+|t:|1798035912
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p1b: Basculegion|Last Respects|p2a: Politoed
+|-activate|p2a: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798035920
+|move|p1a: Froslass|Shadow Ball|p2a: Politoed
+|-damage|p2a: Politoed|52/197
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|101/197|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Last Respects|p2a: Politoed
+|-damage|p2a: Politoed|1/197
+|move|p2a: Politoed|Perish Song|p2a: Politoed
+|-start|p1a: Froslass|perish3|[silent]
+|-start|p1b: Basculegion|perish3|[silent]
+|-start|p2a: Politoed|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|RainDance|[upkeep]
+|-start|p1a: Froslass|perish3
+|-start|p1b: Basculegion|perish3
+|-start|p2a: Politoed|perish3
+|upkeep
+|turn|12
+|
+|t:|1798035924
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Politoed
+|-activate|p2a: Politoed|move: Protect
+|move|p1a: Froslass|Shadow Ball|p2a: Politoed
+|-activate|p2a: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-start|p1a: Froslass|perish2
+|-start|p1b: Basculegion|perish2
+|-start|p2a: Politoed|perish2
+|upkeep
+|turn|13
+|
+|t:|1798035926
+|move|p1b: Basculegion|Aqua Jet|p2a: Politoed
+|-resisted|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|win|Opponent

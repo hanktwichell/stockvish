@@ -353,3 +353,31 @@ The qualifier gave 13 teams 100 ladder games each with the same engine version a
 - **Two faults found on the way.** Without `--weights` the Engine draws lists at random: with 200 games, 8 of the 50 lists got none in `field-strong-a`. And 16 sets on the rebuilt lists had a usage spread for the wrong attack stat (Garchomp with four physical moves and 32 Sp. Atk); fixed in `ladder-field`, `ladder-fit`, `ladder-hold` and `ladder-gardevoir`. Results before Dec 23 on those lists used the wrong spreads.
 
 **What this means for the forge.** It used to screen with plain `search:20`, which does not see real matchups, so its early rounds partly sorted by noise. Version 3 (above) screens with the fast player that does. Teams still go on the ladder on ladder evidence; the simulator is for matchups and for checking changes to a team.
+
+## Fifth run: from Team A, against the teams we really meet (Dec 23)
+
+Run: `results/forge/team-a/`, 19,320 search games and 5,100 in the finals. The first run with version 3: the fast player that expects people, `ladder-field` weighted by how often we meet each team, and `tour-field` at full strength as the guard. **It adopted one change, and it held up on the held-out lists:** Sneasler takes White Herb and Fake Out (Close Combat / Dire Claw / Fake Out / Protect) for Life Orb and Rock Slide. The other five stay as they are. The team is `results/forge/team-a/best.txt`.
+
+Round 1 confirm (fresh seeds, ladder field 720 games, tournament field 300 at full strength):
+
+| Version | Ladder field | Tournament field | Mean change |
+|---|---|---|---|
+| Team A | 58.6 | 57.0 | |
+| **White Herb and Fake Out** | 68.6 | 66.7 | **+9.8 ± 2.2** |
+| Fake Out only (still Life Orb) | 68.9 | 65.0 | +9.1 ± 2.2 |
+| Fake Out only, and Flip Turn on Basculegion | 66.0 | 65.7 | +8.0 ± 2.2 |
+
+Finals (fresh seeds, the same games for every team in a column):
+
+| Team | Ladder field, fast (600) | Ladder field, full strength (300) | December lists, fast (200) | Official events, fast (200) | December lists, full strength (200) | Official events, full strength (200) |
+|---|---|---|---|---|---|---|
+| Team A | 59.8 | 67.3 | 57.5 | 50.0 | 51.5 | 45.5 |
+| **With the change** | **63.8** | **70.7** | **62.5** | **60.0** | **64.5** | **60.0** |
+| Team A-Volcarona | 58.2 | 60.3 | 54.5 | 49.0 | 56.0 | 57.5 |
+
+- **In these finals the gain is about 4 points on the ladder field** (+4.0 ± 2.8 and +3.4 ± 3.8) **and about 10 on the held-out tournament lists** (+10.6 ± 2.3 over the four columns). The confirm's 10 points helped choose the change, so they flatter it.
+- **Fake Out does the work; the item hardly matters.** On another 698 fresh games per team at full strength on the ladder field (`results/engine/team-a-fakeout-strong.md`, seed 8701): White Herb and Fake Out 66.5 ± 1.7, Life Orb and Fake Out 66.0 ± 1.7, Team A 58.6 ± 1.8. We keep White Herb, the version with the held-out results.
+- **All fresh ladder-field games after the choice together** (+4.0, +3.4 and +7.9): +5.6 ± 1.7.
+- **Real matches between people hardly tell the two apart:** 49.2 ± 2.6 for the new version, 48.4 ± 2.4 for Team A (`scripts/match-model.py`). It stays a ladder team. White Herb with these four moves is the most common Sneasler set of all at tournaments (429 of 1,556 White Herb Sneasler).
+- **Known clash:** Psychic Terrain from our own Indeedee-F stops Fake Out against targets on the ground.
+- **The budget ran out before round 2**, so further changes on top of this one have not been tried.

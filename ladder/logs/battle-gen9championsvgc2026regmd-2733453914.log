@@ -1,0 +1,226 @@
+|t:|1798051503
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1675
+|player|p2|Opponent|266|1608
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798051511
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798051514
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Sneasler|Gunk Shot|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2a: Charizard|Heat Wave|p1b: Ceruledge
+|-start|p1b: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798051515
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798051518
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Rock Tomb|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|8/150
+|-unboost|p1b: Ceruledge|spe|1
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|45/150|[from] item: Sitrus Berry
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|124/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|move|p2a: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|12/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798051520
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798051524
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Ceruledge|133/150|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798051527
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|111/207
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Ceruledge|142/150|[from] Grassy Terrain
+|-heal|p2b: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|123/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798051531
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|45/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|94/207
+|move|p1b: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|52/207
+|-damage|p1b: Ceruledge|82/150
+|-damage|p2b: Regidrago|35/100|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p1b: Ceruledge|91/150|[from] Grassy Terrain
+|-heal|p2b: Regidrago|41/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|64/207|[from] Grassy Terrain
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798051532
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|6
+|
+|t:|1798051536
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Charizard
+|-damage|p2a: Charizard|70/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Charizard|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Regidrago|47/100|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|100/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798051536
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|12/189
+|turn|7
+|
+|t:|1798051539
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Charizard|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Ceruledge|109/150|[from] Grassy Terrain
+|-heal|p2b: Regidrago|53/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798051542
+|move|p1b: Ceruledge|Bitter Blade|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Regidrago
+|faint|p2b: Regidrago
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|111/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798051546
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798051549
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Charizard
+|faint|p2a: Charizard
+|
+|win|StockvishTyranitar

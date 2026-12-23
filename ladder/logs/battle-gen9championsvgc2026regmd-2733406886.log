@@ -1,0 +1,108 @@
+|t:|1798044835
+|gametype|doubles
+|player|p1|Opponent|170|1633
+|player|p2|Stockvish Bot|266|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798044903
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-copyboost|p1b: Flamigo|p1a: Regidrago|[from] ability: Costar
+|turn|1
+|
+|t:|1798044919
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|56/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Flamigo|Brave Bird|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1b: Flamigo|88/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798044921
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798044936
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|135/207
+|move|p1b: Flamigo|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Flamigo|def|1
+|-unboost|p1b: Flamigo|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798044951
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p1b: Flamigo|Tailwind|p1b: Flamigo
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Basculegion|Liquidation|p1b: Flamigo
+|-damage|p1b: Flamigo|0 fnt
+|faint|p1b: Flamigo
+|
+|upkeep
+|
+|t:|1798044967
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798044982
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Dondozo|Wave Crash|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798044997
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

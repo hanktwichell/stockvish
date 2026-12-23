@@ -1,0 +1,211 @@
+|t:|1798040156
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1092
+|player|p2|Opponent|bugcatcher-gen4dp|1147
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regieleki, L50, shiny|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Quaquaval, L50, M|
+|poke|p2|Overqwil, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798040183
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Overqwil|Overqwil, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Overqwil|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798040194
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Overqwil|Barb Barrage|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|48/150
+|-status|p1a: Ninetales|psn
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Overqwil|41/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Overqwil|48/100|[from] item: Leftovers
+|-damage|p1a: Ninetales|30/150 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798040220
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Overqwil|Barb Barrage|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Overqwil
+|-resisted|p2a: Overqwil|1
+|-damage|p2a: Overqwil|10/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Overqwil|16/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798040222
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1798040237
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Whimsicott|Dazzling Gleam|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|159/207
+|-damage|p1b: Ceruledge|132/150
+|move|p2a: Overqwil|Destiny Bond|p2a: Overqwil
+|-singlemove|p2a: Overqwil|Destiny Bond
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Overqwil|23/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798040250
+|switch|p2b: Quaquaval|Quaquaval, L50, M|100/100
+|turn|4
+|
+|t:|1798040262
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Overqwil|Crunch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|126/207
+|move|p2b: Quaquaval|Aqua Step|p1a: Kingambit
+|-damage|p1a: Kingambit|53/207
+|-boost|p2b: Quaquaval|spe|1
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Quaquaval
+|-resisted|p2b: Quaquaval|1
+|-damage|p2b: Quaquaval|63/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Overqwil|29/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798040279
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Quaquaval
+|-damage|p2b: Quaquaval|34/100
+|move|p2b: Quaquaval|Aqua Step|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Overqwil|Crunch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|none
+|-heal|p2a: Overqwil|35/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798040279
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|6
+|
+|t:|1798040289
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Quaquaval|Detect|p2b: Quaquaval
+|-singleturn|p2b: Quaquaval|Protect
+|move|p1b: Raichu|Fake Out|p2b: Quaquaval
+|-activate|p2b: Quaquaval|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Overqwil
+|-resisted|p2a: Overqwil|1
+|-damage|p2a: Overqwil|9/100
+|move|p2a: Overqwil|Barb Barrage|p1b: Raichu
+|-damage|p1b: Raichu|49/137
+|-status|p1b: Raichu|psn
+|
+|-heal|p2a: Overqwil|15/100|[from] item: Leftovers
+|-damage|p1b: Raichu|32/137 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798040312
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Quaquaval
+|-resisted|p2b: Quaquaval|1
+|-damage|p2b: Quaquaval|0 fnt
+|faint|p2b: Quaquaval
+|move|p2a: Overqwil|Destiny Bond|p2a: Overqwil
+|-singlemove|p2a: Overqwil|Destiny Bond
+|
+|-heal|p2a: Overqwil|21/100|[from] item: Leftovers
+|-damage|p1b: Raichu|15/137 psn|[from] psn
+|upkeep
+|
+|t:|1798040317
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|turn|8
+|
+|t:|1798040331
+|move|p1a: Kingambit|Sucker Punch|p2b: Volcarona
+|-damage|p2b: Volcarona|33/100
+|move|p1b: Raichu|Zap Cannon|p2b: Volcarona
+|-damage|p2b: Volcarona|0 fnt
+|faint|p2b: Volcarona
+|move|p2a: Overqwil|Crunch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|20/207
+|
+|-heal|p2a: Overqwil|28/100|[from] item: Leftovers
+|-damage|p1b: Raichu|0 fnt|[from] psn
+|faint|p1b: Raichu
+|upkeep
+|turn|9
+|
+|t:|1798040343
+|move|p2a: Overqwil|Protect|p2a: Overqwil
+|-singleturn|p2a: Overqwil|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2a: Overqwil|34/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798040349
+|move|p1a: Kingambit|Sucker Punch|p2a: Overqwil
+|-resisted|p2a: Overqwil|1
+|-damage|p2a: Overqwil|6/100
+|move|p2a: Overqwil|Crunch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

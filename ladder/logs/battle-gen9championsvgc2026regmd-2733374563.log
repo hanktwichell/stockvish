@@ -1,0 +1,102 @@
+|t:|1798040206
+|gametype|doubles
+|player|p1|Opponent|101|1062
+|player|p2|StockvishTyranitar|170|1138
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Hawlucha, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Regice, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798040228
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Hawlucha|Hawlucha, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Hawlucha|Mold Breaker
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Hawlucha|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-ability|p1b: Excadrill|Mold Breaker
+|turn|1
+|
+|t:|1798040235
+|detailschange|p1a: Hawlucha|Hawlucha-Mega, L50, F
+|-mega|p1a: Hawlucha|Hawlucha|Hawluchanite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Hawlucha|Entrainment|p1b: Excadrill
+|-ability|p1b: Excadrill|No Guard|Mold Breaker|[from] move: Entrainment|[of] p1a: Hawlucha
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Hawlucha|1
+|-damage|p1a: Hawlucha|7/100
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798040244
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1798040248
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Staraptor|Brave Bird|p1a: Farigiraf
+|-damage|p1a: Farigiraf|44/100
+|-damage|p2b: Staraptor|147/189|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Farigiraf|5/100
+|-damage|p1b: Whimsicott|0 fnt
+|-status|p1a: Farigiraf|frz
+|faint|p1b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798040255
+|switch|p1b: Hawlucha|Hawlucha-Mega, L50, F|7/100
+|turn|3
+|
+|t:|1798040273
+|cant|p1a: Farigiraf|frz
+|move|p1b: Hawlucha|Cross Chop|p2a: Ninetales
+|-damage|p2a: Ninetales|60/150
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Farigiraf
+|move|p2a: Ninetales|Blizzard|p1b: Hawlucha
+|-supereffective|p1b: Hawlucha|1
+|-damage|p1b: Hawlucha|0 fnt
+|faint|p1b: Hawlucha
+|
+|win|StockvishTyranitar
