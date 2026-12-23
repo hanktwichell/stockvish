@@ -46,8 +46,10 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Dragonite v1.6 (finished Dec 23; the owner's yes the same day: it alternates with v1.5 on the ladder)
+## Dragonite v1.6 (finished Dec 23; on the ladder from the same day)
 
+- On the ladder it plays alone on its own account, 15 teams x 6 styles, 30 games a pair in the first round; v1.5 plays on another.
+  Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
 - New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
   (`mr`); team preview plays its best plans out as games (`rc`); it learns from its own results against regulars, plans and
