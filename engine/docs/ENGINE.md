@@ -1489,4 +1489,12 @@ See the log at the end of this file.
   earlier games probably helps. Won out of 150 with each team in Dragonite's hands: Gardevoir Trick Room 110, Floette + Garchomp-Z 105, Team A 102,
   Floette Goodstuff 98, Raichu + Staraptor 95, Floette + Kingambit 88, A-Volcarona 83, Team S 79, Tyranitar Sand 79, Salamence + Kingambit 75, Team B 70,
   Raichu + Salamence 67, The Martyrs 66, Froslass Veil 63, Perish Gengar 61. Perish Gengar is the only team Dragonite plays clearly worse than Tyranitar
-  does (-10 points): Perish Song pays three turns later, past the search's two. v1.6 and v1.7 now each play the same games against Tyranitar v1.4.
+  does (-10 points); untested guess: Perish Song pays three turns later, past the main search's two. v1.6 and v1.7 now each play the same games against Tyranitar v1.4.
+- Dec 23, **how the search splits its 2 seconds makes no difference** (v1.8 candidate, 1,120 hidden-sheet ladder turns, points of win chance a move
+  over v1.7's `mr=4/0.5/1`): played on for two turns instead of four +0.06 ±0.40; two turns with 80% of the time (and `fp=1`) -0.02 ±0.55; four turns
+  with 80% +0.08 ±0.42. With the results above (more time, a shared first pass, a retaught network), the search is on a plateau: what it doesn't
+  know is what they will do and what they hold.
+- Dec 23, **the second look refitted, and told who the opponent is** (`fopp.py`, not in the repo yet; 1,494 decisions of v1.6's and v1.7's ladder games, all
+  later than its training games; surprise per decision, lower is better): the human model alone 2.33, v1.7's network 2.06, refitted on newer
+  ladder games counted three times 2.05, with a learned vector per regular (those with 80 decisions or more) 2.015. A bigger network or other ways of
+  comparing the actions do no better. A small, real gain; next: 5,000 newer open-sheet replays for the human model under it.
