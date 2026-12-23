@@ -55,6 +55,8 @@ struct Setting {
     tp: Option<f32>,
     /// the second look at their reply (`rp=PATH`, `search::reply`)
     rp: Option<&'static vgc::search::reply::Reply>,
+    /// the first pass shared between the guesses (`fp=N`, `search::FIRST_PASS`)
+    fp: Option<u8>,
     /// a second Protect in a row (`ag=N`, `search::AGAIN`)
     ag: Option<u8>,
     /// its own human model (`hm=PATH`)
@@ -74,7 +76,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -102,6 +104,8 @@ fn parse(s: &str) -> Setting {
             x.w = Some(vgc::search::eval::load_model(v).expect("evaluation file"));
         } else if let Some(v) = p.strip_prefix("rp=") {
             x.rp = Some(vgc::search::reply::load(v).expect("reply network"));
+        } else if let Some(v) = p.strip_prefix("fp=") {
+            x.fp = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("ag=") {
             x.ag = Some(v.parse().unwrap());
         } else if let Some(v) = p.strip_prefix("tp=") {
@@ -200,6 +204,7 @@ fn write_replies(pos: &[(Battle, usize, Choice, Option<(usize, vgc::search::huma
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let Some((b, s, theirs, op, hb, closed)) = pos.get(i) else { return };
                 vgc::search::AGAIN.with(|c| c.set(st.ag));
+                vgc::search::FIRST_PASS.with(|c| c.set(st.fp));
                 vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                 vgc::search::eval::MODEL.with(|c| c.set(st.w));
                 vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
@@ -377,6 +382,7 @@ fn main() {
                                     TREE_PRIOR.with(|c| c.set(st.tp));
                                     vgc::search::reply::MODEL.with(|c| c.set(st.rp));
                                     vgc::search::AGAIN.with(|c| c.set(st.ag));
+                                    vgc::search::FIRST_PASS.with(|c| c.set(st.fp));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
                                     vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
@@ -401,6 +407,7 @@ fn main() {
                                     TREE_PRIOR.with(|c| c.set(None));
                                     vgc::search::reply::MODEL.with(|c| c.set(None));
                                     vgc::search::AGAIN.with(|c| c.set(None));
+                                    vgc::search::FIRST_PASS.with(|c| c.set(None));
                                     vgc::search::MOVE_RACE.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));

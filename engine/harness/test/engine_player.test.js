@@ -89,6 +89,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(fromSpec('eng:500:cts:mr=4/0.5/0.6').options.env.VGC_MOVE_RACE, '4/0.5/0.6');
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rc=6:rh=data/x.json').options.env.VGC_RACE_HUMAN2));
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rp=data/x.json').options.env.VGC_REPLY));
+  assert.equal(fromSpec('eng:500:cts:ag=1:fp=1').options.env.VGC_FIRST_PASS, '1');
   assert.throws(() => fromSpec('eng:500:mr=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:rc=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);

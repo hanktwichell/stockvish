@@ -176,6 +176,18 @@ fn again() -> u8 {
     AGAIN.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_AGAIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0)))
 }
 
+thread_local! {
+    /// With several guesses at their sets (closed sheets): whether the first pass tries each of their choices in all the
+    /// guesses together (N times) instead of twice in each, a guess without its own games reading the others'. 0 off. A
+    /// player's own setting (`fp=N`), over $VGC_FIRST_PASS.
+    pub static FIRST_PASS: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+fn first_pass() -> u32 {
+    static ENV: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    FIRST_PASS.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_FIRST_PASS").ok().and_then(|x| x.parse().ok()).unwrap_or(0))) as u32
+}
+
 /// Joint choices worth searching for `side` at the current request.
 pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
     candidates_again(b, side, false)
@@ -683,6 +695,16 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     };
     let lam = if q_human.is_empty() { 0.0 } else { lam };
     let n = rows * cols;
+    // the same choice of theirs in every guess, when the first pass is shared (`FIRST_PASS`)
+    let shared = if dets.len() > 1 { first_pass() } else { 0 };
+    let (group, groups): (Vec<usize>, usize) = if shared > 0 {
+        let mut seen: std::collections::HashMap<Choice, usize> = Default::default();
+        let g = col_of.iter().map(|&(k, j)| { let m = seen.len(); *seen.entry(theirs_k[k as usize][j as usize]).or_insert(m) }).collect();
+        (g, seen.len())
+    } else {
+        (vec![], 0)
+    };
+    let phases = std::env::var_os("VGC_PHASE_DEBUG").is_some();
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
     let mut sims: u64;
@@ -796,11 +818,32 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     };
     // what our own turn 1s in earlier games against them say about these choices
     let own = human::own_opening_bonus(b, side, &mine);
+    // each pair's value in one turn's games: its own, and one more's weight of the same pair's in every guess
+    let pooled = |sum: &[f64], cnt: &[u32]| -> Vec<f32> {
+        if groups == 0 {
+            return vec![];
+        }
+        let mut all = vec![(0f64, 0u32); rows * groups];
+        for i in 0..n {
+            let a = &mut all[i / cols * groups + group[i % cols]];
+            a.0 += sum[i];
+            a.1 += cnt[i];
+        }
+        (0..n)
+            .map(|i| {
+                let (s, c) = all[i / cols * groups + group[i % cols]];
+                if c == 0 { 0.5 } else { ((sum[i] + s / c as f64) / (cnt[i] + 1) as f64) as f32 }
+            })
+            .collect()
+    };
     let solve = |q_human: &[f32], sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
+        let pool = pooled(sum, cnt);
         let m: Vec<f32> = (0..n)
             .map(|i| {
                 let v = if dcnt[i] > 0 {
                     (dsum[i] / dcnt[i] as f64) as f32
+                } else if groups > 0 {
+                    pool[i]
                 } else if cnt[i] > 0 {
                     (sum[i] / cnt[i] as f64) as f32
                 } else {
@@ -843,21 +886,39 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
     // first pass: every pair twice
-    let all: Vec<(usize, u32)> = (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect();
+    let all: Vec<(usize, u32)> = if groups > 0 {
+        let mut cols_of: Vec<Vec<usize>> = vec![vec![]; groups];
+        for (j, &g) in group.iter().enumerate() {
+            cols_of[g].push(j);
+        }
+        // in turn round the guesses that have the choice, from another one for each pair
+        (0..rows)
+            .flat_map(|i| {
+                let of = &cols_of;
+                (0..groups).flat_map(move |g| {
+                    (0..shared as usize).map(move |s| { let c = &of[g]; (i * cols + c[(i + g + s) % c.len()], (s / c.len()) as u32) })
+                })
+            })
+            .collect()
+    } else {
+        (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect()
+    };
     for (idx, v) in run(&all, round, false) {
         sum[idx] += v as f64;
         cnt[idx] += 1;
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
+    let first_ms = t0.elapsed().as_millis();
     // the second look (`reply`): the human model's chances again, now that every pair has been tried
     if lam > 0.0 && prior.is_none() && b.request == RequestKind::Move {
         let tap = reply::TAP.with(|t| t.borrow().is_some());
         if let (true, Some(hm)) = (tap || reply::model().is_some(), human::model()) {
+            let pool = pooled(&sum, &cnt);
             for (k, &(start, len, _)) in blocks.iter().enumerate() {
                 let ours = hm.joint_probs(&dets[k], side, &mine);
                 let at = |i: usize, j: usize| {
                     let x = i * cols + start + j;
-                    let v = (sum[x] / cnt[x].max(1) as f64) as f32;
+                    let v = if groups > 0 { pool[x] } else { (sum[x] / cnt[x].max(1) as f64) as f32 };
                     if side == 0 { v } else { 1.0 - v }
                 };
                 let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
@@ -940,6 +1001,10 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         sims = cost.load(std::sync::atomic::Ordering::Relaxed);
         sol = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam).0;
     }
+    if phases {
+        let deep: u32 = dcnt.iter().sum();
+        eprintln!("phases rows {rows} cols {cols} groups {groups} first {} ms {first_ms} shallow {} deep {deep} over {} ms {}", all.len(), cnt.iter().sum::<u32>(), dcnt.iter().filter(|&&c| c > 0).count(), t0.elapsed().as_millis());
+    }
     let (sol_m, m_final) = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam);
     let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
     let mut row_values: Vec<f32> = (0..rows)
@@ -1012,6 +1077,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                     break;
                 }
             }
+        }
+        if phases {
+            eprintln!("race games {k} ms {}", t0.elapsed().as_millis());
         }
         // each raced choice's rate: a finalist's over all its games, another's as far from the finalists' as it was in
         // the games they shared
