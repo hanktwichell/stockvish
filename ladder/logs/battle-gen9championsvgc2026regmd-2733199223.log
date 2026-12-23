@@ -1,0 +1,210 @@
+|t:|1798002974
+|gametype|doubles
+|player|p1|Opponent|265|1664
+|player|p2|Stockvishy|266|1901
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798002983
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798003008
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Excadrill
+|-immune|p1a: Excadrill
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798003025
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798003040
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Raichu|Focus Blast|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|move|p1a: Excadrill|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|74/100
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798003042
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|turn|4
+|
+|t:|1798003059
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|178/189|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798003076
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|37/100
+|-damage|p2a: Staraptor|142/189|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|31/100|[from] Sandstorm
+|-damage|p2a: Staraptor|131/189|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798003091
+|move|p2b: Kingambit|Sucker Punch|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|147/207
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798003092
+|switch|p1a: Excadrill|Excadrill, L50, F|1/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|7
+|
+|t:|1798003107
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|none
+|upkeep
+|
+|t:|1798003107
+|switch|p1a: Tyranitar|Tyranitar, L50, M|74/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|8
+|
+|t:|1798003121
+|move|p1b: Gholdengo|Protect||[still]
+|-fail|p1b: Gholdengo
+|move|p2a: Glimmora|Earth Power|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|30/100
+|-unboost|p1a: Tyranitar|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798003127
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798003132
+|move|p2b: Kingambit|Sucker Punch|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|Stockvishy

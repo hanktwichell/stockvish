@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds site/index.html: the engine's Reg M-D team ratings as one self-contained web page.
 // Reads results/tournament-pool.json, the team files, docs/TEAMS.md (real-world
-// evidence for our teams) and site/changelog.json. Re-run after every tournament.
+// evidence for our teams), site/ladder.json (scripts/ladder-board.mjs) and site/changelog.json. Re-run after every tournament.
 // `--artifact FILE` also writes a stand-alone copy for the claude.ai artifact.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -124,6 +124,7 @@ const data = {
 			rows: E.rows.map(r => ({ name: teams.find(t => t.id === r.id)?.name ?? r.id, all: r.wr, per: sets.map(([k]) => r.bySet[k] ?? null) })),
 		};
 	})(),
+	ladder: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8')),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');

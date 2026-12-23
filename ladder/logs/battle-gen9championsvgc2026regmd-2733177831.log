@@ -1,0 +1,222 @@
+|t:|1797998594
+|gametype|doubles
+|player|p1|Opponent|101|1648
+|player|p2|Stockvishy|266|1697
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797998619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1797998628
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|26/100
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797998639
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Rillaboom
+|-damage|p1b: Rillaboom|82/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1a: Heatran|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|87/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797998649
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Staraptor|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|77/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|83/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797998651
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797998659
+|switch|p1b: Heatran|Heatran, L50, F|96/100
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|34/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Heatran
+|-start|p1b: Heatran|ability: Flash Fire
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|103/189
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|40/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|95/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797998668
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-damage|p2a: Staraptor|28/189
+|-damage|p1b: Heatran|30/100|[from] item: Life Orb
+|move|p1a: Primarina|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|111/150
+|
+|-weather|none
+|-heal|p2b: Ceruledge|120/150|[from] Grassy Terrain
+|-heal|p1b: Heatran|36/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797998677
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Heatran|26/100|[from] item: Life Orb
+|
+|-heal|p2b: Ceruledge|129/150|[from] Grassy Terrain
+|-heal|p1b: Heatran|33/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797998677
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|7
+|
+|t:|1797998685
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|50/100g
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Primarina
+|move|p2a: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Heatran|23/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797998690
+|switch|p1a: Rillaboom|Rillaboom, L50, M|93/100
+|-status|p1a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1797998695
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Heatran|29/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797998696
+|switch|p1a: Froslass|Froslass-Mega, L50, F|26/100
+|-status|p1a: Froslass|psn
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|9
+|
+|t:|1797998700
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|9/100
+|move|p1a: Froslass|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|6/150
+|-unboost|p2b: Ceruledge|spd|1
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|43/150|[from] item: Sitrus Berry
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Heatran|0 fnt|[from] item: Life Orb
+|faint|p1b: Heatran
+|
+|win|Opponent

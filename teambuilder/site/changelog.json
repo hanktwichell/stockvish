@@ -1,7 +1,19 @@
 [
  {
+  "date": "2026-12-23",
+  "text": "A correction about the ladder. Showdown matches bots mostly with other bots: 96% of our last 1,300 games were against 24 bot accounts. So the ladder ratings at the top show how a team does against other programs, not against people. To keep teams useful for tournaments too, there is now a tournament field to test against: 50 real top-8 lists that stand for 70% of the teams at the last 18 events. A change to a team is only kept if it also holds up there."
+ },
+ {
+  "date": "2026-12-23",
+  "text": "39 more Reg M-D tournaments, up to December 21: about 3,800 new teams, 89 events in all. The field is moving. From the first week to the last, Heatran fell from 45% of teams to 25%, and Froslass and Regieleki halved to about 10%. Incineroar (17% to 27%), Basculegion (21% to 30%), Indeedee, Kingambit and Metagross are up. The best record of any team with at least six entries is Mega Raichu / Mega Salamence / Heatran / Rillaboom / Basculegion / Sneasler: 93-44 by ten players. James Katsaros won VR December Challenge #2 (252 players) 10-0 with Mega Salamence / Archaludon / Primarina / Kingambit / Sneasler / Basculegion. That team and 24 others with strong records are next in line for the simulator. The tournament forecast below uses the new events, and a fault that made its predicted shares about half what they should be is fixed."
+ },
+ {
+  "date": "2026-12-23",
+  "text": "This page now starts with the real ladder. Team A (Mega Dragonite, Kingambit, Farigiraf, Basculegion, Indeedee-F, Sneasler) was missing here and is our best team there: 125-43 in the current rotation, a performance rating of 1831 ± 31, about 100 points above the next. We also compared four simulator settings with 2,432 ladder games. None ranks our teams well, but at full strength the simulator does know which matchups are good for which team. A setting that is more than twice as fast keeps most of that, as long as its model of the opponent is learned from people's games rather than assuming perfect play. The forge, our team-search tool, now uses that setting and plays each opponent as often as we really meet it. Its first search with them starts from Team A."
+ },
+ {
   "date": "2026-12-22",
-  "text": "Reality check. The Froslass / Staraptor team went 57-43 on the ladder, a performance rating of 1669 ± 36, about level with 10th of the 16 combos in the qualifier. Then we compared 14 teams' ladder ratings with their full-strength simulator scores against our opponent lists: no relationship. So treat the simulator win rates on this page as a rough guide, not as a prediction of ladder results. The best teams on the ladder so far are Snow (1801), Mega Floette + Mega Garchomp-Z (1739), Team A (1739) and Mega Gardevoir Trick Room (1736), each ±35 over 100 games. We are rebuilding the test around the 50 teams we really meet, which make up 93% of recent ladder games."
+  "text": "Reality check. The Froslass / Staraptor team went 57-43 on the ladder, a performance rating of 1669 ± 36, about level with 10th of the 16 combos in the qualifier. Then we compared 14 teams' ladder ratings with their full-strength simulator scores against our opponent lists: we found no link, though 14 teams are too few to rule out a modest one. So treat the simulator win rates on this page as a rough guide, not as a prediction of ladder results. The best teams on the ladder so far are Snow (1801), Mega Floette + Mega Garchomp-Z (1739), Team A (1739) and Mega Gardevoir Trick Room (1736), each ±35 over 100 games. We are rebuilding the test around the 50 teams we really meet, which make up 93% of recent ladder games."
  },
  {
   "date": "2026-12-22",

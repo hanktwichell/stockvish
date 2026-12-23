@@ -154,6 +154,14 @@ function withSpread(usage, species, x, own = null) {
 	return key ? Object.assign(set, parseSpread(key)) : null;
 }
 
+// A published team (meta/events-sets) with stat points, or null if usage has no spread for a set. Some lists show the
+// Mega's ability; those sets get the species' most used one.
+export function listedTeam(usage, sets) {
+	const ability = s => { const ok = Object.values(Dex.species(s.species).abilities); return ok.includes(s.ability) ? s.ability : (usage[s.species]?.abilities ?? []).map(([a]) => Dex.ability(a)?.name).find(a => ok.includes(a)) ?? ok[0]; };
+	const team = sets.map(s => withSpread(usage, s.species, { ...s, ability: ability(s) }));
+	return team.every(Boolean) ? team : null;
+}
+
 // Whole-set changes: each member's `n` most used published sets that differ from its own. A set change replaces moves,
 // item and ability together, which single changes can only reach one step at a time.
 function setChanges(team, usage, listSets, n) {
@@ -435,6 +443,21 @@ export const comboSig = chs => chs.map(c => c.sig).sort().join(' + ');
 export const comboLabel = chs => chs.map(c => c.label).join(' + ');
 
 // ---------- paired statistics on teameval matrices ----------
+
+// Splits `games` over lists by weight, in pairs of games (each side once). Systematic sampling: every list gets its
+// expected number of pairs rounded down or up, and exactly that number on average over seeds, so the plain win rate over
+// the games is an unbiased estimate of the weighted one.
+export function allot(weights, games, seed) {
+	const sum = weights.reduce((a, x) => a + x, 0), pairs = Math.max(1, Math.round(games / 2));
+	const u = crypto.createHash('sha1').update(`allot ${seed}`).digest().readUInt32BE(0) / 2 ** 32;
+	let c = 0, done = 0;
+	return weights.map((w, i) => {
+		c += w / sum * pairs;
+		const upto = i === weights.length - 1 ? pairs : Math.min(pairs, Math.floor(c + u)), n = upto - done;
+		done = upto;
+		return 2 * n;
+	});
+}
 
 // A matrix as teameval writes it: header "team\t<list>...", rows "<team>\tw/n...". Returns { lists, rows: {team: [[w,n]...]} }.
 export function parseMatrix(text) {

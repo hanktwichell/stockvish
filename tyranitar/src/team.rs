@@ -60,6 +60,11 @@ impl Team {
     }
 }
 
+/// A team in Showdown's packed format, as `|showteam|` has it. `None` when the format doesn't have something on it.
+pub fn parse_packed(s: &str) -> Option<Vec<Set>> { let d = dex(); s.split(']').map(|x| { let f: Vec<&str> = x.split('|').collect(); let name = if f[1].is_empty() { f[0] } else { f[1] }; let species = d.species(name)?; let mut sp = [0u8; 6]; for (i, v) in f[6].split(',').enumerate().take(6) { sp[i] = v.parse().unwrap_or(0); }
+    
+        Some(Set { species, item: if f[2].is_empty() { None } else { Some(d.item(f[2])?) }, ability: to_id(f[3]), moves: f[4].split(',').map(|m| d.mv(m)).collect::<Option<_>>()?, spread: Spread { sp, nature: d.nature(f[5])? }, has_sp: true }) }).collect() }
+
 /// One set from a paste block. `Err` names what the format doesn't have.
 pub fn parse_set(block: &str) -> Result<Set, String> {
     let d = dex();

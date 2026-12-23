@@ -4,7 +4,7 @@ import { loadUsage } from '../src/data/usage.ts';
 import { loadCurated } from '../src/data/curated.ts';
 import { withLists, type Lists } from '../src/data/lists.ts';
 import { setKey } from '../src/data/tuned-sets.ts';
-import { SetFactory, exportTeam, importTeam, makeRng } from '../src/data/sets.ts';
+import { SetFactory, exportTeam, importTeam, makeRng, parseSpread } from '../src/data/sets.ts';
 import { toID, type PokemonSet } from '../src/ps.ts';
 
 const F = 'gen9championsvgc2026regmd';
@@ -91,6 +91,25 @@ const old = usage.tuned!.kingambit, other = old.sets[1];
 const moved = (base: string) => new SetFactory(F, { ...usage, tuned: { kingambit: { base, sets: [{ ...old.sets[0], gain: 0.03 }, { ...other, item: old.base.split(':')[0], moves: old.base.split(': ')[1].split(' '), gain: 0.01 }] } } }).tunedSets('Kingambit');
 assert.ok(Math.abs(Math.max(...moved('somethingelse: a b c d').map(x => x.gain)) - 0.02) < 1e-9, 'against the present usual set');
 assert.equal(new SetFactory(F, { ...usage, tuned: { kingambit: { base: 'other: a', sets: [other] } } }).tunedSets('Kingambit').length, 1, 'nothing to compare with');
+// Better stat points: legal, measured against the ones the app gives out, and nothing else about the set changes.
+let respread = 0, fitting = 0;
+for (const [name, sets] of Object.entries(usage.spreads!)) for (const [key, x] of Object.entries(sets)) {
+  const { nature, evs } = parseSpread(x.best, true), values = Object.values(evs);
+  assert.ok(factory.dex.natures.get(nature).exists && values.every(v => v >= 0 && v <= 32) && values.reduce((a, b) => a + b, 0) <= 66, `${name}: ${x.best}`);
+  assert.ok(x.best !== x.usual && x.gain > 0 && x.error > 0, name);
+  respread++;
+  const v = factory.tunedSets(factory.dex.species.get(name).name).find(t => setKey(t.set.item, t.set.moves) === key);
+  const better = v && factory.betterPoints(name, v.set);
+  if (!v || !better?.fits) continue;
+  fitting++;
+  assert.deepEqual({ ...better.set, nature: v.set.nature, evs: v.set.evs }, v.set, `${name}: only its points change`);
+  assert.equal(`${better.set.nature}:${values.join('/')}`, x.best);
+  assert.equal(factory.betterPoints(name, better.set), undefined, 'nothing better than the best');
+  assert.equal(factory.betterPoints(name, { ...v.set, evs: { ...v.set.evs, hp: 11 } })!.fits, false, 'your own points are not the ones it beat');
+}
+assert.ok(respread > 20 && fitting > respread * 0.9, `${fitting} of ${respread} better points fit the sets given out`);
+assert.equal(factory.betterPoints('Rillaboom', { ...factory.likelySet('Rillaboom'), moves: ['Splash'] }), undefined, 'a set nobody measured');
+
 assert.equal(setKey('Life Orb', ['Fake Out', 'Close Combat']), setKey('lifeorb', ['closecombat', 'fakeout']));
 
 // Top cuts come with their exact lists.

@@ -1,0 +1,129 @@
+|t:|1797990193
+|gametype|doubles
+|player|p1|Opponent|169|1667
+|player|p2|Stockvishy|266|1813
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Latias, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797990201
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1797990228
+|detailschange|p1a: Latias|Latias-Mega, L50, F
+|-mega|p1a: Latias|Latias|Latiasite
+|move|p1a: Latias|Draco Meteor|p2b: Incineroar
+|-damage|p2b: Incineroar|61/172
+|-unboost|p1a: Latias|spa|2
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|104/172|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Flip Turn|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|t:|1797990230
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100|[from] Flip Turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797990232
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|player|p2|
+|
+|t:|1797990256
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Pelipper|Hurricane|p2a: Indeedee
+|-damage|p2a: Indeedee|102/154
+|move|p2b: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Archaludon|39/100
+|-damage|p1b: Pelipper|0 fnt
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Pelipper
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797990258
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1797990300
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Archaludon
+|faint|p1b: Basculegion
+|-damage|p2b: Regidrago|221/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797990302
+|switch|p1a: Latias|Latias-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1797990308
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Levitate|Trace|[from] ability: Trace|[of] p1a: Latias
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797990315
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|-damage|p2b: Regidrago|194/275|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,174 @@
+|t:|1798007008
+|gametype|doubles
+|player|p1|Opponent|101|1609
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Registeel, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798007035
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Registeel|Registeel, L50|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798007048
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Rillaboom|Fake Out|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|94/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798007060
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|10/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|59/183
+|move|p2b: Gholdengo|Trick|p1a: Registeel
+|-activate|p2b: Gholdengo|move: Trick|[of] p1a: Registeel
+|-item|p1a: Registeel|Choice Specs|[from] move: Trick
+|-item|p2b: Gholdengo|Leftovers|[from] move: Trick
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|4/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|10/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|70/183|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|81/183|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798007072
+|move|p1b: Rillaboom|Grassy Glide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|45/183
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Gholdengo|Shadow Ball|p1a: Registeel
+|-damage|p1a: Registeel|69/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|56/183|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|67/183|[from] item: Leftovers
+|-heal|p1a: Registeel|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798007085
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798007097
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Sneasler|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Registeel|1
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Registeel|73/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2b: Gholdengo|Shadow Ball|p1a: Registeel
+|-damage|p1a: Registeel|43/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|0
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Gholdengo|78/183|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|89/183|[from] item: Leftovers
+|-heal|p1a: Registeel|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798007097
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|5
+|
+|t:|1798007106
+|move|p1b: Whimsicott|Encore|p2a: Sneasler
+|-start|p2a: Sneasler|Encore
+|move|p2a: Sneasler|Rock Slide|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|47/100
+|-damage|p1b: Whimsicott|67/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Registeel
+|-damage|p1a: Registeel|15/100
+|cant|p1a: Registeel|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|72/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|100/183|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|111/183|[from] item: Leftovers
+|-heal|p1a: Registeel|21/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798007112
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|19/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Registeel
+|-damage|p1a: Registeel|0 fnt
+|faint|p1a: Registeel
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Gholdengo|122/183|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798007116
+|move|p1b: Whimsicott|Encore||[still]
+|-fail|p1b: Whimsicott
+|move|p2a: Sneasler|Rock Slide|p1b: Whimsicott
+|-damage|p1b: Whimsicott|29/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy

@@ -73,6 +73,8 @@ export interface ReplayData {
   /** Full sets when the game used open team sheets (`|showteam|`). */
   sets: [PokemonSet[] | null, PokemonSet[] | null];
   turns: ReplayTurn[];
+  /** When it was played (ms), when the log says. */
+  playedAt?: number;
 }
 
 const DEFAULT_FX: ReplayFx = {
@@ -111,6 +113,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
   const sideState = [0, 1].map(() => ({ tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 }));
   const field = { weather: '', weatherTurns: 0, terrain: '', terrainTurns: 0, trickRoom: 0, gravity: 0 };
   const turns: ReplayTurn[] = [];
+  let playedAt: number | undefined;
   let formatName = '', formatId = meta.formatId || '', winner: string | null = null;
   let turn = 0;
   let current: ReplayTurn | null = null;
@@ -221,6 +224,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
         break;
       }
       case 'tier': formatName = args[0]; break;
+      case 't:': playedAt ||= Number(args[0]) * 1000 || undefined; break;
       case 'poke': {
         const s = sideOf(args[0]);
         const species = baseSpecies(args[1].split(',')[0]);
@@ -507,7 +511,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
     }
   }
   if (!formatId) formatId = toID(formatName.replace(/^\[Gen (\d+)( Champions)?\]\s*/i, (m, g, c) => `gen${g}${c ? 'champions' : ''}`));
-  return { id: meta.id, formatId, formatName, players, ratings, winner, teams, sets, turns };
+  return { id: meta.id, formatId, formatName, players, ratings, winner, teams, sets, turns, playedAt };
 }
 
 /** Accept a replay URL, a replay id, or a raw log; return the log text and replay id. */

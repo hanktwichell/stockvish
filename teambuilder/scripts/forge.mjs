@@ -14,7 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import * as F from '../src/forge.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -30,13 +31,15 @@ const NAME = args.name ?? path.basename(args.seed ?? 'archetype', '.txt');
 const OUT = path.resolve(ROOT, args.out ?? `results/forge/${NAME}`);
 const C = {
 	budget: +(args.budget ?? 20000), // search-stage games (fast player), finals not included
-	fit: (args.fit ?? 'gauntlet,holdout,holdout-official,holdout-extra,ladder-fit').split(','),
-	// lists the strong player also plays in every confirm: the fast player misses some matchups altogether
-	guard: (args.guard ?? 'ladder-fit').split(',').filter(x => x && x !== '0'),
+	fit: (args.fit ?? 'ladder-field').split(','),
+	// each list's share of the games, for batches whose lists all have one (0 = every list the same)
+	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field/weights.json,meta/tour-field/weights.json',
+	// lists the strong player also plays in every confirm: tournament teams, because our ladder opponents are nearly all bots
+	guard: (args.guard ?? 'tour-field').split(',').filter(x => x && x !== '0'),
 	guardGames: +(args['guard-games'] ?? 200),
-	holdout: (args.holdout ?? 'holdout-dec,ladder-hold').split(',').filter(Boolean),
-	holdoutStrong: (args['holdout-strong'] ?? 'ladder-hold,holdout-dec,ladder-gardevoir').split(',').filter(Boolean),
-	fast: args.player ?? 'search:20',
+	holdout: (args.holdout ?? 'holdout-dec,holdout-official').split(',').filter(Boolean),
+	holdoutStrong: (args['holdout-strong'] ?? 'holdout-dec,holdout-official').split(',').filter(Boolean),
+	fast: args.player ?? 'search:20:hp=0.9:max:p=48:te=5', // sees real matchups; plain search:20 does not (docs/FORGE.md)
 	strong: args.strong ?? 'search:200:hp=0.9:max:p=480:te=5',
 	strongEnv: { VGC_EVAL_WEIGHTS: 'data/candidates/vnet_v13.json', VGC_HUMAN: 'data/candidates/human_policy_v13f.json' },
 	rungs: (args.rungs ?? '72,144,216').split(',').map(Number), // games per survivor per rung, singles race
@@ -61,6 +64,8 @@ const C = {
 	records: args.records ? (args.records === '1' ? 'results/records/ratings.json' : args.records) : null, // weigh member swaps by tournament records
 	lists: args.lists ? (args.lists === '1' ? `../app/src/data/lists/${FORMAT}.json` : args.lists) : null, // whole sets from published tournament lists
 };
+C.strongCost = +(args['strong-cost'] ?? (C.fast.includes('hp=') ? 2.5 : 4)); // a strong game's time in fast games; it counts as that many in the budget
+const WEIGHTS = Object.assign({}, ...(C.weights ?? '').split(',').filter(Boolean).map(f => JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8')).weights));
 const listSets = C.lists ? F.loadListSets(path.resolve(ROOT, C.lists)) : null;
 const records = C.records ? JSON.parse(fs.readFileSync(path.resolve(ROOT, C.records), 'utf8')).ratings : null;
 for (const d of ['cache', 'teams']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
@@ -82,7 +87,6 @@ C.holdout = C.holdout.filter(s => setLists[s].length);
 C.holdoutStrong = C.holdoutStrong.filter(s => setLists[s].length);
 
 // ---------- the Engine, memoized ----------
-const STRONG_COST = 4; // a strong game takes about four times as long, and counts as four in the budget
 let gamesUsed = 0, finalGamesUsed = 0, batchNo = 0;
 const teamsById = new Map();
 function remember(team, label) {
@@ -96,27 +100,55 @@ function remember(team, label) {
 }
 // Plays every team in `ids` `games` games against the lists of `sets`, all on one seed (so every team meets the same
 // opponents with the same battle seeds). Returns the parsed matrix.
-function play(label, ids, sets, games, player, { final = false } = {}) {
+// If every list has a weight, each list gets a fixed number of games by its weight (F.allot), one Engine run per list;
+// finished lists are kept, so a stopped batch goes on where it was. Otherwise the Engine draws the lists at random.
+async function play(label, ids, sets, games, player, { final = false } = {}) {
 	const seed = C.seedBase * 1000 + ++batchNo;
 	const lists = sets.flatMap(s => setLists[s]);
-	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed])).digest('hex').slice(0, 10);
+	const w = lists.map(f => WEIGHTS[path.basename(f, '.txt')]);
+	const counts = w.every(x => x > 0) ? F.allot(w, games, seed) : null;
+	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed, ...(counts ? [counts] : [])])).digest('hex').slice(0, 10);
 	const file = path.join(OUT, 'cache', `${String(batchNo).padStart(3, '0')}-${label}-${key}.tsv`);
-	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games * (player === C.strong ? STRONG_COST : 1);
+	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games * (player === C.strong ? C.strongCost : 1);
 	if (!fs.existsSync(file)) {
 		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-'));
 		bundle(ids.map(id => [id, F.exportTeam(teamsById.get(id).team)]), path.join(tmp, 'teams.txt'));
 		bundle(lists.map(f => [path.basename(f, '.txt'), fs.readFileSync(f, 'utf8')]), path.join(tmp, 'lists.txt'));
-		const strong = player === C.strong;
+		// the players that expect human-like opponents (hp=) need their weights
+		const env = { ...process.env, ...(player === C.strong || player.includes('hp=') ? C.strongEnv : {}) };
 		const t0 = Date.now();
 		say(`batch ${batchNo} ${label}: ${ids.length} teams x ${games} games, ${player}, seed ${seed}`);
-		const r = spawnSync(BIN, [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${games}`, `threads=${C.threads}`, `player=${player}`, `seed=${seed}`, `matrix=${file}.part`],
-			{ cwd: ENGINE_DIR, encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, ...(strong ? C.strongEnv : {}) } });
-		if (r.status !== 0) throw new Error(`teameval failed: ${r.stderr}`);
+		if (counts) await playByList(file, tmp, ids, lists, counts, player, seed, env);
+		else {
+			const r = spawnSync(BIN, [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${games}`, `threads=${C.threads}`, `player=${player}`, `seed=${seed}`, `matrix=${file}.part`],
+				{ cwd: ENGINE_DIR, encoding: 'utf8', maxBuffer: 1 << 26, env });
+			if (r.status !== 0) throw new Error(`teameval failed: ${r.stderr}`);
+		}
 		fs.renameSync(`${file}.part`, file);
 		fs.rmSync(tmp, { recursive: true, force: true });
 		say(`  done in ${Math.round((Date.now() - t0) / 1000)} s`);
 	}
 	return { seed, matrix: F.parseMatrix(fs.readFileSync(file, 'utf8')) };
+}
+const run = promisify(execFile);
+async function playByList(file, tmp, ids, lists, counts, player, seed, env) {
+	const parts = `${file}.parts`;
+	fs.mkdirSync(parts, { recursive: true });
+	const jobs = lists.map((f, i) => ({ f, i, n: counts[i], out: path.join(parts, `${i}.tsv`) })).filter(j => j.n);
+	const queue = jobs.filter(j => !fs.existsSync(j.out)).sort((a, b) => b.n - a.n);
+	const worker = async () => {
+		for (let j; (j = queue.shift());) {
+			const list = path.join(tmp, `list-${j.i}.txt`);
+			bundle([[path.basename(j.f, '.txt'), fs.readFileSync(j.f, 'utf8')]], list);
+			await run(BIN, [path.join(tmp, 'teams.txt'), list, `games=${j.n}`, 'threads=1', `player=${player}`, `seed=${seed * 1000 + j.i}`, `matrix=${j.out}.part`], { cwd: ENGINE_DIR, maxBuffer: 1 << 26, env });
+			fs.renameSync(`${j.out}.part`, j.out);
+		}
+	};
+	await Promise.all(Array.from({ length: C.threads }, worker));
+	const cells = lists.map(() => null);
+	for (const j of jobs) cells[j.i] = F.parseMatrix(fs.readFileSync(j.out, 'utf8')).rows;
+	fs.writeFileSync(`${file}.part`, [['team', ...lists.map(f => path.basename(f, '.txt'))], ...ids.map(id => [id, ...cells.map(c => (c ? c[id][0].join('/') : '0/0'))])].map(r => r.join('\t')).join('\n') + '\n');
+	fs.rmSync(parts, { recursive: true });
 }
 
 // ---------- log ----------
@@ -142,7 +174,7 @@ function record(stage, round, res, sets, player, control, labels = {}) {
 // Successive halving: every survivor and the control play each rung's games on one fresh seed; candidates are
 // ranked by their paired difference to the control over all rungs they played. Returns [{id, diff, se, n}] of the
 // last rung's survivors, best first, plus everyone's estimates.
-function race(stage, round, entrants, control, rungs, budgetLeft, labels = {}) {
+async function race(stage, round, entrants, control, rungs, budgetLeft, labels = {}) {
 	const lab = id => labels[id] ?? teamsById.get(id).label;
 	let alive = [...entrants];
 	const tally = {};
@@ -156,7 +188,7 @@ function race(stage, round, entrants, control, rungs, budgetLeft, labels = {}) {
 			if (fits < 1) break;
 			alive = alive.slice(0, fits);
 		}
-		const res = play(`${stage}-r${round}-rung${k + 1}`, [control, ...alive], C.fit, games, C.fast);
+		const res = await play(`${stage}-r${round}-rung${k + 1}`, [control, ...alive], C.fit, games, C.fast);
 		spent += cost(alive.length);
 		const t = record(`${stage}:rung${k + 1}`, round, res, C.fit, C.fast, control, labels);
 		for (const [id, cells] of Object.entries(t)) { const x = (tally[id] ??= {}); for (const [l, [w, n]] of Object.entries(cells)) { const c = (x[l] ??= [0, 0]); c[0] += w; c[1] += n; } }
@@ -217,7 +249,7 @@ const save = () => fs.writeFileSync(path.join(OUT, 'state.json'), JSON.stringify
 
 for (let round = 1; round <= C.rounds; round++) {
 	const incTeam = teamsById.get(inc).team;
-	const left = C.budget - gamesUsed - (C.finalists + 1) * (C.confirm + (C.guard.length ? STRONG_COST * C.guardGames : 0));
+	const left = C.budget - gamesUsed - (C.finalists + 1) * (C.confirm + (C.guard.length ? C.strongCost * C.guardGames : 0));
 	if (left < 20 * C.rungs[0]) { say(`round ${round}: budget left (${C.budget - gamesUsed}) too small, stopping`); break; }
 	// a change cut on the first rung of an earlier round is not raced again; near misses are, on the new team
 	const all = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam), listMembers: C.listMembers, listSets })
@@ -232,7 +264,7 @@ for (let round = 1; round <= C.rounds; round++) {
 	const rRound = { round, incumbent: inc, singles: uniq.length };
 	// 1. race the singles (budget: 60% of what is left before the confirm)
 	const labels = Object.fromEntries(uniq.map(e => [e.id, e.ch.label]));
-	const r1 = race('singles', round, uniq.map(e => e.id), inc, C.rungs, singlesBudget, labels);
+	const r1 = await race('singles', round, uniq.map(e => e.id), inc, C.rungs, singlesBudget, labels);
 	for (const e of uniq) tried.set(e.ch.sig, Math.max(tried.get(e.ch.sig) ?? 0, r1.est[e.id]?.rung ?? 0));
 	// 2. the best singles (by their last estimate, rung reached first) and their combinations
 	const ranked = uniq.filter(e => r1.est[e.id]).sort((a, b) => r1.est[b.id].rung - r1.est[a.id].rung || r1.est[b.id].diff - r1.est[a.id].diff);
@@ -242,16 +274,16 @@ for (let round = 1; round <= C.rounds; round++) {
 	const entrants2 = [...new Set([...top.slice(0, 3).map(e => e.id), ...combos.map(c => c.id)])].filter(id => id !== inc);
 	say(`round ${round}: ${combos.length} combinations of the top ${top.length} singles`);
 	for (const c of combos) labels[c.id] ??= F.comboLabel(c.chs);
-	const r2 = race('combos', round, entrants2, inc, C.comboRungs, left - r1.spent, labels);
+	const r2 = await race('combos', round, entrants2, inc, C.comboRungs, left - r1.spent, labels);
 	// 3. confirm the finalists on a fresh seed; adopt the best only if it beats the incumbent there
 	const fin = r2.final.slice(0, C.finalists).map(x => x.id);
 	if (!fin.length) { say(`round ${round}: no finalists`); state.rounds.push(rRound); save(); break; }
-	const cres = play(`confirm-r${round}`, [inc, ...fin], C.fit, C.confirm, C.fast);
+	const cres = await play(`confirm-r${round}`, [inc, ...fin], C.fit, C.confirm, C.fast);
 	const ct = record('confirm', round, cres, C.fit, C.fast, inc, labels);
 	// the strong player on the guard lists counts as much as the fast one on the fit lists
 	let gt = null;
 	if (C.guard.length) {
-		const gres = play(`guard-r${round}`, [inc, ...fin], C.guard, C.guardGames, C.strong);
+		const gres = await play(`guard-r${round}`, [inc, ...fin], C.guard, C.guardGames, C.strong);
 		gt = record('guard', round, gres, C.guard, C.strong, inc);
 	}
 	const conf = fin.map(id => {
@@ -285,24 +317,24 @@ if (!finalists.includes(state.seed)) finalists.unshift(state.seed);
 const compareIds = C.compare.map(f => remember(F.parseTeam(fs.readFileSync(path.resolve(ROOT, f), 'utf8')), `compare: ${path.basename(f, '.txt')}`));
 const fids = [...new Set([...finalists, ...compareIds])];
 const finals = {};
-const runFinal = (key, sets, games, player) => {
+const runFinal = async (key, sets, games, player) => {
 	if (!sets.length || !games) return;
-	const res = play(`final-${key}`, fids, sets, games, player, { final: true });
+	const res = await play(`final-${key}`, fids, sets, games, player, { final: true });
 	const t = record(`final:${key}`, '', res, sets, player, inc);
 	finals[key] = { sets, games, player, seed: res.seed, rows: fids.map(id => ({ id, label: teamsById.get(id).label, ...F.rate(t[id]), bySet: Object.fromEntries(sets.map(s => [s, F.rate(t[id], setLists[s].map(f => path.basename(f, '.txt')))])), vsFinal: id === inc ? null : F.pairedDiff(t[id], t[inc]), vsSeed: id === state.seed ? null : F.pairedDiff(t[id], t[state.seed]) })) };
 	say(`final ${key}: ${finals[key].rows.map(r => `${r.label} ${pct(r.p)}±${pct(r.se)}`).join('; ')}`);
 };
 say(`finals: ${fids.map(id => teamsById.get(id).label).join(' | ')}`);
-runFinal('fit', C.fit, C.finalGames, C.fast);
-runFinal('fit-strong', C.fit, C.finalStrong, C.strong);
+await runFinal('fit', C.fit, C.finalGames, C.fast);
+await runFinal('fit-strong', C.fit, C.finalStrong, C.strong);
 // the strong player picks among the chain's last teams: an earlier one replaces the last only if it beats it there by one sd
 let best = inc;
 if (finals['fit-strong']) {
 	const fs_ = finals['fit-strong'].rows.filter(r => chainIds.includes(r.id) && r.id !== inc && r.vsFinal && r.vsFinal.diff > r.vsFinal.se).sort((a, b) => b.vsFinal.diff - a.vsFinal.diff);
 	if (fs_.length) { best = fs_[0].id; say(`strong final prefers ${teamsById.get(best).label}`); }
 }
-for (const s of C.holdout) runFinal(`holdout-${path.basename(s)}`, [s], C.holdoutGames, C.fast);
-for (const s of C.holdoutStrong) runFinal(`holdout-strong-${path.basename(s)}`, [s], C.holdoutStrongGames, C.strong);
+for (const s of C.holdout) await runFinal(`holdout-${path.basename(s)}`, [s], C.holdoutGames, C.fast);
+for (const s of C.holdoutStrong) await runFinal(`holdout-strong-${path.basename(s)}`, [s], C.holdoutStrongGames, C.strong);
 // the held-out lists can veto: a chain team is only `best` if they agree it is no worse than the seed. A set of one or
 // two lists is a single matchup, reported but not counted here. This uses the held-out lists for one yes/no choice per
 // chain team, so the winner's held-out numbers are slightly flattering.

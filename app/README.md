@@ -60,6 +60,7 @@ Each result shows:
   - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
 - just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
 - **tuned sets:** where another set people run did better than a Pokémon's most common one, what's different and what that won over thousands of games in real tournament teams
+- **tuned stat points:** which Pokémon don't run the usual points for their nature, and what that won
 - its speed control, Fake Out, Intimidate, redirection and weather cores
 - shared weaknesses
 - its best and worst matchups, naming the tournament teams (e.g. "Tzegu's team (1st)")
@@ -109,7 +110,8 @@ Each result shows:
    - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 10,671 real teams; elsewhere usage stats).
    - **Speed tiers** (under the teams): your team, theirs and the metagame's 30 most-used Pokémon by actual Speed, with Mega Speed (and the Speed before Mega Evolving), Choice Scarf, and views for your Tailwind, their Tailwind and Trick Room.
    - **Notes on this opponent** (under their team): leads, revealed sets, habits. They're kept in this browser for that team's six Pokémon and open again whenever it comes up, for game 2 of a Bo3 or the same player later in a tournament.
-   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview tells you their usual lead and starts the board with it. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
+   - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview counts them in: what they brought before raises its odds in their likely picks, more so if they won, and your picks are ranked against that. A game from the last three hours counts as an earlier one of the same set.
+   - **Next game:** once a game is logged, the button beside it (**Game 2 ▸**) goes straight to the preview for the next one. It shows the score, counts what they just did, and marks your own last pick so you can compare it with the new ones. Pressing the other result corrects the game instead of logging it twice. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a win chance and the alternatives. In Champions regulations all 90 ways to bring and lead play thousands of quick games against what people tend to bring with the opponent's team. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
@@ -147,6 +149,7 @@ What the numbers mean:
 | Formats | `src/data/formats.ts` | Lists VGC regulations from Showdown (rules, Mega/Tera, restricted limits). |
 | Usage stats | `src/data/usage.ts` | Downloads Smogon "chaos" stats, picking the best-sampled recent month and rating cutoff, and caches them. Brand-new regulations borrow the previous one's stats, corrected by their own tournament lists. |
 | Tournament lists | `src/data/lists.ts`, `src/data/lists/` | What players really brought: items, moves, natures and whole sets from the full lists of online tournaments. `npx tsx scripts/fetch-lists.ts` collects them after new events. |
+| Tuned stat points | `scripts/tune-spreads.ts`, `src/data/spreads/` | The stat points that win the most for each set the finder gives out, where they beat the usual ones. About an hour a regulation; needs Rust. |
 | Tuned sets | `src/data/tuned-sets.ts`, `src/data/sets/` | What each common version of a set wins over the most common one. `npx tsx scripts/tune-sets.ts` measures them, about 15 minutes a regulation. |
 | Replay import | `src/data/replay.ts` | Replays a Showdown protocol log into per-turn board snapshots, plus what each side did each turn. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |

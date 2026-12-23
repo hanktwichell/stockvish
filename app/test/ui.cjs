@@ -345,6 +345,23 @@ async function waitForServer() {
     // The board's own log: "I won" adds a second game; team preview then shows their usual lead.
     await page.click('[data-record="W"]');
     await page.waitForFunction(() => /logged/i.test(document.querySelector('#record-status')?.textContent || ''));
+    // A corrected result replaces the game instead of adding another.
+    const logged = () => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('vgc.oppNotes'))).flatMap(x => x.games || []).map(g => g.result));
+    const first = await logged();
+    await page.click('[data-record="L"]');
+    assert.deepEqual([...(await logged())].sort(), [...first.slice(0, -1), 'L'].sort(), 'one game, its result corrected');
+    await page.click('[data-record="W"]');
+    assert.equal((await logged()).length, first.length);
+    // On to the next game: its preview knows the score and marks the pick you made last time.
+    const setLine = await page.locator('#record-status').innerText();
+    await page.click('#record-status [data-next-game]');
+    await page.waitForSelector('#preview-results .notice:has-text("From your notes")', { timeout: 240000 });
+    const nextLine = await page.locator('#preview-results .notice').innerText();
+    assert.match(nextLine, /^(Game \d|New set)/, nextLine);
+    if (await page.evaluate(() => { const g = Object.values(JSON.parse(localStorage.getItem('vgc.oppNotes'))).flatMap(x => x.games || []).pop(); return g.myLead.length === 2 && g.myBrought.length === 4; }) && await page.locator('#preview-results th:has-text("Win chance")').count()) {
+      assert.equal(await page.locator('#preview-results .tag:has-text("last game")').count(), 1, 'your last pick is marked once');
+    }
+    console.log(`  next game: ${setLine.replace(/\s+/g, ' ')} / ${nextLine.slice(0, 70)}…`);
 
     // 6. Compare engines (when the Rust engine is there): both searches side by side.
     if (await page.locator('#compare-engines:not(.hidden)').count()) {

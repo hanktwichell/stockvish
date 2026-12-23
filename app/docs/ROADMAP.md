@@ -29,7 +29,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Saved teams** in the browser, per regulation.
 - **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
 - **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
-- **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview uses for their usual lead.
+- **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview learns from: their likely picks lean toward what they did before, most of all after a game they won ([BENCHMARKS.md](BENCHMARKS.md#what-earlier-games-say)).
+- **Next game** of a best-of-three: from a logged game straight to the next preview, with the score and your last pick beside the new ones.
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
 - **Test my team:** your own team against the metagame, with every matchup, its biggest threats, the swaps worth trying and set tweaks (another item, or one attack for another), all played with the same luck as your team.
 - **Revealed sets in the game log:** what their Pokémon showed in your logged games, which closed-sheet set guesses then start from.
@@ -38,6 +39,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Compare two versions** of a team against the same metagame.
 - **Speed tiers** with Mega Speed, Scarf, Tailwind and Trick Room views.
 - **Real sets:** new regulations use the full lists from their own online tournaments, in every part of the app, and top cuts load with their exact lists.
+- **Tuned stat points:** the finder's teams run the points that won the most for each set, not the usual ones, and Test my team tries them on yours. Worth about 1.3 points on the third of teams it changes, in games against teams it hadn't seen ([BENCHMARKS.md](BENCHMARKS.md#tuning-stat-points)).
 - **Tuned sets:** the finder gives each Pokémon the version of its set that won the most over thousands of games, and says what it changed. Test my team tries every common set, item and move, status moves included.
 - **Analysis board:** play a turn with any two plays and the board moves to the result (switch choices included), with Back and a reroll for other luck. **Practice mode:** the engine picks their replies in secret, so you can play a game out against it, with **grades** for each of your plays and a running accuracy.
 - **Game plan:** a printable one-page plan for a matchup after team preview: the bring and lead, plan B, their likely leads, the speed order, and how to handle each of their Pokémon.
@@ -71,8 +73,8 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Stat points aren't on any sheet. Damage and turn order during the game say something about them; the Engine's ladder player already infers them.
 6. **Team preview follow-ups.**
    - Use it for the built-in engine as well, which still solves its own damage-and-speed table.
-   - Count your own logged games: how this opponent really leads should weigh on their likely picks.
-   - Best-of-three: after game 1 people change their picks, and what they showed is known.
+   - Learn from teams nobody has logged: public battles say what people really bring with a given six, which predicts better than the model does.
+   - Opponents learn too: they saw your picks. How much a real one adjusts to yours hasn't been measured.
    - Tried and dropped: four drawn teams for the engine's preview search (0.9 points for four times the wait, within the noise).
 7. **Review calibration follow-ups.** Check the TS search's review losses against final game results, and set its limits from that. Correct the win estimate for opponent rating (it runs about 10 points high against 1,650+ players and 5-10 low under 1,450), once replays carry ratings into the review.
 8. **Player review follow-ups.**
@@ -80,14 +82,15 @@ This is a living plan. Move items between sections as they land or get repriorit
 9. **Team Finder follow-ups.**
    - Done: games on Tyranitar's battles, and real tournament records in every comparison.
    - Propose changes by the tournament ratings and the games so far, instead of drawing newcomers by usage alone.
-   - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), then rebuild the site.
+   - After new events: `npx tsx scripts/fetch-lists.ts`, `npx tsx scripts/tune-sets.ts` (about 15 minutes a regulation), `npx tsx scripts/tune-spreads.ts` (about an hour, needs Rust), then rebuild the site.
    - Done: the Engine project's set data. Its usage file wasn't better than the app's, but the ladder teams behind it are, weighted by how many Pokémon they share with the opponent (see [BENCHMARKS.md](BENCHMARKS.md#guessing-a-closed-teams-sets)).
    - Use the ladder teams in the finder too: for what's most common (then re-run `tune-sets.ts`) and for the metagame it tests against.
    - Ratings by set: the lists make it possible, but few sets have enough teams yet.
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
-   - Stat points: lists don't give them. Tune those too, from the usual spreads.
+   - Tune sets and stat points again for Reg M-D: 39 more tournaments arrived on 23 December (4,798 lists, 1,322 before). 22 of the 68 better stat points were for sets that are no longer the usual ones and were dropped. Tyranitar's player changed as well, so rebuild `web/games.wasm` and repeat the finder benchmarks first.
+   - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 
 ## Later

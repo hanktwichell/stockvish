@@ -304,6 +304,51 @@ Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
 
 **In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
 
+## Tuning stat points
+
+**The problem.** Team lists show natures but no stat points. The finder gave each set the usual ones for its nature, borrowed from the last regulation or made up to fit. Some were poor: Registeel with Iron Defense and Body Press had full Speed.
+
+**The method** (`scripts/tune-spreads.ts`, `games/src/bin/spreads.rs`). [Tyranitar](../../tyranitar) tunes the points of one whole team in a minute; this tunes one set over up to 40 real teams that run the Pokémon, so the answer fits whatever team the finder builds. Versions play in blocks with the same opponent, picks and dice. What a point buys (knocking out in one hit, surviving two, outspeeding the field) is learned from the games and suggests the next spreads to try. The best one then plays the usual one in new games against new opponents.
+
+**Tested on teams it hadn't seen.** Tuned on half the Reg M-D lists, 214 sets. Then 39 teams the finder found, with usual and with tuned points, met 60 lists from the other half:
+
+| Changes used | Played by | Change in win rate |
+|---|---|---|
+| Every proposal | The Rust engine's human-like player | +0.2 ±0.6 |
+| Any gain over 0.2 points | The same | +1.0 ±0.4 |
+| Any gain over 0.2 points | The Rust engine's quick player | -0.4 ±1.6 |
+| **Only gains of at least 1.5 times their error (what ships)** | The same human-like player | **+0.4 ±0.4** |
+| **The same, only the 14 teams it changes** | Tyranitar's strongest player, 2,400 games a team | **+1.3 ±0.6** |
+
+- **The looser rule looked better and wasn't.** Its extra changes mostly traded Speed for bulk. Those gained 0.6 ±0.2 with the human-like player, but only 0.1 ±0.6 with the strongest one: weaker simulated players let a slow, bulky Pokémon get away with more. So only the clear gains are used.
+- The new games are needed: taking the search's favourite every time, whatever the check said, is the first row.
+- The search promised 0.97 points a set on average and the new games gave 0.31 ±0.08. So a gain counts what the search said only as far as such promises held up.
+
+**What ships.** The 220 most used sets of each regulation, from all its lists:
+
+| | Sets measured | Better points | Pokémon | Games | Time on 4 cores |
+|---|---|---|---|---|---|
+| Reg M-D | 220 | 68 | 36 | 7.1 million | 54 min |
+| Reg M-C | 220 | 33 | 23 | 6.6 million | 68 min |
+
+Of the 68, 46 still apply after the lists of 23 December; the others were for sets that are no longer the usual ones.
+
+Reg M-C has usage stats with real stat points, so its usual spreads are what people run, and its largest gain is 1.6 points. Reg M-D's are borrowed or made up, and its largest is 4.2.
+
+The largest in Reg M-D (win rate in the games the Pokémon is brought to):
+
+| Set | Usual | Tuned | Gain |
+|---|---|---|---|
+| Registeel, Leftovers, Iron Defense + Body Press | Adamant 2 HP / 32 Atk / 32 Spe | Careful 32 HP / 32 Def / 2 SpD | +4.2 ±0.8 |
+| Archaludon, Assault Vest, Electro Shot | Modest 2 HP / 32 SpA / 32 Spe | Modest 32 HP / 13 SpA / 21 SpD | +3.6 ±0.8 |
+| Annihilape, Sitrus Berry, Bulk Up | Adamant 2 HP / 32 Atk / 32 Spe | Careful 24 HP / 3 Atk / 16 Def / 23 SpD | +3.3 ±0.9 |
+| Gallade, Life Orb, Trick Room | Adamant 2 HP / 32 Atk / 32 Spe | Adamant 30 HP / 30 Def / 6 Spe | +3.2 ±0.8 |
+| Mega Heatran | Sassy 32 HP / 2 SpA / 32 SpD | Modest 22 HP / 12 SpD / 32 Spe | +2.8 ±0.7 |
+| Indeedee-F, Psychic Seed, Trick Room | Sassy 32 HP / 2 SpA / 32 SpD | Relaxed 32 HP / 32 Def / 2 SpA | +2.8 ±0.7 |
+| Armarouge, Focus Sash | Calm 32 HP / 2 SpA / 32 SpD | Modest 4 HP / 32 SpA / 30 Spe | +2.6 ±0.8 |
+
+**What it doesn't show.** This is simulated play. The gain is about one win in a hundred games on the teams it changes, too small to see in real results. Even the strongest simulated player is weaker than a good human, so bulk may still be flattered a little.
+
 ## Guessing a closed team's sets
 
 **The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
@@ -381,9 +426,54 @@ They get the order right and overstate the size. So the win chance the app shows
 
 **The opponent's likely picks** now come from the same model of human play instead of a second search. In 236 previews the real lead was in its first three 32.6% of the time, against 20.3% for the search (12.3 more, 4.7 to 19.9), and it was the first 13.6% against 10.6% (within the noise).
 
+## What earlier games say
+
+**The question.** You meet the same team again, most often in game 2 of a best-of-three. How much does the last game tell you about what they bring now? Measured on 900 public Reg M-D best-of-three battles played after 20 December: 1,785 previews, 452 of them with an earlier game of the same set on record.
+
+| | Same lead again | Same four again | Exactly the same |
+|---|---|---|---|
+| After they won | **46%** | **57%** | **41%** |
+| After they lost | 19% | 30% | 18% |
+| By chance | 7% | 7% | 1% |
+
+The model's likeliest lead is right 14% of the time, so the last game says more than the model does.
+
+**Predicting the next pick.** Average log-probability of what they really did (nearer 0 is better), fitted on four fifths of the players and tested on the rest:
+
+| | Previews | Lead: model | Lead: with earlier games | Whole pick: model | Whole pick: with earlier games | First guess at the lead |
+|---|---|---|---|---|---|---|
+| Later games of a set | 452 | -2.640 | **-2.239** | -4.338 | **-3.499** | 14% to **35%** |
+| Same player and team, other opponents | 454 | -2.615 | **-2.456** | -4.276 | **-4.005** | 15% to 22% |
+| Same six, another player | 593 | -2.661 | **-2.549** | -4.384 | **-4.256** | 14% to 17% |
+
+- Any lead at random is -2.708, so the model alone knows little. Flattening it (to the power 0.6) brings all 1,785 from -2.640 to -2.604.
+- The weights come from this fit: 1.5 for a game they won, 0.32 for one they lost, 0.05 to 0.16 for the rest, against 1 for the model. Half the weight goes to the exact same pick, 0.3 to the same four and 0.2 to the same lead. Without the part for the exact pick, whole picks score -3.714.
+- Multiplying the model's odds instead of adding shares did worse (-2.418 against -2.389 for leads, in the first version of the fit).
+
+**Does it win more?** All 320 later games where both earlier and present picks were seen in full. The quick-games preview picks for the other player, once without the earlier games and once with them. Each pick then plays 1,000 fresh quick games against the four that really came:
+
+| | Previews | Without | With earlier games | Difference (95%) |
+|---|---|---|---|---|
+| All | 320 | 66.8% | **69.9%** | **3.1 more** (0.5 to 5.9) |
+| After they won | 161 | 65.0% | **71.3%** | **6.3 more** (2.7 to 10.1) |
+| After they lost | 159 | 68.7% | 68.5% | 0.1 less (3.9 less to 3.9 more) |
+
+- So the gain is after a game they won, which is also when you need it. After one they lost, it changes nothing: the better prediction doesn't turn into wins there.
+- Quick games overstate an edge (see above), so expect a bit less than half of this in real battles.
+- The weights were fitted on these battles too, though they're only a handful of numbers and the predictions above were checked on players left out.
+
+**Should you change your own pick?** The same battles don't say. How often a player won the next game:
+
+| | Kept the same lead | Changed the lead |
+|---|---|---|
+| After winning the last one | 47% ±11 (86 games) | 50% ±10 (102) |
+| After losing it | 56% ±16 (36) | 51% ±8 (152) |
+
+So the preview shows your last pick's win chance beside the others and gives no rule about it.
+
 ## Team Finder: does it find strong teams?
 
-*These are the measurements behind the finder before it used quick games and tournament records (previous section).*
+*These are the measurements behind the finder before it used quick games and tournament records ([above](#what-predicts-real-results)).*
 
 **The test.** Each version's first team plays 180 simulated games: two against each of 90 real opposing teams from the repo's Reg M-D ladder log (rated 1300+), which the finder never sees. Every team gets the same opponents and seeds. Four searches per version, so each average rests on 720 games (`scripts/finder-find.ts`, then `scripts/finder-judge.ts`).
 

@@ -1,0 +1,162 @@
+|t:|1798002675
+|gametype|doubles
+|player|p1|Opponent|1|1661
+|player|p2|Stockvishy|266|1955
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798002683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|-ability|p1b: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2a: Incineroar
+|-ability|p1b: Gardevoir|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|1
+|
+|t:|1798002689
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Incineroar|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Psychic Terrain
+|move|p1b: Gardevoir|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|78/172
+|-damage|p2b: Floette|106/173
+|
+|upkeep
+|turn|2
+|
+|t:|1798002694
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Hyper Voice|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|41/204
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-heal|p2a: Rillaboom|53/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798002696
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|3
+|
+|t:|1798002698
+|move|p2a: Rillaboom|Fake Out|p1b: Gardevoir
+|-damage|p1b: Gardevoir|75/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Dragapult|Shadow Ball|p1a: Indeedee
+|-immune|p1a: Indeedee
+|cant|p1b: Gardevoir|flinch
+|
+|-heal|p1b: Gardevoir|81/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|65/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798002700
+|move|p2a: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|58/100
+|-damage|p2a: Rillaboom|31/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Dragapult|Shadow Ball|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Indeedee|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Indeedee|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798002703
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|78/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798002707
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-unboost|p1b: Basculegion|spd|1
+|-damage|p2b: Dragapult|143/165|[from] item: Life Orb
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-heal|p2b: Dragapult|153/165|[from] Grassy Terrain
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|71/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798002709
+|move|p1b: Basculegion|Aqua Jet|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|130/165
+|move|p2b: Dragapult|Draco Meteor|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Indeedee
+|-damage|p2b: Dragapult|114/165|[from] item: Life Orb
+|
+|-heal|p2b: Dragapult|124/165|[from] Grassy Terrain
+|-heal|p1b: Basculegion|12/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798002711
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|turn|7
+|
+|t:|1798002714
+|move|p1a: Talonflame|Brave Bird|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-damage|p1a: Talonflame|73/100|[from] Recoil
+|
+|win|Opponent

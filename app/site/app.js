@@ -383,11 +383,12 @@ function saveOppNotes() {
  * ("I won" / "I lost" under the board) or from an imported replay. Team preview shows their usual
  * lead and starts the board with it.
  */
-function addOppGame(key, game) {
+/** `replaces`: when the same game was logged before (its `at`), as when the result is corrected. */
+function addOppGame(key, game, replaces) {
   if (!key) return;
   const all = allOppNotes();
   const e = all[key] || { text: '', at: Date.now() };
-  e.games = [...(e.games || []), game].slice(-30);
+  e.games = [...(e.games || []).filter(g => g.at !== replaces && !(game.replay && g.replay === game.replay)), game].sort((a, b) => a.at - b.at).slice(-30);
   e.at = Date.now();
   all[key] = e;
   localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
@@ -442,17 +443,61 @@ function seenSets(games) {
   return out;
 }
 
+/** Games this close together (ms) are taken as one sitting: a best-of-three. */
+const SITTING = 3 * 3600e3;
+/** The best-of-three going on in these games (oldest first), around `ref`: the score, and whether someone has two wins. */
+function setScore(games, ref = Date.now()) {
+  let s = { w: 0, l: 0, n: 0, over: false };
+  for (const g of games.filter(x => Math.abs(ref - x.at) < SITTING)) {
+    if (s.over) s = { w: 0, l: 0, n: 0, over: false };
+    s.n++;
+    if (g.result === 'W') s.w++;
+    if (g.result === 'L') s.l++;
+    s.over = s.w === 2 || s.l === 2;
+  }
+  return s;
+}
+const scoreText = s => (s.w === s.l ? `level at ${s.w}–${s.l}` : s.w > s.l ? `you lead ${s.w}–${s.l}` : `you trail ${s.w}–${s.l}`);
+/** The time "now" stands for: after "Next game" on an old replay, when that game was played. */
+const setTime = key => (S.nextGame?.key === key ? S.nextGame.at : Date.now());
+
+/** After a game is logged: the score of the set, and a button on to the next preview. */
+function afterLog(el, key, at, load) {
+  const s = setScore(allOppNotes()[key]?.games || [], at);
+  el.innerHTML = `Logged in your notes on this opponent. ${s.over ? `That's the set: you ${s.w > s.l ? 'won' : 'lost'} ${s.w}–${s.l}.` : s.w + s.l ? `In this set, ${scoreText(s)}.` : ''} <button class="small primary" data-next-game title="Team preview for your next game against this team, counting what they just did">${s.over ? 'Next set' : `Game ${s.n + 1}`} ▸</button>`;
+  $('[data-next-game]', el).addEventListener('click', async () => {
+    S.nextGame = { key, at };
+    if (load) await load();
+    // Closed sheets: the likely sets start from what that game showed.
+    else if (S.sheets === 'closed') await parseOpp();
+    analysePreview();
+  });
+}
+
 /** The preview cards' line on past games, and the lead the board should start them with. */
 function historyForPreview() {
   const games = allOppNotes()[oppNotesKey()]?.games || [];
-  if (!games.length) return { html: '', lead: null };
+  if (!games.length) return { html: '', lead: null, seen: [], last: null };
+  const now = setTime(oppNotesKey());
   const t = oppTendencies(games);
   const names = S.opp.team.map(x => x.species);
   const usual = t.leads.find(l => l.lead.every(sp => names.some(n => samePokemon(n, sp))));
   const lead = usual ? usual.lead.map(sp => names.find(n => samePokemon(n, sp))) : null;
+  const onTeam = list => (list || []).map(sp => names.find(n => samePokemon(n, sp))).filter(Boolean);
+  // For the likely picks: a game from the last few hours is taken as an earlier one of this set.
+  const seen = games.map(g => ({ lead: onTeam(g.theirLead), brought: onTeam(g.theirBrought), won: g.result === 'L', sameSet: Math.abs(now - g.at) < SITTING }));
+  // What the last game of the set says (measured: docs/BENCHMARKS.md, "What earlier games say").
+  const last = games.map((g, i) => ({ g, now: seen[i].sameSet })).filter(x => x.now && x.g.result).sort((a, b) => a.g.at - b.g.at).pop()?.g;
+  const habit = !last ? '' : last.result === 'L' ? ' They won the last one: people then bring and lead exactly the same about two times in five.' : ' They lost the last one: people then change something four times in five.';
+  const score = setScore(games, now), before = games.filter((g, i) => seen[i].sameSet).pop();
+  // Your own last pick, when all four are known and on this team.
+  const mineNames = S.my.team.map(x => x.species), mine = list => (list || []).map(sp => mineNames.find(n => samePokemon(n, sp))).filter(Boolean);
+  const myLead = mine(before?.myLead), myBack = mine(before?.myBrought).filter(n => !myLead.includes(n));
+  const mineLast = myLead.length === 2 && myBack.length === 2 ? { lead: myLead, back: myBack } : null;
+  const set = !score.n ? '' : score.over ? '<b>New set.</b> ' : `<b>Game ${score.n + 1}</b>${score.w + score.l ? `, ${scoreText(score)}` : ''}. `;
   return {
-    lead,
-    html: `<p class="notice small">From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b> in ${usual.n} of ${games.length}; “Start with this” puts that lead on the board.` : ''}${t.brought.length ? ` Usually brought: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}</p>`,
+    lead, seen, last: mineLast,
+    html: `<p class="notice small">${set}From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b>${games.length > 1 ? ` in ${usual.n} of ${games.length}` : ''}.` : ''}${t.brought.length ? ` ${games.length > 1 ? 'Usually brought' : 'Brought'}: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}${habit}</p>`,
   };
 }
 const actives = mons => [0, 1].map(slot => mons.find(m => m.slot === slot && !m.fainted)?.species).filter(Boolean);
@@ -462,14 +507,22 @@ function recordBoardGame(result) {
   if (!b) return;
   const leads = b.leads || { mine: actives(b.mine.mons), opp: actives(b.opp.mons) };
   const seen = m => m.brought === true || m.slot !== null || m.fainted || m.hp < 100;
-  addOppGame(oppNotesKey(), {
-    at: Date.now(), source: 'board', result,
+  const key = oppNotesKey(), at = Date.now();
+  addOppGame(key, {
+    at, source: 'board', result,
     theirLead: leads.opp, theirBrought: b.opp.mons.filter(seen).map(m => m.species),
     myLead: leads.mine, myBrought: b.mine.mons.filter(m => m.brought).map(m => m.species),
     theirSets: revealed(b.opp.mons),
-  });
-  $('#record-status').textContent = 'Logged in your notes on this opponent.';
-  setTimeout(() => { $('#record-status').textContent = ''; }, 4000);
+  }, S.logged?.key === key ? S.logged.at : undefined);
+  S.logged = { key, at };
+  afterLog($('#record-status'), key, at);
+}
+/** A new game on the board: nothing logged for it yet. */
+function freshBoard() {
+  S.boardHistory = [];
+  S.logged = null;
+  S.nextGame = null;
+  $('#record-status').textContent = '';
 }
 /** Log an imported replay's game against the opponent's team (from the chosen player's side). */
 function recordReplayGame() {
@@ -478,13 +531,15 @@ function recordReplayGame() {
   const lead = side => first.sides[side].mons.filter(m => m.slot !== null).sort((a, b) => a.slot - b.slot).map(m => m.species);
   const brought = side => last.sides[side].mons.filter(m => m.brought).map(m => m.species);
   const key = `${r.formatId}:${r.teams[opp].map(baseId).sort().join(',')}`;
+  const at = r.playedAt || Date.now();
   addOppGame(key, {
-    at: Date.now(), source: 'replay', vs: r.players[opp], result: r.winner ? (r.winner === r.players[me] ? 'W' : 'L') : '',
+    at, source: 'replay', replay: r.id || r.playedAt, vs: r.players[opp], result: r.winner ? (r.winner === r.players[me] ? 'W' : 'L') : '',
     theirLead: lead(opp), theirBrought: brought(opp), myLead: lead(me), myBrought: brought(me),
     theirSets: revealed(last.sides[opp].mons),
   });
   $('#replay-note').textContent = 'Saved to notes ✓';
   $('#replay-note').disabled = true;
+  afterLog($('#replay-logged'), key, at, loadReplayTeams);
 }
 
 /* ---------------- replay import ---------------- */
@@ -616,6 +671,7 @@ function renderReplay() {
       <button id="replay-puzzle" title="A random turn of this game as a puzzle: guess the play before you see it">Puzzle from this game</button>
       ${r.id ? '<button id="replay-share" class="small" title="A link that opens this game at this turn, from this side">Copy link to this turn</button> <span id="replay-share-status" class="muted small"></span>' : ''}
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
+      <span id="replay-logged" class="muted small"></span>
     </div>
     <div class="two-col small">
       <div><h3>What happened on turn ${k - 1 || '—'}</h3>${prev ? prev.events.map(esc).join('<br>') || '<span class="muted">—</span>' : '<span class="muted">Leads came out</span>'}</div>
@@ -754,9 +810,9 @@ async function reviewReplay() {
   wireEvalGraph(box, r, pick);
 }
 
-async function applyReplayTurn() {
+/** The replay's teams in the two team boxes, from the chosen side. */
+async function loadReplayTeams() {
   const r = S.replay, me = S.replaySide, opp = 1 - me;
-  const snap = r.turns[S.replayTurn - 1];
   if (S.formats.some(f => f.id === r.formatId) && S.format !== r.formatId) {
     S.format = r.formatId;
     $('#format').value = S.format;
@@ -764,7 +820,7 @@ async function applyReplayTurn() {
     await loadSpecies();
   }
   // Your team: keep the pasted one if it has every Pokémon that played, else use the replay's.
-  const seenMine = snap.sides[me].mons.filter(m => m.brought).map(m => baseId(m.species));
+  const seenMine = r.turns[r.turns.length - 1].sides[me].mons.filter(m => m.brought).map(m => baseId(m.species));
   const pasted = new Set(S.my.team.map(t => baseId(t.species)));
   if (!seenMine.length || !seenMine.every(id => pasted.has(id)) || pasted.size < r.teams[me].length) {
     if (!r.teams[me].every(sp => pasted.has(baseId(sp)))) {
@@ -786,6 +842,11 @@ async function applyReplayTurn() {
   localStorage.setItem('vgc.sheets', S.sheets);
   renderSheetsMode();
   await parseOpp();
+}
+async function applyReplayTurn() {
+  const r = S.replay, me = S.replaySide, opp = 1 - me;
+  const snap = r.turns[S.replayTurn - 1];
+  await loadReplayTeams();
 
   // You know which 4 you brought: your side's "brought" comes from the whole game.
   const everMine = new Set(r.turns[r.turns.length - 1].sides[me].mons.filter(m => m.brought).map(m => baseId(m.species)));
@@ -806,7 +867,7 @@ async function applyReplayTurn() {
     };
   };
   S.board = { turn: snap.turn, leadTurn: false, field: snap.field, mine: sideBoard(snap.sides[me], S.my.team, true), opp: sideBoard(snap.sides[opp], S.opp.team, false) };
-  S.boardHistory = [];
+  freshBoard();
   $('#board-back').classList.add('hidden');
   $('#play-panel').classList.add('hidden');
   S.board.fromReplay = { turn: snap.turn, actions: snap.actions[me], player: r.players[me] };
@@ -927,6 +988,7 @@ async function findTeams(target = false) {
       <div class="team-strip">${t.species.map((s, k) => `<span class="mon-chip${k < (r.locked || 0) ? ' fixed" title="You fixed this one' : ''}">${showdownSprite(s)}${esc(s)}</span>`).join('')}</div>
       <div style="margin-top:8px">${t.source ? `<span class="pill good" title="The same six Pokémon; the sets here are the finder’s">Same six as ${esc(t.source)}</span>` : ''}${t.highlights.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div>
       ${tunedHtml(t)}
+      ${pointsHtml(t)}
       ${t.bestVs ? `<div class="vs-grid">
         <div><div class="vs-head">Best into</div>${t.bestVs.map(v => vsChip(v, 'good')).join('')}</div>
         <div><div class="vs-head">Struggles into</div>${t.worstVs.map(v => vsChip(v, 'bad')).join('')}</div>
@@ -986,6 +1048,10 @@ const usageText = src => (src.lists
 /** Where a found team's sets differ from the usual ones, and what that was worth in games. */
 const tunedHtml = t => (!t.tuned?.length ? '' : `<div class="tuned small"><div class="vs-head" title="Each version people run was measured over thousands of quick games in real tournament teams">Tuned sets</div>
   ${t.tuned.map(x => `<div>${showdownSprite(x.species)}<span><b>${esc(x.species)}</b>: ${esc(x.what)} <span class="${x.gain > x.margin ? 'good-text' : 'muted'}" title="Win rate over its most common set in the same games, in points">+${x.gain}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></span></div>`).join('')}</div>`);
+
+/** Stat points that differ from the usual ones, and what that was worth. Folded: the export has them already. */
+const pointsHtml = t => (!t.points?.length ? '' : `<details class="tuned small"><summary title="Measured over thousands of quick games in real tournament teams. Lists don't show stat points, so the usual ones are for the set's nature">Tuned stat points (${t.points.length})</summary>
+  ${t.points.map(x => `<div>${showdownSprite(x.species)}<span><b>${esc(x.species)}</b>: ${esc(x.now)} <span class="muted">instead of ${esc(x.was)}</span> <span class="${x.gain > x.margin ? 'good-text' : 'muted'}" title="Win rate over the usual points in the games it's brought to, in points">+${x.gain}</span> <span class="muted" title="How far luck alone could move it">±${x.margin}</span></span></div>`).join('')}</details>`);
 
 /** The swaps or set tweaks that beat your team as it is, with a button to use each. */
 function changesTable(kind, changes, name) {
@@ -1181,6 +1247,8 @@ const vsChip = (v, cls) => `<div class="vs ${cls}" title="${esc(v.species.join('
 /** A lead as chips (sprite + name, kept on one line each); the back two as plain names. */
 const leadCell = lead => `<span class="pick">${lead.map(n => `<span class="pk">${showdownSprite(n)}${esc(n)}</span>`).join('<span class="plus">+</span>')}</span>`;
 const backCell = back => `<span class="back">${back.map(n => `<span class="pk">${showdownSprite(n)}${esc(n)}</span>`).join('')}</span>`;
+/** Marks the pick you made last game. */
+const lastTag = (p, last) => (last && samePick(p, last) ? '<span class="tag last-pick" title="What you brought and led in your last game against them">last game</span>' : '');
 /** The recommendation at the top of a preview card, with the actions that follow from it. */
 const previewCallout = (best, win) => `<div class="callout">
       <div class="callout-main">
@@ -1293,7 +1361,7 @@ async function analysePreview() {
   } catch { return; }
   const best = r.mine[0];
   const hist = historyForPreview();
-  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td><td class="num">${p.winChance}%</td>${shareCell(p.mix)}${mine ? `<td class="act"><button class="small" data-lead="${i}">Start</button></td>` : ''}</tr>`;
+  const pickRow = (p, i, mine) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}${mine ? lastTag(p, hist.last) : ''}</td><td>${backCell(p.back)}</td><td class="num">${p.winChance}%</td>${shareCell(p.mix)}${mine ? `<td class="act"><button class="small" data-lead="${i}">Start</button></td>` : ''}</tr>`;
   out.innerHTML = `
   <div class="card">
     <h2>Team preview</h2>
@@ -1347,7 +1415,7 @@ function startBoard(pick, oppPick) {
     mine: { mons: mine, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 },
     opp: { mons: opp, tailwind: 0, reflect: 0, lightScreen: 0, auroraVeil: 0 } };
   S.board.leads = { mine: actives(mine), opp: actives(opp) };
-  S.boardHistory = [];
+  freshBoard();
   S.coachTally = [];
   $('#board-back')?.classList.add('hidden');
   $('#play-panel')?.classList.add('hidden');
@@ -2097,6 +2165,7 @@ async function rustPreview() {
   const out = $('#preview-results');
   out.innerHTML = '';
   const ms = rustMs();
+  const hist = historyForPreview();
   let pos, theirs, quick;
   const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms * 0.7, async () => {
     const teams = { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team };
@@ -2105,7 +2174,7 @@ async function rustPreview() {
     if ((S.rustOps || []).includes('policy')) {
       // They're asked with both teams known, as if they had guessed your sets.
       theirs = await askRust({ op: 'policy', who: 'self', id: Date.now(), log: t.log, request: t.request, sheets: 'open', teams: [t.teams[0], pos.teams[0]], top: 90 }, 1).catch(() => null);
-      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, quality: $('#quality').value });
+      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, seen: hist.seen, last: hist.last, quality: $('#quality').value });
       if (quick) return quick;
     }
     // The same preview from the opponent's chair, in a second worker at the same time: their likely
@@ -2121,12 +2190,15 @@ async function rustPreview() {
   const pickList = (res, team) => (res.policy && res.policy.length ? res.policy : [[res.choice, 1]])
     .map(([c, p]) => ({ ...teamPick(c, team), mix: Math.round(p * 1000) / 10 }))
     .sort((a, b) => b.mix - a.mix).slice(0, 10);
-  const picks = quick ? quick.picks : pickList(r, pos.team);
-  const oppPicks = theirs && !theirs.error ? pickList(theirs, pos.theirs.team).slice(0, quick ? 6 : 10) : [];
+  const picks = quick ? [...quick.picks] : pickList(r, pos.team);
+  // Last game's pick is always there to compare with, even when it isn't among the best.
+  if (quick?.last && !picks.some(p => samePick(p, quick.last))) picks.push(quick.last);
+  const oppPicks = quick ? quick.theirs : theirs && !theirs.error ? pickList(theirs, pos.theirs.team).slice(0, 10) : [];
   const best = quick ? picks[0] : teamPick(r.choice, pos.team);
   const win = quick ? best.winChance : Math.round((r.value ?? r.p1_win) * 1000) / 10;
   const closed = pos.sheets === 'closed';
-  const hist = historyForPreview();
+  // The board starts with what they're likeliest to do; without quick games, a lead you've seen beats the search's guess.
+  const start = quick ? quick.theirs[0] : hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0];
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
@@ -2136,7 +2208,7 @@ async function rustPreview() {
       <div>
         <h3>Your options</h3>
         <table><tr><th>Lead</th><th>Back</th><th class="num">${quick ? 'Win chance' : 'Mix'}</th><th></th></tr>
-        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${quick ? winCell(p.winChance, win) : shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
+        ${picks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}${lastTag(p, hist.last)}</td><td>${backCell(p.back)}</td>${quick ? winCell(p.winChance, win) : shareCell(p.mix)}<td class="act"><button class="small" data-lead="${i}">Start</button></td></tr>`).join('')}
         </table>
         <p class="muted small">${quick
           ? `From ${quick.games.toLocaleString()} quick games in ${(quick.ms / 1000).toFixed(1)}s: all 90 ways to bring and lead your team, against what people tend to bring with theirs. Win chance = scaled to how such games compared with 893 real battles; picks a point or two apart are about level. ${closed ? `Closed sheets: played against ${quick.guesses} guesses at their sets, from ${guessedFrom()}.` : ''}`
@@ -2147,14 +2219,14 @@ async function rustPreview() {
         ${oppPicks.length ? `<table><tr><th>Lead</th><th>Back</th><th class="num">Likelihood</th></tr>
         ${oppPicks.map((p, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${leadCell(p.lead)}</td><td>${backCell(p.back)}</td>${shareCell(p.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">${quick ? `How people tend to pick here, from ${DRAGONITE}'s model of human play${closed ? ', with their likeliest sets' : ''}.` : `The same search from their side of the table${closed ? ', with their likeliest sets' : ''}.`} The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
+        <p class="muted small">${quick ? `How people tend to pick here, from ${DRAGONITE}'s model of human play${closed ? ', with their likeliest sets' : ''}${hist.seen.length ? ', and from what this team did in your logged games' : ''}.` : `The same search from their side of the table${closed ? ', with their likeliest sets' : ''}.`} The board starts with their likeliest lead.</p>` : '<p class="muted">Not available</p>'}
       </div>
     </div>
     ${matchupDetails(pos.table)}
     ${planButton()}
   </div>`;
-  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0])));
-  $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, hist.lead ? { lead: hist.lead, back: [] } : oppPicks[0]));
+  $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], start)));
+  $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, start));
   out.scrollIntoView({ behavior: 'smooth' });
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
@@ -2469,7 +2541,7 @@ async function openSharedPosition(packed) {
   await parseMine();
   await parseOpp();
   S.board = pos.board;
-  S.boardHistory = [];
+  freshBoard();
   $('#board-back').classList.add('hidden');
   $('#play-panel').classList.add('hidden');
   $('#board-card').classList.remove('hidden');

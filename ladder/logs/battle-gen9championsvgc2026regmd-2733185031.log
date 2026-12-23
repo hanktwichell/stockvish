@@ -1,0 +1,128 @@
+|t:|1798000014
+|gametype|doubles
+|player|p1|Opponent|1|1724
+|player|p2|Stockvishy|266|1927
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798000023
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798000028
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Indeedee
+|-damage|p2a: Indeedee|86/154
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|
+|t:|1798000033
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] 
+|-activate|p1b: Sneasler|move: Protect
+|-immune|p1a: Floette
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798000038
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Flower Veil|Trace|[from] ability: Trace|[of] p1a: Floette
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1b
+|-immune|p1a: Floette
+|-damage|p1b: Rillaboom|20/100y
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2b: Regidrago|265/275|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|26/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798000045
+|switch|p2b: Indeedee|Indeedee-F, L50, F|86/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Expanding Force|p1b: Rillaboom|[spread] p1a,p1b
+|-crit|p1a: Floette
+|-damage|p1a: Floette|5/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Dazzling Gleam|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|63/171
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798000048
+|switch|p2b: Regidrago|Regidrago, L50|265/275
+|switch|p1b: Basculegion|Basculegion, L50, M|83/100
+|turn|4
+|
+|t:|1798000052
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|238/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1798000054
+|switch|p1b: Basculegion|Basculegion, L50, M|83/100
+|turn|5
+|
+|t:|1798000058
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|38/100
+|-damage|p2b: Regidrago|211/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1a: Floette|[spread] p1a,p1b
+|-crit|p1b: Basculegion
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Floette
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

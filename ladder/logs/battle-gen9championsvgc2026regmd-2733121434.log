@@ -1,0 +1,162 @@
+|t:|1797988598
+|gametype|doubles
+|player|p1|Opponent|169|1586
+|player|p2|Stockvishy|266|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797988606
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1797988634
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-status|p1a: Basculegion|par
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-unboost|p2a: Glimmora|def|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|2
+|
+|t:|1797988655
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Raichu|Focus Blast|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1797988657
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1797988676
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|34/100
+|-status|p1a: Heatran|par
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|41/137
+|move|p2a: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|26/100
+|move|p1a: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797988677
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797988692
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1797988693
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-status|p1a: Primarina|psn
+|turn|5
+|
+|t:|1797988698
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-damage|p1a: Primarina|87/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1797988702
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|63/100 psn
+|move|p1a: Primarina|Moonblast|p1: Raichu|[notarget]
+|-fail|p1a: Primarina
+|move|p2b: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|14/100 psn
+|
+|-heal|p1a: Primarina|20/100y psn|[from] item: Leftovers
+|-damage|p1a: Primarina|8/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797988706
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|14/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|2/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797988709
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Primarina|Hyper Voice|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1a: Primarina|8/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|0 fnt|[from] psn
+|faint|p1a: Primarina
+|
+|win|Stockvishy

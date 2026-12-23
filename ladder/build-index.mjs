@@ -15,6 +15,10 @@ const arch = assignArchetypes(loadEvents(path.join(HERE, '..', 'teambuilder', 'm
 const ids = new Map();
 try { for (const t of JSON.parse(fs.readFileSync(path.join(HERE, '..', 'teams', 'showdown-teams.json'), 'utf8'))) { ids.set(t.name, t.id); ids.set(t.orig, t.id); } } catch {}
 
+// room → [scrambled label of the opponent's account, whether it has the bot rank] (ladder/record.js)
+let met = {};
+try { met = JSON.parse(fs.readFileSync(path.join(HERE, 'opponents.json'), 'utf8')).games; } catch {}
+
 const dir = path.join(HERE, 'games');
 const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json')).map(f => {
   const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
@@ -24,7 +28,7 @@ const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.ends
     room: g.room, date: g.date, result: g.result, turns: g.turns, version: g.version ?? null, arm: g.arm ?? null,
     bot: String(g.us.name || 'Stockvish 1.0').replace(/^[^A-Za-z0-9]+/, ''),
     team: g.us.team || 'Recommended S (ladder Snow)', teamId: ids.get(g.us.team || 'Recommended S (ladder Snow)') || null,
-    rating: g.us.ratingBefore ?? null, ratingAfter: g.us.ratingAfter ?? null, oppRating: g.them.rating ?? null,
+    rating: g.us.ratingBefore ?? null, ratingAfter: g.us.ratingAfter ?? null, oppRating: g.them.rating ?? null, opp: met[g.room]?.[0] ?? null, oppBot: met[g.room]?.[1] ?? null,
     ourBrought: order(g.us), oppTeam: g.them.preview, oppBrought: order(g.them),
     archetype: a ? a.name : 'Unlisted (no tournament archetype)',
     replay: g.showdownReplay || null, file: `replays/${g.room}.html`, log: `logs/${g.room}.log`,

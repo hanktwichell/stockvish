@@ -1,0 +1,182 @@
+|t:|1797994382
+|gametype|doubles
+|player|p1|Opponent|1|1694
+|player|p2|Stockvishy|266|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797994390
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1797994393
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Arcanine
+|-damage|p1a: Arcanine|70/100
+|move|p2a: Raichu|Focus Blast|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Hypnosis|p2a: Raichu
+|-status|p2a: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1797994394
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|2
+|
+|t:|1797994396
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|cant|p2b: Raichu|slp
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Milotic|Muddy Water|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|66/150
+|-damage|p2b: Raichu|85/137 slp
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|103/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1797994399
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|cant|p2b: Raichu|slp
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Milotic|Muddy Water|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|29/150
+|-damage|p2b: Raichu|30/137 slp
+|
+|upkeep
+|turn|4
+|
+|t:|1797994402
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-curestatus|p2b: Raichu|slp|[msg]
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|164/207
+|-damage|p1a: Staraptor|92/100|[from] Recoil
+|move|p1b: Milotic|Muddy Water|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Kingambit|116/207
+|
+|upkeep
+|turn|5
+|
+|t:|1797994405
+|switch|p2b: Ceruledge|Ceruledge, L50, F|29/150
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Milotic|Ice Beam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|13/150
+|
+|upkeep
+|
+|t:|1797994408
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|30/137
+|turn|6
+|
+|t:|1797994410
+|move|p2a: Raichu|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|92/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|cant|p1b: Milotic|flinch
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797994412
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p2a: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|29/100
+|-heal|p2a: Ceruledge|72/150|[from] drain|[of] p1a: Raichu
+|move|p1b: Milotic|Muddy Water|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Ceruledge
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1797994415
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|8
+|
+|t:|1797994417
+|move|p1a: Raichu|Focus Blast|p2a: Glimmora
+|-damage|p2a: Glimmora|79/160
+|move|p2a: Glimmora|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Hypnosis|p2a: Glimmora
+|-status|p2a: Glimmora|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1797994417
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|92/100
+|turn|9
+|
+|t:|1797994419
+|cant|p2a: Glimmora|slp
+|move|p1a: Staraptor|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent

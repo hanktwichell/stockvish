@@ -56,6 +56,16 @@ for (const { t, x } of changed) {
 }
 assert.ok(changed.every(({ x }) => x.gain > 0 && x.margin > 0));
 
+// Better stat points are on the team it hands out, not just on the card.
+const respread = tuned.teams.flatMap(t => (t.points || []).map(x => ({ t, x })));
+assert.ok(respread.length >= 5, `better stat points, got ${respread.length}`);
+for (const { t, x } of respread) {
+  const sheet = t.paste.split(/\n\s*\n/).find(b => b.includes(`${x.now.split(', ')[1]}`) && b.includes(`${x.now.split(',')[0]} Nature`));
+  assert.ok(sheet, `${x.species} has ${x.now}`);
+  assert.ok(x.gain > 0 && x.now !== x.was && !t.paste.includes('undefined'));
+}
+assert.ok(r.teams.every(t => !t.points?.some(x => keep.some(s => s.species === x.species))), 'your stat points stay');
+
 // Set changes on a tested team: moves people run, on top of what's known of them, and no item twice.
 const listed = importTeam(tuned.teams[0].paste).map(s => (toID(s.species) === toID(tuned.teams[0].species[0]) ? { ...s, moves: ['Protect', ...s.moves.filter(m => m !== 'Protect').slice(0, 3)] } : s));
 const own = await testTeam('gen9championsvgc2026regmd', listed, 'fast');

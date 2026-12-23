@@ -1,0 +1,174 @@
+|t:|1797987555
+|gametype|doubles
+|player|p1|Opponent|1|1641
+|player|p2|Stockvishy|266|1802
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1797987564
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1797987567
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|83/100
+|move|p2a: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Pelipper|32/100
+|cant|p1a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797987569
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Floette|Moonblast|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|67/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|131/172|[from] Recoil
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797987570
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1797987573
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Pelipper|Hurricane|p2b: Dragapult
+|-damage|p2b: Dragapult|89/165
+|-start|p2b: Dragapult|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797987577
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|91/204
+|-damage|p1b: Basculegion|81/100|[from] Recoil
+|-activate|p2b: Dragapult|confusion
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Dragapult|73/165|[from] item: Life Orb
+|move|p1a: Pelipper|Hurricane|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Dragapult|83/165|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797987579
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797987581
+|switch|p2b: Incineroar|Incineroar, L50, F|131/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Floette
+|-damage|p2a: Floette|108/173
+|move|p1a: Pelipper|Hurricane|p2a: Floette
+|-damage|p2a: Floette|63/173
+|-start|p2a: Floette|confusion
+|-activate|p2a: Floette|confusion
+|-damage|p2a: Floette|48/173|[from] confusion
+|
+|-weather|none
+|-heal|p2a: Floette|58/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|141/172|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797987583
+|-activate|p2a: Floette|confusion
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|11/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|36/173
+|move|p2b: Incineroar|Throat Chop|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-heal|p2a: Floette|46/173|[from] Grassy Terrain
+|-heal|p1b: Archaludon|17/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|24/100|[from] item: Leftovers
+|-heal|p2b: Incineroar|151/172|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797987586
+|-activate|p2a: Floette|confusion
+|-damage|p2a: Floette|31/173|[from] confusion
+|move|p1b: Archaludon|Aura Sphere|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|8/173
+|move|p2b: Incineroar|Flare Blitz|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2b: Incineroar|135/172|[from] Recoil
+|
+|win|Stockvishy

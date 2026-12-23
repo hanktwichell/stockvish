@@ -1,0 +1,156 @@
+|t:|1798011419
+|gametype|doubles
+|player|p1|Opponent|1|1727
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798011429
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p2a: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Gardevoir
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798011442
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Talonflame
+|-damage|p1a: Talonflame|76/100
+|move|p2b: Sneasler|Dire Claw|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|cant|p1a: Talonflame|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798011446
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Sneasler|Rock Slide|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|79/100
+|-damage|p1b: Gardevoir|62/100
+|move|p1b: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Rillaboom|87/204
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2a: Rillaboom|57/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1798011460
+|switch|p1b: Talonflame|Talonflame, L50, M|76/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1798011465
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Talonflame|Brave Bird|p2b: Floette
+|-damage|p2b: Floette|101/173
+|-damage|p1b: Talonflame|60/100|[from] Recoil
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798011469
+|move|p1a: Indeedee|Helping Hand|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Incineroar|Fake Out|p1b: Talonflame
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Talonflame|40/100
+|cant|p1b: Talonflame|flinch
+|move|p2b: Floette|Dazzling Gleam|p1b: Talonflame|[spread] p1a,p1b
+|-resisted|p1b: Talonflame|1
+|-damage|p1a: Indeedee|1/100
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|upkeep
+|
+|t:|1798011471
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798011475
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Basculegion|Liquidation|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Incineroar|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|56/100
+|-damage|p2a: Incineroar|144/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798011476
+|switch|p2b: Rillaboom|Rillaboom, L50, F|57/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798011478
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|23/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-heal|p1b: Basculegion|62/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|35/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798011480
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy
