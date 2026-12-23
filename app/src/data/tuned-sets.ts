@@ -13,6 +13,9 @@ export interface TunedSet {
   gain: number;
   error: number;
   n: number;
+  /** What the quick player alone said (gain, error), where a strong one has checked since (scripts/check-sets.ts), and its games. */
+  quick?: [number, number];
+  strong?: number;
 }
 export interface TunedSets {
   /** Tournament teams it's measured with, and games played. */
