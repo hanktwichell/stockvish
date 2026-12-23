@@ -1,0 +1,126 @@
+|t:|1798019077
+|gametype|doubles
+|player|p1|Stockvishy|266|1634
+|player|p2|Opponent|266|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798019140
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798019169
+|switch|p1a: Primarina|Primarina, L50, M|187/187
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1b: Regieleki|[spread] 
+|-activate|p1b: Regieleki|move: Protect
+|-immune|p1a: Primarina
+|
+|upkeep
+|turn|2
+|
+|t:|1798019199
+|move|p2b: Whimsicott|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|129/187
+|move|p2a: Regidrago|Dragon Energy|p1b: Regieleki|[spread] p1b
+|-immune|p1a: Primarina
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/157
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Regieleki|Volt Switch|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|69/100
+|
+|t:|1798019201
+|switch|p1b: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p1a: Primarina|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-heal|p1a: Primarina|140/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798019231
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798019260
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Whimsicott|Moonblast|p1b: Froslass
+|-damage|p1b: Froslass|84/147
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Froslass|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Basculegion|74/100
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798019263
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798019291
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Charizard|Heat Wave|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Froslass|93/147|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798019291
+|switch|p1a: Regieleki|Regieleki, L50|1/157
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
