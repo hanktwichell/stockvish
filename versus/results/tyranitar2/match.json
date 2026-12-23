@@ -1,5 +1,5 @@
-{"title": "Dragonite v1.3.2 against the new Tyranitar",
- "note": "This is the Tyranitar player from the night this match began (commit 28d4b24f). A newer one, made for hidden teams and the ladder, has been finished since and isn't the one playing here.",
- "a": {"key": "dragonite", "name": "Dragonite", "sprite": "ani-shiny/dragonite.gif", "colour": "#853a75", "ink": "#ffffff", "word": "Purple"},
+{"title": "Dragonite v1.3.2 against Tyranitar before v0.1",
+ "note": "This Tyranitar is the player from before v0.1 (commit 28d4b24f), with both sides seeing full teams.",
+ "a": {"key": "dragonite", "name": "Dragonite", "sprite": "ani/dragonite.gif", "colour": "#f6a53c", "ink": "#1b2114", "word": "Orange"},
  "b": {"key": "tyranitar", "name": "Tyranitar", "sprite": "ani/tyranitar.gif", "colour": "#7fa65a", "ink": "#1b2114"},
  "links": [["../elo/", "Engine Elo"], ["../v132/", "v1.3.2 against v1.3.1"], ["../site/", "v1.3.1 against the first Tyranitar"]]}

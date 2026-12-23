@@ -31,8 +31,8 @@ p{color:var(--muted);font-size:16px;margin:20px 0 0}a{color:var(--accent)}
 <script>
 fetch('elo.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const body=document.getElementById('rows');
-  for(const e of d.engines){const tr=body.insertRow(),shiny=e.key==='d132'?'ani-shiny':'ani',mon=e.key[0]==='d'?'dragonite':'tyranitar';
-    const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/${shiny}/${mon}.gif`;im.alt='';pic.append(im);
+  for(const e of d.engines){const tr=body.insertRow(),mon=e.key[0]==='d'?'dragonite':'tyranitar';
+    const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/ani/${mon}.gif`;im.alt='';pic.append(im);
     const th=document.createElement('th');th.scope='row';th.textContent=e.name;tr.append(th);
     const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo;const pm=tr.insertCell();pm.className='pm';pm.textContent='±'+e.pm}
   document.getElementById('when').textContent='Updated '+new Date(d.updated*1000).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
