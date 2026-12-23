@@ -1,0 +1,225 @@
+|t:|1798054137
+|gametype|doubles
+|player|p1|Opponent|170|1769
+|player|p2|Stockvish Bot|266|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798054206
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798054221
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Dragonite|[spread] 
+|-activate|p2b: Sneasler|move: Protect
+|-immune|p2a: Dragonite
+|
+|upkeep
+|turn|2
+|
+|t:|1798054236
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798054252
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|81/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|56/100
+|move|p1a: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|84/168
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|62/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798054267
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|35/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798054269
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798054284
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798054300
+|move|p1a: Dondozo|Protect||[still]
+|-fail|p1a: Dondozo
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|22/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|110/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798054315
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798054330
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regidrago
+|-damage|p2b: Sneasler|95/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: tatsugiristretchy
+|-damage|p1b: tatsugiristretchy|2/100
+|move|p1b: tatsugiristretchy|Icy Wind|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Basculegion|184/210
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p2a: Basculegion|spe|1
+|faint|p2b: Sneasler
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798054331
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Flamigo|Flamigo, L50, F|100/100
+|-copyboost|p1a: Flamigo|p1b: tatsugiristretchy|[from] ability: Costar
+|turn|8
+|
+|t:|1798054346
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798054361
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2a: Basculegion|Aqua Jet|p1b: tatsugiristretchy
+|-resisted|p1b: tatsugiristretchy|2
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|move|p1a: Flamigo|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|39/207
+|-unboost|p1a: Flamigo|def|1
+|-unboost|p1a: Flamigo|spd|1
+|move|p2b: Kingambit|Iron Head|p1a: Flamigo
+|-enditem|p1a: Flamigo|Focus Sash
+|-damage|p1a: Flamigo|1/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798054376
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798054392
+|move|p1a: Flamigo|Protect|p1a: Flamigo
+|-singleturn|p1a: Flamigo|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|move|p2b: Kingambit|Low Kick|p1a: Flamigo
+|-activate|p1a: Flamigo|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798054407
+|move|p1a: Flamigo|Protect||[still]
+|-fail|p1a: Flamigo
+|move|p2a: Basculegion|Liquidation|p1a: Flamigo
+|-damage|p1a: Flamigo|0 fnt
+|faint|p1a: Flamigo
+|
+|win|Stockvish Bot

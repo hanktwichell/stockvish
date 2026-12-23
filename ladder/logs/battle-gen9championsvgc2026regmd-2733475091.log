@@ -1,0 +1,158 @@
+|t:|1798054526
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1686
+|player|p2|Opponent|101|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798054553
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798054567
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Raichu|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|97/100
+|move|p2a: Pelipper|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p2b: Golisopod|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|44/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798054570
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|2
+|
+|t:|1798054583
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Archaludon|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Archaludon|64/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|70/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798054597
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Ninetales|Blizzard|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Pelipper|40/100
+|-damage|p2b: Golisopod|26/100
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|110/207
+|-heal|p2b: Golisopod|53/100|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|15/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798054610
+|switch|p2a: Archaludon|Archaludon, L50, F|70/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p1a: Ninetales|Freeze-Dry|p2a: Archaludon
+|-damage|p2a: Archaludon|39/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|45/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798054623
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798054635
+|move|p2b: Basculegion|Aqua Jet|p1a: Ninetales
+|-damage|p1a: Ninetales|58/150
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Archaludon|[spread] p2b
+|-miss|p1a: Ninetales|p2a: Archaludon
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|79/100
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798054635
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1798054645
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|24/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|57/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798054650
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent
