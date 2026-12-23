@@ -4,7 +4,6 @@ Tyranitar was built to tune spreads; the pilot that plays its tuning games looks
 games at full thinking time. Versions: **v1.0** is the one-turn pilot, **v1.1** is 28d4b24f, the player of the
 open-team match, **v1.2** is c44e8f9f, which added the ladder network, hidden sets and picks at preview, **v1.3** is f5af5501, which added what people do, and
 **v1.4** remembers earlier games with the same player.
-Dragonite's v1.4 and v1.5 used to be called v1.3.1 and v1.3.2.
 
 The first match (`versus/results`), which v1.0 played, was lost with 33%.
 
