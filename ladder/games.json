@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:54:29.818Z",
+ "updated": "2026-12-23T05:59:15.391Z",
  "versions": [
   {
    "version": "1.0",
@@ -352,6 +352,165 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733210318",
+   "date": "2026-12-23T05:57:47.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.3.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+   "teamId": null,
+   "rating": 1888,
+   "ratingAfter": 1905,
+   "oppRating": 1831,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733210318",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733210318.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733210318.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733210191",
+   "date": "2026-12-23T05:57:15.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.3.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads",
+   "teamId": null,
+   "rating": 1877,
+   "ratingAfter": 1888,
+   "oppRating": 1723,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Indeedee-F",
+    "Incineroar",
+    "Regidrago",
+    "Gardevoir"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Golisopod",
+    "Basculegion-F",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733210191",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733210191.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733210191.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733209995",
+   "date": "2026-12-23T05:56:33.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.3.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand; Tyranitar spreads",
+   "teamId": null,
+   "rating": 1903,
+   "ratingAfter": 1877,
+   "oppRating": 1790,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Gholdengo",
+    "Excadrill",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733209995",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733209995.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733209995.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733209678",
+   "date": "2026-12-23T05:55:14.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.3.2",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1892,
+   "ratingAfter": 1903,
+   "oppRating": 1726,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Gardevoir",
+    "Incineroar",
+    "Regidrago"
+   ],
+   "oppTeam": [
+    "Primarina",
+    "Sneasler",
+    "Armarouge",
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Armarouge",
+    "Primarina",
+    "Salamence"
+   ],
+   "archetype": "Mega Salamence / Armarouge / Indeedee-F / Primarina",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733209678.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733209678.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733208712",
    "date": "2026-12-23T05:51:18.000Z",
