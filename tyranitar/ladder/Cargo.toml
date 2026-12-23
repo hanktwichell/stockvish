@@ -25,6 +25,10 @@ path = "src/replies.rs"
 name = "brought"
 path = "src/brought.rs"
 
+[[bin]]
+name = "judged"
+path = "src/judged.rs"
+
 [dependencies]
 vgc = { path = "../../engine" }
 tyranitar = { path = ".." }
