@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:59:58.312Z",
+ "updated": "2026-12-23T19:00:51.132Z",
  "versions": [
   {
    "version": "1.0",
@@ -481,7 +481,7 @@
    "version": "1.6",
    "label": "Stockvish Dragonite v1.6",
    "start": "2026-12-23T11:28:03Z",
-   "end": null,
+   "end": "2026-12-23T19:00:08Z",
    "accounts": [
     "Stockvish Bot"
    ],
@@ -501,7 +501,7 @@
    "evidence": "342-258 against v1.5 in Showdown's simulator (57.0%, 95% range 53 to 61), before its last fix.",
    "notes": "Took over Stockvish Bot from v1.5 on Dec 23, as the owner asked. v1.5 goes on with the team search on Stockvishy.",
    "aces": {
-    "account": "StockvishDragonite",
+    "account": "Stockvish Bot",
     "per": 250,
     "rounds": [
      {
@@ -509,8 +509,46 @@
       "team": "Team A (run5 built-02)",
       "style": "greedy",
       "start": "2026-12-23T11:28:03Z",
-      "end": null,
+      "end": "2026-12-23T19:00:08Z",
       "why": "the pair v1.5 took past 2000 on this account"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.7",
+   "label": "Stockvish Dragonite v1.7",
+   "start": "2026-12-23T19:00:08Z",
+   "end": null,
+   "accounts": [
+    "Stockvish Bot"
+   ],
+   "engine": "6a9105e",
+   "player": "v1.6 with a second look at the opponent's reply: once every pair of moves has been tried, another network corrects its guess of what they will do from what the search has seen, and it expects a second Protect in a row",
+   "arms": {},
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "lookahead": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "minimax": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "aggressive": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "cautious": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "erratic": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1"
+   },
+   "team": "one team and play style at a time, 250 games each",
+   "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
+   "evidence": "348-252 against v1.6 in Showdown's simulator (58.0%, 95% range 54 to 62), before its last fix.",
+   "notes": "Took over Stockvish Bot from v1.6 on Dec 23, as the owner asked, and goes on from its memory of opponents.",
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A (run5 built-02)",
+      "style": "greedy",
+      "start": "2026-12-23T19:00:08Z",
+      "end": null,
+      "why": "the pair v1.6 has just played 250 games with, so the two versions can be compared"
      }
     ],
     "standIn": "Stockvish Bot"
@@ -614,6 +652,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733459829",
+   "date": "2026-12-23T18:59:18.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.3",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1717,
+   "ratingAfter": 1732,
+   "oppRating": 1627,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Ceruledge",
+    "Ninetales-Alola",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Basculegion-F",
+    "Pelipper",
+    "Archaludon"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733459829",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733459829.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733459829.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733459597",
    "date": "2026-12-23T18:58:44.000Z",
