@@ -35,7 +35,7 @@ The static matchup score from `npm run analyze` is a coverage/damage profile, **
 
 ## On the real ladder (Dec 23)
 
-**Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It is 125-43 in the current rotation, a performance rating of 1831 ± 31, after 1739 ± 37 in the qualifier. Snow played cautious (1732 ± 28), the two-Mega Garchomp-Z team (1731 ± 28) and Snow played greedy (1726 ± 28) are level behind it. The six in the rotation were picked for their qualifier results, so most have dropped since.
+**Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It is 125-43 in the current rotation, a performance rating of 1831 ± 31, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1732 ± 28), the two-Mega Garchomp-Z team (1731 ± 28) and Team S played greedy (1726 ± 28) are level behind it. The six in the rotation were picked for their qualifier results, so most have dropped since.
 
 The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
 
