@@ -239,6 +239,22 @@ Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyra
 
 `TYR_TRUST` now has four values, `LADDER/DRAGONITE/PEOPLE/CAP`. For the ladder: `TYR_TRUST=0.65/0.05/0.2/0.95`.
 
+## When to Mega Evolve
+
+Tyranitar Mega Evolves with the first move it can. `Limits::hold` lets the search also try its best Mega turns without the Mega Evolution, and `shy` says how much
+better that has to look. **Both are off, because no gain was shown.** `ladder/`'s `holds` takes turns where our side could Mega Evolve and plays them on to the end
+against the real reply, with the first engine's `human` player on both sides. Points of win chance a decision, ± 95%:
+
+| | 664 ladder turns | 1,951 of people's | 954 more of people's |
+|---|---|---|---|
+| the best Mega turn, held instead | -8.5 ± 1.1 | -5.7 ± 0.6 | -5.5 ± 1.1 |
+| the option, free to use (held on about 30%) | 0.0 ± 0.6 | 0.0 ± 0.4 | +0.2 ± 0.5 |
+| the option, 4 points better or not at all (11-14%) | +0.1 ± 0.6 | +0.3 ± 0.3 | +0.1 ± 0.5 |
+
+The middle column chose the 4 points; the other two check it, and together give +0.1 ± 0.4. Holding back does win some turns, but which ones is hard to tell: picking by half
+of the playouts and counting with the other half gained 0.3 points at best. No species was clearly better held. The test can't see what surprise is worth. People hold back 26-29% of the time
+when they could Mega Evolve, our ladder opponents 7.5%.
+
 ## Limits
 
 - **It hardly plays ordinary players.** v1.2 is on the ladder, where nearly all opponents are bots. The results against people above are replayed
@@ -246,7 +262,7 @@ Against people, Dragonite v1.4's search given 0.2 s a turn chose as well as Tyra
   126 of its first 201 (63%). In the first 164 it won 37 of 48 first meetings but 70 of 116 against players met before; v1.4 is for those.
 - **It has studied Dragonite.** Dragonite hasn't studied it back. The gains against others are smaller.
 - Predictions are for each turn's first move only; deeper in the tree both sides play balanced.
-- It always Mega Evolves as soon as it can.
+- It always Mega Evolves as soon as it can; see below for what that costs.
 
 ## Repeating it
 
