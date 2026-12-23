@@ -1,0 +1,180 @@
+|t:|1798020376
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1966
+|player|p2|Opponent|169|1739
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798020385
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798020387
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|97/224
+|-damage|p1b: Dragonite|45/168
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|153/224|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Heat Wave|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-crit|p2a: Golisopod
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Golisopod|0 fnt
+|-damage|p2b: Regidrago|84/100
+|faint|p2a: Golisopod
+|move|p1a: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|44/100
+|
+|upkeep
+|
+|t:|1798020387
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798020389
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Farigiraf|95/224
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798020391
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798020394
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|128/210
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|80/210
+|-status|p1a: Basculegion|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|
+|-damage|p1a: Basculegion|54/210 psn|[from] psn
+|upkeep
+|
+|t:|1798020395
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798020397
+|move|p1a: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-damage|p1a: Basculegion|28/210 psn|[from] psn
+|upkeep
+|
+|t:|1798020398
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798020400
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-damage|p1a: Basculegion|2/210 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798020402
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-damage|p1a: Basculegion|0 fnt|[from] psn
+|faint|p1a: Basculegion
+|upkeep
+|turn|7
+|
+|t:|1798020404
+|move|p2a: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|160/207
+|-status|p1b: Kingambit|par
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|3/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|28/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|8
+|
+|t:|1798020406
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798020408
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Low Kick|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798020410
+|move|p2a: Farigiraf|Protect||[still]
+|-fail|p2a: Farigiraf
+|move|p1b: Kingambit|Iron Head|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvish Bot
