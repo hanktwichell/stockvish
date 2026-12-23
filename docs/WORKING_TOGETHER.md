@@ -110,7 +110,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
 | `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
-| `/versus/` → `/versus/v132/`, and `/versus/site/` | Dragonite v1.3.2 against v1.3.1, and Dragonite against Tyranitar | `versus/v132/` and `versus/site/` (`versus/viz/export.py`) | Versus |
+| `/versus/` → `/versus/tyranitar2/`, `/versus/v132/` and `/versus/site/` | Dragonite v1.3.2 against Tyranitar's new player (live), v1.3.2 against v1.3.1, and the first Dragonite against Tyranitar | `versus/tyranitar2/`, `versus/v132/` and `versus/site/` (`versus/viz/export.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.
 - Link back to the overview with a relative path: `../` from `review/`, `../../` from `teambuilder/site/`.
