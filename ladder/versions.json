@@ -354,7 +354,8 @@
      "Mega Floette Goodstuff (Kingambit)",
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
      "Mega Floette + Mega Garchomp-Z (Dragapult)",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)"
+     "Mega Gengar + Incineroar Perish Trap (Taoka)",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)"
     ],
     "arms": [
      "greedy",
@@ -367,7 +368,7 @@
     "rounds": [
      {
       "target": 30,
-      "keep": 84
+      "keep": 90
      },
      {
       "target": 60,
@@ -467,7 +468,13 @@
      "Mega Gengar + Incineroar Perish Trap (Taoka)|aggressive",
      "Mega Gengar + Incineroar Perish Trap (Taoka)|cautious",
      "Mega Gengar + Incineroar Perish Trap (Taoka)|minimax",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|erratic"
+     "Mega Gengar + Incineroar Perish Trap (Taoka)|erratic",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|aggressive",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|minimax",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic"
     ]
    }
   },
@@ -623,6 +630,11 @@
    "date": "2026-12-23T08:35:32Z",
    "takes_effect": "now",
    "change": "Looking for the best team and play style, asked for by the owner: all 14 teams in all six play styles on Dragonite v1.5, shuffled together. Every pair plays 30 games; the best 42 go on to 60, the best 21 to 120 and the best 8 to 250. The spreads test waits until then."
+  },
+  {
+   "date": "2026-12-23T10:18:24Z",
+   "takes_effect": "now",
+   "change": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built) joins the search in all six play styles, asked for by the owner. The team builder made it from real matches between people. The search is now 15 teams and 90 pairs."
   }
  ]
 }
