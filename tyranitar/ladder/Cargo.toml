@@ -1,0 +1,32 @@
+[package]
+name = "tyranitar-ladder"
+version = "0.1.0"
+edition = "2021"
+description = "Tyranitar behind the first engine's command protocol, for the Showdown harness"
+license = "MIT"
+
+[[bin]]
+name = "tyranitar-engine"
+path = "src/main.rs"
+
+[[bin]]
+name = "decisions"
+path = "src/decisions.rs"
+
+[[bin]]
+name = "replies"
+path = "src/replies.rs"
+
+[[bin]]
+name = "brought"
+path = "src/brought.rs"
+
+[dependencies]
+vgc = { path = "../../engine" }
+tyranitar = { path = ".." }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+debug = 1
