@@ -111,11 +111,13 @@ async function init() {
     areas: { mine: $('#my-paste'), opp: $('#opp-paste') },
     paste: { mine: () => $('#my-paste').value, opp: () => (S.sheets === 'open' ? $('#opp-paste').value : '') },
     noteAt: { mine: () => $('#my-read'), opp: () => $('#opp-read') },
+    titles: { mine: 'Your team from a picture', opp: 'Opponent’s team from a picture' },
     use: {
       mine: paste => { $('#my-paste').value = paste; localStorage.setItem('vgc.myPaste', paste); parseMine(); },
       opp: paste => setOpponent({ paste }),
     },
   });
+  Watch.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -728,7 +730,7 @@ function evalGraph(r) {
     `<circle class="eg-dot g-dot-${p.t.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${Y(p.y) - 9}" text-anchor="middle">${GRADES[p.t.grade].sym}</text>`).join('');
   const endMark = end ? `<circle class="eg-end" cx="${X(end.x)}" cy="${Y(end.y)}" r="4"/><text class="eg-axis" x="${X(end.x) + 7}" y="${Y(end.y) + 4}">${r.won ? 'won' : 'lost'}</text>` : '';
   return `<div class="eval-graph" data-maxx="${maxX}">
-    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Position score by turn for ${esc(r.player)}; the table below lists every value">
+    <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(r.label || `Position score by turn for ${r.player}; the table below lists every value`)}">
       ${grid}
       <line class="eg-even" x1="${L}" x2="${W - R}" y1="${Y(50)}" y2="${Y(50)}"/><text class="eg-axis eg-even-label" x="${W - R + 6}" y="${Y(50) + 4}">even</text>
       <path class="eg-area" d="${area}"/><path class="eg-line" d="${line}"/>
@@ -759,7 +761,7 @@ function wireEvalGraph(box, r, onPick) {
     const h = document.createElement('span'); h.className = 'muted'; h.textContent = ` · turn ${t.turn}`;
     tip.append(v, h);
     const g = document.createElement('div');
-    g.textContent = t.grade ? `${GRADES[t.grade].label}${t.regret ? ` (−${t.regret})` : ''}` : 'not graded';
+    g.textContent = r.tip ? r.tip(t) : t.grade ? `${GRADES[t.grade].label}${t.regret ? ` (−${t.regret})` : ''}` : 'not graded';
     g.className = 'small' + (t.grade ? '' : ' muted');
     tip.append(g);
     const rect = svg.getBoundingClientRect(), px = X(t.turn) / W * rect.width;
@@ -2528,6 +2530,11 @@ async function openSharedPosition(packed) {
     parseMine(); parseOpp();
     return;
   }
+  await showPosition(pos);
+}
+
+/** Put a position on the board: its regulation, teams and board replace the current ones. */
+async function showPosition(pos, notice) {
   if (S.formats.some(f => f.id === pos.format) && pos.format !== S.format) {
     S.format = pos.format;
     $('#format').value = S.format;
@@ -2561,7 +2568,7 @@ async function openSharedPosition(packed) {
   renderBoard();
   // The link has done its job: a reload shouldn't bring it back over later changes.
   history.replaceState(null, '', location.pathname + location.search);
-  $('#board-card').insertAdjacentHTML('afterbegin', `<p class="notice small">Opened a shared position (turn ${Number(S.board.turn) || 1}). Teams saved in this browser are unchanged.</p>`);
+  $('#board-card').insertAdjacentHTML('afterbegin', `<p class="notice small">${esc(notice || `Opened a shared position (turn ${Number(S.board.turn) || 1}).`)} Teams saved in this browser are unchanged.</p>`);
   $('#board-card').scrollIntoView();
 }
 

@@ -1,0 +1,519 @@
+/*
+ * "Watch": a match on video with an eval bar. The video plays here (a YouTube player, a file, or another tab or
+ * window that is shared); a few times a second the page looks at its picture, and when the battle screen holds still
+ * its names, HP and conditions are read (battle-image.js), followed turn by turn (/api/watch) and judged by the
+ * engine from both sides. Everything happens on this device.
+ */
+const Watch = (() => {
+  /** Milliseconds between looks; how long between two readings that have to agree; how long the engine gets. */
+  const TICK = 350, AGREE = 700, DEPTHS = [1500, 4000, 9000];
+  /** The engine's workers for the two sides: 0 and 1 belong to the Battle Assistant. */
+  const SLOTS = [2, 3];
+  const SIDES = ['left', 'right'];
+
+  let src = null, run = 0, timer = null;
+  /** How the match stands: the tracker's state and what goes with it. */
+  let state = null, met = [[], []], teams = null, script = 'eng', named = [];
+  /** Every position judged: {game, turn, t, key, state, met, teams, boards, pastes, shown, guessed, score, plays, depth}. */
+  let entries = [], current = null, game = 0;
+  /** A reading waiting for a second one that agrees; names nobody fits, in a row; the last frame's looks. */
+  let pending = null, misses = 0, still = 0, lastSeen = null, lastRead = 0, reads = 0, busy = false;
+  let box = null, lastFind = 0, lastSheet = null, sheetAt = 0, sheetDone = '', triedScripts = -1e9;
+  let lastT = null, lastAt = 0, judging = 0;
+  /** Which team boxes were filled from the video's own sheets, and so may be replaced by it. */
+  const auto = [null, null];
+
+  const at = side => $(`#watch-${SIDES[side]}`);
+  const texts = () => [at(0).value, at(1).value];
+  const say = (text, bad) => { const p = $('#watch-says'); p.textContent = text; p.classList.toggle('error', !!bad); };
+  const note = text => { $('#watch-note').textContent = text; };
+  const clock = t => { const s = Math.max(0, Math.round(t)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s % 60).padStart(2, '0')}`; };
+
+  // ---- where the picture comes from ----
+
+  /** The video id (and start) in a YouTube link, or a channel's current stream. */
+  function youtube(text) {
+    const t = text.trim();
+    let id = /^[\w-]{11}$/.test(t) ? t : null, start = 0, channel = null;
+    if (!id) {
+      let u;
+      try { u = new URL(/^https?:/i.test(t) ? t : `https://${t}`); } catch { return null; }
+      const host = u.hostname.replace(/^(www|m|music)\./, ''), path = u.pathname.split('/').filter(Boolean);
+      if (host === 'youtu.be') id = path[0];
+      else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+        id = u.searchParams.get('v') || (['live', 'embed', 'shorts', 'v'].includes(path[0]) ? path[1] : null);
+        if (path[0] === 'channel') channel = /^UC[\w-]{22}$/.exec(path[1] || '')?.[0] || null;
+      } else return null;
+      const s = u.searchParams.get('t') || u.searchParams.get('start') || '';
+      const p = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(s);
+      if (p) start = Number(p[1] || 0) * 3600 + Number(p[2] || 0) * 60 + Number(p[3] || 0);
+    }
+    if (!/^[\w-]{11}$/.test(id || '')) return channel ? { channel } : { bad: true };
+    return { id, start };
+  }
+
+  function stop() {
+    run++;
+    clearInterval(timer); timer = null;
+    src?.close?.();
+    src = null; box = null; lastSeen = null; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
+    TeamImage.hold(false);
+    $('#watch-video').replaceChildren();
+    $('#watch-ask').classList.add('hidden');
+    if (auto[0] || auto[1]) for (const side of [0, 1]) if (auto[side] && at(side).value === auto[side]) fill(side, '', '');
+    startOver();
+  }
+  /** Forget the match, not the video. */
+  function startOver() {
+    state = null; met = [[], []]; teams = null; named = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; judging++;
+    $('#watch-who').classList.add('hidden');
+    note('');
+    draw();
+  }
+
+  function begin(source) {
+    src = source;
+    TeamImage.hold(true);
+    script = localStorage.getItem('vgc.watchScript') || 'eng';
+    if (!TeamImage.SCRIPTS.includes(script)) script = 'eng';
+    // The text reader takes a moment to load: have it ready for the first battle screen.
+    Promise.all([TeamImage.reader(script), TeamImage.reader('eng', true)]).catch(e => say(e.message, true));
+    timer = setInterval(tick, TICK);
+    $('#watch-stage').scrollIntoView({ block: 'start' });
+  }
+  function ready() {
+    if (!fmt().champions) { say('Watching works for Pokémon Champions. Choose one of its regulations at the top first.', true); return false; }
+    stop(); say(''); note('');
+    $('#watch-stage').classList.remove('hidden');
+    return true;
+  }
+
+  function openFile(file) {
+    if (!ready()) return;
+    const v = document.createElement('video'), url = URL.createObjectURL(file);
+    v.controls = true; v.playsInline = true; v.src = url;
+    v.addEventListener('error', () => say('This browser can’t play that file. MP4 (H.264) and WebM work nearly everywhere.', true));
+    $('#watch-video').append(v);
+    begin({ kind: 'file', video: v, time: () => v.currentTime, seek: t => { v.currentTime = t; }, playing: () => !v.paused && !v.ended, rate: () => v.playbackRate, close: () => { v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); } });
+    v.play().catch(() => { /* waits for the play button */ });
+  }
+
+  function openLink(text) {
+    const link = youtube(text);
+    if (!link || link.bad) { say(link ? 'No video in that link. Open the video or the stream itself on YouTube and copy its link.' : 'That isn’t a YouTube link. For other sites, open the video in another tab and use “Share another tab or window”.', true); return; }
+    if (!ready()) return;
+    const f = document.createElement('iframe'), q = new URLSearchParams({ enablejsapi: '1', playsinline: '1', rel: '0', origin: location.origin, ...(link.start ? { start: String(link.start) } : {}) });
+    f.src = link.id ? `https://www.youtube.com/embed/${link.id}?${q}` : `https://www.youtube.com/embed/live_stream?channel=${link.channel}&${q}`;
+    f.title = 'YouTube video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('#watch-video').append(f);
+    // The player's own messages tell the time, for the history and for going back to a turn.
+    const info = { time: null, at: 0, playing: false, rate: 1 };
+    const tell = msg => f.contentWindow?.postMessage(JSON.stringify({ id: 'watch', channel: 'widget', ...msg }), 'https://www.youtube.com');
+    const hear = e => {
+      if (e.source !== f.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      if (d.event === 'onError') say('YouTube won’t play this video inside another page. Open it in another tab and use “Share another tab or window”.', true);
+      const i = d.info;
+      if (!i || typeof i !== 'object') return;
+      if (typeof i.currentTime === 'number') { info.time = i.currentTime; info.at = performance.now(); }
+      if (typeof i.playerState === 'number') info.playing = i.playerState === 1;
+      if (typeof i.playbackRate === 'number') info.rate = i.playbackRate;
+    };
+    addEventListener('message', hear);
+    f.addEventListener('load', () => { tell({ event: 'listening' }); setTimeout(() => tell({ event: 'command', func: 'addEventListener', args: ['onError'] }), 500); });
+    const time = () => (info.time === null ? null : info.time + (info.playing ? (performance.now() - info.at) / 1000 * info.rate : 0));
+    const source = { kind: 'youtube', frame: f, video: null, time, seek: t => tell({ event: 'command', func: 'seekTo', args: [t, true] }), playing: () => info.playing, rate: () => info.rate, close: () => { removeEventListener('message', hear); source.track?.stop(); } };
+    begin(source);
+    if (!navigator.mediaDevices?.getDisplayMedia) say('This browser can’t share a tab with the page, so there is no eval bar here. Chrome or Edge on a computer can.', true);
+    else $('#watch-ask').classList.remove('hidden');
+  }
+
+  /** Ask for a tab or window, and play it into a video element the page can read. */
+  async function capture(own) {
+    const mark = `watch-${Math.random().toString(36).slice(2)}`;
+    navigator.mediaDevices.setCaptureHandleConfig?.({ handle: mark, permittedOrigins: [location.origin] });
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'browser', frameRate: { ideal: 10 } }, audio: false, ...(own ? { preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'exclude' } : {}) });
+    const track = stream.getVideoTracks()[0], v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.srcObject = stream;
+    const self = track.getCaptureHandle?.()?.handle === mark;
+    return { track, video: v, self };
+  }
+  const refused = e => (e.name === 'NotAllowedError' ? 'Nothing was shared, so there is no eval bar. Press the button to try again.' : `Sharing didn’t work: ${e.message}`);
+
+  /** The eval bar for a YouTube player: this tab is shared, cut down to the player where the browser can. */
+  async function startYoutube() {
+    const mine = run, s = src;
+    if (s?.kind !== 'youtube') return;
+    try {
+      const got = await capture(true);
+      if (mine !== run) { got.track.stop(); return; }
+      if (got.self) {
+        s.crop = () => {
+          const r = s.frame.getBoundingClientRect(), k = got.video.videoWidth / innerWidth;
+          return { x: r.left * k, y: r.top * k, w: r.width * k, h: r.height * k };
+        };
+        if (window.CropTarget && got.track.cropTo) {
+          try { await got.track.cropTo(await CropTarget.fromElement($('#watch-video'))); s.crop = null; s.cropped = true; } catch { /* by its place on the page then */ }
+        }
+      } else s.loose = true;
+      await got.video.play();
+      if (mine !== run) { got.track.stop(); return; }
+      s.video = got.video; s.track = got.track; box = null;
+      got.track.addEventListener('ended', () => { if (mine !== run) return; s.video = null; $('#watch-ask').classList.remove('hidden'); note('Sharing stopped.'); });
+      $('#watch-ask').classList.add('hidden');
+      say(''); draw();
+    } catch (e) { if (mine === run) say(refused(e), true); }
+  }
+  async function openWindow() {
+    if (!navigator.mediaDevices?.getDisplayMedia) { say('This browser can’t share a tab or window with the page. Chrome, Edge and Firefox on a computer can.', true); return; }
+    if (!fmt().champions) { ready(); return; }
+    let got;
+    try { got = await capture(false); } catch (e) { say(refused(e), true); return; }
+    if (got.self) { got.track.stop(); say('That was this tab. Choose the tab or window the video is in.', true); return; }
+    if (!ready()) { got.track.stop(); return; }
+    const v = got.video, t0 = performance.now(), mine = run;
+    $('#watch-video').append(v);
+    got.track.addEventListener('ended', () => { if (mine === run) note('Sharing stopped.'); });
+    begin({ kind: 'share', video: v, loose: true, time: () => (performance.now() - t0) / 1000, seek: null, playing: () => true, rate: () => 1, close: () => got.track.stop() });
+    v.play().catch(() => {});
+    say('Keep this page in sight beside the video: browsers slow down pages that are hidden.');
+  }
+
+  /** The video's picture now, as a canvas that stays as it is. */
+  const spare = [];
+  function grab() {
+    const v = src.video, k = Math.min(1, 2560 / v.videoWidth), c = spare.pop() || document.createElement('canvas');
+    const w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    c.getContext('2d', { willReadFrequently: true }).drawImage(v, 0, 0, w, h);
+    return c;
+  }
+  const give = c => { if (spare.length < 2) spare.push(c); };
+
+  // ---- looking ----
+
+  const wholeOf = c => ({ x: 0, y: 0, w: c.width, h: c.height });
+  /** The battle screen in this frame, wherever it was last, or filling the picture, or (now and then) anywhere. */
+  function search(c) {
+    const crop = src.crop?.(), whole = crop || wholeOf(c);
+    // A player that is partly scrolled away would put everything in the wrong place.
+    if ((src.cropped || crop) && (Math.abs(whole.w / whole.h - 16 / 9) > 0.04 || whole.x < -2 || whole.y < -2 || whole.x + whole.w > c.width + 2 || whole.y + whole.h > c.height + 2)) { status('Scroll so the whole video shows'); return null; }
+    const seen = (box && BattleImage.look(c, box)) || BattleImage.look(c, whole);
+    if (seen) { box = seen.box; return seen; }
+    if (crop || performance.now() - lastFind < 4000) return null;
+    lastFind = performance.now();
+    const found = BattleImage.find(c);
+    if (!found) return null;
+    box = found;
+    return BattleImage.look(c, found);
+  }
+  const alike = (a, b) => !!a && !!b && a.view === b.view && a.slots.every((s, i) => !s === !b.slots[i] && (!s || (s.status === b.slots[i].status && Math.abs((s.bar ?? 0) - (b.slots[i].bar ?? 0)) < 0.02)));
+
+  async function tick() {
+    if (!src?.video || busy || src.video.readyState < 2 || !src.video.videoWidth || document.hidden && src.kind !== 'share') return;
+    const now = performance.now(), t = src.time(), playing = src.playing();
+    if (t !== null) {
+      if (lastT !== null && src.seek && Math.abs(t - lastT - (playing ? (now - lastAt) / 1000 * src.rate() : 0)) > 2.5) jumped(t);
+      else if (!playing && t === lastT && still > 3 && !pending) return; // paused, and all read
+      lastT = t; lastAt = now;
+    }
+    const c = grab(), mine = run;
+    busy = true;
+    try {
+      const seen = search(c);
+      if (!seen) { still = 0; lastSeen = null; pending = null; await sheet(c); return; }
+      still = alike(seen, lastSeen) ? still + 1 : 0;
+      if (!still) { reads = 0; pending = null; }
+      lastSeen = seen;
+      const gap = pending || misses ? AGREE : reads < 6 ? 1500 : 5000;
+      if (still < 1 || (reads && now - lastRead < gap)) return;
+      lastRead = now; reads++;
+      if (!current) status('Reading the battle');
+      const reading = await BattleImage.read(c, seen, script);
+      if (mine !== run) return;
+      const a = await ask(reading);
+      if (mine === run) await take(a, reading, t ?? (now - 0) / 1000, c, seen);
+    } catch (e) {
+      if (mine === run) note(e.message);
+    } finally {
+      give(c);
+      if (mine === run) busy = false;
+    }
+  }
+  const ask = (reading, as = script) => api('/api/watch', { format: S.format, script: as, teams: texts(), met, state, named, ...(teams ? { was: teams } : {}), ...(reading ? { reading } : {}) });
+
+  // ---- what a reading changes ----
+
+  /** Two readings of one screen say the same when these agree: who is out, their HP and status, and who has fainted. */
+  const keyOf = st => JSON.stringify([st.sides.map(s => s.mons.map(m => (m.slot === null ? (m.fainted ? 'x' : '-') : [m.slot, m.hp, m.status]))), st.timers.map(x => [x.key, x.side, x.what, x.left].join()).sort()]);
+
+  async function take(a, reading, t, c, seen) {
+    if (a.unknown.length) { await strangers(a, reading, t, c, seen); return; }
+    misses = 0;
+    $('#watch-who').classList.add('hidden');
+    if (a.change === 'none' || !a.state) return;
+    const key = keyOf(a.state);
+    if (a.change === 'same' || (a.change === 'conditions' && current)) {
+      pending = null;
+      state = a.state; met = a.met; teams = a.teams;
+      if (!current) { commit(a, key, t); return; }
+      if (a.change === 'conditions') { Object.assign(current, pick(a), { key, score: null, depth: 0 }); judge(current); }
+      return;
+    }
+    // Anything bigger has to be seen twice, a moment apart, so a screen caught mid-change doesn't count.
+    if (pending?.key !== key || pending.change !== a.change) { pending = { key, change: a.change }; return; }
+    pending = null;
+    state = a.state; met = a.met; teams = a.teams;
+    if (a.change === 'replacing') { status('Sending in a replacement'); return; }
+    if (a.change === 'game' && !entries.some(e => e.key === key && Math.abs(e.t - t) < 30)) game = Math.max(0, ...entries.map(e => e.game)) + 1;
+    commit(a, key, t);
+  }
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed });
+
+  function commit(a, key, t) {
+    const turn = a.state.turn;
+    // Seen before (the video was wound back): that turn again, with what was worked out for it.
+    let e = entries.find(x => x.key === key && (x.game === game || Math.abs(x.t - t) < 30));
+    if (e) game = e.game;
+    else {
+      entries = entries.filter(x => x.game !== game || x.turn !== turn);
+      e = { game, turn, t, key, ...pick(a), score: null, plays: null, depth: 0 };
+      entries.push(e);
+      entries.sort((x, y) => x.game - y.game || x.turn - y.turn);
+    }
+    show(e);
+  }
+  function show(e) {
+    current = e;
+    draw();
+    judge(e);
+  }
+
+  /** The video was moved: back to what was known at that point. */
+  function jumped(t) {
+    pending = null; reads = 0; still = 0; lastSeen = null; misses = 0; lastSheet = null;
+    const e = entries.filter(x => x.t <= t + 1).sort((x, y) => y.t - x.t)[0];
+    if (e) { state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; if (e !== current) show(e); }
+    else { state = null; current = null; game = 0; judging++; draw(); }
+  }
+
+  /** Names that fit nobody on the teams: another language, another match, or a nickname. */
+  async function strangers(a, reading, t, c, seen) {
+    pending = null; misses++;
+    if (misses < 2) return;
+    const slots = reading.slots.filter(Boolean).length, lost = a.unknown.filter(u => !u.species).length;
+    if (lost === slots && slots >= 3 && performance.now() - triedScripts > 60000) {
+      triedScripts = performance.now();
+      const mine = run;
+      status('Finding the language');
+      for (const s of TeamImage.SCRIPTS) {
+        if (s === script) continue;
+        const r = await BattleImage.read(c, seen, s), b = mine === run && await ask(r, s);
+        if (mine !== run) return;
+        if (r.slots.filter(Boolean).length - b.unknown.filter(u => !u.species).length < 2) continue;
+        script = s; misses = 0;
+        localStorage.setItem('vgc.watchScript', s);
+        await take(b, r, t, c, seen);
+        return;
+      }
+      status('Waiting for a battle');
+      return;
+    }
+    if (misses < 3) return;
+    const other = a.unknown.find(u => u.species);
+    if (other) {
+      const which = state?.swapped ? 1 - other.side : other.side;
+      if (auto.some((x, i) => x && x === at(i).value)) {
+        // The sheets were another match's.
+        for (const i of [0, 1]) if (auto[i]) fill(i, '', '');
+        const old = entries; startOver(); entries = old; game = Math.max(0, ...old.map(e => e.game));
+        return;
+      }
+      const who = $('#watch-who');
+      who.innerHTML = `<span><b>${esc(other.species)}</b> isn’t on the ${SIDES[other.side]} side’s team below.</span> <button type="button" class="small">Go by the video instead</button>`;
+      who.classList.remove('hidden');
+      $('button', who).onclick = () => { fill(which, '', ''); changed(); who.classList.add('hidden'); };
+      return;
+    }
+    const nick = a.unknown[0];
+    if (lost === slots || misses < 5 || nick.name.length < 2 || !$('#watch-who').classList.contains('hidden')) return;
+    const list = a.teams[nick.side], who = $('#watch-who');
+    who.innerHTML = `<label>Who is “${esc(nick.name)}” on the ${SIDES[nick.side]}? ${list.length ? `<select><option value="">Choose</option>${list.map(n => `<option>${esc(n)}</option>`).join('')}</select>` : '<input list="species-list" autocomplete="off" placeholder="Pokémon">'}</label>`;
+    who.classList.remove('hidden');
+    $('select,input', who).onchange = e => {
+      const species = list.length ? e.target.value : S.speciesNames?.get(toID(e.target.value));
+      if (!species) return;
+      named.push({ side: nick.side, name: nick.name, species });
+      who.classList.add('hidden'); misses = 0; reads = 0;
+    };
+  }
+
+  // ---- team sheets ----
+
+  function fill(side, paste, text) {
+    at(side).value = paste;
+    auto[side] = paste || null;
+    $(`#watch-${SIDES[side]}-read`).textContent = text;
+  }
+  /** A broadcast's team sheet on the screen between games. */
+  async function sheet(c) {
+    if (src.loose || performance.now() - sheetAt < 900) return;
+    sheetAt = performance.now();
+    const crop = src.crop?.();
+    let pic = c;
+    if (crop) { pic = document.createElement('canvas'); pic.width = Math.round(crop.w); pic.height = Math.round(crop.h); pic.getContext('2d', { willReadFrequently: true }).drawImage(c, -crop.x, -crop.y); }
+    const s = TeamImage.findSheet(pic), was = lastSheet;
+    lastSheet = s;
+    if (!s || !was || s.side !== was.side || Math.abs(s.x - was.x) > 2) return;
+    const typed = at(s.side).value.trim() && at(s.side).value !== auto[s.side];
+    if (typed || (sheetDone === `${s.side}` && auto[s.side])) return;
+    const mine = run;
+    status('Reading a team sheet');
+    const text = await TeamImage.readSheet(pic, s);
+    if (mine !== run) return;
+    // Another style of sheet, or one caught while it slid in, reads as nonsense.
+    if (text.some(p => !p.name || p.moves.filter(Boolean).length < 3)) return;
+    const r = await api('/api/read-team', { format: S.format, script: 'eng', moves: text }).catch(() => null);
+    if (mine !== run || !r || r.mons.length < 6) return;
+    const same = auto[s.side] && names(auto[s.side]) === names(r.paste);
+    sheetDone = `${s.side}`;
+    if (same) return;
+    // A different team than before on this side: the next match.
+    if (auto[s.side]) { fill(1 - s.side, '', ''); nextMatch(); }
+    const unsure = r.mons.flatMap(m => m.unsure.map(u => `${m.species}’s ${u.field}`));
+    fill(s.side, r.paste.trim(), `Read from the video. Natures and stat points are the usual ones${unsure.length ? `. Hard to read: ${unsure.join(', ')}` : ''}.`);
+    changed();
+  }
+  const names = paste => paste.split(/\n\s*\n/).map(p => p.trim().split('\n')[0].replace(/\s*@.*/, '')).sort().join();
+  function nextMatch() { state = null; met = [[], []]; teams = null; named = []; pending = null; }
+
+  /** A team box was changed: the position stays, judged with the new sets. */
+  async function changed() {
+    const mine = run;
+    for (const i of [0, 1]) if (texts()[i].trim()) met[i] = [];
+    if (!state) return;
+    try {
+      const a = await ask();
+      if (mine !== run || !a.state) return;
+      state = a.state; met = a.met; teams = a.teams;
+      if (current && a.boards) { Object.assign(current, pick(a), { score: null, depth: 0, key: keyOf(a.state) }); show(current); }
+    } catch (e) { note(e.message); }
+  }
+
+  // ---- the engine ----
+
+  /** Judge a position from both sides, a quick look first and then deeper while it stands. */
+  async function judge(e) {
+    const mine = ++judging, on = () => mine === judging && current === e;
+    if (!e.boards) {
+      const left = (e.shown || []).map(s => s.some(m => !m.fainted));
+      if (left[0] !== left[1]) { e.score = left[0] ? 100 : 0; e.depth = DEPTHS.length; }
+      draw(); return;
+    }
+    try {
+      if (!S.rustAvailable) { await judgeBuiltIn(e, on); return; }
+      const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
+      while (e.depth < DEPTHS.length && on()) {
+        const ms = DEPTHS[e.depth];
+        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 5 }, SLOTS[i])));
+        if (!on()) return;
+        const bad = r.find(x => x.error);
+        if (bad) throw new Error(bad.error);
+        e.score = 50 * (r[0].value + 1 - r[1].value);
+        e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
+        e.depth++;
+        draw();
+      }
+    } catch (err) { if (on() && err.message !== 'Cancelled') note(`The engine couldn’t judge this turn: ${err.message}`); }
+  }
+  async function judgeBuiltIn(e, on) {
+    const { id } = await api('/api/jobs/move', { board: e.boards[0], quality: 'fast' });
+    for (;;) {
+      await new Promise(r => setTimeout(r, 400));
+      const job = await api(`/api/jobs/${id}`);
+      if (job.status === 'error') throw new Error(job.error);
+      if (job.status !== 'done') continue;
+      const top = job.result.best[0];
+      e.score = top.winChance ?? top.score; e.plays = [top.labels, job.result.opponent?.[0]?.labels || null]; e.depth = DEPTHS.length;
+      if (on()) draw();
+      return;
+    }
+  }
+
+  // ---- showing it ----
+
+  function status(text) { const m = $('.watch-m'); if (m.textContent !== text) m.textContent = text; }
+  const pct = v => Math.max(1, Math.min(99, Math.round(v)));
+
+  function draw() {
+    const e = current, bar = $('#watch-bar'), has = e?.score != null, over = e && !e.boards;
+    if (has || !e) {
+      const v = has ? (over ? e.score : pct(e.score)) : 50;
+      $('.watch-fill').style.width = `${v}%`;
+      $('.watch-l').textContent = has ? `${v}%` : ''; $('.watch-r').textContent = has ? `${100 - v}%` : '';
+      bar.setAttribute('aria-valuenow', v);
+      bar.setAttribute('aria-valuetext', has ? `Left ${v}%, right ${100 - v}%` : 'No battle yet');
+    }
+    bar.classList.toggle('waiting', !has);
+    const turn = e && (over ? 'Game over' : `Turn ${e.turn}`);
+    status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has ? turn : `${turn}, thinking`);
+    $('#watch-board').disabled = !e?.boards;
+    sides(e); graph();
+    if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. It can’t see most stat changes or used-up items.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
+  }
+
+  function sides(e) {
+    const out = $('#watch-sides');
+    if (!e?.shown) { out.replaceChildren(); return; }
+    out.innerHTML = e.shown.map((team, side) => {
+      const mons = team.map(m => {
+        const what = m.fainted ? 'fainted' : `${m.hp}%${m.status ? ` ${m.status}` : ''}`;
+        return `<span class="watch-mon${m.slot !== null ? ' out' : ''}${m.fainted ? ' down' : ''}${m.seen ? '' : ' unseen'}" title="${esc(`${m.species}: ${m.seen ? what : 'not seen yet'}`)}">${showdownSprite(m.species)}<i><i style="width:${m.fainted ? 0 : m.hp}%"></i></i></span>`;
+      }).join('');
+      const play = e.plays?.[side];
+      return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>
+        <p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">${e.boards ? 'Thinking…' : 'None'}</span>`}</p></div>`;
+    }).join('');
+  }
+
+  let drawn = '';
+  function graph() {
+    const list = entries.filter(e => e.game === (current?.game ?? game)), games = [...new Set(entries.map(e => e.game))];
+    const what = JSON.stringify([current && list.indexOf(current), games, list.map(e => [e.turn, e.score && Math.round(e.score)])]);
+    if (what === drawn) return;
+    drawn = what;
+    const box = $('#watch-graph');
+    const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
+    box.innerHTML = (games.length > 1 ? `<div class="row small watch-games">${games.map((g, i) => `<button type="button" class="small${g === (current?.game ?? game) ? ' on' : ''}" data-game="${g}">Game ${i + 1}</button>`).join('')}</div>` : '') + evalGraph(r);
+    const go = e => { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; };
+    if (src?.seek || src?.kind === 'share') wireEvalGraph(box, r, k => go(list[k - 1]));
+    for (const b of $$('[data-game]', box)) b.onclick = () => go(entries.find(e => e.game === Number(b.dataset.game)));
+  }
+
+  /** This turn on the Battle Assistant's board, the left side as "you". */
+  function toBoard() {
+    const e = current;
+    if (!e?.boards) return;
+    const [mine] = e.boards;
+    const side = s => ({ tailwind: s.tailwind || 0, reflect: s.reflect || 0, lightScreen: s.lightScreen || 0, auroraVeil: s.auroraVeil || 0, mons: s.mons.map((m, i) => newMon(m.species, i, { hp: m.hp, status: m.status, boosts: { ...m.boosts }, fainted: m.fainted, slot: m.slot, brought: m.brought, mega: m.mega, notFirstTurn: m.notFirstTurn })) });
+    if (src?.kind === 'file') src.video.pause();
+    showPosition({ format: mine.formatId, sheets: 'open', my: e.pastes[0], opp: e.pastes[1], board: { turn: mine.turn, leadTurn: mine.leadTurn, field: { ...mine.field }, mine: side(mine.mine), opp: side(mine.opp) } }, `Turn ${e.turn} of the match you’re watching, with the left side as you.`);
+  }
+
+  function init() {
+    $('#watch-open').addEventListener('submit', e => { e.preventDefault(); openLink($('#watch-link').value); });
+    const file = $('#watch-file');
+    file.addEventListener('change', () => { if (file.files[0]) openFile(file.files[0]); file.value = ''; });
+    $('#watch-window').addEventListener('click', openWindow);
+    $('#watch-start').addEventListener('click', startYoutube);
+    $('#watch-board').addEventListener('click', toBoard);
+    $('#watch-reset').addEventListener('click', () => { sheetDone = ''; startOver(); });
+    $('#format').addEventListener('change', () => { if (src) { startOver(); if (!fmt().champions) say('Watching works for Pokémon Champions. Choose one of its regulations at the top.', true); else say(''); } });
+    const typed = debounce(changed, 600);
+    SIDES.forEach((which, side) => {
+      at(side).addEventListener('input', () => { auto[side] = null; $(`#watch-${which}-read`).textContent = ''; typed(); });
+      Picture.addBox(which, { areas: at(side), paste: () => at(side).value, noteAt: () => $(`#watch-${which}-read`), titles: `${which === 'left' ? 'Left' : 'Right'} side’s team from a picture`, use: paste => { fill(side, paste, ''); auto[side] = null; changed(); } });
+    });
+  }
+  return { init };
+})();

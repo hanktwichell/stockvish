@@ -105,9 +105,9 @@ const TeamImage = (() => {
     return screens;
   }
 
-  function pixels(source, panel, [x0, x1, y0, y1], height) {
+  function pixels(source, panel, [x0, x1, y0, y1], height, wide = 1) {
     const sx = panel.x + x0 * panel.w, sy = panel.y + y0 * panel.h, sw = (x1 - x0) * panel.w, sh = (y1 - y0) * panel.h;
-    const c = canvasOf(sw * height / sh, height), g = c.getContext('2d', { willReadFrequently: true });
+    const c = canvasOf(sw * height / sh * wide, height), g = c.getContext('2d', { willReadFrequently: true });
     g.imageSmoothingQuality = 'high';
     g.drawImage(source, sx, sy, sw, sh, 0, 0, c.width, c.height);
     return { c, g, img: g.getImageData(0, 0, c.width, c.height) };
@@ -123,10 +123,11 @@ const TeamImage = (() => {
     return white / all > 0.15 ? 'stats' : 'moves';
   }
 
-  /** One line of white text as clean black on white, at a size the reader likes. */
-  function line(source, panel, place) {
-    const H = 56, PAD = 12;
-    const { c, g, img } = pixels(source, panel, place, H), d = img.data;
+  /** One line of white text (or `dark` text on white) as clean black on white, at a size the reader likes. `wide`: stretched, for narrow letters; heavy ones read better at a smaller `height`. */
+  function line(source, panel, place, { dark, wide = 1, height: H = 56 } = {}) {
+    const PAD = 12;
+    const { c, g, img } = pixels(source, panel, place, H, wide), d = img.data;
+    if (dark) for (let i = 0; i < d.length; i++) if (i % 4 < 3) d[i] = 255 - d[i];
     const light = new Uint8Array(d.length / 4), count = new Uint32Array(256);
     // White is the only thing on the panel that is bright in all three colours.
     for (let i = 0; i < light.length; i++) { const v = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); light[i] = v; count[v]++; }
@@ -210,7 +211,9 @@ const TeamImage = (() => {
   }
 
   /** Lets go of the readers' memory (they load again in about a second). */
+  let held = false;
   function close() {
+    if (held) return;
     readers.clear();
     for (const w of open.splice(0)) w.terminate();
   }
@@ -236,8 +239,79 @@ const TeamImage = (() => {
     return screen.panels.map((p, i) => ({ name: names[i], stats: Object.fromEntries(STATS.map((s, k) => [s.id, { value: t[i * 12 + k * 2], points: t[i * 12 + k * 2 + 1], ...arrow(source, p, s.label) }])) }));
   }
 
-  /** Lines of text in a tab, for showing progress. */
-  const LINES = { moves: 42, stats: 72 };
+  // ---- the team sheet official broadcasts show between games ----
+  const FRAME = { w: 1280, h: 720 };
+  /**
+   * The broadcast's open team sheet in a video frame, or null. Six panels in two columns fill the left or the right
+   * half; they're known by the white boxes for the nature and the red rows of the moves. `side`: whose it is, 0 for the
+   * left player: a player's sheet is shown on the other half from the player, who sits on their own side of the table.
+   */
+  function findSheet(source) {
+    const c = canvasOf(FRAME.w, FRAME.h), g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(source, 0, 0, FRAME.w, FRAME.h);
+    const { data } = g.getImageData(0, 0, FRAME.w, FRAME.h);
+    const at = (x, y) => (y * FRAME.w + x) * 4;
+    const white = (x, y) => { const p = at(x, y); return Math.min(data[p], data[p + 1], data[p + 2]) > 215; };
+    const red = (x, y) => { const p = at(x, y); return data[p] > 160 && data[p + 1] < 70 && data[p + 2] < 105; };
+    const fits = [];
+    for (let x = 0; x < 690; x += 2) {
+      let n = 0;
+      for (const col of [0, 305]) for (const row of [0, 201, 402]) {
+        n += white(x + 111 + col, 146 + row) + white(x + 164 + col, 146 + row);
+        for (const m of [0, 31, 62, 92]) n += red(x + 144 + col, 184 + row + m);
+      }
+      if (n >= 33) fits.push(x);
+    }
+    if (!fits.length) return null;
+    // Exactly where: by the left ends of the white boxes.
+    const rough = fits[fits.length >> 1], edges = [];
+    for (const col of [0, 305]) for (const row of [0, 201, 402]) for (let i = rough + 84; i < rough + 128; i++) {
+      if (white(i + col, 146 + row) && white(i + col + 3, 146 + row) && white(i + col, 157 + row)) { edges.push(i - 101); break; }
+    }
+    if (edges.length < 4) return null;
+    const x = edges.sort((a, b) => a - b)[edges.length >> 1];
+    // An item's name starts right after its picture, which is in a white box.
+    const items = [];
+    for (const row of [0, 201, 402]) for (const col of [0, 305]) {
+      let end = 0;
+      for (let i = x + col + 196; i < x + col + 246; i++) {
+        let n = 0;
+        for (let y = 262; y < 278; y++) { const p = at(i, y + row); if (Math.min(data[p], data[p + 1], data[p + 2]) > 170) n++; }
+        if (n >= 12) end = i;
+      }
+      items.push(end ? end + 3 - x - col : 214);
+    }
+    return { x, side: x > 320 ? 0 : 1, items };
+  }
+  const ITEM = { wide: 1.4, height: 40 };
+  const SHEET_LINES = 48 + 30;
+  /** The text of a broadcast's team sheet, as readMoves gives it, with each nature. English only. */
+  async function readSheet(source, sheet, onLine) {
+    const read = await reader('eng'), crops = [], all = { x: 0, y: 0, w: source.width, h: source.height };
+    const cut = (x0, x1, y0, y1, how) => crops.push(line(source, all, [(sheet.x + x0) / FRAME.w, (sheet.x + x1) / FRAME.w, y0 / FRAME.h, y1 / FRAME.h], how));
+    for (const row of [0, 201, 402]) for (const col of [0, 305]) {
+      const i = crops.length / 8;
+      cut(col + 20, col + 215, row + 106, row + 131, { wide: 1.5, height: 27 });
+      cut(col + 4, col + 98, row + 140, row + 165);
+      cut(col + sheet.items[i], col + 277, row + 258, row + 281, ITEM);
+      for (const m of [0, 30.7, 61.4, 92]) cut(col + 41, col + 166, row + 171 + m, row + 195 + m);
+      cut(col + 104, col + 166, row + 140, row + 165, { dark: true });
+    }
+    // The short bold words read better at one size or the other, so both are kept.
+    for (const row of [0, 201, 402]) for (const col of [0, 305]) {
+      cut(col + 4, col + 98, row + 140, row + 165, { wide: 1.3 });
+      for (const m of [0, 30.7, 61.4, 92]) cut(col + 41, col + 166, row + 171 + m, row + 195 + m, { wide: 1.3 });
+    }
+    const t = await read(crops, onLine);
+    const both = (a, b) => (a === b ? a : [a, b].filter(Boolean).join('\n'));
+    return [0, 1, 2, 3, 4, 5].map(i => ({ name: t[i * 8], ability: both(t[i * 8 + 1], t[48 + i * 5]), item: t[i * 8 + 2], moves: [0, 1, 2, 3].map(k => both(t[i * 8 + 3 + k], t[49 + i * 5 + k])), nature: t[i * 8 + 7] }));
+  }
 
-  return { findScreens, readMoves, readNames, readStats, close, SCRIPTS, LINES };
+  /** Lines of text in a tab, for showing progress. */
+  const LINES = { moves: 42, stats: 72, sheet: SHEET_LINES };
+
+  /** Keeps the readers loaded while a video is being read, whoever else is done with them. */
+  function hold(on) { held = on; if (!on) close(); }
+
+  return { hold, findScreens, readMoves, readNames, readStats, findSheet, readSheet, close, line, reader, SCRIPTS, LINES };
 })();

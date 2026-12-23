@@ -184,6 +184,13 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       mons: r.mons.map(m => ({ species: m.set.species, unsure: m.unsure, exactPoints: m.exactPoints })),
     });
   }
+  if (method === 'POST' && p === '/api/watch') {
+    // A match on video: what the page read off a frame (web/battle-image.js), as the next board.
+    const { watch } = await import('./engine/watch.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Videos are read from Pokémon Champions battles. Choose one of its regulations at the top first.');
+    return send(200, watch(f, body));
+  }
   if (method === 'POST' && p === '/api/likely-sets') {
     // Closed team sheets: most likely sets for a list of species (with any revealed info).
         const f = await factoryFor(body.format);
