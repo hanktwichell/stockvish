@@ -438,8 +438,9 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
                         .chunks(k.div_ceil(threads))
                         .enumerate()
                         .map(|(ti, w)| {
-                            let (look, op) = (&look, openings.clone());
+                            let (look, op, who) = (&look, openings.clone(), super::human::who());
                             s.spawn(move || {
+                                super::human::put_who(who);
                                 super::human::OPENINGS.with(|o| *o.borrow_mut() = op);
                                 look(ti, w)
                             })
@@ -729,7 +730,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![play(col)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let play = &play; s.spawn(move || play(col + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (play, who) = (&play, super::human::who()); s.spawn(move || { super::human::put_who(who); play(col + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };
@@ -773,7 +774,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![look(k)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let look = &look; s.spawn(move || look(k + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (look, who) = (&look, super::human::who()); s.spawn(move || { super::human::put_who(who); look(k + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };

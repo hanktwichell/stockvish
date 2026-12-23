@@ -24,7 +24,7 @@
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`), `who=1` (the human model told who the opponent was, `$VGC_WHO`: lines "BATTLE NAME"), `us=NAME` (and who we are). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -69,6 +69,9 @@ struct Setting {
     st: Option<vgc::search::style::Style>,
     /// the opponent's earlier openings, where the record carries them (`op=1`)
     op: bool,
+    /// the human model told who the opponent was (`$VGC_WHO`; `who=1`), and who we are (`us=NAME`)
+    who: bool,
+    us: Option<&'static str>,
     /// search what the player knew instead of the truth: the record's `closed` state of this name (`cl=NAME`)
     cl: Option<String>,
     /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
@@ -76,7 +79,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, us: None, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -96,6 +99,10 @@ fn parse(s: &str) -> Setting {
             x.op = true;
         } else if let Some(v) = p.strip_prefix("cl=") {
             x.cl = Some(v.to_string());
+        } else if let Some(v) = p.strip_prefix("who=") {
+            x.who = v == "1";
+        } else if let Some(v) = p.strip_prefix("us=") {
+            x.us = Some(Box::leak(v.to_string().into_boxed_str()));
         } else if let Some(v) = p.strip_prefix("nd=") {
             x.nd = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("st=") {
@@ -189,6 +196,12 @@ fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice
     won / k as f32
 }
 
+/// `$VGC_WHO` (lines "BATTLE NAME"): who the opponent was in each battle, for a human model that knows players by name.
+fn who_file() -> std::collections::HashMap<String, String> {
+    let Ok(f) = std::env::var("VGC_WHO") else { return Default::default() };
+    std::fs::read_to_string(f).expect("$VGC_WHO").lines().filter_map(|l| l.split_once(' ').map(|(a, b)| (a.to_string(), b.trim().to_string()))).collect()
+}
+
 /// `--replies 1 --save FILE`: what the search saw of each of their actions after its first pass (`search::reply`), and
 /// which one they took: training data for `tools/train/fit_reply.py`. Per decision, FILE gets the row count, the
 /// taken row (u32 each) and the rows (f32); FILE.g a line "BATTLE SIDE TURN" for each.
@@ -209,6 +222,8 @@ fn write_replies(pos: &[(Battle, usize, Choice, Option<(usize, vgc::search::huma
                 vgc::search::eval::MODEL.with(|c| c.set(st.w));
                 vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
                 vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
+                vgc::search::human::set_who(1 - *s, closed["who"].as_str().filter(|_| st.who));
+                vgc::search::human::set_who(*s, st.us);
                 TAP.with(|t| *t.borrow_mut() = Some(vec![]));
                 let p = SearchParams { time_ms: 1, threads: 1, seed: i as u64, human: 0.9, deep: 0.0, ..Default::default() };
                 let r = match &st.cl {
@@ -284,6 +299,7 @@ fn main() {
     let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>, serde_json::Value, Option<Choice>)> = vec![];
     let mut names: Vec<String> = vec![];
     let need_real = settings.iter().any(|x| x.fixed == Some(true));
+    let who = who_file();
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
@@ -319,7 +335,10 @@ fn main() {
             if need_real && real.is_none() {
                 continue;
             }
-            let closed = v.get("closed").cloned().unwrap_or(serde_json::Value::Null);
+            let mut closed = v.get("closed").cloned().unwrap_or(serde_json::Value::Null);
+            if let Some(n) = who.get(&g) {
+                closed["who"] = n.clone().into();
+            }
             if !closed.is_null() && closed["side"].as_u64() != Some(s as u64) {
                 continue;
             }
@@ -392,6 +411,8 @@ fn main() {
                                     }
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = op.clone().filter(|_| st.op));
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
+                                    vgc::search::human::set_who(1 - *s, closed["who"].as_str().filter(|_| st.who));
+                                    vgc::search::human::set_who(*s, st.us);
                                     let r = if st.fixed == Some(true) { None } else { Some(match &st.cl {
                                         // guesses at what was hidden, as the ladder's player searches
                                         Some(name) => {
@@ -401,6 +422,7 @@ fn main() {
                                         None => search(b, *s, &p),
                                     }) };
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = None);
+                                    vgc::search::human::put_who([None, None]);
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = None);
                                     STALL_SHRINK.with(|c| c.set(None));
                                     STALL_BONUS.with(|c| c.set(None));

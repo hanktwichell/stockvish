@@ -22,6 +22,9 @@
 //   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
 //              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
 //              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
+//   who=FILE   who the opponent is, for a human model that knows some players by name (`oppWho` in the state,
+//              src/search/human.rs `set_who`): FILE is JSON, from a player's Showdown id to the name in the model (a
+//              hash, so that FILE stays on the machine that plays); a player not in it is "ladder". Read anew each game
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -293,6 +296,15 @@ function oppIdentity(ctx) {
   return name && preview.length ? {name, self, preview} : null;
 }
 
+/** The opponent's name in the human model, from the file `who=` names; "ladder" for a player it doesn't have. */
+function whoIs(file, opp) {
+  const {toID} = require('./lib/sd');
+  let names = {};
+  try { names = JSON.parse(require('fs').readFileSync(file, 'utf8')); } catch { /* no file: everyone is "ladder" */ }
+  const id = opp ? toID(opp.name) : '';
+  return id && Object.hasOwn(names, id) && typeof names[id] === 'string' ? names[id] : 'ladder';
+}
+
 /** What each of the opponent's active Pokémon did in turn `turn`, from this side's protocol log: per slot (a, b)
  * `move:<id>`, `switch:<species id>` (a switch before any move), or `-`. For the engine's `oppdid`. */
 function oppDid(lines, oppSide, turn) {
@@ -385,6 +397,7 @@ function enginePlayer(o = {}) {
       if (h) state.oppHabits = h;
     }
     if (o.backs && m.memEntry && !request.teamPreview) addBacks(m, state, ctx);
+    if (m.who) state.oppWho = m.who;
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -428,6 +441,7 @@ function enginePlayer(o = {}) {
       // OTS needs the opponent's sheet; without one (a server game where it was not shared) play CTS
       m.mode = o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
       m.sb = new StateBuilder(ctx, m.mode);
+      if (o.who) m.who = whoIs(o.who, oppIdentity(ctx));
       if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
@@ -591,6 +605,7 @@ function single(spec) {
     else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (p.startsWith('who=')) o.who = p.slice(4);
     else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
@@ -623,4 +638,4 @@ function single(spec) {
   return enginePlayer(o);
 }
 
-module.exports = {oppDid, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};
+module.exports = {oppDid, whoIs, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

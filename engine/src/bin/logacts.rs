@@ -18,6 +18,8 @@
 //! With LOGACTS_CALIB=MOVE,MOVE,... (move ids, e.g. followme,ragepowder,trickroom), in --score mode also each of
 //! those moves' calibration where it was legal: the probability the model gave it against how often it was chosen,
 //! in all and by the Pokémon's species.
+//! With VGC_WHO=FILE (lines "BATTLE_ID NAME"), the choices are those of a player of that name, for a model that knows
+//! some players by name (`human::set_who`).
 //! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
 //! opponents' in our own games.
 //! With LOGACTS_DUMP=FILE, in --score mode also each choice as a JSON line: battle, turn, side, slot, species, the
@@ -41,6 +43,12 @@ fn fnv(s: &str) -> u64 {
     h
 }
 
+/// `$VGC_WHO` (lines "BATTLE NAME"): who the opponent was in each battle, for a human model that knows players by name.
+fn who_file() -> std::collections::HashMap<String, String> {
+    let Ok(f) = std::env::var("VGC_WHO") else { return Default::default() };
+    std::fs::read_to_string(f).expect("$VGC_WHO").lines().filter_map(|l| l.split_once(' ').map(|(a, b)| (a.to_string(), b.trim().to_string()))).collect()
+}
+
 fn main() {
     let mut a: Vec<String> = std::env::args().collect();
     let pairs = a.iter().any(|x| x == "--pairs");
@@ -57,6 +65,7 @@ fn main() {
         let mut it = x.split(':').map(|y| y.parse::<i64>().unwrap());
         (it.next().unwrap(), it.next().unwrap_or(i64::MAX))
     });
+    let who = who_file();
     let sides_only: Option<std::collections::HashSet<(String, usize)>> = std::env::var("LOGACTS_SIDES").ok().map(|f| {
         std::fs::read_to_string(f)
             .unwrap()
@@ -150,6 +159,8 @@ fn main() {
                     continue;
                 }
             }
+            vgc::search::human::put_who([None, None]);
+            vgc::search::human::set_who(s, who.get(g).map(|x| x.as_str()));
             let mut matched: Vec<(usize, Vec<SlotChoice>, usize)> = vec![];
             for k in 0..2usize {
                 let act = &v["acts"][s][k];

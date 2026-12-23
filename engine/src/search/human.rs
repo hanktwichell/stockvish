@@ -111,6 +111,89 @@ pub struct OptionEmb {
     pub w_s: Vec<f32>,
     pub lin0: f32,
     pub b0: Vec<f32>,
+    /// A second layer that compares the slot's options (since Dec 23): see `Pool`.
+    pub pool: Option<Pool>,
+    /// Who chooses: a shift of the hidden layer and of `u` for each player known by name (`set_who`), since Dec 23.
+    pub who: Vec<Who>,
+}
+
+/// What a player known by name does to the scores: their name (a hash; "people" and "ladder" for players at large), the
+/// hidden layer's shift, `u`'s shift over `std` and what an option of all-0 features gets from it.
+pub struct Who {
+    pub name: String,
+    pub h: Vec<f32>,
+    pub u_s: Vec<f32>,
+    pub lin0: f32,
+}
+
+/// The layer over `tanh(W z + b)` that sees all of a slot's options: q = relu(A h + a) of each, their maximum and mean;
+/// an option's score gains w . relu(B [h, max, mean] + b2).
+pub struct Pool {
+    pub p: usize,
+    /// hidden x p, (hidden + 2 p) x p, row-major by input
+    pub a: Vec<f32>,
+    pub a_b: Vec<f32>,
+    pub b: Vec<f32>,
+    pub b_b: Vec<f32>,
+    pub w: Vec<f32>,
+}
+
+impl Pool {
+    fn from_json(v: &serde_json::Value, h: usize) -> Option<Pool> {
+        let m = Pool { p: v.get("a")?.as_array()?.len(), a: fmat(v.get("A")?)?, a_b: fvec(v.get("a")?)?, b: fmat(v.get("B")?)?, b_b: fvec(v.get("bb")?)?, w: fvec(v.get("w2")?)? };
+        let p = m.p;
+        (m.a.len() == h * p && m.b.len() == (h + 2 * p) * p && m.b_b.len() == p && m.w.len() == p).then_some(m)
+    }
+
+    /// Adds each option's part to `out`; `hs`: the options' hidden layers, one after the other.
+    #[inline(always)]
+    fn add_to(&self, hs: &[f32], h: usize, out: &mut [f32]) {
+        let (p, n) = (self.p, out.len());
+        let (mut mx, mut mean) = (vec![0f32; p], vec![0f32; p]);
+        let mut q = vec![0f32; p];
+        for j in 0..n {
+            q.copy_from_slice(&self.a_b);
+            for (k, &x) in hs[j * h..(j + 1) * h].iter().enumerate() {
+                add(&mut q, &self.a[k * p..(k + 1) * p], x);
+            }
+            for k in 0..p {
+                let x = q[k].max(0.0);
+                mx[k] = mx[k].max(x);
+                mean[k] += x / n as f32;
+            }
+        }
+        let mut base = self.b_b.clone();
+        for k in 0..p {
+            add(&mut base, &self.b[(h + k) * p..(h + k + 1) * p], mx[k]);
+            add(&mut base, &self.b[(h + p + k) * p..(h + p + k + 1) * p], mean[k]);
+        }
+        for (j, o) in out.iter_mut().enumerate() {
+            q.copy_from_slice(&base);
+            for (k, &x) in hs[j * h..(j + 1) * h].iter().enumerate() {
+                add(&mut q, &self.b[k * p..(k + 1) * p], x);
+            }
+            *o += q.iter().zip(&self.w).map(|(a, w)| a.max(0.0) * w).sum::<f32>();
+        }
+    }
+}
+
+thread_local! {
+    /// Who plays each side, for `OptionEmb::who`: a name it may know, None for people at large.
+    static WHO: std::cell::RefCell<[Option<String>; 2]> = const { std::cell::RefCell::new([None, None]) };
+}
+
+/// Who plays each side on this thread, and the same for a thread that works for another (`put_who`).
+pub fn who() -> [Option<String>; 2] {
+    WHO.with(|w| w.borrow().clone())
+}
+
+pub fn put_who(who: [Option<String>; 2]) {
+    WHO.with(|w| *w.borrow_mut() = who);
+}
+
+/// Says who plays `side` on this thread, for a model that knows some players by name (None: nobody it knows).
+pub fn set_who(side: usize, name: Option<&str>) {
+    WHO.with(|w| w.borrow_mut()[side] = name.map(|x| x.to_string()));
 }
 
 /// tanh within 1e-4, in a form the compiler can vectorize (the library's is most of a score's time).
@@ -151,6 +234,8 @@ impl OptionEmb {
             w_s: vec![],
             lin0: 0.0,
             b0: vec![],
+            pool: None,
+            who: vec![],
             mean: widen(fvec(v.get("mean")?)?, N_V1 + 1, 1, 0.0),
             std: widen(fvec(v.get("std")?)?, N_V1 + 1, 1, 1.0),
             u: widen(fvec(v.get("u")?)?, N_V1 + 1, 1, 0.0),
@@ -180,7 +265,30 @@ impl OptionEmb {
         m.w_s = (0..d * h).map(|i| m.w[i] / m.std[i / h]).collect();
         m.lin0 = -(0..d).map(|i| m.u_s[i] * m.mean[i]).sum::<f32>();
         m.b0 = (0..h).map(|k| (m.b[k] as f64 - (0..d).map(|i| m.w_s[i * h + k] as f64 * m.mean[i] as f64).sum::<f64>()) as f32).collect();
+        m.pool = match v.get("A") {
+            Some(_) => Some(Pool::from_json(v, h)?),
+            None => None,
+        };
+        for w in v.get("who").and_then(|x| x.as_array()).into_iter().flatten() {
+            let (dh, u) = (fvec(w.get("h")?)?, fvec(w.get("u")?)?);
+            if dh.len() != h || u.len() != d {
+                return None;
+            }
+            let u_s: Vec<f32> = u.iter().zip(&m.std).map(|(u, s)| u / s).collect();
+            let lin0 = -(0..d).map(|i| u_s[i] * m.mean[i]).sum::<f32>();
+            m.who.push(Who { name: w.get("name")?.as_str()?.to_string(), h: dh, u_s, lin0 });
+        }
         Some(m)
+    }
+
+    /// The player on `side` as this model knows them: by name, an unknown name as "ladder" (the ladder's others),
+    /// nobody named as the first of the list.
+    fn who(&self, side: usize) -> Option<&Who> {
+        let first = self.who.first()?;
+        WHO.with(|w| match &w.borrow()[side] {
+            None => Some(first),
+            Some(n) => self.who.iter().find(|x| x.name == *n).or_else(|| self.who.iter().find(|x| x.name == "ladder")).or(Some(first)),
+        })
     }
 
     fn row<'a>(t: &'a [f32], i: usize, dim: usize) -> Option<&'a [f32]> {
@@ -189,23 +297,23 @@ impl OptionEmb {
 
     /// The scores of a slot's options: their features, move rates, moves, and `option_ids`. What they share goes
     /// through the first layer once.
-    fn scores(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
+    fn scores(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]], side: usize) -> Vec<f32> {
         #[cfg(target_arch = "x86_64")]
         if std::arch::is_x86_feature_detected!("avx2") {
             // the same sums, eight at a time instead of four (no fused multiply-add: that would round differently)
-            return unsafe { self.scores_avx2(xs, rates, sp, mvs, exs) };
+            return unsafe { self.scores_avx2(xs, rates, sp, mvs, exs, side) };
         }
-        self.scores_in(xs, rates, sp, mvs, exs)
+        self.scores_in(xs, rates, sp, mvs, exs, side)
     }
 
     #[cfg(target_arch = "x86_64")]
     #[target_feature(enable = "avx2")]
-    unsafe fn scores_avx2(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
-        self.scores_in(xs, rates, sp, mvs, exs)
+    unsafe fn scores_avx2(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]], side: usize) -> Vec<f32> {
+        self.scores_in(xs, rates, sp, mvs, exs, side)
     }
 
     #[inline(always)]
-    fn scores_in(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]]) -> Vec<f32> {
+    fn scores_in(&self, xs: &[[f32; N]], rates: &[f32], sp: SpeciesId, mvs: &[i32], exs: &[[usize; 5]], side: usize) -> Vec<f32> {
         let h = self.b.len();
         let dim = self.dim;
         let row = |i: usize| &self.w_s[i * h..(i + 1) * h];
@@ -222,8 +330,13 @@ impl OptionEmb {
                 }
             }
         }
+        let who = self.who(side);
+        if let Some(w) = who {
+            add(&mut base, &w.h, 1.0);
+        }
+        let us = |i: usize| self.u_s[i] + who.map_or(0.0, |w| w.u_s[i]);
         // features every option has alike (0 adds nothing: `b0` has it)
-        let mut lin = self.lin0;
+        let mut lin = self.lin0 + who.map_or(0.0, |w| w.lin0);
         let mut own = [0usize; N + 1];
         let mut n = 0;
         for i in 0..=N {
@@ -237,12 +350,13 @@ impl OptionEmb {
                 own[n] = i;
                 n += 1;
             } else if v != 0.0 {
-                lin += self.u_s[i] * v;
+                lin += us(i) * v;
                 add(&mut base, row(i), v);
             }
         }
         let mut acc = vec![0f32; h];
         let mut all = Vec::with_capacity(xs.len());
+        let mut hs = Vec::with_capacity(if self.pool.is_some() { xs.len() * h } else { 0 });
         // plain loops: a closure handed to an iterator would lose the wide instructions
         for j in 0..xs.len() {
             acc.copy_from_slice(&base);
@@ -250,13 +364,34 @@ impl OptionEmb {
             for &i in &own[..n] {
                 let v = if i < N { xs[j][i] } else { rates[j] };
                 if v != 0.0 {
-                    out += self.u_s[i] * v;
+                    out += us(i) * v;
                     add(&mut acc, row(i), v);
                 }
             }
             let mi = (mvs[j] + 8).max(0) as usize;
             for t in [Self::row(&self.moves_w, mi, h), Self::row(&self.more_w[0], exs[j][0], h)].into_iter().flatten() {
                 add(&mut acc, t, 1.0);
+            }
+            if self.pool.is_some() {
+                for a in acc.iter_mut() {
+                    *a = tanh(*a);
+                }
+                hs.extend_from_slice(&acc);
+                let mut sum = [0f32; 8];
+                for (a, v) in acc.chunks_exact(8).zip(self.v.chunks_exact(8)) {
+                    for k in 0..8 {
+                        sum[k] += a[k] * v[k];
+                    }
+                }
+                for k in h / 8 * 8..h {
+                    sum[k % 8] += acc[k] * self.v[k];
+                }
+                out += sum.iter().sum::<f32>();
+                if let (Some(es), Some(e2)) = (es, Self::row(&self.moves2, mi, dim)) {
+                    out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
+                }
+                all.push(out);
+                continue;
             }
             let mut sum = [0f32; 8];
             for (a, v) in acc.chunks_exact(8).zip(self.v.chunks_exact(8)) {
@@ -272,6 +407,9 @@ impl OptionEmb {
                 out += es.iter().zip(e2).map(|(a, b)| a * b).sum::<f32>();
             }
             all.push(out);
+        }
+        if let Some(q) = &self.pool {
+            q.add_to(&hs, h, &mut all);
         }
         all
     }
@@ -670,7 +808,7 @@ impl HumanModel {
         let rates: Vec<f32> = mvs.iter().map(|&mv| self.rate(m.base_species, mv)).collect();
         let s: Vec<f32> = if let Some(e) = self.emb.as_ref().filter(|_| !EMB_OFF.with(|f| f.get())) {
             let ids: Vec<[usize; 5]> = opts.iter().map(|o| option_ids(b, p, o)).collect();
-            e.scores(&f, &rates, m.base_species, &mvs, &ids)
+            e.scores(&f, &rates, m.base_species, &mvs, &ids, p.side as usize)
         } else {
             f.iter()
                 .zip(&rates)
@@ -1638,4 +1776,78 @@ fn more(b: &Battle, p: Pos, o: &SlotChoice, mu: &super::matchup::Matchup, ko: bo
         _ => {}
     }
     f
+}
+
+#[cfg(test)]
+mod emb_tests {
+    use super::*;
+
+    /// The scores with the second layer (`Pool`) and a known player (`Who`), against the sums written out plainly.
+    #[test]
+    fn pool_and_who_as_written() {
+        let (dim, h, p, d) = (3usize, 10usize, 4usize, N + 1);
+        let mut seed = 7u64;
+        let mut rnd = || {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((seed >> 40) as f32 / (1u64 << 24) as f32 - 0.5) * 0.4
+        };
+        let mut row = |n: usize| -> Vec<f32> { (0..n).map(|_| rnd()).collect() };
+        let mut mat = |r: usize, c: usize| -> Vec<Vec<f32>> { (0..r).map(|_| row(c)).collect() };
+        let (sp, mv, mv2) = (mat(5, dim), mat(12, dim), mat(12, dim));
+        let (t0, t1, t2, t3) = (mat(6, dim), mat(6, dim), mat(6, dim), mat(6, dim));
+        let (w, a, b) = (mat(d + 6 * dim, h), mat(h, p), mat(h + 2 * p, p));
+        let v1 = mat(1, d);
+        let (u, mean, bh, vh) = (v1[0].clone(), mat(1, d)[0].clone(), mat(1, h)[0].clone(), mat(1, h)[0].clone());
+        let (ab, bb, w2) = (mat(1, p)[0].clone(), mat(1, p)[0].clone(), mat(1, p)[0].clone());
+        let (qh, qu) = (mat(1, h)[0].clone(), mat(1, d)[0].clone());
+        let std = vec![0.5f32; d];
+        let zero = (vec![0f32; h], vec![0f32; d]);
+        let j = serde_json::json!({"mean": mean, "std": std, "u": u, "W": w, "b": bh, "v": vh, "dim": dim, "species": sp, "moves": mv, "moves2": mv2,
+            "aimed": t0, "ally": t1, "foes": t2, "items": t3, "A": a, "a": ab, "B": b, "bb": bb, "w2": w2,
+            "who": [{"name": "people", "h": zero.0, "u": zero.1}, {"name": "x", "h": qh, "u": qu}]});
+        let m = OptionEmb::from_json(&j).unwrap();
+        let mut xs = vec![[0f32; N]; 3];
+        for (o, x) in xs.iter_mut().enumerate() {
+            for i in (o..N).step_by(3) {
+                x[i] = 0.1 * (i % 7) as f32;
+            }
+            x[5] = 0.3;
+        }
+        let rates = [-1.0f32, -2.0, -0.5];
+        let mvs = [1i32, 3, -1];
+        let exs = [[1usize, 2, 3, 0, 4], [0, 2, 3, 0, 4], [5, 2, 3, 0, 4]];
+        for known in [false, true] {
+            set_who(1, known.then_some("x"));
+            let got = m.scores(&xs, &rates, 2, &mvs, &exs, 1);
+            let mut want = vec![];
+            let mut hs = vec![];
+            for o in 0..3 {
+                let z: Vec<f32> = (0..d).map(|i| ((if i < N { xs[o][i] } else { rates[o] }) - mean[i]) / 0.5).collect();
+                let mi = (mvs[o] + 8) as usize;
+                let mut inp = z.clone();
+                inp.extend(&mv[mi]);
+                inp.extend(&sp[2]);
+                inp.extend(&t0[exs[o][0]]);
+                inp.extend(&t1[2]);
+                inp.extend((0..dim).map(|k| t2[3][k] + t2[0][k]));
+                inp.extend(&t3[4]);
+                let hh: Vec<f32> = (0..h).map(|k| (bh[k] + if known { qh[k] } else { 0.0 } + inp.iter().enumerate().map(|(i, x)| x * w[i][k]).sum::<f32>()).tanh()).collect();
+                want.push(
+                    (0..d).map(|i| z[i] * (u[i] + if known { qu[i] } else { 0.0 })).sum::<f32>()
+                        + (0..h).map(|k| hh[k] * vh[k]).sum::<f32>()
+                        + (0..dim).map(|k| sp[2][k] * mv2[mi][k]).sum::<f32>(),
+                );
+                hs.push(hh);
+            }
+            let q: Vec<Vec<f32>> = hs.iter().map(|x| (0..p).map(|k| (ab[k] + (0..h).map(|i| x[i] * a[i][k]).sum::<f32>()).max(0.0)).collect()).collect();
+            for o in 0..3 {
+                let mut inp = hs[o].clone();
+                inp.extend((0..p).map(|k| q.iter().map(|x| x[k]).fold(0.0, f32::max)));
+                inp.extend((0..p).map(|k| q.iter().map(|x| x[k]).sum::<f32>() / 3.0));
+                want[o] += (0..p).map(|k| w2[k] * (bb[k] + inp.iter().enumerate().map(|(i, x)| x * b[i][k]).sum::<f32>()).max(0.0)).sum::<f32>();
+                assert!((got[o] - want[o]).abs() < 2e-3, "option {o}, known {known}: {} for {}", got[o], want[o]);
+            }
+        }
+        set_who(1, None);
+    }
 }

@@ -748,8 +748,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         std::thread::scope(|s| {
             let hs: Vec<_> = (0..threads)
                 .map(|_| {
-                    let (pair, cost, crn_rng, next) = (&pair, &cost, &crn_rng, &next);
+                    let (pair, cost, crn_rng, next, who) = (&pair, &cost, &crn_rng, &next, human::who());
                     s.spawn(move || {
+                        human::put_who(who);
                         let mut out = vec![];
                         loop {
                             let at = next.fetch_add(block, std::sync::atomic::Ordering::Relaxed);
@@ -809,8 +810,8 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             let hs: Vec<_> = (0..threads)
                 .map(|ti| {
                     let w: Vec<usize> = work.iter().copied().filter(|i| i % threads == ti).collect();
-                    let one = &one;
-                    s.spawn(move || one(ti, w))
+                    let (one, who) = (&one, human::who());
+                    s.spawn(move || { human::put_who(who); one(ti, w) })
                 })
                 .collect();
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
@@ -1061,7 +1062,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                     vec![one(k)]
                 } else {
                     std::thread::scope(|s| {
-                        let hs: Vec<_> = (0..threads as u64).map(|t| { let one = &one; s.spawn(move || one(k + t)) }).collect();
+                        let hs: Vec<_> = (0..threads as u64).map(|t| { let (one, who) = (&one, human::who()); s.spawn(move || { human::put_who(who); one(k + t) }) }).collect();
                         hs.into_iter().map(|h| h.join().unwrap()).collect()
                     })
                 };
