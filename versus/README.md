@@ -2,6 +2,7 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
 - [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions, running (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
@@ -21,6 +22,14 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## Dragonite v1.7 against Tyranitar v1.4
+
+Dragonite `6a9105eb` against Tyranitar `2f1f2624`, played like v1.6 against v1.3 below (`results/tyranitar4/run.sh`).
+
+- **Both remember**: the other side's sets, picks and leads, and how their own plans did. Each starts with nothing, so round 1 is close to a
+  match without memory and later rounds show what remembering adds.
+- Each side meets every team 70 to 80 times, far more often than on the ladder, so the total counts memory for more than it is worth there.
 
 ## Dragonite v1.6 against Tyranitar v1.3
 
