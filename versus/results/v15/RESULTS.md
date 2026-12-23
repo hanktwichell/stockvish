@@ -20,7 +20,7 @@ Games a pairing: 10 in 225 pairings.
 >   uses its own more. In these blocks an opponent never changes its habits on purpose, as people do.
 > - A team's share is good to about ±8 points, a single pairing's ten games to about ±30.
 > - Every replay's HP and positions match the simulator (99,132 checks), and neither engine ever needed its fallback.
-> - Watch any game at https://hanktwichell.github.io/stockvish/versus/v132/.
+> - Watch any game at https://hanktwichell.github.io/stockvish/versus/v15/.
 
 ## As the memories fill
 

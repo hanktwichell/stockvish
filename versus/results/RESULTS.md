@@ -1,4 +1,4 @@
-# Dragonite v1.4 against Tyranitar v0.1
+# Dragonite v1.4 against Tyranitar v0.0
 
 **Dragonite 1507-743 Tyranitar** (67.0% ± 1.9 for Dragonite, 95%) over 2250 games, 225 pairings of 15 teams.
 

@@ -3,12 +3,12 @@
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
 - [Dragonite v1.5 against Tyranitar v1.0](#dragonite-v15-against-tyranitar-v10), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
-- [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
-- [Dragonite v1.4 against Tyranitar v0.1](#dragonite-v14-against-tyranitar-v01), open teams in one simulator (`src/`, `results/`, `site/`)
+- [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
+- [Dragonite v1.4 against Tyranitar v0.0](#dragonite-v14-against-tyranitar-v00), open teams in one simulator (`src/`, `results/`, `site/`)
 
 The owner renumbered the versions on December 23, 2026: Dragonite v1.3.1, v1.3.2 and v1.3.3 are now v1.4, v1.5 and v1.6. Tyranitar's
-first pilot is v0.1, the player after it v1.0, and the first on the ladder, called v0.1 until then, v1.1. Folder and data file names
-(`v132/`, `vnet_v131.json`) and older commit messages keep the old numbers.
+first pilot is v0.0, the player after it v1.0, and the first on the ladder, called v0.1 until then, v1.1. The networks' files
+(`vnet_v131.json`), the keys in the saved games of `results/v15/` and older commit messages keep the old numbers.
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
@@ -30,7 +30,7 @@ every team, spread and pick visible to both, 2 s a move each. `results/tyranitar
 
 ## Dragonite v1.5 against v1.4
 
-**v1.5 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v132/RESULTS.md`.
+**v1.5 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v15/RESULTS.md`.
 
 
 v1.5's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
@@ -38,7 +38,7 @@ match is played as on the ladder, unlike the one below.
 
 - **Referee:** Pokémon Showdown (`6b6a5c7b`), Regulation M-D, through `engine/harness/battle.js`.
 - **Players:** v1.5 at `059d7bc3` and v1.4 at `d26eae8d`, each from its own checkout with its own harness, network files
-  and ladder settings (`results/v132/run.sh`): 2 s a move for both, at team preview 8 s for v1.5 and 2.4 s for v1.4.
+  and ladder settings (`results/v15/run.sh`): 2 s a move for both, at team preview 8 s for v1.5 and 2.4 s for v1.4.
 - **Closed sheets:** neither sees the other's sets, spreads or picks. v1.5 guesses sets from a file of real teams; our own
   15 are taken out of it, or it would look them up.
 - **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
@@ -47,7 +47,7 @@ match is played as on the ladder, unlike the one below.
 `ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
 match's page every five minutes.
 
-## Dragonite v1.4 against Tyranitar v0.1
+## Dragonite v1.4 against Tyranitar v0.0
 
 Between the repository's two engines.
 
