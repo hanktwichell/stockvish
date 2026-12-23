@@ -1379,3 +1379,15 @@ See the log at the end of this file.
   +1.2±1.1 points, with `rh=` **+1.5±1.1**. The judges don't agree as they did on ladder previews: the three that play games out give
   the `rh=` version +2.4 to +3.4, the two that solve turn 1 and play three turns on give it -0.3 to -0.5 (±1.7). Kept: better on the
   ladder's previews by all five, and at worst even here.
+- Dec 23, **v1.6 against v1.5, the final match**: 600 games between the two at full ladder settings through the harness (closed
+  sheets, 2 s a move, 8 s at preview, both with their memory), ten pairings of teams, sides and teams swapped: **342-258, 57.0%
+  [53.0, 61.0], +49 Elo [+21, +78]**. No errors and no fallbacks. By meeting of the same pairing: 1-20 56%, 21-40 63.5%, 41-60 51.5%, so
+  this doesn't show `own` growing with time (both sides learn here, and these are two engines that change what they do; on the
+  ladder regulars repeat themselves). The match was planned at 400 games and set to 600 after its first four, before any other
+  look at the score. It was played before the Aurora Veil fix below.
+- Dec 23, **what Tyranitar shows us**. Versus: Dragonite v1.5 904-1,346 Tyranitar v1.1 with open sheets, 40.2% ± 2.2. v1.5's turn-1
+  value averaged 0.60 in games it won 40% of: against a player that predicts it, our reply model is wrong and our value hopeful.
+  Tyranitar's predictions read how well each reply does in its own search, not only what kind of action it is, and are
+  much sharper on our ladder's replies than v1.4's human model by its session's measure (2.13 against 2.55). That is the first
+  thing to try for v1.7 (`search::reply`, a network over the human model's chances and the search's first pass).
+
