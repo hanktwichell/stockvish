@@ -8,6 +8,7 @@ import { exportTeam, makeRng, type SetFactory } from '../data/sets.ts';
 import { getPool } from './pool.ts';
 import { completeSet } from './worlds.ts';
 import type { PickItem } from './fast-games.ts';
+import { learnPicks, type SeenGame } from './opp-history.ts';
 
 /** Two leads, then two behind, as places in the team (0-5). */
 export type Plan = [number, number, number, number];
@@ -62,6 +63,8 @@ export function planWeights(policy: [string, number, ...unknown[]][] | undefined
 export interface QuickPreview {
   /** Best first. Win chance in %, scaled to real battles. */
   picks: { lead: string[]; back: string[]; winChance: number; games: number }[];
+  /** What they're likely to bring, likeliest first: the six best guesses. Likelihood in %. */
+  theirs: { lead: string[]; back: string[]; mix: number }[];
   games: number;
   /** Closed sheets: how many guesses at their team it played against. */
   guesses: number;
@@ -70,10 +73,10 @@ export interface QuickPreview {
 
 /**
  * Your picks ranked. `theirs`: their open sheet, or on closed sheets just the species (`closed`). `policy`: what people
- * bring with their team. Null when the quick games lack something in a team, or it isn't six Pokémon.
+ * bring with their team. `seen`: games against this opponent before, which count toward what they bring now. Null when the quick games lack something in a team, or it isn't six Pokémon.
  */
 export async function quickPreview(factory: SetFactory, mine: PokemonSet[], theirs: PokemonSet[], closed: boolean, policy?: [string, number][],
-  opts: { scale?: number; seed?: number } = {}): Promise<QuickPreview | null> {
+  opts: { scale?: number; seed?: number; seen?: SeenGame[] } = {}): Promise<QuickPreview | null> {
   const t0 = Date.now(), { scale = 1, seed = 1 } = opts;
   if (mine.length !== 6 || theirs.length !== 6) return null;
   const species = theirs.map(s => s.species);
@@ -86,7 +89,7 @@ export async function quickPreview(factory: SetFactory, mine: PokemonSet[], thei
     });
   };
   const teams = closed ? Array.from({ length: GUESSES }, (_, g) => exportTeam(guess(g))) : [exportTeam(theirs.map(s => completeSet(s, factory)))];
-  const a = exportTeam(mine.map(s => completeSet(s, factory))), weights = planWeights(policy);
+  const a = exportTeam(mine.map(s => completeSet(s, factory))), weights = learnPicks(planWeights(policy), species, opts.seen || []);
   const sum = new Array<number>(PLANS.length).fill(0), count = new Array<number>(PLANS.length).fill(0);
   let alive = PLANS.map((_, i) => i), rate: number[] = [], game = 0;
   for (const [left, base] of ROUNDS) {
@@ -99,10 +102,12 @@ export async function quickPreview(factory: SetFactory, mine: PokemonSet[], thei
     rate = smoothPlans(sum, count);
   }
   const name = (i: number) => factory.dex.species.get(mine[i].species).name;
+  const theirName = (i: number) => factory.dex.species.get(species[i]).name;
   return {
     picks: alive.sort((x, y) => rate[y] - rate[x]).map(i => ({
       lead: PLANS[i].slice(0, 2).map(name), back: PLANS[i].slice(2).map(name), winChance: Math.round(realChance(rate[i]) * 1000) / 10, games: count[i],
     })),
+    theirs: PLANS.map((p, i) => ({ lead: p.slice(0, 2).map(theirName), back: p.slice(2).map(theirName), mix: Math.round(weights[i] * 1000) / 10 })).sort((x, y) => y.mix - x.mix).slice(0, 6),
     games: count.reduce((x, y) => x + y, 0), guesses: closed ? teams.length : 0, ms: Date.now() - t0,
   };
 }
