@@ -46,6 +46,15 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite v1.6 (finished Dec 23; waiting for the owner's yes)
+
+- Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
+- New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
+  (`mr`); team preview plays its best plans out as games (`rc`); it learns from its own results against regulars, plans and
+  turn 1s (`own`); it sees Aurora Veil on the turn Froslass Mega Evolves, which every earlier version missed (fixed after that match).
+- It is tuned on our ladder's field, almost all bots, and checked on games between people. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Against Tyranitar v1.1 with open sheets v1.5 won only 40%; v1.6 against Tyranitar v1.3 is Versus's next match.
+
 ## Dragonite v1.4 and v1.5 (on the ladder)
 
 - **v1.4**, frozen at d26eae8d, finished its qualifier on Dec 22 (16 team and style combos, 100 games each): 865-735,

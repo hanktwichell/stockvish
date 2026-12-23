@@ -1390,4 +1390,15 @@ See the log at the end of this file.
   Tyranitar's predictions read how well each reply does in its own search, not only what kind of action it is, and are
   much sharper on our ladder's replies than v1.4's human model by its session's measure (2.13 against 2.55). That is the first
   thing to try for v1.7 (`search::reply`, a network over the human model's chances and the search's first pass).
+- Dec 23, **a blind spot: Aurora Veil as Froslass Mega Evolves** (fixed in v1.6). `slot_useless` threw out Aurora Veil whenever it
+  wasn't snowing at the start of the turn, for us and for them. Mega Froslass brings the snow itself, so its teams' usual
+  turn 1 was neither played by us nor expected of others; it faced us on turn 1 in about 9% of ladder games. The same
+  filter dropped a Mega's attacks into a Ghost on the turn it evolves (Mega Salamence's Double-Edge, Aerilate) and Weather
+  Ball into a Ghost in any weather. Found by asking which real replies the search never considers (605 of 10,686; 395
+  are a second Protect in a row, still left out). On real ladder turns with an unevolved Froslass on the field, the new
+  filter against the old one, v1.6's settings, 1 s, `play:human`: **with our own Froslass +3.4 ±2.5 points (132 turns; turn 1
+  +4.3 ±2.9), against theirs +1.3 ±1.4 (320; turn 1 +1.8 ±1.5)**. Every version up to v1.5 has the blind spot. Test:
+  `moves_that_the_turn_makes_work`.
+- Dec 23, **v1.6 as proposed**: `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own`
+  (paths absolute, in `data/candidates/`). The final build played 16 more games in Showdown without an error or a fallback.
 

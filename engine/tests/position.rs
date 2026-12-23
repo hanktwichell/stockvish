@@ -269,3 +269,45 @@ fn own_openings_move_our_choices() {
         assert!(with < without - 0.05, "{race:?}: {with} against {without}");
     }
 }
+
+/// Moves that only work because of what the same turn brings are worth a look: Aurora Veil as Froslass Mega Evolves into
+/// Snow Warning (its teams' usual turn 1), Mega Salamence's Aerilate Double-Edge into a Ghost, Weather Ball in the sun.
+#[test]
+fn moves_that_the_turn_makes_work() {
+    let mon = |sp: &str, ability: &str, item: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": ability, "item": item, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let read = |ours: serde_json::Value, weather: &str| {
+        let foes = serde_json::json!([
+            mon("gholdengo", "goodasgold", "lifeorb", ["makeitrain", "shadowball", "nastyplot", "protect"], Some(0)),
+            mon("kingambit", "defiant", "blackglasses", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1)),
+        ]);
+        let side = |p: serde_json::Value| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": p});
+        let field = if weather.is_empty() { serde_json::json!({}) } else { serde_json::json!({"weather": weather, "weatherTurns": 4}) };
+        from_json(&serde_json::json!({"request": "move", "side": 0, "turn": 1, "field": field, "sides": [side(ours), side(foes)]})).unwrap().battle
+    };
+    let useless = |b: &vgc::state::Battle, slot: u8, target: i8, mega: bool| {
+        vgc::search::slot_useless(b, vgc::state::Pos::new(0, 0), &vgc::sim::choice::SlotChoice::Move { slot, target, mega })
+    };
+    let veil = ["auroraveil", "blizzard", "shadowball", "protect"];
+    let partner = || mon("kingambit", "defiant", "chopleberry", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1));
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "froslassite", veil, Some(0)), partner()]), "");
+    assert!(!useless(&b, 0, 0, true));
+    let c = vgc::search::candidates(&b, 0);
+    assert!(c.iter().any(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })), "{c:?}");
+    // it really goes up
+    let mut won = b;
+    let mut rng = vgc::rng::Xoshiro::new(5);
+    let mut cx = vgc::sim::Ctx::new(&mut rng);
+    let foe = vgc::search::candidates(&b, 1)[0];
+    vgc::search::advance(&mut won, &mut cx, [*c.iter().find(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })).unwrap(), foe]);
+    assert!(won.sides[0].cond.aurora_veil > 0);
+    // without the stone and with nobody to bring snow it still fails
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "focussash", veil, Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 0, false));
+    let b = read(serde_json::json!([mon("salamence", "intimidate", "salamencite", ["doubleedge", "dragonclaw", "tailwind", "protect"], Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 1, false) && !useless(&b, 0, 1, true));
+    let b = read(serde_json::json!([mon("charizard", "solarpower", "choicescarf", ["weatherball", "heatwave", "solarbeam", "protect"], Some(0)), partner()]), "sunnyday");
+    assert!(!useless(&b, 0, 1, false));
+}
