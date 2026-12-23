@@ -1,7 +1,7 @@
 #!/bin/bash
 # Dragonite v1.6 against Tyranitar v1.3: every ordered pairing of the 15 teams, 10 games each, all of them played, with
 # hidden teams in Showdown's simulator and each side playing through its own harness.
-# run.sh W, where W holds v16/ and t13/ (worktrees of the two versions, v16 at 14e7b1fa, engines built, `npm ci` in engine/harness; t13 also
+# run.sh W, where W holds v16/ and t13/ (worktrees of the two versions, v16 at 14e7b1fa and t13 at f5af5501, engines built, `npm ci` in engine/harness; t13 also
 # with tyranitar/ladder built), sd/pokemon-showdown (6b6a5c7b, built) and book/book.json (as in ../v15/run.sh).
 # Two games at a time, as each keeps two cores busy: one process for every other team of Tyranitar's. MINUTES: stop starting games after that long; run it again to go on.
 cd "$(dirname "$0")" || exit 1
