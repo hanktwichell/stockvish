@@ -1,0 +1,116 @@
+|t:|1797993686
+|gametype|doubles
+|player|p1|Opponent|265|1683
+|player|p2|Stockvishy|266|1698
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797993694
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1797993713
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|45/100
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|104/168
+|
+|upkeep
+|turn|2
+|
+|t:|1797993730
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Basculegion|Liquidation|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1797993732
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797993744
+|move|p2a: Basculegion|Aqua Jet|p1b: Gholdengo
+|-damage|p1b: Gholdengo|73/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|157/210
+|
+|upkeep
+|
+|t:|1797993744
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1797993756
+|move|p2a: Basculegion|Aqua Jet|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|12/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|122/210
+|
+|upkeep
+|turn|5
+|
+|t:|1797993764
+|move|p2b: Kingambit|Sucker Punch|p1a: Milotic
+|-damage|p1a: Milotic|65/100
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|143/207
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Stockvishy
