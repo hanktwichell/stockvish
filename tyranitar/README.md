@@ -15,7 +15,7 @@ tests it learns from other teams' tunings too, and gained half as much again on 
 
 **It also plays.** A separate player searches several turns ahead, predicts the opponent, and plans against several guesses at
 hidden sets at once. `ladder/` lets the Showdown harness run it like the first engine. With hidden teams it beat Dragonite
-v1.5 121-79 (95% range 54-67%). It hasn't played on the ladder yet. [The player and its results](docs/PLAYER.md)
+v1.5 121-79 (95% range 54-67%). v1.3 adds what people do and plays about as well. [The player and its results](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows

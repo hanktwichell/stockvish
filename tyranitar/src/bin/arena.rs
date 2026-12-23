@@ -16,7 +16,7 @@ fn main() {
         let t = [0, 1].map(|_| teams[r.below(teams.len())].sets.iter().map(Mon::new).collect::<Vec<_>>()); let mu = scout(&t[0], &t[1], 300, r.next()); let f = [pick(&t[0], &mu.draw(0, &mut r)), pick(&t[1], &mu.draw(1, &mut r))];
         let mut two = 0.0; let mut st = [0.0f64; 5];
         for sw in 0..2 {     // the first player has side `sw`
-            let c = chart(&f[0], &f[1]); let mut b = Battle::new(&f[0], &f[1], Dice::Keyed(r.next())); b.start(&mut Bench(&c)); let mut watch = [0, 1].map(|k| if let P::S(_, _, Some((_, s, cap))) = &ps[k] { Watch::new([*s, 0.0, 1.0 - *s], *cap) } else { Watch::new([0.0, 0.0, 1.0], 0.0) });
+            let c = chart(&f[0], &f[1]); let mut b = Battle::new(&f[0], &f[1], Dice::Keyed(r.next())); b.start(&mut Bench(&c)); let mut watch = [0, 1].map(|k| if let P::S(_, _, Some((_, s, cap))) = &ps[k] { Watch::one(*s, *cap) } else { Watch::one(0.0, 0.0) });
             while !b.over() && b.turn < MAX_TURNS {
                 let mut acts = [Act::Pass; 4];
                 for k in 0..2 { let side = k ^ sw; let j: Joint = match &ps[k] { P::W(w) => { let x = choose(&b, &c, [&WEIGHTS; 2], [*w; 2]); [x[side * 2], x[side * 2 + 1]] }
