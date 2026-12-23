@@ -1,7 +1,8 @@
 /target
 /results/*.replays.jsonl
-# the running match; results/v132/saved holds hourly copies
+# running matches; their saved/ folders hold hourly copies
 /results/v132/games.jsonl
 /results/v132/games.logs.jsonl
 /results/v132/games.replays.jsonl
 /results/v132/mem
+/results/tyranitar2/games*.jsonl
