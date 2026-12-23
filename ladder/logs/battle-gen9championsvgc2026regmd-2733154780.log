@@ -1,0 +1,198 @@
+|t:|1797994407
+|gametype|doubles
+|player|p1|Opponent|265|1721
+|player|p2|Stockvishy|266|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797994415
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797994418
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Basculegion|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Kingambit|Low Kick|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|upkeep
+|turn|2
+|
+|t:|1797994421
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|36/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|t:|1797994422
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100|[from] Flip Turn
+|move|p2a: Glimmora|Earth Power|p1b: Salamence
+|-immune|p1b: Salamence
+|
+|upkeep
+|turn|3
+|
+|t:|1797994425
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p2a: Ceruledge|93/150
+|
+|upkeep
+|turn|4
+|
+|t:|1797994427
+|move|p1b: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ceruledge|35/150
+|-damage|p2b: Glimmora|0 fnt
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|72/150|[from] item: Sitrus Berry
+|faint|p2b: Glimmora
+|move|p2a: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|55/100
+|-heal|p2a: Ceruledge|118/150|[from] drain|[of] p1a: Kingambit
+|move|p1a: Kingambit|Iron Head|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|74/150
+|
+|upkeep
+|
+|t:|1797994429
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Salamence|atk|1
+|turn|5
+|
+|t:|1797994431
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1797994434
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Salamence
+|-damage|p1b: Salamence|86/100
+|move|p1b: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ceruledge|14/150
+|-damage|p2b: Staraptor|39/189
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1797994435
+|switch|p1a: Basculegion|Basculegion, L50, M|87/100
+|-status|p1a: Basculegion|psn
+|turn|7
+|
+|t:|1797994437
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|167/207
+|
+|-damage|p1a: Basculegion|75/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1797994440
+|move|p1a: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|43/207
+|-damage|p1a: Basculegion|54/100 psn|[from] Recoil
+|move|p1b: Salamence|Flamethrower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Ceruledge|Bitter Blade|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|34/100 psn
+|-heal|p2a: Ceruledge|33/150|[from] drain|[of] p1a: Basculegion
+|
+|-damage|p1a: Basculegion|22/100 psn|[from] psn
+|upkeep
+|
+|t:|1797994441
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|39/189
+|turn|9
+|
+|t:|1797994443
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|74/100
+|move|p1b: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Ceruledge
+|faint|p2b: Staraptor
+|
+|win|Opponent

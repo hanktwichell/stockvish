@@ -2,12 +2,26 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [Dragonite v1.3.2 against the new Tyranitar](#dragonite-v132-against-the-new-tyranitar), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.3.2 against v1.3.1](#dragonite-v132-against-v131), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
 - [Dragonite against Tyranitar](#dragonite-against-tyranitar), open teams in one simulator (`src/`, `results/`, `site/`)
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
+## Dragonite v1.3.2 against the new Tyranitar
+
+Tyranitar's searching player (`28d4b24f`, `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
+every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
+
+- The new Tyranitar can't guess hidden sets yet, so this can't be played as on the ladder. v1.3.2's set guesses and memory have
+  nothing to do here; what is left of it is the longer preview.
+- Tyranitar learned to predict from 7,421 of Dragonite's own decisions. Dragonite hasn't studied it back.
+- At team preview Dragonite takes 8 s and Tyranitar 2.4 s.
+
 ## Dragonite v1.3.2 against v1.3.1
+
+**v1.3.2 won 1,184-1,066 (52.6% ± 1.9)**; see `results/v132/RESULTS.md`.
+
 
 v1.3.2's gains are in how it handles what it can't see: a longer team preview, set guesses, and memory of opponents. So this
 match is played as on the ladder, unlike the one below.
@@ -20,8 +34,8 @@ match is played as on the ladder, unlike the one below.
 - **Memory:** 10 blocks of 225 games, each every ordered pairing once in a shuffled order. Both start a block remembering
   nothing and meet each team 15 times in it, on both sides equally often. v1.3.2 is player 1 in every other block.
 
-`ladder/match.js` plays a block and carries on after a stop, memories included. `results/v132/live.sh` updates the page every
-five minutes while the match runs.
+`ladder/match.js` plays a block and carries on after a stop, memories included. `live.sh` updates a running
+match's page every five minutes.
 
 ## Dragonite against Tyranitar
 
@@ -78,5 +92,5 @@ Recording changes nothing in the games: 225 games against `greedy` were identica
 
 `results/` holds it: `teams.txt` (the 15 teams on `main` that day), `run.sh` (the exact settings), `games.jsonl` (one line a game).
 Dragonite is v1.3.1 (`d26eae8d`), Tyranitar `3b5b5abc` with the setting its own session measured as its best (`width=12:200:0`,
-5,000 preview games). **Dragonite won 1,507-743 (67.0% ± 2.4)**; see `results/RESULTS.md`. 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
+5,000 preview games). **Dragonite won 1,507-743 (67.0% ± 1.9)**; see `results/RESULTS.md`. 225 pairings, 10 games each, same spreads on both sides. Tyranitar is built to tune spreads; its pilot
 looks one turn ahead and takes about 10 ms a move against Dragonite's 2 s, so this measures the two pilots, not Tyranitar's spreads.

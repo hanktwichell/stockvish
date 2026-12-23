@@ -1,0 +1,177 @@
+|t:|1797990788
+|gametype|doubles
+|player|p1|Opponent|265|1606
+|player|p2|Stockvishy|266|1661
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797990815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797990831
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1a: Sinistcha
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1a: Sinistcha|spa|1
+|
+|t:|1797990833
+|switch|p2a: Gengar|Gengar, L50, F|135/135|[from] Parting Shot
+|move|p1a: Sinistcha|Strength Sap|p2a: Gengar
+|-unboost|p2a: Gengar|atk|1
+|
+|upkeep
+|turn|2
+|
+|t:|1797990847
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|4/100
+|-unboost|p1b: Gholdengo|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Milotic
+|-damage|p1a: Milotic|63/100
+|-status|p1a: Milotic|slp
+|move|p1b: Gholdengo|Shadow Ball|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1797990849
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|3
+|
+|t:|1797990871
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|66/100
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|112/275
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|cant|p1a: Milotic|slp
+|move|p2a: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a,p1b
+|-damage|p1a: Milotic|36/100 slp
+|-damage|p1b: Staraptor|35/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|61/100 slp|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|85/275|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1797990886
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Staraptor|60/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|38/100
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1797990886
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|5
+|
+|t:|1797990902
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Sinistcha|Strength Sap|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|
+|upkeep
+|turn|6
+|
+|t:|1797990914
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|77/100
+|-damage|p2b: Sneasler|156/187|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Incineroar
+|
+|upkeep
+|turn|7
+|
+|t:|1797990922
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797990933
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|57/100
+|-damage|p2b: Sneasler|125/187|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|16/100|[from] Recoil
+|
+|win|Opponent

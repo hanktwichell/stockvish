@@ -10,7 +10,12 @@ times faster than the first engine's search player, against a field built from d
 In held-out tests judged by the first engine's simulator, its spreads won 1.2% ± 0.3 more games than the tournament
 players' own over 38 teams, and 0.9% ± 0.3 more than `spreadopt`'s. That gain
 comes from tuning as such: over 120 teams, tuning for the current metagame was not shown to beat tuning for the last
-regulation's (+0.24% ± 0.14). [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
+regulation's (+0.24% ± 0.14). Since those
+tests it learns from other teams' tunings too, and gained half as much again on 40 teams it had not seen. [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
+
+**It also plays.** A separate player searches several turns ahead and predicts the opponent, with both teams fully visible. It scored
+well against Dragonite v1.3.1, but Dragonite's team previews were weaker in those matches than on the ladder. It can't play the ladder
+yet: it doesn't guess hidden sets. [The player and its results](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows
@@ -28,8 +33,8 @@ tyranitar/target/release/tyranitar optimize my-team.txt out=tuned.txt
 
 `my-team.txt` is a Showdown paste, one or more teams. Each takes about two minutes on four cores. For every
 Pokémon it prints the old and new spread, the win chance the change adds with its error, and what the change buys against
-the field ("outspeeds Sneasler (40%)" means Sneasler is on 40% of the teams to expect). A spread that isn't clearly
-better is left as it was.
+the field ("outspeeds Sneasler (40%)" means Sneasler is on 40% of the teams to expect). At the end
+the whole tuned team meets the old one in new games; if it doesn't hold up, nothing changes.
 
 | | |
 |---|---|

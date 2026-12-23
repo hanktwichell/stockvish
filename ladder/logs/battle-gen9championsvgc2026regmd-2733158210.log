@@ -1,0 +1,192 @@
+|t:|1797995019
+|gametype|doubles
+|player|p1|Opponent|169|1554
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797995027
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1b: Sneasler
+|turn|1
+|
+|t:|1797995029
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|72/154
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-heal|p2b: Indeedee|81/154|[from] Grassy Terrain
+|-heal|p1b: Sneasler|89/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797995032
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Gardevoir
+|-damage|p2a: Gardevoir|26/171
+|-damage|p1a: Rillaboom|76/100|[from] Recoil
+|
+|-heal|p2a: Gardevoir|36/171|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|82/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|94/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797995034
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|9/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|138/275
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Regidrago|155/275|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797995034
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797995036
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Regidrago|Dragon Energy|p1a: Gengar|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1a: Gengar|41/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Regidrago|128/275|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|29/100
+|move|p1a: Gengar|Substitute|p1a: Gengar
+|-start|p1a: Gengar|Substitute
+|-damage|p1a: Gengar|4/100
+|
+|-heal|p2b: Regidrago|145/275|[from] Grassy Terrain
+|-heal|p1a: Gengar|10/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797995038
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-heal|p2b: Regidrago|162/275|[from] Grassy Terrain
+|-heal|p1a: Gengar|16/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797995040
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Gengar|Shadow Ball|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-end|p1a: Gengar|Substitute
+|-damage|p2b: Regidrago|135/275|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1797995043
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797995045
+|move|p1a: Gengar|Sludge Bomb|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|4/100
+|
+|upkeep
+|
+|t:|1797995047
+|switch|p2b: Indeedee|Indeedee-F, L50, F|81/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|9
+|
+|t:|1797995049
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797995051
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Gengar|Sludge Bomb|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|win|Stockvishy

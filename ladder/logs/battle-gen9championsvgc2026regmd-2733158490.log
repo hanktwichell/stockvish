@@ -1,0 +1,154 @@
+|t:|1797995064
+|gametype|doubles
+|player|p1|Stockvishy|266|1751
+|player|p2|Opponent|1|1593
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797995074
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Armor Tail|Trace|[from] ability: Trace|[of] p2a: Farigiraf
+|turn|1
+|
+|t:|1797995080
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Gunk Shot|p1b: Indeedee
+|-damage|p1b: Indeedee|31/154
+|move|p1a: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Farigiraf|70/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797995093
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1797995107
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p2a: Farigiraf|Psyshock|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|31/100
+|-damage|p2b: Primarina|41/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|56/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1797995109
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|3
+|
+|t:|1797995112
+|move|p2b: Primarina|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1a: Gardevoir|72/171
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Primarina|32/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Psyshock|p1a: Gardevoir
+|-resisted|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|35/171
+|move|p1a: Gardevoir|Expanding Force|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|29/100
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1797995115
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797995118
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Farigiraf|Psyshock|p1a: Gardevoir
+|-resisted|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Charizard|7/100
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|move|p2b: Charizard|Heat Wave|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|161/275
+|-status|p1b: Regidrago|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Regidrago|144/275 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797995121
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Regidrago|127/275 brn|[from] brn
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797995123
+|move|p2b: Charizard|Weather Ball|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|28/275 brn
+|move|p1b: Regidrago|Dragon Energy|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1b: Regidrago|1/275 brn|[from] item: Life Orb
+|
+|win|Stockvishy

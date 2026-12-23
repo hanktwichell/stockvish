@@ -1,0 +1,135 @@
+|t:|1797994572
+|gametype|doubles
+|player|p1|Opponent|169|1699
+|player|p2|Stockvishy|266|1727
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Latias, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797994580
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Latias|Latias, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797994602
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|move|p1b: Latias|Mist Ball|p2b: Dragonite
+|-damage|p2b: Dragonite|101/168
+|move|p1a: Rillaboom|High Horsepower|p2b: Dragonite
+|-immune|p2b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Latias
+|-supereffective|p1b: Latias|1
+|-damage|p1b: Latias|0 fnt
+|faint|p1b: Latias
+|
+|upkeep
+|
+|t:|1797994604
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797994627
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|8/100
+|move|p1b: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|37/207
+|-damage|p2b: Dragonite|69/168
+|
+|-heal|p2a: Kingambit|49/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|14/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797994648
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Heatran|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797994650
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1797994666
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1797994667
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|5
+|
+|t:|1797994679
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|115/155
+|cant|p2b: Sneasler|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p2b: Sneasler|124/155|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797994684
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Sneasler|109/155|[from] item: Life Orb
+|
+|win|Stockvishy

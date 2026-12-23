@@ -1,0 +1,160 @@
+|t:|1797989168
+|gametype|doubles
+|player|p1|Opponent|1|1485
+|player|p2|Stockvishy|266|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797989179
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797989185
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|75/100
+|-damage|p2a: Rillaboom|190/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|202/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797989195
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|60/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797989204
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|move|p2a: Sneasler|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Garchomp|89/100
+|faint|p1a: Charizard
+|move|p2b: Incineroar|Flare Blitz|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|42/100
+|-status|p1b: Garchomp|brn
+|-damage|p2b: Incineroar|151/172|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Incineroar|122/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Garchomp|48/100 brn|[from] Grassy Terrain
+|-heal|p2b: Incineroar|132/172|[from] Grassy Terrain
+|-damage|p1b: Garchomp|42/100 brn|[from] brn
+|upkeep
+|
+|t:|1797989207
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797989214
+|switch|p2b: Rillaboom|Rillaboom, L50, F|202/204
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Rillaboom|67/204
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Garchomp|48/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|79/204|[from] Grassy Terrain
+|-damage|p1b: Garchomp|42/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1797989218
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|132/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p2a: Sneasler|Rock Slide|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|88/100
+|-damage|p1b: Whimsicott|69/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Sneasler|109/187
+|-damage|p2b: Incineroar|93/172
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|75/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|120/187|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|94/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|103/172|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797989224
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Sneasler|65/187
+|-damage|p2b: Incineroar|79/172
+|-unboost|p1a: Gholdengo|spa|2
+|move|p2b: Incineroar|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1797989227
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183|[from] Parting Shot
+|
+|-weather|none
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

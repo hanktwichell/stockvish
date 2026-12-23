@@ -98,3 +98,12 @@ pub fn action(side: usize, slot: usize, a: tb::Act, opts: &[SlotChoice]) -> Opti
 }
 /// The move slots the referee lets `p` choose, as Tyranitar's mask
 pub fn usable(b: &vs::Battle, p: Pos) -> u8 { b.usable_moves(p).iter().filter(|&&i| i < 4).fold(0, |a, &i| a | 1 << i) }
+/// The referee's choice as Tyranitar's actions
+pub fn back(b: &vs::Battle, g: &tb::Battle, side: usize, c: &vgc::sim::choice::Choice) -> Option<[tb::Act; 2]> {
+    let mut out = [tb::Act::Pass; 2];
+    for k in 0..2 { let opts = b.slot_options(side, k, false); let p = side * 2 + k; if !g.up(p) { continue; } if let SlotChoice::Switch(i) = c.slots[k] { out[k] = tb::Act::Switch(i); continue; }
+        let mut found = None; 'f: for mega in [false, true] { for slot in 0..5u8 { for target in [(1 - side) * 2, (1 - side) * 2 + 1, side * 2 + (1 - k), p] { let a = tb::Act::Move { slot, target: target as u8, mega }; let want = c.slots[k];
+            if opts.len() == 1 || matches!(want, SlotChoice::Move { slot: s, mega: m, .. } if s == slot && m == mega) { if action(side, k, a, &opts) == Some(want) && (target < 4) && (slot >= 4 || g.usable(p) >> slot & 1 == 1 || opts.len() == 1) { found = Some(a); if g.up(target) { break 'f; } } } } } }
+        out[k] = found?; }
+    Some(out)
+}

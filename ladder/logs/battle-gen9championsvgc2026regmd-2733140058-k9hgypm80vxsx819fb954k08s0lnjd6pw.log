@@ -1,0 +1,155 @@
+|t:|1797991815
+|gametype|doubles
+|player|p1|Opponent|riley|1492
+|player|p2|Stockvishy|266|1738
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797991832
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1797991841
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|45/187
+|-damage|p1b: Basculegion|76/100|[from] Recoil
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|6/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Heatran|Magma Storm|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797991861
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|51/100
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|44/100|[from] Recoil
+|move|p1a: Heatran|Magma Storm|p2b: Indeedee
+|-damage|p2b: Indeedee|88/154
+|-activate|p2b: Indeedee|move: Magma Storm|[of] p1a: Heatran
+|
+|-damage|p2b: Indeedee|69/154|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|
+|t:|1797991863
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797991876
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Floette|[spread] 
+|-activate|p1a: Heatran|move: Protect
+|-immune|p1b: Floette
+|
+|-damage|p2b: Indeedee|50/154|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|4
+|
+|t:|1797991890
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1a: Heatran|Earth Power|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1797991890
+|switch|p2b: Gengar|Gengar-Mega, L50, F|135/135
+|turn|5
+|
+|t:|1797991911
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Heatran|Magma Storm|p2b: Gengar
+|-damage|p2b: Gengar|44/135
+|-activate|p2b: Gengar|move: Magma Storm|[of] p1a: Heatran
+|move|p2a: Regidrago|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-end|p2b: Gengar|Magma Storm|[partiallytrapped]|[silent]
+|upkeep
+|
+|t:|1797991925
+|switch|p1a: Basculegion|Basculegion, L50, M|44/100
+|turn|6
+|
+|t:|1797991929
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p1b: Floette|Moonblast|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1797991934
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|58/275
+|move|p1b: Floette|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent

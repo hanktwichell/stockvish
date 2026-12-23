@@ -1,0 +1,186 @@
+|t:|1797995797
+|gametype|doubles
+|player|p1|Opponent|101|1647
+|player|p2|Stockvishy|266|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797995820
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797995828
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|172/189
+|move|p1a: Sneasler|Gunk Shot|p2b: Staraptor
+|-damage|p2b: Staraptor|96/189
+|-status|p2b: Staraptor|psn
+|cant|p2b: Staraptor|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Staraptor|73/189 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797995836
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Sneasler|Gunk Shot|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|13/100
+|-unboost|p1a: Sneasler|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|19/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797995846
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|84/100
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|64/100
+|-status|p1b: Dondozo|psn
+|move|p1b: Dondozo|Wave Crash|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-crit|p2a: Glimmora
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Dondozo|42/100 psn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1b: Dondozo|49/100 psn|[from] Grassy Terrain
+|-heal|p1b: Dondozo|55/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|42/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1797995856
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|20/100r psn
+|move|p1b: Dondozo|Earthquake|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|2
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Kingambit|129/207
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|141/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797995865
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Sneasler|Sneasler, L50, M|19/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|turn|5
+|
+|t:|1797995875
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-weather|none
+|-heal|p2b: Kingambit|153/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797995876
+|switch|p1a: Sneasler|Sneasler, L50, M|19/100
+|turn|6
+|
+|t:|1797995883
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|turn|7
+|
+|t:|1797995890
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|50/100g
+|move|p2a: Ninetales|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1797995892
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|-activate|p1b: Rillaboom|move: Struggle
+|move|p1b: Rillaboom|Struggle|p2b: Kingambit
+|-damage|p2b: Kingambit|122/207
+|-damage|p1b: Rillaboom|25/100|[from] recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

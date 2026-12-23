@@ -9,17 +9,21 @@ pub type Weights = [f32; NF];
 /// Fitted by `fit` (see docs/METHOD.md)
 pub const WEIGHTS: Weights = include!("../data/weights.txt");
 
-/// Best damage each Pokémon does to each other one, as a share of full HP, Mega Evolved where it can be: `[side][i][j]`
-pub type Chart = [[[f32; 4]; 4]; 2];
+/// Best damage each Pokémon does to each other one, as a share of full HP, Mega Evolved where it can be: `[side][i][j]`, and
+/// in `more` the best it does with a spread move, with priority, with a physical and with a special move
+#[derive(Clone, Copy, Default)] pub struct Chart { pub best: [[[f32; 4]; 4]; 2], pub more: [[[[f32; 4]; 4]; 4]; 2] }
+impl std::ops::Deref for Chart { type Target = [[[f32; 4]; 4]; 2]; fn deref(&self) -> &Self::Target { &self.best } }
 
 pub fn mega_form(m: &Mon) -> Mon { let mut m = *m; if m.mega != u16::MAX && m.item == It::Stone { m.sp = m.mega; m.stats = m.mega_stats; m.base_ab = m.mega_ab; } m.fresh(); m }
 fn sky(a: Ab) -> Weather { match a { Ab::Drizzle => Weather::Rain, Ab::Drought => Weather::Sun, Ab::SandStream => Weather::Sand, Ab::SnowWarning => Weather::Snow, _ => Weather::None } }
-pub fn best_hit(b: &Battle, p: usize, t: usize) -> f32 {
-    let m = b.m(p); let mut x = 0.0f32;
+pub fn best_hit(b: &Battle, p: usize, t: usize) -> f32 { hits(b, p, t).0 }
+fn hits(b: &Battle, p: usize, t: usize) -> (f32, [f32; 4]) {
+    let m = b.m(p); let mut x = 0.0f32; let mut k = [0.0f32; 4];
     for s in 0..m.nm { let mv = b.mv(p, s); if mv.cat == Cat::Status || matches!(mv.fx, Fx::FakeOut | Fx::FirstImpression) { continue; }
         let mut d = b.expect(p, t, mv, matches!(mv.target, Target::Foes | Target::AllAdjacent)) as f32 * if mv.acc == 0 { 1.0 } else { (mv.acc as f32 / 100.0).min(1.0) };
-        if mv.has(flag::CHARGE) || mv.has(flag::RECHARGE) || mv.boom { d *= 0.6; } if d > x { x = d; } }
-    x
+        if mv.has(flag::CHARGE) || mv.has(flag::RECHARGE) || mv.boom { d *= 0.6; } if d > x { x = d; }
+        if matches!(mv.target, Target::Foes | Target::AllAdjacent) { k[0] = k[0].max(d); } if mv.prio > 0 { k[1] = k[1].max(d); } let q = if mv.cat == Cat::Physical { 2 } else { 3 }; k[q] = k[q].max(d); }
+    (x, k)
 }
 /// Two Pokémon face to face, in the weather one of them brings
 pub fn duel(a: &Mon, b: &Mon) -> Battle {
@@ -27,14 +31,15 @@ pub fn duel(a: &Mon, b: &Mon) -> Battle {
     let (x, y) = (sky(a.base_ab), sky(b.base_ab)); g.weather = if x != Weather::None { x } else { y }; if g.weather != Weather::None { g.wt = 5; }
     g
 }
-pub fn pair(a: &Mon, b: &Mon) -> (f32, f32) {
+pub fn pair(a: &Mon, b: &Mon) -> [(f32, [f32; 4]); 2] {
     let (a, b) = (mega_form(a), mega_form(b));
     let g = duel(&a, &b);
-    (best_hit(&g, 0, 2) / b.stats[0] as f32, best_hit(&g, 2, 0) / a.stats[0] as f32)
+    let share = |p: usize, t: usize, hp: u16| { let (x, k) = hits(&g, p, t); (x / hp as f32, k.map(|z| z / hp as f32)) };
+    [share(0, 2, b.stats[0]), share(2, 0, a.stats[0])]
 }
 pub fn chart(a: &[Mon], b: &[Mon]) -> Chart {
-    let mut c = [[[0.0; 4]; 4]; 2];
-    for i in 0..a.len().min(4) { for j in 0..b.len().min(4) { let (x, y) = pair(&a[i], &b[j]); c[0][i][j] = x; c[1][j][i] = y; } }
+    let mut c = Chart::default();
+    for i in 0..a.len().min(4) { for j in 0..b.len().min(4) { let [x, y] = pair(&a[i], &b[j]); (c.best[0][i][j], c.more[0][i][j]) = x; (c.best[1][j][i], c.more[1][j][i]) = y; } }
     c
 }
 
@@ -106,7 +111,7 @@ impl Replacer for Bench<'_> {
     }
 }
 
-type Joint = [Act; 2];
+pub type Joint = [Act; 2];
 /// How wide a pilot looks: single actions per Pokémon, joint actions in the matrix
 #[derive(Clone, Copy)] pub struct Width { pub one: usize, pub joint: usize, pub deep: bool, pub rounds: usize }
 pub const FAST: Width = Width { one: 4, joint: 3, deep: false, rounds: 1 };
@@ -153,7 +158,7 @@ fn singles(b: &Battle, p: usize, w: usize, out: &mut Vec<(Act, f32)>) {
     if !forced && !b.trapped(p) { for i in b.bench(s) { out.push((Act::Switch(i), 0.3)); } }
     out.sort_by(|x, y| y.1.total_cmp(&x.1)); out.truncate(w);
 }
-fn joints(b: &Battle, s: usize, w: usize, out: &mut Vec<(Joint, f32)>) {
+pub fn joints(b: &Battle, s: usize, w: usize, out: &mut Vec<(Joint, f32)>) {
     let (mut x, mut y) = (Vec::with_capacity(16), Vec::with_capacity(16));
     singles(b, s * 2, w, &mut x); singles(b, s * 2 + 1, w, &mut y);
     out.clear();
