@@ -244,7 +244,8 @@
    "end": null,
    "accounts": [
     "Stockvishy",
-    "StockvishDragonite"
+    "StockvishDragonite",
+    "Stockvish Bot"
    ],
    "engine": "059d7bc",
    "player": "v1.3.1 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models",
@@ -329,11 +330,12 @@
       "arm": "ace1",
       "team": "Team A (run5 built-02)",
       "style": "greedy",
-      "start": null,
+      "start": "2026-12-23T07:58:22Z",
       "end": null,
       "why": "149-50 on the ladder, our best record"
      }
-    ]
+    ],
+    "standIn": "Stockvish Bot"
    }
   },
   {

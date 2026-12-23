@@ -2,21 +2,27 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [Dragonite v1.3.2 against the new Tyranitar](#dragonite-v132-against-the-new-tyranitar), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
+- [Dragonite v1.3.2 against Tyranitar before v0.1](#dragonite-v132-against-tyranitar-before-v01), open teams, running (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.3.2 against v1.3.1](#dragonite-v132-against-v131), under ladder conditions (`ladder/`, `results/v132/`, `v132/`)
 - [Dragonite against Tyranitar](#dragonite-against-tyranitar), open teams in one simulator (`src/`, `results/`, `site/`)
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
-## Dragonite v1.3.2 against the new Tyranitar
+## Elo
+
+`python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
+between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## Dragonite v1.3.2 against Tyranitar before v0.1
 
 Tyranitar's searching player (`28d4b24f`, `tyranitar/docs/PLAYER.md`) against v1.3.2 (`059d7bc3`) in the match program below, with
 every team, spread and pick visible to both, 2 s a move each. `results/tyranitar2/run.sh` has the settings.
 
-- The new Tyranitar can't guess hidden sets yet, so this can't be played as on the ladder. v1.3.2's set guesses and memory have
+- This Tyranitar can't guess hidden sets, so this can't be played as on the ladder. v1.3.2's set guesses and memory have
   nothing to do here; what is left of it is the longer preview.
 - Tyranitar learned to predict from 7,421 of Dragonite's own decisions. Dragonite hasn't studied it back.
 - At team preview Dragonite takes 8 s and Tyranitar 2.4 s.
+- The networks are also given by environment (`run.sh`): at this commit the spec's `m=` and `hm=` don't reach team preview.
 
 ## Dragonite v1.3.2 against v1.3.1
 
@@ -54,6 +60,8 @@ Read a result with these in mind (the first three are from Dragonite's session):
 - Dragonite searches with the simulator that referees, so any rule that simulator gets wrong favours Dragonite.
 - `hp=0.9` makes Dragonite expect a human-like opponent, which is tuned for the ladder and costs it a little here; `ad`
   corrects for it during a game.
+- Its team preview used the repository's default networks, not v1.3.1's: the spec's `m=` and `hm=` don't reach it at this commit.
+  Found after the match; what it cost Dragonite wasn't measured.
 - Ten games say little about one pairing (about ±30 points). The total over all pairings is the result.
 - Open teams and no memory of opponents aren't ladder conditions.
 
