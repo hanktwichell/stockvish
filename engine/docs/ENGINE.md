@@ -1368,3 +1368,8 @@ See the log at the end of this file.
   The memory keeps what we chose, not only what the log shows: one knocked out before it moved never appears there,
   and those are the choices to learn from. Older memory files have no turn 1s of ours until rebuilt from the games
   (`node harness/opp_memory.js build`), which takes them from the logs.
+- Dec 23, **v1.3.3's preview with closed sheets**: 200 ladder previews of games no candidate network was trained on, each version's
+  preview choosing from what it knew then, five judges on the true sets. Over v1.3.2's preview: the race (`rc=6`, new
+  networks) +2.7±1.5 points on one guess at their sets, +2.5±1.5 on 16, **+2.8±1.5 on 16 with every other game played by
+  v1.3.1's human model (`rh=`)**, +3.7±1.5 if it knew their sets. All five judges put each of them ahead. v1.3.3 takes `rc=6` with `rh=`:
+  the differences among them are noise, and two models can't be fooled by the same mistake.
