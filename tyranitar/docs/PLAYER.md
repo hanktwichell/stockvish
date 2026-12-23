@@ -1,7 +1,7 @@
 # The player
 
 Tyranitar was built to tune spreads; the pilot that plays its tuning games looks one turn ahead. This is a separate player for real
-games at full thinking time. **Over 450 games at 2 s a move it beat Dragonite v1.3.1 at its ladder settings 303-147, 67.3% ± 2.4**, the
+games at full thinking time. **Over 450 games at 2 s a move it beat Dragonite v1.3.1 at its ladder settings 303-147, 67.3%** (95% range 63.0-71.7), the
 reverse of the first match (`versus/results`), which the one-turn pilot lost with 33%.
 
 ```rust
@@ -30,6 +30,8 @@ More time doesn't help it: 400 ms a move against 100 ms scored 47.9% ± 3.0 in s
 from expecting the right things, not from depth.
 
 ## Results
+
+Every ± is one standard error; the 95% range is about twice as wide.
 
 Dragonite is `search:2000:hp=0.9:p=2400:max:ad:te=5` with the v1.3.1 networks; 2 s a move each, the 15 teams of the first match with the same
 spreads on both sides, `engine/`'s simulator as referee. No action had to be replaced and no rule was read differently.

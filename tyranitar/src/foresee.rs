@@ -62,15 +62,19 @@ pub fn expect<J: Judge + ?Sized>(r: &Reader, judge: &J, c: &Chart, b: &Battle, s
 pub fn sensible(f: &[[f32; F]]) -> Vec<f32> { let w: Vec<f32> = f.iter().map(|x| (2.0 * x[0]).exp()).collect(); let t: f32 = w.iter().sum(); f.iter().zip(w).map(|(x, w)| 0.5 * x[9] + 0.35 * w / t + 0.15 / f.len() as f32).collect() }
 /// How far to count on the predictions in this game. Each action seen moves the odds between the fitted player and any other;
 /// they start at `start` and stay within reach, so a player who changes is noticed.
-#[derive(Clone)] pub struct Watch { pub odds: f32, pub cap: f32, last: Vec<Guess> }
+#[derive(Clone)] pub struct Watch { pub odds: f32, pub cap: f32, /// what was guessed last, in each world their sets could make
+    last: Vec<Vec<Guess>> }
 pub const REACH: f32 = 4.0;
 impl Watch {
     /// `start`: the chance, before the first move, that this is the fitted player; `cap`: the trust in a player who surely is
     pub fn new(start: f32, cap: f32) -> Watch { let p = start.clamp(0.001, 0.999); Watch { odds: (p / (1.0 - p)).ln().clamp(-REACH, REACH), cap, last: vec![] } }
     pub fn trust(&self) -> f32 { self.cap / (1.0 + (-self.odds).exp()) }
-    pub fn guess(&mut self, g: Vec<Guess>) { self.last = g; }
+    pub fn guess(&mut self, g: Vec<Guess>) { self.last = vec![g]; }
+    pub fn guess_worlds(&mut self, g: Vec<Vec<Guess>>) { self.last = g; }
     /// What the other side did where `guess` was made
-    pub fn saw(&mut self, b: &Battle, side: usize, did: &Joint) { let (mut p, mut e) = (0.0, 0.0); for x in self.last.drain(..) { if same(b, side, &x.0, did) { p += x.1; e += x.2; } } if e > 0.0 { self.odds = (self.odds + (p.max(1e-3) / e).ln().clamp(-2.0, 2.0)).clamp(-REACH, REACH); } }
+pub fn saw(&mut self, b: &Battle, side: usize, did: &Joint) { self.saw_if(|_, x| same(b, side, x, did)); }
+    /// The same with only part of it seen: whether action `x` in world `z` fits
+    pub fn saw_if(&mut self, fits: impl Fn(usize, &Joint) -> bool) { let (mut p, mut e) = (0.0, 0.0); for (z, l) in self.last.drain(..).enumerate() { for x in l { if fits(z, &x.0) { p += x.1; e += x.2; } } } if e > 0.0 { self.odds = (self.odds + (p.max(1e-3) / e).ln().clamp(-2.0, 2.0)).clamp(-REACH, REACH); } }
 }
 /// The same action, whatever target is named where it makes no difference
 pub fn same(b: &Battle, side: usize, x: &Joint, did: &Joint) -> bool { (0..2).all(|i| match (x[i], did[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: q, target: t, .. }) => slot == q && (target == t || b.mv(side * 2 + i, slot).target != Target::Normal), (x, y) => x == y }) }

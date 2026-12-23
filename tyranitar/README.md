@@ -14,7 +14,7 @@ regulation's (+0.24% ± 0.14). Since those
 tests it learns from other teams' tunings too, and gained half as much again on 40 teams it had not seen. [Results and limits](docs/RESULTS.md) · [How it works](docs/METHOD.md)
 
 **It also plays.** A separate player that searches several turns and predicts the opponent beat Dragonite v1.3.1 at its ladder
-settings 303-147 (67.3% ± 2.4) at 2 s a move, with both teams fully visible. It can't play the ladder yet: it doesn't guess hidden
+settings 303-147 (67.3%, 95% range 63.0-71.7) at 2 s a move, with both teams fully visible. It can't play the ladder yet: it doesn't guess hidden
 sets. [The player](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
