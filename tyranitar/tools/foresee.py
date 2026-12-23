@@ -34,7 +34,7 @@ if init:
     z = np.fromfile(init, np.float32); mean, scale = z[:F].copy(), z[F:2 * F].copy(); at = 2 * F
     with torch.no_grad():
         for q in (net.a.weight, net.a.bias, net.b.weight, net.b.bias, net.c.weight, net.m.weight.T): k = q.numel(); w = torch.from_numpy(z[at:at + k].copy()); q.copy_(w.reshape(q.shape[1], q.shape[0]).T if q.dim() == 2 else w); at += k
-o = torch.optim.AdamW([{"params": [p for n, p in net.named_parameters() if n != "m.weight"], "weight_decay": 1e-3}, {"params": [net.m.weight], "weight_decay": 0.1}], 2e-3); steps = epochs * (len(tr) // bs + 1); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=steps); rng = np.random.default_rng(1)
+o = torch.optim.AdamW([{"params": [p for n, p in net.named_parameters() if n != "m.weight"], "weight_decay": 1e-3}, {"params": [net.m.weight], "weight_decay": 0.1}], 2e-3); steps = max(1, epochs * (len(tr) // bs + 1)); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=steps); rng = np.random.default_rng(1)
 def score(p):   # log loss and how often the likeliest action was the one taken
     l = c = 0
     for q, k in p: l -= np.log(max(q[k].sum(), 1e-6)); c += q.argmax() in k
@@ -46,6 +46,8 @@ def guess(f):
 soft = lambda x: np.exp(x - x.max()) / np.exp(x - x.max()).sum()
 print(len(tr), "decisions to learn from,", len(te), "held out,", len(games), "games"); print("any option alike:     ", score([(np.full(len(r[2]), 1 / len(r[2])), r[1]) for r in te])); print("balanced play:        ", score([(0.9 * r[2][:, 9] + 0.1 / len(r[2]), r[1]) for r in te]))
 for name, i in (("best against balanced ", 0), ("best against keen play", 2)): print(name + ":", score([(soft(r[2][:, i] * 3), r[1]) for r in te]))
+if init: print(init + ":", score(guess(te)))
+if not epochs: sys.exit()      # only says how well --init does
 for e in range(epochs):
     ix = rng.permutation(len(tr)); tot = 0
     for i in range(0, len(tr), bs): x, m, k = pack([tr[j] for j in ix[i:i + bs]]); z = net(x, m); l = (torch.logsumexp(z, 1) - torch.logsumexp(z.masked_fill(~k, -1e9), 1)).mean(); o.zero_grad(); l.backward(); o.step(); sch.step(); tot += l.item() * len(k)
