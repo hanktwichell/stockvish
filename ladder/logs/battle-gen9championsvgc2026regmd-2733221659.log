@@ -1,0 +1,169 @@
+|t:|1798008153
+|gametype|doubles
+|player|p1|Stockvishy|266|1715
+|player|p2|Opponent|169|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798008161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798008163
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|163/189
+|move|p2a: Dragapult|Dragon Darts|p1b: Staraptor
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|48/189
+|-anim|p2a: Dragapult|Dragon Darts|p1a: Ceruledge
+|-damage|p1a: Ceruledge|57/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|94/150|[from] item: Sitrus Berry
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798008165
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Dragapult|Dragon Darts|p1a: Ceruledge
+|-damage|p1a: Ceruledge|1/150
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|177/207
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|69/100
+|-heal|p1a: Ceruledge|27/150|[from] drain|[of] p2b: Charizard
+|
+|upkeep
+|turn|3
+|
+|t:|1798008168
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Charizard|Heat Wave|p1b: Kingambit|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|1/100
+|-heal|p1a: Ceruledge|85/150|[from] drain|[of] p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798008169
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|48/189
+|turn|4
+|
+|t:|1798008171
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798008171
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798008174
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|24/189
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|63/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p1b: Staraptor|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798008176
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|27/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Sneasler|Gunk Shot|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798008176
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|7
+|
+|t:|1798008178
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Ninetales|Freeze-Dry|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798008180
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy
