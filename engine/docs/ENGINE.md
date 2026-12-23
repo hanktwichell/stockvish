@@ -1464,3 +1464,10 @@ See the log at the end of this file.
     choices twice in each of the four guesses at their sets: on 27 real turns 605 ms of the 2 s on average and up to 2.2 s, so 8 of them
     got no lookahead at all. Shared, it takes 87 ms and every turn gets one. Yet the moves are no better: -0.16 ±0.41 points a move over
     1,352 hidden-sheet turns, and no better on turn 1 either (-0.19 ±1.28). The setting stays in the code, off.
+  - *More time to search.* 6 s a move against 2 s (about what three cores would give): -0.51 ±0.82 points a move on 266 hidden-sheet turns.
+    A small sample, but no sign that search time is what limits the engine, so v1.8 doesn't ask for a second thread.
+- Dec 23, **playing on beats the evaluation at naming the winner** (`src/bin/posval.rs`). A position's value taken as the mean of the value
+  network's after a few turns of the human model on both sides, scored against who really won, on 2,742 ladder positions no network was
+  trained on (1,184 games, log loss, each recalibrated the same way): the network alone 0.434; one turn on 0.420, two 0.418, four 0.422, eight 0.427,
+  to the end 0.428. Two turns are 0.016 ±0.010 better than the network. No refit of the network ever gained as much, so v1.8's first
+  aim is to teach the network those two-turn values (many positions, little noise), instead of single results.
