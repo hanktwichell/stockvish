@@ -90,8 +90,9 @@ same code, 2 s a move.
 | Dragonite v1.5, 8 s at preview for both; Tyranitar with the ladder network, but not yet predicting picks | **226-174, 56.5%** | 52-61% |
 | the same, now predicting picks; 7.5 s at preview for Tyranitar (v1.2) | **121-79, 60.5%** | 54-67% |
 | the same pairings with v1.3 | 119-81, 59.5% | 53-66% |
+| the same pairings with v1.4, without its memory | 125-75, 62.5% | 56-69% |
 
-No decision needed a fallback in any (2,070, 4,017, 1,966 and 1,981). The third match had the pairings of the second's first 200 games, of which
+No decision needed a fallback in any (2,070, 4,017, 1,966, 1,981 and 1,963). The third match had the pairings of the second's first 200 games, of which
 the version before had won 108: predicting picks changed the score by +6.5 points ± 8.8 (95%), so a gain against Dragonite isn't shown. v1.3 scored 1 point less than v1.2, ± 9.5. In all but the first both guess sets from the same file of real teams, with our own 15 taken
 out, and Dragonite plays without its memory of earlier opponents.
 
@@ -206,7 +207,7 @@ our side had 1 s. The memory started empty.
 still be worth the half point the replayed previews show; 400 games can't tell. The gain on the ladder will be smaller too: six opponents that never change
 is the best case for a memory, and these six always play the same way.
 
-Without memory v1.4 should play as v1.3 does; a 200-game check of that is still running.
+Without memory v1.4 plays about as v1.3 does: 125-75 against Dragonite v1.5 where v1.3 had 119-81 (+3.0 points ± 8.8).
 
 The memory file holds other players' names, so it stays out of the repository.
 
