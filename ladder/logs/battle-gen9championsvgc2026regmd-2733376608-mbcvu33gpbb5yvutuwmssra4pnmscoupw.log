@@ -1,0 +1,147 @@
+|t:|1798040496
+|gametype|doubles
+|player|p1|Stockvishy|266|1683
+|player|p2|Opponent|266|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798040561
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Primarina|Primarina, L50, M|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798040591
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|90/100
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2a: Regidrago|flinch
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798040620
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|move|p2b: Whimsicott|Encore|p1b: Primarina
+|-start|p1b: Primarina|Encore
+|move|p2a: Regidrago|Dragon Energy|p1a: Heatran|[spread] p1a
+|-immune|p1b: Primarina
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|129/198
+|-damage|p2a: Regidrago|81/100|[from] item: Life Orb
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798040650
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|77/100
+|-damage|p2b: Sneasler|47/100
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798040675
+|move|p2b: Sneasler|Gunk Shot|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Basculegion|Flip Turn|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|t:|1798040705
+|switch|p2a: Regidrago|Regidrago, L50|81/100|[from] Flip Turn
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798040707
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798040733
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|87/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798040759
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|66/100
+|move|p1b: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|28/100
+|-status|p2a: Regidrago|par
+|move|p2b: Sneasler|Gunk Shot|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2a: Regidrago|par
+|
+|-heal|p2b: Sneasler|58/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|35/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798040785
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|-damage|p2a: Regidrago|25/100 par|[from] item: Life Orb
+|
+|win|Opponent
