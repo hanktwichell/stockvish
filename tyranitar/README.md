@@ -18,7 +18,9 @@ hidden sets at once. `ladder/` lets the Showdown harness run it like the first e
 v1.5 121-79 (95% range 54-67%). v1.3 adds what people do and plays about as well. v1.4 remembers
 earlier games with the same player: 326-74 against six returning teams, 267-133 without the memory. v1.5 also remembers
 how their first turns and ours went, and is about even with v1.4 against Dragonite v1.7 (113-87, v1.4 109-91). v1.6 plays the same and keeps searching in
-very long games; with it our ladder teams have Tyranitar's spreads. [The player and its results](docs/PLAYER.md)
+very long games; with it our ladder teams have Tyranitar's spreads. v1.7 is for best-of-three with open team
+sheets: it remembers the match's earlier games and sees the opponent's natures. Over 2,250 games with both sides remembering, v1.4 lost to Dragonite v1.7 1,041-1,209 and beat
+v1.6 1,200-1,050, so the 200-game results above flatter it. [The player and its results](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows
@@ -45,6 +47,8 @@ the whole tuned team meets the old one in new games; if it doesn't hold up, noth
 | `meta` | what to expect on teams now, and what is rising and falling (`asof=2026-12-05` for any day, `back=14`) |
 | `field out=FILE` | opponents drawn from the expected metagame, as pastes for any other tool |
 | `fill TEAMS` | likely spreads for open team sheets that show none |
+| `change TEAMS opponents=FILE fresh=FILE` | which single change of a move, item, set or Pokémon would help a team most: a race in quick games, the best checked against fresh opponents |
+| `rate TEAMS OPPONENTS` | how often whole teams win in quick games; over our 15 teams this agrees with the ladder at a correlation of 0.4 to 0.5 |
 | `duel OLD NEW OPPONENTS` | two versions of the same teams in paired games; only stat points and natures may differ |
 | `backtest` | how well past events predicted the next one, by setting |
 

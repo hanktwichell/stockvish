@@ -1,5 +1,6 @@
 pub mod battle;
 pub mod bring;
+pub mod change;
 pub mod dex;
 pub mod explain;
 pub mod memory;

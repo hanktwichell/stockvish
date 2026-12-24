@@ -257,7 +257,7 @@ of 11,032 had got there. Otherwise it plays v1.5's games move for move (320 game
 [RESULTS.md](RESULTS.md).
 
 **Better judgement didn't win more.** `ladder/`'s `judged` scores value networks on who won 1,006 later ladder games and 1,105 of people's. The large network of `src/value.rs`, trained
-on 18,000 real games after self-play, has a log loss of 0.402 and 0.467 there, the one in use 0.418 and 0.496; the small network taught by it gets 0.409 and 0.476 at no cost in speed. In play:
+on 15,866 real games after self-play, has a log loss of 0.402 and 0.467 there, the one in use 0.418 and 0.496; the small network taught by it gets 0.409 and 0.476 at no cost in speed. In play:
 
 | | large, slower | small, taught by it |
 |---|---|---|
@@ -267,6 +267,26 @@ on 18,000 real games after self-play, has a log loss of 0.402 and 0.467 there, t
 | self-play at 0.1 s, 1,200 games | | 48.9% ± 2.6 |
 
 `TYR_JUDGE=FILE` plays with such a network; none is included.
+
+## v1.7: best-of-three, open sheets
+
+With open sheets the harness read no memory of earlier games and dropped the natures the sheets show. Dragonite's session fixed both in `engine/` (reported from here); v1.7 is Tyranitar built
+on that and set up to use it: `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=...` with `TYR_TRUST=0.3/0.05/0.5/0.95`. The last number of `mw` makes a game the opponent lost
+count 0.35 times as much, since people change their plan after a loss. With closed sheets it plays as v1.6 does.
+
+500 best-of-three matches each in Showdown against Dragonite v1.7, tuned Team S against the teams of recent ladder opponents, 0.15 s a move, the same opponents and seeds. In half of
+the matches Dragonite remembers the earlier games too.
+
+| | v1.6's setup | v1.7 | difference |
+|---|---|---|---|
+| matches won | 67.0% | 70.4% | +3.4 ± 5.4 |
+| games won | 61.9% | 64.4% | +2.5 ± 3.7 |
+| second and later games | 59.7% | 63.1% | +3.4 ± 4.9 |
+
+So it is no worse, and probably a little better; the test can't tell which of the changes does it. The opponents' stat points came from the lists the engine guesses from,
+which may flatter the natures somewhat.
+
+Ladder checks with open sheets and the tuned teams: 3,377 decisions, no illegal move and no fallback; slowest move 2.04 s, slowest preview 7.7 s, largest process 96 MB.
 
 ## Predicting people
 
