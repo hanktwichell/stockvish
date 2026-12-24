@@ -1,7 +1,115 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T09:48:58.122Z",
+ "updated": "2026-12-24T09:51:39.549Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733749037",
+   "date": "2026-12-24T09:50:21.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "rating": 1277,
+   "ratingAfter": null,
+   "oppRating": 1578,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Registeel",
+    "Kingambit",
+    "Floette-Eternal",
+    "Glimmora",
+    "Basculegion",
+    "Meganium"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Glimmora",
+      "Registeel",
+      "Floette-Eternal"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733749038"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733748672",
+   "date": "2026-12-24T09:48:44.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "tyranitar-1.7",
+   "arm": "bo3-1",
+   "bot": "Stockvishy",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1265,
+   "ratingAfter": 1277,
+   "oppRating": 1068,
+   "opp": "7bf57c9deb",
+   "oppBot": true,
+   "oppTeam": [
+    "Salamence",
+    "Incineroar",
+    "Rillaboom",
+    "Basculegion",
+    "Sneasler",
+    "Floette-Eternal"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Incineroar",
+      "Rillaboom",
+      "Basculegion",
+      "Sneasler"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733748673"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Incineroar",
+      "Rillaboom",
+      "Floette-Eternal",
+      "Sneasler"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733748853"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733748201",
    "date": "2026-12-24T09:46:41.000Z",
