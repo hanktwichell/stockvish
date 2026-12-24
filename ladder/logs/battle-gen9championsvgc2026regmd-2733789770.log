@@ -1,0 +1,409 @@
+|t:|1798115506
+|gametype|doubles
+|player|p1|Opponent|102|1635
+|player|p2|Stockvishy|266|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Registeel, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798115513
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Registeel|Registeel, L50|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Registeel|unboost|[from] ability: Clear Body|[of] p1a: Registeel
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798115548
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Basculegion|Flip Turn|p2b: Gholdengo
+|-damage|p2b: Gholdengo|139/183
+|
+|t:|1798115550
+|switch|p1b: Salamence|Salamence, L50, M|100/100|[from] Flip Turn
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p2a: Salamence|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|87/100
+|-damage|p1b: Salamence|52/100
+|move|p2b: Gholdengo|Trick|p1a: Registeel
+|-activate|p2b: Gholdengo|move: Trick|[of] p1a: Registeel
+|-item|p1a: Registeel|Choice Specs|[from] move: Trick
+|-item|p2b: Gholdengo|Leftovers|[from] move: Trick
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|2
+|
+|-heal|p2b: Gholdengo|150/183|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798115574
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Gholdengo|Power Gem|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|2
+|
+|-heal|p2b: Gholdengo|161/183|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115577
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|3
+|
+|t:|1798115603
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Gholdengo|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|52/100
+|move|p1b: Incineroar|Parting Shot|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|2
+|
+|-heal|p2b: Gholdengo|172/183|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798115626
+|move|p2a: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|83/100
+|-damage|p1b: Incineroar|19/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|44/100|[from] item: Sitrus Berry
+|move|p2b: Gholdengo|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2b: Gholdengo|183/183|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115628
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798115641
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Salamence|Hyper Voice|p1a: Registeel|[spread] p1a,p1b
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|80/100
+|-damage|p1b: Basculegion|54/100
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|23/207
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p1b: Basculegion|61/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|35/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|86/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798115645
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2b: Rillaboom|47/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|92/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798115648
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|67/100
+|-damage|p2b: Rillaboom|32/207|[from] Recoil
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2b: Rillaboom|44/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|73/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798115652
+|move|p2b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|151/187
+|move|p2a: Sneasler|Rock Slide|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|65/100
+|cant|p1a: Registeel|flinch
+|
+|-heal|p2a: Sneasler|162/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|71/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798115655
+|switch|p2b: Salamence|Salamence-Mega, L50, M|172/172
+|move|p2a: Sneasler|Rock Slide|p1a: Registeel|[miss]
+|-miss|p2a: Sneasler|p1a: Registeel
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2a: Sneasler|173/187|[from] Grassy Terrain
+|-heal|p1a: Registeel|77/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798115658
+|move|p2a: Sneasler|Dire Claw|p1a: Registeel
+|-immune|p1a: Registeel
+|move|p2b: Salamence|Draco Meteor|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|71/100
+|-unboost|p2b: Salamence|spa|2
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|11
+|
+|t:|1798115660
+|move|p2a: Sneasler|Close Combat|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|126/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|12
+|
+|t:|1798115662
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|13
+|
+|t:|1798115664
+|move|p2a: Sneasler|Dire Claw|p1a: Registeel
+|-immune|p1a: Registeel
+|move|p2b: Gholdengo|Power Gem|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|68/100
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|14
+|
+|t:|1798115667
+|move|p2a: Sneasler|Dire Claw|p1a: Registeel
+|-immune|p1a: Registeel
+|move|p2b: Gholdengo|Power Gem|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|66/100
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|15
+|
+|t:|1798115670
+|move|p2a: Sneasler|Close Combat|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p2b: Gholdengo|Make It Rain|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|62/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|16
+|
+|t:|1798115672
+|move|p2a: Sneasler|Dire Claw|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p2b: Gholdengo|Make It Rain|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|58/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|upkeep
+|turn|17
+|
+|t:|1798115675
+|switch|p2b: Rillaboom|Rillaboom, L50, M|56/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Sneasler|Dire Claw|p1a: Registeel
+|-immune|p1a: Registeel
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2a: Sneasler|184/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|64/100|[from] Grassy Terrain
+|upkeep
+|turn|18
+|
+|t:|1798115679
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p2a: Sneasler|Rock Slide|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|57/100
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Registeel|63/100|[from] Grassy Terrain
+|upkeep
+|turn|19
+|
+|t:|1798115682
+|move|p2a: Sneasler|Dire Claw|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p2b: Gholdengo|Make It Rain|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|57/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p1a: Registeel|63/100|[from] Grassy Terrain
+|upkeep
+|turn|20
+|
+|t:|1798115684
+|switch|p2b: Rillaboom|Rillaboom, L50, M|68/207
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p2b: Rillaboom|80/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|69/100|[from] Grassy Terrain
+|upkeep
+|turn|21
+|
+|t:|1798115687
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p2a: Sneasler|Rock Slide|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|60/100
+|move|p1a: Registeel|Amnesia|p1a: Registeel
+|-boost|p1a: Registeel|spd|0
+|
+|-heal|p1a: Registeel|66/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|22
+|
+|t:|1798115689
+|switch|p2b: Salamence|Salamence-Mega, L50, M|126/172
+|move|p2a: Sneasler|Rock Slide|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|59/100
+|-activate|p1a: Registeel|move: Struggle
+|move|p1a: Registeel|Struggle|p2b: Salamence
+|-damage|p2b: Salamence|114/172
+|-damage|p1a: Registeel|34/100|[from] recoil
+|
+|upkeep
+|turn|23
+|
+|t:|1798115692
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Rillaboom|Rillaboom, L50, M|80/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-activate|p1a: Registeel|move: Struggle
+|move|p1a: Registeel|Struggle|p2a: Gholdengo
+|-damage|p2a: Gholdengo|169/183
+|-damage|p1a: Registeel|9/100|[from] recoil
+|
+|-heal|p2a: Gholdengo|180/183|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|183/183|[from] item: Leftovers
+|-heal|p2b: Rillaboom|92/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|14/100|[from] Grassy Terrain
+|upkeep
+|turn|24
+|
+|t:|1798115696
+|move|p2b: Rillaboom|Fake Out|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|10/100
+|move|p2a: Gholdengo|Power Gem|p1a: Registeel
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|8/100
+|cant|p1a: Registeel|flinch
+|
+|-heal|p2b: Rillaboom|104/207|[from] Grassy Terrain
+|-heal|p1a: Registeel|13/100|[from] Grassy Terrain
+|upkeep
+|turn|25
+|
+|t:|1798115699
+|move|p2b: Rillaboom|Grassy Glide|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|147/183
+|move|p2a: Gholdengo|Shadow Ball|p1a: Registeel
+|-damage|p1a: Registeel|6/100
+|-activate|p1a: Registeel|move: Struggle
+|move|p1a: Registeel|Struggle|p2b: Rillaboom
+|-damage|p2b: Rillaboom|86/207
+|-damage|p1a: Registeel|0 fnt|[from] recoil
+|faint|p1a: Registeel
+|
+|win|Stockvishy
