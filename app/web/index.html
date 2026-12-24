@@ -18,6 +18,7 @@
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
       <button data-tab="battle" class="tab">Battle Assistant</button>
+      <button data-tab="meta" class="tab">Meta</button>
       <button data-tab="watch" class="tab">Watch</button>
     </nav>
     <div class="settings">
@@ -62,11 +63,15 @@
           <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
           <button id="beat-team" title="Find teams built to beat the opponent's team in the Battle Assistant (e.g. an event winner you expect to face)">Beat their team</button>
         </div>
+        <div class="row wrap hidden" id="against-row"><label class="field-inline">Test against <select id="against"></select></label></div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="finder-results"></div>
       <div id="curated"></div>
     </section>
+
+    <!-- META -->
+    <section id="tab-meta" class="tab-panel hidden"><div id="meta"><div class="card"><p class="muted">Loading the forecast…</p></div></div></section>
 
     <!-- BATTLE ASSISTANT -->
     <section id="tab-battle" class="tab-panel hidden">
@@ -237,6 +242,7 @@
   <script src="battle-image.js"></script>
   <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
+  <script src="meta.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

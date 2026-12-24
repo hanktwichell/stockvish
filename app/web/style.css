@@ -480,3 +480,42 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .file-button:hover span { border-color: var(--accent); }
 .file-button:focus-within span { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { .watch-video { min-width: 100%; } .watch-sides { gap: 10px; } }
+
+/* The Meta tab */
+.scroll-x { overflow-x: auto; }
+.meta-cols { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 8px 32px; align-items: start; }
+.meta-cols.even { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.meta-cols h3:first-child, .meta-cols h4 { margin-top: 4px; }
+.fore-table { min-width: 560px; }
+.fore-table td { vertical-align: middle; }
+.fore { position: relative; width: 46%; height: 34px; }
+.fore-head { font-weight: 400; }
+.fore-head .key { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; white-space: nowrap; }
+.key i { position: static; display: inline-block; }
+.key i.fore-bar { width: 16px; height: 10px; }
+.key i.fore-range { width: 18px; }
+.fore-bar { position: absolute; left: 0; top: 11px; height: 12px; background: var(--accent); border-radius: 0 4px 4px 0; opacity: .55; }
+.fore-range { position: absolute; top: 16px; height: 2px; background: var(--text); }
+.fore-last { position: absolute; top: 7px; width: 2px; height: 20px; background: var(--blue); }
+.season { border-collapse: separate; border-spacing: 2px; width: auto; }
+.season td { min-width: 38px; padding: 4px 6px; text-align: center; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--accent) calc(var(--p) * .5), transparent); }
+.season th { border: 0; padding: 2px; font-weight: 500; text-align: center; }
+.season tr:first-child th { text-align: left; color: var(--muted); padding-left: 6px; }
+.season .new-reg { border-left: 2px solid var(--line); }
+.season .row-head { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; padding-right: 8px; }
+.event-pick { writing-mode: vertical-rl; transform: rotate(180deg); background: transparent; border: 1px solid transparent; color: var(--text); padding: 6px 4px; font-size: 14px; min-height: 118px; text-align: left; }
+.event-pick span { margin-top: 6px; display: inline-block; margin-block-start: 0; margin-inline-start: 7px; color: var(--muted); font-size: 13px; }
+.event-pick:hover { background: var(--panel-2); }
+.event-pick[aria-pressed=true] { background: var(--mark); border-color: var(--mark-line); font-weight: 600; }
+.answers { width: auto; }
+.answers td:first-child { padding-right: 28px; }
+.facts { margin: 8px 0; padding-left: 20px; }
+.facts li { margin: 4px 0; }
+.mini-six { display: inline-flex; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .meta-cols, .meta-cols.even { grid-template-columns: minmax(0, 1fr); }
+  .season .row-head .pk { font-size: 13px; }
+  .fore-table { min-width: 500px; }
+  .fore { width: 27%; }
+  .fore-head .key { display: flex; }
+}

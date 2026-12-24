@@ -198,6 +198,16 @@ Open questions for the next round:
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
 
+## The meta forecast, blind
+
+Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).
+
+| Average over 16 majors | Forecast | Three weeks online | Last major | Last three | Best possible |
+|---|---|---|---|---|---|
+| Team slots right | **88.6%** | 87.0% | 80.4% | 79.8% | 94.8% |
+
+The fifth of the field rated best before each event won 55.6% of its matches, the worst 42.2%. Players near its ten best teams won 53.7%, near the last top 8 52.9%: no clear difference.
+
 ## What predicts real results?
 
 **The question.** The finder ranks teams, so its score should agree with how teams really do. The Teams project's event files hold every player's six and record for 11 online Reg M-D tournaments (1,641 entries, 9,042 match results) and 22 Reg M-C ones (4,043 entries, 23,726). Sets aren't in them, so each Pokémon got its common set, as in the finder. Every distinct team played a field of 60 of them, or 24 in Reg M-C (`scripts/finder-vs-tournaments.ts` and `.py`; the default field is 30).
