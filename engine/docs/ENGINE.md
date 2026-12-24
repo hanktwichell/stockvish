@@ -1517,3 +1517,23 @@ See the log at the end of this file.
     1.285, only 435 choices): most of the gain needs no name.
   - *Comparing options* (`human::Pool`): each option's score sees the maximum and mean of all of the slot's options through a second layer. It costs
     about half as much again as the scoring before, after the sums were kept in registers.
+  - **It doesn't play better** (Dec 24). The model with its refitted second look (surprise a decision of the reply network: ladder 2.25 to 2.02, people
+    2.45 to 2.31) against v1.7's settings, each choosing at 2 s, the choices judged by 512 played-out games each against what the other side really did
+    (`offeval --judge none --save`, then `--choices`), points of win chance a move:
+
+    | | 1,511 ladder turns, hidden sheets | 3,060 turns of people's games |
+    |---|---|---|
+    | the new opponent model | +0.06 ±0.44 | -0.13 ±0.31 |
+    | and 8 guesses at hidden sets, first pass shared (`nd=8:fp=1`) | +0.17 ±0.47 | |
+
+    The two choose the same move in half the turns, and where they differ it's by moves worth about the same. So a clearly better
+    prediction of people is worth no more than half a point a move. An early lean against it on people's games (-0.6 ±0.6 after 892 turns) was noise. The
+    judge plays on like v1.7's model, which may favour v1.7; two other judges are still to be asked. No v1.8 from this alone.
+- Dec 24, **Dragonite tunes its own spreads** (`src/bin/spreadtune.rs`, asked for by the owner). `spreadopt`'s 1v1 races proposed bulk that lost games, so
+  now games decide everything. Every game deals each of our six a candidate spread; blocks of eight games share opponent, previews and dice, and are
+  compared within the block; one Bayesian regression reads all six at once: what moving first, hitting hard and lasting are worth to *this* Pokémon on *this*
+  team, plus a remainder for each spread. Thompson sampling deals the next games and picks new candidates from the whole grid (any nature, any split).
+  First 400,000 games by the model of people's play at 3,400 a second, which count a tenth, then 60,000 in Dragonite's own style, one turn deep (`lite` in
+  `player.rs`, 140-270 a second), against people's play and against itself. Opponents (`tools/logs/tune_field.py`): 350 people's teams from the public replays and
+  the 50 sixes our bots meet most (`teambuilder/meta/ladder-field` on main), half of the games each, the latter previewing as they really do. The whole new team then meets the
+  old one in new games against 350 other people's teams, the regulars with spreads drawn anew. About 11 minutes a team.
