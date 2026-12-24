@@ -2,7 +2,7 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- Salamence v1.0 (`c25e1e54`) against Tyranitar v1.7 (`9347bdc0`), under ladder conditions, running on a fifth machine (branch `claude/versus-salamence2`) (`results/salamence2/`, `salamence2/`)
+- [Salamence v1.0 against Tyranitar v1.7](#salamence-v10-against-tyranitar-v17), under ladder conditions (`results/salamence2/`, `salamence2/`)
 - [Dragonite v1.7 against Salamence v1.0](#dragonite-v17-against-salamence-v10), under ladder conditions (`results/salamence1/`, `salamence1/`)
 - [Dragonite v1.7 against Tyranitar v1.5](#dragonite-v17-against-tyranitar-v15), the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions (`results/tyranitar4/`, `tyranitar4/`)
@@ -26,6 +26,14 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## Salamence v1.0 against Tyranitar v1.7
+
+**Salamence won 1,219-1,031 (54.2% ± 2.4)**; see `results/salamence2/RESULTS.md`.
+
+Salamence `c25e1e54` against Tyranitar `9347bdc0`, with the same teams, order and sides as the matches below, Salamence in Dragonite's seat.
+Tyranitar has its ladder setting for unknown players (`TYR_TRUST`) and remembers earlier games; Salamence keeps nothing. With hidden teams v1.7
+plays like v1.5.
 
 ## Dragonite v1.7 against Salamence v1.0
 
