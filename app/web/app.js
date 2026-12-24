@@ -1274,13 +1274,13 @@ const backCell = back => `<span class="back">${back.map(n => `<span class="pk">$
 /** Marks the pick you made last game. */
 const lastTag = (p, last) => (last && samePick(p, last) ? '<span class="tag last-pick" title="What you brought and led in your last game against them">last game</span>' : '');
 /** The recommendation at the top of a preview card, with the actions that follow from it. */
-const previewCallout = (best, win) => `<div class="callout">
+const previewCallout = (best, win, why = false) => `<div class="callout">
       <div class="callout-main">
         <div class="callout-label">Bring</div>
         <div class="callout-pick">${leadCell(best.lead)}<span class="callout-sep">lead</span>${backCell(best.back)}<span class="callout-sep">back</span></div>
         <div class="muted small">Win chance <b class="win">${win}</b></div>
       </div>
-      <div class="callout-actions"><button class="primary" data-lead-best title="Put this bring and lead on the battle board">Start with this</button>${planBtn()}</div>
+      <div class="callout-actions"><button class="primary" data-lead-best title="Put this bring and lead on the battle board">Start with this</button>${why ? '<button id="why-lead" title="How this lead does against each lead they are likely to open with, its weak spot, and what it depends on">Why this lead</button>' : ''}${planBtn()}</div>
     </div>`;
 
 /** The one-on-one matchup heat table (both engines' preview cards). */
@@ -1292,6 +1292,51 @@ function matchupDetails(t) {
       </table></div>
       <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
     </details>`;
+}
+
+/* ---------------- why this lead ---------------- */
+
+/** "Why this lead" (src/engine/lead-coach.ts): opens under the recommendation. `ask` is what the preview asked with. */
+function wireWhyLead(out, ask, pick) {
+  $('#why-lead', out)?.addEventListener('click', async e => {
+    const box = $('#lead-coach', out), btn = e.currentTarget;
+    btn.disabled = true;
+    box.innerHTML = '<p class="muted small">Playing this lead against each of theirs…</p>';
+    try {
+      const r = await api('/api/lead-coach', { ...ask, pick });
+      box.innerHTML = r ? leadCoachHtml(r) : '<p class="muted">The quick games can\u2019t play one of these teams, so there is nothing to explain it with.</p>';
+    } catch (err) { box.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+    btn.disabled = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+/** Every sentence states a number from the games or the damage table; a cause only when taking it away cost games. */
+function leadCoachHtml(r) {
+  const pair = l => l.map(esc).join(' + '), weak = r.leads[r.weak], several = r.leads.length > 1;
+  const hit = h => (h ? `${esc(h.from)}'s ${esc(h.move)} → ${esc(h.to)} <b>${h.dmg}%</b>` : '<span class="muted">none</span>');
+  const answer = b => `<div>${leadCell(b.lead)} <span class="nowrap"><b>${b.win}%</b> <span class="muted small">±${b.margin}</span></span></div>`;
+  const helps = r.reasons.filter(x => x.clear && x.worth > 0), hurts = r.reasons.filter(x => x.clear && x.worth < 0), unsure = r.reasons.filter(x => !x.clear);
+  const part = x => `<b>${esc(x.who)}'s ${esc(x.what)}</b>`;
+  const o = r.order;
+  return `<div class="lead-coach">
+    <h3>Why ${pair(r.pick.lead)}</h3>
+    <p>${several ? `Its hardest matchup is <b>${pair(weak.lead)}</b>: ${weak.win}% there, ${r.pick.win}% over the leads below.` : `They nearly always lead <b>${pair(weak.lead)}</b>, and it wins ${weak.win}% there.`}
+      ${weak.better.length ? `If you expect that lead, <b>${pair(weak.better[0].lead)}</b> does better (${weak.better[0].win}%).` : 'No other lead of yours clearly does better there.'}</p>
+    <div class="scroll-x"><table><tr class="head"><th>If they lead</th><th class="num">Likely</th><th class="num">You win</th><th>Biggest hits</th><th>Clearly better</th></tr>
+    ${r.leads.map((l, k) => `<tr class="${several && k === r.weak ? 'weak' : ''}"><td>${leadCell(l.lead)}${several && k === r.weak ? ' <span class="tag bad-tag">weak spot</span>' : ''}</td>
+      <td class="num" data-label="Likely">${l.share}%</td><td class="num nowrap" data-label="You win"><b>${l.win}%</b> <span class="muted small">±${l.margin}</span></td>
+      <td class="small"><span class="muted">Yours</span> ${hit(l.yourHit)}<br><span class="muted">Theirs</span> ${hit(l.theirHit)}</td>
+      <td data-label="Clearly better">${l.better.map(answer).join('') || '<span class="muted">nothing</span>'}</td></tr>`).join('')}
+    </table></div>
+    <ul class="why">
+      ${helps.map(x => `<li>${part(x)} is a reason: with ${esc(x.instead)} instead, you win ${x.worth} points less often in these games (±${x.margin}).</li>`).join('')}
+      ${o?.clear ? (o.gain > 0 ? `<li>The same four led any other way does worse. The next best, ${pair(o.lead)}, wins ${o.gain} points less often (±${o.margin}).</li>` : `<li>The same four does better led by <b>${pair(o.lead)}</b>: ${-o.gain} points more (±${o.margin}).</li>`) : o ? `<li>Leading the same four with ${pair(o.lead)} is about as good.</li>` : ''}
+      ${hurts.map(x => `<li>${part(x)} isn't helping here: with ${esc(x.instead)} instead, you win ${-x.worth} points more often (±${x.margin}).</li>`).join('')}
+      ${unsure.length ? `<li class="muted">No clear difference without ${unsure.map(x => `${esc(x.who)}'s ${esc(x.what)}`).join(', ')}.</li>` : ''}
+    </ul>
+    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : ''}.</p>
+  </div>`;
 }
 
 /* ---------------- game plan ---------------- */
@@ -2239,7 +2284,8 @@ async function rustPreview() {
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
-    ${previewCallout(best, `${win}%`)}
+    ${previewCallout(best, `${win}%`, !!quick)}
+    <div id="lead-coach"></div>
     ${hist.html}
     <div class="result-grid">
       <div>
@@ -2265,6 +2311,7 @@ async function rustPreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], start)));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, start));
   out.scrollIntoView({ behavior: 'smooth' });
+  if (quick) wireWhyLead(out, { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, policy: theirs.policy, seen: hist.seen, quality: $('#quality').value }, best);
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
 

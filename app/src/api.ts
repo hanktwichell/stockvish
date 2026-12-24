@@ -12,6 +12,7 @@ import { speedTiers } from './engine/speed.ts';
 import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
+import { leadCoach } from './engine/lead-coach.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
@@ -34,6 +35,8 @@ let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
 /** Team preview: how many quick games, as a multiple of quick-preview.ts's rounds (2,350). */
 const QUICK_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 6 };
+/** The same for lead-coach.ts, which starts from about 10,000. */
+const COACH_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 4 };
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -256,6 +259,10 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
     // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
     return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality], seen: body.seen, last: body.last }));
+  }
+  if (method === 'POST' && p === '/api/lead-coach') {
+    // Why the preview recommends body.pick ({lead, back}), or what any other pick does: the same body as /api/quick-preview.
+    return send(200, await leadCoach(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.pick, body.policy, { scale: COACH_SCALE[body.quality], seen: body.seen }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;

@@ -56,6 +56,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
+- **Why this lead:** the preview's lead against each of their likely ones, its weak spot, what does better there, and which parts of it matter ([DESIGN.md](DESIGN.md#why-this-lead)). First part of the coach for tournament players.
 
 ## Next up
 

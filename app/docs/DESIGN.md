@@ -153,6 +153,16 @@ It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480
 - Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). The review still uses each engine's own limits (see Game review).
 - Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
 
+## Why this lead
+
+The first part of the coach (`src/engine/lead-coach.ts`, `POST /api/lead-coach`). It explains the preview's pick with the same quick games, but gives all of `weights` to the opponent's plans with one lead, so each of their likely leads gets games of its own.
+
+- **Two sets of games.** A scan of all 90 plans finds the ones worth judging. The numbers shown come only from new games, so a plan isn't flattered by the luck that got it picked.
+- **"Clearly better" is a paired test.** Both plans play the same dice, and the difference must be 2.6 standard errors from zero, because many are compared. Close plans aren't listed.
+- **A cause has to be tested.** Fake Out, Tailwind, Intimidate and the like are swapped for the likeliest other move or ability and the same games are replayed. Only a clear loss is called a reason. A Mega's ability isn't tried, as it changes when it evolves.
+- **Win chances are scaled** with `realChance()`. A part's worth is the difference between two scaled win chances, not a slope: the scale bends too much for that.
+- **Limits.** The players in these games look one turn ahead. The scale was fitted to whole picks, not to moves taken away, so read a reason's size as a guide.
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.

@@ -43,6 +43,14 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
     assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    if (await page.locator('#why-lead').count()) {
+      await page.click('#why-lead');
+      await page.waitForSelector('.lead-coach', { timeout: 240000 });
+      const why = await page.locator('.lead-coach').innerText();
+      assert.match(why, /hardest matchup is|nearly always lead/, `says where the lead is weak: ${why.slice(0, 200)}`);
+      assert.ok(await page.locator('.lead-coach tr:not(.head)').count() >= 1, 'a row for each of their likely leads');
+      console.log(`  why this lead: ${why.split('\n').filter(Boolean)[1].slice(0, 110)}`);
+    }
     if (previewEngine === 'Rust') {
       const card = await page.locator('#preview-results .result-grid').innerText();
       assert.match(card, /From [\d,]+ quick games/, 'your picks come from quick games');

@@ -359,6 +359,21 @@ button.link { background: none; border: none; color: var(--accent); text-decorat
 [data-speed-mode].active { outline: 2px solid var(--accent); }
 
 /* Game plan */
+.lead-coach { border: 1px solid var(--line); border-radius: 4px; padding: 4px 14px 10px; margin: 0 0 12px; }
+.lead-coach tr.weak > td { background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+.lead-coach .bad-tag { color: var(--bad); border-color: var(--bad); }
+.lead-coach ul.why { margin: 10px 0; padding-left: 20px; }
+.lead-coach ul.why li { margin: 4px 0; }
+@media (max-width: 640px) {
+  .lead-coach table, .lead-coach tbody, .lead-coach tr, .lead-coach td { display: block; }
+  .lead-coach tr.head { display: none; }
+  .lead-coach tr { padding: 8px; border-bottom: 1px solid var(--line); }
+  .lead-coach tr.weak { background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+  .lead-coach tr.weak > td { background: none; }
+  .lead-coach td { padding: 2px 0; border: 0; text-align: left; }
+  .lead-coach td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+  .lead-coach .pick { flex-direction: row; }
+}
 .game-plan { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
 .game-plan .plan-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .game-plan .plan-head h2 { margin: 0; }
