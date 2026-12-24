@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:54:08.346Z",
+ "updated": "2026-12-24T08:56:34.718Z",
  "versions": [
   {
    "version": "1.0",
@@ -848,6 +848,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733735610",
+   "date": "2026-12-24T08:52:53.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1686,
+   "ratingAfter": 1705,
+   "oppRating": 1627,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Gengar",
+    "Rillaboom",
+    "Politoed",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Excadrill",
+    "Sinistcha"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733735610",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733735610.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733735610.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733735546",
    "date": "2026-12-24T08:52:38.000Z",
