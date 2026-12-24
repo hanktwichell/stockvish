@@ -51,6 +51,11 @@ impl Table {
         let seed = self.r.next(); let mind = self.mind;
         let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms); g.p.memory = Memory::read(&self.state);
         if b.request != RequestKind::Move {
+            // Revival Blessing: whoever leaves us best off comes back, with half its HP
+            let back = b.sides[me].revival; if back != [false; 2] {
+                let worth = |c: &Choice| -> f32 { worlds.iter().map(|(x, ch)| { let mut x = *x; for k in 0..2 { if let (true, SlotChoice::Switch(i)) = (back[k], c.slots[k]) { let m = &mut x.sides[me].mons[i as usize]; m.hp = m.stats[0] / 2; m.status = 0; x.sides[me].fainted = x.sides[me].fainted.saturating_sub(1); } } let v = mind.judge.value(&x, ch); if me == 0 { v } else { 1.0 - v } }).sum() };
+                let best = open.iter().max_by(|x, y| worth(x).total_cmp(&worth(y))).unwrap(); return Ok(format!("bestmove {}", text(best)));
+            }
             let l: Vec<_> = worlds.iter().zip(&from).map(|((x, c), p)| (*x, *c, [0, 1, 2, 3].map(|q: usize| p.battle.switch_mask[q >> 1] >> (q & 1) & 1 == 1))).collect(); let mut lim = LIMITS; lim.time = left(ms / 4);
             let q = search::replace_worlds(&mind.judge, &l, me, lim, seed); let mut c = Choice::PASS; for k in 0..2 { if b.switch_mask[me] >> k & 1 == 1 && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
             if !open.contains(&c) { return Ok(format!("info odd replacement {}\nbestmove {}", text(&c), text(&open[0]))); } return Ok(format!("bestmove {}", text(&c)));
