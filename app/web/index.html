@@ -203,10 +203,14 @@
           <p id="watch-heard" class="watch-heard muted small"></p>
           <div id="watch-sides" class="watch-sides"></div>
           <div id="watch-who" class="watch-who hidden"></div>
+          <div class="row wrap small">
+            <button type="button" class="small" id="watch-correct" disabled>Correct this turn</button>
+            <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
+          </div>
+          <div id="watch-fix"></div>
           <div id="watch-graph"></div>
           <div id="watch-recap" class="watch-recap"></div>
           <div class="row wrap small">
-            <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
             <button type="button" class="small" id="watch-reset">Start over</button>
             <span id="watch-note" class="muted"></span>
           </div>
@@ -229,6 +233,7 @@
   <script src="team-image.js"></script>
   <script src="picture.js"></script>
   <script src="battle-image.js"></script>
+  <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
   <script src="app.js"></script>
 </body>

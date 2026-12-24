@@ -168,6 +168,52 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     if (!marks) assert.equal(await page.locator('.watch-recap .grade').count(), 0);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP });
 
+    // ---- corrections: turn 3 isn't one; turn 2's HP was another; and what the left side did in it ----
+    const axis = () => page.$$eval('#watch-graph svg text.eg-axis', x => x.map(t => t.textContent).filter(t => /^[1-9]$/.test(t)).join());
+    const drawn = turns => page.waitForFunction(w => [...document.querySelectorAll('#watch-graph svg text.eg-axis')].map(t => t.textContent).filter(t => /^[1-9]$/.test(t)).join() === w, turns, { timeout: 20000 }).catch(async e => { throw new Error(`turns ${await axis()}, not ${turns}: ${await page.innerText('#watch-fix')}`, { cause: e }); });
+    const incineroar = text => page.waitForFunction(w => document.querySelector('.watch-side.left').innerHTML.includes(`Incineroar: ${w}`), text, { timeout: 20000 }).catch(async e => { throw new Error(`${await mons('left')}, not ${text}; ${await page.innerText('#watch-fix')}`, { cause: e }); });
+    await page.click('#watch-correct'); await page.waitForSelector('.fix h3', { timeout: 8000 }).catch(async e => { throw new Error(`no form: ${await page.innerText('#watch-fix')}; ${errors}`, { cause: e }); });
+    if (process.env.KEEP) await page.locator('.fix').screenshot({ path: process.env.KEEP.replace('.png', '-fix.png') });
+    await page.click('.fix [data-do=join]'); await drawn('1,2');
+    await page.waitForTimeout(3000); // the screen is still there, and is read again
+    assert.equal(await axis(), '1,2', 'the same screen makes no new turn');
+    await page.click('.fix-done button'); await drawn('1,2,3'); await middle('^Turn 3$');
+    await page.locator('.watch-plays [data-turn="1"], .turning [data-turn="1"], #watch-graph').first().waitFor();
+    await hold(TURNS[1]); await middle('^Turn 2$');
+    await page.click('#watch-correct'); await page.waitForSelector('.fix h3');
+    await page.fill('[aria-label="Incineroar: HP in percent"]', '75'); await page.click('.fix .primary');
+    await incineroar('75% brn'); await drawn('1,2,3');
+    // The next turn reads the same wrong HP; and winding back and forth keeps the correction.
+    await hold(TURNS[2]); await middle('^Turn 3$'); await incineroar('75% brn');
+    await hold(TURNS[0]); await middle('^Turn 1$'); await incineroar('100%');
+    await hold(TURNS[1]); await middle('^Turn 2$'); await incineroar('75% brn');
+    await page.waitForTimeout(2500); await incineroar('75% brn'); await drawn('1,2,3');
+    await page.click('#watch-correct'); await page.waitForSelector('.fix h3');
+    await page.selectOption('.fix-play:has(b:text-is("Incineroar")) select', 'move:throatchop');
+    await page.selectOption('.fix-play:has(b:text-is("Incineroar")) .fix-aim select', '1:Gholdengo');
+    await page.selectOption('.fix-play:has(b:text-is("Charizard")) select', 'move:heatwave');
+    if (process.env.KEEP) {
+      await page.locator('.fix').screenshot({ path: process.env.KEEP.replace('.png', '-fix2.png') });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.locator('.fix').screenshot({ path: process.env.KEEP.replace('.png', '-phone.png') });
+      await page.setViewportSize({ width: 1300, height: 950 });
+    }
+    await page.click('.fix .primary'); await page.waitForSelector('.fix-done');
+    if (marks && await page.evaluate("S.rustOps.includes('plays')")) await page.waitForFunction(() => /Throat Chop → Gholdengo/.test(document.querySelector('.watch-plays tr:nth-child(3) td:nth-child(2)')?.textContent || ''), null, { timeout: 90000 }).catch(async e => { throw new Error(`the play filled in was never marked: ${await page.innerText('#watch-recap')}`, { cause: e }); });
+    if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP.replace('.png', '-fixed.png') });
+    await page.click('#watch-correct'); await page.click('.fix [data-do=back]'); await incineroar('45% brn');
+    await drawn('1,2,3');
+    await hold(TURNS[2]); await middle('^Turn 3$'); await incineroar('45% brn');
+    // Another Pokémon than the one that was read, on the side without a sheet: in the turn before, too.
+    const right = who => page.waitForFunction(w => document.querySelector('.watch-side.right').innerHTML.includes(w), who, { timeout: 20000 }).catch(async e => { throw new Error(`${await mons('right')}, not ${who}; ${await page.innerText('#watch-fix')}`, { cause: e }); });
+    const whoIs = page.locator('[aria-label="Right side, who is out"]').first();
+    await page.click('#watch-correct'); await whoIs.fill('Nobody'); await page.click('.fix .primary');
+    assert.match(await page.innerText('.fix-says'), /No Pokémon is called “Nobody”/);
+    await whoIs.fill('Kingambit'); await page.click('.fix .primary'); await right('Kingambit: 31%');
+    await hold(TURNS[1]); await middle('^Turn 2$'); await right('Kingambit: 100%');
+    await page.click('.fix-done button'); await right('Gholdengo: 100%');
+    await hold(TURNS[2]); await middle('^Turn 3$'); await right('Gholdengo: 31%');
+
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.
     await hold(TURNS[0]);
     await middle('^Turn 1$');
