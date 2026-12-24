@@ -1,0 +1,233 @@
+|t:|1798132208
+|gametype|doubles
+|player|p1|Opponent|102|1850
+|player|p2|StockvishSalamence|1|1875
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798132216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798132218
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1a: Rillaboom|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|157/172
+|cant|p2a: Arcanine|flinch
+|move|p1b: Kingambit|Low Kick|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798132219
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798132221
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|36/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|40/202
+|
+|-heal|p2b: Milotic|52/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|64/202|[from] item: Leftovers
+|-heal|p1b: Kingambit|42/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798132224
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Milotic|22/202
+|move|p2b: Milotic|Hypnosis|p1a: Salamence
+|-status|p1a: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|34/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|46/202|[from] item: Leftovers
+|-heal|p1b: Kingambit|47/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798132226
+|cant|p1a: Salamence|slp
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|58/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|70/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132227
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|5
+|
+|t:|1798132230
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|cant|p1a: Salamence|slp
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-heal|p2b: Milotic|82/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|94/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798132233
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Milotic|Hypnosis|p1b: Rillaboom
+|-status|p1b: Rillaboom|slp|[from] move: Hypnosis
+|-curestatus|p1a: Salamence|slp|[msg]
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Rillaboom|slp
+|
+|-heal|p2b: Milotic|106/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798132237
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|84/162
+|-damage|p2b: Milotic|66/202
+|move|p2a: Staraptor|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|57/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-curestatus|p1b: Rillaboom|slp|[msg]
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1b: Rillaboom|89/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798132237
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798132239
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|51/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|61/162
+|-damage|p1b: Rillaboom|47/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Rillaboom|175/207|[from] Recoil
+|
+|-heal|p2b: Rillaboom|187/207|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798132240
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|9
+|
+|t:|1798132243
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|164/207
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|9/100
+|-enditem|p1b: Basculegion|Sitrus Berry|[eat]
+|-heal|p1b: Basculegion|34/100|[from] item: Sitrus Berry
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Basculegion|40/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798132246
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|22/162
+|-unboost|p1a: Salamence|spa|2
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

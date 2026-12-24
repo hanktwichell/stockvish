@@ -1,0 +1,151 @@
+|t:|1798132603
+|gametype|doubles
+|player|p1|Stockvishy|266|1646
+|player|p2|Opponent|265|1618
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798132615
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798132621
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Dragapult|Dragon Darts|p1a: Charizard
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Indeedee|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Indeedee|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798132627
+|move|p2b: Dragapult|Dragon Darts|p1b: Indeedee
+|-damage|p1b: Indeedee|114/177
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Charizard
+|-damage|p1a: Charizard|76/155
+|move|p1a: Charizard|Heat Wave|p2b: Dragapult|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|54/100
+|move|p1b: Indeedee|Psychic|p2b: Dragapult
+|-damage|p2b: Dragapult|5/100
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1b
+|-miss|p2a: Heatran|p1a: Charizard
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798132629
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798132634
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Sneasler|Rock Tomb|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-miss|p2a: Heatran|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798132635
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798132639
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798132639
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1798132643
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Froslass|Blizzard|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798132645
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|76/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|6
+|
+|t:|1798132649
+|move|p1b: Sneasler|Rock Tomb|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|30/100
+|-unboost|p2a: Froslass|spe|1
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy
