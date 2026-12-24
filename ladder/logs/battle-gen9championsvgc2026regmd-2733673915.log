@@ -1,0 +1,213 @@
+|t:|1798087700
+|gametype|doubles
+|player|p1|Stockvishy|266|1527
+|player|p2|Opponent|102|1621
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regice, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798087709
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|1
+|
+|t:|1798087730
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1a: Arcanine|Flare Blitz|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798087753
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|move|p1a: Arcanine|Extreme Speed|p2b: Garchomp
+|-damage|p2b: Garchomp|71/100
+|-damage|p1a: Arcanine|0 fnt|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p1a: Arcanine
+|move|p2a: Froslass|Blizzard|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|172/202
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|85/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|97/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798087755
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|3
+|
+|t:|1798087776
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Regice|Regice, L50|100/100
+|move|p2a: Froslass|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Gholdengo|126/164
+|-damage|p1b: Milotic|77/202
+|-status|p1a: Gholdengo|frz
+|move|p1b: Milotic|Hypnosis|p2a: Froslass|[miss]
+|-miss|p1b: Milotic|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|89/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798087796
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Regice|atk|1
+|move|p2a: Froslass|Shadow Ball|p1a: Staraptor
+|-immune|p1a: Staraptor
+|move|p1b: Milotic|Hypnosis|p2b: Regice
+|-status|p2b: Regice|slp|[from] move: Hypnosis
+|cant|p2b: Regice|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|101/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798087818
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Froslass|Blizzard|p1b: Milotic|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|81/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|cant|p2b: Regice|slp
+|
+|-weather|none
+|-heal|p1b: Milotic|93/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798087838
+|move|p2a: Froslass|Blizzard|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Staraptor|24/162
+|-damage|p1b: Milotic|72/202
+|move|p1a: Staraptor|Close Combat|p2b: Regice
+|-supereffective|p2b: Regice|1
+|-damage|p2b: Regice|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Regice
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|84/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798087840
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798087860
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|96/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|108/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798087879
+|switch|p1b: Gholdengo|Gholdengo, L50|126/164 frz
+|move|p2a: Froslass|Shadow Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|32/164 frz
+|-damage|p2b: Rillaboom|84/100|[from] Recoil
+|-damage|p2b: Rillaboom|74/100|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|42/164 frz|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|80/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087879
+|switch|p1a: Milotic|Milotic, L50, M|108/202
+|turn|9
+|
+|t:|1798087893
+|cant|p1b: Gholdengo|frz
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-heal|p2b: Rillaboom|86/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|120/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|132/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798087898
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2b: Rillaboom|77/100|[from] item: Life Orb
+|
+|win|Opponent
