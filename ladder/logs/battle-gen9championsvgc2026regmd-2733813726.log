@@ -1,0 +1,209 @@
+|t:|1798120288
+|gametype|doubles
+|player|p1|Opponent|1|1715
+|player|p2|Stockvishy|266|1749
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798120296
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1798120301
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Iron Head|p1a: Dragapult
+|-damage|p1a: Dragapult|59/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|69/187
+|-damage|p1a: Dragapult|49/100|[from] item: Life Orb
+|move|p2a: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Dragapult|16/100
+|-damage|p1b: Rillaboom|78/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|10/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|72/100|[from] Sandstorm
+|-heal|p2b: Excadrill|80/187|[from] Grassy Terrain
+|-heal|p1a: Dragapult|16/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798120308
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|127/187
+|-damage|p1b: Rillaboom|68/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|116/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|62/100|[from] Sandstorm
+|-damage|p1a: Incineroar|94/100|[from] Sandstorm
+|-heal|p2a: Sneasler|127/187|[from] Grassy Terrain
+|-heal|p2b: Excadrill|91/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|68/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798120310
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|154/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|116/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|62/100|[from] Sandstorm
+|-damage|p1a: Incineroar|94/100|[from] Sandstorm
+|-heal|p2a: Sneasler|127/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|165/183|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|68/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798120313
+|switch|p1b: Dragapult|Dragapult, L50, F|16/100
+|move|p2a: Sneasler|Dire Claw|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p2b: Gholdengo|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|28/100
+|move|p1a: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|42/187
+|-damage|p1a: Incineroar|14/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|31/187|[from] Sandstorm
+|-damage|p1a: Incineroar|8/100|[from] Sandstorm
+|-heal|p2a: Sneasler|42/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|176/183|[from] Grassy Terrain
+|-heal|p1a: Incineroar|14/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798120318
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798120322
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2b: Gholdengo|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|none
+|-heal|p2a: Sneasler|53/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|183/183|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798120324
+|switch|p1a: Rillaboom|Rillaboom, L50, M|68/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798120328
+|switch|p2b: Tyranitar|Tyranitar-Mega, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|87/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|42/187|[from] Sandstorm
+|-damage|p1b: Floette|93/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|62/100|[from] Sandstorm
+|-heal|p2a: Sneasler|53/187|[from] Grassy Terrain
+|-heal|p1b: Floette|100/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|98/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798120330
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Tyranitar|move: Protect
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Floette|93/100|[from] Sandstorm
+|-heal|p1b: Floette|100/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|109/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798120332
+|switch|p2a: Excadrill|Excadrill, L50, M|91/187
+|turn|8
+|
+|t:|1798120334
+|move|p2a: Excadrill|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Stockvishy
