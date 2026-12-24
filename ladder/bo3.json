@@ -1,7 +1,88 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T13:24:22.344Z",
+ "updated": "2026-12-24T13:26:21.024Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733804579",
+   "date": "2026-12-24T13:22:27.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1580,
+   "ratingAfter": 1550,
+   "oppRating": 1379,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Dondozo",
+    "Golisopod",
+    "Dragapult",
+    "Glimmora",
+    "Charizard",
+    "Kingambit"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Milotic",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Charizard",
+      "Dragapult",
+      "Glimmora"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733804580"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Ninetales-Alola",
+      "Milotic"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Charizard",
+      "Dragapult",
+      "Dondozo"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733804818"
+    },
+    {
+     "result": "loss",
+     "turns": 11,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Milotic",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Dragapult",
+      "Glimmora",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733804996"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733804367",
    "date": "2026-12-24T13:21:45.000Z",
