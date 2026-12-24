@@ -1,0 +1,153 @@
+|t:|1798138665
+|gametype|doubles
+|player|p1|Opponent|169|1718
+|player|p2|Stockvishy|266|1683
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798138696
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|1
+|
+|t:|1798138711
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Froslass|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|47/137
+|-damage|p2b: Arcanine|129/172
+|move|p2b: Arcanine|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798138727
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798138742
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Arcanine
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798138744
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798138753
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|50/100g
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p1b: Sneasler|flinch
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|56/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798138764
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|25/207
+|-status|p2b: Rillaboom|par
+|move|p2a: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|37/207 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798138765
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798138772
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|none
+|-heal|p2a: Gholdengo|164/164|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798138775
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1b: Basculegion|Liquidation|p2a: Gholdengo
+|-damage|p2a: Gholdengo|44/164
+|-unboost|p2a: Gholdengo|def|1
+|
+|-heal|p2a: Gholdengo|54/164|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798138778
+|move|p1b: Basculegion|Aqua Jet|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent
