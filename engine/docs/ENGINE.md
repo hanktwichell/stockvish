@@ -1609,3 +1609,6 @@ See the log at the end of this file.
   both sides, original against tuned on the same games). Raichu-Y Staraptor +7.8 ± 5.1, S +7.2 ± 5.1, Raichu-Y Salamence +5.8 ± 4.9, The Martyrs +5.7 ± 4.7, Froslass Staraptor +5.7 ± 4.9,
   Perish Gengar +5.3 ± 4.6, Salamence Kingambit +1.8 ± 5.1, Gardevoir Trick Room +1.8 ± 4.5, Floette Goodstuff +1.7 ± 5.0, Froslass Veil +1.0 ± 5.1. The spreads were tuned against fast
   players only, so the gain isn't a trick that works on them alone. Still open: people on the ladder.
+- Dec 24, **Dragonite's spreads against Tyranitar's, both played by Dragonite: +1.3 ± 1.6 points for ours, no proven difference** (nine teams, 600 games each on the same games as the check
+  above, a searching opponent). Tyranitar's beat the originals by 3.0 ± 1.7. The largest difference is Raichu-Y Staraptor, +6.0 ± 5.3 for ours, about what the luckiest of nine would show;
+  the others are within ±5. Two tuners with different engines and methods both improve the same teams, which speaks for the gain being real. We use our own.
