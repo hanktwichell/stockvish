@@ -161,7 +161,7 @@ for b in outside: power(f'outside bot {letter[b]}', of_bot(b))
 
 # ---- 4. a person who follows an engine's advice on some of the turns ----
 advice = {}; follow = None
-for f in glob.glob('cache/fairplay/advice-*.jsonl'):
+for f in glob.glob('cache/fairplay/advice-1000-*.jsonl'):
     for l in open(f):
         if l.strip(): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x['y']
 told = np.array([advice.get((r['g'], r['t'], r['s']), -1) for r in rows]); has = T & (told >= 0)
