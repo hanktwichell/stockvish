@@ -1,0 +1,221 @@
+|t:|1798141931
+|gametype|doubles
+|player|p1|Opponent|265|1576
+|player|p2|StockvishSalamence|1|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798141975
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798141993
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|91/100
+|-damage|p2a: Raichu|120/137|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Garchomp|flinch
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798142009
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Garchomp|Earthquake|p2b: Milotic|[spread] p2b
+|-activate|p1b: Whimsicott|move: Protect
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Milotic|150/202
+|move|p2b: Milotic|Muddy Water|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Garchomp|74/100
+|
+|-heal|p2b: Milotic|162/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798142027
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|123/202
+|move|p1a: Garchomp|Earthquake|p2a: Rillaboom|[spread] p1b,p2a,p2b
+|-resisted|p1b: Whimsicott|1
+|-resisted|p2a: Rillaboom|1
+|-damage|p1b: Whimsicott|86/100
+|-damage|p2a: Rillaboom|189/207
+|-damage|p2b: Milotic|93/202
+|move|p2b: Milotic|Muddy Water|p1a: Garchomp|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Garchomp|56/100
+|-damage|p1b: Whimsicott|65/100
+|-unboost|p1b: Whimsicott|accuracy|1
+|
+|-heal|p1b: Whimsicott|71/100|[from] Grassy Terrain
+|-heal|p1a: Garchomp|62/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|201/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|105/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|117/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798142043
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Garchomp
+|-damage|p1a: Garchomp|15/100
+|-damage|p2a: Rillaboom|176/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Rock Slide|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|138/207
+|-damage|p2b: Milotic|87/202
+|cant|p2b: Milotic|flinch
+|
+|-heal|p1b: Whimsicott|77/100|[from] Grassy Terrain
+|-heal|p1a: Garchomp|21/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|150/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|99/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|111/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798142058
+|move|p2a: Rillaboom|Grassy Glide|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|125/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p1b: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|37/207
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott
+|-status|p1b: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Whimsicott|83/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|49/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|123/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|135/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142059
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|6
+|
+|t:|1798142073
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|cant|p1b: Whimsicott|slp
+|move|p2a: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|34/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|74/202
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Muddy Water|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Floette|15/100
+|-damage|p1b: Whimsicott|64/100 slp
+|
+|-heal|p1b: Whimsicott|70/100 slp|[from] Grassy Terrain
+|-heal|p1a: Floette|21/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|86/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|98/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142074
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|120/137
+|turn|7
+|
+|t:|1798142091
+|cant|p1b: Whimsicott|slp
+|move|p2a: Raichu|Zap Cannon|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|10/100 slp
+|move|p1a: Floette|Dazzling Gleam|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|12/137
+|-damage|p2b: Milotic|40/202
+|move|p2b: Milotic|Muddy Water|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Floette|1/100
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-heal|p2a: Raichu|20/137|[from] Grassy Terrain
+|-heal|p1a: Floette|7/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|52/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|64/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798142091
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|8
+|
+|t:|1798142104
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Raichu|Focus Blast|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2b: Milotic|Muddy Water|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-heal|p2b: Milotic|76/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798142110
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Milotic|Muddy Water|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-heal|p2b: Milotic|88/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798142115
+|move|p1b: Charizard|Protect||[still]
+|-fail|p1b: Charizard
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishSalamence
