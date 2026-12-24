@@ -1,0 +1,196 @@
+|t:|1798132783
+|gametype|doubles
+|player|p1|Stockvishy|266|1636
+|player|p2|Opponent|169|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798132792
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798132795
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|156/172
+|cant|p1a: Salamence|flinch
+|move|p1b: Heatran|Heat Wave|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Sneasler|42/100
+|-damage|p2b: Regidrago|77/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798132797
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Salamence|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-immune|p1b: Primarina
+|move|p2a: Sneasler|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|139/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-status|p1b: Primarina|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|
+|-heal|p1b: Primarina|150/187 psn|[from] item: Leftovers
+|-damage|p1b: Primarina|127/187 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798132800
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1b: Primarina|[spread] p1a
+|-immune|p1b: Primarina
+|-damage|p1a: Rillaboom|117/207
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/207
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Primarina|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p2a: Sneasler|48/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|48/207|[from] Grassy Terrain
+|-heal|p1b: Primarina|138/187 psn|[from] Grassy Terrain
+|-heal|p1b: Primarina|149/187 psn|[from] item: Leftovers
+|-damage|p1b: Primarina|126/187 psn|[from] psn
+|upkeep
+|
+|t:|1798132800
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798132803
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|move|p1a: Rillaboom|Grassy Glide||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1a: Rillaboom
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-heal|p1a: Rillaboom|60/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798132805
+|move|p2b: Golisopod|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod|[spread] p2a
+|-miss|p1b: Heatran|p2b: Golisopod
+|-damage|p2a: Farigiraf|70/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Heatran
+|-damage|p1b: Heatran|158/198
+|-status|p1b: Heatran|par
+|
+|-heal|p2a: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|170/198 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132807
+|switch|p1a: Salamence|Salamence-Mega, L50, M|156/172
+|turn|6
+|
+|t:|1798132809
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod|[spread] 
+|-activate|p2b: Golisopod|move: Protect
+|-miss|p1b: Heatran|p2a: Farigiraf
+|move|p2a: Farigiraf|Thunderbolt|p1b: Heatran
+|-damage|p1b: Heatran|131/198 par
+|
+|-heal|p1b: Heatran|143/198 par|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|83/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798132813
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|18/198 par
+|move|p1a: Salamence|Draco Meteor|p2a: Farigiraf|[miss]
+|-miss|p1a: Salamence|p2a: Farigiraf
+|move|p1b: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Farigiraf|54/100
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|84/172
+|
+|-heal|p1b: Heatran|30/198 par|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|60/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798132813
+|switch|p2b: Sneasler|Sneasler, L50, F|48/100
+|turn|8
+|
+|t:|1798132816
+|move|p2b: Sneasler|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|63/172
+|cant|p1a: Salamence|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-crit|p2b: Sneasler
+|-damage|p2a: Farigiraf|33/100
+|-damage|p2b: Sneasler|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|58/100|[from] item: Sitrus Berry
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798132819
+|move|p2a: Farigiraf|Psychic|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|2/198 par
+|move|p1b: Heatran|Flash Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/100
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy
