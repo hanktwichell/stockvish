@@ -15,8 +15,8 @@ const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), '
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
 let labels = null; for (const f of ['..', '../..']) try { labels ||= JSON.parse(fs.readFileSync(path.join(dir, f, 'opp-labels.json'), 'utf8')); } catch {}
 
-/** Which version played: Tyranitar from a folder named after its version, Dragonite v1.7 by its reply network. */
-const version = p => { const t = /tyranitar-v([\d.]+)\//.exec(p || ''); return t ? 'tyranitar-' + t[1] : /reply_v17/.test(p || '') ? '1.7' : null; };
+/** Which version played: the folder of the program that ran, tyranitar-vX.Y/ or vX.Y/engine/. */
+const version = p => { const m = /:path=[^:]*\/(tyranitar-)?v(\d+\.\d+)\//.exec(p || ''); return m ? (m[1] || '') + m[2] : null; };
 /** A room's name without the code that lets people into a private one; private games get no replay link either. */
 const open = room => room.replace(/^((battle|game-bestof\d+)-[a-z0-9]+-\d+)-.*/, '$1');
 /** What a side brought, leads first, by the names shown at preview. */

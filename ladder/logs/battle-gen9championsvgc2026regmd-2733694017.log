@@ -1,0 +1,144 @@
+|t:|1798092032
+|gametype|doubles
+|player|p1|Opponent|169|1661
+|player|p2|Stockvishy|266|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798092040
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798092042
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Dragapult|Dragon Claw|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|65/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798092044
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Dragapult|1
+|-damage|p1a: Kingambit|37/100
+|-damage|p1b: Dragapult|79/100
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Dragapult|Dragon Claw|p2a: Basculegion
+|-damage|p2a: Basculegion|41/210
+|
+|upkeep
+|
+|t:|1798092044
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798092047
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|37/100
+|move|p2a: Basculegion|Liquidation|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|28/100
+|move|p1a: Charizard|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Dragonite|16/168
+|faint|p2a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798092049
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798092051
+|move|p2a: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p2b: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798092051
+|switch|p1b: Dragapult|Dragapult, L50, F|79/100
+|turn|5
+|
+|t:|1798092054
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p2a: Sneasler|Dire Claw|p1b: Dragapult|[miss]
+|-miss|p2a: Sneasler|p1b: Dragapult
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798092056
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Dragapult|[miss]
+|-miss|p2b: Dragonite|p1b: Dragapult
+|move|p1b: Dragapult|Phantom Force|p2b: Dragonite|[from] lockedmove
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798092057
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798092059
+|move|p2b: Kingambit|Sucker Punch|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|win|Stockvishy

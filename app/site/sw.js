@@ -3,9 +3,9 @@
  * the network when it answers and from the cache when it doesn't, except content-hashed chunks, the picture reader and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
-const CACHE = 'stockvish-13312acc438c';
+const CACHE = 'stockvish-e6f7fb261656';
 /** The app shell, the engine and the default regulation's usage stats, cached on install. */
-const PRECACHE = ["./","api-worker.js","app.js","battle-image.js","brand.css","chunks/chunk-6J5EMHXK.js","chunks/chunk-7AFQIPO4.js","chunks/chunk-7GDV6WPC.js","chunks/chunk-AREGNF5O.js","chunks/chunk-L4W3TENU.js","chunks/chunk-LTYM7OME.js","chunks/chunk-NZWJMM7J.js","chunks/grades-JNQH5X6A.js","chunks/sets-CX3H2YS4.js","chunks/team-image-R6JNXFH7.js","chunks/watch-YAUL45UF.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","picture.js","sim-worker.js","style.css","team-image.js","watch-fix.js","watch.js","web-api.js"];
+const PRECACHE = ["./","api-worker.js","app.js","battle-image.js","brand.css","chunks/chunk-6J5EMHXK.js","chunks/chunk-7AFQIPO4.js","chunks/chunk-7GDV6WPC.js","chunks/chunk-AREGNF5O.js","chunks/chunk-L4W3TENU.js","chunks/chunk-LTYM7OME.js","chunks/chunk-NZWJMM7J.js","chunks/grades-JNQH5X6A.js","chunks/sets-CX3H2YS4.js","chunks/team-image-R6JNXFH7.js","chunks/watch-JMUDDUIB.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","picture.js","sim-worker.js","style.css","team-image.js","watch-fix.js","watch.js","web-api.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

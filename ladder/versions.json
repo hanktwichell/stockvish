@@ -729,6 +729,22 @@
    }
   },
   {
+   "version": "tyranitar-1.7",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.7",
+   "start": "2026-12-24T06:24:36Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "9347bdc",
+   "player": "v1.6 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
+   "team": "Team S with Tyranitar’s own spreads, 250 matches",
+   "settings": "The best-of-three ladder of Reg M-D only, up to 2 matches at a time, both team sheets open (that ladder’s rule), battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In 500 practice matches each against Dragonite v1.7 it won 70.4%, v1.6 67.0%: no worse, and probably a little better.",
+   "notes": "Took over best of three from v1.6 on Dec 24, as the owner asked. v1.6 goes on playing the normal ladder on the same account; with closed team sheets the two play alike."
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
@@ -873,6 +889,11 @@
    "date": "2026-12-24T04:26:45Z",
    "takes_effect": "now",
    "change": "StockvishDragonite, round 2: Team A Fake Out (forge), greedy, for 250 games (a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams)."
+  },
+  {
+   "date": "2026-12-24T06:24:36Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.7 takes over the best-of-three ladder on StockvishTyranitar from v1.6, as the owner asked, with the same team, for 250 matches. The normal ladder stays with v1.6."
   }
  ]
 }

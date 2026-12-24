@@ -63,7 +63,7 @@ if [ -n "${COMBOS_FILE:-}" ]; then PLAYERARGS=(--combos "$COMBOS_FILE"); TEAMARG
 case $BOT in stockvishbot|stockvishdragonite) TURN_MS=${TURN_MS:-120000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
 # the same account may play best of three from another process (bo3.sh): they take turns setting the team
 LOCK=; grep -q -- '--utm-lock' harness/ladder.js && LOCK="--utm-lock $S/utm-$BOT"
-trap "kill \$PUB 2>/dev/null; publish" EXIT
+trap "kill \$PUB 2>/dev/null; publish &" EXIT   # in the background: after a lost connection the open games are waiting
 node harness/ladder.js --main --live --search "${PLAYERARGS[@]}" --think 1000-3000 --fast-obvious --ots reject --timer --save-replay \
   $TEAMARGS --concurrent "${CONC:-3}" --games "${2:-50}" \
   --logs $S/games --stop-file $S/STOP-$BOT --turn-file $S/search-turn --turn-ms $TURN_MS $LOCK
