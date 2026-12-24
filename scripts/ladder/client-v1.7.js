@@ -627,6 +627,8 @@ class LadderClient {
       return;
     }
     if (!/^\[(Invalid|Unavailable) choice\]/.test(msg)) return;
+    // our earlier answer already counts (sent just before the connection dropped, for example): nothing to repeat, the next request comes by itself
+    if (/nothing to choose|too late to make a different move/i.test(msg)) { g.errors.push(msg); clearTimeout(g.timers.retry); return; }
     g.error = msg;
     g.attempts++;
     g.errors.push(msg);
