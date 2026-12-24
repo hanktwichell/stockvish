@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:10:39.386Z",
+ "updated": "2026-12-24T08:12:33.992Z",
  "versions": [
   {
    "version": "1.0",
@@ -592,6 +592,21 @@
    }
   },
   {
+   "version": "1.8",
+   "label": "Stockvish Dragonite v1.8",
+   "start": "2026-12-24T08:12:05Z",
+   "end": null,
+   "accounts": [
+    "Stockvish Bot"
+   ],
+   "engine": "47d7aeb",
+   "player": "v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
+   "team": "Team A, greedy, 250 matches",
+   "settings": "The best-of-three ladder of Reg M-D only, up to 2 matches at a time, both team sheets open (that ladder’s rule), battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s",
+   "evidence": "Won 216 of 330 best-of-three sets against v1.7 in Showdown’s simulator (65.5%, 95% range 60 to 71).",
+   "notes": "Took over best of three from v1.7 on Dec 24, as the owner asked. v1.7 goes on playing the normal ladder on the same account."
+  },
+  {
    "version": "tyranitar-1.2",
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.2",
@@ -804,6 +819,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733725597",
+   "date": "2026-12-24T08:09:21.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1654,
+   "ratingAfter": 1673,
+   "oppRating": 1654,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Metagross",
+    "Sneasler",
+    "Whimsicott",
+    "Indeedee-F"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Garchomp",
+    "Kingambit",
+    "Whimsicott"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733725597",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733725597.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733725597.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733725450",
    "date": "2026-12-24T08:08:42.000Z",
    "result": "win",
@@ -882,6 +937,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733725384",
    "file": "replays/battle-gen9championsvgc2026regmd-2733725384.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733725384.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733725337",
+   "date": "2026-12-24T08:08:10.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+   "teamId": null,
+   "rating": 1634,
+   "ratingAfter": 1654,
+   "oppRating": 1630,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Archaludon",
+    "Charizard",
+    "Golisopod",
+    "Garchomp"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Milotic",
+    "Gholdengo",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733725337",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733725337.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733725337.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733725288",
