@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:02:03.100Z",
+ "updated": "2026-12-24T06:02:53.789Z",
  "versions": [
   {
    "version": "1.0",
@@ -760,6 +760,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733694393",
+   "date": "2026-12-24T06:01:54.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1755,
+   "ratingAfter": 1764,
+   "oppRating": 1540,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Sneasler",
+    "Rillaboom",
+    "Kingambit",
+    "Latios",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Latios",
+    "Heatran",
+    "Kingambit"
+   ],
+   "archetype": "Mega Froslass / Heatran / Primarina / Regieleki",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733694393",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733694393.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733694393.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733694121",
    "date": "2026-12-24T06:00:53.000Z",
    "result": "win",
@@ -917,6 +957,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733693713",
    "file": "replays/battle-gen9championsvgc2026regmd-2733693713.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733693713.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733693702-o0vm75e9211m4wkaj6nwri9367qdlhjpw",
+   "date": "2026-12-24T05:59:20.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.7",
+   "arm": "ace2",
+   "bot": "Stockvish Bot",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1942,
+   "ratingAfter": 1951,
+   "oppRating": 1722,
+   "opp": "843df5aa84",
+   "oppBot": false,
+   "ourBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Altaria",
+    "Kingambit",
+    "Volcarona",
+    "Sneasler",
+    "Basculegion",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Altaria",
+    "Volcarona",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Gardevoir / Mega Salamence / Basculegion / Kingambit",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733693702-o0vm75e9211m4wkaj6nwri9367qdlhjpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733693702-o0vm75e9211m4wkaj6nwri9367qdlhjpw.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733693555",
