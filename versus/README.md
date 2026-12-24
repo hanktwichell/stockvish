@@ -2,6 +2,9 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [The newest versions with closed team sheets](#the-newest-versions-with-closed-team-sheets), as on the normal ladder: Dragonite v1.8 against Salamence v1.0
+  (`results/salamence5/`, `salamence5/`), Dragonite v1.8 against Tyranitar v1.8 (`results/tyranitar8/`, `tyranitar8/`), Salamence v1.0 against Tyranitar v1.8
+  (`results/salamence6/`, `salamence6/`)
 - [The newest versions in sets of three](#the-newest-versions-in-sets-of-three), open team sheets: Dragonite v1.8 against Salamence v1.0 (`results/salamence3/`, `salamence3/`),
   Dragonite v1.8 against Tyranitar v1.8 (`results/tyranitar7/`, `tyranitar7/`), Salamence v1.0 against Tyranitar v1.8 (`results/salamence4/`, `salamence4/`)
 - [Salamence v1.0 against Tyranitar v1.7](#salamence-v10-against-tyranitar-v17), under ladder conditions (`results/salamence2/`, `salamence2/`)
@@ -13,6 +16,8 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
 - [Dragonite v1.4 against Tyranitar v1.0](#dragonite-v14-against-tyranitar-v10), open teams in one simulator (`src/`, `results/`, `site/`)
+
+The pages link only to the matches between the newest versions, as the owner asked on December 24, 2026. The pages of older matches are still at the addresses above.
 
 Version numbers, from December 23, 2026:
 
@@ -28,6 +33,15 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## The newest versions with closed team sheets
+
+Running since December 24, 2026: every ordered pairing of the 15 teams, 10 games each (2,250 games a match), played like the earlier matches under
+ladder conditions, with the settings each version has on the normal ladder.
+
+With closed sheets Dragonite v1.8 is meant to play like v1.7, and Tyranitar v1.8 is v1.7 with a new Team S, which isn't among our 15 teams. So the two matches
+against Salamence repeat pairs of players already matched below, and their games can be counted together. Dragonite v1.8 against Tyranitar v1.8 is new:
+the closest before it was v1.7 against v1.5.
 
 ## The newest versions in sets of three
 
