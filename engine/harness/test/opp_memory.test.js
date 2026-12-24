@@ -29,6 +29,10 @@ test('the memory keeps the latest games, and weighs them by age and by our team'
   assert.ok(w.leads['gardevoir+talonflame'] > w.leads['basculegion+pikachu']);
   assert.ok(Math.abs(w.leads['gardevoir+talonflame'] - 4 * 1.9) < 1e-9);
   assert.ok(Math.abs(w.n - Object.values(w.leads).reduce((a, b) => a + b, 0)) < 1e-9);
+  // a game they lost (we won the first six) can count less
+  const l = weighted(e, sixKey(US), {decay: 0.9, same: 4, lost: 0.35});
+  assert.ok(Math.abs(l.leads['gardevoir+talonflame'] - w.leads['gardevoir+talonflame']) < 1e-9);
+  assert.ok(Math.abs(l.leads['basculegion+pikachu'] - 0.35 * w.leads['basculegion+pikachu']) < 1e-9);
 });
 
 test('an entry from before the latest games were kept still counts, as older games', () => {
