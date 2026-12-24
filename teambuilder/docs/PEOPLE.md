@@ -88,6 +88,15 @@ About half of the simulator's matchup differences are luck in 10 games, so the l
 
 Most of the six have trouble with Kingambit and Indeedee-F, and with rain or Archaludon teams. All do well against Rillaboom, Primarina and Heatran, which are most of the Froslass teams.
 
+## The core that is taking over, and what beats it
+
+Mega Salamence, Kingambit, Basculegion and Sneasler together went from 2 of 1,884 teams on Dec 2 to 5 to 14 of 520 on Dec 22 and 23 (2.7%). Teams with the four won 240 of 408 matches against the rest (58.8%), partly because good players bring them: at equal skill the model gives an average one 54.4% against recent top-8 teams. `scripts/match-core.py` looks for what stops it ([`results/matches/core.md`](../results/matches/core.md)):
+
+- Nothing common beats it. Mega Metagross (20-21), Farigiraf (25-27) and Life Orb Regidrago (23-26) come closest. Rillaboom, Primarina and Heatran do worst.
+- Of our own teams, Mega Salamence / Kingambit / Arcanine-Hisui does best against it (58%), and it is at 61.5% against the 48 top-8 lists of Dec 20 to 23. The match-built teams are at 53 to 57% and 56 to 62%, before taking off the 5 to 8 points the search flatters them by. Froslass, Sand and the other Raichu teams are at 45% or less against both.
+- So **Mega Salamence / Kingambit / Arcanine-Hisui is our pick for a tournament now**.
+- The model's best single change to it is Basculegion for Rillaboom (62.1 to between 63.7 and 64.8 against `meta/tour-field`, depending on its item; such swaps have held a bit over half of their gain on unseen events). The model can't separate the items, so four versions wait for a simulator test in `results/candidates/salamence-basculegion/`.
+
 ## What this cannot tell
 
 - Stat points are not in the data, and the team ratings above don't use moves. The model can't see that an item needs a partner either; the search has a rule for the terrain seeds.
