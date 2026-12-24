@@ -595,7 +595,7 @@
    "version": "1.8",
    "label": "Stockvish Dragonite v1.8",
    "start": "2026-12-24T08:12:05Z",
-   "end": null,
+   "end": "2026-12-24T09:15:13Z",
    "accounts": [
     "Stockvish Bot"
    ],
@@ -776,7 +776,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.7",
    "start": "2026-12-24T06:24:36Z",
-   "end": null,
+   "end": "2026-12-24T09:15:13Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -987,6 +987,11 @@
    "date": "2026-12-24T08:57:32Z",
    "takes_effect": "now",
    "change": "Stockvish Bot and StockvishTyranitar now play the normal ladder and best of three in turns of 45 minutes, in opposite order. Side by side, each best-of-three game that started cancelled the search on the normal ladder, which had nearly stopped finding opponents."
+  },
+  {
+   "date": "2026-12-24T09:15:13Z",
+   "takes_effect": "now",
+   "change": "The owner: Stockvish Bot and StockvishTyranitar play the normal ladder all the time, and best of three, which few people play, stops for now. StockvishSalamence starts playing before its bot rank shows."
   }
  ]
 }
