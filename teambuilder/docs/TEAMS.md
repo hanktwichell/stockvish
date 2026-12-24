@@ -33,6 +33,22 @@ Real tournament results stay the primary evidence.
 
 The static matchup score from `npm run analyze` is a coverage/damage profile, **not** a win-rate predictor.
 
+## Weather teams for the ladder (Dec 24)
+
+Four teams the owner asked for, one of each kind, picked from 34 candidates: the best real tournament lists and match-built teams, plus four rebuilt from ladder opponents. 30 played a quick test and the best 12 a full-strength one against the 50 teams we meet most (`../results/engine/weather-screen.md`, `weather-strong.md`). Team A scores 62.5 in the same games.
+
+| Paste | Team | Full strength | Real matches between people |
+|---|---|---|---|
+| `../../teams/added/weather-rain.txt` | Archaludon, Basculegion, Farigiraf, Golisopod, Pelipper, Raichu | 57.0 ± 2.8 | 53.1 |
+| `../../teams/added/weather-dual.txt` | Archaludon, Charizard, Farigiraf, Garchomp, Golisopod, Pelipper | 55.6 ± 2.8 | 51.0 |
+| `../../teams/added/weather-charizard-sun.txt` | Charizard, Indeedee-F, Metagross, Regidrago, Sneasler, Whimsicott | 55.6 ± 3.0 | 54.6 |
+| `../../teams/added/weather-torkoal-sun.txt` | Delphox, Farigiraf, Kingambit, Sneasler, Staraptor, Torkoal | 49.5 ± 2.9 | 45.7 |
+
+- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 447-348 in real matches.
+- **Charizard was the closest pick.** The version with Garchomp and Kingambit won 70% against our bots on the ladder, but that came from the games against v1.3 (110-22). Against v1.4 it won 66 of 116, just what the ratings expect. It rates 54.0 in the simulator and 47.6 by real matches.
+- **Torkoal is weak on every measure**, and this is the best of eight Torkoal teams. Opponents with these six won 36% against our bots.
+- The best teams of a large test are partly lucky, so expect a little less than these numbers. Spreads are guesses.
+
 ## On the real ladder (Dec 23)
 
 **Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
