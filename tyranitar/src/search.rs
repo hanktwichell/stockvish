@@ -245,6 +245,10 @@ pub fn preview<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, 
 }
 /// The same against a player met before
 pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], past: &crate::picks::Past, lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32) {
+    let (mix, v, _) = preview_all(judge, team, foes, me, lean, past, lim, seed); (mix, v)
+}
+/// The same, and how likely the other side is to bring each of its plans, the unlikely ones included
+pub fn preview_all<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], past: &crate::picks::Past, lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32, Vec<(crate::bring::Plan, f32)>) {
     use crate::bring::{pick, plans}; let t0 = Instant::now(); let mut r = Rng::new(seed); let pa = plans(team.len()); let n = pa.len(); let extra = past.worth(&pa);
     struct Foe { pb: Vec<crate::bring::Plan>, big: Vec<Vec<[(f32, [f32; 4]); 2]>>, fixed: Vec<f32>, val: Vec<f32>, sum: Vec<(f32, f32)>, held: Vec<f32> }
     // rows are `me`'s plans; the battle itself has the sides in their places
@@ -265,6 +269,7 @@ pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: u
     }
     if k > 0 { (p, q, v) = solve(&fs, 600); }
     let mix = |p: &[f32], ps: &[crate::bring::Plan]| -> Vec<_> { let top = p.iter().cloned().fold(0.0, f32::max); let l: Vec<_> = ps.iter().zip(p).filter(|x| *x.1 >= 0.1 * top).map(|(a, &w)| (*a, w)).collect(); let t: f32 = l.iter().map(|x| x.1).sum(); l.into_iter().map(|(a, w)| (a, w / t)).collect() };
-    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); (out, my((v.iter().sum::<f32>() / v.len() as f32).clamp(0.0, 1.0)))
+    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); let all = fs[0].pb.iter().enumerate().map(|(j, y)| (*y, q.iter().map(|q| q[j]).sum::<f32>() / q.len() as f32)).collect();
+    (out, my((v.iter().sum::<f32>() / v.len() as f32).clamp(0.0, 1.0)), all)
 }
 fn chart6(a: &[Mon], b: &[Mon]) -> Vec<Vec<[(f32, [f32; 4]); 2]>> { a.iter().map(|x| b.iter().map(|y| pair(x, y)).collect()).collect() }
