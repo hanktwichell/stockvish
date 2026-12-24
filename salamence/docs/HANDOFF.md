@@ -25,4 +25,4 @@
 
 ## Against a known engine
 `SAL_SET="floor=1:pfloor=1:people=nets/vs-dragonite.bin:ph=0.98:pe=0:ps=0:cap=0.5"` leans on a model of Dragonite v1.5's choices;
-`nets/vs-tyranitar.bin` with `cap=0.9` on Tyranitar v1.2's. The results of both are in the README.
+`nets/vs-tyranitar.bin` with `cap=0.9` on Tyranitar v1.2's. Neither helped in the final match (736 wins against 738 without, in the same 1,200 games), so there is no reason to use them.

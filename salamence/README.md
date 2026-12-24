@@ -18,8 +18,9 @@ teams it was never trained or tuned on. Intervals are 95%, over pairs.
 
 It beat all six, but **the target isn't met**: 65% against each of v1.5, v1.6, v1.2 and v1.3, with the interval above 60%, over 2,000
 games. Only Dragonite v1.5 reaches 65%, and over 600 games. Versions 1.7 and 1.6 played their ladder settings, with their memory of
-earlier games. On our own 15 teams it is level with Dragonite v1.7 (1,115-1,135, `versus/results/salamence1`). The prepared games are
-still being played (`docs/LOG.md`).
+earlier games. On our own 15 teams it is level with Dragonite v1.7 (1,115-1,135, `versus/results/salamence1`). Prepared, leaning
+on a model of the opponent's choices, it did no better: 65.7, 61.0, 60.0 and 58.7% against the first four in the order of the target
+(300 games each), 736 wins against 738 unprepared in the same games.
 
 ## How it plays
 - **What it sees** (`src/facts.rs`, `src/enc.rs`): up to eight Pokémon, with what each can do to each worked out beforehand: damage,
