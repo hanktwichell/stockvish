@@ -51,7 +51,9 @@ regularly (`docs/agent2/STATUS.md`).
 - Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
 - New since v1.6: a second look at what the opponent will do, once the search knows how well each of their options does (`rp`);
   a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
-- Next measurements: the ladder, and Versus's 2,250 games against Tyranitar v1.3 (from about 20:10 UTC). Spec and measurements: docs/ENGINE.md, Dec 23.
+- **Beat Tyranitar v1.4 1,209-1,041 (53.7% ±2.0)** over Versus's 2,250 games under ladder conditions; v1.6 lost to it 1,050-1,200 (46.7% ±2.2), so v1.7 is
+  7.1 ±2.8 points better by the same pairings. No fallbacks or errors. Versus's Elo: v1.7 1819 ±23, v1.6 1772 ±20, v1.5 1721 ±13.
+- Still running at Versus (Dec 24): against Tyranitar v1.5, and against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
 
 ## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
 

@@ -1549,3 +1549,6 @@ See the log at the end of this file.
     25,374 previews 2.685 with no memory, 2.329 with `mw=0.9/4`, 2.256 with lost games at 0.375 (2.262 at 0.25, 2.262 at 0.5). `mw=D/S/L` does it; use
     `mw=0.9/4/0.35` in best-of-threes. The bots of the closed ladder haven't been checked for this, so L stays 1 there.
   - Not measured yet: whether any of it wins more games.
+- Dec 24, **v1.7 beats Tyranitar v1.4** (Versus, 2,250 games, ladder conditions): 1,209-1,041, 53.7% ±2.0; v1.6 on the same pairings 1,050-1,200, 46.7% ±2.2. The
+  gain of 7.1 ±2.8 points, about 49 Elo, agrees with v1.7's own match against v1.6 (+56 Elo). By team +0 to +13 points (each about ±11): largest for Froslass Veil,
+  S, A, Raichu-Y Salamence, B and A-Volcarona; none for Raichu-Y Staraptor. Neither side gained from its memory over ten rounds (v1.7 54.2% in rounds 1-5, 53.2% in 6-10).
