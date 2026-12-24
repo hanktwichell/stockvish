@@ -1560,3 +1560,9 @@ See the log at the end of this file.
   - **The gain from memory is flattered.** v1.7 led the same pair again after 69% of its losses and 73% of its wins; people do after 24% and 49%. It is much easier to
     remember than a person is. The game 1 figure doesn't have this problem; the memory's worth against people is being tested on previews of public sets.
   - v1.8 led the same pair again after 92% of its wins and 43% of its losses, so a person who expects a repeat can prepare for it. To be looked at.
+- Dec 24, **is repeating the leads after a win a weakness against people? No sign of it** (9,017 public sets). Game 1's winner takes game 2 60.2% ±1.4 of the
+  time when they lead the same pair again and 59.0% ±1.4 when they change; when they repeat and the loser changes, 59.4% ±1.6. Nor do people pick their next leads
+  against what they faced (25,318 previews, held out): type matchups against the other side's last leads improve the guess by 0.0018 ±0.0014 after a loss, no more
+  than matchups against their whole six do (0.0017 ±0.0012). So v1.8's 92% repeats after a win stay. A prepared opponent could still use them.
+  - The memory's formula is about as good as one fitted freely to the same history: 2.256 with `mw=0.9/4/0.35` or so, 2.261 for a conditional logit with eight
+    terms. The preview network under the same logit reaches 2.231, so what is left to gain is in the first guess, not in the memory.
