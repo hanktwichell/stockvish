@@ -6,7 +6,7 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'t15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'t16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
 MATCHES = [('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd16', 348, 252), ('d16', 'd15', 342, 258),                                          # engine/docs/ENGINE.md; the second before v1.6's last fix
@@ -44,6 +44,7 @@ while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.mean(1 / (1 +
 anchor = lo; perf = np.sqrt(1 / np.sum(1 / (1 + 10 ** ((r - anchor) / 400)) * (1 - 1 / (1 + 10 ** ((r - anchor) / 400))))) * K
 out = []
 for k, name in NAMES.items():
+    if ('m', k) not in ix: continue   # no games yet
     v = np.zeros(P); v[ix['m', k]] += 1; v[ix['m', REF]] -= 1
     out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': sum(who(g) == k for g in G), 'matches': sum(w + l for a, c, w, l in MATCHES if k in (a, c))})
 out.sort(key=lambda e: -e['elo'])
