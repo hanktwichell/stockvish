@@ -49,7 +49,8 @@ regularly (`docs/agent2/STATUS.md`).
 ## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
 
 - `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
-  points more by team (combined estimate, each ±2.3 to ±3.6). The other eight teams keep their original spreads. No games yet against strong opponents or people.
+  points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
+  teams keep their original spreads. No games yet against people.
   Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
 
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
