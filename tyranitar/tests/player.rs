@@ -16,3 +16,10 @@ fn a_whole_game() {
         assert!(b.over(), "no end after {turns} turns"); assert_eq!(p[0].trust.len(), turns); assert!(p[0].trust.iter().all(|t| (0.0..=0.95).contains(t)));
     }
 }
+/// It still searches when a game has gone on for longer than the pilots play
+#[test]
+fn a_long_game() {
+    let (t, _) = parse_teams(include_str!("../teams/ours.txt"), "t"); let mind = Mind::standard(); let six = [&t[0], &t[5]].map(|t| t.sets.iter().map(Mon::new).collect::<Vec<_>>()); let mut p = Player::new(&mind, 0, six.clone(), Duration::from_millis(20), 1);
+    let four = six.each_ref().map(|t| pick(t, &[0, 1, 2, 3])); p.start(&four); let c = tyranitar::pilot::chart(&four[0], &four[1]); let mut b = Battle::new(&four[0], &four[1], Dice::Keyed(1)); b.start(&mut Bench(&c));
+    for turn in [MAX_TURNS - 1, MAX_TURNS, 250] { b.turn = turn; let f = p.choose_worlds(&[(b, c)], None); assert!(!f.mix[0].is_empty() && f.value.is_finite() && f.nodes > 1, "turn {turn}: {} positions", f.nodes); }
+}
