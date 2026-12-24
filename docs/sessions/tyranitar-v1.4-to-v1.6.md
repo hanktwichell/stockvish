@@ -24,7 +24,7 @@ once it passed and put on the ladder once merged.
 These are small samples against few opponents (v1.4 met 12, v1.5 with the original spreads 7). v1.5 and v1.6 play alike, so their games with tuned Team S can be read together.
 
 Versus's matches of v1.4 against Dragonite, ladder conditions, both sides with memory, 2,250 games each, final: **v1.4 lost to Dragonite v1.7 1,041-1,209 (46.3% ± 2.0) and beat Dragonite v1.6 1,200-1,050 (53.3% ± 2.2).**
-So v1.4 is weaker than Dragonite v1.7, and its 109-91 below was luck.
+So v1.4 is weaker than Dragonite v1.7; its 109-91 below (200 games, no memory) was probably luck.
 (Corrected Dec 24: this first gave 53.9% against v1.7 and 46.8% against v1.6 from the unfinished matches, with Dragonite's wins counted as Tyranitar's.)
 
 ## What was built or changed
