@@ -1,0 +1,161 @@
+|t:|1798149663
+|gametype|doubles
+|player|p1|Opponent|169|1752
+|player|p2|StockvishSalamence|1|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798149670
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Charizard|atk|1
+|-ability|p2a: Gardevoir|Blaze|Trace|[from] ability: Trace|[of] p1b: Charizard
+|turn|1
+|
+|t:|1798149673
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Charizard|Weather Ball|p2a: Gardevoir
+|-damage|p2a: Gardevoir|30/171
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|114/172|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|67/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798149674
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|2
+|
+|t:|1798149676
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p1b: Charizard|Heat Wave|p2a: Gardevoir|[spread] p2b
+|-miss|p1b: Charizard|p2a: Gardevoir
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|224/275
+|move|p1a: Tyranitar|Rock Slide|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Regidrago|139/275
+|faint|p2a: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Charizard|61/100|[from] Sandstorm
+|-damage|p2b: Regidrago|122/275|[from] Sandstorm
+|upkeep
+|
+|t:|1798149676
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1798149679
+|switch|p2b: Incineroar|Incineroar, L50, M|114/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Charizard|atk|1
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|44/100
+|cant|p1b: Charizard|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Charizard|38/100|[from] Sandstorm
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Incineroar|104/172|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798149681
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Incineroar|Flare Blitz|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|165/187|[from] Sandstorm
+|-damage|p1b: Charizard|32/100|[from] Sandstorm
+|-damage|p2b: Incineroar|94/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798149682
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798149684
+|move|p1b: Charizard|Protect||[still]
+|-fail|p1b: Charizard
+|move|p2a: Sneasler|Close Combat|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Charizard
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|11/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|36/100|[from] item: Sitrus Berry
+|cant|p1a: Farigiraf|move: Throat Chop
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|154/187|[from] Sandstorm
+|-damage|p2b: Incineroar|84/172|[from] Sandstorm
+|-damage|p1a: Farigiraf|30/100|[from] Sandstorm
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|127/172|[from] item: Sitrus Berry
+|upkeep
+|turn|6
+|
+|t:|1798149686
+|move|p1a: Farigiraf|Helping Hand|p1: Charizard|[notarget]
+|-fail|p1a: Farigiraf
+|move|p2a: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishSalamence
