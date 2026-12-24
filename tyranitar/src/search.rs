@@ -231,9 +231,10 @@ pub fn replace_worlds<J: Judge>(judge: &J, worlds: &[(Battle, Chart, [bool; 4])]
     let (p, ..) = nash_worlds(&a, mine.len(), 500); let mut k = 0; for i in 0..p.len() { if p[i] > p[k] { k = i; } } mine[k]
 }
 /// Chances of `me`'s team by its plan (rows) and the other's, one look each with both pairs of leads out and no dice
-pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
+pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> { openings_by(judge, &|g, c| judge.quick(g, c), team, foe, me) }
+fn openings_by<J: Judge>(judge: &J, worth: &dyn Fn(&Battle, &Chart) -> f32, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
     use crate::bring::{pick, plans}; let (pa, pb, big) = (plans(team.len()), plans(foe.len()), chart6(team, foe)); let mut v = Vec::with_capacity(pa.len() * pb.len());
-    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.quick(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
+    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = worth(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
 }
 type Big = Vec<Vec<[(f32, [f32; 4]); 2]>>;
 fn meet(big: &Big, x: &crate::bring::Plan, y: &crate::bring::Plan, me: usize) -> Chart { let mut c = Chart::default(); for i in 0..4 { for j in 0..4 { let [u, v] = big[x[i] as usize][y[j] as usize]; (c.best[me][i][j], c.more[me][i][j]) = u; (c.best[1 - me][j][i], c.more[1 - me][j][i]) = v; } } c }
@@ -255,7 +256,7 @@ pub fn preview_all<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usi
     let open = |foe: &[Mon], f: &Foe, x: usize, y: usize, dice: Dice| { let c = meet(&f.big, &pa[x], &f.pb[y], me);
         let (p, q) = (pick(team, &pa[x]), pick(foe, &f.pb[y])); let mut g = if me == 0 { Battle::new(&p, &q, dice) } else { Battle::new(&q, &p, dice) }; g.start(&mut Sends { judge, c: &c }); (g, c) };
     let my = |v: f32| if me == 0 { v } else { 1.0 - v };
-    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings(judge, team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let s = crate::picks::sheet(&f.fixed, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } past.recall(&mut f.held, &f.pb); } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
+    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings_by(judge, &|g, c| judge.value(g, c), team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let seen = openings(judge, team, foe, me); let s = crate::picks::sheet(&seen, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } past.recall(&mut f.held, &f.pb); } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
     // the other side brings what is expected of it with that share, and its best answer otherwise
     let t = lean.iter().map(|x| x.1).sum::<f32>(); let solve = |fs: &[Foe], iters: usize| { let l: Vec<Vec<f32>> = fs.iter().map(|f| { let m = f.pb.len(); f.val.chunks_exact(m).zip(&extra).flat_map(|(r, a)| { let e: f32 = r.iter().zip(&f.held).map(|(x, y)| x * y).sum(); r.iter().map(move |x| (1.0 - t) * x + e + a) }).collect() }).collect();
         let (p, mut q, v) = nash_worlds(&l, n, iters); if t > 0.0 { for (q, f) in q.iter_mut().zip(fs) { for (q, h) in q.iter_mut().zip(&f.held) { *q = (1.0 - t) * *q + h; } } } (p, q, v) }; let (mut p, mut q, mut v) = solve(&fs, 300); let mut k = 0usize;
