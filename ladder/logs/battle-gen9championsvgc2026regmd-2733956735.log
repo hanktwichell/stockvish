@@ -1,0 +1,195 @@
+|t:|1798143447
+|gametype|doubles
+|player|p1|Opponent|169|1830
+|player|p2|StockvishTyranitar|170|1923
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798143476
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798143489
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|127/151
+|cant|p2a: Raichu|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|15/100
+|move|p1a: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|3/151
+|-unboost|p2a: Raichu|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798143504
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798143522
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|42/100
+|-status|p1a: Heatran|par
+|move|p1a: Heatran|Flash Cannon|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798143539
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|4
+|
+|t:|1798143554
+|switch|p1a: Latios|Latios, L50, M|100/100
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1798143568
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|13/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|37/100|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|121/182|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1b: Annihilape
+|-damage|p1b: Annihilape|1/100
+|move|p1a: Latios|Tailwind|p1a: Latios
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Annihilape|Rage Fist|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798143568
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798143580
+|switch|p1a: Heatran|Heatran, L50, F|42/100 par
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798143593
+|switch|p1b: Latios|Latios, L50, M|100/100
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798143605
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Latios|Tailwind||[still]
+|-fail|p1b: Latios
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798143605
+|switch|p1a: Annihilape|Annihilape, L50, F|1/100
+|turn|9
+|
+|t:|1798143614
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Latios|Tailwind|p1b: Latios
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Staraptor|Brave Bird|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798143622
+|move|p2a: Kingambit|Sucker Punch|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Staraptor|Brave Bird|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2b: Staraptor|120/182|[from] Recoil
+|
+|win|StockvishTyranitar
