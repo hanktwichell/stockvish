@@ -1,0 +1,130 @@
+|t:|1798139427
+|gametype|doubles
+|player|p1|Stockvishy|266|1634
+|player|p2|Opponent|169|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798139435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798139444
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Steel Roller|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Flare Blitz|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|-damage|p1a: Incineroar|120/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798139446
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1798139449
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Sneasler|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|55/205
+|-start|p1a: Basculegion|Throat Chop|[silent]
+|move|p2a: Arcanine|Head Smash|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798139449
+|switch|p1a: Incineroar|Incineroar, L50, F|120/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798139451
+|switch|p2a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Incineroar
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798139454
+|move|p2b: Sneasler|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|132/173
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Indeedee|Expanding Force|p1b: Floette
+|-damage|p1b: Floette|66/173
+|move|p1b: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Indeedee
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798139455
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|5
+|
+|t:|1798139457
+|move|p2a: Arcanine|Flare Blitz|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Opponent

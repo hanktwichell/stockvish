@@ -1,0 +1,249 @@
+|t:|1798139255
+|gametype|doubles
+|player|p1|Opponent|102|1815
+|player|p2|StockvishSalamence|1|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798139263
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798139266
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|87/100
+|cant|p1b: Sneasler|flinch
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798139268
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|102/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|114/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798139270
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Close Combat|p2a: Staraptor
+|-damage|p2a: Staraptor|48/162
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|-heal|p2b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798139272
+|-curestatus|p1a: Kingambit|slp|[msg]
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|cant|p1b: Sneasler|slp
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|76/100
+|-damage|p1b: Sneasler|42/100 slp
+|-unboost|p1b: Sneasler|accuracy|1
+|
+|-heal|p2b: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139273
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|5
+|
+|t:|1798139275
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|12/100
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|upkeep
+|
+|t:|1798139276
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|6
+|
+|t:|1798139278
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Raichu|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Arcanine|Head Smash|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798139280
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|5/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|127/172
+|
+|upkeep
+|turn|8
+|
+|t:|1798139282
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798139285
+|switch|p1a: Sneasler|Sneasler, L50, M|42/100 slp
+|move|p2a: Arcanine|Extreme Speed|p1a: Sneasler
+|-damage|p1a: Sneasler|9/100 slp
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Salamence|Draco Meteor|p2a: Arcanine|[miss]
+|-miss|p1b: Salamence|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798139286
+|switch|p1a: Kingambit|Kingambit, L50, M|5/100
+|turn|10
+|
+|t:|1798139289
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798139291
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1b: Salamence
+|-damage|p1b: Salamence|10/100
+|-status|p1b: Salamence|par
+|move|p1b: Salamence|Hyper Voice|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-resisted|p2b: Raichu|1
+|-damage|p2a: Arcanine|82/172
+|-damage|p2b: Raichu|96/137
+|
+|upkeep
+|
+|t:|1798139292
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|12
+|
+|t:|1798139295
+|move|p2a: Arcanine|Extreme Speed|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Basculegion|Last Respects|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|turn|13
+|
+|t:|1798139297
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798139299
+|move|p1a: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

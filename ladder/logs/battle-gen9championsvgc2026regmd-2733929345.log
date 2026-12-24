@@ -1,0 +1,225 @@
+|t:|1798139071
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1808
+|player|p2|Opponent|169|1707
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|poke|p2|Latias, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798139101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|200/200
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Latias|Latias, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Latias|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|1
+|
+|t:|1798139116
+|switch|p1b: Kingambit|Kingambit, L50, F|203/203
+|move|p2a: Latias|Mist Ball|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Milotic|Hypnosis|p2b: Heatran|[miss]
+|-miss|p1a: Milotic|p2b: Heatran
+|move|p2b: Heatran|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Milotic|170/200
+|-damage|p1b: Kingambit|47/203
+|
+|-heal|p1a: Milotic|182/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798139132
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Latias|Tailwind|p2a: Latias
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Latias|[miss]
+|-miss|p1a: Milotic|p2a: Latias
+|
+|-heal|p1a: Milotic|194/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798139148
+|switch|p2a: Meganium|Meganium, L50, M|100/100
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Heatran|Heat Wave|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Milotic|161/200
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Milotic|Hypnosis|p2a: Meganium
+|-status|p2a: Meganium|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|173/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139151
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|4
+|
+|t:|1798139165
+|detailschange|p2a: Meganium|Meganium-Mega, L50, M
+|-mega|p2a: Meganium|Meganium|Meganiumite
+|cant|p2a: Meganium|slp
+|move|p2b: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|62/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|107/182|[from] item: Sitrus Berry
+|move|p1a: Milotic|Hypnosis|p2b: Heatran|[miss]
+|-miss|p1a: Milotic|p2b: Heatran
+|move|p1b: Ceruledge|Bitter Blade|p2a: Meganium
+|-supereffective|p2a: Meganium|1
+|-damage|p2a: Meganium|0 fnt
+|-heal|p1b: Ceruledge|182/182|[from] drain|[of] p2a: Meganium
+|faint|p2a: Meganium
+|
+|-heal|p1a: Milotic|185/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139178
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798139192
+|switch|p2b: Latias|Latias, L50, F|100/100
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|197/200|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798139209
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Latias|Mist Ball|p1b: Ceruledge
+|-damage|p1b: Ceruledge|124/182
+|move|p1a: Milotic|Hypnosis|p2b: Latias
+|-status|p2b: Latias|slp|[from] move: Hypnosis
+|move|p1b: Ceruledge|Bitter Blade|p2a: Heatran
+|-start|p2a: Heatran|ability: Flash Fire
+|
+|-heal|p1a: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798139224
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|54/100 slp
+|-damage|p1b: Ceruledge|94/182|[from] item: Rocky Helmet|[of] p2b: Latias
+|cant|p2b: Latias|slp
+|move|p1a: Milotic|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|cant|p2a: Heatran|slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798139239
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100 slp
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|91/100 slp
+|move|p1a: Milotic|Muddy Water|p2a: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|60/100 slp
+|-damage|p2b: Kingambit|69/100 slp
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-curestatus|p2a: Heatran|slp|[msg]
+|move|p2a: Heatran|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|154/200
+|
+|-heal|p1a: Milotic|166/200|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798139254
+|cant|p2b: Kingambit|slp
+|move|p1a: Milotic|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|22/100
+|-damage|p2b: Kingambit|47/100 slp
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|143/182|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|move|p2a: Heatran|Heat Wave|p1a: Milotic|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|123/200
+|-status|p1a: Milotic|brn
+|
+|-heal|p1a: Milotic|135/200 brn|[from] item: Leftovers
+|-damage|p1a: Milotic|123/200 brn|[from] brn
+|upkeep
+|
+|t:|1798139255
+|switch|p2b: Latias|Latias, L50, F|54/100 slp
+|turn|10
+|
+|t:|1798139265
+|cant|p2b: Latias|slp
+|move|p1a: Milotic|Muddy Water|p2b: Latias|[spread] p2a
+|-miss|p1a: Milotic|p2b: Latias
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1b: Ceruledge|Bitter Blade|p2b: Latias
+|-resisted|p2b: Latias|1
+|-damage|p2b: Latias|17/100 slp
+|-heal|p1b: Ceruledge|178/182|[from] drain|[of] p2b: Latias
+|-damage|p1b: Ceruledge|148/182|[from] item: Rocky Helmet|[of] p2b: Latias
+|
+|-heal|p1a: Milotic|135/200 brn|[from] item: Leftovers
+|-damage|p1a: Milotic|123/200 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798139268
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|0 fnt
+|-damage|p1b: Ceruledge|118/182|[from] item: Rocky Helmet|[of] p2b: Latias
+|faint|p2b: Latias
+|
+|win|StockvishTyranitar
