@@ -841,11 +841,14 @@ Dragonite can't play them, so the built-in search was the judge (`scripts/fairpl
 
 | Who | Open turns | Given up a turn | Engine's pick |
 |---|---|---|---|
-| People, Scarlet/Violet Reg I | 60 | 3.7 ±2.2 | 23% |
-| People, Champions Reg M-D | 88 | 2.7 ±1.0 | 20% |
-| Engines, Champions Reg M-D | 51 | 2.0 ±1.0 | 29% |
+| People, Scarlet/Violet Reg I | 344 | 4.5 ±0.9 | 26% |
+| People, Champions Reg M-D | 94 | 2.7 ±0.9 | 20% |
+| Engines, Champions Reg M-D | 237 | 2.4 ±0.6 | 32% |
 
-Too few turns to tell any of them apart. The Reg G replays we fetched had closed sheets. The tab doesn't check these regulations.
+- These are the best rated open-sheet games: 40 matches of Reg I, 11 of Reg M-D, and 49 engine games.
+- Reg I players give up more by this judge. That needn't mean they played worse: one turn can decide more in a format with restricted Pokémon, and the search may understand it less well. No engine's games in Reg I were there to compare with.
+- This judge hardly tells people from engines even in Reg M-D (2.7 against 2.4), so it couldn't carry a check. The tab doesn't cover these regulations.
+- All 40 of the Reg G replays had closed sheets.
 
 ### Limits
 
