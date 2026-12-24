@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:02:02.386Z",
+ "updated": "2026-12-24T10:04:59.265Z",
  "versions": [
   {
    "version": "1.0",
@@ -887,6 +887,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733751995",
+   "date": "2026-12-24T10:02:54.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1764,
+   "ratingAfter": 1738,
+   "oppRating": 1665,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Sneasler",
+    "Heatran",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Raichu",
+    "Staraptor",
+    "Gholdengo",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Arcanine-Hisui",
+    "Gholdengo",
+    "Raichu",
+    "Staraptor"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733751995",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733751995.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733751995.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733751911",
+   "date": "2026-12-24T10:02:36.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "tyranitar-1.7",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1999,
+   "ratingAfter": 2004,
+   "oppRating": 1667,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Kingambit",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Regidrago",
+    "Primarina",
+    "Farigiraf"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733751911",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733751911.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733751911.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733751359",
    "date": "2026-12-24T10:00:11.000Z",
