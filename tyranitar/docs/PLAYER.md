@@ -257,7 +257,7 @@ of 11,032 had got there. Otherwise it plays v1.5's games move for move (320 game
 [RESULTS.md](RESULTS.md).
 
 **Better judgement didn't win more.** `ladder/`'s `judged` scores value networks on who won 1,006 later ladder games and 1,105 of people's. The large network of `src/value.rs`, trained
-on 18,000 real games after self-play, has a log loss of 0.402 and 0.467 there, the one in use 0.418 and 0.496; the small network taught by it gets 0.409 and 0.476 at no cost in speed. In play:
+on 15,866 real games after self-play, has a log loss of 0.402 and 0.467 there, the one in use 0.418 and 0.496; the small network taught by it gets 0.409 and 0.476 at no cost in speed. In play:
 
 | | large, slower | small, taught by it |
 |---|---|---|
