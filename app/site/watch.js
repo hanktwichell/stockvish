@@ -449,15 +449,17 @@ const Watch = (() => {
     } catch (err) { if (on() && err.message !== 'Cancelled') note(`The engine couldn’t judge this turn: ${err.message}`); }
   }
   async function judgeBuiltIn(e, on) {
+    if (!on()) return;
     const { id } = await api('/api/jobs/move', { board: e.boards[0], quality: 'fast' });
     for (;;) {
       await new Promise(r => setTimeout(r, 400));
+      if (!on()) { await api(`/api/jobs/${id}/cancel`, {}); return; }
       const job = await api(`/api/jobs/${id}`);
       if (job.status === 'error') throw new Error(job.error);
       if (job.status !== 'done') continue;
       const top = job.result.best[0];
       e.score = top.winChance ?? top.score; e.plays = [top.labels, job.result.opponent?.[0]?.labels || null]; e.depth = DEPTHS.length;
-      if (on()) draw();
+      draw();
       return;
     }
   }

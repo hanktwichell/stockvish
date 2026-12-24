@@ -10,12 +10,12 @@ const { base, SITE, start, ready } = require('./serve.cjs');
 /** Seconds, then the screen: two Pokémon a side as [name, HP, status], who has fainted or been out, and conditions. */
 const LEFT = ['Charizard', 'Incineroar', 'Rillaboom', 'Sneasler', 'Kingambit', 'Basculegion'], RIGHT = ['Gholdengo', 'Whimsicott', 'Farigiraf', 'Charizard', 'Incineroar', 'Basculegion'];
 const MATCH = [
-  [2, null],
-  [4, { slots: [['Charizard', 100], ['Incineroar', 100], ['Whimsicott', 100], ['Farigiraf', 100]], left: {}, right: {} }],
   [1, null],
-  [4, { slots: [['Charizard', 62], ['Incineroar', 45, 'brn'], ['Gholdengo', 100], ['Farigiraf', 78]], left: {}, right: { Whimsicott: 0 }, field: ['Rain', '4/5'], wind: ['Tailwind', '3/4'] }],
-  [1, null],
-  [5, { slots: [['Rillaboom', 100], ['Incineroar', 45, 'brn'], ['Gholdengo', 31], ['Farigiraf', 78]], left: { Charizard: 0 }, right: { Whimsicott: 0 }, field: ['Rain', '3/5'], wind: ['Tailwind', '2/4'] }],
+  [3, { slots: [['Charizard', 100], ['Incineroar', 100], ['Whimsicott', 100], ['Farigiraf', 100]], left: {}, right: {} }],
+  [0.5, null],
+  [3, { slots: [['Charizard', 62], ['Incineroar', 45, 'brn'], ['Gholdengo', 100], ['Farigiraf', 78]], left: {}, right: { Whimsicott: 0 }, field: ['Rain', '4/5'], wind: ['Tailwind', '3/4'] }],
+  [0.5, null],
+  [3, { slots: [['Rillaboom', 100], ['Incineroar', 45, 'brn'], ['Gholdengo', 31], ['Farigiraf', 78]], left: { Charizard: 0 }, right: { Whimsicott: 0 }, field: ['Rain', '3/5'], wind: ['Tailwind', '2/4'] }],
 ];
 
 /** Runs in the page: the screen `t` seconds in. */
@@ -64,6 +64,8 @@ const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((
     const page = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1300, height: 950 } })).newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.stack || String(e)));
     if (process.env.UI_DEBUG) page.on('console', m => console.log('  page:', m.text()));
+    // BUILT_IN=1: as where the Engine project's simulator isn't built.
+    if (process.env.BUILT_IN) await page.route('**/engine/features.json', r => r.fulfill({ status: 204 }));
     await page.route('https://www.youtube.com/embed/**', r => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;background:#000"><canvas width="1280" height="720" style="display:block;width:100vw;height:100vh"></canvas><script>
       const draw = (${drawer})(${JSON.stringify(MATCH)}, ${JSON.stringify(LEFT)}, ${JSON.stringify(RIGHT)}), g = document.querySelector('canvas').getContext('2d');
       window.at = ${TURNS[0]}; // held there; something on the screen keeps moving, as in a battle
@@ -85,19 +87,28 @@ const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((
     // ---- a video file, with the left team given and the right one learned from the screen ----
     const video = Buffer.from(await page.evaluate(async ([source, match, L, R, length]) => {
       const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
-      const g = c.getContext('2d'), draw = eval(source)(match, L, R), rec = new MediaRecorder(c.captureStream(10), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 6e6 }), parts = [];
+      const g = c.getContext('2d'), draw = eval(source)(match, L, R), rec = new MediaRecorder(c.captureStream(4), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 6e6 }), parts = [];
       rec.ondataavailable = e => parts.push(e.data);
-      const done = new Promise(ok => { rec.onstop = ok; }), t0 = performance.now();
-      rec.start(1000);
-      await new Promise(ok => { const i = setInterval(() => { const t = (performance.now() - t0) / 1000; draw(g, t); if (t > length) { clearInterval(i); ok(); } }, 60); });
-      rec.stop(); await done;
+      const done = new Promise(ok => { rec.onstop = ok; }), t0 = performance.now(), drawing = setInterval(() => draw(g, (performance.now() - t0) / 1000), 100);
+      // A busy computer writes the recording late, so go on (on the last screen) until all of it is really there.
+      const written = () => new Promise(ok => {
+        const v = document.createElement('video'), url = URL.createObjectURL(new Blob(parts)), end = () => { URL.revokeObjectURL(url); ok(v.duration); };
+        v.onerror = () => { URL.revokeObjectURL(url); ok(0); };
+        v.onloadedmetadata = () => { if (isFinite(v.duration)) end(); else { v.ondurationchange = () => { if (isFinite(v.duration)) end(); }; v.currentTime = 1e6; } };
+        v.src = url;
+      });
+      rec.start(500);
+      const wait = ms => new Promise(ok => { setTimeout(ok, ms); });
+      await wait(length * 1000);
+      while (performance.now() - t0 < 90000 && await written() < length) await wait(1000);
+      clearInterval(drawing); rec.stop(); await done;
       const b = new Uint8Array(await new Blob(parts).arrayBuffer());
       let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
       return btoa(s);
     }, [drawer, MATCH, LEFT, RIGHT, LENGTH]), 'base64');
     await page.fill('#watch-left', paste('team-mine'));
     await page.setInputFiles('#watch-file', { name: 'match.webm', mimeType: 'video/webm', buffer: video });
-    const middle = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('.watch-m').textContent), re, { timeout: 40000 });
+    const middle = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('.watch-m').textContent), re, { timeout: 60000 });
     const bar = async () => { const [l, r] = [await page.innerText('.watch-l'), await page.innerText('.watch-r')].map(x => parseInt(x)); assert.equal(l + r, 100); return l; };
     const hold = t => page.$eval('#watch-video video', (v, t) => { v.pause(); v.currentTime = t; }, t);
     await page.waitForFunction(() => document.querySelector('#watch-video video').readyState > 1);

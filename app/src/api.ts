@@ -44,7 +44,7 @@ async function rustFor(body: any, formatId: string): Promise<RustReview | undefi
   return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
 }
 
-interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
+interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number; /** Nobody is waiting for it any more. */ cancelled?: boolean }
 const jobs = new Map<string, Job>();
 let queue: Promise<void> = Promise.resolve();
 let jobCounter = 0;
@@ -54,10 +54,12 @@ function startJob(kind: string, fn: (progress: (msg: string, frac: number) => vo
   jobs.set(job.id, job);
   // One job at a time: they all share the simulation workers.
   queue = queue.then(async () => {
+    if (job.cancelled) return;
     job.status = 'running';
     job.message = 'Starting…';
     try {
-      job.result = await fn((msg, frac) => { job.message = msg; job.progress = frac; });
+      job.result = await fn((msg, frac) => { if (job.cancelled) throw new Error('Cancelled'); job.message = msg; job.progress = frac; });
+      if (job.cancelled) return;
       job.status = 'done';
       job.progress = 1;
     } catch (e) {
@@ -331,6 +333,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const job = jobs.get(m[1]);
     if (!job) return send(404, { error: 'No such job' });
     return send(200, job);
+  }
+  // Nobody is waiting for it any more: it doesn't start, or stops at its next step, and the next job gets the workers.
+  const c = /^\/api\/jobs\/([\w-]+)\/cancel$/.exec(p);
+  if (method === 'POST' && c) {
+    const job = jobs.get(c[1]);
+    // Only a move search can stop midway: the others report their progress from inside the workers' answers.
+    if (job && (job.status === 'queued' || (job.status === 'running' && job.kind === 'move'))) Object.assign(job, { cancelled: true, status: 'error', error: 'Cancelled' });
+    return send(200, { ok: !!job });
   }
   return send(404, { error: 'Not found' });
 }

@@ -10,6 +10,7 @@ import { SetFactory, importTeam, exportTeam, makeRng } from '../src/data/sets.ts
 import { readHp, readCondition, watch, teamFrom, type Reading, type WatchAnswer } from '../src/engine/watch.ts';
 import { policyChoice } from '../src/engine/policy.ts';
 import { positionLog } from '../src/engine/position-log.ts';
+import { handleApi } from '../src/api.ts';
 import NAMES from '../src/data/names.json' with { type: 'json' };
 
 const format = 'gen9championsvgc2026regmc', factory = new SetFactory(format, await loadUsage(format)), dex = factory.dex;
@@ -146,3 +147,20 @@ for (let g = 0; g < 24; g++) {
 }
 assert.ok(outRight / out > 0.97 && megaRight / megas > 0.85, 'first turns out and Megas');
 console.log(`Watch: ${turns} turns of 24 games followed; Mega right ${megaRight}/${megas}, first turn out ${outRight}/${out}, Attack stage right ${atkRight}/${atk}.`);
+
+// ---- the built-in search drops turns nobody watches any more, so they don't hold up the current one ----
+{
+  const call = async (method: string, path: string, body?: unknown) => (await handleApi(method, path, new URLSearchParams(), body)).body as any;
+  const board = watch(factory, { format, script: 'eng', teams: [file('team-mine.txt'), file('team-opp.txt')], state: null, reading: { view: 'spectator', slots: ['Charizard', 'Incineroar', 'Whimsicott', 'Farigiraf'].map(name => ({ name, number: '100', bar: 1, status: '' })), icons: [null, null], conditions: [] } }).boards![0];
+  const ids: string[] = [];
+  for (let i = 0; i < 4; i++) ids.push((await call('POST', '/api/jobs/move', { board, quality: i === 3 ? 'fast' : 'deep' })).id);
+  while ((await call('GET', `/api/jobs/${ids[0]}`)).status !== 'running') await new Promise(r => setTimeout(r, 20));
+  const t0 = Date.now();
+  for (const id of ids.slice(0, 3)) await call('POST', `/api/jobs/${id}/cancel`, {});
+  let last: any;
+  do { await new Promise(r => setTimeout(r, 50)); last = await call('GET', `/api/jobs/${ids[3]}`); } while (last.status === 'queued' || last.status === 'running');
+  assert.equal(last.status, 'done', last.error);
+  for (const id of ids.slice(0, 3)) assert.equal((await call('GET', `/api/jobs/${id}`)).error, 'Cancelled');
+  console.log(`Three searches cancelled; the one still wanted answered ${((Date.now() - t0) / 1000).toFixed(1)} s later.`);
+}
+process.exit(0);
