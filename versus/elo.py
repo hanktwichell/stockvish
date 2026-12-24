@@ -6,10 +6,12 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'s10': 'Salamence v1.0', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'s10': 'Salamence v1.0', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-MATCHES = [('d17', 't15', *score('results/tyranitar6/games.jsonl')), ('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
+MATCHES = [('d17', 's10', *score('results/salamence1/games.jsonl')),
+           ('s10', 'd15', 393, 207), ('s10', 'd16', 370, 230), ('s10', 't12', 361, 239), ('s10', 't13', 366, 234),   # salamence/match/results/score.txt, hidden teams, 79 tournament teams
+           ('d17', 't15', *score('results/tyranitar6/games.jsonl')), ('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
            ('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd16', 348, 252), ('d16', 'd15', 342, 258),                                          # engine/docs/ENGINE.md; the second before v1.6's last fix
            ('d15', 't11', *score('results/tyranitar2/games.jsonl')), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
            ('t15', 'd17', 113, 87), ('t14', 'd17', 109, 91),                                         # tyranitar/docs/PLAYER.md, hidden teams, both without their memory
