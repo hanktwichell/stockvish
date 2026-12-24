@@ -1,0 +1,158 @@
+|t:|1798096026
+|gametype|doubles
+|player|p1|Opponent|169|1674
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798096034
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798096037
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Sneasler|Dire Claw|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|12/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1b: Grimmsnarl|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Golisopod
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p1a: Golisopod|Drill Run|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798096039
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|2
+|
+|t:|1798096042
+|move|p2a: Dragonite|Heat Wave|p1b: Archaludon|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|9/100
+|-damage|p1b: Archaludon|81/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Milotic|Icy Wind|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|5/100
+|-damage|p1b: Archaludon|74/100
+|-unboost|p1a: Golisopod|spe|1
+|-unboost|p1b: Archaludon|spe|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Golisopod|Leech Life|p2b: Milotic
+|-damage|p2b: Milotic|105/202
+|-heal|p1a: Golisopod|32/100|[from] drain|[of] p2b: Milotic
+|
+|upkeep
+|turn|3
+|
+|t:|1798096044
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Archaludon|99/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Archaludon
+|-damage|p1b: Archaludon|67/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot|p2b: Milotic|[from] lockedmove
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798096046
+|move|p2a: Dragonite|Heat Wave|p1b: Archaludon|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|38/100
+|-damage|p1b: Archaludon|49/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Milotic|Ice Beam|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|86/168
+|
+|upkeep
+|
+|t:|1798096046
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|32/100
+|turn|5
+|
+|t:|1798096048
+|move|p2a: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|-damage|p1b: Archaludon|30/100
+|-status|p1b: Archaludon|brn
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Golisopod
+|move|p2b: Milotic|Ice Beam|p1b: Archaludon
+|-damage|p1b: Archaludon|15/100 brn
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-damage|p1b: Archaludon|9/100 brn|[from] brn
+|upkeep
+|
+|t:|1798096049
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798096051
+|move|p2a: Rillaboom|Wood Hammer|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|6/100 brn
+|-damage|p2a: Rillaboom|205/207|[from] Recoil
+|move|p2b: Milotic|Ice Beam|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Stockvishy
