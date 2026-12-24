@@ -9,6 +9,7 @@ import glob, json
 import numpy as np
 
 EPS = 3e-4
+PLAIN = False
 FEATURES = ['log human', 'given up', 'given up, first 5 points', 'given up, log odds', "engine's pick", "engine's mix", 'switches', 'Protects', 'Mega Evolves', 'frees a Choice item']
 
 
@@ -36,6 +37,7 @@ def facts(r):
     odds = lambda p: np.log(np.clip(p, .02, .98) / (1 - np.clip(p, .02, .98)))
     h = h / max(h.sum(), 1e-9)
     top = (lost < 1e-9) & seen
+    if PLAIN: k = 0 * k
     return np.stack([np.log(h + EPS), 10 * lost, 20 * np.minimum(lost, .05), odds(best) - odds(v), top / max(top.sum(), 1), m / max(m.sum(), 1e-9), k & 3, (k >> 2) & 3, (k >> 4) & 1, (k >> 5) & 1], 1)
 
 

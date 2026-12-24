@@ -61,8 +61,15 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
 
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
+- **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
 
 ## Next up
+
+0. **Fair play, next steps.**
+   - More engines, above all ones we didn't write, and people known to have had help. It has only been checked on three engines of ours with a team each.
+   - Show what a match gave away about stat points in the Battle Assistant's best-of-three mode: `spread-evidence.ts` already works it out.
+   - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
+   - Learn from more games: a season of tournament logs would tell the best players from the rest more surely.
 
 0. **The meta forecast, next steps.**
    - Score the January 2027 forecast once Atlanta, Sydney, Mérida and Birmingham are played, then refresh weekly with new online events.

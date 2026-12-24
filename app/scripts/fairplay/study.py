@@ -13,6 +13,7 @@ import numpy as np
 import model as M
 
 ENGINES = ['dragonite', 'tyranitar', 'salamence']
+M.PLAIN = '--plain' in sys.argv  # without the facts on what kind of play it is, which may only describe the engines' own teams
 rows, games = M.load()
 links = json.load(open('cache/fairplay/people.json'))
 seen = collections.Counter('one play' if r['w'] and len(r['y']) == 1 else 'several fit' if r['w'] else 'partly seen' for r in rows)
@@ -51,7 +52,8 @@ for i, r in enumerate(rows):
 def of(name, default=None): return np.array([games[r['g']].get(name, default) for r in rows])
 place = np.array([(games[r['g']].get('place') or [999, 999])[r['s']] or 999 for r in rows])
 won = of('won') == np.array([r['s'] for r in rows]); bracket = of('phase', '') == 'bracket'; game = of('game', 0); reg = np.array([r['g'].split('-')[0].replace('gen9championsvgc2026', '').replace('bo3', '') for r in rows])
-units = np.array([str(p) for p in person])
+# Whom to draw when working out an error: people; for the few engines, their matches.
+units = np.array([str(p) if k not in ENGINES + ['otherbot', 'unknown'] else str(match(r)) for p, k, r in zip(person, kind, rows)])
 def boot(a, u, n=300):
     """The error of a mean over turns, drawing whole people."""
     _, k = np.unique(u, return_inverse=True); s = np.bincount(k, a); c = np.bincount(k); g = np.random.default_rng(1)
@@ -60,7 +62,7 @@ print(f"\n{'group':34}{'turns':>7}{'people':>8}{'given up':>14}{'engine pick':>1
 def line(name, sel):
     s = sel & ~np.isnan(V)
     if s.sum() < 40: return
-    print(f"{name:34}{s.sum():7}{len(set(units[s])):8}{V[s].mean():8.2f} ±{2 * boot(V[s], units[s]):4.2f}{100 * top1[s].mean():12.1f}%{100 * top3[s].mean():7.1f}%{100 * (V[s] >= 15).mean():9.1f}%{100 * usual[s].mean():11.1f}%")
+    print(f"{name:34}{s.sum():7}{len(set(np.array(person)[s])):8}{V[s].mean():8.2f} ±{2 * boot(V[s], units[s]):4.2f}{100 * top1[s].mean():12.1f}%{100 * top3[s].mean():7.1f}%{100 * (V[s] >= 15).mean():9.1f}%{100 * usual[s].mean():11.1f}%")
 line('tournament, all', T); line('  finished 1st to 4th', T & (place <= 4)); line('  finished 5th to 16th', T & (place > 4) & (place <= 16)); line('  finished 17th to 48th', T & (place > 16) & (place <= 48)); line('  below 48th', T & (place > 48) & (place < 999))
 line('  bracket (top cut)', T & bracket); line('  games won', T & won); line('  games lost', T & ~won)
 for k in ('regmb', 'regmc', 'regmd'): line('  ' + k, T & (reg == k))

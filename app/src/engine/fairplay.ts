@@ -70,10 +70,14 @@ export interface FairTurn {
   human: number;
   /** Evidence for an engine beyond what a strong person gives in this position, in bits. */
   bits: number;
+  /** It took a Pokémon out that a Choice item held to one move. */
+  frees?: boolean;
 }
 export interface FairPerson {
   name: string;
   games: { id: string; side: 0 | 1; opponent: string; decisions: number }[];
+  /** Matches these games belong to. */
+  matches: number;
   /** Turns that could be judged, and turns that couldn't, by why. */
   decisions: number; skipped: Record<string, number>;
   excess: number; variance: number;
@@ -117,14 +121,16 @@ export async function checkFairPlay(engine: RustEngine, games: { id: string; loa
   const t0 = Date.now(), people = new Map<string, FairPerson>(), left: FairReport['left'] = [];
   // Read them all first: the games of one match tell each other how everyone's stat points are spread.
   type Loaded = { r: ReplayData; factory: SetFactory; i: number };
-  const read = await Promise.all(games.map(async (game, i): Promise<Loaded | { error: string }> => {
-    try { const { replay, factory } = await game.load(); return { r: replay, factory, i }; } catch (e: any) { return { error: e.message || String(e) }; }
-  }));
+  const read: (Loaded | { error: string })[] = [];
+  for (const [i, game] of games.entries()) {
+    onProgress?.(`Loading game ${i + 1} of ${games.length}`, 0.05 * i / games.length);
+    try { const { replay, factory } = await game.load(); read.push({ r: replay, factory, i }); } catch (e: any) { read.push({ error: e.message || String(e) }); }
+  }
   const matchOf = (r: ReplayData) => r.players.map((p, s) => `${toId(p)}: ${r.teams[s].map(toId).sort().join()}`).sort().join(' | ');
-  const matches = new Map<string, Loaded[]>(), guesses = new Map<string, MatchGuesses>();
+  const matches = new Map<string, Loaded[]>(), guesses = new Map<string, MatchGuesses>(), met = new Map<string, Set<string>>();
   for (const x of read) if ('r' in x && x.r.sets[0] && x.r.sets[1]) matches.set(matchOf(x.r), [...(matches.get(matchOf(x.r)) || []), x].sort((a, b) => (a.r.playedAt || 0) - (b.r.playedAt || 0) || a.i - b.i));
   for (const [g, game] of games.entries()) {
-    const tell = (msg: string, frac: number) => onProgress?.(`${games.length > 1 ? `Game ${g + 1} of ${games.length}: ` : ''}${msg}`, (g + frac) / games.length);
+    const tell = (msg: string, frac: number) => onProgress?.(`${games.length > 1 ? `Game ${g + 1} of ${games.length}: ` : ''}${msg}`, 0.05 + 0.95 * (g + frac) / games.length);
     try {
       const loaded = read[g];
       if ('error' in loaded) throw new Error(loaded.error);
@@ -137,9 +143,10 @@ export async function checkFairPlay(engine: RustEngine, games: { id: string; loa
       const known = guesses.get(match)!, nth = mates.findIndex(m => m.r === r);
       for (const side of sides) {
         const key = toId(r.players[side]) || `player ${side + 1}`, opponent = r.players[1 - side];
-        if (!people.has(key)) people.set(key, { name: r.players[side], games: [], decisions: 0, skipped: {}, excess: 0, variance: 0, z: 0, oneIn: 2, open: 0, givenUp: 0, picks: 0, caught: 0, turns: [] });
+        if (!people.has(key)) people.set(key, { name: r.players[side], games: [], matches: 0, decisions: 0, skipped: {}, excess: 0, variance: 0, z: 0, oneIn: 2, open: 0, givenUp: 0, picks: 0, caught: 0, turns: [] });
         const p = people.get(key)!, entry = { id, side, opponent, decisions: 0 };
         p.games.push(entry);
+        met.set(key, (met.get(key) || new Set()).add(match)); p.matches = met.get(key)!.size;
         for (const { turn } of r.turns) {
           tell(`turn ${turn} of ${r.turns.length}, ${r.players[side]}`, (sides.indexOf(side) + (turn - 1) / r.turns.length) / sides.length);
           const d = await decisionAt(engine, r, turn, side, known.at(nth, turn, side), factory, o).catch((e: any) => ({ skipped: e.message as string }));
@@ -150,7 +157,7 @@ export async function checkFairPlay(engine: RustEngine, games: { id: string; loa
           p.excess += e.bits - e.mean; p.variance += e.variance;
           const cost = Math.round((values[top] - Math.max(0, values[mine])) * 1000) / 10;
           if (isOpen(d.best)) { p.open++; p.givenUp! += cost; if (values[top] - values[mine] < 1e-9) p.picks!++; }
-          p.turns.push({ gameId: id, side, opponent, turn, played: d.plays[mine].labels, engine: d.plays[top].labels, cost, human: Math.round(100 * d.plays[mine].human), bits: Math.round((e.bits - e.mean) * 100) / 100 });
+          p.turns.push({ gameId: id, side, opponent, turn, played: d.plays[mine].labels, engine: d.plays[top].labels, cost, human: Math.round(100 * d.plays[mine].human), bits: Math.round((e.bits - e.mean) * 100) / 100, ...(freesChoice(d, d.plays[mine].labels) ? { frees: true } : {}) });
         }
       }
     } catch (e: any) { left.push({ id: game.id, why: e.message || String(e) }); }
