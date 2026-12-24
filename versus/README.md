@@ -2,6 +2,7 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- Dragonite v1.7 against Salamence (`c25e1e54`, no version number yet), under ladder conditions, running on a fourth machine (branch `claude/versus-salamence1`), its first match on our 15 teams (`results/salamence1/`, `salamence1/`)
 - Dragonite v1.7 against Tyranitar v1.5, running on a third machine (branch `claude/versus-tyranitar6`): the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
 - Dragonite v1.6 against Tyranitar v1.4, running on a second machine (branch `claude/versus-tyranitar5`): the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`, `tyranitar5/`)
