@@ -1,0 +1,288 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733614783-rd262v2yqaf0xs37b7joov1hvsblla6pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T01:45:03.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Gardevoir + Indeedee Trick Room",
+  "ratingBefore": 1581,
+  "ratingAfter": 1553,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Sneasler",
+   "Incineroar",
+   "Regidrago"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Telepathy",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1427,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Staraptor",
+   "Dondozo",
+   "Tatsugiri",
+   "Kingambit"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Gardevoir"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Gardevoir"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me",
+     "Helping Hand",
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Expanding Force",
+     "Hyper Voice"
+    ],
+    "item": "Gardevoirite",
+    "ability": null,
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.610",
+    "oppbring {\"mons\":[{\"name\":\"Gardevoir\",\"lead\":0.273,\"bring\":0.506},{\"name\":\"Indeedee-F\",\"lead\":0.350,\"bring\":0.706},{\"name\":\"Staraptor\",\"lead\":0.214,\"bring\":0.493},{\"name\":\"Dondozo\",\"lead\":0.309,\"bring\":0.684},{\"name\":\"Tatsugiri\",\"lead\":0.516,\"bring\":0.829},{\"name\":\"Kingambit\",\"lead\":0.337,\"bring\":0.783}],\"leads\":[{\"lead\":[\"Tatsugiri\",\"Kingambit\"],\"p\":0.113},{\"lead\":[\"Gardevoir\",\"Tatsugiri\"],\"p\":0.112},{\"lead\":[\"Indeedee-F\",\"Tatsugiri\"],\"p\":0.101},{\"lead\":[\"Staraptor\",\"Tatsugiri\"],\"p\":0.099},{\"lead\":[\"Dondozo\",\"Tatsugiri\"],\"p\":0.091}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1534",
+     "p": 0.677
+    },
+    {
+     "choice": "team 4513",
+     "p": 0.234
+    },
+    {
+     "choice": "team 1425",
+     "p": 0.089
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, switch 4",
+   "engine": true,
+   "info": [
+    "sims 76222 rows 61 cols 47 dets 4 value 0.559 time 2010 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, switch 4",
+     "p": 0.408
+    },
+    {
+     "choice": "move 3 mega, switch 4",
+     "p": 0.299
+    },
+    {
+     "choice": "move 1 mega, move 3 2",
+     "p": 0.292
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.971",
+    "sims 63240 rows 75 cols 34 dets 4 value 0.726 time 2060 human 0.874"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 4 2",
+     "p": 0.565
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.285
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.127
+    },
+    {
+     "choice": "move 1, move 4 1",
+     "p": 0.021
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 129122 rows 2 cols 1 dets 4 value 0.016 time 2003 human 0.874"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.971",
+    "sims 88614 rows 35 cols 47 dets 4 value 0.351 time 2016 human 0.874"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.853",
+    "sims 169784 rows 5 cols 34 dets 4 value 0.000 time 2003 human 0.768"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.982",
+    "sims 137392 rows 4 cols 34 dets 4 value 0.000 time 2004 human 0.883"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1",
+     "p": 0.4
+    },
+    {
+     "choice": "move 1",
+     "p": 0.366
+    },
+    {
+     "choice": "move 3 2",
+     "p": 0.235
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
