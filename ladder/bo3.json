@@ -1,7 +1,626 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T18:06:13.582Z",
+ "updated": "2026-12-24T18:13:38.028Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733908741",
+   "date": "2026-12-24T18:09:57.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "rating": 1442,
+   "ratingAfter": 1459,
+   "oppRating": 1397,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Armarouge",
+    "Staraptor",
+    "Indeedee-F",
+    "Kingambit",
+    "Raichu",
+    "Sneasler"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Kingambit",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Raichu",
+      "Sneasler",
+      "Indeedee-F",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908742"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Kingambit",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Armarouge",
+      "Raichu",
+      "Sneasler",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908913"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733908709",
+   "date": "2026-12-24T18:09:52.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1491,
+   "ratingAfter": 1469,
+   "oppRating": 1457,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Grimmsnarl",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Milotic",
+      "Raichu",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Basculegion",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908710"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Milotic",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Basculegion",
+      "Golisopod",
+      "Pelipper"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733909056"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733908469",
+   "date": "2026-12-24T18:09:11.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1475,
+   "ratingAfter": 1491,
+   "oppRating": 1413,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 5,
+     "ourBrought": [
+      "Milotic",
+      "Raichu",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Charizard",
+      "Garchomp",
+      "Pelipper",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908470"
+    },
+    {
+     "result": "win",
+     "turns": 5,
+     "ourBrought": [
+      "Milotic",
+      "Raichu",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Charizard",
+      "Garchomp",
+      "Pelipper",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908590"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733908392",
+   "date": "2026-12-24T18:09:00.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "salamence-1.0",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1479,
+   "ratingAfter": 1499,
+   "oppRating": 1477,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Sneasler",
+    "Basculegion",
+    "Whimsicott",
+    "Charizard",
+    "Regidrago",
+    "Farigiraf"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Rillaboom",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Charizard",
+      "Sneasler",
+      "Regidrago"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908393"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Rillaboom",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Regidrago",
+      "Charizard",
+      "Sneasler"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908579"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Rillaboom",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Regidrago",
+      "Charizard",
+      "Sneasler"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908828"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733907668",
+   "date": "2026-12-24T18:07:03.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1497,
+   "ratingAfter": 1475,
+   "oppRating": 1455,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Delphox",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Milotic",
+      "Raichu",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Pelipper",
+      "Sneasler",
+      "Archaludon",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907669"
+    },
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Milotic",
+      "Raichu",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Pelipper",
+      "Sneasler",
+      "Archaludon",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908063"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733907637",
+   "date": "2026-12-24T18:07:00.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "rating": 1461,
+   "ratingAfter": 1442,
+   "oppRating": 1482,
+   "opp": "e9e65cb62b",
+   "oppBot": null,
+   "oppTeam": [
+    "Delphox",
+    "Sneasler",
+    "Basculegion",
+    "Salamence",
+    "Kingambit",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 11,
+     "ourBrought": [
+      "Farigiraf",
+      "Dragonite",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Salamence",
+      "Kingambit",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907638"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Farigiraf",
+      "Dragonite",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Salamence",
+      "Garchomp",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733908195"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733907347",
+   "date": "2026-12-24T18:06:13.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "salamence-1.0",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1507,
+   "ratingAfter": 1479,
+   "oppRating": 1360,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 5,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Tyranitar",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Delphox",
+      "Staraptor",
+      "Farigiraf"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907348"
+    },
+    {
+     "result": "loss",
+     "turns": 5,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Tyranitar",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Delphox",
+      "Farigiraf",
+      "Staraptor"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907488"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Tyranitar",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Farigiraf",
+      "Kingambit",
+      "Staraptor",
+      "Delphox"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907630"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733907105",
+   "date": "2026-12-24T18:05:32.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1483,
+   "ratingAfter": 1497,
+   "oppRating": 1374,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Politoed",
+    "Golisopod",
+    "Archaludon",
+    "Annihilape",
+    "Rillaboom",
+    "Dragapult"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 5,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Annihilape",
+      "Dragapult",
+      "Politoed",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907106"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Annihilape",
+      "Dragapult",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907250"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Annihilape",
+      "Dragapult",
+      "Politoed",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907478"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733906073",
+   "date": "2026-12-24T18:02:51.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "rating": 1489,
+   "ratingAfter": 1461,
+   "oppRating": 1337,
+   "opp": "31d4f11ed5",
+   "oppBot": null,
+   "oppTeam": [
+    "Dragapult",
+    "Glimmora",
+    "Terrakion",
+    "Whimsicott",
+    "Farigiraf",
+    "Charizard"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Farigiraf",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Charizard",
+      "Whimsicott",
+      "Farigiraf",
+      "Terrakion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733906074"
+    },
+    {
+     "result": "loss",
+     "turns": 5,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Farigiraf",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Terrakion",
+      "Whimsicott",
+      "Glimmora",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733907124"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733905902",
    "date": "2026-12-24T18:02:21.000Z",
