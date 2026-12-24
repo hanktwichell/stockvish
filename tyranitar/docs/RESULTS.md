@@ -77,6 +77,9 @@ tuned 473-227 (67.6%), original 436-264 (62.3%), **+5.3 points ± 4.8**. The tun
 And the best of `teams/ours.txt` against tuned Team S, 800 games each with new seeds: Salamence, Kingambit and Arcanine-Hisui +2.7 ± 2.9, Team A (original spreads) -0.8 ± 2.9,
 A-Volcarona -0.9 ± 3.0, Floette with Kingambit -3.3 ± 3.1, Floette with Garchomp-Z -4.2 ± 3.2, Team B -8.6 ± 3.5. (± here are 95%.)
 
+Team A was tuned four more times, twice for the metagame and twice for those ladder teams, and played 700 games each in `climb`: -2.3, +0.4, -0.3 and +1.1 points (± 3.2) against its original
+spreads, which it keeps.
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and
