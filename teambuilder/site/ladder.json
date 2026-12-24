@@ -2178,18 +2178,137 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-24T07:16:52.000Z",
+ "trialsTo": "2026-12-24T09:52:47.000Z",
  "trials": [
+  {
+   "team": "Team A with Fake Out",
+   "version": "1.8",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 7,
+   "l": 1,
+   "now": null,
+   "sim": null,
+   "members": [
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Low Kick"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Sassy",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Liquidation",
+      "Last Respects",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Dragonite",
+     "mega": "Dragonite-Mega",
+     "item": "Dragoninite",
+     "ability": "Inner Focus",
+     "nature": "Modest",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Pulse",
+      "Tailwind",
+      "Heat Wave"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "White Herb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Fake Out",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n"
+  },
   {
    "team": "Team A with Fake Out",
    "version": "1.7",
    "styles": false,
-   "plan": 250,
+   "plan": null,
+   "ended": "Ended early for v1.8",
+   "w": 63,
+   "l": 28,
    "now": {
-    "rating": 1907,
-    "se": 45,
-    "w": 48,
-    "l": 24
+    "rating": 1919,
+    "se": 41,
+    "w": 63,
+    "l": 28
    },
    "sim": null,
    "members": [
@@ -2303,6 +2422,9 @@
    "version": "1.7",
    "styles": false,
    "plan": 250,
+   "ended": null,
+   "w": 173,
+   "l": 77,
    "now": {
     "rating": 1857,
     "se": 24,
@@ -2421,11 +2543,14 @@
    "version": "1.5",
    "styles": true,
    "plan": null,
+   "ended": null,
+   "w": 68,
+   "l": 43,
    "now": {
-    "rating": 1724,
-    "se": 37,
-    "w": 65,
-    "l": 38
+    "rating": 1714,
+    "se": 35,
+    "w": 68,
+    "l": 43
    },
    "sim": null,
    "members": [
@@ -2535,9 +2660,12 @@
   },
   {
    "team": "Rain",
-   "version": null,
-   "styles": false,
-   "plan": null,
+   "version": "1.5",
+   "styles": true,
+   "plan": 180,
+   "ended": null,
+   "w": 4,
+   "l": 6,
    "now": null,
    "sim": {
     "wr": 57,
@@ -2651,9 +2779,12 @@
   },
   {
    "team": "Dual weather",
-   "version": null,
-   "styles": false,
-   "plan": null,
+   "version": "1.5",
+   "styles": true,
+   "plan": 180,
+   "ended": null,
+   "w": 3,
+   "l": 5,
    "now": null,
    "sim": {
     "wr": 55.6,
@@ -2768,9 +2899,12 @@
   },
   {
    "team": "Charizard sun",
-   "version": null,
-   "styles": false,
-   "plan": null,
+   "version": "1.5",
+   "styles": true,
+   "plan": 180,
+   "ended": null,
+   "w": 6,
+   "l": 2,
    "now": null,
    "sim": {
     "wr": 55.6,
@@ -2884,9 +3018,12 @@
   },
   {
    "team": "Torkoal sun",
-   "version": null,
-   "styles": false,
-   "plan": null,
+   "version": "1.5",
+   "styles": true,
+   "plan": 180,
+   "ended": null,
+   "w": 6,
+   "l": 3,
    "now": null,
    "sim": {
     "wr": 49.5,
