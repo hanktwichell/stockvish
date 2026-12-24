@@ -14,6 +14,8 @@ export interface MatchItem {
   hi: number;
   /** Quick games that first decide what each side likes to bring; 0: any four are as likely. */
   scout: number;
+  /** A pilot that looks wider plays, not the quick one: three times slower, and closer to real results. */
+  wide?: boolean;
 }
 /** One game's luck for several ways to bring team `a`: the same dice and the same four from `b` for each. */
 export interface PickItem {
@@ -30,7 +32,7 @@ interface Exports {
   memory: WebAssembly.Memory;
   buffer(n: number): number;
   team(len: number): number;
-  play_games(a: number, b: number, seed: number, lo: number, hi: number, scout: number): number;
+  play_games(a: number, b: number, seed: number, lo: number, hi: number, scout: number, pilot: number): number;
   play_picks(a: number, b: number, seed: number, game: number, n: number): number;
 }
 
@@ -57,10 +59,10 @@ export class FastGames {
 
   /** 1 for each game `a` wins, 0 for a loss, all items in a row. NaN when a team can't be read. */
   play(items: MatchItem[]): number[] {
-    return items.flatMap(({ a, b, seed, lo, hi, scout }) => {
+    return items.flatMap(({ a, b, seed, lo, hi, scout, wide }) => {
       const x = this.team(a), y = this.team(b);
       if (x < 0 || y < 0) return new Array<number>(hi - lo).fill(NaN);
-      const at = this.x.play_games(x, y, seed, lo, hi, scout);
+      const at = this.x.play_games(x, y, seed, lo, hi, scout, wide ? 1 : 0);
       return Array.from(new Float32Array(this.x.memory.buffer, at, hi - lo));
     });
   }

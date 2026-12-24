@@ -397,6 +397,34 @@ The same teams (the finder's, and real ones with a newly covered Pokémon) with 
 
 The human-like player had them at +0.3 ±0.2. That's level at best, so **the app keeps the quick player's picks**. Its own measurements promised +0.3 on the first teams. Why that didn't show isn't known.
 
+### A better player for the finder's last race
+
+**The question.** The finder also ranks whole teams with the quick player. The 7, 10, 2 player is much better and takes five times as long in the finder. Where is it worth that?
+
+**It knows more about real results.** How much better each player's games explain real tournament records than no games at all (log-likelihood, same teams and opponents):
+
+| Player | Games alone | On top of the tournament ratings (+117.7 alone) |
+|---|---|---|
+| Quick (4, 3, 1) | +55 | +13.9 |
+| 7, 10, 2 | +70 | +19.8 |
+| 9, 16, 3 | +82 | +22.6 |
+
+**But they mostly agree on teams.** The quick player's win rates correlate 0.97 with the 7, 10, 2 player's, once luck is taken out, and that one's about 1.0 with the 9, 16, 3 player's. The quick one misjudges a team by about 2 points. Below a few hundred games a team, luck is larger than that, so more games beat better games.
+
+**Races replayed.** 540 teams played 3,200 quick games and 1,280 better ones each. 2,400 races of 24 were replayed from them, each team's worth judged by better-player games its race didn't use. "Alike" races only draw the 160 teams that looked best in other quick games. Points of win rate, ± one standard error over the repeats:
+
+| Deep's last race | Best team, any teams | Top 3, any teams | Best team, alike | Top 3, alike | Shown win rate too high by |
+|---|---|---|---|---|---|
+| Quick player only (before) | 0 | 0 | 0 | 0 | 2.1 to 2.3 |
+| Quick player, 40% more games | 0.0 | 0.0 | 0.0 | 0.0 | 2.1 to 2.3 |
+| **Better player in the last two rounds** | **+0.4 ±0.1** | **+0.3 ±0.0** | **+0.2 ±0.1** | **+0.2 ±0.1** | **0.1** |
+
+- The repeats share the same 540 teams and stored games, so the true errors are somewhat larger.
+- More quick games add nothing at Deep: what's left is what the quick player misjudges.
+- At Normal it gained nothing (best team -0.1 ±0.4, top 3 0.0 ±0.3, for 6 more seconds), so **only Deep uses it**. A whole Deep search took 88 s with it and 75 s without, on 4 cores.
+- The two players' results are put together by how far each can be trusted (`combined` in `race.ts`).
+- The gain is small. The clearer win is honesty: Deep's games no longer flatter its best team.
+
 ## Guessing a closed team's sets
 
 **The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
