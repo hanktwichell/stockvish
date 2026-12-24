@@ -1,0 +1,300 @@
+|t:|1798074266
+|gametype|doubles
+|player|p1|Opponent|1|1682
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798074274
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Heatran|Heatran, L50, F|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798074277
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|77/100
+|-status|p1a: Basculegion|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Basculegion|71/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798074279
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Weather Ball|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|92/197
+|move|p1a: Basculegion|Muddy Water|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Heatran|1
+|-damage|p2a: Basculegion|75/197
+|-damage|p2b: Heatran|114/168
+|-unboost|p2a: Basculegion|accuracy|1
+|move|p2b: Heatran|Heat Wave|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Basculegion|38/100 brn
+|-damage|p1b: Charizard|70/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Basculegion|31/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798074282
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2b: Froslass|Froslass-Mega, L50, F|177/177
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Basculegion|Flip Turn|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|73/100
+|
+|t:|1798074284
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Basculegion|Muddy Water|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|160/199
+|-damage|p2b: Froslass|114/177
+|-unboost|p2b: Froslass|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|125/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|38/100 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|172/199|[from] Grassy Terrain
+|-damage|p1a: Basculegion|31/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798074287
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|94/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|136/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|38/100 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|184/199|[from] Grassy Terrain
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|-damage|p1a: Basculegion|31/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798074290
+|switch|p1a: Pelipper|Pelipper, L50, F|73/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Froslass|Blizzard|p1a: Pelipper|[spread] 
+|-miss|p2b: Froslass|p1a: Pelipper
+|-miss|p2b: Froslass|p1b: Archaludon
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-crit|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Rillaboom|151/199|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Froslass
+|-damage|p2b: Froslass|75/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Froslass|86/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|163/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798074290
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|70/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|6
+|
+|t:|1798074292
+|switch|p1a: Basculegion|Basculegion-F, L50, F|31/100 brn
+|switch|p2a: Heatran|Heatran, L50, F|114/168
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Archaludon|Aura Sphere|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|43/168
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Froslass|97/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|38/100 brn|[from] Grassy Terrain
+|-heal|p2a: Heatran|53/168|[from] Grassy Terrain
+|-damage|p1a: Basculegion|31/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798074295
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Froslass|Blizzard|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-miss|p2b: Froslass|p1b: Archaludon
+|move|p2a: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|42/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|67/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Aura Sphere|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Froslass|108/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|38/100 brn|[from] Grassy Terrain
+|-heal|p1b: Archaludon|73/100|[from] Grassy Terrain
+|-damage|p1a: Basculegion|31/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798074297
+|switch|p2a: Basculegion|Basculegion, L50, M|75/197
+|turn|8
+|
+|t:|1798074299
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Froslass|Shadow Ball|p1b: Archaludon|[miss]
+|-miss|p2b: Froslass|p1b: Archaludon
+|move|p1b: Archaludon|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Aurora Veil
+|upkeep
+|
+|t:|1798074300
+|switch|p2a: Rillaboom|Rillaboom, L50, F|163/199
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|70/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798074302
+|move|p2a: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|50/100g
+|move|p2b: Froslass|Blizzard|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Charizard|7/100
+|-damage|p1b: Archaludon|40/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|cant|p1a: Charizard|flinch
+|move|p1b: Archaludon|Dragon Pulse|p2b: Froslass
+|-damage|p2b: Froslass|9/177
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Froslass|20/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|175/199|[from] Grassy Terrain
+|-heal|p1b: Archaludon|46/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798074304
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Archaludon|Dragon Pulse|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|none
+|-heal|p2b: Froslass|31/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|187/199|[from] Grassy Terrain
+|-heal|p1b: Archaludon|52/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798074306
+|move|p2b: Froslass|Shadow Ball|p1b: Archaludon|[miss]
+|-miss|p2b: Froslass|p1b: Archaludon
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|29/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-heal|p2a: Rillaboom|199/199|[from] Grassy Terrain
+|-heal|p1b: Archaludon|35/100|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798074309
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|19/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/199
+|
+|-heal|p2a: Rillaboom|91/199|[from] Grassy Terrain
+|-heal|p1b: Archaludon|25/100|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1798074311
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|10/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent
