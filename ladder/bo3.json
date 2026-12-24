@@ -1,7 +1,88 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T12:42:28.880Z",
+ "updated": "2026-12-24T12:45:29.420Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733792837",
+   "date": "2026-12-24T12:42:47.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "salamence-1.0",
+   "arm": "bo3-1",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1416,
+   "ratingAfter": 1435,
+   "oppRating": 1393,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Basculegion",
+    "Pelipper",
+    "Gardevoir",
+    "Golisopod",
+    "Archaludon",
+    "Indeedee-F"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 13,
+     "ourBrought": [
+      "Gholdengo",
+      "Rillaboom",
+      "Sneasler",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Pelipper",
+      "Archaludon",
+      "Golisopod",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733792838"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Salamence",
+      "Gholdengo",
+      "Sneasler",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Pelipper",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733793095"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Gholdengo",
+      "Rillaboom",
+      "Salamence",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Pelipper",
+      "Archaludon",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733793299"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733792249",
    "date": "2026-12-24T12:40:44.000Z",
@@ -156,8 +237,8 @@
    "bot": "Stockvishy",
    "team": "Mega Tyranitar Sand",
    "rating": 1440,
-   "ratingAfter": null,
-   "oppRating": 1379,
+   "ratingAfter": 1416,
+   "oppRating": 1365,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -204,6 +285,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733792184"
+    },
+    {
+     "result": "loss",
+     "turns": 15,
+     "ourBrought": [
+      "Salamence",
+      "Rillaboom",
+      "Sneasler",
+      "Gholdengo"
+     ],
+     "oppBrought": [
+      "Archaludon",
+      "Golisopod",
+      "Garchomp",
+      "Politoed"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733792395"
     }
    ]
   },
