@@ -885,7 +885,7 @@ async function applyReplayTurn() {
         if (!m || !m.brought) return newMon(set.species, i, { brought: mine && everMine.has(baseId(set.species)) ? true : seen >= (fmt().pickedTeamSize || 4) ? false : undefined, known: m ? { ...m.known } : { moves: [], item: '', ability: '' } });
         return newMon(set.species, i, {
           slot: m.slot, hp: m.hp, status: m.status, boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), fainted: m.fainted,
-          brought: true, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, protectedLastTurn: m.protectedLastTurn,
+          brought: true, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, revivalUsed: !!m.revivalUsed, protectedLastTurn: m.protectedLastTurn,
           notFirstTurn: m.notFirstTurn, fx: { ...FX_DEFAULTS, ...m.fx }, showFx: Object.keys(m.fx).some(key => m.fx[key] && m.fx[key] !== FX_DEFAULTS[key]),
           known: { moves: m.known.moves, item: m.known.item, ability: m.known.ability },
         });
@@ -1482,7 +1482,7 @@ function monCard(side, m, i) {
       ${summ.canMega || (closed && fmt().mega) ? `<label class="checkbox"><input type="checkbox" data-k="mega" ${m.mega ? 'checked' : ''}>Mega Evolved</label>` : ''}
       ${fmt().tera ? `<label class="checkbox"><input type="checkbox" data-k="tera" ${m.tera ? 'checked' : ''}>Terastallized</label>` : ''}
       ${onField ? `<label class="checkbox" title="Protect / Detect used last turn"><input type="checkbox" data-k="protectedLastTurn" ${m.protectedLastTurn ? 'checked' : ''}>Protected last turn</label>`
-        : monFlag(m, 'itemConsumed', 'Item used', ITEM_USED)}
+        : monFlag(m, 'itemConsumed', 'Item used', ITEM_USED) + revivalFlag(side, m, summ)}
     </div>
     ${m.slot === 0 || m.slot === 1 ? fxEditor(side, m, summ) : ""}
     ${closed ? `<div class="line"><span class="muted">Revealed:</span>
@@ -1494,10 +1494,13 @@ function monCard(side, m, i) {
 
 const ITEM_USED = 'Its held item was used up, knocked off or stolen';
 const monFlag = (m, k, label, title) => `<label class="checkbox" title="${title}"><input type="checkbox" data-k="${k}" ${m[k] ? 'checked' : ''}>${label}</label>`;
+/** Revival Blessing works once a game, so the Pokémon that has it gets a box for "already used". */
+const revivalFlag = (side, m, summ) => (m.revivalUsed || [...(summ.moves || []), ...(side === 'opp' && S.sheets === 'closed' ? m.known.moves || [] : [])].includes('Revival Blessing')
+  ? monFlag(m, 'revivalUsed', 'Revival Blessing used', 'It works once a game') : '');
 /** What the closed Effects drawer says is set inside it. */
 function fxSummary(m) {
   const n = fxCount(m.fx);
-  const on = [m.itemConsumed && 'item used up', m.notFirstTurn && 'out 1+ turns', n && `${n} active`].filter(Boolean);
+  const on = [m.itemConsumed && 'item used up', m.notFirstTurn && 'out 1+ turns', m.revivalUsed && 'revival used', n && `${n} active`].filter(Boolean);
   return `Effects${on.map(x => `<span class="fx-badge">${x}</span>`).join('')}`;
 }
 
@@ -1508,7 +1511,7 @@ function fxEditor(side, m, summ) {
   const num = (k, v, min, max) => `<input type="number" class="mini" min="${min}" max="${max}" value="${v}" data-fx="${k}">`;
   const chk = (k, label, title = '') => `<label class="checkbox" title="${esc(title)}"><input type="checkbox" data-fx="${k}" ${fx[k] ? 'checked' : ''}>${label}</label>`;
   return `<details class="fx" ${m.showFx ? 'open' : ''} data-fxtoggle><summary>${fxSummary(m)}</summary><div class="fx-grid">
-    ${monFlag(m, 'itemConsumed', 'Item used up', ITEM_USED)}${monFlag(m, 'notFirstTurn', 'Out 1+ turns', 'Fake Out / First Impression no longer work')}
+    ${monFlag(m, 'itemConsumed', 'Item used up', ITEM_USED)}${monFlag(m, 'notFirstTurn', 'Out 1+ turns', 'Fake Out / First Impression no longer work')}${revivalFlag(side, m, summ)}
     <label title="Locked into this move">Encore ${moveSel('encoreMove', fx.encoreMove)} ${num('encoreTurns', fx.encoreTurns, 1, 4)} turns</label>
     <label title="Substitute HP as % of max HP; a fresh one is 25">Substitute ${num('subHp', fx.subHp, 0, 25)}% HP</label>
     <label title="Perish count last shown; 1 = faints at the end of this turn">Perish count <select data-fx="perish">${[0, 3, 2, 1].map(v => `<option value="${v}" ${fx.perish === v ? 'selected' : ''}>${v || '—'}</option>`).join('')}</select></label>
@@ -1741,8 +1744,8 @@ async function runPlay() {
     }
     const pk = (side, list) => !list ? '' : hidden && side === 'opp'
       ? `<input type="hidden" data-switch="opp" value="${esc(sug.opp || list[0].choice)}"><span class="muted">they choose theirs in secret</span>`
-      : `<label>${side === 'mine' ? 'You send in' : 'They send in'} <select data-switch="${side}">${list.map(o => `<option value="${esc(o.choice)}" ${o.choice === sug[side] ? 'selected' : ''}>${esc(o.labels.join(', ') || 'nothing')}</option>`).join('')}</select></label>`;
-    out.innerHTML = `${events}<div class="notice small"><b>${r.pending.endOfTurn ? 'Replace the fainted Pokémon' : 'Switch in the middle of the turn'}:</b>
+      : `<label>${side === 'mine' ? 'You' : 'They'} ${r.pending.revive?.[side] ? 'bring back' : 'send in'} <select data-switch="${side}">${list.map(o => `<option value="${esc(o.choice)}" ${o.choice === sug[side] ? 'selected' : ''}>${esc(o.labels.join(', ') || 'nothing')}</option>`).join('')}</select></label>`;
+    out.innerHTML = `${events}<div class="notice small"><b>${r.pending.endOfTurn ? 'Replace the fainted Pokémon' : r.pending.revive ? 'Revival Blessing' : 'Switch in the middle of the turn'}:</b>
       ${pk('mine', r.pending.mine)} ${pk('opp', r.pending.opp)} <button class="small primary" id="play-switch">Continue</button></div>`;
     $('#play-switch').addEventListener('click', () => {
       P.switches = [...P.switches.slice(0, r.pending.stage), { mine: $('[data-switch=mine]', out)?.value, opp: $('[data-switch=opp]', out)?.value }];
@@ -1806,7 +1809,7 @@ function applyEngineBoard(e) {
       for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
       const m = {
         ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
-        itemConsumed: !!x.itemConsumed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
+        itemConsumed: !!x.itemConsumed, revivalUsed: !!x.revivalUsed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
         fx, showFx: fxCount(fx) > 0,
         known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
       };
@@ -1870,7 +1873,7 @@ function engineBoard() {
     mons: b[key].mons.map(m => {
       const out = {
         species: m.species, hp: m.fainted ? 0 : m.hp, status: m.status, boosts: m.boosts, fainted: m.fainted || m.hp <= 0,
-        slot: m.slot, brought: m.brought, itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
+        slot: m.slot, brought: m.brought, itemConsumed: m.itemConsumed, ...(m.revivalUsed ? { revivalUsed: true } : {}), mega: m.mega, tera: m.tera,
         protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
       };
       const fx = m.fx || {};

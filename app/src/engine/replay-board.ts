@@ -49,6 +49,7 @@ function monBoard(m: ReplayMonState | undefined, species: string, set: PokemonSe
     boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
     protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
   };
+  if (m.revivalUsed) out.revivalUsed = true;
   if (withSet) out.set = set; else out.known = knownOf(m);
   if (fx.encoreMove) out.encore = { move: fx.encoreMove, turns: fx.encoreTurns || 3 };
   if (fx.subHp > 0) out.substituteHp = fx.subHp;

@@ -16,6 +16,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
+- **Revival Blessing:** the board, both kinds of search and the Showdown player choose whom to bring back, and remember that the move is spent.
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.

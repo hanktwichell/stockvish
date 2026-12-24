@@ -29,6 +29,7 @@ export interface ReplayMonState {
   mega: boolean;
   tera: boolean;
   itemConsumed: boolean;
+  revivalUsed?: boolean;
   protectedLastTurn: boolean;
   notFirstTurn: boolean;
   fx: ReplayFx;
@@ -205,7 +206,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
       ...sideState[s],
       mons: mons[s].map(m => ({
         species: m.species, forme: m.forme, slot: m.slot, hp: m.hp, status: m.status, boosts: { ...m.boosts }, fainted: m.fainted,
-        brought: m.brought, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, protectedLastTurn: m.protectedLastTurn,
+        brought: m.brought, mega: m.mega, tera: m.tera, itemConsumed: m.itemConsumed, ...(m.revivalUsed ? { revivalUsed: true } : {}), protectedLastTurn: m.protectedLastTurn,
         notFirstTurn: m.notFirstTurn, fx: { ...m.fx, throatChopped: m.throatChopUntil >= turn },
         known: { ...m.known, moves: [...m.known.moves] },
       })),
@@ -302,6 +303,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
           mon.lastMove = move;
           mon.notFirstTurn = true;
           if (PROTECT_MOVES.has(id)) mon.usedProtect = true;
+          if (id === 'revivalblessing') mon.revivalUsed = true;
           if (mon.fx.chargingMove && toID(mon.fx.chargingMove) === id) mon.fx.chargingMove = '';
           movedThisTurn = true;
           const s = sideOf(args[0]);
@@ -334,6 +336,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
       }
       case '-damage': case '-heal': case '-sethp': {
         const mon = monFor(args[0]);
+        if (mon && kw.includes('[from] move: Revival Blessing')) { mon.fainted = false; mon.status = ''; mon.boosts = {}; }
         setHp(mon, args[1]);
         creditSource(mon, kw);
         break;
