@@ -46,6 +46,12 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+
+- `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
+  points more by team (combined estimate, each ±2.3 to ±3.6). The other eight teams keep their original spreads. No games yet against strong opponents or people.
+  Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
+
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
 
 - Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far

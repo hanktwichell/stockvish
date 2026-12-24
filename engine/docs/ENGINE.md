@@ -1586,3 +1586,14 @@ See the log at the end of this file.
   Raichu-Y Salamence +4.2, Raichu-Y Staraptor +4.3, Salamence Kingambit +1.9, Tyranitar Sand +0.7 (level), Floette Kingambit +1.3, Froslass Staraptor +1.9,
   Floette Garchomp-Z +1.5, The Martyrs +5.5, Perish Gengar +2.6, Raichu-Y Salamence Basculegion +1.9, Team A Fake Out +0.7 (level); Team A -0.5 and A-Volcarona -0.7 (both level,
   keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
+- Dec 24, **the same spreads with the real search: +3.5 ±1.2 points over 16 teams; ten teams are recommended** (`data/teams_dragonite_spreads.txt`, all legal in Showdown's validator).
+  Original against tuned, same opponents and dice, 600 games a version and team, v1.7's search at 50 ms a move; the opponents are the fast players of the first check, so this says
+  nothing yet about strong opponents or people on the ladder. A single team's result is only good to ±4 to ±5 points, so both checks are read together (the rematch regressed on
+  the fast check, correlation 0.72, with room for a team of its own). Rematch, then the combined estimate:
+  - Use: Raichu-Y Salamence +10.0, +7.1 ±3.0; The Martyrs +4.5, +7.8 ±3.6; Raichu-Y Staraptor +8.3, +6.9 ±2.8; S +4.5, +5.0 ±2.5; Floette Goodstuff +5.8, +4.9 ±2.5;
+    Gardevoir Trick Room +4.2, +4.7 ±2.5; Froslass Veil +5.8, +4.1 ±2.5; Perish Gengar +2.7, +3.5 ±2.3; Salamence Kingambit +5.8, +3.2 ±2.6; Froslass Staraptor +2.8, +2.6 ±2.3.
+  - Keep the original, not proven: Raichu-Y Salamence Basculegion +0.3, +2.1 ±2.5; Floette Kingambit +3.3, +1.8 ±2.6; Floette Garchomp-Z -2.7, +0.9 ±2.9; B +0.8, +0.7 ±2.6;
+    Team A Fake Out +1.0, +0.5 ±2.7; Tyranitar Sand -2.0, 0.0 ±2.9. Team A and A-Volcarona weren't in the rematch (no gain in the first check).
+  - What changes most in the ten: Mega Raichu-Y gives up nearly all its Sp. Atk points for bulk (four teams), Mega Floette most of them, Incineroar its speed; Sneasler and
+    Milotic run just a few speed points; Regieleki in The Martyrs turns special. Three teams passed the fast check but not both together (Garchomp-Z, Floette Kingambit,
+    Raichu-Y Salamence Basculegion): keep both steps.
