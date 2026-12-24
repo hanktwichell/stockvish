@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:38:59.466Z",
+ "updated": "2026-12-24T06:40:01.690Z",
  "versions": [
   {
    "version": "1.0",
@@ -775,6 +775,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733703974",
+   "date": "2026-12-24T06:38:59.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Team B (run3 built-02)",
+   "teamId": "engine/recommended/B",
+   "rating": 1634,
+   "ratingAfter": 1661,
+   "oppRating": 1768,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Dragonite",
+    "Basculegion",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Indeedee-F",
+    "Metagross",
+    "Sneasler",
+    "Primarina",
+    "Whimsicott",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Metagross",
+    "Whimsicott",
+    "Sneasler",
+    "Indeedee-F"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733703974",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733703974.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733703974.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733703744",
    "date": "2026-12-24T06:37:59.000Z",
