@@ -62,12 +62,12 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
     onProgress?.(`Reviewing turn ${t} of ${r.turns.length}`, (t - 1) / r.turns.length);
     const snap = r.turns[t - 1];
     const played = snap.actions[side];
-    const actors = snap.sides[side].mons.filter(m => m.slot !== null && !m.fainted).length;
+    const actors = snap.sides[side].mons.filter(m => m.slot !== null && !m.fainted && !m.commanding).length;
     const entry: ReviewTurn = { turn: t, played };
     turns.push(entry);
     if (!played.length) { entry.skipped = 'No choice recorded (nothing to do, or the game ended).'; continue; }
     // A turn where a Pokémon never acted can't be graded, but it still gets a position score for the graph.
-    const gradable = played.length >= actors;
+    const forced = played.some(x => x.forced), gradable = played.length >= actors && !forced;
     const matchesPlayed = (labels: string[]) => played.every(x => labels.some(l => labelMatches(l, x)));
     try {
       const board = boardFromReplay(r, t, side, sets, sheets);
@@ -87,6 +87,7 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
       }
       entry.engine = best.labels;
       entry.engineScore = best.score;
+      if (forced) { entry.skipped = "Encore hit before a Pokémon moved and changed its move, so its choice isn't in the log."; continue; }
       if (!gradable) { entry.skipped = "A Pokémon didn't get to act (fainted first, flinched, asleep...), so its choice isn't in the log."; continue; }
       if (!mine) { entry.skipped = rust ? "Stockvish Dragonite couldn't be asked about this play (an effect it doesn't model, or an older build of it)." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
       entry.playedLabels = mine.labels;

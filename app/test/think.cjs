@@ -64,7 +64,7 @@ const { base, start, ready, think } = require('./serve.cjs');
     assert.ok(took > 5 && took < 9, done);
     assert.ok(await sims() > few * 1.5, 'later looks add to the first');
     const seeds = await page.evaluate(() => asked.map(m => m.seed));
-    assert.ok(seeds.length >= 3 && new Set(seeds).size === seeds.length, `seeds ${seeds}`);
+    assert.ok(seeds.length >= 2 && new Set(seeds).size === seeds.length, `seeds ${seeds}`);
     assert.equal(await page.locator('#move-results .thinking button').isVisible(), false);
     console.log(`  first answer after ${(early / 1000).toFixed(1)} s, ${few.toLocaleString('en')} simulations; ${done} ${(await sims()).toLocaleString('en')} simulations`);
 

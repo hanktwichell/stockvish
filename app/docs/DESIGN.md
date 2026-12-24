@@ -349,7 +349,7 @@ Under the recommended play, one line per action, built in the browser from the d
   - This couples the parser to the UI model. We accepted that because the board shape is the app's lingua franca.
 - **Turns left are counted.**
   - Conditions start at their normal duration and tick at each `|upkeep|`.
-  - If one is still up when its count runs out, it was extended (Heat Rock, Light Clay, Terrain Extender), so it gets 3 more.
+  - With an open sheet we know whether the setter held the item that extends it, so the count starts at 8. Without one, a condition still up when its count runs out was extended, so it gets 3 more.
 - **Team species vs battle formes.**
   - `-*` wildcards in team preview (Urshifu-*, Zamazenta-*) and battle-only formes (Megas, Crowned, Hero) map back to the team species through `battleOnly`.
   - Set inference uses the battle forme when usage stats list it separately (Zamazenta-Crowned uses the Rusted Shield set).
@@ -362,6 +362,13 @@ Under the recommended play, one line per action, built in the browser from the d
   - Each turn records what each side clicked: the move and target, Mega or Tera, or a switch.
   - A `|switch|` counts as a switch action only when it comes before any move that turn. Later ones are pivots (U-turn, Eject Button) or replacements after a faint.
   - This is what the replay comparison and the benchmark use.
+  - A move that Encore changed before its user acted is marked `forced`: the player asked for something else, so it isn't graded.
+- **Dragonite gets the real log, not one rebuilt from the board** (`boardFromReplay()` attaches it as `Board.log`, `positionLog()` passes it on).
+  - The board can't say everything: turns slept, Protects in a row, hazards, who holds the rock behind the rain, an item handed over by Trick. Dragonite's own log reader keeps track of all of it.
+  - The lines are fitted to the player asked about: they are always player 1, their Pokémon go by the request's names instead of nicknames, and their HP is in points. Players' names, chat and sheets are left out.
+  - The request (which plays are legal) still comes from the battle built from the board.
+  - An audit of 33,356 positions from 2,124 games, comparing both ways of reading a log, found why this matters: the rebuilt log was one turn late in every position, named Struggle as the last move in most, and forgot a side's used Mega once that Pokémon had fainted. Now the two readings agree but for a few dozen cases (Aegislash's forme, Illusion).
+  - Boards set by hand have no log, so theirs is still written from the board, with the first and third of those mistakes fixed.
 
 ## Board effects
 
