@@ -70,6 +70,7 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 const ENOUGH = 20; // no rating before this many games
 const TRIALS = [
 	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
+	{ team: 'Team A (run5 built-02)', version: '1.8', name: 'Team A', plan: 250 },
 	{ team: 'Team A Fake Out (forge)', version: '1.7', name: 'Team A with Fake Out', ended: 'Ended early for v1.8' },
 	{ team: 'Team A (run5 built-02)', version: '1.7', name: 'Team A', plan: 250 },
 	{ team: 'Mega Raichu-Y + Mega Salamence + Basculegion (match-built)', version: '1.5', name: 'Mega Raichu-Y + Mega Salamence + Basculegion', styles: true },
@@ -88,7 +89,7 @@ const trials = TRIALS.map(t => {
 		sim: s && { wr: s.wr, se: s.sd, base: simOf('team-a').wr },
 		members: members(parseTeam(pastes[t.team])), paste: exportTeam(parseTeam(pastes[t.team])),
 	};
-});
+}).filter(t => t.w + t.l);
 for (const t of trials) console.log(`trial ${t.team} v${t.version}: ${t.now ? `${t.now.rating} ± ${t.now.se} ${t.now.w}-${t.now.l}` : `${t.w}-${t.l}, simulator ${t.sim?.wr}`}`);
 const out = path.resolve(args.out ?? path.join(ROOT, 'site/ladder.json'));
 fs.writeFileSync(out, JSON.stringify({ updated: played.reduce((a, g) => (g.date > a ? g.date : a), ''), version: NOW, games: played.length, rows, trialsTo: raw.games.reduce((a, g) => (g.date > a ? g.date : a), ''), trials }, null, 1) + '\n');

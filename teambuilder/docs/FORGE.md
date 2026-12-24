@@ -405,4 +405,13 @@ One run for each weather team on the ladder, with a new `--lock` for its weather
 
 The ladder team itself rates 50.5 ± 3.5 at full strength on the ladder field in 200 fresh games, after 55.6 ± 3.0 when it was picked; both together are about 53.
 
-Dual weather and Torkoal sun follow.
+**Dual weather: better against the ladder's teams, worse against tournament teams, so the forge kept the current one.** Run: `results/forge/weather-dual/`. The finalist has Choice Scarf Garchomp (Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum) and Scorching Sands on Charizard. It gained 4.9 ± 2.8 when it was chosen. On fresh games:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) |
+|---|---|---|---|---|---|
+| On the ladder | 46.3 | 49.5 | 55.5 | 63.5 | 55.6 |
+| Changed | 56.8 | 49.0 | 55.5 | 45.0 | 48.1 |
+
+That is +6.8 ± 2.9 on the ladder field, all of it with the fast player, and -8.7 ± 2.8 on the held-out lists.
+
+Torkoal sun follows.
