@@ -1581,3 +1581,8 @@ See the log at the end of this file.
   does in one pairing are taken out (8 points, which `own` learns already), a pair's gap against everyone has a spread of about 3 points, barely shown (+2.8 log units).
   - With Perish Gengar Tyranitar leaves Politoed or Archaludon out in almost none of its 450 games; Dragonite brings Politoed in 174 of 450 and leads Gengar with Incineroar or
     Swampert in 100 (28% and 21% won; Archaludon with Incineroar 59% of 49). To test: that team's preview with longer play-outs, as a perish trap pays off after three turns.
+- Dec 24, **Dragonite's own spreads for all 18 teams: 13 of them clearly gain, by 1.3 to 5.5 points; five are level** (`spreadtune`; 12,000 new games a version against 350
+  other people's teams and the regulars, fast players). S +3.5, B +0.9 (level), Floette Goodstuff +3.2, Froslass Veil +2.6, Gardevoir Trick Room +3.3,
+  Raichu-Y Salamence +4.2, Raichu-Y Staraptor +4.3, Salamence Kingambit +1.9, Tyranitar Sand +0.7 (level), Floette Kingambit +1.3, Froslass Staraptor +1.9,
+  Floette Garchomp-Z +1.5, The Martyrs +5.5, Perish Gengar +2.6, Raichu-Y Salamence Basculegion +1.9, Team A Fake Out +0.7 (level); Team A -0.5 and A-Volcarona -0.7 (both level,
+  keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
