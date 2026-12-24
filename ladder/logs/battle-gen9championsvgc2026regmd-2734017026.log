@@ -1,0 +1,145 @@
+|t:|1798153590
+|gametype|doubles
+|player|p1|Opponent|1|1708
+|player|p2|StockvishDragonite|170|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798153598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798153600
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|42/100
+|-status|p1b: Indeedee|psn
+|-enditem|p1b: Indeedee|Lum Berry|[eat]
+|-curestatus|p1b: Indeedee|psn|[msg]
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Dragonite|119/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|
+|t:|1798153602
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798153604
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Basculegion|Last Respects|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798153605
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|3
+|
+|t:|1798153607
+|move|p2a: Dragonite|Dragon Pulse|p1b: Pelipper
+|-damage|p1b: Pelipper|42/100
+|move|p2b: Basculegion|Last Respects|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798153609
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|53/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|129/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|60/100|[from] item: Leftovers
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798153611
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Low Kick|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|33/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|39/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798153612
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|119/168
+|turn|6
+|
+|t:|1798153614
+|move|p2b: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|StockvishDragonite
