@@ -154,7 +154,8 @@ the protocol). A choice Showdown would reject falls back to the harness's heuris
 
 ## Random Doubles (`gen9championsrandomdoublesbattle`)
 
-Showdown deals both teams: six a side, all six play, no team preview, no sheets, levels 45 to 60 by strength. The format's
+The player for this format is **Stockvish Ditto** (`ditto/`, its own name, versions, settings and networks), on Stockvish Bot. The library's
+part is here. Showdown deals both teams: six a side, all six play, no team preview, no sheets, levels 45 to 60 by strength. The format's
 name turns the mode on (`random` in it): no `--team`, always closed, spec options for preview, memory and team priors have
 nothing to do. What is different:
 
@@ -1653,7 +1654,7 @@ See the log at the end of this file.
   - 1.9-candidate is therefore v1.8 plus the Revival Blessing fix, which changes nothing for our ladder teams: no reason to freeze a new version yet.
 - Dec 24, **longer play-outs at team preview don't help slow teams**: 400 previews with Perish Gengar and The Martyrs, 10 turns played on instead of 6: -0.24 ±0.60 points of win chance,
   20 turns: -0.38 ±0.67 (mean of two judges). Dropped by the rule set before the run.
-- Dec 24, **Random Doubles, first version** (the owner's wish: this format on the Stockvishy account). Simulator: 18,000 of 18,000 random-choice games as on Showdown, and 6,000 of 6,001 more on the
+- Dec 24, **Random Doubles, first version** (the owner's wish; since then a model of its own, Stockvish Ditto, for Stockvish Bot: `ditto/`). Simulator: 18,000 of 18,000 random-choice games as on Showdown, and 6,000 of 6,001 more on the
   Dec 24 sets (the one: a flinch stays on a Pokémon that has moved, so an Instruct then fails; fixed). Play at 1 s a move with v1.8's networks: 60 of 64 against the heuristic player. The search's first
   pass took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 against the build before, no timeout in 4,168 decisions.
   - Players of this format aren't the players of Reg M-D: v1.6's human model scores 1.759 a choice on 372 held-out games (its guesses too sure of themselves), adapted on 1,600 other games 1.603;
