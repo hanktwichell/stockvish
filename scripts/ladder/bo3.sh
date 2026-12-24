@@ -15,7 +15,9 @@ while :; do
     fs.writeFileSync(S+"/bo3/combos-"+B+".json",JSON.stringify(o));console.log(o.reduce((a,x)=>a+x.left,0))' $S $C $BOT)
   [ "$n" -gt 0 ] || { echo "=== all matches played"; exit 0; }
   echo "=== $BOT: $n matches left, at $(date -u +%H:%M:%S)"
+  t0=$(date +%s)
   node harness/ladder.js --main --live --search --combos $S/bo3/combos-$BOT.json --format gen9championsvgc2026regmdbo3 --think 1000-3000 --fast-obvious --ots reject --timer --save-replay --concurrent ${CONC:-2} --games $n \
     --logs $S/bo3/games --stop-file $S/STOP-$BOT-bo3 --turn-file $S/bo3/search-turn --turn-ms 45000 --utm-lock $S/utm-$BOT
-  sleep 20
+  # a lost connection: back quickly, games may be waiting for us; slower when it ended soon after starting
+  sleep $(( $(date +%s) - t0 > 300 ? 4 : 20 ))
 done
