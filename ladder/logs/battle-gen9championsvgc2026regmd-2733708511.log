@@ -1,0 +1,120 @@
+|t:|1798095424
+|gametype|doubles
+|player|p1|Opponent|266|1538
+|player|p2|Stockvishy|266|1556
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798095432
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|1
+|
+|t:|1798095443
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Regieleki|Volt Switch|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|27/100
+|
+|t:|1798095445
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185|[from] Volt Switch
+|move|p2a: Froslass|Blizzard|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Primarina|7/100
+|-damage|p1b: Heatran|88/100
+|move|p1b: Heatran|Magma Storm|p2a: Froslass|[miss]
+|-miss|p1b: Heatran|p2a: Froslass
+|move|p1a: Primarina|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Froslass|89/147
+|-damage|p2b: Garchomp|112/185
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|13/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798095455
+|move|p2a: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Primarina|0 fnt
+|-damage|p1b: Heatran|76/100
+|faint|p1a: Primarina
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Garchomp|94/185|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798095466
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798095476
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|36/100
+|faint|p1a: Salamence
+|move|p1b: Rillaboom|Wood Hammer|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1b: Rillaboom|22/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|105/185|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798095479
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|4
+|
+|t:|1798095487
+|move|p2a: Regieleki|Thunderbolt|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy
