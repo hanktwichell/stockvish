@@ -1,7 +1,69 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T07:48:43.292Z",
+ "updated": "2026-12-24T07:49:43.893Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733720799",
+   "date": "2026-12-24T07:48:20.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "1.7",
+   "arm": "bo3-1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "rating": 1394,
+   "ratingAfter": 1405,
+   "oppRating": 1232,
+   "opp": "9f053b306e",
+   "oppBot": null,
+   "oppTeam": [
+    "Raichu",
+    "Staraptor",
+    "Farigiraf",
+    "Kingambit",
+    "Sylveon",
+    "Arcanine-Hisui"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Raichu",
+      "Staraptor",
+      "Sylveon",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733720800"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Arcanine-Hisui",
+      "Sylveon",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733720900"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733720339",
    "date": "2026-12-24T07:46:24.000Z",
@@ -141,6 +203,86 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733720204"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733719745",
+   "date": "2026-12-24T07:43:56.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "1.7",
+   "arm": "bo3-1",
+   "bot": "Stockvish Bot",
+   "team": "Team A (run5 built-02)",
+   "rating": 1369,
+   "ratingAfter": 1394,
+   "oppRating": 1455,
+   "opp": "6ef73d5159",
+   "oppBot": null,
+   "oppTeam": [
+    "Annihilape",
+    "Rillaboom",
+    "Ninetales-Alola",
+    "Heatran",
+    "Raichu",
+    "Staraptor"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 6,
+     "ourBrought": [
+      "Farigiraf",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Raichu",
+      "Annihilape",
+      "Rillaboom"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733719746"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Indeedee-F",
+      "Sneasler",
+      "Farigiraf",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Raichu",
+      "Annihilape",
+      "Rillaboom",
+      "Staraptor"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733720166"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Basculegion",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Heatran",
+      "Rillaboom",
+      "Annihilape"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733720511"
     }
    ]
   },

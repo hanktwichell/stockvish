@@ -354,7 +354,11 @@
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
      "Mega Floette + Mega Garchomp-Z (Dragapult)",
      "Mega Gengar + Incineroar Perish Trap (Taoka)",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)"
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross",
+     "Torkoal sun: Mega Delphox + Mega Staraptor"
     ],
     "arms": [
      "greedy",
@@ -473,7 +477,31 @@
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|aggressive",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|minimax",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic"
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|greedy",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|lookahead",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|aggressive",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|minimax",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|erratic",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|lookahead",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|aggressive",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|minimax",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|erratic",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|aggressive",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|minimax",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|aggressive",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|minimax",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|erratic"
     ]
    }
   },
@@ -894,6 +922,11 @@
    "date": "2026-12-24T06:24:36Z",
    "takes_effect": "now",
    "change": "Tyranitar v1.7 takes over the best-of-three ladder on StockvishTyranitar from v1.6, as the owner asked, with the same team, for 250 matches. The normal ladder stays with v1.6."
+  },
+  {
+   "date": "2026-12-24T07:49:13Z",
+   "takes_effect": "now",
+   "change": "Four weather teams, asked for by the owner, join the search for the best team and play style on Dragonite v1.5: Rain, Dual weather, Charizard sun, Torkoal sun. Each plays all six styles, 30 games per pair, like the other teams."
   }
  ]
 }
