@@ -15,12 +15,18 @@ const Watch = (() => {
   let src = null, run = 0, timer = null;
   /** How the match stands: the tracker's state and what goes with it. */
   let state = null, met = [[], []], teams = null, script = 'eng', named = [];
-  /** Every position judged: {game, turn, t, key, state, met, teams, boards, pastes, shown, guessed, score, plays, depth}. */
+  /**
+   * Every position judged: {game, turn, t, key, state, met, teams, boards, pastes, shown, guessed, story, score, plays, depth},
+   * the engine's plays for both sides (`ranked`) with how likely people are to make them (`human`), and the marks of the
+   * plays made from it (`marks`). `story` is of the turn before; `gap`: some of the match before it wasn't watched.
+   */
   let entries = [], current = null, game = 0;
   /** A reading waiting for a second one that agrees; names nobody fits, in a row; the last frame's looks. */
   let pending = null, misses = 0, still = 0, lastSeen = null, lastRead = 0, reads = 0, busy = false;
   let box = null, lastFind = 0, lastSheet = null, sheetAt = 0, sheetDone = '', triedScripts = -1e9;
   let lastT = null, lastAt = 0, judging = 0;
+  /** Seconds of the video jumped over since the last turn that was read. */
+  let skipped = 0;
   /** What the game has written since `state` was taken, and what is written now, by place. */
   let said = [], writing = {};
   /** Which team boxes were filled from the video's own sheets, and so may be replaced by it. */
@@ -67,7 +73,7 @@ const Watch = (() => {
   }
   /** Forget the match, not the video. */
   function startOver() {
-    state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; judging++;
+    state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; skipped = 0; judging++;
     $('#watch-who').classList.add('hidden');
     note(''); heard('');
     draw();
@@ -316,7 +322,7 @@ const Watch = (() => {
     if (a.change === 'game' && !entries.some(e => e.key === key && Math.abs(e.t - t) < 30)) game = Math.max(0, ...entries.map(e => e.game)) + 1;
     commit(a, key, t);
   }
-  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, heard: a.heard });
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, heard: a.heard });
 
   function commit(a, key, t) {
     const turn = a.state.turn;
@@ -330,20 +336,24 @@ const Watch = (() => {
       else state = structuredClone(e.state);
     } else {
       entries = entries.filter(x => x.game !== game || x.turn !== turn);
-      e = { game, turn, t, key, ...pick(a), score: null, plays: null, depth: 0 };
+      e = { game, turn, t, key, ...pick(a), gap: skipped > 40, score: null, plays: null, depth: 0 };
       entries.push(e);
       entries.sort((x, y) => x.game - y.game || x.turn - y.turn);
     }
+    skipped = 0;
     show(e);
   }
   function show(e) {
     current = e;
+    const before = entries[entries.indexOf(e) - 1];
+    if (before) markTurn(before);
     draw();
     judge(e);
   }
 
   /** The video was moved: back to what was known at that point. */
   function jumped(t) {
+    skipped += Math.max(0, t - lastT);
     pending = null; reads = 0; still = 0; lastSeen = null; misses = 0; lastSheet = null; said = []; writing = {};
     const e = entries.filter(x => x.t <= t + 1).sort((x, y) => y.t - x.t)[0];
     if (e) { state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; if (e !== current) show(e); }
@@ -458,6 +468,14 @@ const Watch = (() => {
   /** Judge a position from both sides, a quick look first and then deeper while it stands. */
   async function judge(e) {
     const mine = ++judging, on = () => mine === judging && current === e;
+    await think(e, DEPTHS.length, on);
+    // With time on its hands (a long turn, a paused video, the end of a game), it goes back to the turns it had to rush.
+    for (let x; S.rustAvailable && on() && (x = entries.find(x => x.game === e.game && x.boards && x.depth < 2 && !x.failed));) {
+      await think(x, 2, on);
+      if (on() && x.depth < 2) x.failed = true;
+    }
+  }
+  async function think(e, depth, on) {
     if (!e.boards) {
       const left = (e.shown || []).map(s => s.some(m => !m.fainted));
       if (left[0] !== left[1]) { e.score = left[0] ? 100 : 0; e.depth = DEPTHS.length; }
@@ -466,9 +484,9 @@ const Watch = (() => {
     try {
       if (!S.rustAvailable) { await judgeBuiltIn(e, on); return; }
       const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
-      while (e.depth < DEPTHS.length && on()) {
+      while (e.depth < depth && on()) {
         const ms = DEPTHS[e.depth];
-        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 5 }, SLOTS[i])));
+        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300 }, SLOTS[i])));
         if (!on()) return;
         const bad = r.find(x => x.error);
         if (bad) throw new Error(bad.error);
@@ -476,8 +494,51 @@ const Watch = (() => {
         e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
         e.depth++;
         draw();
+        e.human ||= await Promise.all(pos.map((p, i) => humanChances(p, SLOTS[i])));
+        if (!on()) return;
+        e.ranked = r.map((x, i) => rankedPlays(pos[i], x, e.human[i]));
+        await markTurn(e);
+        if (!e.ranked) return; // to be judged again, with other sets
       }
     } catch (err) { if (on() && err.message !== 'Cancelled') note(`The engine couldn’t judge this turn: ${err.message}`); }
+  }
+  function rankedPlays(pos, r, human) {
+    const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), 100 * p])), out = new Map();
+    for (const [c, v] of [...(r.values || [])].sort((a, b) => b[1] - a[1])) {
+      const labels = pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)], key = labels?.join(' / ');
+      if (labels && !out.has(key)) out.set(key, { labels, score: Math.round(v * 1000) / 10, mix: mix.get(canonicalChoice(c)) || 0, human: human[key] || 0 });
+    }
+    return [...out.values()];
+  }
+  /** The turn after `e`, if it was watched. */
+  const after = e => { const x = entries[entries.indexOf(e) + 1]; return x && x.game === e.game && !x.gap ? x : null; };
+  /**
+   * With guessed sets, a turn is judged before its moves are known. When one wasn't on the guessed set, the turn is
+   * judged again with what the Pokémon have shown since.
+   */
+  async function relearn(e, next, did) {
+    const unknown = did.some((list, side) => e.guessed[side] && list.some(d => d.kind === 'move' && !e.ranked[side].some(p => p.labels.some(l => l.startsWith(d.species) && toID(l).includes(d.move)))));
+    if (!unknown || e.relearned) return false;
+    e.relearned = true;
+    const mine = run, old = structuredClone(e.state);
+    old.sides.forEach((s, side) => s.mons.forEach((m, i) => { const k = next.teams[side].indexOf(e.teams[side][i]); if (next.state.sides[side].mons[k]) m.known = structuredClone(next.state.sides[side].mons[k].known); }));
+    const a = await api('/api/watch', { format: S.format, script, teams: texts(), met: e.met, state: old, named, was: e.teams }).catch(() => null);
+    if (mine !== run || !a?.boards) return false;
+    Object.assign(e, { boards: a.boards, pastes: a.pastes, guessed: a.guessed, ranked: null, human: null, depth: 0, failed: false, markedFor: null });
+    return true;
+  }
+  /** Mark both sides' plays of the turn that starts at `e`: what they did is in the next turn's story. */
+  async function markTurn(e) {
+    const next = after(e);
+    if (!e.ranked || !next?.story) return;
+    const did = [0, 1].map(side => next.story.did.filter(d => d.side === side)), mine = run, key = JSON.stringify([e.depth, did]);
+    if (e.markedFor === key) return;
+    e.markedFor = key;
+    if (await relearn(e, next, did)) return;
+    const marks = await Promise.all(did.map((d, i) => api('/api/grade', { engine: 'rust', plays: e.ranked[i], did: d, opening: e.turn === 1 && e.state.fromStart }).then(r => r.mark, () => null)));
+    if (mine !== run || e.markedFor !== key) return;
+    e.marks = marks;
+    draw();
   }
   async function judgeBuiltIn(e, on) {
     if (!on()) return;
@@ -513,7 +574,7 @@ const Watch = (() => {
     const turn = e && (over ? 'Game over' : `Turn ${e.turn}`);
     status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has ? turn : `${turn}, thinking`);
     $('#watch-board').disabled = !e?.boards;
-    sides(e); graph();
+    sides(e); graph(); recap();
     if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. Stat changes, used-up items and the like come from what the game writes, so what the video doesn’t show is missing.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
   }
 
@@ -526,9 +587,10 @@ const Watch = (() => {
         return `<span class="watch-mon${m.slot !== null ? ' out' : ''}${m.fainted ? ' down' : ''}${m.seen ? '' : ' unseen'}" title="${esc(`${m.species}: ${m.seen ? what : 'not seen yet'}`)}">${showdownSprite(m.species)}<i><i style="width:${m.fainted ? 0 : m.hp}%"></i></i></span>`;
       }).join('');
       const notes = team.map(m => [m.species, [...Object.entries(m.boosts).map(([s, n]) => `${n > 0 ? '+' : '−'}${Math.abs(n)} ${BOOST_LABEL[s] || (s === 'accuracy' ? 'accuracy' : 'evasion')}`), ...m.notes]]).filter(([, n]) => n.length);
-      const play = e.plays?.[side];
+      const play = e.plays?.[side], last = entries[entries.indexOf(e) - 1], mark = last?.game === e.game ? last.marks?.[side] : null;
       return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>
         ${notes.length ? `<ul class="watch-notes small">${notes.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x.join(', '))}</li>`).join('')}</ul>` : ''}
+        ${mark && mark.grade !== 'unmarked' ? `<p class="watch-last"><span class="muted small">Last turn</span><br>${gradeBadge(mark.grade)} ${mark.labels.map(esc).join(' <span class="muted">and</span> ')}</p>` : ''}
         <p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">${e.boards ? 'Thinking…' : 'None'}</span>`}</p></div>`;
     }).join('');
   }
@@ -536,15 +598,61 @@ const Watch = (() => {
   let drawn = '';
   function graph() {
     const list = entries.filter(e => e.game === (current?.game ?? game)), games = [...new Set(entries.map(e => e.game))];
-    const what = JSON.stringify([current && list.indexOf(current), games, list.map(e => [e.turn, e.score && Math.round(e.score)])]);
+    const what = JSON.stringify([current && list.indexOf(current), games, list.map(e => [e.turn, e.score && Math.round(e.score), e.marks?.map(m => m?.grade)])]);
     if (what === drawn) return;
     drawn = what;
     const box = $('#watch-graph');
-    const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
+    const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score, marks: (e.marks || []).flatMap((m, side) => (m ? [{ grade: m.grade, below: side === 1 }] : [])) })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
     box.innerHTML = (games.length > 1 ? `<div class="row small watch-games">${games.map((g, i) => `<button type="button" class="small${g === (current?.game ?? game) ? ' on' : ''}" data-game="${g}">Game ${i + 1}</button>`).join('')}</div>` : '') + evalGraph(r);
-    const go = e => { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; said = []; writing = {}; };
     if (src?.seek || src?.kind === 'share') wireEvalGraph(box, r, k => go(list[k - 1]));
     for (const b of $$('[data-game]', box)) b.onclick = () => go(entries.find(e => e.game === Number(b.dataset.game)));
+  }
+  /** To the start of a turn, in the video too where it can be moved. */
+  function go(e) { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; said = []; writing = {}; skipped = 0; }
+
+  // ---- the match so far ----
+
+  /** How much a turn has to move the win chance to count as a turning point, and how many are named. */
+  const SWING = 12, POINTS = 3;
+  /** The turns that moved the win chance most: from which position to which, for which side, by how much. */
+  function turningPoints(list) {
+    return list.flatMap((from, i) => {
+      const to = list[i + 1];
+      if (!to || from.score == null || to.score == null) return [];
+      const side = to.score > from.score ? 0 : 1, view = v => (side ? 100 - v : v);
+      return [{ from, to, side, was: view(from.score), now: view(to.score), swing: Math.abs(to.score - from.score) }];
+    }).filter(p => p.swing >= SWING).sort((a, b) => b.swing - a.swing).slice(0, POINTS).sort((a, b) => a.from.turn - b.from.turn);
+  }
+  const headline = p => `The ${SIDES[p.side]} side ${p.now >= 99.5 ? 'wins' : p.now < 45 ? 'gets back into it' : p.now <= 55 ? 'evens it up' : p.was < 50 ? 'takes the lead' : p.now >= 85 ? 'all but decides it' : 'pulls ahead'}`;
+  /** What happened, the things that explain the swing first; and what went the other way, if that was big. */
+  function reasons(p) {
+    const all = p.to.story?.clauses || [], main = all.filter(c => c.good === p.side || c.good === null).slice(0, 3), but = all.filter(c => c.good === 1 - p.side && c.weight >= 60).slice(0, 1);
+    return [...main.map(c => c.text), ...but.map(c => (main.length ? `But ${/^The (left|right)/.test(c.text) ? `the${c.text.slice(3)}` : c.text}` : c.text))];
+  }
+  const markHtml = (m, side) => `<li><span class="watch-dot ${SIDES[side]}">${SIDES[side] === 'left' ? 'Left' : 'Right'}</span> ${gradeBadge(m.grade)} ${m.labels.map(esc).join(' <span class="muted">and</span> ')}${m.cost >= 7 ? `<br><span class="muted">Better: ${m.best.map(esc).join(' and ')} (+${Math.round(m.cost)} points)</span>` : ''}</li>`;
+  const SOUND = ['brilliant', 'great', 'best', 'good', 'book'];
+  let told = '';
+  function recap() {
+    const list = entries.filter(e => e.game === (current?.game ?? game)), points = turningPoints(list), over = list.at(-1) && !list.at(-1).boards;
+    const what = JSON.stringify([list.map(e => [e.turn, e.t, e.gap, e.score && Math.round(e.score), e.markedFor && e.marks, e.story?.clauses]), !!src?.seek]);
+    if (what === told) return;
+    told = what;
+    const box = $('#watch-recap'), at = e => (src?.seek ? ` <span class="muted small">${clock(e.t)}</span>` : ''), after = e => (e.gap ? ' and on' : '');
+    const cell = (e, side) => { const m = e.marks?.[side]; return m && m.grade !== 'unmarked' ? `${gradeBadge(m.grade)}<br>${m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}` : m ? m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('') : '<span class="muted">—</span>'; };
+    const counts = [0, 1].map(side => list.reduce((c, e) => { const g = e.marks?.[side]?.grade; if (g) c[g] = (c[g] || 0) + 1; return c; }, {}));
+    const turns = list.slice(0, -1);
+    box.innerHTML = `${points.length ? `<h3>Turning points${over ? '' : ' so far'}</h3>
+      <ol class="turning">${points.map(p => `<li class="${SIDES[p.side]}"><button type="button" class="link" data-turn="${list.indexOf(p.from)}">Turn ${p.from.turn}${after(p.to)}</button>${at(p.from)}
+        <b>${headline(p)}: ${pct(p.was)}% → ${p.now >= 99.5 ? 100 : pct(p.now)}%</b>
+        ${reasons(p).length ? `<p>${reasons(p).map(t => `${esc(t)}.`).join(' ')}</p>` : ''}
+        ${!p.to.gap && [0, 1].every(side => SOUND.includes(p.from.marks?.[side]?.grade)) ? '<p class="muted small">Neither play was a mistake: a good read, or luck.</p>' : ''}
+        ${p.to.gap ? '<p class="muted small">Part of this wasn’t watched, so more happened here.</p>' : ''}
+        ${(p.from.marks || []).some(m => m && m.grade !== 'unmarked') ? `<ul class="small">${p.from.marks.map((m, side) => (m && m.grade !== 'unmarked' ? markHtml(m, side) : '')).join('')}</ul>` : ''}</li>`).join('')}</ol>` : ''}
+      ${turns.some(e => e.marks?.some(Boolean)) ? `<details class="watch-turns" ${$('.watch-turns', box)?.open === false ? '' : 'open'}><summary>Every play</summary>
+      <div class="two-col">${counts.map((c, side) => `<div><span class="watch-dot ${SIDES[side]}">${side ? 'Right' : 'Left'}</span> ${gradeCounts(c, false)}</div>`).join('')}</div>
+      <div class="table-wrap"><table class="watch-plays"><tr><th>Turn</th><th>Left</th><th>Right</th><th class="num">Left’s chance after</th></tr>${turns.map((e, i) => `<tr><td><button type="button" class="link" data-turn="${i}">${e.turn}${after(list[i + 1])}</button></td><td>${cell(e, 0)}</td><td>${cell(e, 1)}</td><td class="num">${list[i + 1].score == null ? '—' : `${list[i + 1].boards ? pct(list[i + 1].score) : list[i + 1].score}%`}</td></tr>`).join('')}</table></div>
+      <p class="muted small">Marks as on chess.com, by ${DRAGONITE}: what a play gave up against the best one, and how few players would have found it. A play is left out when the video didn’t tell enough of it.</p></details>` : ''}`;
+    for (const b of $$('[data-turn]', box)) b.onclick = () => go(list[Number(b.dataset.turn)]);
   }
 
   /** This turn on the Battle Assistant's board, the left side as "you". */

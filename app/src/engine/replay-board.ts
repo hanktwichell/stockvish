@@ -34,7 +34,7 @@ const hasSpread = (set: PokemonSet) => !!set.evs && Object.values(set.evs).some(
 
 const baseId = (name: string) => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
 /** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). Species Clause makes this safe within a side. */
-const samePokemon = (a: string, b: string) => {
+export const samePokemon = (a: string, b: string) => {
   const x = baseId(a), y = baseId(b);
   return x === y || x.startsWith(y) || y.startsWith(x);
 };

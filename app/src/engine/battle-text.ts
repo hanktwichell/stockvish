@@ -12,15 +12,15 @@ import TEXT from '../data/battle-text.json' with { type: 'json' };
 
 export type Stat = 'atk' | 'def' | 'spa' | 'spd' | 'spe' | 'accuracy' | 'evasion';
 export type Effect = 'taunt' | 'encore' | 'substitute' | 'leechseed' | 'yawn' | 'disable' | 'saltcure' | 'confusion';
-type Kind = 'none' | 'move' | 'in' | 'out' | 'faint' | 'mega' | 'fail' | 'boost' | 'clear' | 'clearall' | 'copy' | 'invert' | 'maxatk' | 'item' | 'itemof' | 'gets' | 'steal' | 'on' | 'off' | 'perish' | 'perishall' | 'protect' | 'ability';
+type Kind = 'none' | 'move' | 'in' | 'out' | 'faint' | 'mega' | 'fail' | 'boost' | 'clear' | 'clearall' | 'copy' | 'invert' | 'maxatk' | 'item' | 'itemof' | 'gets' | 'steal' | 'on' | 'off' | 'perish' | 'perishall' | 'protect' | 'ability' | 'crit' | 'miss' | 'hit' | 'cant' | 'hurt';
 /** One message. `text` by language: {P} is the Pokémon it's about, {Q} another, {S} stats, {M} a move, {I} an item, {N} a number, {T} a player, {X} anything. */
-export interface Rule { kind: Kind; /** boost: by how much. */ n?: number; item?: string; /** The item is used up. */ uses?: boolean; effect?: Effect; text: Record<string, string[]> }
+export interface Rule { kind: Kind; /** boost: by how much. */ n?: number; item?: string; /** The item is used up. */ uses?: boolean; effect?: Effect; /** cant: what keeps it from moving. */ why?: string; text: Record<string, string[]> }
 export interface TextFile { langs: Record<string, { ours: string[]; theirs: string[]; stats: Record<string, string[]> }>; rules: Rule[] }
 
 /** A line as the page read it. `at`: an ability's banner on that side; otherwise the message at the bottom. `gap`: nothing was written just before. */
 export interface Said { text: string; at?: 'left' | 'right'; gap?: boolean }
 export interface Who { side: 0 | 1; i: number }
-export interface Happened { kind: Kind; who?: Who; other?: Who; n?: number; stats?: Stat[]; move?: string; item?: string; ability?: string; uses?: boolean; effect?: Effect; /** Its side isn't written, and both have one. */ unsure?: boolean }
+export interface Happened { kind: Kind; who?: Who; other?: Who; n?: number; stats?: Stat[]; move?: string; item?: string; ability?: string; uses?: boolean; effect?: Effect; why?: string; /** Its side isn't written, and both have one. */ unsure?: boolean }
 /** A Pokémon that may be named: every way its name can be written, ready to compare. */
 export interface Named { side: 0 | 1; i: number; species: string; names: string[]; /** The moves on its sheet, if that's known. */ moves?: string[] }
 
@@ -203,7 +203,7 @@ function fitted(factory: SetFactory, lang: Lang, line: string, who: ReturnType<t
     const fit = lay(line, pattern);
     if (!fit || (letters > 3 && fit.cost > letters * 0.45 + 2)) continue;
     let total = letters + 3 * room, good = total - fit.cost, ok = true;
-    const h: Happened = { kind: rule.kind, ...(rule.n !== undefined ? { n: rule.n } : {}), ...(rule.item ? { item: rule.item } : {}), ...(rule.uses ? { uses: true } : {}), ...(rule.effect ? { effect: rule.effect } : {}) };
+    const h: Happened = { kind: rule.kind, ...(rule.n !== undefined ? { n: rule.n } : {}), ...(rule.item ? { item: rule.item } : {}), ...(rule.uses ? { uses: true } : {}), ...(rule.effect ? { effect: rule.effect } : {}), ...(rule.why ? { why: rule.why } : {}) };
     const mon = (c: string) => who[c.charCodeAt(0) - MARK];
     for (const [slot, read] of fit.gaps) if (slot === 'P' || slot === 'Q') { const w = mon(read); h[slot === 'P' ? 'who' : 'other'] = { side: w.side, i: w.i }; if (slot === 'P' && w.unsure) h.unsure = true; }
     for (const [slot, gap] of fit.gaps) {

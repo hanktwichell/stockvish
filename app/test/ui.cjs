@@ -163,6 +163,8 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
     assert.ok(grades >= 3, 'review grades several turns');
+    const marks = await page.locator('#review-box .review td .grade').allInnerTexts();
+    for (const m of marks) assert.match(m, /Brilliant|Great move|Best move|Good move|Book move|Miss|Mistake|Blunder/, 'review marks plays in chess.com\'s words');
     const reviewEngine = /Dragonite/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
     console.log(`  review [${reviewEngine}]: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
     // Eval graph: a line across the turns, and hovering shows a tooltip with the score.

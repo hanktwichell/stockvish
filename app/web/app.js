@@ -600,7 +600,6 @@ async function reviewPlayer() {
   }
   const past = history.filter(h => h.format === S.format);
   const historyLine = past.length ? `<p class="muted small">Earlier reviews here: ${past.map(h => `<b>${h.accuracy}</b> (${h.games} game${h.games === 1 ? '' : 's'}, ${new Date(h.at).toLocaleDateString()})`).join(' → ')} → <b>${p.accuracy ?? '—'}</b> now</p>` : '';
-  const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
   const lines = ls => ls.map(l => `<span class="play-line">${esc(l)}</span>`).join('');
   const open = (id, side, turn, label = 'Open') => `<button class="small" data-open-game="${esc(id)}" data-side="${side}" data-turn="${turn}">${esc(label)}</button>`;
   const games = p.games.map(g => `<tr><td>${esc(g.opponent)}</td><td>${g.won == null ? '—' : g.won ? 'Won' : 'Lost'}</td>
@@ -608,18 +607,18 @@ async function reviewPlayer() {
   const mistakes = p.mistakes.map(m => `<tr><td>${esc(m.text)}</td><td class="num">${m.count}</td><td class="num">−${m.cost}</td>
     <td>${m.examples.map(x => open(x.gameId, x.side, x.turn, `vs ${x.opponent}, turn ${x.turn}`)).join(' ')}</td></tr>`).join('');
   const worst = p.worst.map(t => `<tr><td>${esc(t.opponent)}<div class="muted small">turn ${t.turn}</div></td><td>${lines(t.played)}</td><td>${lines(t.engine)}</td>
-    <td>${badge(t.grade)}</td><td class="num">−${t.regret}</td><td>${open(t.gameId, t.side, t.turn)}</td></tr>`).join('');
+    <td>${gradeBadge(t.grade)}</td><td class="num">−${t.regret}</td><td>${open(t.gameId, t.side, t.turn)}</td></tr>`).join('');
   box.innerHTML = `<div class="review">
     <div class="review-head">
       <div><div class="muted small">Stockvish analysis · ${p.games.length} game${p.games.length === 1 ? '' : 's'}</div><b>${esc(p.player)}</b>
         <div class="muted small">${p.record.won}–${p.record.lost}</div></div>
       <div class="accuracy"><span class="big-num">${p.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
-      <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${p.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
+      ${gradeCounts(p.counts)}
     </div>
     ${historyLine}
     ${mistakes ? `<h3>What to work on</h3>
     <table><tr><th>Pattern</th><th class="num">Times</th><th class="num">Cost</th><th>Examples</th></tr>${mistakes}</table>
-    <p class="muted small">From the Inaccuracies, Mistakes and Blunders, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No inaccuracies or worse in these games</p>'}
+    <p class="muted small">From the plays that cost more than a Good one, comparing each Pokémon's action with the engine's best. Cost = total position points given up. Sorted by cost.</p>` : '<p>No mistakes in these games</p>'}
     ${worst ? `<h3>Costliest turns</h3>
     <table><tr><th>Game</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th></th></tr>${worst}</table>` : ''}
     <h3>Games</h3>
@@ -705,10 +704,21 @@ function renderReplay() {
   $('#replay-puzzle').addEventListener('click', () => startPuzzle(true));
 }
 
+/** Chess.com's names for a play (src/engine/grades.ts says which gets which). What isn't here isn't marked. */
 const GRADES = {
-  best: { label: 'Best', sym: '★' }, excellent: { label: 'Excellent', sym: '!' }, good: { label: 'Good', sym: '✓' },
-  inaccuracy: { label: 'Inaccuracy', sym: '?!' }, mistake: { label: 'Mistake', sym: '?' }, blunder: { label: 'Blunder', sym: '??' },
+  brilliant: { label: 'Brilliant', many: 'Brilliant', sym: '!!', why: 'The best play, and one that at most 3 in 100 players would find' },
+  great: { label: 'Great move', many: 'Great', sym: '!', why: 'The best play, and one that at most 10 in 100 players would find' },
+  best: { label: 'Best move', many: 'Best', sym: '★', why: 'The engine’s play, or as good' },
+  good: { label: 'Good move', many: 'Good', sym: '✓', why: 'Costs little against the best play' },
+  book: { label: 'Book move', many: 'Book', sym: '≡', why: 'One of the usual first turns, and a sound one' },
+  miss: { label: 'Miss', many: 'Miss', sym: '✕', why: 'A winning position let go to about even' },
+  mistake: { label: 'Mistake', many: 'Mistake', sym: '?', why: 'Gives up 7 points or more' },
+  blunder: { label: 'Blunder', many: 'Blunder', sym: '??', why: 'Gives up 15 points or more' },
 };
+/** The marks worth pointing out on a graph. */
+const LOUD = ['brilliant', 'great', 'miss', 'mistake', 'blunder'];
+const gradeBadge = g => (GRADES[g] ? `<span class="grade g-${g}" title="${GRADES[g].why}"><i aria-hidden="true">${GRADES[g].sym}</i>${GRADES[g].label}</span>` : '<span class="muted small">Not marked</span>');
+const gradeCounts = (counts, all = true) => `<div class="grade-counts">${Object.keys(GRADES).filter(g => all || counts[g]).map(g => `<span class="grade g-${g}${counts[g] ? '' : ' none'}" title="${GRADES[g].why}"><i aria-hidden="true">${GRADES[g].sym}</i>${counts[g] || 0} ${GRADES[g].many}</span>`).join('')}</div>`;
 const actionText = x => x.kind === 'switch' ? `${x.species}: switch to ${x.switchTo}`
   : `${x.species}: ${x.mega ? 'Mega Evolve + ' : ''}${x.tera ? 'Terastallize + ' : ''}${x.move}${x.targetSpecies && x.targetSpecies !== x.species ? ' → ' + x.targetSpecies : ''}`;
 
@@ -726,8 +736,9 @@ function evalGraph(r) {
   const area = `${line}L${X(all[all.length - 1].x).toFixed(1)},${Y(50)}L${X(all[0].x).toFixed(1)},${Y(50)}Z`;
   const grid = [0, 25, 75, 100].map(v => `<line class="eg-grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="eg-axis" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
   const ticks = r.turns.filter(t => n <= 12 || t.turn % 2 === 1 || t.turn === n).map(t => `<text class="eg-axis" x="${X(t.turn)}" y="${H - 6}" text-anchor="middle">${t.turn}</text>`).join('');
-  const marks = pts.filter(p => ['inaccuracy', 'mistake', 'blunder'].includes(p.t.grade)).map(p =>
-    `<circle class="eg-dot g-dot-${p.t.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${Y(p.y) - 9}" text-anchor="middle">${GRADES[p.t.grade].sym}</text>`).join('');
+  // A mark is written above the line; with two sides (Watch), the right side's goes below it.
+  const marks = pts.flatMap(p => (p.t.marks || [{ grade: p.t.grade }]).filter(m => LOUD.includes(m.grade)).map(m =>
+    `<circle class="eg-dot g-dot g-${m.grade}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/><text class="eg-sym" x="${X(p.x)}" y="${m.below ? Math.min(Y(p.y) + 20, H - B - 2) : Math.max(Y(p.y) - 9, 12)}" text-anchor="middle">${GRADES[m.grade].sym}</text>`)).join('');
   const endMark = end ? `<circle class="eg-end" cx="${X(end.x)}" cy="${Y(end.y)}" r="4"/><text class="eg-axis" x="${X(end.x) + 7}" y="${Y(end.y) + 4}">${r.won ? 'won' : 'lost'}</text>` : '';
   return `<div class="eval-graph" data-maxx="${maxX}">
     <svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(r.label || `Position score by turn for ${r.player}; the table below lists every value`)}">
@@ -761,7 +772,7 @@ function wireEvalGraph(box, r, onPick) {
     const h = document.createElement('span'); h.className = 'muted'; h.textContent = ` · turn ${t.turn}`;
     tip.append(v, h);
     const g = document.createElement('div');
-    g.textContent = r.tip ? r.tip(t) : t.grade ? `${GRADES[t.grade].label}${t.regret ? ` (−${t.regret})` : ''}` : 'not graded';
+    g.textContent = r.tip ? r.tip(t) : t.grade ? `${GRADES[t.grade]?.label || 'Not marked'}${t.regret ? ` (−${t.regret})` : ''}` : 'not graded';
     g.className = 'small' + (t.grade ? '' : ' muted');
     tip.append(g);
     const rect = svg.getBoundingClientRect(), px = X(t.turn) / W * rect.width;
@@ -792,12 +803,11 @@ async function reviewReplay() {
     r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value, engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
   } catch { return; }
   S.review = r;
-  const badge = g => `<span class="grade g-${g}">${GRADES[g].sym} ${GRADES[g].label}</span>`;
   const rows = r.turns.map(t => t.grade ? `<tr>
       <td class="num">${t.turn}</td>
       <td>${(t.playedLabels || t.played.map(actionText)).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
       <td>${t.rank === 0 ? '<span class="muted">same</span>' : (t.engine || []).map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>
-      <td>${badge(t.grade)}</td>
+      <td>${gradeBadge(t.grade)}</td>
       <td class="num">${t.regret ? '−' + t.regret : '0'}</td>
       <td class="num">${Math.round(t.engineScore)}</td>
       <td><button class="small" data-review-turn="${t.turn}">Board</button></td></tr>`
@@ -807,13 +817,13 @@ async function reviewReplay() {
     <div class="review-head">
       <div><div class="muted small">Stockvish analysis${r.engine === 'rust' ? ' · Dragonite' : ''}</div><b>${esc(r.player)}</b></div>
       <div class="accuracy"><span class="big-num">${r.accuracy ?? '—'}</span><span class="muted small">accuracy</span></div>
-      <div class="grade-counts">${Object.keys(GRADES).map(g => `<span class="grade g-${g}">${GRADES[g].sym} ${r.counts[g]} ${GRADES[g].label}</span>`).join('')}</div>
+      ${gradeCounts(r.counts)}
     </div>
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
     <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
-      ? "Cost = win-chance points Stockvish Dragonite's search thinks the play gave up against its best. A play its search didn't explore isn't graded. An Inaccuracy costs 3 points or more, a Mistake 7, a Blunder 15."
-      : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never graded below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
+      ? "Cost = win-chance points Stockvish Dragonite's search thinks the play gave up against its best. A play its search didn't explore isn't graded. A Mistake costs 7 points or more, a Blunder 15, and a Miss lets a winning position go to about even; between a Good move and a Mistake there is no mark. Great and Brilliant are best plays that at most 10 and 3 in 100 players would find."
+      : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never marked below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
     S.replayTurn = turn;
@@ -1733,7 +1743,7 @@ async function runPlay() {
     return;
   }
   // The turn is complete: the board moves on (the old one is kept for Back).
-  const grade = P.grading ? coachGrade(await P.grading, mine) : null;
+  const grade = P.grading ? await coachGrade(await P.grading, mine, (S.board.turn || 1) === 1).catch(() => null) : null;
   (S.boardHistory ||= []).push(JSON.stringify(S.board));
   applyEngineBoard(r.board);
   const result = r.winner ? `<p class="recommend">${r.winner === 'mine' ? 'You win.' : r.winner === 'opp' ? 'They win.' : 'Draw.'}</p>` : '';
@@ -1756,24 +1766,17 @@ async function runPlay() {
   $('#play-next').addEventListener('click', openPlayPanel);
 }
 
-/* Coach grades: the same limits as the game review (src/engine/review.ts), in each engine's points. */
-const COACH_LIMITS = [['excellent', 0.75], ['good', 2], ['inaccuracy', 4.5], ['mistake', 9], ['blunder', Infinity]];
-const COACH_LIMITS_RUST = [['excellent', 0.75], ['good', 2.99], ['inaccuracy', 6.99], ['mistake', 14.99], ['blunder', Infinity]];
-const COACH_CREDIT = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 /** Grade the play just made against the engine's ranking of the board before it, and keep a running accuracy. */
-function coachGrade(ranking, mine) {
+async function coachGrade(ranking, mine, opening) {
   if (!ranking?.rows?.length) return '<p class="muted small">No grade: the engine couldn\'t rank this board.</p>';
   const rows = ranking.rows;
   const rank = rows.findIndex(x => x.labels.join(' / ') === optLabel(mine));
   if (rank < 0) return `<p class="muted small">No grade: ${ranking.engine === DRAGONITE ? DRAGONITE : `the ${BUILT_IN}`} didn't rank this play. Its pick: ${esc(rows[0].labels.join(' / '))}.</p>`;
-  const regret = Math.max(0, Math.round((rows[0].value - rows[rank].value) * 10) / 10);
-  const rust = ranking.engine === DRAGONITE;
-  const grade = rank === 0 || regret <= 0.05 ? 'best' : (rust ? COACH_LIMITS_RUST : COACH_LIMITS).find(([, lim]) => regret <= lim)[0];
-  (S.coachTally ||= []).push(COACH_CREDIT[grade]);
+  const { grade, cost, credit } = await api('/api/grade', { engine: ranking.engine === DRAGONITE ? 'rust' : 'ts', plays: rows.map(x => ({ labels: x.labels, score: x.value, mix: x.mix, human: x.human })), mine: rank, opening });
+  (S.coachTally ||= []).push(credit);
   const acc = Math.round(S.coachTally.reduce((a, b) => a + b, 0) / S.coachTally.length * 100);
-  const g = GRADES[grade];
-  return `<p class="coach"><span class="grade g-${grade}">${g.sym} ${g.label}</span>
-    ${rank === 0 ? 'The engine’s pick.' : `−${regret} ${esc(ranking.unit)} against the engine’s pick, <b>${esc(rows[0].labels.join(' / '))}</b> (#${rank + 1} of ${rows.length}).`}
+  return `<p class="coach">${gradeBadge(grade)}
+    ${rank === 0 ? 'The engine’s pick.' : `−${cost} ${esc(ranking.unit)} against the engine’s pick, <b>${esc(rows[0].labels.join(' / '))}</b> (#${rank + 1} of ${rows.length}).`}
     <span class="muted small">Accuracy so far: ${acc}% over ${S.coachTally.length} turn${S.coachTally.length > 1 ? 's' : ''} (${esc(ranking.engine)}).</span></p>`;
 }
 
@@ -2136,6 +2139,15 @@ async function humanPolicy() {
   } catch { return undefined; }
 }
 
+/** How likely a person is to make each play (0-100), by its labels, from the Engine project's model; empty where the build can't say. */
+async function humanChances(pos, slot) {
+  if (!(S.rustOps || []).includes('policy') || S.noPolicyOp) return {};
+  const r = await askRust({ op: 'policy', who: 'self', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, top: 300 }, slot).catch(e => { if (e.message === 'Cancelled') throw e; return null; });
+  const out = {};
+  if (r?.op === 'policy') for (const [c, p] of r.policy || []) { const l = pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)]; if (l) out[l.join(' / ')] = (out[l.join(' / ')] || 0) + 100 * p; }
+  return out;
+}
+
 /** Runs fn (which asks the Rust worker) behind a time-based progress bar; null (error shown) on failure. */
 async function withRustProgress(progress, button, ms, fn, searches = 1) {
   const bar = $('.bar', progress), label = $('.label', progress);
@@ -2299,7 +2311,7 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${winCell(a.win, bestWin)}${shareCell(a.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 3 an Inaccuracy, 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${guessNote(pos)}</p>
+        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${guessNote(pos)}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>
@@ -2329,14 +2341,15 @@ async function rankBoard(button) {
     let pos;
     const r = await withRustProgress($('#move-progress'), button, ms, async () => {
       pos = await api('/api/engine-position', { board: engineBoard() });
-      return askBest(pos, ms, 60);
+      return askBest(pos, ms, 300);
     });
     if (!r) return null;
+    const human = await humanChances(pos, 0), mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), 100 * p]));
     const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
     const rows = [];
     for (const [c, v] of [...(r.values || [])].sort((a, b) => b[1] - a[1])) {
       const labels = labelsOf(c);
-      if (!rows.some(x => x.labels.join(' / ') === labels.join(' / '))) rows.push({ labels, value: Math.round(v * 1000) / 10 });
+      if (!rows.some(x => x.labels.join(' / ') === labels.join(' / '))) rows.push({ labels, value: Math.round(v * 1000) / 10, mix: mix.get(canonicalChoice(c)) || 0, human: human[labels.join(' / ')] || 0 });
     }
     return { rows, unit: '% to win', engine: DRAGONITE };
   }
