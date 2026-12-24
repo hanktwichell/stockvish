@@ -71,6 +71,9 @@ its win rates correlate 0.4-0.5 with those on the real ladder, both of them nois
 | Team S, original spreads, 1,600 games | 85.3% ± 1.7 | |
 | **Team S, tuned** (`teams/ours.txt`) | 88.8% ± 1.5 | **+3.6 points ± 2.2** |
 
+In Showdown the same two versions of Team S, played by Tyranitar at 0.5 s a move, met Dragonite v1.7 (0.5 s) with 200 of the ladder opponents' teams, 700 games each on the same pairings:
+tuned 473-227 (67.6%), original 436-264 (62.3%), **+5.3 points ± 4.8**. The tuned spreads are on the ladder since Dec 24, 02:03 UTC.
+
 And the best of `teams/ours.txt` against tuned Team S, 800 games each with new seeds: Salamence, Kingambit and Arcanine-Hisui +2.7 ± 2.9, Team A (original spreads) -0.8 ± 2.9,
 A-Volcarona -0.9 ± 3.0, Floette with Kingambit -3.3 ± 3.1, Floette with Garchomp-Z -4.2 ± 3.2, Team B -8.6 ± 3.5. (± here are 95%.)
 
