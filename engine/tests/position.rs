@@ -331,3 +331,30 @@ fn unknown_guesses_are_not_known() {
         }
     }
 }
+
+/// A caller can have plays valued that the search leaves out (the App's reviews: what was really played).
+#[test]
+fn asked_plays_get_a_value() {
+    let mon = |sp: &str, item: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": item, "itemKnown": true, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("salamence", "salamencite", ["hypervoice", "tailwind", "dracometeor", "protect"], Some(0)),
+        mon("whimsicott", "focussash", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+        mon("garchomp", "lifeorb", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+    ]});
+    let mut state = serde_json::json!({"request": "move", "side": 0, "turn": 2, "field": {}, "sides": [side(), side()]});
+    let ask = |s: &serde_json::Value, top: usize| -> Vec<String> {
+        let r = vgc::advise::best(s, 150, 1, 1, top, 0.9);
+        r["values"].as_array().unwrap_or_else(|| panic!("{r}")).iter().map(|v| v[0].as_str().unwrap().to_string()).collect()
+    };
+    // not Mega Evolving is left out of the search, unless asked for
+    let odd = "move 1, move 2 1".to_string();
+    let all = ask(&state, 1000);
+    assert!(all.contains(&"move 1 mega, move 2 1".to_string()) && !all.contains(&odd), "{all:?}");
+    state["plays"] = serde_json::json!([odd, "move 9, nonsense", 3]);
+    let few = ask(&state, 2);
+    assert!(few.contains(&odd) && few.len() <= 3, "{few:?}");
+    assert_eq!(ask(&state, 1000).len(), all.len() + 1);
+}

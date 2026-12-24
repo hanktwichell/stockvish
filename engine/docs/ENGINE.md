@@ -168,12 +168,13 @@ For the App (built Dec 20, `web/test_best.js` checks it on live positions):
 
 | Message in | Answer |
 |---|---|
-| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
+| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?, plays?: [choice...]}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
 
 - `choice` is Showdown's choice string (`"move 1 2, move 3 -1 mega"`, `"switch 4, pass"`, `"team 1234"`): the
   likeliest choice of the search's mix (`pick=max`, which beat drawing from the mix 50-30 in Showdown). `policy` is
   that mix. `values` holds the `top` choices with the highest win chance against the opponent's predicted play,
-  best first. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
+  best first; `plays` are legal choices to value even where the search would leave them out (not Mega Evolving, a
+  second Protect in a row), and are in `values` whatever `top` is. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
   same way, with `playouts` in place of `sims`, `dets` and `values`. A request with a single legal choice answers
   at once (`forced: true`).
 - The position is built from the log and the request as the ladder player builds it (`harness/state.js`, bundled).
