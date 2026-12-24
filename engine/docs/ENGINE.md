@@ -1560,3 +1560,40 @@ See the log at the end of this file.
   - **The gain from memory is flattered.** v1.7 led the same pair again after 69% of its losses and 73% of its wins; people do after 24% and 49%. It is much easier to
     remember than a person is. The game 1 figure doesn't have this problem; the memory's worth against people is being tested on previews of public sets.
   - v1.8 led the same pair again after 92% of its wins and 43% of its losses, so a person who expects a repeat can prepare for it. To be looked at.
+- Dec 24, **is repeating the leads after a win a weakness against people? No sign of it** (9,017 public sets). Game 1's winner takes game 2 60.2% ±1.4 of the
+  time when they lead the same pair again and 59.0% ±1.4 when they change; when they repeat and the loser changes, 59.4% ±1.6. Nor do people pick their next leads
+  against what they faced (25,318 previews, held out): type matchups against the other side's last leads improve the guess by 0.0018 ±0.0014 after a loss, no more
+  than matchups against their whole six do (0.0017 ±0.0012). So v1.8's 92% repeats after a win stay. A prepared opponent could still use them.
+  - The memory's formula is about as good as one fitted freely to the same history: 2.256 with `mw=0.9/4/0.35` or so, 2.261 for a conditional logit with eight
+    terms. The preview network under the same logit reaches 2.231, so what is left to gain is in the first guess, not in the memory.
+- Dec 24, **what the memory is worth against people: about 1.7 points of win chance a preview in games 2 and 3** (`mw=0.9/4/0.35` +1.72 ±1.69, `mw=0.9/4` +1.54
+  ±1.80, against no memory). 800 previews from games 2 and 3 of public open-sheet sets: the engine picks its four in the player's place, then the game is played on
+  32 times against the four the opponent really brought (fast players for both). After a game the opponent won, +3.47 ±2.51; after one they lost, -0.17 ±2.21, as
+  the numbers on repeated leads suggest. In v1.8's match against v1.7 games 2 and 3 looked much better than that because v1.7 repeats itself.
+  - The same with the preview network (`VGC_PREVIEW_NET=1`) for the first guess: +0.46 ±1.57 with the set's memory, +0.71 ±1.62 without. It predicts people
+    slightly better, but 800 previews can't show that it picks better, so it isn't adopted. With it the memory is worth +1.47 ±1.72.
+- Dec 24, **v1.7 against Tyranitar v1.5** (Versus, 2,250 games, ladder conditions): 1,172-1,078, 52.1% ±2.3, no fallbacks. Weakest teams The Martyrs 31%, Perish
+  Gengar 36% and Team B 36%; Tyranitar did 12 points better with Perish Gengar and 8 with The Martyrs (each about ±11).
+- Dec 24, **which opening pairs we overrate depends on the opponent, so there is no general correction to make**. In three matches of 2,250 games (v1.6 once, v1.7 twice)
+  against Tyranitar the turn-1 estimate is 12 points too high on average, 22 with Perish Gengar and 23 with The Martyrs, and beyond a team's own gap the gap of a
+  lead pair repeats between odd and even games: a true spread of 6.5 points (one standard deviation). It doesn't carry over: over the 69 pairs with
+  enough games in both, the gaps on the ladder and against Tyranitar have a correlation of 0.03. Over 9,284 ladder games (v1.2 to v1.7), once opponent, their six and what a pair
+  does in one pairing are taken out (8 points, which `own` learns already), a pair's gap against everyone has a spread of about 3 points, barely shown (+2.8 log units).
+  - With Perish Gengar Tyranitar leaves Politoed or Archaludon out in almost none of its 450 games; Dragonite brings Politoed in 174 of 450 and leads Gengar with Incineroar or
+    Swampert in 100 (28% and 21% won; Archaludon with Incineroar 59% of 49). To test: that team's preview with longer play-outs, as a perish trap pays off after three turns.
+- Dec 24, **Dragonite's own spreads for all 18 teams: 13 of them clearly gain, by 1.3 to 5.5 points; five are level** (`spreadtune`; 12,000 new games a version against 350
+  other people's teams and the regulars, fast players). S +3.5, B +0.9 (level), Floette Goodstuff +3.2, Froslass Veil +2.6, Gardevoir Trick Room +3.3,
+  Raichu-Y Salamence +4.2, Raichu-Y Staraptor +4.3, Salamence Kingambit +1.9, Tyranitar Sand +0.7 (level), Floette Kingambit +1.3, Froslass Staraptor +1.9,
+  Floette Garchomp-Z +1.5, The Martyrs +5.5, Perish Gengar +2.6, Raichu-Y Salamence Basculegion +1.9, Team A Fake Out +0.7 (level); Team A -0.5 and A-Volcarona -0.7 (both level,
+  keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
+- Dec 24, **the same spreads with the real search: +3.5 ±1.2 points over 16 teams; ten teams are recommended** (`data/teams_dragonite_spreads.txt`, all legal in Showdown's validator).
+  Original against tuned, same opponents and dice, 600 games a version and team, v1.7's search at 50 ms a move; the opponents are the fast players of the first check, so this says
+  nothing yet about strong opponents or people on the ladder. A single team's result is only good to ±4 to ±5 points, so both checks are read together (the rematch regressed on
+  the fast check, correlation 0.72, with room for a team of its own). Rematch, then the combined estimate:
+  - Use: Raichu-Y Salamence +10.0, +7.1 ±3.0; The Martyrs +4.5, +7.8 ±3.6; Raichu-Y Staraptor +8.3, +6.9 ±2.8; S +4.5, +5.0 ±2.5; Floette Goodstuff +5.8, +4.9 ±2.5;
+    Gardevoir Trick Room +4.2, +4.7 ±2.5; Froslass Veil +5.8, +4.1 ±2.5; Perish Gengar +2.7, +3.5 ±2.3; Salamence Kingambit +5.8, +3.2 ±2.6; Froslass Staraptor +2.8, +2.6 ±2.3.
+  - Keep the original, not proven: Raichu-Y Salamence Basculegion +0.3, +2.1 ±2.5; Floette Kingambit +3.3, +1.8 ±2.6; Floette Garchomp-Z -2.7, +0.9 ±2.9; B +0.8, +0.7 ±2.6;
+    Team A Fake Out +1.0, +0.5 ±2.7; Tyranitar Sand -2.0, 0.0 ±2.9. Team A and A-Volcarona weren't in the rematch (no gain in the first check).
+  - What changes most in the ten: Mega Raichu-Y gives up nearly all its Sp. Atk points for bulk (four teams), Mega Floette most of them, Incineroar its speed; Sneasler and
+    Milotic run just a few speed points; Regieleki in The Martyrs turns special. Three teams passed the fast check but not both together (Garchomp-Z, Floette Kingambit,
+    Raichu-Y Salamence Basculegion): keep both steps.

@@ -46,6 +46,12 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+
+- `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
+  points more by team (combined estimate, each ±2.3 to ±3.6). The other eight teams keep their original spreads. No games yet against strong opponents or people.
+  Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
+
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
 
 - Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far
@@ -60,7 +66,7 @@ regularly (`docs/agent2/STATUS.md`).
   a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
 - **Beat Tyranitar v1.4 1,209-1,041 (53.7% ±2.0)** over Versus's 2,250 games under ladder conditions; v1.6 lost to it 1,050-1,200 (46.7% ±2.2), so v1.7 is
   7.1 ±2.8 points better by the same pairings. No fallbacks or errors. Versus's Elo: v1.7 1819 ±23, v1.6 1772 ±20, v1.5 1721 ±13.
-- Still running at Versus (Dec 24): against Tyranitar v1.5, and against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Against Tyranitar v1.5 1,172-1,078 (52.1% ±2.3), level play just inside the range. Still running at Versus (Dec 24): against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
 
 ## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
 
