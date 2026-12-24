@@ -19,10 +19,14 @@ try { for (const t of JSON.parse(fs.readFileSync(path.join(HERE, '..', 'teams', 
 let met = {};
 try { met = JSON.parse(fs.readFileSync(path.join(HERE, 'opponents.json'), 'utf8')).games; } catch {}
 
+// the same team is met again and again: its archetype is looked up once
+const known = new Map();
+const archetype = team => { const k = team.join('|'); if (!known.has(k)) known.set(k, matchArchetype(arch, team)); return known.get(k); };
+
 const dir = path.join(HERE, 'games');
 const games = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.json')).map(f => {
   const g = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-  const a = g.them.preview.length ? matchArchetype(arch, g.them.preview) : null;
+  const a = g.them.preview.length ? archetype(g.them.preview) : null;
   const order = s => [...s.leads, ...s.brought.filter(x => !s.leads.includes(x))];
   return {
     room: g.room, date: g.date, result: g.result, turns: g.turns, version: g.version ?? null, arm: g.arm ?? null,
