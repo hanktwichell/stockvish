@@ -16,9 +16,10 @@ Games a pairing: 10 in 225 pairings.
 >
 > - Dragonite v1.7 is stronger on these teams: about 26 rating points. Drawing the 15 teams afresh, as if from a larger pool, gives
 >   anything from 50.0% to 57.4%, so it is likely but not certain for other teams.
-> - **Both remember earlier games**, and each met every team 70 to 80 times, far more often than on the ladder. Neither gained on the other from it:
->   Dragonite won 54.2% of rounds 1 to 5 and 53.2% of rounds 6 to 10 (-1.0 points ± 3.9).
-> - `../tyranitar5/` has Dragonite v1.6 in the same games, to compare the two versions.
+> - **Both remember earlier games**, and each met every team 70 to 80 times, far more often than on the ladder. There is no sign that either gained on the
+>   other from it: Dragonite won 54.2% of rounds 1 to 5 and 53.2% of rounds 6 to 10 (-1.0 points ± 3.9).
+> - **Dragonite v1.6 did worse in the same games** (`../tyranitar5/`): 46.7%, so v1.7 is +7.1 points ± 2.8 pairing by pairing
+>   (+2.1 to +11.9 with the teams drawn afresh), about 49 rating points against this opponent.
 > - A team's share is good to about ±8 points, a single pairing's ten games to about ±30.
 > - Every replay's HP matches the simulator (105,024 checks), and neither engine ever needed its fallback.
 > - Watch any game at https://hanktwichell.github.io/stockvish/versus/tyranitar4/. `games.logs.jsonl.gz` has Showdown's own log of each.

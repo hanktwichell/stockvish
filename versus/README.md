@@ -5,7 +5,7 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 - Dragonite v1.7 against Salamence (`c25e1e54`, no version number yet), under ladder conditions, running on a fourth machine (branch `claude/versus-salamence1`), its first match on our 15 teams (`results/salamence1/`, `salamence1/`)
 - Dragonite v1.7 against Tyranitar v1.5, running on a third machine (branch `claude/versus-tyranitar6`): the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions (`results/tyranitar4/`, `tyranitar4/`)
-- Dragonite v1.6 against Tyranitar v1.4, running on a second machine (branch `claude/versus-tyranitar5`): the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`, `tyranitar5/`)
+- [Dragonite v1.6 against Tyranitar v1.4](#dragonite-v16-against-tyranitar-v14), the same games as v1.7 against v1.4 (`results/tyranitar5/`, `tyranitar5/`)
 - [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
 - [Dragonite v1.5 against v1.4](#dragonite-v15-against-v14), under ladder conditions (`ladder/`, `results/v15/`, `v15/`)
@@ -35,6 +35,12 @@ Dragonite `6a9105eb` against Tyranitar `2f1f2624`, played like v1.6 against v1.3
 - **Both remember**: the other side's sets, picks and leads, and how their own plans did. Each starts with nothing, so round 1 is close to a
   match without memory and later rounds show what remembering adds.
 - Each side meets every team 70 to 80 times, far more often than on the ladder, so the total counts memory for more than it is worth there.
+
+## Dragonite v1.6 against Tyranitar v1.4
+
+**Tyranitar won 1,200-1,050 (Dragonite 46.7% ± 2.2)**; see `results/tyranitar5/RESULTS.md`.
+
+The games of v1.7 against v1.4 above, with Dragonite `14e7b1fa`: same teams, order, sides and opponent. **v1.7 won 7.1 points more (± 2.8)**.
 
 ## Dragonite v1.6 against Tyranitar v1.3
 
