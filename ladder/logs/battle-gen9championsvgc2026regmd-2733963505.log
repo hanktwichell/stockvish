@@ -1,0 +1,137 @@
+|t:|1798144573
+|gametype|doubles
+|player|p1|Stockvishy|266|1692
+|player|p2|Opponent|102|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798144582
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798144585
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|38/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798144588
+|move|p1a: Regieleki|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|74/100
+|
+|t:|1798144591
+|switch|p1a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p2a: Froslass|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Froslass|100/147
+|-damage|p1b: Heatran|183/198
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Kingambit|16/100
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798144591
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798144594
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|11/198
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2a: Sneasler|Swords Dance|p2a: Sneasler
+|-boost|p2a: Sneasler|atk|2
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Sneasler|61/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798144594
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798144597
+|move|p2b: Rillaboom|Grassy Glide|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|1/198
+|move|p2a: Sneasler|Dire Claw|p1b: Heatran
+|-immune|p1b: Heatran
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|22/100
+|-damage|p2b: Rillaboom|59/100
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Rillaboom|16/100
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|109/147|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|22/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|13/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798144600
+|move|p2b: Rillaboom|Grassy Glide|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|2/198
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Stockvishy

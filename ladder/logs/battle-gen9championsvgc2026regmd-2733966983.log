@@ -1,0 +1,116 @@
+|t:|1798145136
+|gametype|doubles
+|player|p1|Stockvishy|266|1655
+|player|p2|Opponent|102|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798145145
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798145148
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|166/207
+|move|p1a: Kingambit|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Kingambit|146/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798145148
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798145152
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|104/189
+|-status|p1b: Staraptor|par
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kingambit|126/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798145152
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798145155
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|79/189 par
+|cant|p1b: Staraptor|flinch
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|37/100
+|-damage|p1a: Kingambit|106/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|43/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|118/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798145158
+|move|p1a: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Kingambit|98/207|[from] item: Life Orb
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

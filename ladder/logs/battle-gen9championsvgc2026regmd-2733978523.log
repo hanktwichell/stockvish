@@ -1,0 +1,245 @@
+|t:|1798147038
+|gametype|doubles
+|player|p1|Opponent|1|1561
+|player|p2|StockvishSalamence|1|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798147046
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|1
+|
+|t:|1798147049
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|19/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishSalamence|move: Toxic Spikes
+|move|p2b: Arcanine|Flare Blitz|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Glimmora|Power Gem|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798147051
+|move|p1b: Metagross|Bullet Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Glimmora|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|92/162
+|
+|upkeep
+|
+|t:|1798147051
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-status|p2b: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798147053
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-heal|p1a: Glimmora|25/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|182/207 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798147056
+|move|p2a: Staraptor|Close Combat|p1b: Metagross
+|-damage|p1b: Metagross|52/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|move|p1a: Glimmora|Power Gem|p2a: Staraptor
+|-damage|p2a: Staraptor|41/162
+|
+|-heal|p2b: Rillaboom|194/207 psn|[from] Grassy Terrain
+|-heal|p1a: Glimmora|31/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|169/207 psn|[from] psn
+|upkeep
+|
+|t:|1798147057
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|5
+|
+|t:|1798147059
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-status|p2b: Milotic|psn
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Glimmora|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1a: Glimmora|38/100|[from] Grassy Terrain
+|-damage|p2b: Milotic|177/202 psn|[from] psn
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798147059
+|switch|p2a: Rillaboom|Rillaboom, L50, M|169/207 psn
+|turn|6
+|
+|t:|1798147061
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Grassy Glide|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishSalamence|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott|[miss]
+|-miss|p2b: Milotic|p1b: Whimsicott
+|
+|-heal|p2a: Rillaboom|181/207 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|189/202 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|201/202 psn|[from] item: Leftovers
+|-damage|p2a: Rillaboom|156/207 psn|[from] psn
+|-damage|p2b: Milotic|176/202 psn|[from] psn
+|upkeep
+|
+|t:|1798147061
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|7
+|
+|t:|1798147063
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|139/202 psn
+|move|p1a: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|98/202 psn
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Hypnosis|p1a: Charizard
+|-status|p1a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|110/202 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|122/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|97/202 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798147066
+|move|p1b: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|58/202 psn
+|cant|p1a: Charizard|slp
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott
+|-status|p1b: Whimsicott|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|70/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|45/202 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798147068
+|cant|p1b: Whimsicott|slp
+|cant|p1a: Charizard|slp
+|move|p2b: Milotic|Muddy Water|p1b: Whimsicott|[spread] p1a
+|-miss|p2b: Milotic|p1b: Whimsicott
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|76/100 slp
+|-unboost|p1a: Charizard|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|57/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|32/202 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798147070
+|-curestatus|p1b: Whimsicott|slp|[msg]
+|move|p1b: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|-curestatus|p1a: Charizard|slp|[msg]
+|move|p1a: Charizard|Weather Ball|p2b: Milotic|[miss]
+|-miss|p1a: Charizard|p2b: Milotic
+|move|p2b: Milotic|Muddy Water|p1b: Whimsicott|[spread] p1a
+|-miss|p2b: Milotic|p1b: Whimsicott
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|53/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|44/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|19/202 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798147070
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Charizard|Weather Ball|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Milotic|Muddy Water|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|30/100
+|
+|-weather|none
+|-heal|p2b: Milotic|31/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|6/202 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798147071
+|move|p1b: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent
