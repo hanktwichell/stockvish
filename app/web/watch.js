@@ -469,10 +469,11 @@ const Watch = (() => {
   async function judge(e) {
     const mine = ++judging, on = () => mine === judging && current === e;
     await think(e, DEPTHS.length, on);
-    // With time on its hands (a long turn, a paused video, the end of a game), it goes back to the turns it had to rush.
-    for (let x; S.rustAvailable && on() && (x = entries.find(x => x.game === e.game && x.boards && x.depth < 2 && !x.failed));) {
+    // With time on its hands (a long turn, a paused video, the end of a game), it goes back to the turns it had to rush,
+    // and to those where somebody made a play it hadn't looked at.
+    for (let x; S.rustAvailable && on() && (x = entries.find(x => x.game === e.game && x.boards && (x.depth < 2 || x.wanted) && !x.failed));) {
       await think(x, 2, on);
-      if (on() && x.depth < 2) x.failed = true;
+      if (on() && (x.depth < 2 || x.wanted)) x.failed = true;
     }
   }
   async function think(e, depth, on) {
@@ -481,26 +482,37 @@ const Watch = (() => {
       if (left[0] !== left[1]) { e.score = left[0] ? 100 : 0; e.depth = DEPTHS.length; }
       draw(); return;
     }
+    let owed = false; // a question about a play that got no answer: to be asked again
     try {
       if (!S.rustAvailable) { await judgeBuiltIn(e, on); return; }
       const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
-      while (e.depth < depth && on()) {
-        const ms = DEPTHS[e.depth];
-        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300 }, SLOTS[i])));
+      e.legal = pos.map(p => p.labels);
+      while ((e.depth < depth || e.wanted) && on()) {
+        // `again`: only to value the plays that were made, so the verdict on the position stays.
+        const again = !!e.wanted && e.depth >= depth, ms = DEPTHS[again ? depth - 1 : e.depth], next = after(e), wanted = pos.map((p, i) => (next?.story ? unlooked(e, i, didOf(next, i)) : []));
+        e.asked = JSON.stringify(next?.story?.did);
+        e.wanted = false;
+        owed = wanted.some(w => w.length);
+        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
         if (!on()) return;
         const bad = r.find(x => x.error);
         if (bad) throw new Error(bad.error);
-        e.score = 50 * (r[0].value + 1 - r[1].value);
-        e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
-        e.depth++;
+        if (!again) {
+          e.score = 50 * (r[0].value + 1 - r[1].value);
+          e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
+          e.depth++;
+        }
         draw();
         e.human ||= await Promise.all(pos.map((p, i) => humanChances(p, SLOTS[i])));
         if (!on()) return;
         e.ranked = r.map((x, i) => rankedPlays(pos[i], x, e.human[i]));
+        e.markedFor = null;
+        owed = false;
         await markTurn(e);
         if (!e.ranked) return; // to be judged again, with other sets
       }
     } catch (err) { if (on() && err.message !== 'Cancelled') note(`The engine couldn’t judge this turn: ${err.message}`); }
+    finally { if (owed) { e.wanted = true; e.asked = ''; } }
   }
   function rankedPlays(pos, r, human) {
     const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), 100 * p])), out = new Map();
@@ -509,6 +521,19 @@ const Watch = (() => {
       if (labels && !out.has(key)) out.set(key, { labels, score: Math.round(v * 1000) / 10, mix: mix.get(canonicalChoice(c)) || 0, human: human[key] || 0 });
     }
     return [...out.values()];
+  }
+  const didOf = (next, side) => next.story.did.filter(d => d.side === side);
+  /**
+   * What `side` can have played in the turn of `e` that the engine has no value for, as choices for it. Its search leaves
+   * out what it thinks can't be right, like not Mega Evolving. None if those are too unlikely to matter to the mark.
+   */
+  function unlooked(e, side, did) {
+    const seen = did.filter(d => d.kind === 'move' || d.kind === 'switch');
+    if (!seen.length || !e.legal || !(S.rustOps || []).includes('plays')) return [];
+    const fits = l => seen.every(d => l.some(x => labelMatchesAction(x, { ...d, switchTo: d.to, targetSpecies: d.target?.species })));
+    const by = new Map(Object.entries(e.legal[side]).filter(([, l]) => fits(l)).map(([c, l]) => [l.join(' / '), c]));
+    const weight = key => (e.human?.[side][key] || 0) + 0.05, has = new Set((e.ranked?.[side] || []).map(p => p.labels.join(' / '))), all = [...by.keys()], missing = all.filter(k => !has.has(k)), sum = l => l.reduce((a, k) => a + weight(k), 0);
+    return sum(missing) > 0.2 * sum(all) ? missing.sort((a, b) => weight(b) - weight(a)).slice(0, 12).flatMap(k => Object.keys(e.legal[side]).filter(c => e.legal[side][c].join(' / ') === k)) : [];
   }
   /** The turn after `e`, if it was watched. */
   const after = e => { const x = entries[entries.indexOf(e) + 1]; return x && x.game === e.game && !x.gap ? x : null; };
@@ -531,11 +556,14 @@ const Watch = (() => {
   async function markTurn(e) {
     const next = after(e);
     if (!e.ranked || !next?.story) return;
-    const did = [0, 1].map(side => next.story.did.filter(d => d.side === side)), mine = run, key = JSON.stringify([e.depth, did]);
+    const did = [0, 1].map(side => didOf(next, side)), mine = run, key = JSON.stringify([e.depth, did]);
     if (e.markedFor === key) return;
     e.markedFor = key;
     if (await relearn(e, next, did)) return;
-    const marks = await Promise.all(did.map((d, i) => api('/api/grade', { engine: 'rust', plays: e.ranked[i], did: d, opening: e.turn === 1 && e.state.fromStart }).then(r => r.mark, () => null)));
+    // A play the engine has no value for yet: the mark waits until it's been asked (judge()).
+    const waits = did.map((d, i) => e.asked !== JSON.stringify(next.story.did) && unlooked(e, i, d).length > 0);
+    e.wanted = waits.some(Boolean);
+    const marks = await Promise.all(did.map((d, i) => (waits[i] ? null : api('/api/grade', { engine: 'rust', plays: e.ranked[i], did: d, opening: e.turn === 1 && e.state.fromStart }).then(r => r.mark, () => null))));
     if (mine !== run || e.markedFor !== key) return;
     e.marks = marks;
     draw();
@@ -635,11 +663,11 @@ const Watch = (() => {
   let told = '';
   function recap() {
     const list = entries.filter(e => e.game === (current?.game ?? game)), points = turningPoints(list), over = list.at(-1) && !list.at(-1).boards;
-    const what = JSON.stringify([list.map(e => [e.turn, e.t, e.gap, e.score && Math.round(e.score), e.markedFor && e.marks, e.story?.clauses]), !!src?.seek]);
+    const what = JSON.stringify([list.map(e => [e.turn, e.t, e.gap, e.score && Math.round(e.score), e.markedFor && e.marks, !!e.wanted && !e.failed, e.story?.clauses]), !!src?.seek]);
     if (what === told) return;
     told = what;
     const box = $('#watch-recap'), at = e => (src?.seek ? ` <span class="muted small">${clock(e.t)}</span>` : ''), after = e => (e.gap ? ' and on' : '');
-    const cell = (e, side) => { const m = e.marks?.[side]; return m && m.grade !== 'unmarked' ? `${gradeBadge(m.grade)}<br>${m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}` : m ? m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('') : '<span class="muted">—</span>'; };
+    const cell = (e, side) => { const m = e.marks?.[side]; return m && m.grade !== 'unmarked' ? `${gradeBadge(m.grade)}<br>${m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}` : m ? m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('') : `<span class="muted">${e.wanted && !e.failed ? 'Thinking…' : '—'}</span>`; };
     const counts = [0, 1].map(side => list.reduce((c, e) => { const g = e.marks?.[side]?.grade; if (g) c[g] = (c[g] || 0) + 1; return c; }, {}));
     const turns = list.slice(0, -1);
     box.innerHTML = `${points.length ? `<h3>Turning points${over ? '' : ' so far'}</h3>

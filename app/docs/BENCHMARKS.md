@@ -637,7 +637,7 @@ A play stays unknown mostly because the Pokémon fainted before it moved.
 
 ## Marks: do they mean anything?
 
-The marks (Brilliant to Blunder) go by how much win chance a play gives up. To see whether that's real, 778 decisions from 60 top-rated open-sheet games were judged by Dragonite for 1 second each. 421 could be marked; in 191 not all of the play was seen, and 166 weren't among the plays the search looked at.
+The marks (Brilliant to Blunder) go by how much win chance a play gives up. To see whether that's real, 778 decisions from 60 top-rated open-sheet games were judged by Dragonite for 1 second each. 421 could be marked; in 191 not all of the play was seen, and 166 had no value (see below).
 
 | Points given up | The player went on to win |
 |---|---|
@@ -648,7 +648,7 @@ The marks (Brilliant to Blunder) go by how much win chance a play gives up. To s
 | 15 to 25 | 32% |
 | more than 25 | 39% |
 
-A straight-line fit that also knows how good the position was says a play that costs 10 points goes with winning about 8.5 points less often. So the cost is about its real size, a little smaller. Plays of one game share its result, so the bands are less sure than their counts suggest.
+A straight-line fit that also knows how good the position was says a play that costs 10 points goes with winning about 8.5 points less often. Plays of one game share its result, so this is less sure than the counts suggest, and the larger sample below says less: about 3 points.
 
 | Mark | Share | Went on to win |
 |---|---|---|
@@ -671,3 +671,28 @@ From a video a target is often unknown, so the same 421 plays were marked again 
 | all | 99% | 100% |
 | 64%, as a video tells them | 86% | 99.5% |
 | none | 61% | 98.8% |
+
+### The plays the search leaves out
+
+Of the 587 plays fully seen in those 60 games, 166 had no value. Asking Dragonite about the play by name, and two repairs in the app, left 1:
+
+| Why it had no value | Plays |
+|---|---|
+| Only one Pokémon left: the engine writes "move 4", the app looked for "move 4, pass" | 58 |
+| The target switched out in that turn, so no play fitted the one that was hit; or the search left the play out | 77 |
+| Nobody Mega Evolved though somebody could, which the search leaves out | 30 |
+| An effect the app can't rebuild | 1 |
+
+**Are the new costs as real as the old ones?** In the 60 games players won 67% after the new plays that cost 7 points or more, where the engine expected 47%, which looked bad. So it was tried on 1,306 plays from 575 other public open-sheet games of all ratings (0.4 s each). How much less often a player won for each 10 points a play gave up, at the same position value (95% range):
+
+| Plays | Number | Won less often by |
+|---|---|---|
+| No Mega Evolution though possible | 352 | 3.4 points (-1.2 to 7.4) |
+| A second Protect in a row | 137 | 2.5 points (-3.3 to 7.0) |
+| Other plays | 817 | 2.5 points (-0.7 to 5.8) |
+| All | 1,306 | 2.8 points (-0.1 to 5.0) |
+
+- The left-out plays' costs mean as much as any other's, so they're marked by the same limits. The 60 games were chance: many of those plays were the same opening in the same matchup.
+- Costs do go with losing, but by less than their size, and here only just beyond luck. A short search adds noise to them, which makes the link look weaker than it is. The Engine project found about 56% of the size over 983 games.
+- With them, the marks over all 586 plays: Brilliant 1.7%, Great 7.0%, Best 35.3%, Good 13.3%, Book 3.6%, none 10.4%, Miss 4.6%, Mistake 11.9%, Blunder 12.1%.
+- Usually not Mega Evolving costs next to nothing: half of these plays were within 0.2 points of the same play with it.

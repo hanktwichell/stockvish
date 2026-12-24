@@ -61,6 +61,10 @@ export function actionWords(engineLabel: string): string {
   }).join(' | ');
 }
 
+/** The choices whose labels fit, in the engine's own writing: for its `best` op's `plays`, which ranks them in any case. */
+export const choicesLike = (pos: Pick<EnginePosition, 'labels'>, fits: (labels: string[]) => boolean) =>
+  Object.keys(pos.labels).filter(c => fits(pos.labels[c]));
+
 /** Showdown choice strings in one spelling: "move 1 mega, move 1 2" and "move 1 2 mega" differ only in order. */
 export function canonicalChoice(choice: string, withTargets = true): string {
   return choice.split(',').map(part => {
@@ -237,6 +241,9 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
       const text = j.actions.map(a => describeAction(battle, side, a)).filter(Boolean);
       out[canonicalChoice(j.choice)] = text;
       out[canonicalChoice(j.choice, false)] ??= text;
+      // With one Pokémon left the engine writes only its choice, and we "move 4, pass".
+      const lone = j.choice.split(',').map(p => p.trim()).filter(p => p !== 'pass').join(', ');
+      if (lone) { out[canonicalChoice(lone)] ??= text; out[canonicalChoice(lone, false)] ??= text; }
     }
     return out;
   };

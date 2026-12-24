@@ -59,7 +59,7 @@ function play(games: number, lang: number, slips: number, missed: number, closed
     const sheets = order.map(s => (closed ? teams[s].map(x => x.species).join('\n') : exportTeam(teams[s]))) as [string, string];
     let last: WatchAnswer | null = null, at = 0, turn = 0, said: Said[] = [];
     /** What each Pokémon was told to do this turn: "0 Sneasler": move and who it's aimed at, or a switch. */
-    let orders: Record<string, { move?: string; target?: string; to?: string }> = {};
+    let orders: Record<string, { move?: string; target?: string; to?: string; mega?: boolean }> = {};
     for (let k = 0; k < 40 && !battle.ended; k++) {
       const log = battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')); // the owner's exact HP comes twice
       said.push(...smudge(linesOf(log, dex, LANGS[lang], flipped).filter(() => rng() >= missed), rng, slips));
@@ -81,6 +81,7 @@ function play(games: number, lang: number, slips: number, missed: number, closed
           if (!o || d.kind === 'cant') continue;
           tally('plays known', d.kind !== 'unknown');
           if (d.kind === 'unknown') continue;
+          if (d.kind === 'move') tally('Mega turns right', !!d.mega === !!o.mega);
           tally('plays right', d.kind === 'switch' ? d.to === o.to : d.move === o.move);
           if (o.target && d.move === o.move) { tally('targets known', !!d.target); if (d.target) tally('targets right', d.target.species === o.target); }
         }
@@ -113,7 +114,7 @@ function play(games: number, lang: number, slips: number, missed: number, closed
           if (!p || p.fainted) return;
           const key = `${(s === 1) !== flipped ? 1 : 0} ${seen(p)}`;
           if (what === 'switch') orders[key] = { to: seen(side.pokemon[Number(n) - 1]) };
-          else if (what === 'move') { const on = aim > 0 ? battle.sides[1 - s].active[aim - 1] : null; orders[key] = { move: side.activeRequest.active[i].moves[Number(n) - 1]?.id || toID(n), ...(on && !on.fainted ? { target: seen(on) } : {}) }; }
+          else if (what === 'move') { const on = aim > 0 ? battle.sides[1 - s].active[aim - 1] : null; orders[key] = { move: side.activeRequest.active[i].moves[Number(n) - 1]?.id || toID(n), mega: more.includes('mega'), ...(on && !on.fainted ? { target: seen(on) } : {}) }; }
         }));
       }
       battle.makeChoices(...choices);

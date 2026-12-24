@@ -14,6 +14,7 @@ const MATCH = [
   [3, { slots: [['Charizard', 100], ['Incineroar', 100], ['Whimsicott', 100], ['Farigiraf', 100]], left: {}, right: {} }],
   [1, { say: ['The opposing Whimsicott used Tailwind!'] }],
   [1, { say: ['Charizard used Heat Wave!'] }],
+  [1, { say: ['Incineroar used Flare Blitz!'] }],
   [1, { say: ['The opposing Whimsicott fainted!'], banner: ['Farigiraf’s', 'Armor Tail'] }],
   [1, { say: ['The opposing Farigiraf used Nasty Plot!'] }],
   [1, { say: ['The opposing Farigiraf’s Sp. Atk rose sharply!'] }],
@@ -156,10 +157,15 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     const turning = await page.innerText('.turning'), plays = marks ? await page.innerText('.watch-plays') : '';
     if (process.env.UI_DEBUG) console.log(turning, '\n', plays);
     assert.match(turning, /Turn [12] .*\n?.*The (left|right) side .*: \d+% → \d+%/);
-    assert.match(turning, /Charizard fainted to Gholdengo’s Make It Rain|Whimsicott fainted to Charizard’s Heat Wave/);
+    assert.match(turning, /Charizard fainted to Gholdengo’s Make It Rain|Whimsicott fainted to Incineroar’s Flare Blitz/);
     assert.doesNotMatch(turning, /wins|100%$/m, 'nobody has won yet');
-    if (marks) assert.match(plays, /Whimsicott: Tailwind/);
-    else assert.equal(await page.locator('.watch-recap .grade').count(), 0);
+    if (marks) { assert.match(plays, /Whimsicott: Tailwind/); assert.doesNotMatch(plays, /Mega Evolve/, 'nobody Mega Evolved'); }
+    // Charizard didn't Mega Evolve, which the engine's search leaves out: it goes back to that play once it has time.
+    if (marks && await page.evaluate("S.rustOps.includes('plays')")) {
+      await page.waitForFunction(() => /Charizard: Heat Wave/.test(document.querySelector('.watch-plays tr:nth-child(2) td:nth-child(2)')?.textContent || ''), null, { timeout: 90000 });
+      if (process.env.UI_DEBUG) console.log(await page.innerText('.watch-plays'));
+    }
+    if (!marks) assert.equal(await page.locator('.watch-recap .grade').count(), 0);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP });
 
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.
