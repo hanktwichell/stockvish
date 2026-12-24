@@ -1,0 +1,102 @@
+|t:|1798075243
+|gametype|doubles
+|player|p1|Opponent|1|1729
+|player|p2|Stockvishy|266|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798075252
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798075254
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|44/100
+|-status|p1b: Indeedee|par
+|-enditem|p1b: Indeedee|Lum Berry|[eat]
+|-curestatus|p1b: Indeedee|par|[msg]
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|111/207
+|-damage|p2b: Raichu|56/167
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|91/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798075254
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798075257
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798075259
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798075261
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798075263
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798075266
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/195
+|move|p1a: Gardevoir|Expanding Force|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

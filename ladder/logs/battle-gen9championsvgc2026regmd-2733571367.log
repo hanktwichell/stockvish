@@ -1,0 +1,132 @@
+|t:|1798069068
+|gametype|doubles
+|player|p1|Stockvishy|266|1721
+|player|p2|Opponent|170|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798069078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798069082
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Primarina|77/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Gholdengo|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|41/100
+|move|p2a: Primarina|Hyper Voice|p1a: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|140/172
+|-damage|p1b: Gholdengo|120/183
+|
+|upkeep
+|
+|t:|1798069088
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798069093
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Primarina|Hydro Cannon|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|-mustrecharge|p2a: Primarina
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798069095
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798069097
+|move|p1a: Salamence|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|19/100
+|-damage|p2b: Regidrago|61/100
+|move|p1b: Tyranitar|Knock Off|p2b: Regidrago
+|-damage|p2b: Regidrago|10/100
+|-enditem|p2b: Regidrago|Dragon Fang|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p2b: Regidrago|Dragon Energy|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-crit|p1b: Tyranitar
+|-damage|p1a: Salamence|104/172
+|-damage|p1b: Tyranitar|161/177
+|cant|p2a: Primarina|recharge
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|94/172|[from] Sandstorm
+|-damage|p2b: Regidrago|4/100|[from] Sandstorm
+|-damage|p2a: Primarina|13/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798069099
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Salamence|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|0 fnt
+|-damage|p2b: Indeedee|64/100
+|faint|p2a: Primarina
+|move|p1b: Tyranitar|Knock Off|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Tyranitar|132/177|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-enditem|p2b: Indeedee|Rocky Helmet|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Indeedee
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|84/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798069101
+|switch|p2a: Regidrago|Regidrago, L50|4/100
+|turn|5
+|
+|t:|1798069104
+|switch|p1a: Excadrill|Excadrill, L50, M|187/187
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|0 fnt|[from] Sandstorm
+|faint|p2a: Regidrago
+|
+|win|Stockvishy

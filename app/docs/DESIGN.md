@@ -64,7 +64,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 
 These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 px). `scratch/ui-tour.cjs` takes the same screenshots again.
 
-- **Top bar.** The brand and the two tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
+- **Top bar.** The brand and the three tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
   - The group wraps as a whole on narrower windows, so the tabs never end up alone on a second row.
   - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
@@ -268,6 +268,7 @@ Choices:
   - Shown teams share fewer than 4 members. Only the free places count when some are fixed: under 60% of them may match.
   - **The last race** (`race.ts`): each round the better half plays on, until two are left. It plays new games: the ones before chose who's in it, so they flatter the winner.
     - Game *g* against a metagame team uses the same seed for every team, so they share their luck.
+    - **At Deep a better player plays the last two rounds** (`wide` rounds, five times slower). The quick player misjudges a team by about 2 points however long it plays. Only Deep plays enough games for that to matter more than luck. Both players' results count, each by how far it can be trusted, on the better one's scale.
     - Win rates, shown and ranked, are pulled toward the group's average as if by 30 extra games, so 60% over 16 games doesn't outrank 56% over 200.
     - Single matchups ("Best into", "Struggles into") count the matchup model as two extra games. One or two games alone say 0% or 100%.
   - **"Dragonite" means a Dragonite that doesn't Mega Evolve** (`usualSet`, `noMega` in `sets.ts`). It used to get the most common set, which holds the stone, without counting as a Mega, so found teams could carry four stones.
@@ -452,6 +453,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
 - `test/picture.cjs` (part of `test:ui` and `test:web`) draws a team screen and imports it by file, post link and paste. `test/serve.cjs` starts the app for both browser tests.
+- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch-text.ts` does the same with the game's messages, written out in nine languages with misread letters and some missing, and has to get every stat change right when they're read exactly. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped.
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
 
@@ -469,6 +471,46 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Names** come from PokéAPI's tables. The game can differ (Italian Zap Cannon is "Elettrocannone" on screen); such names go in `ON_SCREEN` in `scripts/build-names.ts`.
 
 How well it reads: 56 team screens in 98 pictures from public posts were all found, with nothing else taken for one. In the 34 teams whose Pokémon and items were also published as text, all 408 agreed, and on the clean screenshots every move agreed with its type icon. The matcher was adjusted on those pictures, so five teams it had never seen were then checked by eye: four full-size ones were right in every field, and one 768-pixel thumbnail had one wrong move of 24, which it flagged (its Stats tab led to trying every nature). Simplified Chinese is untested on a real picture.
+
+## Watching a match
+
+The Watch tab puts an eval bar under a video. Four parts, each only knowing its own job:
+
+1. **`web/battle-image.js` reads one frame.** The battle screen's layout is fixed, so colours alone say whether it's there, how full each HP bar is, each status, and who has fainted (5 to 20 ms, cheap enough for a playing video). Only then does the text reader get the names, numbers and conditions (about 0.3 s).
+2. **`src/engine/watch.ts` follows the match.** It turns readings into a board, counts turns, and notices a new game or another match. The number and the bar check each other, so "100" read as "700" is still 100. The icons at the edges aren't in the team sheet's order, so whose icon is whose is worked out as Pokémon come and go.
+3. **`src/engine/battle-text.ts` reads what the game writes** and says what happened (below).
+4. **`web/watch.js` is the page:** the video, the shared tab, the engine and the history.
+
+Choices:
+
+- **A paused picture is still looked at once a second.** After a jump the new picture can come long after the new time; stopping once all was read left the page on the old turn for good.
+- **Judge when players choose.** The screen has to hold still, and two readings a moment apart have to agree before a turn counts. Mid-turn screens are skipped.
+- **Both sides are asked.** The engine judges the position as the left player and as the right, each knowing only their own bench, and the bar is the average. It answers after 1.5 s, then looks deeper (4 s, 9 s) while the turn stands.
+- **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.
+- **YouTube needs a shared tab.** Browsers don't let a page read an embedded player. Sharing the tab and cropping to the player (Region Capture in Chrome and Edge) does it with one click. The app doesn't download videos.
+- **Starting never waits on the browser.** Cropping, or the first picture, can stall while nothing on the page moves. So the page uses the player's place on the page until the crop arrives, tries without a crop after 2.5 seconds with no picture, and after 5 says so and offers the button again.
+- **Private.** Frames are read on the device and never stored or sent.
+- **Captured colours are a little off.** Chromium mixes up two video colour standards when it captures a tab: a yellow of 245, 234, 160 arrives as 247, 232, 159. The colour tests are set so real frames read the same with and without that.
+- **Ask rather than guess.** A name that fits nobody (a nickname, or a hard one to read) gets the question "Who is …?". Matching more loosely isn't safe: "Fluffy" is as close to Flaaffy as a badly read name is to the right one.
+- **It's an estimate, and says so.** What the video skips is missing. Two things are filled in when nobody read about them: Intimidate, and a Mega Evolution. A Pokémon with its Mega Stone is taken to have used it by its second turn out (89 times of 89 in the simulated games), or a turn later if the turn was read without a word of it.
+
+### What the game writes
+
+A turn's messages say what the screen of choice doesn't: stat changes, used-up items, moves, abilities, who is taunted.
+
+- **Finding a line is cheap.** The message is always white, starts at the same place and has one or two lines; an ability's banner sits at the edge of its Pokémon's side. So every look (about three a second) checks those places for white strokes, and only a new line goes to the text reader. Two lines are compared a few letters at a time, because "Sp. Atk fell!" and "Sp. Def fell!" are nearly the same picture.
+- **Whole messages, not keywords.** Every message in nine languages is a template with gaps. The Pokémon's names are found first, then the template that fits best with a few letters wrong, then the stat, move or item in its gap. The games' own wording comes with the pokemon-showdown package, so nothing had to be translated by hand. Messages that change nothing are templates too, so that they aren't taken for ones they resemble.
+- **Which side:** "The opposing Sneasler" is on the right, on broadcasts too.
+- **A line is dropped rather than guessed.** Two-letter stat names in Japanese and Chinese differ by one letter, so a misread one is left out.
+- **Everything goes in with the next screen.** The page collects lines and sends them with the next reading, so the tracker stays a plain function of the state, the reading and the lines. Moving the video throws the lines away. When a turn is seen twice, the time more was read counts.
+- **A turn that changed nothing still counts** if moves were read. Before, two Protects and two misses looked like no turn at all.
+- **Closed sheets learn.** Moves, items and abilities shown go into the set guess and stay for the whole match. A Pokémon that used two different moves in a row isn't given a Choice item.
+- **The leads' own Intimidate** is left to the engine on turn 1, which plays out their arrival itself, and is counted from turn 2.
+
+
+How well it reads: of 2,341 still pictures of battle videos, 26 show a message in English, Japanese or Korean. 25 were found and read well enough to understand, the last was caught fading in, and nearly all still worked at 640 pixels wide. Four other pictures were taken for a message and read as nonsense, which fits no template. The left side's ability banner hasn't been seen on a real picture yet, so its place is the right one's, mirrored. What the messages are worth to the bar is in [BENCHMARKS.md](BENCHMARKS.md#watching-what-the-messages-are-worth).
+
+On 14 real frames from broadcasts and watched battles (English, Spanish and Japanese), every HP and status was right, and every name but one or two Japanese ones was matched. A player 720 pixels wide was still enough. Of 12 real broadcast team sheets in the current style, all species, moves, abilities and natures that could be checked were right, with a couple of items flagged or missing. Live YouTube playback hasn't been tried from the development machine, which can't play it; a stand-in player was captured instead.
 
 ## Sharing, comparing, notes
 

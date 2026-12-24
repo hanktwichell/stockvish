@@ -1,0 +1,169 @@
+|t:|1798077962
+|gametype|doubles
+|player|p1|Stockvishy|266|1671
+|player|p2|Opponent|265|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798077998
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Sneasler|Sneasler, L50, M|157/157
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798078012
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|31/100
+|-status|p2b: Gholdengo|par
+|move|p1b: Sneasler|Close Combat|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|cant|p2b: Gholdengo|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|129/137|[from] Sandstorm
+|-damage|p1b: Sneasler|148/157|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798078027
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|78/137
+|-heal|p2a: Sinistcha|100/100|[from] drain|[of] p1a: Raichu
+|-damage|p1b: Heatran|189/198
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|70/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798078027
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|turn|3
+|
+|t:|1798078043
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Tyranitar
+|-crit|p2b: Tyranitar
+|-damage|p2b: Tyranitar|36/100
+|-status|p2b: Tyranitar|par
+|move|p1b: Heatran|Heat Wave|p2b: Tyranitar|[spread] p2b
+|-activate|p2a: Sinistcha|move: Protect
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|26/100 par
+|cant|p2b: Tyranitar|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|62/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798078060
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|move|p1a: Raichu|Zap Cannon|p2b: Tyranitar
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p1b: Heatran|Heat Wave|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|83/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|54/137|[from] Sandstorm
+|-damage|p2a: Milotic|77/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798078061
+|switch|p2b: Sinistcha|Sinistcha, L50|88/100
+|-heal|p2a: Milotic|100/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|5
+|
+|t:|1798078072
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|10/100
+|-status|p2a: Milotic|par
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|35/100 par|[from] item: Sitrus Berry
+|move|p1b: Heatran|Heat Wave|p2a: Milotic|[spread] p2a
+|-activate|p2b: Sinistcha|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|22/100 par
+|move|p2a: Milotic|Scald|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1798078074
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798078084
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Sinistcha|move: Protect
+|
+|-heal|p1b: Heatran|198/198|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|94/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|28/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798078092
+|move|p2b: Sinistcha|Protect||[still]
+|-fail|p2b: Sinistcha
+|cant|p2a: Milotic|par
+|move|p1a: Rillaboom|Grassy Glide|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p1b: Heatran|Heat Wave|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|win|Stockvishy

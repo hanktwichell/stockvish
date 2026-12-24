@@ -397,6 +397,34 @@ The same teams (the finder's, and real ones with a newly covered Pokémon) with 
 
 The human-like player had them at +0.3 ±0.2. That's level at best, so **the app keeps the quick player's picks**. Its own measurements promised +0.3 on the first teams. Why that didn't show isn't known.
 
+### A better player for the finder's last race
+
+**The question.** The finder also ranks whole teams with the quick player. The 7, 10, 2 player is much better and takes five times as long in the finder. Where is it worth that?
+
+**It knows more about real results.** How much better each player's games explain real tournament records than no games at all (log-likelihood, same teams and opponents):
+
+| Player | Games alone | On top of the tournament ratings (+117.7 alone) |
+|---|---|---|
+| Quick (4, 3, 1) | +55 | +13.9 |
+| 7, 10, 2 | +70 | +19.8 |
+| 9, 16, 3 | +82 | +22.6 |
+
+**But they mostly agree on teams.** The quick player's win rates correlate 0.97 with the 7, 10, 2 player's, once luck is taken out, and that one's about 1.0 with the 9, 16, 3 player's. The quick one misjudges a team by about 2 points. Below a few hundred games a team, luck is larger than that, so more games beat better games.
+
+**Races replayed.** 540 teams played 3,200 quick games and 1,280 better ones each. 2,400 races of 24 were replayed from them, each team's worth judged by better-player games its race didn't use. "Alike" races only draw the 160 teams that looked best in other quick games. Points of win rate, ± one standard error over the repeats:
+
+| Deep's last race | Best team, any teams | Top 3, any teams | Best team, alike | Top 3, alike | Shown win rate too high by |
+|---|---|---|---|---|---|
+| Quick player only (before) | 0 | 0 | 0 | 0 | 2.1 to 2.3 |
+| Quick player, 40% more games | 0.0 | 0.0 | 0.0 | 0.0 | 2.1 to 2.3 |
+| **Better player in the last two rounds** | **+0.4 ±0.1** | **+0.3 ±0.0** | **+0.2 ±0.1** | **+0.2 ±0.1** | **0.1** |
+
+- The repeats share the same 540 teams and stored games, so the true errors are somewhat larger.
+- More quick games add nothing at Deep: what's left is what the quick player misjudges.
+- At Normal it gained nothing (best team -0.1 ±0.4, top 3 0.0 ±0.3, for 6 more seconds), so **only Deep uses it**. A whole Deep search took 88 s with it and 75 s without, on 4 cores.
+- The two players' results are put together by how far each can be trusted (`combined` in `race.ts`).
+- The gain is small. The clearer win is honesty: Deep's games no longer flatter its best team.
+
 ## Guessing a closed team's sets
 
 **The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
@@ -572,3 +600,28 @@ How often does the finder's #1 deserve it? Four searches at Normal were recorded
 - **Single matchups:** a win rate from one game is off by 39 points on average, and by 23 with the matchup model counted as two games (Reg I table; the model alone is off by 31).
 - **Time** (4 cores, Reg M-C, one run each): Find best teams went from 13 s to 10 s at Fast and from 36 s to 21 s at Normal, with 2 to 3 times the games. The top team's margin at Normal went from about ±12 points to ±5.
 - The tables were recorded just before the finder stopped counting sun and rain setters as each other's weather core, so today's finalists differ a little.
+
+## Watching: what the messages are worth
+
+How far off the Watch tab's bar is, with and without reading what the game writes. 62 positions from turn 3 on, from simulated games between random usual teams played by the quick policy. The right answer is the bar with open sheets and every message read. The other rows misread 2% of the letters and miss 5% of the messages. Dragonite, 0.35 s a side.
+
+| What the bar knows | Off by, on average | More than 10 points off | Wrong side ahead |
+|---|---|---|---|
+| Everything, judged twice | 0.3 ±0.1 | 0% | 0% |
+| Open sheets, no messages | 8.4 ±2.6 | 13% | 11% |
+| **Open sheets, with messages** | **0.5 ±0.1** | 0% | 0% |
+| Closed sheets, no messages | 15.5 ±2.9 | 40% | 19% |
+| **Closed sheets, with messages** | **9.0 ±1.4** | 35% | 10% |
+
+What's left on closed sheets is the sets nobody has seen yet. Weather and terrain were left out of every row, so this is only about the messages.
+
+The tracker itself, over whole simulated games (`test/watch-text.ts`):
+
+| | Stat changes right | Used-up items right | Turns counted right |
+|---|---|---|---|
+| English, read exactly | 302 of 302 | 353 of 353 | 101 of 101 |
+| English, 2% of letters misread, 6% of messages missed, closed sheets | 256 of 260 | 297 of 297 | 84 of 84 |
+| The same without messages | 216 of 293 | 311 of 335 | 83 of 96 |
+| Eight other languages, 1% of letters misread | 427 of 435 | 531 of 531 | 154 of 154 |
+
+The messages in this test are made from the same text files the reader uses, so it can't show a wording those files have wrong. The real pictures in [DESIGN.md](DESIGN.md#watching-a-match) check that for English, Japanese and Korean.

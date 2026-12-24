@@ -1,0 +1,112 @@
+|t:|1798076703
+|gametype|doubles
+|player|p1|Opponent|170|1427
+|player|p2|Stockvishy|266|1552
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M, shiny|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798076737
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-ability|p2a: Gardevoir|Telepathy|Trace|[from] ability: Trace|[of] p1b: Gardevoir
+|turn|1
+|
+|t:|1798076751
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Gardevoir|Expanding Force|p2b: Incineroar|[spread] p2a
+|-immune|p2b: Incineroar
+|-resisted|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|118/171
+|move|p2a: Gardevoir|Hyper Voice|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|55/100
+|-damage|p1b: Gardevoir|60/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798076763
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2a: Gardevoir
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798076765
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1798076778
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|15/100
+|-enditem|p1a: Indeedee|Sitrus Berry|[eat]
+|-heal|p1a: Indeedee|40/100|[from] item: Sitrus Berry
+|move|p1b: Gardevoir|Expanding Force|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|104/275
+|faint|p2a: Sneasler
+|move|p2b: Regidrago|Dragon Energy|p1b: Gardevoir|[spread] p1a
+|-immune|p1b: Gardevoir
+|-damage|p1a: Indeedee|2/100
+|-damage|p2b: Regidrago|77/275|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798076794
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798076799
+|move|p1b: Gardevoir|Hyper Voice|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Opponent

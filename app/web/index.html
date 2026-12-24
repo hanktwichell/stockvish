@@ -18,6 +18,7 @@
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
       <button data-tab="battle" class="tab">Battle Assistant</button>
+      <button data-tab="watch" class="tab">Watch</button>
     </nav>
     <div class="settings">
     <label class="field-inline">Regulation
@@ -178,11 +179,56 @@
       </div>
       <div id="move-results"></div>
     </section>
+
+    <!-- WATCH A MATCH -->
+    <section id="tab-watch" class="tab-panel hidden">
+      <div class="card">
+        <h2>Watch a match with the eval bar</h2>
+        <p class="muted small">For Pokémon Champions battles on video: official broadcasts, watched battles and recordings of your own games. The picture is read on this device and never uploaded.</p>
+        <form id="watch-open" class="row wrap">
+          <label class="grow">YouTube link
+            <input id="watch-link" type="text" inputmode="url" autocomplete="off" placeholder="A video or live stream, such as https://www.youtube.com/watch?v=…"></label>
+          <button class="primary">Watch</button>
+          <label class="file-button"><input id="watch-file" type="file" accept="video/*"><span>Open a video file</span></label>
+          <button type="button" id="watch-window">Share another tab or window</button>
+        </form>
+        <p id="watch-says" class="small" role="status"></p>
+        <div id="watch-stage" class="hidden">
+          <div id="watch-video" class="watch-video"></div>
+          <div id="watch-ask" class="watch-ask hidden">
+            <button type="button" id="watch-start" class="primary">Start the eval bar</button>
+            <span class="small">Your browser will ask to share a tab: choose this one. A page can’t see inside a YouTube player otherwise.</span>
+          </div>
+          <div id="watch-bar" class="watch-bar" role="meter" aria-label="Win chance of the left side" aria-valuemin="0" aria-valuemax="100"><div class="watch-fill"></div><b class="watch-l"></b><span class="watch-m">Waiting for a battle</span><b class="watch-r"></b></div>
+          <p id="watch-heard" class="watch-heard muted small"></p>
+          <div id="watch-sides" class="watch-sides"></div>
+          <div id="watch-who" class="watch-who hidden"></div>
+          <div id="watch-graph"></div>
+          <div class="row wrap small">
+            <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
+            <button type="button" class="small" id="watch-reset">Start over</button>
+            <span id="watch-note" class="muted"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Team sheets</h2>
+        <p class="muted small">Sheets shown on a broadcast are read from the video by themselves. Otherwise paste them, or use pictures. Closed sheets? Type the names you know, one a line, or leave a box empty: the sets are then the likeliest ones.</p>
+        <div class="two-col">
+          <div><div class="col-head"><h3>Left side</h3><button class="small" data-from-picture="left">From a picture</button></div>
+            <textarea id="watch-left" rows="9" aria-label="Left side’s team" placeholder="Showdown paste, or names"></textarea><div id="watch-left-read" class="read-note small" role="status"></div></div>
+          <div><div class="col-head"><h3>Right side</h3><button class="small" data-from-picture="right">From a picture</button></div>
+            <textarea id="watch-right" rows="9" aria-label="Right side’s team" placeholder="Showdown paste, or names"></textarea><div id="watch-right-read" class="read-note small" role="status"></div></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <datalist id="species-list"></datalist>
   <script src="team-image.js"></script>
   <script src="picture.js"></script>
+  <script src="battle-image.js"></script>
+  <script src="watch.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
