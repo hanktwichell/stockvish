@@ -1,0 +1,142 @@
+|t:|1798110655
+|gametype|doubles
+|player|p1|Opponent|1|1743
+|player|p2|StockvishTyranitar|170|1960
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798110669
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798110677
+|move|p1a: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Rillaboom|66/100|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|24/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|69/182|[from] item: Sitrus Berry
+|
+|-heal|p2b: Ceruledge|80/182|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110680
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|turn|2
+|
+|t:|1798110685
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|23/100
+|-heal|p2b: Ceruledge|137/182|[from] drain|[of] p1a: Froslass
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|66/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|29/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|148/182|[from] Grassy Terrain
+|-heal|p1b: Primarina|72/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|79/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798110689
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Primarina
+|-damage|p1b: Primarina|62/100
+|move|p1a: Froslass|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|159/203
+|-damage|p2b: Ceruledge|108/182
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|68/203
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|28/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|35/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|34/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|40/100|[from] item: Leftovers
+|-heal|p2a: Kingambit|80/203|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110689
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|4
+|
+|t:|1798110691
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Froslass|Aurora Veil||[still]
+|-fail|p1a: Froslass
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|1/100
+|-damage|p2b: Staraptor|166/189|[from] Recoil
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Staraptor|73/189
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|41/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|6/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|12/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798110695
+|move|p1a: Froslass|Blizzard|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

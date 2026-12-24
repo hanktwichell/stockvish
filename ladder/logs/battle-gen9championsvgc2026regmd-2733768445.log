@@ -1,0 +1,197 @@
+|t:|1798110559
+|gametype|doubles
+|player|p1|Stockvishy|266|1623
+|player|p2|Opponent|169|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798110586
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798110598
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|93/183
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Regidrago|5/100
+|-damage|p2b: Incineroar|67/100
+|-unboost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798110611
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Incineroar|32/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|57/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Parting Shot|p1a: Salamence
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1a: Salamence|spa|1
+|
+|t:|1798110623
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100|[from] Parting Shot
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|-damage|p2b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Regidrago|0 fnt|[from] Sandstorm
+|faint|p2a: Regidrago
+|upkeep
+|
+|t:|1798110635
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798110646
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Salamence|Hyper Voice|p2b: Whimsicott|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|10/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|5/100|[from] Sandstorm
+|-damage|p2a: Basculegion|93/100|[from] Sandstorm
+|-damage|p1a: Salamence|152/172|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|10/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798110658
+|switch|p2a: Incineroar|Incineroar, L50, M|57/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|move|p2b: Whimsicott|Moonblast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|91/177
+|move|p1b: Rillaboom|Wood Hammer|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|36/100
+|-damage|p1b: Rillaboom|193/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|5/100|[from] Sandstorm
+|-damage|p2a: Incineroar|30/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|181/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|10/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|36/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|102/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|193/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798110668
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|25/207
+|-damage|p2a: Incineroar|8/100|[from] Recoil
+|move|p1a: Tyranitar|Rock Slide|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|5/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|13/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|10/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|113/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110669
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798110678
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Grassy Glide|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Tyranitar|Rock Slide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|none
+|-heal|p1a: Tyranitar|124/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|37/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798110684
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|26/100
+|move|p2a: Basculegion|Last Respects|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|13/177
+|move|p1a: Tyranitar|Knock Off|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-enditem|p2a: Basculegion|Mystic Water|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Basculegion
+|
+|win|Stockvishy
