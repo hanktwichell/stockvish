@@ -94,7 +94,8 @@ class FakeServer {
   }
   nextGame(m) { m.games++; this.startBattle(m.c, m); }
   startBattle(c, match = null) {
-    const id = `battle-${match ? this.format : FORMAT}-${++this.n}`;
+    const formatid = match || /random/.test(this.format) ? this.format : FORMAT;
+    const id = `battle-${formatid}-${++this.n}`;
     const clientSide = match ? match.side : this.n % 2 ? 'p1' : 'p2';
     const botSide = clientSide === 'p1' ? 'p2' : 'p1';
     const stream = new BattleStream();
@@ -108,10 +109,11 @@ class FakeServer {
       if (c.ws.readyState === 1) c.ws.send(`>${id}\n` + [...head, ...lines].join('\n'));
     };
     this.rooms.set(id, r);
-    const botTeam = Teams.pack(this.opts.botTeam || teams[5].sets);
+    if (c.team === 'null') c.team = null;
+    const botTeam = /random/.test(formatid) ? null : Teams.pack(this.opts.botTeam || teams[5].sets);
     const names = {[clientSide]: c.name, [botSide]: 'Bot'};
     const seed = [this.n, 2, 3, 4];
-    ps.omniscient.write(`>start ${JSON.stringify({formatid: match ? this.format : FORMAT, seed})}\n` +
+    ps.omniscient.write(`>start ${JSON.stringify({formatid, seed})}\n` +
       `>player p1 ${JSON.stringify({name: names.p1, team: clientSide === 'p1' ? c.team : botTeam})}\n` +
       `>player p2 ${JSON.stringify({name: names.p2, team: clientSide === 'p2' ? c.team : botTeam})}`);
     (async () => {
@@ -356,6 +358,36 @@ test('best of three: whole matches, sheets always open, one deal a match, other 
     } finally {
       await srv.stop();
       fs.rmSync(dir, {recursive: true, force: true});
+    }
+  }
+});
+
+test('random format: no team, no preview, the engine\'s state from what the request and the log show', async () => {
+  for (const requestFirst of [false, true]) {
+    const srv = new FakeServer({requestFirst});
+    const url = await srv.start();
+    try {
+      const states = [];
+      const {StateBuilder} = require('../state');
+      const heur = P.makePlayer('heuristic');
+      const player = {name: 'spy', choose(req, ctx) {
+        ctx.memo.spy ||= new StateBuilder(ctx, 'cts');
+        states.push(ctx.memo.spy.build(req));
+        return heur.choose(req, ctx);
+      }};
+      const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
+      const res = await c.run();
+      assert.strictEqual(res.length, 2);
+      assert.deepStrictEqual(res.flatMap(r => r.errors), []);
+      assert.ok(srv.received.some(m => m.endsWith('/utm null')));
+      assert.ok(states.length > 5);
+      for (const s of states) {
+        assert.strictEqual(s.teamSize, 6);
+        assert.strictEqual(s.sides[s.side].pokemon.length, 6);
+        assert.strictEqual(s.sides[1 - s.side].pokemon.length + (s.sides[1 - s.side].unseen || [[]])[0].length, 6);
+      }
+    } finally {
+      await srv.stop();
     }
   }
 });

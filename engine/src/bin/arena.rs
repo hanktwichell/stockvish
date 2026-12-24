@@ -1,5 +1,6 @@
 //! Plays two players against each other in the simulator: `arena P1 P2 GAMES [THREADS] [SEED] [TEAM_FILE]`.
 //! Players: random, greedy, search:MS. Sides alternate; each game draws two teams from the file.
+//! `WHOLE_TEAMS=1`: no team preview, all six play (the random formats; teams from `tools/random_sets.js --paste`).
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
@@ -12,8 +13,12 @@ fn play(a: &mut dyn Player, b: &mut dyn Player, t0: &[vgc::team::PokemonSet], t1
     let mut battle = Battle::new([t0, t1]);
     let mut rng = Xoshiro::new(seed);
     let mut cx = Ctx::new(&mut rng);
-    let picks = [a.team_preview(&battle, 0), b.team_preview(&battle, 1)];
-    battle.team_preview(&mut cx, picks);
+    if std::env::var("WHOLE_TEAMS").is_ok() {
+        battle.start_whole(&mut cx);
+    } else {
+        let picks = [a.team_preview(&battle, 0), b.team_preview(&battle, 1)];
+        battle.team_preview(&mut cx, picks);
+    }
     let mut steps = 0;
     while !battle.ended && steps < 400 {
         steps += 1;
