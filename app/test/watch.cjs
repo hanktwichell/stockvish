@@ -150,12 +150,16 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     await page.waitForFunction(() => document.querySelectorAll('.watch-side p b').length >= 4, null, { timeout: 20000 });
     assert.match(await page.innerText('#watch-note'), /estimate.*guesses the right side’s sets/);
     // The match so far: where it turned and why, and chess.com's marks on the plays that could be made out.
-    await page.waitForFunction(() => document.querySelectorAll('.turning > li').length >= 1 && document.querySelectorAll('.watch-plays .grade').length >= 1, null, { timeout: 60000 });
-    const turning = await page.innerText('.turning'), plays = await page.innerText('.watch-plays');
+    // Marks are Dragonite's; the turning points are there with the built-in search too.
+    const marks = await page.evaluate('!!S.rustAvailable');
+    await page.waitForFunction(marks => document.querySelectorAll('.turning > li').length >= 1 && (!marks || document.querySelectorAll('.watch-plays .grade').length >= 1), marks, { timeout: 60000 });
+    const turning = await page.innerText('.turning'), plays = marks ? await page.innerText('.watch-plays') : '';
     if (process.env.UI_DEBUG) console.log(turning, '\n', plays);
     assert.match(turning, /Turn [12] .*\n?.*The (left|right) side .*: \d+% → \d+%/);
     assert.match(turning, /Charizard fainted to Gholdengo’s Make It Rain|Whimsicott fainted to Charizard’s Heat Wave/);
-    assert.match(plays, /Whimsicott: Tailwind/);
+    assert.doesNotMatch(turning, /wins|100%$/m, 'nobody has won yet');
+    if (marks) assert.match(plays, /Whimsicott: Tailwind/);
+    else assert.equal(await page.locator('.watch-recap .grade').count(), 0);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP });
 
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.

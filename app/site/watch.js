@@ -623,7 +623,8 @@ const Watch = (() => {
       return [{ from, to, side, was: view(from.score), now: view(to.score), swing: Math.abs(to.score - from.score) }];
     }).filter(p => p.swing >= SWING).sort((a, b) => b.swing - a.swing).slice(0, POINTS).sort((a, b) => a.from.turn - b.from.turn);
   }
-  const headline = p => `The ${SIDES[p.side]} side ${p.now >= 99.5 ? 'wins' : p.now < 45 ? 'gets back into it' : p.now <= 55 ? 'evens it up' : p.was < 50 ? 'takes the lead' : p.now >= 85 ? 'all but decides it' : 'pulls ahead'}`;
+  // An engine sure of the win isn't a win: only the end of the game is.
+  const headline = p => `The ${SIDES[p.side]} side ${!p.to.boards ? 'wins' : p.now < 45 ? 'gets back into it' : p.now <= 55 ? 'evens it up' : p.was < 50 ? 'takes the lead' : p.now >= 85 ? 'all but decides it' : 'pulls ahead'}`;
   /** What happened, the things that explain the swing first; and what went the other way, if that was big. */
   function reasons(p) {
     const all = p.to.story?.clauses || [], main = all.filter(c => c.good === p.side || c.good === null).slice(0, 3), but = all.filter(c => c.good === 1 - p.side && c.weight >= 60).slice(0, 1);
@@ -643,7 +644,7 @@ const Watch = (() => {
     const turns = list.slice(0, -1);
     box.innerHTML = `${points.length ? `<h3>Turning points${over ? '' : ' so far'}</h3>
       <ol class="turning">${points.map(p => `<li class="${SIDES[p.side]}"><button type="button" class="link" data-turn="${list.indexOf(p.from)}">Turn ${p.from.turn}${after(p.to)}</button>${at(p.from)}
-        <b>${headline(p)}: ${pct(p.was)}% → ${p.now >= 99.5 ? 100 : pct(p.now)}%</b>
+        <b>${headline(p)}: ${pct(p.was)}% → ${p.to.boards ? pct(p.now) : p.now}%</b>
         ${reasons(p).length ? `<p>${reasons(p).map(t => `${esc(t)}.`).join(' ')}</p>` : ''}
         ${!p.to.gap && [0, 1].every(side => SOUND.includes(p.from.marks?.[side]?.grade)) ? '<p class="muted small">Neither play was a mistake: a good read, or luck.</p>' : ''}
         ${p.to.gap ? '<p class="muted small">Part of this wasn’t watched, so more happened here.</p>' : ''}
