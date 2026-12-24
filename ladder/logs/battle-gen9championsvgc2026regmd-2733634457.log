@@ -1,0 +1,182 @@
+|t:|1798080224
+|gametype|doubles
+|player|p1|Opponent|170|1639
+|player|p2|Stockvish Bot|266|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798080235
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798080243
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|164/210
+|-status|p2a: Basculegion|brn
+|
+|-damage|p2a: Basculegion|151/210 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798080246
+|move|p1b: Sneasler|Poison Jab|p2b: Dragonite
+|-damage|p2b: Dragonite|135/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|46/100
+|move|p1a: Heatran|Flash Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|69/168
+|
+|-heal|p1a: Heatran|52/100|[from] item: Leftovers
+|-damage|p2a: Basculegion|138/210 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798080250
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|28/100
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Heatran|58/100|[from] item: Leftovers
+|-damage|p2a: Basculegion|125/210 brn|[from] brn
+|upkeep
+|
+|t:|1798080255
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|4
+|
+|t:|1798080260
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|85/100
+|
+|-damage|p2a: Basculegion|112/210 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798080263
+|switch|p1b: Heatran|Heatran, L50, F|58/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|35/100
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|3/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Heatran|9/100|[from] item: Leftovers
+|-damage|p2a: Basculegion|99/210 brn|[from] brn
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798080265
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798080267
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Rock Slide|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|76/100
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|171/207
+|
+|upkeep
+|
+|t:|1798080271
+|switch|p1b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|7
+|
+|t:|1798080275
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|62/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798080277
+|switch|p2b: Basculegion|Basculegion, L50, M|99/210 brn
+|move|p1b: Salamence|Draco Meteor|p2a: Kingambit|[miss]
+|-miss|p1b: Salamence|p2a: Kingambit
+|move|p2a: Kingambit|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|22/100
+|
+|-damage|p2b: Basculegion|86/210 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798080279
+|switch|p2b: Sneasler|Sneasler, L50, F|125/155
+|move|p1b: Salamence|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|Stockvish Bot

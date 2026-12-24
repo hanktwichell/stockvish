@@ -1,0 +1,167 @@
+|t:|1798080267
+|gametype|doubles
+|player|p1|Opponent|102|1724
+|player|p2|Stockvishy|266|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798080275
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|1
+|
+|t:|1798080277
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2b: Arcanine
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|58/202
+|move|p1a: Froslass|Shadow Ball|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798080279
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798080282
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Annihilape|Rage Fist|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|66/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|72/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798080284
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Annihilape|132/187
+|-damage|p2b: Kingambit|171/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|78/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|183/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798080284
+|switch|p2a: Salamence|Salamence-Mega, L50, M|172/172
+|turn|4
+|
+|t:|1798080286
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Salamence|Hyper Voice|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|43/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|85/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|84/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|49/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|97/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798080289
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|33/100
+|-damage|p1b: Rillaboom|9/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-heal|p1a: Sneasler|39/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|14/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798080291
+|switch|p1b: Froslass|Froslass-Mega, L50, F|84/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Froslass|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Froslass|57/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|63/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798080293
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|111/172
+|move|p1b: Froslass|Blizzard|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent
