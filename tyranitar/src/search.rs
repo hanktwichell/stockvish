@@ -78,9 +78,11 @@ impl<'a, J: Judge> Search<'a, J> {
     }
     fn expect(&mut self, j: &[Vec<(Joint, f32)>; 2]) { if let Some(l) = &self.lean { let q: Vec<f32> = j[l.side].iter().map(|x| l.mix.iter().find(|y| y.0 == x.0).map_or(0.0, |y| y.1)).collect(); let t: f32 = q.iter().sum(); self.q = q.iter().map(|x| if t > 0.0 { x / t } else { 1.0 / q.len() as f32 }).collect(); } }
     fn ahead(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; self.score(&g) }
+    /// The same at a glance, see `Judge::quick`
+    fn glance(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; if g.over() { self.score(&g) } else { self.judge.quick(&g, self.c) } }
     fn score(&self, g: &Battle) -> f32 { if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { self.judge.value(g, self.c) } }
     /// A side's `keep` best joint actions: by the value against the other side's likeliest action and its best answers
-    fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize) {
+    fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize, fast: bool) {
         if j[0].len() <= keep && j[1].len() <= keep { return; }
         let top = |v: &Vec<(Joint, f32)>| v.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0;
         let mut foe = [vec![top(&j[0])], vec![top(&j[1])]]; let mut sum = [vec![0.0f32; j[0].len()], vec![0.0f32; j[1].len()]];
@@ -88,7 +90,7 @@ impl<'a, J: Judge> Search<'a, J> {
             let mut add: [Option<Joint>; 2] = [None, None];
             for s in 0..2 {
                 let Some(f) = foe[1 - s].get(round).copied() else { continue };
-                for k in 0..j[s].len() { let e = j[s][k].0; sum[s][k] += if s == 0 { self.ahead(b, &e, &f) } else { 1.0 - self.ahead(b, &f, &e) }; }
+                for k in 0..j[s].len() { let e = j[s][k].0; let (x, y) = if s == 0 { (e, f) } else { (f, e) }; let v = if fast { self.glance(b, &x, &y) } else { self.ahead(b, &x, &y) }; sum[s][k] += if s == 0 { v } else { 1.0 - v }; }
                 let mut o: Vec<usize> = (0..j[s].len()).collect(); o.sort_by(|&x, &y| (sum[s][y] + 0.02 * j[s][y].1).total_cmp(&(sum[s][x] + 0.02 * j[s][x].1))); add[s] = o.iter().map(|&k| j[s][k].0).find(|x| !foe[s].contains(x));
             }
             for s in 0..2 { if let Some(x) = add[s] { foe[s].push(x); } }
@@ -101,7 +103,7 @@ impl<'a, J: Judge> Search<'a, J> {
         if b.over() || !root && b.turn >= self.until { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
         let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
         if root { if let Some(ok) = self.ok { let me = self.me; if j[me].iter().any(|x| ok(&x.0)) { j[me].retain(|x| ok(&x.0)); } } }
-        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint });
+        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint }, !root);
         if root && self.lim.hold > 0 { for s in 0..2 { if self.shared && s != self.me { continue; } let l: Vec<(Joint, f32)> = j[s].iter().filter_map(|x| plain(&x.0).map(|y| (y, x.1))).take(self.lim.hold).collect(); for x in l { if self.ok.map_or(true, |ok| s != self.me || ok(&x.0)) && !j[s].iter().any(|y| y.0 == x.0) { j[s].push(x); } } } }
         if root { if let Some(l) = &self.lean { let mut o: Vec<&(Joint, f32)> = l.mix.iter().collect(); o.sort_by(|x, y| y.1.total_cmp(&x.1)); for x in o.iter().take(12) { if !j[l.side].iter().any(|y| y.0 == x.0) { j[l.side].push((x.0, 0.0)); } } } self.expect(&j); }
         let (mut n, mut m) = (j[0].len(), j[1].len()); let mut a = vec![0.0f32; n * m];
