@@ -1,0 +1,112 @@
+|t:|1798141188
+|gametype|doubles
+|player|p1|Stockvishy|266|1751
+|player|p2|Opponent|169|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798141215
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798141226
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2b: Regidrago
+|-damage|p2b: Regidrago|32/100
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Regidrago|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798141228
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798141238
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1a: Arcanine|Flare Blitz|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|57/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|132/164|[from] item: Life Orb
+|move|p2b: Regidrago|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798141239
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798141249
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Ninetales|Hypnosis|p1a: Milotic
+|-status|p1a: Milotic|slp|[from] move: Hypnosis
+|move|p1b: Gholdengo|Make It Rain|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|-damage|p1b: Gholdengo|116/164|[from] item: Life Orb
+|cant|p1a: Milotic|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798141260
+|move|p1b: Gholdengo|Shadow Ball|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Gholdengo|100/164|[from] item: Life Orb
+|
+|win|Stockvishy
