@@ -98,3 +98,7 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 ## Round 8 (90,000 games by r7 at 47.6 a second: 30% of the positions searched in full, the rest quickly and used only for the win chance; r4-r8, 2.1 million positions, 5,000 steps)
 - Held-out win-chance loss on r7 / r8 0.3799 / 0.3775, policy 1.248 / 1.238.
 - 50.0% ± 3.6 against r7 at 48 steps (500 games). On the fixed games of the prepared section: Dragonite v1.5 61.8% ± 3.5 (r7: 62.0), Tyranitar v1.2 56.0% ± 3.5 (r7: 51.8 ± 3.6; the difference is within the noise). Twice the games for no gain that shows: the second round without one.
+
+## Round 9 (90,000 games by r8 at 50.7 a second, same settings; r6-r9, 8,000 steps)
+- Held-out losses the best so far (r8 / r9 value 0.3757 / 0.3719, policy 1.230 / 1.224), and again not in play: 47.4% ± 3.6 against r8 at 48 steps, Dragonite v1.5 61.2% ± 3.5, Tyranitar v1.2 55.6% ± 3.6 (500 games each, the same fixed games). The third round without a gain: self-play stops, as planned.
+- `nets/salamence.bin` is r8 (61.8 and 56.0 on those games). Chosen on the simulator's development games only.
