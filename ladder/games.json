@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:59:45.417Z",
+ "updated": "2026-12-24T11:00:08.426Z",
  "versions": [
   {
    "version": "1.0",
@@ -887,6 +887,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733765950",
+   "date": "2026-12-24T10:59:15.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.8",
+   "arm": "ace1",
+   "bot": "Stockvish Bot",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1932,
+   "ratingAfter": 1902,
+   "oppRating": 1744,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Primarina",
+    "Sneasler",
+    "Armarouge",
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Armarouge",
+    "Regidrago"
+   ],
+   "archetype": "Mega Salamence / Armarouge / Indeedee-F / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733765950",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733765950.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733765950.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733765504",
    "date": "2026-12-24T10:57:31.000Z",
