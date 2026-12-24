@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:26:29.226Z",
+ "updated": "2026-12-24T16:27:15.452Z",
  "versions": [
   {
    "version": "1.0",
@@ -928,6 +928,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733869252",
+   "date": "2026-12-24T16:25:47.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1634,
+   "ratingAfter": 1663,
+   "oppRating": 1807,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Indeedee-F",
+    "Regidrago",
+    "Incineroar",
+    "Gardevoir"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Golisopod",
+    "Heatran",
+    "Cobalion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Heatran",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733869252",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733869252.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733869252.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733869083",
    "date": "2026-12-24T16:25:19.000Z",
    "result": "win",
@@ -965,6 +1005,45 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733869083",
    "file": "replays/battle-gen9championsvgc2026regmd-2733869083.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733869083.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733868946",
+   "date": "2026-12-24T16:25:00.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Team B (run3 built-02)",
+   "teamId": "engine/recommended/B",
+   "rating": 1663,
+   "ratingAfter": 1677,
+   "oppRating": 1544,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Milotic",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733868946",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733868946.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733868946.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733868926",
