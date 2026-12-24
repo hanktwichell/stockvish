@@ -1,5 +1,5 @@
 //! Dragonite tunes a team's stat points and natures by playing: `spreadtune TEAMS FIELD [team=N] [stages=human/human:300000:6:0.1,lite/human+lite:60000:4:1] [block=8]
-//! [threads=4] [seed=1] [leads=FILE] [share=0.5] [lock=I,J] [check=FIELD2] [cplay=lite/human+lite] [cgames=20000] [out=FILE]`.
+//! [threads=4] [seed=1] [leads=FILE] [share=0.5] [lock=I,J] [check=FIELD2] [cplay=lite/human+lite] [cgames=20000] [out=FILE] [log=FILE] [new=FILE]`.
 //!
 //! Every game gives each of our Pokémon one of its candidate spreads. Games come in blocks of `block` that share the opponent (a team
 //! of FIELD), both sides' previews and the dice's seed, and differ only in our spreads, so that comparing within a block takes the matchup
@@ -19,7 +19,8 @@
 //! estimate is of what it picked because it looked good.
 //!
 //! `leads=FILE`, as in teameval: how field teams really preview; those teams are met in proportion to their games and make up `share` of all.
-//! `lock`: members (0-5) to leave alone.
+//! `lock`: members (0-5) to leave alone. `sure=X` (default 0): how many standard errors a member's best must be ahead by to be taken. `log`: the
+//! games, a line each, with every candidate. `new=FILE`: no search, only the check, for the first team of FILE.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -510,7 +511,7 @@ fn main() {
     let mut log: Vec<Game> = vec![];
     let mut nblock = 0usize;
     let t0 = std::time::Instant::now();
-    let plan: Vec<usize> = stages.iter().enumerate().flat_map(|(i, s)| vec![i; s.3]).collect();
+    let plan: Vec<usize> = if kv.contains_key("new") { vec![] } else { stages.iter().enumerate().flat_map(|(i, s)| vec![i; s.3]).collect() };
     for (round, &stage) in plan.iter().enumerate() {
         let (ours, theirs, games, rounds, _) = &stages[stage];
         su.pilot = ours.clone();
@@ -590,7 +591,11 @@ fn main() {
     let post = fit(&ms, &log, &weights);
     let draws: Vec<Vec<f64>> = (0..2000).map(|_| post.draw(&mut rng)).collect();
     let mut new = team.clone();
-    for m in 0..ms.len() {
+    let sure: f64 = get("sure", "0").parse().unwrap();
+    if let Some(f) = kv.get("new") {
+        new = read(f)[0].1.clone();
+    }
+    for m in 0..if plan.is_empty() { 0 } else { ms.len() } {
         let mut order: Vec<usize> = (0..ms[m].arms.len()).collect();
         let worth = |a: usize| post.worth(&ms, &post.mean, m, a);
         order.sort_by(|&a, &b| worth(b).total_cmp(&worth(a)));
@@ -607,10 +612,23 @@ fn main() {
             println!("  {:+.2} ±{:.2} points when brought  {}  ({plays} games)", 100.0 * mu, 196.0 * sd, show(&ms[m], &ms[m].arms[a].sp, ms[m].arms[a].nat));
         }
         let (mu, sd) = diff(order[0]);
-        if order[0] != 0 && mu > 1.3 * sd {
+        if order[0] != 0 && mu > sure * sd {
             (new[m].sp, new[m].nature) = (ms[m].arms[order[0]].sp, ms[m].arms[order[0]].nat);
             println!("  taken");
         }
+    }
+
+    if let Some(f) = kv.get("log") {
+        let mut o = String::new();
+        for (m, x) in ms.iter().enumerate() {
+            for (a, arm) in x.arms.iter().enumerate() {
+                o += &format!("arm {m} {a} {}\t{}\n", show(x, &arm.sp, arm.nat), arm.f.map(|v| format!("{v:.4}")).join(" "));
+            }
+        }
+        for g in &log {
+            o += &format!("{} {} {} {} {}\n", g.block, g.stage, g.y, g.came, g.arms.map(|a| a.to_string()).join(","));
+        }
+        std::fs::write(f, o).unwrap();
     }
 
     // the whole new team against the old one, new games, the check's own opponents
