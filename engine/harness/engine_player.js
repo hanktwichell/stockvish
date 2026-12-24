@@ -442,15 +442,16 @@ function enginePlayer(o = {}) {
       m.mode = o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
       m.sb = new StateBuilder(ctx, m.mode);
       if (o.who) m.who = whoIs(o.who, oppIdentity(ctx));
+      // per-opponent memory (mem=FILE): what this player showed with this team in earlier games. Open sheets need it too:
+      // the sheet says nothing of what they bring, lead and choose, and a best-of-three meets the same team again
+      const opp = mem && oppIdentity(ctx);
+      const entry = opp && mem.lookup(opp.name, opp.preview);
+      if (entry) m.memEntry = entry;
+      // a reader of the engine stays one: the adaptive prior starts from where it ended last time
+      if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
       if (m.mode === 'cts' && o.infer) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
-        // per-opponent memory (mem=FILE): what this player showed with this team in earlier games
-        const opp = mem && oppIdentity(ctx);
-        const entry = opp && mem.lookup(opp.name, opp.preview);
-        if (entry) m.memEntry = entry;
-        // a reader of the engine stays one: the adaptive prior starts from where it ended last time
-        if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
         m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
         m.infFed = 0;
       }

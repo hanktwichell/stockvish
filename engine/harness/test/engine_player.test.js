@@ -119,6 +119,31 @@ test('stub engine plays whole games in OTS and CTS with no fallbacks and no sche
   }
 });
 
+test('the memory of earlier games reaches the engine with open and closed sheets', async () => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mem-'));
+  for (const mode of ['ots', 'cts']) {
+    const states = path.join(dir, mode + '.jsonl');
+    const A = fromSpec(`stub:20:${mode}:mem=${path.join(dir, mode + '.json')}:mw=0.9/4:own:op:hb`);
+    A.options.env.STUB_STATES = states;
+    const B = makePlayer('random');
+    const [us, them] = [teams[0].sets, teams[1].sets];
+    for (let g = 0; g < 2; g++) {   // the opponent leads and picks alike in both, as in a best-of-three
+      const foe = {name: 'random', choose: (r, ctx) => r.teamPreview ? 'team 1234' : B.choose(r, ctx)};
+      const ctxs = [];
+      const me = {name: 'A', choose: (r, ctx) => { ctxs[0] = ctx; return A.choose(r, ctx); }};
+      const res = await runBattle({seed: `mem-${mode}${g}`, p1: {name: 'A', team: us, player: me}, p2: {name: 'Foe', team: them, player: foe}});
+      await A.endGame(ctxs[0], res);
+    }
+    await A.close();
+    const previews = fs.readFileSync(states, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(s => s.request === 'teampreview');
+    assert.strictEqual(previews.length, 2, mode);
+    assert.ok(previews.every(s => s.cts === (mode === 'cts')), mode);
+    assert.strictEqual(previews[0].oppPreview, undefined, mode);
+    assert.deepStrictEqual(previews[1].oppPreview.leads.map(l => l.slice(0, 2)), [[0, 1]], mode);
+    assert.strictEqual(previews[1].ownResults.games.length, 1, mode);
+  }
+});
+
 test('engine faults fall back to the heuristic and the engine is restarted', async () => {
   const cases = [
     ['crash', st => st.crashes > 0 && st.restarts > 0],
