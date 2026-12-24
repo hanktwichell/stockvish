@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:16:23.865Z",
+ "updated": "2026-12-24T07:17:43.220Z",
  "versions": [
   {
    "version": "1.0",
@@ -776,6 +776,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733713174",
+   "date": "2026-12-24T07:16:21.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1584,
+   "ratingAfter": 1558,
+   "oppRating": 1472,
+   "opp": "aa3ca01669",
+   "oppBot": true,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Gengar",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Raichu",
+    "Golisopod",
+    "Rillaboom",
+    "Heatran",
+    "Primarina",
+    "Regidrago"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Regidrago",
+    "Rillaboom",
+    "Heatran"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733713174",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733713174.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733713174.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733712814",
    "date": "2026-12-24T07:14:48.000Z",
    "result": "win",
@@ -854,6 +894,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733712610",
    "file": "replays/battle-gen9championsvgc2026regmd-2733712610.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733712610.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733712557",
+   "date": "2026-12-24T07:13:44.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "Mega Froslass + Regieleki Aurora Veil",
+   "teamId": "froslass-eleki-veil",
+   "rating": 1567,
+   "ratingAfter": 1584,
+   "oppRating": 1517,
+   "opp": "840d632af3",
+   "oppBot": null,
+   "ourBrought": [
+    "Froslass",
+    "Primarina",
+    "Rillaboom",
+    "Garchomp"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733712557",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733712557.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733712557.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733712429",
