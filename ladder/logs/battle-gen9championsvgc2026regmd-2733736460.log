@@ -1,0 +1,126 @@
+|t:|1798102592
+|gametype|doubles
+|player|p1|Opponent|102|1640
+|player|p2|Stockvishy|266|1707
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Tinkaton, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798102601
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tinkaton|Tinkaton, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1798102625
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Regidrago|Dragon Energy|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Froslass|23/147
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Froslass|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Tinkaton|1
+|-supereffective|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1a: Tinkaton|85/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Tinkaton|Gigaton Hammer|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798102627
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|2
+|
+|t:|1798102642
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Tinkaton|Play Rough|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Golisopod|[spread] p1b
+|-miss|p2a: Heatran|p1a: Tinkaton
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798102643
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798102654
+|move|p2b: Regieleki|Electroweb|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Tinkaton|69/100
+|-damage|p1b: Basculegion|40/100
+|-unboost|p1a: Tinkaton|spe|1
+|-unboost|p1b: Basculegion|spe|1
+|move|p2a: Heatran|Heat Wave|p1a: Tinkaton|[spread] p1a,p1b
+|-supereffective|p1a: Tinkaton|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Tinkaton|15/100
+|-damage|p1b: Basculegion|17/100
+|move|p1b: Basculegion|Liquidation|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|6/198
+|move|p1a: Tinkaton|Rock Slide|p2b: Regieleki|[spread] p2a,p2b
+|-damage|p2a: Heatran|0 fnt
+|-damage|p2b: Regieleki|112/157
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798102659
+|move|p1b: Basculegion|Aqua Jet|p2b: Regieleki
+|-damage|p2b: Regieleki|24/157
+|move|p2b: Regieleki|Electroweb|p1a: Tinkaton|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Tinkaton|1/100
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p1a: Tinkaton|spe|1
+|faint|p1b: Basculegion
+|move|p1a: Tinkaton|Gigaton Hammer|p2b: Regieleki
+|-resisted|p2b: Regieleki|1
+|-crit|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|win|Opponent

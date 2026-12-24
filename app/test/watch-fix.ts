@@ -4,39 +4,20 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Battle } from '../src/ps.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory, importTeam, exportTeam, makeRng } from '../src/data/sets.ts';
-import { watch, watchAgain, watchMenu, type Reading, type WatchBase, type WatchPast, type WatchTurn } from '../src/engine/watch.ts';
+import { watch, watchAgain, watchMenu, type Reading, type WatchBase, type WatchTurn } from '../src/engine/watch.ts';
 import type { Fix } from '../src/engine/watch-fix.ts';
 import type { Did } from '../src/engine/watch-story.ts';
-import { policyChoice } from '../src/engine/policy.ts';
-import { screen } from './battle-screen.ts';
-import { linesOf } from './battle-lines.ts';
+import { record as play, type Past } from './battle-screen.ts';
 
 const format = 'gen9championsvgc2026regmc', factory = new SetFactory(format, await loadUsage(format)), dex = factory.dex;
 const file = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
 const all = [importTeam(file('team-mine.txt')), importTeam(file('team-opp.txt'))], sheets: [string, string] = [exportTeam(all[0]), exportTeam(all[1])];
+const record = (g: number) => play(all, g).steps;
 const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
-/** A game as the page would read it: one reading a turn, with the lines before it. */
-function record(g: number): WatchPast[] {
-  const rng = makeRng(g + 1), pick = all.map(t => t.map((_, i) => i).sort(() => rng() - 0.5).slice(0, 4)), order = all.map(t => t.map((_, i) => i).sort(() => rng() - 0.5));
-  const battle = new Battle({ formatid: format as any, seed: [g + 1, 2, 3, 4] }), steps: WatchPast[] = [];
-  all.forEach((t, s) => battle.setPlayer(s ? 'p2' : 'p1', { name: `P${s}`, team: t.map(x => ({ ...x })) }));
-  if (battle.requestState === 'teampreview') battle.makeChoices(...pick.map(p => 'team ' + p.map(i => i + 1).join('')));
-  let turn = 0, at = 0, said: any[] = [];
-  for (let guard = 0; guard < 80 && !battle.ended; guard++) {
-    said.push(...linesOf(battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', false));
-    at = battle.log.length;
-    if (battle.requestState === 'move' && battle.turn !== turn) { turn = battle.turn; steps.push({ reading: screen(battle, all, order, 0, false), said, script: 'eng' }); said = []; }
-    const choices = [0, 1].map(s => (battle.sides[s].requestState || (battle.sides[s].activeRequest && !battle.sides[s].activeRequest.wait) ? policyChoice(battle, s, rng) : ''));
-    battle.log.length = at; // the policy's damage estimates write there too
-    battle.makeChoices(...choices);
-  }
-  return steps;
-}
-const again = (steps: WatchPast[], base: WatchBase = { state: null }) => watchAgain(factory, { format, teams: sheets, base: copy(base), steps: copy(steps) });
+const again = (steps: Past[], base: WatchBase = { state: null }) => watchAgain(factory, { format, teams: sheets, base: copy(base), steps: copy(steps) });
 /** What the page shows and judges. */
 const view = (t: WatchTurn, did = true) => copy({ change: t.change, boards: t.answer.boards, shown: t.answer.shown, ...(did ? { did: t.answer.story?.did } : {}) });
 const alike = (got: WatchTurn[], want: WatchTurn[], what: string, did = true) => {
@@ -45,7 +26,7 @@ const alike = (got: WatchTurn[], want: WatchTurn[], what: string, did = true) =>
 };
 /** The game with one step changed: it must come out different, and right again with the correction. */
 const tried: Record<string, number> = {};
-function mend(what: string, g: number, clean: WatchPast[], want: WatchTurn[], k: number, spoil: (s: WatchPast) => void, at: number, fix: Fix, did = true) {
+function mend(what: string, g: number, clean: Past[], want: WatchTurn[], k: number, spoil: (s: Past) => void, at: number, fix: Fix, did = true) {
   // From the turn before, as the page does.
   const steps = copy(clean).slice(k - 1), base = want[k - 1].base, name = `game ${g}, ${what} at turn ${k + 1}`;
   want = want.slice(k - 1); at -= k - 1;
@@ -119,7 +100,7 @@ for (const what of ['HP', 'status', 'weather', 'another move', 'a move not read'
 // ---- somebody on the bench taken for fainted: when it comes back, that looks like a new game ----
 {
   const icon = (hp: number | null, active = false) => ({ active, hp, status: '', fainted: hp === 0 }), rest = [icon(null), icon(null), icon(null)];
-  const see = (names: string[], left: number[], hp: number, more: object[]): WatchPast => ({ script: 'eng', reading: { view: 'spectator', slots: names.map(name => ({ name, number: String(hp), bar: hp / 100, status: '' })), icons: [left.map((h, i) => icon(h, i < 2 ? names.slice(0, 2).includes(['Charizard', 'Incineroar'][i]) : names.includes('Rillaboom'))).concat(rest), [icon(hp / 100, true), icon(hp / 100, true), icon(null), ...rest]], conditions: [], ...Object.assign({}, ...more) } });
+  const see = (names: string[], left: number[], hp: number, more: object[]): Past => ({ script: 'eng', reading: { view: 'spectator', slots: names.map(name => ({ name, number: String(hp), bar: hp / 100, status: '' })), icons: [left.map((h, i) => icon(h, i < 2 ? names.slice(0, 2).includes(['Charizard', 'Incineroar'][i]) : names.includes('Rillaboom'))).concat(rest), [icon(hp / 100, true), icon(hp / 100, true), icon(null), ...rest]], conditions: [], ...Object.assign({}, ...more) } });
   const foes = ['Whimsicott', 'Farigiraf'], steps = [see(['Charizard', 'Incineroar', ...foes], [1, 1], 100, []), see(['Rillaboom', 'Incineroar', ...foes], [0.6, 0.8, 0.8], 80, []), see(['Charizard', 'Incineroar', ...foes], [0.6, 0.6, 0.6], 60, [])];
   steps[0].reading.icons![0]!.push(icon(null));
   assert.deepEqual(again(steps).turns.map(t => t.change), ['game', 'turn', 'turn']);

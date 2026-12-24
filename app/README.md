@@ -165,6 +165,8 @@ Under the graph the page tells the story of the match, and adds to it turn by tu
 - **Turning points:** the up to three turns that moved the bar most, with what happened in them ("Garchomp used Earthquake: Gholdengo fainted") and how both sides' plays were marked. Click one to go to that moment.
 - **Every play:** what each side did each turn, marked Brilliant to Blunder as in the game review, with what the engine would have played. A play is only marked if the video showed enough of it. One the engine hadn't thought of is marked a little later, once it has had time to look. Marks need Stockvish Dragonite; the turning points don't.
 
+**Who won?** When the game is over, the page says who won, in which turn and with how many Pokémon left, and marks the last turn too. It goes by the faints it read. If the video doesn't tell, as with a forfeit or a cut at the end, it asks you. **Who won?** under the teams says so at any time, and **Not right?** changes it. Over several games it keeps the score.
+
 **Something misread?** Press **Correct this turn** under the teams. You can put right who's out, HP, status, Mega Evolution, items, stat changes, weather and the like, and what each Pokémon did. Later turns are worked out again from there, and the marks with them. If the page counted a turn that wasn't one, press **This wasn't a new turn**. Where a play is missing from the table, **Fill in** opens the same form. Everything can be undone.
 
 What it reads, in any of the game's languages:
@@ -213,6 +215,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 - teams read from pictures, on the text of real screenshots in eight languages
 - following a match from what its screen shows, over 24 simulated games
 - correcting a misread turn: 12 simulated games with one thing misread at a time, which have to come out as if it was read right
+- how a watched game ended: 16 simulated games, also with lines misread and missing, which may be left open but never given to the wrong side
 - move marks and player-review mistake classification
 - board effects
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets

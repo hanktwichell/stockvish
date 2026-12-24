@@ -7,7 +7,7 @@
 set -euo pipefail
 S=/tmp/claude-0/s/101101452924/scratchpad/ladder
 BOT=${1:?usage: run-ladder.sh stockvish|stockvishy [GAMES]}
-case "$BOT" in stockvish) CRED=$S/credentials.env ;; stockvishy) CRED=$S/credentials-stockvishy.env ;; stockvishtyranitar) CRED=$S/credentials-stockvishtyranitar.env ;; stockvishdragonite) CRED=$S/credentials-stockvishdragonite.env ;; stockvishbot) CRED=$S/credentials-stockvishbot.env ;; *) echo "unknown bot $BOT"; exit 2 ;; esac
+case "$BOT" in stockvish) CRED=$S/credentials.env ;; stockvishy) CRED=$S/credentials-stockvishy.env ;; stockvishtyranitar) CRED=$S/credentials-stockvishtyranitar.env ;; stockvishdragonite) CRED=$S/credentials-stockvishdragonite.env ;; stockvishsalamence) CRED=$S/credentials-stockvishsalamence.env ;; stockvishbot) CRED=$S/credentials-stockvishbot.env ;; *) echo "unknown bot $BOT"; exit 2 ;; esac
 VERSION=${VERSION:-1.1}
 # each version plays a frozen engine: $S/vVERSION/engine (a git worktree at the version's commit, with its release binary)
 # VERSION=pilots: the pilot campaign (the teambuilder's six play styles × our 11 teams); the client is 1.1's, the engine is not used
@@ -25,7 +25,7 @@ VERSION=${VERSION:-1.1}
   const fs = require("fs"), f = "ladder/versions.json", d = JSON.parse(fs.readFileSync(f, "utf8"));
   const v = d.versions.find(x => x.version === process.argv[1]); if (!v) { console.error("no version " + process.argv[1]); process.exit(2); }
   v.start ||= new Date().toISOString().slice(0, 19) + "Z"; v.engine ||= process.argv[3];
-  if (process.argv[2] !== "StockvishTyranitar" && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
+  if (!/^Stockvish(Tyranitar|Salamence)$/.test(process.argv[2]) && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
   if (v.notes === "Not started yet.") v.notes = "";
   fs.writeFileSync(f, JSON.stringify(d, null, 1) + "\n");' "$VERSION" "$SHOWDOWN_USER" "$([ "$VERSION" = pilots ] && git -C $S/vpilots log -1 --format=%h || git log -1 --format=%h -- engine)" )
 mkdir -p $S/games
@@ -60,7 +60,7 @@ fi
 # COMBOS_FILE: a shuffled set of team × style combos (qualifier.sh)
 if [ -n "${COMBOS_FILE:-}" ]; then PLAYERARGS=(--combos "$COMBOS_FILE"); TEAMARGS=""; fi
 # a top-rated account waits longer: Showdown only reaches opponents 300 points away after 60 s
-case $BOT in stockvishbot|stockvishdragonite) TURN_MS=${TURN_MS:-120000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
+case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar) TURN_MS=${TURN_MS:-150000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
 # the same account may play best of three from another process (bo3.sh): they take turns setting the team
 LOCK=; grep -q -- '--utm-lock' harness/ladder.js && LOCK="--utm-lock $S/utm-$BOT"
 trap "kill \$PUB 2>/dev/null; publish &" EXIT   # in the background: after a lost connection the open games are waiting

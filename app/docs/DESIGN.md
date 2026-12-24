@@ -462,7 +462,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
 - `test/picture.cjs` (part of `test:ui` and `test:web`) draws a team screen and imports it by file, post link and paste. `test/serve.cjs` starts the app for both browser tests.
-- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch-text.ts` does the same with the game's messages, written out in nine languages with misread letters and some missing, and has to get every stat change right when they're read exactly. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped.
+- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch-text.ts` does the same with the game's messages, written out in nine languages with misread letters and some missing, and has to get every stat change right when they're read exactly. `test/watch-end.ts` plays games to the end and checks who won. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped. The two parts run side by side, each in its own browser; `--one-by-one` runs them in turn on a busy computer.
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
 
@@ -498,6 +498,7 @@ Choices:
 - **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.
 - **YouTube needs a shared tab.** Browsers don't let a page read an embedded player. Sharing the tab and cropping to the player (Region Capture in Chrome and Edge) does it with one click. The app doesn't download videos.
 - **Starting never waits on the browser.** Cropping, or the first picture, can stall while nothing on the page moves. So the page uses the player's place on the page until the crop arrives, tries without a crop after 2.5 seconds with no picture, and after 5 says so and offers the button again.
+- **Only the whole player is read.** Scrolled partly out of sight, its picture is cut and every place on it would be wrong, so reading waits. The bar keeps saying what it said and the hint stands below it, because the buttons under a large video can't be reached without scrolling.
 - **Private.** Frames are read on the device and never stored or sent.
 - **Captured colours are a little off.** Chromium mixes up two video colour standards when it captures a tab: a yellow of 245, 234, 160 arrives as 247, 232, 159. The colour tests are set so real frames read the same with and without that.
 - **Ask rather than guess.** A name that fits nobody (a nickname, or a hard one to read) gets the question "Who is …?". Matching more loosely isn't safe: "Fluffy" is as close to Flaaffy as a badly read name is to the right one.
@@ -547,6 +548,18 @@ The viewer can put right what was misread (`web/watch-fix.js` is the form, `src/
 - **Only positions that changed are judged again,** with a quick look at each before a deep one at the turn on show.
 - **Undo, always.** One press takes back the last correction, and a turn's own form takes back all of its own.
 - **Tested by breaking games.** `test/watch-fix.ts` misreads one thing in a simulated game, corrects it, and compares every later turn with the game as it was.
+
+### How a game ended
+
+A game's last turn has no screen of choice after it, so nothing is read there but the game's messages (`finish()` in `src/engine/watch.ts`).
+
+- **Faints decide.** Players bring four, so a side with four down has lost. After every new line the page asks the tracker whether that's so.
+- **Never the wrong side.** Over 90 simulated games 89 winners were known. With lines misread or missing and no team sheets it was 161 of 180, and none was wrong. The rest are left open, and the page asks.
+- **What the messages can't tell is asked.** "The battle has ended due to a forfeit" names nobody, and "Misty won the battle!" names a player: that counts only if "Misty sent out …" was read before, which says whose name it is. If both sides' last Pokémon go down in one turn, the page asks too. So it does when the next game starts or the video runs out with no end read.
+- **The end is a step of its own** after the last turn, like a reading without a picture. So the last turn gets its story and its marks from the same code as the others, and the end is worked out again with the rest after a correction.
+- **It gives way.** If the same game goes on after all, the end is taken back and its messages count for the turn that's coming. What the viewer said is different: only another game's screen ends that.
+- **An engine sure of the win isn't a win.** Until the game is over the bar stops at 99%.
+- **The score** goes by team, not by side, since players can sit the other way round in the next game. It says "in the games watched", because the page may have joined late.
 
 ## Sharing, comparing, notes
 

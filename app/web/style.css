@@ -451,6 +451,10 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .watch-plays td, .watch-plays th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .watch-plays th { font-size: 13px; font-weight: 500; color: var(--muted); }
 .watch-plays .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.watch-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0; }
+.watch-result:empty { display: none; }
+.watch-result:focus { outline: none; }
+.watch-ask-won { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .watch-who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 8px 12px; background: var(--mark); border-radius: 4px; }
 .fix { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); }
 .fix h3 { margin: 0; outline: none; }
