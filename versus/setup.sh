@@ -17,7 +17,8 @@ for v in "$@"; do
   if [ "${n:0:1}" = t ]; then cargo build -q --release --manifest-path "$W/$n/tyranitar/ladder/Cargo.toml"
   elif [ "${n:0:1}" = s ]; then RUSTFLAGS="-C target-cpu=native" cargo build -q --release --manifest-path "$W/$n/salamence/Cargo.toml"   # built for this machine's processor, as its docs ask
   else (cd "$W/$n/engine" && cargo build -q --release); first=${first:-$n}; fi
+  any=${any:-$n}
 done
-(cd "$W/$first/engine" && SHOWDOWN_DIR=$sd node tools/held_book.js "$here/results/teams.txt" "$W/book/book.json")
+(cd "$W/${first:-$any}/engine" && SHOWDOWN_DIR=$sd node tools/held_book.js "$here/results/teams.txt" "$W/book/book.json")
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $W/book/book.json" | sha256sum -c -
 echo "ready: $W"
