@@ -1,0 +1,303 @@
+|t:|1798123847
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1915
+|player|p2|Opponent|169|1844
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798123855
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798123859
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|move|p2a: Sneasler|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|178/200
+|move|p1a: Ninetales|Encore|p2a: Sneasler
+|-start|p2a: Sneasler|Encore
+|move|p2b: Heatran|Flamethrower|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|142/200
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|154/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798123863
+|-activate|p2a: Sneasler|move: Struggle
+|move|p2a: Sneasler|Struggle|p1a: Ninetales
+|-damage|p1a: Ninetales|130/152
+|-damage|p2a: Sneasler|75/100|[from] recoil
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-damage|p2a: Sneasler|28/100
+|move|p2b: Heatran|Flamethrower|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|118/200
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|130/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798123867
+|cant|p2a: Sneasler|slp
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Flamethrower|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Milotic|Hypnosis|p2b: Heatran|[miss]
+|-miss|p1b: Milotic|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|142/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798123868
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|4
+|
+|t:|1798123872
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-crit|p2a: Dondozo
+|-damage|p2a: Dondozo|43/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Dondozo|Order Up|p1b: Milotic
+|-damage|p1b: Milotic|86/200
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo|[miss]
+|-miss|p1b: Milotic|p2a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|49/100|[from] item: Leftovers
+|-heal|p1b: Milotic|98/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798123875
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-weather|none
+|-heal|p2a: Dondozo|55/100|[from] item: Leftovers
+|-heal|p1b: Milotic|110/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798123877
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo|[miss]
+|-miss|p1b: Milotic|p2a: Dondozo
+|move|p2a: Dondozo|Earthquake|p1a: Staraptor|[spread] p1b
+|-immune|p1a: Staraptor
+|-damage|p1b: Milotic|39/200
+|
+|-heal|p1b: Milotic|51/200|[from] item: Leftovers
+|-heal|p2a: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798123880
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p1b: Milotic|63/200|[from] item: Leftovers
+|-heal|p2a: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798123882
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|48/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo|[miss]
+|-miss|p1b: Milotic|p2a: Dondozo
+|move|p2a: Dondozo|Order Up|p2b: Tatsugiri|[notarget]
+|-fail|p2a: Dondozo
+|
+|-heal|p1b: Milotic|75/200|[from] item: Leftovers
+|-heal|p2a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798123885
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p1b: Milotic|87/200|[from] item: Leftovers
+|-heal|p2a: Dondozo|60/100|[from] item: Leftovers
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798123888
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|40/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Dondozo|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|3/189
+|-damage|p2a: Dondozo|13/100|[from] Recoil
+|move|p1b: Milotic|Hypnosis|p2a: Dondozo
+|-status|p2a: Dondozo|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Dondozo|19/100 slp|[from] item: Leftovers
+|-heal|p1b: Milotic|99/200|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798123891
+|switch|p1b: Kingambit|Kingambit, L50, M|203/203
+|cant|p2a: Dondozo|slp
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Dondozo
+|
+|upkeep
+|
+|t:|1798123891
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|12
+|
+|t:|1798123893
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Tatsugiri|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|32/100
+|
+|upkeep
+|
+|t:|1798123894
+|switch|p1a: Milotic|Milotic, L50, F|99/200
+|turn|13
+|
+|t:|1798123897
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Heatran|Flamethrower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|17/203
+|move|p1a: Milotic|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|111/200|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798123899
+|move|p2b: Tatsugiri|Protect||[still]
+|-fail|p2b: Tatsugiri
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p2a: Heatran|slp
+|move|p1a: Milotic|Muddy Water|p2b: Tatsugiri|[spread] p2a,p2b
+|-supereffective|p2a: Heatran|1
+|-resisted|p2b: Tatsugiri|2
+|-damage|p2a: Heatran|54/100 slp
+|-damage|p2b: Tatsugiri|27/100
+|
+|-heal|p1a: Milotic|123/200|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798123901
+|-curestatus|p2a: Heatran|slp|[msg]
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Tatsugiri
+|-crit|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|move|p1a: Milotic|Muddy Water|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Milotic|135/200|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798123903
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Heatran|Flamethrower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Milotic|Muddy Water|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishTyranitar
