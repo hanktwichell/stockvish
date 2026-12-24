@@ -17,6 +17,8 @@ let labels = null; for (const f of ['..', '../..']) try { labels ||= JSON.parse(
 
 /** Which version played: Tyranitar from a folder named after its version, Dragonite v1.7 by its reply network. */
 const version = p => { const t = /tyranitar-v([\d.]+)\//.exec(p || ''); return t ? 'tyranitar-' + t[1] : /reply_v17/.test(p || '') ? '1.7' : null; };
+/** A room's name without the code that lets people into a private one; private games get no replay link either. */
+const open = room => room.replace(/^((battle|game-bestof\d+)-[a-z0-9]+-\d+)-.*/, '$1');
 /** What a side brought, leads first, by the names shown at preview. */
 function brought(log, side) {
   const s = [], nick = {};
@@ -32,11 +34,11 @@ for (const f of files.filter(f => f.startsWith('game-bestof'))) {
   const gs = m.games.map(r => games.get(r)).filter(Boolean); if (!gs.length) continue;
   const name = ((gs[0].log || []).find(l => l.startsWith(`|player|${gs[0].side}|`)) || '').split('|')[3] || '', foe = gs[0].side === 'p1' ? 'p2' : 'p1', id = toID(m.opponent);
   const R = Object.assign({}, ...gs.map(g => ratings(g.raw))), us = R[toID(name)], them = R[id], t = (gs[0].raw || []).find(l => /^\|t:\|\d/.test(l));
-  matches.push({room: m.room, date: t ? new Date(+t.slice(4) * 1000).toISOString() : m.ended, result: m.result, wins: m.wins, losses: m.losses, version: version(gs[0].player), arm: m.arm,
+  matches.push({room: open(m.room), date: t ? new Date(+t.slice(4) * 1000).toISOString() : m.ended, result: m.result, wins: m.wins, losses: m.losses, version: version(gs[0].player), arm: m.arm,
     bot: name.replace(/^[^A-Za-z0-9]+/, ''), team: clean(m.teamName), rating: us ? us.before : gs[0].ratings[gs[0].side] ?? null, ratingAfter: us ? us.after : null, oppRating: them ? them.before : gs[0].ratings[foe] ?? null,
     opp: labels && id ? crypto.createHash('sha256').update(labels.salt + id).digest('hex').slice(0, 10) : null, oppBot: labels ? labels.ranks[id] ?? null : null,
     oppTeam: (gs[0].log || []).filter(l => l.startsWith(`|poke|${foe}|`)).map(l => l.split('|')[3].split(',')[0]), note: m.note ? 'ended early' : null,
-    games: gs.map(g => ({result: g.result, turns: g.turns, ourBrought: brought(g.log || [], g.side), oppBrought: brought(g.log || [], g.side === 'p1' ? 'p2' : 'p1'), openSheets: !!g.ots, replay: g.replay || null}))});
+    games: gs.map(g => ({result: g.result, turns: g.turns, ourBrought: brought(g.log || [], g.side), oppBrought: brought(g.log || [], g.side === 'p1' ? 'p2' : 'p1'), openSheets: !!g.ots, replay: g.room === open(g.room) && g.replay || null}))});
 }
 matches.sort((a, b) => b.date.localeCompare(a.date));
 fs.writeFileSync(out, JSON.stringify({about: 'Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.', updated: new Date().toISOString(), matches}, null, 1) + '\n');
