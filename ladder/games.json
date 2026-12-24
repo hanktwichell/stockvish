@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:12:39.934Z",
+ "updated": "2026-12-24T22:13:30.238Z",
  "versions": [
   {
    "version": "1.0",
@@ -920,6 +920,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733998146",
+   "date": "2026-12-24T22:12:07.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "salamence-1.0",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1712,
+   "ratingAfter": 1696,
+   "oppRating": 1775,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Gardevoir",
+    "Indeedee-F",
+    "Regidrago",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Farigiraf",
+    "Incineroar",
+    "Primarina",
+    "Regidrago",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Primarina",
+    "Incineroar",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Mega Salamence / Annihilape / Farigiraf",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733998146",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733998146.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733998146.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733998126",
+   "date": "2026-12-24T22:12:03.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+   "teamId": null,
+   "rating": 1738,
+   "ratingAfter": 1717,
+   "oppRating": 1724,
+   "opp": "c8bb12d446",
+   "oppBot": true,
+   "ourBrought": [
+    "Archaludon",
+    "Golisopod",
+    "Pelipper",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Golisopod",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Sinistcha",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Grimmsnarl",
+    "Sinistcha",
+    "Archaludon"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733998126",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733998126.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733998126.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733997825",
    "date": "2026-12-24T22:11:15.000Z",
