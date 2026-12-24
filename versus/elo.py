@@ -6,7 +6,7 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'t16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'s10': 'Salamence v1.0', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
 MATCHES = [('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
@@ -20,7 +20,7 @@ MATCHES = [('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't1
 def who(g):
     v, a = g['version'], g['arm']
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
-    return 'pilots' if v == 'pilots' else ('t' + v[10:] if v.startswith('tyranitar-') else 'd' + v).replace('.', '')
+    return 'pilots' if v == 'pilots' else ((v[0] + v.split('-')[1]) if '-' in v else 'd' + v).replace('.', '')   # tyranitar-1.7: t17
 G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
