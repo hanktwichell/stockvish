@@ -1605,3 +1605,7 @@ See the log at the end of this file.
     time, so it promises too much against an engine; as a judge of a game between engines, take it with that in mind.
   - Tested and refuted: that we lead Mega Raichu-Y too rarely (15% of games with its teams, Salamence 32%, Tyranitar 33%). Against each team's own average, our Raichu leads did +2 to
     +7 points in the four matches (each ± 9 to 10), theirs -4 ± 7 and -2 ± 4; on the ladder Team S did worse when we led it (-6.0 ± 2.9 against the rating's expectation, +0.4 ± 2.5 without it).
+- Dec 24, **the ten tuned teams also gain against an opponent that searches as deeply as we do: +4.4 ± 1.6 points**, all ten up (600 new games a version and team, v1.7's search at 50 ms on
+  both sides, original against tuned on the same games). Raichu-Y Staraptor +7.8 ± 5.1, S +7.2 ± 5.1, Raichu-Y Salamence +5.8 ± 4.9, The Martyrs +5.7 ± 4.7, Froslass Staraptor +5.7 ± 4.9,
+  Perish Gengar +5.3 ± 4.6, Salamence Kingambit +1.8 ± 5.1, Gardevoir Trick Room +1.8 ± 4.5, Floette Goodstuff +1.7 ± 5.0, Froslass Veil +1.0 ± 5.1. The spreads were tuned against fast
+  players only, so the gain isn't a trick that works on them alone. Still open: people on the ladder.
