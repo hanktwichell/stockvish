@@ -111,6 +111,7 @@ async function init() {
   $('#engine').addEventListener('change', renderThink);
   renderThink();
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  Fair.start();
   $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
   Picture.init({
     api, format: () => S.format,
@@ -195,6 +196,7 @@ function showTab(name) {
   $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
   $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
+  if (name === 'fair') Fair.show();
 }
 
 async function loadSpecies() {

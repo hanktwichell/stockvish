@@ -1,0 +1,300 @@
+{
+ "made": "2026-12-24",
+ "features": [
+  "log human",
+  "given up",
+  "given up, first 5 points",
+  "given up, log odds",
+  "engine's pick",
+  "engine's mix",
+  "switches",
+  "Protects",
+  "Mega Evolves",
+  "frees a Choice item"
+ ],
+ "weights": {
+  "people": [
+   0.7162,
+   -0.2661,
+   -0.8142,
+   -0.6455,
+   -0.6509,
+   0.878,
+   0.7003,
+   0.5802,
+   -0.4519,
+   -0.0866
+  ],
+  "engines": [
+   0.3997,
+   -0.6686,
+   -0.3829,
+   -0.9543,
+   0.3848,
+   0.2105,
+   0.4677,
+   0.833,
+   0.3613,
+   0.028
+  ]
+ },
+ "people": {
+  "phi": 1.6,
+  "tau": 0.0,
+  "count": 47,
+  "highest": [
+   2.12,
+   2.08,
+   1.64,
+   1.6,
+   1.49,
+   1.42,
+   1.08,
+   0.99,
+   0.9,
+   0.89,
+   0.83,
+   0.8,
+   0.8,
+   0.73,
+   0.73,
+   0.71,
+   0.7,
+   0.66,
+   0.65,
+   0.59
+  ]
+ },
+ "variance": 0.5053,
+ "engines": {
+  "mean": 0.2796,
+  "variance": 0.5931,
+  "phi": 1.4,
+  "tau": 0.0
+ },
+ "caught": [
+  [
+   13.1,
+   10.4
+  ],
+  [
+   26.2,
+   21.9
+  ],
+  [
+   39.3,
+   35.5
+  ],
+  [
+   52.4,
+   45.4
+  ],
+  [
+   65.6,
+   54.1
+  ],
+  [
+   78.7,
+   60.9
+  ],
+  [
+   104.9,
+   72.9
+  ],
+  [
+   131.1,
+   80.6
+  ],
+  [
+   157.3,
+   86.3
+  ],
+  [
+   209.8,
+   92.2
+  ],
+  [
+   262.2,
+   95.6
+  ],
+  [
+   393.3,
+   98.9
+  ]
+ ],
+ "least": 25,
+ "power": [
+  {
+   "name": "Engine: Dragonite",
+   "by": [
+    [
+     1,
+     20
+    ],
+    [
+     2,
+     27
+    ],
+    [
+     3,
+     41
+    ],
+    [
+     5,
+     64
+    ],
+    [
+     8,
+     87
+    ],
+    [
+     12,
+     97
+    ],
+    [
+     20,
+     100
+    ]
+   ]
+  },
+  {
+   "name": "Engine: Tyranitar",
+   "by": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     3,
+     27
+    ],
+    [
+     5,
+     41
+    ],
+    [
+     8,
+     55
+    ],
+    [
+     12,
+     70
+    ],
+    [
+     20,
+     88
+    ]
+   ]
+  },
+  {
+   "name": "Engine: Salamence",
+   "by": [
+    [
+     1,
+     11
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     3,
+     38
+    ],
+    [
+     5,
+     56
+    ],
+    [
+     8,
+     77
+    ],
+    [
+     12,
+     91
+    ],
+    [
+     20,
+     99
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "key": "top",
+   "name": "Tournament players, finished in the top 16",
+   "turns": 140,
+   "givenUp": 9.51,
+   "error": 2.44,
+   "picks": 21.4,
+   "top3": 38.6,
+   "blunders": 20.7
+  },
+  {
+   "key": "all",
+   "name": "Tournament players, all",
+   "turns": 533,
+   "givenUp": 9.43,
+   "error": 1.19,
+   "picks": 20.1,
+   "top3": 36.6,
+   "blunders": 22.5
+  },
+  {
+   "key": "engines",
+   "name": "Engines, all three",
+   "turns": 269,
+   "givenUp": 6.45,
+   "error": 1.61,
+   "picks": 26.8,
+   "top3": 47.2,
+   "blunders": 12.3,
+   "engine": true
+  },
+  {
+   "key": "dragonite",
+   "name": "Stockvish Dragonite",
+   "turns": 83,
+   "givenUp": 5.83,
+   "error": 6.97,
+   "picks": 32.5,
+   "top3": 55.4,
+   "blunders": 10.8,
+   "engine": true
+  },
+  {
+   "key": "tyranitar",
+   "name": "Stockvish Tyranitar",
+   "turns": 63,
+   "givenUp": 6.68,
+   "error": 5.71,
+   "picks": 22.2,
+   "top3": 46.0,
+   "blunders": 12.7,
+   "engine": true
+  },
+  {
+   "key": "salamence",
+   "name": "Stockvish Salamence",
+   "turns": 123,
+   "givenUp": 6.76,
+   "error": 0.69,
+   "picks": 25.2,
+   "top3": 42.3,
+   "blunders": 13.0,
+   "engine": true
+  }
+ ],
+ "text": {
+  "human": "(draft)",
+  "groups": "(draft)",
+  "trust": [
+   "(draft)"
+  ]
+ }
+}
