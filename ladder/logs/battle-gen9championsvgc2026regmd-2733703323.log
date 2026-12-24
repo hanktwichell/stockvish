@@ -1,0 +1,174 @@
+|t:|1798094185
+|gametype|doubles
+|player|p1|Stockvishy|266|1717
+|player|p2|Opponent|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798094193
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|177/177
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798094196
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Metagross|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Basculegion|Last Respects|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798094198
+|switch|p1a: Heatran|Heatran, L50, M|168/168
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798094201
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|124/197
+|-unboost|p1b: Basculegion|spa|1
+|move|p1b: Basculegion|Last Respects|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Heatran|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798094203
+|move|p2b: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|42/197
+|move|p2a: Heatran|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Heatran|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|25/100
+|-unboost|p2a: Heatran|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798094203
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798094206
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Heatran
+|-activate|p2a: Heatran|move: Psychic Terrain
+|move|p1a: Heatran|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798094209
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|44/168
+|move|p1a: Heatran|Earth Power|p2b: Indeedee
+|-damage|p2b: Indeedee|68/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Rillaboom|166/199|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Rillaboom|126/199|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1798094209
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|6
+|
+|t:|1798094211
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Heatran|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|44/100
+|-damage|p1b: Rillaboom|101/199|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1798094214
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Heatran|Heat Wave|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1798094216
+|move|p2b: Whimsicott|Moonblast|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|28/168
+|move|p2a: Heatran|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent
