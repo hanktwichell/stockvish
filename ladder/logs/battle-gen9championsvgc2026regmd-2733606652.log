@@ -1,0 +1,207 @@
+|t:|1798075302
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1846
+|player|p2|Opponent|1|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798075309
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798075312
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Raichu|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|142/150
+|cant|p1a: Ninetales|flinch
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798075314
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/100
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|61/100
+|-damage|p2b: Raichu|51/100
+|-status|p2a: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798075316
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|3
+|
+|t:|1798075318
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|-curestatus|p2a: Kingambit|frz|[msg]
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|127/189
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor|[miss]
+|-miss|p2b: Raichu|p1b: Staraptor
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|44/100
+|-damage|p2b: Raichu|0 fnt
+|-status|p2a: Kingambit|frz
+|faint|p2b: Raichu
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798075318
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Camerupt|Camerupt, L50, M|100/100
+|turn|4
+|
+|t:|1798075320
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2b: Camerupt|Camerupt|Cameruptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Camerupt|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2a: Farigiraf|Thunderbolt|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798075322
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Camerupt|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-damage|p1a: Staraptor|58/189
+|move|p2a: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|95/150
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798075324
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|53/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|move|p2b: Camerupt|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798075325
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|142/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|7
+|
+|t:|1798075327
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Camerupt
+|-activate|p2b: Camerupt|move: Protect
+|move|p1b: Ninetales|Encore|p2b: Camerupt
+|-activate|p2b: Camerupt|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798075329
+|move|p1a: Staraptor|Brave Bird|p2b: Camerupt
+|-damage|p2b: Camerupt|46/100
+|-damage|p1a: Staraptor|27/189|[from] Recoil
+|move|p1b: Ninetales|Encore|p2b: Camerupt
+|-start|p2b: Camerupt|Encore
+|move|p2b: Camerupt|Protect||[still]
+|-fail|p2b: Camerupt
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798075332
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Ninetales|Blizzard|p2b: Camerupt
+|-activate|p2b: Camerupt|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798075334
+|move|p2b: Camerupt|Protect||[still]
+|-fail|p2b: Camerupt
+|move|p1a: Staraptor|Close Combat|p2b: Camerupt
+|-damage|p2b: Camerupt|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Camerupt
+|
+|win|StockvishTyranitar
