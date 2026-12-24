@@ -89,6 +89,7 @@ ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
 - `--player` (default `search:20:hp=0.9:max:p=48:te=5`) and `--strong`: the two players. The strong player and any player with `hp=` also get the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
 - `--pool`: where real sets come from.
 - `--spreadopt 0`: turns off spreadopt's spread proposals.
+- `--lock "Pelipper,Charizard"`: these members are never swapped out and keep their ability. Their moves, items and spreads can still change. For a team that has to stay what it is, such as a weather team.
 - `--records 1`: weigh member swaps by real tournament records (`results/records/ratings.json`, made by `scripts/record-rating.py`). A swap's prior grows by exp(5 × the gain in rating). It only decides which swaps are tried first; games still decide what is kept. Off by default.
 - `--lists 1`: use whole sets from the 1,322 published Reg M-D tournament lists the app counted (`app/src/data/lists/`). Off by default. It does two things:
   - A new member gets the most used real set whose item is free. Without it, the most typical set of the small pool can be an odd one: Rillaboom came with Miracle Seed, while 690 of 800 real Rillaboom run one of two Assault Vest sets.
