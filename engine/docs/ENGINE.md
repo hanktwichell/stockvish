@@ -1566,3 +1566,7 @@ See the log at the end of this file.
   than matchups against their whole six do (0.0017 ±0.0012). So v1.8's 92% repeats after a win stay. A prepared opponent could still use them.
   - The memory's formula is about as good as one fitted freely to the same history: 2.256 with `mw=0.9/4/0.35` or so, 2.261 for a conditional logit with eight
     terms. The preview network under the same logit reaches 2.231, so what is left to gain is in the first guess, not in the memory.
+- Dec 24, **what the memory is worth against people: about 1.7 points of win chance a preview in games 2 and 3** (`mw=0.9/4/0.35` +1.72 ±1.69, `mw=0.9/4` +1.54
+  ±1.80, against no memory). 800 previews from games 2 and 3 of public open-sheet sets: the engine picks its four in the player's place, then the game is played on
+  32 times against the four the opponent really brought (fast players for both). After a game the opponent won, +3.47 ±2.51; after one they lost, -0.17 ±2.21, as
+  the numbers on repeated leads suggest. In v1.8's match against v1.7 games 2 and 3 looked much better than that because v1.7 repeats itself.
