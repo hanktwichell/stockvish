@@ -1,0 +1,155 @@
+|t:|1798097141
+|gametype|doubles
+|player|p1|Stockvishy|266|1579
+|player|p2|Opponent|265|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798097184
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|1
+|
+|t:|1798097202
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|126/202
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Milotic|Muddy Water|p2a: Staraptor|[spread] p2a,p2b
+|-crit|p2b: Gholdengo
+|-damage|p2a: Staraptor|66/100
+|-damage|p2b: Gholdengo|35/100
+|-unboost|p2b: Gholdengo|accuracy|1
+|move|p2b: Gholdengo|Shadow Ball|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|44/202
+|-damage|p2b: Gholdengo|26/100|[from] item: Life Orb
+|
+|-heal|p1b: Milotic|56/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798097219
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Staraptor|91/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Milotic|Muddy Water|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|78/100
+|-unboost|p2b: Sinistcha|accuracy|1
+|
+|-heal|p1b: Milotic|68/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798097233
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1a: Staraptor|Brave Bird|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|1/100
+|-damage|p1a: Staraptor|135/162|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|-damage|p1a: Staraptor|91/162|[from] Recoil
+|move|p1b: Milotic|Muddy Water|p2b: Sinistcha|[spread] p2a,p2b
+|-resisted|p2b: Sinistcha|1
+|-damage|p2a: Staraptor|58/100
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798097235
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|26/100
+|turn|4
+|
+|t:|1798097251
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798097251
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|5
+|
+|t:|1798097264
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Staraptor|55/162|[from] Recoil
+|move|p1b: Arcanine|Flare Blitz|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798097270
+|move|p2b: Excadrill|Protect||[still]
+|-fail|p2b: Excadrill
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|68/100
+|-damage|p1a: Staraptor|36/162|[from] Recoil
+|move|p1b: Arcanine|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

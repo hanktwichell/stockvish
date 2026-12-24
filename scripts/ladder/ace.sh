@@ -21,8 +21,10 @@ while :; do
   W=; rm -f $S/handover-$BOT
   # on the stand-in: finish its games and stop when the rank comes, or when BOT is told to stop or pause
   if [ "$PLAY" != "$BOT" ]; then ( while sleep $EVERY; do if [ -e $S/STOP-$BOT ] || [ -e $S/PAUSE-$BOT ] || ranked; then touch $S/handover-$BOT $S/STOP-$PLAY; exit; fi; done ) & W=$!; fi
+  t0=$(date +%s)
   VERSION=$V COMBOS_FILE=$S/combos-$BOT.json CONC=$CONC bash $S/run-ladder.sh $PLAY $n
   [ -z "$W" ] || kill $W 2>/dev/null
   if [ "$PLAY" != "$BOT" ] && [ -e $S/STOP-$PLAY ] && [ ! -e $S/handover-$BOT ]; then echo "=== stop file for $PLAY"; exit 0; fi
-  sleep ${GAP:-20}
+  # a lost connection: back quickly, games may be waiting for us; slower when it ended soon after starting
+  sleep ${GAP:-$(( $(date +%s) - t0 > 300 ? 4 : 20 ))}
 done

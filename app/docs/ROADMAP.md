@@ -55,13 +55,14 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
+- **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
 
 ## Next up
 
 0. **Watching a match, next steps.**
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
-   - Correct a misread turn in place, without going to the board.
+   - Put in a turn the page missed. A misread turn can be corrected or taken out, but not added.
    - Say how a game ended. The last turn has no screen after it, and the win message names a player, not a side.
    - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 

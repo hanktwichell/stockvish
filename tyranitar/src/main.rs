@@ -112,6 +112,29 @@ fn duel(a: &[String], o: &HashMap<String, String>) {
     for (p, q) in x.iter().zip(&y) { let (base, d, se) = opt::duel(p, q, &f, num(o, "games", 4000), Budget { scout: num(o, "scout", 128), width: match o.get("pilot").map(|x| x.as_str()) { Some("full") => FULL, Some("best") => BEST, _ => WIDE }, ..b }, num(o, "seed", 1)); println!("{:.3} {:+.1}% ± {:.1}  {}", base, 100.0 * d, 100.0 * se, p.name); s += d; v.push(d); }
     let n = v.len() as f64; let m = s / n; println!("mean {:+.1}% ± {:.1}", 100.0 * m, 100.0 * (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0) / n).sqrt());
 }
+/// Moves, items and Pokémon that would do better on a team, against a file's teams; the best are checked against `fresh` ones
+fn change(a: &[String], o: &HashMap<String, String>) {
+    use tyranitar::change::*;
+    let teams = read_teams(&a[1]); let need = |k: &str| o.get(k).map(|f| read_teams(f)).unwrap_or_else(|| { eprintln!("change needs {k}=FILE"); std::process::exit(2) });
+    let (mut foes, mut fresh) = (need("opponents"), need("fresh")); let known = o.get("known").map_or_else(|| parse_teams(include_str!("../data/teams.txt"), "teams").0, |f| read_teams(f)); let pool = Pool::new(&[(&known, 1.0)]);
+    let seed: u64 = num(o, "seed", 1); Rng::new(seed).shuffle(&mut foes); Rng::new(seed + 1).shuffle(&mut fresh); let only: Vec<String> = o.get("only").map_or(vec![], |s| s.split(',').map(to_id).collect());
+    let w = Wide { moves: num(o, "moves", 0.03), items: num(o, "items", 0.03), sets: num(o, "sets", 8), species: num(o, "species", 50), each: num(o, "each", 2), megas: num(o, "megas", 2) };
+    let p = Plan { foes: num(o, "foes", 48), rounds: num(o, "rounds", 5), keep: num(o, "keep", 24), scout: num(o, "scout", 96), games: num(o, "games", 8), threads: num(o, "threads", 4) }; let mut text = String::new();
+    for t in &teams {
+        let cs: Vec<Change> = match o.get("tries") { Some(f) => read_teams(f).into_iter().filter(|x| x.sets.len() == t.sets.len()).map(|x| Change { what: x.name.clone(), slot: 0, team: x }).collect(), None => changes(t, &pool, &w, &|s| only.is_empty() || only.contains(&dex().species[s.species as usize].id)) }; println!("{}: {} changes", t.name, cs.len()); if o.contains_key("list") { for c in &cs { println!("  {}", c.what); } continue; }
+        let r = race(t, &cs, &foes, &p, seed, &mut |l| eprintln!("  {l}")); let r: Vec<_> = r.into_iter().take(p.keep).collect();
+        let fm: Vec<Vec<_>> = fresh.iter().map(|t| t.sets.iter().map(tyranitar::battle::Mon::new).collect()).collect(); let all: Vec<&Team> = std::iter::once(t).chain(r.iter().map(|x| &cs[x.0].team)).collect(); let n = num(o, "confirm", 600); let y = compare(&all, &fm, 0..n, p.scout, p.games, p.threads, seed ^ 0xC0F, false);
+        let mut s: Vec<(usize, Score, Score)> = r.iter().enumerate().map(|(k, x)| (x.0, x.1, score(&y[0], &y[k + 1], p.games))).collect(); s.sort_by(|a, b| b.2.gain.total_cmp(&a.2.gain)); println!("  the team as it is wins {:.1}% of {} new games\n  in new games     in the race", 100.0 * s[0].2.base, s[0].2.games);
+        for (i, x, z) in &s { println!("  {:+5.1}% ± {:.1}   {:+5.1}% ± {:.1}   {}", 100.0 * z.gain, 196.0 * z.se, 100.0 * x.gain, 196.0 * x.se, cs[*i].what); text += &cs[*i].team.paste(); text += "\n"; }
+    }
+    if let Some(f) = o.get("out") { std::fs::write(f, text).unwrap(); }
+}
+/// Win chances of whole teams against a file's teams, by the quick players
+fn rate(a: &[String], o: &HashMap<String, String>) {
+    let (t, f) = (read_teams(&a[1]), read_teams(&a[2])); let fm: Vec<Vec<_>> = f.iter().map(|t| t.sets.iter().map(tyranitar::battle::Mon::new).collect()).collect(); let g = num(o, "games", 8); let all: Vec<&Team> = t.iter().collect(); let t0 = std::time::Instant::now();
+    let y = tyranitar::change::compare(&all, &fm, 0..num(o, "foes", f.len()), num(o, "scout", 96), g, num(o, "threads", 4), num(o, "seed", 1), false);
+    for (t, y1) in t.iter().zip(&y) { let s = tyranitar::change::score(&y[0], y1, g); println!("  {:.1}%   {:+.1} ± {:.1}   {}", 100.0 * (s.base + s.gain), 100.0 * s.gain, 196.0 * s.se, t.name); } eprintln!("{:.0} s", t0.elapsed().as_secs_f64());
+}
 const HELP: &str = "Tyranitar: stat point spreads for the current metagame
 
   tyranitar optimize TEAMS [seconds=90] [out=FILE] [lock=A,B] [only=A,B] [asof=DATE] [reg=M-D] [exclude=TEAMS]
@@ -123,6 +146,12 @@ const HELP: &str = "Tyranitar: stat point spreads for the current metagame
       opponents drawn from the expected metagame, as pastes
   tyranitar fill TEAMS [out=FILE]
       likely spreads for sets that show none (open team sheets)
+  tyranitar change TEAMS opponents=FILE fresh=FILE [only=A,B] [out=FILE] [megas=2] [species=50] [each=2] [sets=8]
+                          [tries=FILE]
+      which single change of a move, item, set or Pokémon would help each team most, checked against fresh opponents;
+      with tries=FILE, which of that file's versions of the team
+  tyranitar rate TEAMS OPPONENTS
+      how often each team wins in quick games
   tyranitar duel OLD NEW OPPONENTS [games=4000]
       two versions of the same teams in paired games; only stat points and natures may differ
   tyranitar backtest
@@ -134,6 +163,6 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let o: HashMap<String, String> = a.iter().filter_map(|x| x.split_once('=')).map(|(a, b)| (a.trim_start_matches('-').to_string(), b.to_string())).collect();
     let m = Meta::load().unwrap_or_else(|e| { eprintln!("{e}"); std::process::exit(1) });
-    match a.first().map(|s| s.as_str()) { Some("backtest") => backtest(&m), Some("meta") => show_meta(&m, &o), Some("field") => write_field(&m, &o), Some("fill") if a.len() > 1 => fill(&m, &a, &o), Some("duel") if a.len() > 3 => duel(&a, &o), Some("optimize") if a.len() > 1 => optimize(&m, &a, &o),
+    match a.first().map(|s| s.as_str()) { Some("backtest") => backtest(&m), Some("meta") => show_meta(&m, &o), Some("field") => write_field(&m, &o), Some("fill") if a.len() > 1 => fill(&m, &a, &o), Some("change") if a.len() > 1 => change(&a, &o), Some("rate") if a.len() > 2 => rate(&a, &o), Some("duel") if a.len() > 3 => duel(&a, &o), Some("optimize") if a.len() > 1 => optimize(&m, &a, &o),
         _ => { eprint!("{HELP}"); std::process::exit(2) } }
 }

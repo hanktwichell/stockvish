@@ -1,0 +1,171 @@
+|t:|1798092171
+|gametype|doubles
+|player|p1|Opponent|aromalady|1713
+|player|p2|Stockvishy|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, F, shiny|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798092197
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1798092218
+|switch|p1b: Raichu|Raichu, L50, F, shiny|100/100
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|158/185
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Regieleki|Thunderbolt|p1b: Raichu
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|cant|p2b: Garchomp|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798092230
+|move|p1b: Raichu|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|142/185
+|-damage|p1b: Raichu|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Regieleki|Electroweb|p1a: Sneasler|[spread] p1a
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|-damage|p1a: Sneasler|61/100
+|-unboost|p1a: Sneasler|spe|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|27/185
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|48/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798092249
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F, shiny
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Raichu|Zap Cannon|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|
+|t:|1798092262
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798092266
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Regieleki|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|45/100
+|-status|p1a: Kingambit|par
+|move|p1b: Raichu|Zap Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|108/207
+|-status|p2b: Rillaboom|par
+|
+|-heal|p1b: Raichu|93/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|120/207 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|51/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798092280
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-damage|p1a: Kingambit|42/100 par|[from] item: Life Orb
+|move|p2a: Regieleki|Thunderbolt|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-heal|p2a: Regieleki|10/157|[from] Grassy Terrain
+|-heal|p1b: Raichu|99/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|132/207 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|47/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798092290
+|move|p1a: Kingambit|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1a: Kingambit|38/100 par|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Raichu|100/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|43/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798092292
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Garchomp|Garchomp, L50, F|27/185
+|turn|7
+|
+|t:|1798092318
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p2b: Garchomp|38/185|[from] Grassy Terrain
+|-heal|p1a: Kingambit|49/100 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798092326
+|move|p1a: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Kingambit|37/100 par|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1a: Kingambit|28/100 par|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent

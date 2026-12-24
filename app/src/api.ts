@@ -188,10 +188,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   }
   if (method === 'POST' && p === '/api/watch') {
     // A match on video: what the page read off a frame (web/battle-image.js), as the next board.
-    const { watch } = await import('./engine/watch.ts');
+    // `steps`: the match over again from some point on, with the viewer's corrections. `menu`: what those can be.
+    const { watch, watchAgain, watchMenu } = await import('./engine/watch.ts');
     const f = await factoryFor(body.format);
     if (!f.champions) throw new Error('Videos are read from Pokémon Champions battles. Choose one of its regulations at the top first.');
-    return send(200, watch(f, body));
+    return send(200, body.steps ? watchAgain(f, body) : body.menu ? watchMenu(f, body) : watch(f, body));
   }
   if (method === 'POST' && p === '/api/grade') {
     // Marks for plays, from the engine's ranking of the position: one that was made ('mine', its place there), or one

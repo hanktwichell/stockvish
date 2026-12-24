@@ -1,0 +1,247 @@
+|t:|1798094245
+|gametype|doubles
+|player|p1|Opponent|266|1734
+|player|p2|Stockvishy|266|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798094254
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798094256
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Raichu|Fake Out|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|96/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Metagross|flinch
+|move|p2b: Milotic|Hypnosis|p1a: Metagross
+|-status|p1a: Metagross|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|2
+|
+|t:|1798094259
+|move|p1b: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|cant|p1a: Metagross|slp
+|move|p2a: Raichu|Zap Cannon|p1a: Metagross
+|-damage|p1a: Metagross|15/100 slp
+|move|p2b: Milotic|Hypnosis|p1a: Metagross|[miss]
+|-miss|p2b: Milotic|p1a: Metagross
+|
+|upkeep
+|turn|3
+|
+|t:|1798094261
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|move|p1b: Whimsicott|Moonblast|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|130/164
+|-curestatus|p1a: Metagross|slp|[msg]
+|move|p1a: Metagross|Psychic Fangs|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|71/164
+|move|p2a: Raichu|Zap Cannon|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|40/100
+|-status|p1b: Whimsicott|par
+|
+|upkeep
+|turn|4
+|
+|t:|1798094263
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Metagross|Stomping Tantrum|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798094266
+|move|p1b: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1a: Metagross|Stomping Tantrum|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798094268
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798094270
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|43/202
+|move|p2b: Rillaboom|Wood Hammer|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2b: Rillaboom|199/207|[from] Recoil
+|
+|-heal|p2a: Milotic|55/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798094270
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|7
+|
+|t:|1798094274
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Heatran|Heat Wave|p2b: Raichu|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Raichu|46/137
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-heal|p2a: Milotic|67/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798094276
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Indeedee|Helping Hand|p1a: Heatran
+|-singleturn|p1a: Heatran|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Raichu|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|95/100
+|cant|p1a: Heatran|flinch
+|
+|-heal|p2a: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1a: Heatran|100/100|[from] Grassy Terrain
+|-heal|p2b: Raichu|54/137|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798094279
+|switch|p2b: Milotic|Milotic, L50, F|67/202
+|move|p2a: Rillaboom|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|92/100
+|move|p1b: Indeedee|Psychic|p2b: Milotic
+|-damage|p2b: Milotic|34/202
+|cant|p1a: Heatran|flinch
+|
+|-heal|p2b: Milotic|46/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|58/202|[from] item: Leftovers
+|-heal|p1a: Heatran|98/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798094281
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Rillaboom|High Horsepower|p1b: Indeedee
+|-damage|p1b: Indeedee|64/100
+|-damage|p2a: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Milotic|70/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|82/202|[from] item: Leftovers
+|-heal|p1b: Indeedee|71/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798094281
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|54/137
+|turn|11
+|
+|t:|1798094284
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Milotic|Muddy Water|p1b: Indeedee|[spread] p1b
+|-miss|p2b: Milotic|p1a: Heatran
+|-damage|p1b: Indeedee|50/100g
+|move|p1b: Indeedee|Psychic|p2b: Milotic
+|-damage|p2b: Milotic|51/202
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|11/202
+|
+|-heal|p2b: Milotic|23/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|35/202|[from] item: Leftovers
+|-heal|p1b: Indeedee|56/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|62/137|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|12
+|
+|t:|1798094286
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-heal|p2a: Raichu|70/137|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798094286
+|switch|p1b: Whimsicott|Whimsicott, L50, F|40/100 par
+|turn|13
+|
+|t:|1798094289
+|move|p2a: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|8/100
+|move|p1a: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Opponent

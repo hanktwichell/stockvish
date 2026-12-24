@@ -1,6 +1,6 @@
 # Meta forecast and tournament prep
 
-From 89 events (2026-09-13 to 2026-12-21; 11232 teams, 472 archetypes at 3+ shared Pokémon). Model: replicator dynamics on archetype shares (src/forecast.mjs).
+From 91 events (2026-09-13 to 2026-12-23; 11447 teams, 478 archetypes at 3+ shared Pokémon). Model: replicator dynamics on archetype shares (src/forecast.mjs).
 
 ## Backtest
 
@@ -96,7 +96,9 @@ Each event predicted from the ones before it; mean log-likelihood per team (high
 | 2026-12-20 | VGC Trainer School; champions M/D #3 ($25 for 1st) | -4.35 | -5.07 | -6.02 |
 | 2026-12-20 | VR December Challenge #2 (2026) | -4.20 | -4.56 | -6.14 |
 | 2026-12-21 | Charity Christmas M-D VGC Tournament ($100 Prize) | -4.39 | -4.72 | -6.12 |
-| | **Mean** | **-4.17** | -4.55 | -5.51 |
+| 2026-12-23 | Alpensee Tour (Reg M-D) #89 | -4.49 | -4.83 | -6.10 |
+| 2026-12-23 | GLORY OF CHAMPIONS #4 - REGULATION M-D | -4.58 | -5.07 | -6.15 |
+| | **Mean** | **-4.18** | -4.55 | -5.52 |
 
 ## Predicted field at the next event
 
@@ -104,21 +106,21 @@ New archetypes not seen yet: 5.0%.
 
 | Archetype | Predicted | Last event | Decayed average | Win rate | Full-set list |
 |---|---|---|---|---|---|
-| Mega Charizard X / Mega Floette / Basculegion / Floette-Eternal | 6.0 | 7.6 | 6.6 | 42.8 | g07-floette-chomp-mega |
-| Mega Froslass / Heatran / Primarina / Regieleki | 5.6 | 6.4 | 6.1 | 42.0 | g02-froslass-eleki-chomp |
-| Mega Absol Z / Mega Metagross / Charizard / Indeedee-F | 5.3 | 4.5 | 5.9 | 40.3 | g14-zard-metagross-indeedee |
-| Mega Floette / Mega Salamence / Basculegion / Floette-Eternal | 4.8 | 3.8 | 5.3 | 41.9 | g15-raichu-regirock |
-| Mega Raichu Y / Camerupt / Farigiraf / Incineroar | 4.1 | 4.5 | 4.5 | 42.5 | g05-camerupt-tr |
-| Mega Tyranitar / Excadrill / Gholdengo / Milotic | 4.0 | 3.8 | 4.4 | 43.8 | h04-tzegu-ttar-sand |
-| Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo | 3.6 | 3.8 | 3.9 | 39.5 | p04-pereira-raichu-staraptor-arcanine |
-| Mega Salamence / Heatran / Primarina / Raichu | 3.4 | 3.8 | 3.8 | 42.1 | g04-raichu-salamence |
-| Mega Charizard Y / Mega Glimmora / Basculegion / Floette-Eternal | 3.4 | 5.7 | 3.7 | 45.9 | g09-whimsi-floette-zard |
-| Mega Metagross / Mega Salamence / Basculegion / Floette-Eternal | 3.2 | 4.5 | 3.5 | 52.4 | q04-irwin-zard-dragapult-milotic |
-| Mega Charizard Y / Gholdengo / Regidrago / Rillaboom | 2.9 | 1.3 | 3.2 | 43.4 | g01-zard-whimsicott |
-| Mega Tyranitar / Mega Salamence / Excadrill / Primarina | 1.5 | 1.9 | 1.7 | 40.8 | q09-loseto-ttar-salamence-primarina |
-| Mega Golisopod / Mega Alakazam / Archaludon / Basculegion-F | 1.4 | 1.3 | 1.6 | 44.8 | — |
-| Mega Froslass / Heatran / Latias / Regieleki | 1.3 | 0.6 | 1.4 | 43.7 | — |
-| Mega Gengar / Hippowdon / Incineroar / Kingambit | 1.1 | 2.5 | 1.2 | 36.3 | — |
+| Mega Froslass / Heatran / Primarina / Regieleki | 5.4 | 4.1 | 6.0 | 43.7 | g02-froslass-eleki-chomp |
+| Mega Charizard X / Mega Floette / Basculegion / Floette-Eternal | 5.2 | 1.0 | 5.7 | 45.0 | g07-floette-chomp-mega |
+| Mega Absol Z / Mega Metagross / Charizard / Indeedee-F | 5.0 | 4.1 | 5.5 | 40.5 | g14-zard-metagross-indeedee |
+| Mega Floette / Mega Salamence / Basculegion / Floette-Eternal | 4.8 | 6.2 | 5.3 | 42.5 | g15-raichu-regirock |
+| Mega Tyranitar / Excadrill / Gholdengo / Milotic | 4.1 | 5.2 | 4.5 | 42.1 | h04-tzegu-ttar-sand |
+| Mega Salamence / Heatran / Primarina / Raichu | 3.7 | 5.2 | 4.1 | 44.8 | g04-raichu-salamence |
+| Mega Raichu Y / Camerupt / Farigiraf / Incineroar | 3.4 | 3.1 | 3.8 | 43.5 | g05-camerupt-tr |
+| Mega Metagross / Mega Salamence / Basculegion / Floette-Eternal | 3.3 | 6.2 | 3.7 | 51.4 | q04-irwin-zard-dragapult-milotic |
+| Mega Charizard Y / Mega Glimmora / Basculegion / Floette-Eternal | 3.2 | 2.1 | 3.5 | 46.8 | g09-whimsi-floette-zard |
+| Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo | 3.0 | 1.0 | 3.3 | 39.9 | p04-pereira-raichu-staraptor-arcanine |
+| Mega Charizard Y / Gholdengo / Regidrago / Rillaboom | 2.8 | 2.1 | 3.1 | 40.2 | g01-zard-whimsicott |
+| Mega Tyranitar / Mega Salamence / Excadrill / Primarina | 1.9 | 3.1 | 2.1 | 43.6 | q09-loseto-ttar-salamence-primarina |
+| Mega Delphox / Mega Heracross / Floette-Eternal / Incineroar | 1.4 | 3.1 | 1.6 | 54.1 | q01-vasquez-delphox-floette-sinistcha |
+| Mega Staraptor / Basculegion / Heatran / Raichu | 1.3 | 3.1 | 1.5 | 43.9 | — |
+| Mega Golisopod / Mega Alakazam / Archaludon / Basculegion-F | 1.3 | 2.1 | 1.4 | 43.7 | — |
 
 ## Prep: our teams against the predicted field
 
@@ -126,16 +128,16 @@ Expected win rate against the predicted field, over the archetypes we have engin
 
 | Team | Expected win rate | Coverage |
 |---|---|---|
-| floette-goodstuff | 64.3 | 61.2% |
-| garchomp-z-floette | 62.9 | 61.2% |
-| froslass-eleki-veil | 62.1 | 61.2% |
-| tyranitar-sand | 61.2 | 61.2% |
-| sun-psyterrain-tailwind | 60.0 | 61.2% |
-| salamence-kingambit-arcanine | 55.6 | 61.2% |
-| zard-aerodactyl-hybrid | 54.2 | 61.2% |
-| garchomp-z-offense | 53.3 | 61.2% |
-| raichu-salamence-offense | 53.0 | 61.2% |
-| gardevoir-trickroom | 52.6 | 61.2% |
-| delphox-floette-balance | 51.6 | 61.2% |
-| raichu-staraptor-tailwind | 48.8 | 61.2% |
+| floette-goodstuff | 64.3 | 60.3% |
+| garchomp-z-floette | 63.0 | 60.3% |
+| froslass-eleki-veil | 61.8 | 60.3% |
+| tyranitar-sand | 61.0 | 60.3% |
+| sun-psyterrain-tailwind | 59.5 | 60.3% |
+| salamence-kingambit-arcanine | 55.8 | 60.3% |
+| zard-aerodactyl-hybrid | 54.1 | 60.3% |
+| garchomp-z-offense | 53.6 | 60.3% |
+| raichu-salamence-offense | 52.6 | 60.3% |
+| gardevoir-trickroom | 52.2 | 60.3% |
+| delphox-floette-balance | 51.4 | 60.3% |
+| raichu-staraptor-tailwind | 48.6 | 60.3% |
 | forge-floette-kingambit | — | 0.0% |

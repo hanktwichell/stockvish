@@ -14,7 +14,9 @@ while :; do
   n=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1])).reduce((a,c)=>a+c.left,0))' $S/combos-grid.json)
   if [ "$n" -le 0 ]; then r=$(next 2>&1); echo "=== search: $(echo "$r" | grep "^round\|^done" || echo "next round failed: $r")"; echo "$r" | grep -q "^done" && break; echo "$r" | grep -q "^round" || exit 1; continue; fi
   echo "=== search: $n games left in this round at $(date -u +%H:%M:%S)"
+  t0=$(date +%s)
   VERSION=1.5 COMBOS_FILE=$S/combos-grid.json CONC=$CONC bash $S/run-ladder.sh $BOT $n
-  sleep 20
+  # a lost connection: back quickly, games may be waiting for us; slower when it ended soon after starting
+  sleep $(( $(date +%s) - t0 > 300 ? 4 : 20 ))
 done
 echo "=== search done at $(date -u +%H:%M:%S)"
