@@ -21,20 +21,19 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 
 1. **Turning points of a watched match** (live). Up to three turns that moved the bar by 12 points or more, with what happened and how both plays were marked, and a table of every play. `src/engine/watch-story.ts`, `web/watch.js`.
 2. **chess.com's marks** (live): Brilliant, Great, Best, Good, Book, Miss, Mistake, Blunder, in the Watch tab, both reviews and the coach. All rules are in `src/engine/grades.ts`.
-3. **Marking plays the engine didn't look at** (not live, see below):
+3. **Marking plays the engine didn't look at** (handed over, not live yet):
    - Dragonite's `best` now takes `plays`, choices to value even if its search would leave them out. The Engine session added it (commit `2a1a788cd`, on main).
    - The review, coach, puzzles, best move on an imported replay, and the Watch tab ask about the play that was made. The Watch tab does so when it has time, and shows "Thinking…" until then.
    - With one Pokémon left, Dragonite's choices had no names ("move 4"). Fixed in `position-log.ts`.
    - A replay move now counts as aimed at whoever stood there when the turn began, not at a Pokémon that switched in. If Follow Me drew it, or a Pokémon on that side had just fainted, it's marked only if both possible targets give the same mark.
    - A move seen in a video without a Mega Evolution is no longer marked as the one with it.
-   - Of 587 fully seen plays in 60 top games, 586 got a value, up from 421. This was measured on a private engine build with the same change.
+   - Of 587 fully seen plays in 60 top games, 586 got a value, up from 421. The merged engine values the same 165 of the 166 that had none.
 
 ## Where things stand
 
 - **Live:** `main` has the app up to `b0f064e94` (items 1 and 2). The Watch test passed on the live site.
-- **Pushed, not handed over:** `claude/nice-fermi-jbh448` at `b5f897d30` has the source for item 3, without a rebuilt site.
-- **Only in the session's container:** a local merge of `main` with the new engine (`2e9d05500`) and a rebuilt `app/site`, uncommitted. Nothing is lost if the container goes: merge `main`, build the engine and rebuild the site.
-- **Tests on that rebuilt version:** typecheck and all 13 suites pass. So do the UI and picture tests on the local app and the web build, the finder test on the web build, and the Watch test on the web build. **The Watch test on the local app failed once** (open issue 1).
+- **Handed to the integrator, not merged when this was written:** `claude/nice-fermi-jbh448` at `f2e4c686a`, item 3 with the site rebuilt on the new engine.
+- **Tests on it:** typecheck and all 13 suites pass. So do the UI, picture and Watch tests on the local app and the web build, the finder test on the web build, and the Watch test without an engine build. After the last fix, in `web/watch.js`, the typecheck and the UI, Watch and finder tests were run again; the suites and picture tests weren't.
 
 ## Key decisions, and why
 
@@ -53,26 +52,24 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 - **Marking turns where one Pokémon's choice is hidden.** Tried on known plays: only 24% could be marked, and 88% of those were right. The review leaves such turns out.
 - **"The right side wins" in mid-game,** when the engine was merely sure. Only a finished game is won now.
 - **A browser test that needed Dragonite.** It failed where the engine isn't built. Test with it, with `BUILT_IN=1`, and with an empty `VGC_ENGINE_DIST`.
+- **A lost mark, found by a test that failed only sometimes.** A turn the video rushed past gets two looks. The second didn't ask about the left-out play, because the first had given it a value, so the mark vanished. Now every look at a turn asks again. Running three copies of the Watch test at once brings such timing faults out; four overload the text reader.
 - **YouTube playback** can't be tried from the development container. A drawn match in a stand-in player is used, and no way around the block was attempted.
 
 ## Open issues
 
-1. **`test/watch.cjs` on the local app timed out once** (90 s, at line 165) waiting for the play the engine had left out. It ran beside three other test lanes. The same step passed on the web build in that run, and on the local app with the private engine build. The cause isn't known: it may be load, or a real gap in how `web/watch.js` comes back to such a play (`wanted`, `asked` and `failed` in `judge`, `think` and `markTurn`). Settle this before handing over.
-2. **The coverage count (586 of 587)** was being repeated on the merged engine when this was written. No result yet.
-3. **In the same run the local UI test's team preview used the built-in search,** where earlier runs used Dragonite. The test passed. Not looked into.
-4. **Not covered by marks:** turns where a Pokémon fainted or was stopped before it moved, and a match's last turn.
-5. **Brilliant is barely tested:** about 10 cases in 586 plays.
-6. **Never tried on real playing streams:** how many messages are caught, other overlays, and where the left side's ability banner sits.
-7. **Unanswered question to the user:** is "Built-in search" a good name for the older engine? It stays unless they say otherwise.
+1. **Not covered by marks:** turns where a Pokémon fainted or was stopped before it moved, and a match's last turn.
+2. **Brilliant is barely tested:** about 10 cases in 586 plays.
+3. **Never tried on real playing streams:** how many messages are caught, other overlays, and where the left side's ability banner sits.
+4. **Unanswered question to the user:** is "Built-in search" a good name for the older engine? It stays unless they say otherwise.
 
 ## Next steps
 
-1. Run the local Watch test on its own a few times with `UI_DEBUG=1`, and fix what it shows (issue 1). Look at issue 3.
-2. Commit the merged and rebuilt `app/site`. Keep the new `site/engine/SOURCE.txt` this time, because the engine really changed. Usually it's restored after a build.
-3. Push, and give the integrator the commit, what changed and which tests ran. Run the Watch test against the live site once it's merged.
-4. After that, from the roadmap: try the Watch tab on real streams, read other broadcasts' team sheets, correct a misread turn in place, and say how a watched game ended.
+1. Once the integrator has merged it, run the Watch test against the live site.
+2. Try the Watch tab on real streams.
+3. From the roadmap: read other broadcasts' team sheets, correct a misread turn in place, and say how a watched game ended.
 
 ## Practical notes
 
 - Build the engine with `node engine/web/build.js`, the fast games with `node scripts/build-games.mjs` (in `app/`), and the site with `npm run build:web`. Rebuild the fast games when `tyranitar/` changes. The integrator checks that `games.wasm` rebuilds to the same bytes, which needs the same checkout path.
+- After building the site, `site/engine/SOURCE.txt` changes with any commit in `engine/`. Restore it unless the bundled engine really changed.
 - `app/scratch/` is git-ignored and holds throwaway scripts and measurements. Public battle logs used for measuring contain player names, so they stay out of the repository.
