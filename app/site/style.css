@@ -418,6 +418,8 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .watch-side { min-width: 0; padding-top: 10px; }
 .watch-side.right { text-align: right; }
 .watch-side p { margin: 6px 0; }
+.watch-heard { min-height: 1.4em; margin: 6px 0 0; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.watch-notes { list-style: none; margin: 6px 0 0; padding: 0; }
 .watch-team { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .watch-side.right .watch-team { justify-content: flex-end; }
 .watch-mon { width: 46px; padding: 2px 3px 4px; border-radius: 4px; }

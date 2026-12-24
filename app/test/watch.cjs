@@ -7,14 +7,22 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('Watch test skipped: Playwright is not installed.'); process.exit(0); }
 const { base, SITE, start, ready } = require('./serve.cjs');
 
-/** Seconds, then the screen: two Pokémon a side as [name, HP, status], who has fainted or been out, and conditions. */
+/** Seconds, then the screen: two Pokémon a side as [name, HP, status], who has fainted or been out, and conditions; or a line the game writes. */
 const LEFT = ['Charizard', 'Incineroar', 'Rillaboom', 'Sneasler', 'Kingambit', 'Basculegion'], RIGHT = ['Gholdengo', 'Whimsicott', 'Farigiraf', 'Charizard', 'Incineroar', 'Basculegion'];
 const MATCH = [
   [1, null],
   [3, { slots: [['Charizard', 100], ['Incineroar', 100], ['Whimsicott', 100], ['Farigiraf', 100]], left: {}, right: {} }],
-  [0.5, null],
+  [1, { say: ['The opposing Whimsicott used Tailwind!'] }],
+  [1, { say: ['Charizard used Heat Wave!'] }],
+  [1, { say: ['The opposing Whimsicott fainted!'], banner: ['Farigiraf’s', 'Armor Tail'] }],
+  [1, { say: ['The opposing Farigiraf used Nasty Plot!'] }],
+  [1, { say: ['The opposing Farigiraf’s Sp. Atk rose sharply!'] }],
+  [1, { say: ['The opposing Farigiraf’s Sp. Def rose sharply!'] }],
   [3, { slots: [['Charizard', 62], ['Incineroar', 45, 'brn'], ['Gholdengo', 100], ['Farigiraf', 78]], left: {}, right: { Whimsicott: 0 }, field: ['Rain', '4/5'], wind: ['Tailwind', '3/4'] }],
-  [0.5, null],
+  [1, { say: ['The opposing Gholdengo used Make It Rain!'] }],
+  [1, { say: ['The opposing Gholdengo’s Sp. Atk fell!'] }],
+  [1, { say: ['Charizard fainted!'] }],
+  [1, { say: ['The opposing Gholdengo restored its health', 'using its Sitrus Berry!'] }],
   [3, { slots: [['Rillaboom', 100], ['Incineroar', 45, 'brn'], ['Gholdengo', 31], ['Farigiraf', 78]], left: { Charizard: 0 }, right: { Whimsicott: 0 }, field: ['Rain', '3/5'], wind: ['Tailwind', '2/4'] }],
 ];
 
@@ -31,6 +39,11 @@ const drawer = `(match, LEFT, RIGHT) => {
     if (!s) return;
     g.textBaseline = 'middle';
     const text = (w, x, y, size) => { g.fillStyle = '#fff'; g.font = '600 ' + size + 'px "Trebuchet MS", Arial, sans-serif'; g.fillText(w, x, y); };
+    if (s.say) {
+      s.say.forEach((w, i) => text(w, 206, 547 + 43 * i, 24));
+      if (s.banner) { g.fillStyle = '#20203c'; g.fillRect(930, 256, 340, 70); g.textAlign = 'right'; s.banner.forEach((w, i) => text(w, 1173, 278 + 31 * i, 23)); g.textAlign = 'left'; }
+      return;
+    }
     s.slots.forEach(([name, hp, status], i) => {
       const x = [22, 230, 854, 1062][i];
       g.fillStyle = i < 2 ? '#30306a' : '#6a2040'; g.fillRect(x - 6, 630, 200, 74);
@@ -53,7 +66,8 @@ const drawer = `(match, LEFT, RIGHT) => {
 }`;
 const LENGTH = MATCH.reduce((a, [s]) => a + s, 0);
 /** The middle of each turn, in seconds. The video is taken there and held, so that a slow machine sees every turn. */
-const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((a, [x]) => a + x, 0) + s / 2).filter(Boolean);
+const middleOf = test => MATCH.map(([s, screen], i) => test(screen) && MATCH.slice(0, i).reduce((a, [x]) => a + x, 0) + s / 2).filter(Boolean);
+const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
 
 (async () => {
   const server = start();
@@ -114,8 +128,19 @@ const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((
     await page.waitForFunction(() => document.querySelector('#watch-video video').readyState > 1);
     await hold(TURNS[0]); await middle('^Turn 1$');
     const first = await bar();
-    await hold(TURNS[1]); await middle('^Turn 2$');
-    await hold(TURNS[2]); await middle('^Turn 3$');
+    // The lines in between, one by one.
+    const listen = async (from, to) => {
+      for (const t of LINES.filter(t => t > from && t < to)) {
+        await hold(t);
+        const said = MATCH.map((x, i) => [x[1], MATCH.slice(0, i + 1).reduce((a, [s]) => a + s, 0)]).find(([, end]) => end > t)[0].say.join(' ').replace(/[^a-z]/gi, '');
+        await page.waitForFunction(w => document.querySelector('#watch-heard').textContent.replace(/[^a-z]/gi, '').includes(w), said.slice(0, 40), { timeout: 20000 }).catch(async e => { throw new Error(`not read: ${said}; last ${await page.innerText('#watch-heard')}`, { cause: e }); });
+      }
+    };
+    await listen(TURNS[0], TURNS[1]); await hold(TURNS[1]); await middle('^Turn 2$');
+    const notes = side => page.$$eval(`.watch-side.${side} .watch-notes li`, x => x.map(l => l.textContent));
+    assert.deepEqual(await notes('right'), ['Farigiraf −1 Atk, +2 SpA, +2 SpD']);
+    await listen(TURNS[1], TURNS[2]); await hold(TURNS[2]); await middle('^Turn 3$');
+    assert.deepEqual((await notes('right')).sort(), ['Farigiraf −1 Atk, +2 SpA, +2 SpD', 'Gholdengo −1 SpA, Sitrus Berry used up']);
     const last = await bar();
     if (process.env.UI_DEBUG) console.log('  bar', first, last);
     assert.ok(last < 50, `a Pokémon and tailwind down is behind: ${last}`);
@@ -129,6 +154,7 @@ const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.
     await hold(TURNS[0]);
     await middle('^Turn 1$');
+    assert.deepEqual(await notes('right'), []);
     assert.equal(await page.$$eval('#watch-graph svg text.eg-axis', x => x.map(t => t.textContent).slice(-3).join()), '1,2,3');
     // The other team's sheet arrives: same turn, no longer a guess.
     await hold(TURNS[2]);
@@ -136,6 +162,7 @@ const TURNS = MATCH.map(([s, screen], i) => screen && MATCH.slice(0, i).reduce((
     await page.fill('#watch-right', paste('team-opp'));
     await page.waitForFunction(() => !/guesses/.test(document.querySelector('#watch-note').textContent), null, { timeout: 20000 });
     assert.equal((await mons('right')).filter(x => /fainted|31%|78%/.test(x)).length, 3);
+    assert.equal((await notes('right')).length, 2, 'what was read stays when the sheet comes');
     await page.click('#watch-board');
     await page.waitForSelector('#board-card:not(.hidden)');
     assert.match(await page.innerText('#board-card .notice'), /^Turn 3 of the match/);

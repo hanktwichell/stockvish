@@ -572,3 +572,28 @@ How often does the finder's #1 deserve it? Four searches at Normal were recorded
 - **Single matchups:** a win rate from one game is off by 39 points on average, and by 23 with the matchup model counted as two games (Reg I table; the model alone is off by 31).
 - **Time** (4 cores, Reg M-C, one run each): Find best teams went from 13 s to 10 s at Fast and from 36 s to 21 s at Normal, with 2 to 3 times the games. The top team's margin at Normal went from about ±12 points to ±5.
 - The tables were recorded just before the finder stopped counting sun and rain setters as each other's weather core, so today's finalists differ a little.
+
+## Watching: what the messages are worth
+
+How far off the Watch tab's bar is, with and without reading what the game writes. 62 positions from turn 3 on, from simulated games between random usual teams played by the quick policy. The right answer is the bar with open sheets and every message read. The other rows misread 2% of the letters and miss 5% of the messages. Dragonite, 0.35 s a side.
+
+| What the bar knows | Off by, on average | More than 10 points off | Wrong side ahead |
+|---|---|---|---|
+| Everything, judged twice | 0.3 ±0.1 | 0% | 0% |
+| Open sheets, no messages | 8.4 ±2.6 | 13% | 11% |
+| **Open sheets, with messages** | **0.5 ±0.1** | 0% | 0% |
+| Closed sheets, no messages | 15.5 ±2.9 | 40% | 19% |
+| **Closed sheets, with messages** | **9.0 ±1.4** | 35% | 10% |
+
+What's left on closed sheets is the sets nobody has seen yet. Weather and terrain were left out of every row, so this is only about the messages.
+
+The tracker itself, over whole simulated games (`test/watch-text.ts`):
+
+| | Stat changes right | Used-up items right | Turns counted right |
+|---|---|---|---|
+| English, read exactly | 302 of 302 | 353 of 353 | 101 of 101 |
+| English, 2% of letters misread, 6% of messages missed, closed sheets | 256 of 260 | 297 of 297 | 84 of 84 |
+| The same without messages | 216 of 293 | 311 of 335 | 83 of 96 |
+| Eight other languages, 1% of letters misread | 427 of 435 | 531 of 531 | 154 of 154 |
+
+The messages in this test are made from the same text files the reader uses, so it can't show a wording those files have wrong. The real pictures in [DESIGN.md](DESIGN.md#watching-a-match) check that for English, Japanese and Korean.
