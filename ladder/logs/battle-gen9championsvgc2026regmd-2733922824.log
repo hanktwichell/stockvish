@@ -1,0 +1,198 @@
+|t:|1798138038
+|gametype|doubles
+|player|p1|Opponent|169|1799
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798138046
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|1
+|
+|t:|1798138050
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Whimsicott|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|79/100
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|27/155
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|57/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|-heal|p1a: Dondozo|63/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798138053
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|move|p2b: Whimsicott|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2b: Whimsicott
+|-immune|p2b: Whimsicott
+|
+|-heal|p1a: Dondozo|69/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798138056
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|49/100
+|move|p1a: Dondozo|Order Up|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798138059
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798138059
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798138062
+|move|p2b: Whimsicott|Moonblast|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|21/100
+|-unboost|p1b: Tatsugiri|spa|1
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p1a: Heatran|Flamethrower|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|96/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798138063
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|6
+|
+|t:|1798138065
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Whimsicott|Encore|p1a: Heatran
+|-start|p1a: Heatran|Encore
+|move|p2a: Charizard|Weather Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Heatran|Flamethrower|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|36/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798138067
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Whimsicott|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Charizard|Weather Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Heatran|Flamethrower|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798138069
+|switch|p2a: Sneasler|Sneasler, L50, F|27/155
+|turn|8
+|
+|t:|1798138071
+|move|p1b: Golisopod|Protect||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Whimsicott|Moonblast|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|83/100
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|
+|upkeep
+|turn|9
+|
+|t:|1798138073
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-end|p1b: Golisopod|Encore
+|upkeep
+|turn|10
+|
+|t:|1798138075
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|38/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|
+|win|Stockvishy
