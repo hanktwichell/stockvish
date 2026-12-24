@@ -1,0 +1,181 @@
+|t:|1798130694
+|gametype|doubles
+|player|p1|Opponent|169|1840
+|player|p2|Stockvishy|266|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798130702
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798130705
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|118/155
+|cant|p2b: Sneasler|flinch
+|move|p2a: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Sneasler|60/100
+|-damage|p1b: Golisopod|0 fnt
+|-status|p1a: Sneasler|brn
+|faint|p1b: Golisopod
+|
+|-damage|p1a: Sneasler|54/100 brn|[from] brn
+|upkeep
+|
+|t:|1798130706
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1798130708
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|155/168
+|-status|p2a: Dragonite|psn
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-damage|p2a: Dragonite|134/168 psn|[from] psn
+|-damage|p1a: Sneasler|49/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798130711
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|103/155|[from] item: Life Orb
+|
+|-heal|p1b: Dondozo|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798130713
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798130715
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1b: Dondozo|81/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798130718
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Basculegion|66/210
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|47/100
+|
+|-heal|p1b: Dondozo|53/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798130718
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|6
+|
+|t:|1798130720
+|move|p1b: Dondozo|Order Up|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Milotic|Icy Wind|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|48/100
+|-unboost|p1b: Dondozo|spe|1
+|
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798130722
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Dondozo|Order Up|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p1b: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798130725
+|move|p1b: Dondozo|Order Up|p2b: Milotic
+|-damage|p2b: Milotic|63/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|113/202|[from] item: Sitrus Berry
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Milotic|Scald|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|52/100
+|
+|-heal|p1b: Dondozo|59/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798130728
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Dondozo|Order Up|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p1b: Dondozo|65/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798130730
+|move|p1b: Dondozo|Earthquake|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent
