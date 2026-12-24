@@ -358,3 +358,31 @@ fn asked_plays_get_a_value() {
     assert!(few.contains(&odd) && few.len() <= 3, "{few:?}");
     assert_eq!(ask(&state, 1000).len(), all.len() + 1);
 }
+
+/// Revival Blessing: the "switch" its user is asked for picks a fainted Pokémon, one still in its slot included.
+#[test]
+fn a_revival_picks_a_fainted_one() {
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>, hp: u32| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "itemKnown": true, "moves": moves, "hpPercent": hp,
+            "active": active, "fainted": hp == 0, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = |ally: u32, back: u32| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("pawmot", ["doubleshock", "revivalblessing", "fakeout", "closecombat"], Some(0), 60),
+        mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], Some(1), ally),
+        mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], None, back),
+        mon("salamence", ["hypervoice", "tailwind", "dracometeor", "protect"], None, 0)]});
+    let read = |ally, back, reviving: bool| {
+        let mut v = serde_json::json!({"format": "gen9championsvgc2026regmd", "request": "switch", "side": 0, "turn": 5, "midTurn": true,
+            "forceSwitch": [true, false], "field": {}, "sides": [side(ally, back), side(100, 100)]});
+        if reviving {
+            v["reviving"] = serde_json::json!([true, false]);
+        }
+        let b = from_json(&v).unwrap().battle;
+        let mut c: Vec<String> = b.legal_choices(0, false).iter().map(|c| b.choice_string(0, c)).collect();
+        c.sort();
+        c
+    };
+    assert_eq!(read(0, 100, true), ["switch 2, pass", "switch 4, pass"]);
+    assert_eq!(read(100, 0, true), ["switch 3, pass", "switch 4, pass"]); // nobody on the bench, still a choice
+    assert_eq!(read(100, 100, false), ["switch 3, pass"]); // U-turn: only the ones who can fight
+}

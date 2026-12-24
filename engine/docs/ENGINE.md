@@ -1609,3 +1609,20 @@ See the log at the end of this file.
   both sides, original against tuned on the same games). Raichu-Y Staraptor +7.8 ± 5.1, S +7.2 ± 5.1, Raichu-Y Salamence +5.8 ± 4.9, The Martyrs +5.7 ± 4.7, Froslass Staraptor +5.7 ± 4.9,
   Perish Gengar +5.3 ± 4.6, Salamence Kingambit +1.8 ± 5.1, Gardevoir Trick Room +1.8 ± 4.5, Floette Goodstuff +1.7 ± 5.0, Froslass Veil +1.0 ± 5.1. The spreads were tuned against fast
   players only, so the gain isn't a trick that works on them alone. Still open: people on the ladder.
+- Dec 24, **Dragonite's spreads against Tyranitar's, both played by Dragonite: +1.3 ± 1.6 points for ours, no proven difference** (nine teams, 600 games each on the same games as the check
+  above, a searching opponent). Tyranitar's beat the originals by 3.0 ± 1.7. The largest difference is Raichu-Y Staraptor, +6.0 ± 5.3 for ours, about what the luckiest of nine would show;
+  the others are within ±5. Two tuners with different engines and methods both improve the same teams, which speaks for the gain being real. We use our own.
+- Dec 24, **the other two judges of the new opponent model** (the same saved choices as above, 512 played-out games each; the judge plays on like v1.7's model, the new one, or an older one):
+
+  | against v1.7's settings | older | v1.7's | the new one |
+  |---|---|---|---|
+  | new model, 1,511 ladder turns | +0.06 ±0.44 | -0.05 ±0.47 | +0.11 ±0.50 |
+  | and 8 guesses, first pass shared | +0.17 ±0.47 | +0.20 ±0.49 | +0.51 ±0.51 |
+  | new model, 3,060 turns of people's games | -0.13 ±0.31 | -0.02 ±0.32 | +0.24 ±0.33 |
+
+  The new model alone gains nothing we can see. With 8 guesses all three lean the same way, but it isn't proven. It is being judged again on 7,783 turns of 1,062 ladder games of Dec 23-24 that
+  no model has seen; the rule, set before the run: adopt only if the mean of the three judges is above zero with its whole 95% interval.
+- Dec 24, **Revival Blessing** (1.9-candidate, a9e3a652d; found by Salamence's session). When our own Pokémon used it, the harness offered the healthy ones on the bench, Showdown refused
+  ("You have to pass to a fainted Pokémon"), and the fallback played. The request marks the slot `reviving`; the harness now offers the fainted ones and passes `reviving` on in the state, and
+  `position.rs` sets the simulator's flag. Nothing else in the state or the choices changes. Pawmot teams against the heuristic player: v1.8 refused 20 times in 85 games, now none in 600
+  (141 uses). None of our ladder teams has the move. The other fault they met, "unknown item figyberry" (a guess at the other side's item that the regulation lacks), is fixed since v1.7.

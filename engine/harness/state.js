@@ -12,6 +12,7 @@
 //
 // Fields beyond the ARCHITECTURE schema (all optional; engines may ignore them):
 //   "forceSwitch": [bool, bool]   on "switch" requests, which active slots must be replaced
+//   "reviving": [bool, bool]      only when true for a slot: its Pokémon used Revival Blessing and picks who comes back
 //   "options": [[...], [...]]     per active slot, every legal choice string (harness/lib/choices.js)
 //   "midTurn": true, "lastChoice": "..."  on switch requests in the middle of a turn (U-turn, Parting Shot, Eject
 //                                 Button): the rest of the turn still runs; active pokemon get "acted": bool
@@ -23,7 +24,7 @@
 //   GAME.json is a game log from `battle.js --logs DIR`; prints one state JSON line per decision of that side.
 const {dex, toID, FORMAT} = require('./lib/sd');
 const {Tracker} = require('./tracker');
-const {perSlot} = require('./lib/choices');
+const {perSlot, revivingSlot} = require('./lib/choices');
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
@@ -187,6 +188,8 @@ function buildState(opts) {
   for (const k of ['magicroom', 'wonderroom']) if (f.pseudo[k]) state.field[k] = f.pseudo[k];
   if (kind === 'switch') {
     state.forceSwitch = request.forceSwitch.slice();
+    const reviving = request.forceSwitch.map((_, slot) => revivingSlot(request, slot));
+    if (reviving.some(Boolean)) state.reviving = reviving;
     if (tracker.midTurn) {
       // mid-turn switch (U-turn, Volt Switch, Parting Shot, Eject Button/Pack ...): the rest of the turn still runs.
       // "acted" marks active pokemon that already moved this turn; lastChoice is our choice for this turn.
