@@ -95,6 +95,6 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 - 1,000 ms of preview against none (the network's own 90 x 90 game, solved): 57.2% ± 3.8 (500 games). Searching the likeliest pairs is worth it; most of it comes in the first 300 ms.
 - Expecting half-inexact picks of the other side (`plean=0.5`): 49.2% ± 3.9 against not (500 games); against Dragonite v1.5 at 50 ms, 1 s of preview, 67.6% ± 3.7 with and 65.8% ± 3.7 without (500 each). Not shown to help; off.
 
-## Round 8 (90,000 games by r7 at 47.6 a second: 30% of the positions searched in full, the rest quickly and used only for the win chance; r4-r8, 2.9 million positions, 5,000 steps)
+## Round 8 (90,000 games by r7 at 47.6 a second: 30% of the positions searched in full, the rest quickly and used only for the win chance; r4-r8, 2.1 million positions, 5,000 steps)
 - Held-out win-chance loss on r7 / r8 0.3799 / 0.3775, policy 1.248 / 1.238.
 - 50.0% ± 3.6 against r7 at 48 steps (500 games). On the fixed games of the prepared section: Dragonite v1.5 61.8% ± 3.5 (r7: 62.0), Tyranitar v1.2 56.0% ± 3.5 (r7: 51.8 ± 3.6; the difference is within the noise). Twice the games for no gain that shows: the second round without one.
