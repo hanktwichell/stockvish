@@ -30,6 +30,10 @@ name = "judged"
 path = "src/judged.rs"
 
 [[bin]]
+name = "slips"
+path = "src/slips.rs"
+
+[[bin]]
 name = "climb"
 path = "src/climb.rs"
 
