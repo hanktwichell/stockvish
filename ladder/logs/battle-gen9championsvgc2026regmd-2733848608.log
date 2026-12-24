@@ -1,0 +1,155 @@
+|t:|1798126185
+|gametype|doubles
+|player|p1|Opponent|1|1621
+|player|p2|Stockvishy|266|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798126194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Primarina|Primarina, L50, F|187/187
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798126203
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|58/100
+|-status|p1b: Archaludon|par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|77/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Primarina|88/187|[from] item: Leftovers
+|-heal|p1b: Archaludon|65/100 par|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798126206
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|cant|p1b: Archaludon|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Primarina|99/187|[from] item: Leftovers
+|-heal|p1b: Archaludon|71/100 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798126212
+|move|p1a: Basculegion|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Basculegion|77/100|[from] Recoil
+|move|p2b: Primarina|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Primarina|110/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126214
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798126218
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Pelipper|Hurricane|p2b: Primarina
+|-damage|p2b: Primarina|70/187
+|move|p2b: Primarina|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|26/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Primarina|81/187|[from] Grassy Terrain
+|-heal|p2b: Primarina|92/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126218
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|5
+|
+|t:|1798126221
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Iron Head|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|171/198
+|
+|-weather|none
+|-heal|p2b: Heatran|183/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798126223
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-heal|p2b: Heatran|195/198|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798126225
+|move|p2a: Rillaboom|Wood Hammer|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|87/100
+|-damage|p2a: Rillaboom|199/207|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy
