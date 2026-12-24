@@ -62,6 +62,24 @@ original spreads and has tuned ones for the other 14.
 The Martyrs' row values are from a first tuning; the one in the file also tried natures that lower a defence, and scored +4.2% and
 +3.4% with the `human` player instead of +2.8% and +1.0%. None of this was measured on the real ladder.
 
+**With Tyranitar itself playing.** `ladder/`'s `climb` is a simulated ladder: opponents have the teams of our newest 1,006 ladder games, and what they bring and do is drawn from
+the networks trained on our ladder opponents, weighed with a 30 ms search. It is easier than the real one (Team S wins 85% there, 63% on the ladder), and over our 15 teams
+its win rates correlate 0.4-0.5 with those on the real ladder, both of them noisy. 40 ms a move, the same opponents and seeds for each row:
+
+| | Win rate | |
+|---|---|---|
+| Team S, original spreads, 1,600 games | 85.3% ± 1.7 | |
+| **Team S, tuned** (`teams/ours.txt`) | 88.8% ± 1.5 | **+3.6 points ± 2.2** |
+
+In Showdown the same two versions of Team S, played by Tyranitar at 0.5 s a move, met Dragonite v1.7 (0.5 s) with 200 of the ladder opponents' teams, 700 games each on the same pairings:
+tuned 473-227 (67.6%), original 436-264 (62.3%), **+5.3 points ± 4.8**. The tuned spreads are on the ladder since Dec 24, 02:03 UTC.
+
+And the best of `teams/ours.txt` against tuned Team S, 800 games each with new seeds: Salamence, Kingambit and Arcanine-Hisui +2.7 ± 2.9, Team A (original spreads) -0.8 ± 2.9,
+A-Volcarona -0.9 ± 3.0, Floette with Kingambit -3.3 ± 3.1, Floette with Garchomp-Z -4.2 ± 3.2, Team B -8.6 ± 3.5. (± here are 95%.)
+
+Team A was tuned four more times, twice for the metagame and twice for those ladder teams, and played 700 games each in `climb`: -2.3, +0.4, -0.3 and +1.1 points (± 3.2) against its original
+spreads, which it keeps.
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and

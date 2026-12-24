@@ -65,3 +65,6 @@ impl Judge for Deep { fn value(&self, b: &Battle, c: &Chart) -> f32 { let mut x 
 /// Either network, told apart by the size of its file
 pub fn judge(file: &str) -> Box<dyn Judge + Send + Sync> { judge_of(&std::fs::read(file).unwrap_or_else(|e| panic!("{file}: {e}"))) }
 pub fn judge_of(raw: &[u8]) -> Box<dyn Judge + Send + Sync> { if raw.len() < 200_000 { Box::new(crate::net::Net::load(raw)) } else { Box::new(Deep::load(raw)) } }
+/// One network for the search and another for what the predictions see, see `Judge::quick`
+pub struct Pair { pub search: Box<dyn Judge + Send + Sync>, pub quick: Box<dyn Judge + Send + Sync> }
+impl Judge for Pair { fn value(&self, b: &Battle, c: &Chart) -> f32 { self.search.value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.quick.value(b, c) } }

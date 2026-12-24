@@ -71,7 +71,7 @@ impl Table {
     }
 }
 fn main() {
-    let mut mind = Mind::standard(); if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP"); mind.start = [v[0], v[1], v[2], (1.0 - v[0] - v[1] - v[2]).max(0.0)]; mind.cap = v[3]; if mind.cap == 0.0 { mind.readers.clear(); } }
+    let mut mind = Mind::standard(); if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP"); mind.start = [v[0], v[1], v[2], (1.0 - v[0] - v[1] - v[2]).max(0.0)]; mind.cap = v[3]; if mind.cap == 0.0 { mind.readers.clear(); } }
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8) };
     let mut out = std::io::stdout();
