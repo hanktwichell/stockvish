@@ -37,7 +37,7 @@ class Book:
         for k, i in ids.items(): self.names[i] = k
         N = len(ids)
         for e in self.events:
-            r = np.concatenate([np.array(x) for x in e['rows']]); reps = np.array([len(x) for x in e['rows']])
+            r = np.concatenate([np.array(x, int) for x in e['rows']]); reps = np.array([len(x) for x in e['rows']])
             e['count'] = np.bincount(r, minlength=N).astype(float)
             w, g = np.repeat(e['wins'], reps), np.repeat(e['games'], reps)
             e['w'], e['g'] = np.bincount(r, w, minlength=N), np.bincount(r, g, minlength=N)
