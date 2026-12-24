@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:06:19.435Z",
+ "updated": "2026-12-24T00:08:41.229Z",
  "versions": [
   {
    "version": "1.0",
@@ -712,6 +712,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733580758",
+   "date": "2026-12-24T00:05:04.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+   "teamId": null,
+   "rating": 1734,
+   "ratingAfter": 1706,
+   "oppRating": 1581,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Floette-Eternal",
+    "Dragapult",
+    "Incineroar",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Gardevoir",
+    "Basculegion",
+    "Regidrago",
+    "Indeedee-F",
+    "Pikachu",
+    "Talonflame"
+   ],
+   "oppBrought": [
+    "Talonflame",
+    "Gardevoir",
+    "Indeedee-F",
+    "Basculegion"
+   ],
+   "archetype": "Mega Gardevoir / Gengar / Indeedee-F / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733580758",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733580758.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733580758.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733580467",
    "date": "2026-12-24T00:04:13.000Z",
