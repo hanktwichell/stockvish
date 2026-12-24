@@ -1,0 +1,97 @@
+|t:|1798155945
+|gametype|doubles
+|player|p1|Opponent|169|1654
+|player|p2|StockvishSalamence|1|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798155965
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798155994
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Basculegion|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p1b: Pelipper|Hurricane|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798155994
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|turn|2
+|
+|t:|1798156002
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Pelipper
+|-damage|p1b: Pelipper|81/100
+|move|p1a: Basculegion|Ice Beam|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|cant|p1b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798156009
+|move|p1a: Basculegion|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|127/275
+|-damage|p1a: Basculegion|80/100|[from] item: Life Orb
+|move|p1b: Pelipper|Hurricane|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Incineroar|Parting Shot|p1b: Pelipper
+|-unboost|p1b: Pelipper|atk|1
+|-unboost|p1b: Pelipper|spa|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798156016
+|move|p1a: Basculegion|Muddy Water|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1a: Basculegion|70/100|[from] item: Life Orb
+|
+|win|Opponent
