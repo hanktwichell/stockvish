@@ -1,7 +1,8 @@
 # Session notes: building Stockvish Salamence
 
-State at 04:40 UTC, December 24, 2026. **The final match is still being played**, so its scores below are partial.
-The code is not on `main`: it is in `salamence/` on `claude/determined-brown-qly6k4`. The files named here are on that branch.
+State at 17:00 UTC, December 24, 2026. The unprepared matches are finished; **the prepared ones are still being played**.
+The engine is **Stockvish Salamence v1.0**. The integrator merged it on `main` (`a23de0de`) and it plays on the ladder. The newest
+documents and match results are on `claude/determined-brown-qly6k4`, in `salamence/`.
 
 ## Goal
 Build a third engine for Champions VGC 2026 Reg M-D, beside Dragonite and Tyranitar, that beats Dragonite v1.5 and v1.6 and Tyranitar
@@ -14,17 +15,21 @@ games on teams never trained or tuned on. Two scores each: *unprepared* (nothing
 ## Where it stands
 Training is over and the build is frozen: `salamence/nets/salamence.bin`, sha256 `718ef566…`, first pushed in commit `aa261111`.
 
-Unprepared games so far, on the 79 locked teams (`salamence/teams/final.txt`):
+Unprepared, on the 79 locked teams (`salamence/teams/final.txt`), 600 paired games against each:
 
-| Opponent | Games | Score | 95% interval |
-|---|---|---|---|
-| Dragonite v1.5 | 200 | 63.0% | 56.8-69.2 |
-| Dragonite v1.6 | 100 | 69.0% | 60.2-77.8 |
-| Tyranitar v1.2 | 100 | 60.0% | 52.6-67.4 |
-| Tyranitar v1.3 | 100 | 60.0% | 51.6-68.4 |
+| Opponent | Won-lost | Score | 95% interval | Meets 65%, interval above 60%? |
+|---|---|---|---|---|
+| Dragonite v1.5 | 393-207 | 65.5% | 61.9-69.1 | yes, but on 600 games, not 2,000 |
+| Dragonite v1.6 | 370-230 | 61.7% | 57.9-65.4 | no |
+| Tyranitar v1.2 | 361-239 | 60.2% | 56.8-63.5 | no |
+| Tyranitar v1.3 | 366-234 | 61.0% | 57.5-64.5 | no |
+| Dragonite v1.7 (added by the owner, no target) | 329-271 | 54.8% | 51.1-58.5 | |
+| Tyranitar v1.6 (added by the owner, no target) | 324-276 | 54.0% | 50.2-57.8 | |
 
-Ahead of all four, but no score meets the target yet: 65% is open against Dragonite and doubtful against Tyranitar. Salamence has had
-no fallbacks; its slowest move took 2.33 s.
+**The target isn't met.** Salamence is ahead of all six, but reaches 65% only against Dragonite v1.5. More games would hardly change
+that: both older Tyranitars' intervals lie below 65%. Its slowest move took 2.46 s.
+
+On our own 15 teams another session found it level with Dragonite v1.7: 1,115-1,135 over 2,250 games (`versus/results/salamence1`).
 
 ## What was built (all in `salamence/`)
 - **Features** (`src/facts.rs`, `src/enc.rs`): damage, knock-out chances and move order worked out before the network sees them.
@@ -36,7 +41,7 @@ no fallbacks; its slowest move took 2.33 s.
 - **Opponent model** (in `src/search.rs`; off by default): can lean on a network fitted to one opponent's choices.
 - **Engine program** (`src/main.rs`): speaks the existing harness's protocol.
 - **Training** (`train/`, `src/bin/`): a first network from human games, then nine rounds of self-play.
-- **Measuring** (`match/`, `panel/`, `src/bin/`): paired Showdown matches against all four opponents, simulator matches, checks of
+- **Measuring** (`match/`, `panel/`, `src/bin/`): paired Showdown matches against all six opponents, simulator matches, checks of
   Rust against PyTorch, and what the search gives away against a long one.
 - **Documents**: `README.md`, `docs/LOG.md` (every trial with its number and interval), `docs/HANDOFF.md` (for the integrator).
 
@@ -53,6 +58,10 @@ The simulator, the harness and the tournament data are the repository's own. No 
 - **Always play the likeliest choice.** Best against engines (54.2% ± 4.3 over drawing from the mix), but easier to learn.
 - **A shorter final match, fixed before it started:** 600 unprepared and 300 prepared games per opponent. At about 4 games a minute,
   2,000 for all eight would take about 67 hours.
+- **Dragonite v1.7 and Tyranitar v1.6 were added while it ran,** because the owner asked for the latest versions. They play their ladder
+  settings and remember earlier games. Tyranitar v1.7 and v1.8 came out later; by the ladder's notes they change best-of-three play and
+  a team.
+- **The build stayed frozen when faults turned up,** so that all games are by the same engine.
 
 ## What didn't work
 - **More time.** 2 s against 0.5 s: 50.9% ± 4.2 (340 games). The brief wanted this shown before self-play was scaled up; it was
@@ -68,21 +77,25 @@ The simulator, the harness and the tournament data are the repository's own. No 
 Worth keeping in mind: knowing the opponent's real move was worth 79.0% ± 5.1 in a ceiling test. Prediction is the largest gain seen.
 
 ## Open issues
-- The final match is unfinished, and even complete it has fewer games than the brief asks for (about ±4 points unprepared, ±6 prepared).
-- The prepared models were fitted to Dragonite v1.5 and Tyranitar v1.2 only; the match will use them against v1.6 and v1.3 as well. In
+- The prepared games are unfinished: 300 each against the first four opponents, about ±6 points.
+- The prepared models were fitted to Dragonite v1.5 and Tyranitar v1.2 only; the match uses them against v1.6 and v1.3 as well. In
   the simulator the gains were small: Dragonite 62.0 to 64.6%, Tyranitar 51.8 to 55.4%, both inside the noise.
+- **Two faults in code all the engines share**, about three of Salamence's 37,300 decisions; the harness then plays its fallback:
+  - Figy Berry: "unknown item figyberry" (`engine/src/position.rs`). Tyranitar v1.2 had it too.
+  - Revival Blessing: the engine isn't told that the switch is a revival, so Showdown refuses its choice. Dragonite v1.6 had it too.
+- It plays some teams clearly worse than Dragonite v1.7 does (150 games each): The Martyrs 26% against 49%, A-Volcarona 37 against 55,
+  Team B 40 against 53.
+- It keeps no memory of opponents, and always plays its likeliest choice, so a regular opponent could learn it.
 - The stage 2 gate (log loss 1.342 on held-out ladder decisions) wasn't shown to be met. The human-game network got 1.425 on another
   sample of games, where Dragonite v1.5's human model got 1.640.
-- It has no version number yet: by the owner's rule a version gets one only after passing its tests, so until then it is a candidate.
 - Without AMX the network is several times slower. Strength on such a machine hasn't been tested.
-- Previews take up to about 8.5 s at `pv=8000`. Use `pv=7400` if 8 s is a hard limit.
+- Previews take up to about 8.3 s at `pv=8000`. Use `pv=7400` if 8 s is a hard limit.
 - Self-play data, training checkpoints and the opponents' builds exist only on the session's temporary machine. The final network, the
   two fitted networks and the match results are on the branch.
 
 ## Next steps
-1. Let the match finish: unprepared about 13:00 UTC, prepared about 18:00 UTC on December 24. Results go to `salamence/match/results/`.
-2. Put the final scores in the README, `docs/LOG.md` and `docs/HANDOFF.md`, and say plainly whether each one meets the target.
-3. If Tyranitar stays near 60%, the owner chooses: pay for a GPU and a larger network (gain unproven), rely on the prepared version
-   against known engines, or accept the result. The target itself stays as it is.
-4. A separate match against Dragonite v1.7 is being set up under `versus/` by another session, with this frozen build.
-5. The integrator reviews and merges the branch. Ladder play only by the integrator, after the owner approves.
+1. Let the prepared games finish (about 22:00 UTC on December 24), then add them to the README, `docs/LOG.md`, `docs/HANDOFF.md` and here.
+2. The owner chooses how to go on, as the target stays what it is: give Salamence a memory of opponents and fix the two faults (no
+   cost, but a new version to test), pay for a GPU and a larger network (gain unproven), or accept the result.
+3. Whoever keeps the shared engine code should fix Figy Berry and Revival Blessing, as they reach every engine.
+4. A match against Tyranitar v1.7 on our own 15 teams is being finished by another session (`versus/results/salamence2`).
