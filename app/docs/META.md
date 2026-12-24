@@ -68,3 +68,50 @@ last top 8, 52.5%; near the most popular teams, 52.3%.
 
 **What I expect from Champions:** about the same, a little worse. Forecast near 90%, ahead of all three guesses at three
 events in four or more; top fifth above 54% of games and bottom fifth below 45%. If it falls well short, that is the result.
+
+---
+
+## The result
+
+Frozen in commit `33a4334b2` (24 December 2026, 11:29 UTC), again in `e1007c394` (11:31) after the first run crashed
+before it computed anything (one word: the count of Megas couldn't take Scarlet/Violet events, which have none; the older
+season's results stayed the same to the last digit). Two more starts ran out of time and memory without printing a result;
+`onebyone.py` then ran the same frozen files one event at a time. The full output is in `scripts/meta/results/`.
+
+| Date | Major | Reg | Teams | Forecast | Last major | Last three | Online | Ceiling | Big moves right | Won by best / worst fifth |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-05-29 | Indianapolis | M-A | 1010 | **87.6** | 14.8 | 14.3 | 89.2 | 96.0 | 74 of 75 | 55.0 / 42.3 |
+| 2026-06-06 | Turin | M-A | 938 | **88.9** | 88.0 | 88.0 | 86.8 | 96.1 | 11 of 13 | 57.5 / 41.2 |
+| 2026-06-12 | North America | M-A | 1090 | **87.0** | 86.2 | 85.8 | 83.7 | 96.1 | 8 of 14 | 59.0 / 39.3 |
+| 2026-08-28 | Worlds | M-B | 394 | **83.2** | 74.8 | 75.6 | 83.2 | 94.6 | 26 of 29 | 53.6 / 49.7 |
+| 2026-09-18 | 2027 Baltimore | M-C | 1073 | **89.2** | 52.7 | 52.0 | 88.7 | 96.0 | 37 of 37 | 52.9 / 42.4 |
+| 2026-09-26 | 2027 Brisbane | M-C | 325 | **87.8** | 86.7 | 86.7 | 85.7 | 92.8 | 15 of 20 | 60.0 / 41.3 |
+| 2026-09-26 | 2027 Frankfurt | M-C | 1126 | **91.5** | 89.1 | 89.1 | 89.0 | 95.9 | 11 of 12 | 53.4 / 44.8 |
+| 2026-10-03 | 2027 Recife | M-C | 220 | **86.4** | 85.0 | 83.8 | 84.5 | 91.6 | 14 of 16 | 57.9 / 36.5 |
+| 2026-10-09 | 2027 Louisville | M-C | 1009 | **87.6** | 87.3 | 83.4 | 86.5 | 95.9 | 10 of 15 | 56.1 / 40.8 |
+| 2026-10-17 | 2027 Nice | M-C | 859 | **88.3** | 90.3 | 84.9 | 87.5 | 95.9 | 4 of 9 | 53.5 / 43.8 |
+| 2026-10-24 | 2027 Puebla | M-C | 333 | **86.8** | 86.8 | 86.3 | 86.6 | 93.1 | 12 of 15 | 57.8 / 38.7 |
+| 2026-10-31 | 2027 Gdansk | M-C | 756 | **91.3** | 86.4 | 89.7 | 87.9 | 95.2 | 17 of 17 | 56.9 / 42.2 |
+| 2026-11-14 | 2027 Buenos Aires | M-C | 126 | **83.8** | 85.1 | 83.5 | 78.5 | 90.7 | 13 of 18 | 53.8 / 47.3 |
+| 2026-11-20 | 2027 Latin America | M-C | 651 | **92.7** | 88.2 | 89.0 | 90.6 | 95.1 | 11 of 11 | 53.4 / 42.3 |
+| 2026-11-28 | 2027 Stuttgart | M-C | 980 | **92.5** | 91.1 | 90.4 | 91.8 | 95.8 | 5 of 9 | 54.5 / 42.4 |
+| 2026-12-04 | 2027 Las Vegas | M-C | 978 | **93.6** | 93.3 | 93.5 | 91.6 | 95.7 | 3 of 3 | 54.3 / 40.3 |
+| | **Average** | | | **88.6** | 80.4 | 79.8 | 87.0 | 94.8 | **271 of 313** | **55.6 / 42.2** |
+
+**It works, about as well as expected.** Better than "same as the last major" at 14 of 16 majors, than the mean of the last
+three at 16 of 16, than three weeks of online play at 15 of 16. On average 8.8 of the real top 10 Pokémon and 18.4 of the
+top 20 were named beforehand, 7.3 of the top 8 Mega Evolutions, and the average error for a Pokémon at 3% or more was 2.3
+points. Of the changes of three points or more since the last major, 87% went the way it said.
+
+**Where it's weak:**
+
+- **Online play does most of the work.** The forecast adds 1.7 points to it on average; the ceiling is another 6 away.
+- **Worlds** was the worst (83%), and there the team ratings meant next to nothing (best fifth 53.6%, worst 49.7%): 11 weeks
+  without a major, an invited field, a new regulation.
+- **The first major of a regulation** can only be read from online play: Indianapolis was slightly worse than online alone.
+- **"What to bring" is a nudge, not a secret weapon.** Players near one of its ten best-rated teams won 53.7% of their games
+  (1,517 players), against 52.9% near the last top 8 and 51.7% near the most popular teams. The lead over simply copying
+  the last top 8 is within chance. What it does tell well is which builds to avoid: the worst-rated fifth won 42.2%, at
+  16 of 16 majors less than the best-rated.
+- Teams alone pick the winner of a game 55.7% of the time, with the players' past results 57.6%. Most of a match is played,
+  not built.
