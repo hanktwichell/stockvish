@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:39:29.333Z",
+ "updated": "2026-12-24T07:47:56.958Z",
  "versions": [
   {
    "version": "1.0",
@@ -776,6 +776,684 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733720337",
+   "date": "2026-12-24T07:46:23.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Team B (run3 built-02)",
+   "teamId": "engine/recommended/B",
+   "rating": 1691,
+   "ratingAfter": 1708,
+   "oppRating": 1643,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Farigiraf",
+    "Incineroar",
+    "Primarina",
+    "Regidrago",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Charizard",
+    "Farigiraf",
+    "Incineroar"
+   ],
+   "archetype": "Mega Charizard Y / Mega Salamence / Annihilape / Farigiraf",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733720337",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733720337.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733720337.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733720129",
+   "date": "2026-12-24T07:45:29.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "Mega Floette Goodstuff (Kingambit)",
+   "teamId": null,
+   "rating": 1666,
+   "ratingAfter": 1690,
+   "oppRating": 1717,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Incineroar",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Basculegion-F",
+    "Archaludon",
+    "Pelipper"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733720129",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733720129.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733720129.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733720019",
+   "date": "2026-12-24T07:45:04.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1708,
+   "ratingAfter": 1719,
+   "oppRating": 1547,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Arcanine-Hisui",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Whimsicott",
+    "Garchomp",
+    "Charizard"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733720019",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733720019.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733720019.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719967",
+   "date": "2026-12-24T07:44:49.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "minimax",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1716,
+   "ratingAfter": 1691,
+   "oppRating": 1629,
+   "opp": "743139e05c",
+   "oppBot": true,
+   "ourBrought": [
+    "Tyranitar",
+    "Salamence",
+    "Gholdengo",
+    "Excadrill"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Indeedee",
+    "Whimsicott",
+    "Garchomp",
+    "Charizard",
+    "Gardevoir"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Whimsicott",
+    "Charizard",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Glimmora / Floette-Eternal / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719967",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719967.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719967.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719868",
+   "date": "2026-12-24T07:44:26.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1690,
+   "ratingAfter": 1716,
+   "oppRating": 1791,
+   "opp": "ff9d85c82a",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Sneasler",
+    "Basculegion",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Incineroar",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Incineroar"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719868",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719868.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719868.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719815",
+   "date": "2026-12-24T07:44:11.000Z",
+   "result": "win",
+   "turns": 12,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+   "teamId": null,
+   "rating": 1640,
+   "ratingAfter": 1666,
+   "oppRating": 1743,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Swampert",
+    "Politoed",
+    "Archaludon",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Politoed",
+    "Golisopod",
+    "Archaludon",
+    "Annihilape",
+    "Rillaboom",
+    "Dragapult"
+   ],
+   "oppBrought": [
+    "Annihilape",
+    "Rillaboom",
+    "Archaludon",
+    "Politoed"
+   ],
+   "archetype": "Mega Metagross / Mega Salamence / Annihilape / Politoed",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719815",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719815.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719815.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719599",
+   "date": "2026-12-24T07:43:20.000Z",
+   "result": "win",
+   "turns": 12,
+   "version": "1.7",
+   "arm": "ace2",
+   "bot": "Stockvish Bot",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1907,
+   "ratingAfter": 1919,
+   "oppRating": 1755,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Basculegion",
+    "Kingambit",
+    "Dragonite"
+   ],
+   "oppTeam": [
+    "Sneasler",
+    "Archaludon",
+    "Basculegion",
+    "Salamence",
+    "Froslass",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Froslass",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719599",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719599.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719599.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719488",
+   "date": "2026-12-24T07:42:50.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "aggressive",
+   "bot": "Stockvishy",
+   "team": "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
+   "teamId": null,
+   "rating": 1666,
+   "ratingAfter": 1640,
+   "oppRating": 1565,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Heatran",
+    "Staraptor",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Tyranitar",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719488",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719488.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719488.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719418",
+   "date": "2026-12-24T07:42:32.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1692,
+   "ratingAfter": 1666,
+   "oppRating": 1578,
+   "opp": "c8bb12d446",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Gholdengo",
+    "Staraptor",
+    "Milotic"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Regidrago",
+    "Whimsicott",
+    "Sneasler",
+    "Rillaboom",
+    "Metagross"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Sneasler",
+    "Rillaboom",
+    "Metagross"
+   ],
+   "archetype": "Mega Charizard Y / Kingambit / Regidrago / Rillaboom",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719418",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719418.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719418.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719228",
+   "date": "2026-12-24T07:41:44.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+   "teamId": null,
+   "rating": 1686,
+   "ratingAfter": 1662,
+   "oppRating": 1621,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Incineroar",
+    "Dragapult",
+    "Floette-Eternal",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Primarina",
+    "Sneasler",
+    "Armarouge",
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Indeedee-F",
+    "Primarina",
+    "Salamence"
+   ],
+   "archetype": "Mega Salamence / Armarouge / Indeedee-F / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719228",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719228.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719228.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719176",
+   "date": "2026-12-24T07:41:29.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1678,
+   "ratingAfter": 1692,
+   "oppRating": 1574,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Annihilape",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Sneasler",
+    "Whimsicott",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719176",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719176.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719176.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719136",
+   "date": "2026-12-24T07:41:21.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.7",
+   "arm": "ace2",
+   "bot": "Stockvish Bot",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1919,
+   "ratingAfter": 1933,
+   "oppRating": 1805,
+   "opp": "ff9d85c82a",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Swampert",
+    "Pelipper",
+    "Archaludon",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Swampert",
+    "Pelipper",
+    "Archaludon",
+    "Sinistcha"
+   ],
+   "archetype": "Mega Mawile / Mega Swampert / Archaludon / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719136",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719136.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719136.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733719116",
+   "date": "2026-12-24T07:41:14.000Z",
+   "result": "win",
+   "turns": 3,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Gardevoir + Indeedee Trick Room",
+   "teamId": "gardevoir-trickroom",
+   "rating": 1660,
+   "ratingAfter": 1686,
+   "oppRating": 1770,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Indeedee-F",
+    "Regidrago",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Delphox",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "archetype": "Mega Delphox / Mega Staraptor / Sneasler / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733719116",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733719116.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733719116.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733718982",
+   "date": "2026-12-24T07:40:40.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team B (run3 built-02)",
+   "teamId": "engine/recommended/B",
+   "rating": 1662,
+   "ratingAfter": 1678,
+   "oppRating": 1612,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Gholdengo",
+    "Sinistcha",
+    "Milotic"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718982",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733718982.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733718982.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733718931",
+   "date": "2026-12-24T07:40:25.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1664,
+   "ratingAfter": 1673,
+   "oppRating": 1452,
+   "opp": "fed802ff2e",
+   "oppBot": false,
+   "ourBrought": [
+    "Raichu",
+    "Sneasler",
+    "Rillaboom",
+    "Primarina"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Sneasler",
+    "Rillaboom",
+    "Heatran",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sneasler",
+    "Basculegion",
+    "Heatran"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718931",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733718931.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733718931.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733718769",
+   "date": "2026-12-24T07:39:45.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Froslass + Regieleki Aurora Veil",
+   "teamId": "froslass-eleki-veil",
+   "rating": 1673,
+   "ratingAfter": 1660,
+   "oppRating": 1792,
+   "opp": "ff9d85c82a",
+   "oppBot": true,
+   "ourBrought": [
+    "Froslass",
+    "Garchomp",
+    "Primarina",
+    "Heatran"
+   ],
+   "oppTeam": [
+    "Indeedee-F",
+    "Regidrago",
+    "Whimsicott",
+    "Sneasler",
+    "Charizard",
+    "Metagross"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Charizard",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718769",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733718769.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733718769.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733718604",
+   "date": "2026-12-24T07:39:06.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Floette Goodstuff (Kingambit)",
+   "teamId": null,
+   "rating": 1646,
+   "ratingAfter": 1664,
+   "oppRating": 1645,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Floette-Eternal",
+    "Basculegion",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Floette-Eternal"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718604",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733718604.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733718604.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733718487",
    "date": "2026-12-24T07:38:32.000Z",
    "result": "win",
@@ -814,6 +1492,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718487",
    "file": "replays/battle-gen9championsvgc2026regmd-2733718487.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733718487.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733718260",
+   "date": "2026-12-24T07:37:38.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1626,
+   "ratingAfter": 1646,
+   "oppRating": 1591,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Rillaboom",
+    "Sneasler",
+    "Excadrill"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Tyranitar",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733718260",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733718260.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733718260.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733718174-kpwignc9bgjsxax8mqs4joatr1a3aonpw",
@@ -12734,7 +13452,7 @@
     "Dragalge",
     "Conkeldurr"
    ],
-   "archetype": "Unlisted (no tournament archetype)",
+   "archetype": "Mega Gardevoir / Farigiraf / Incineroar / Indeedee-F",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2733686341-f8b650tnh39el4f9lb0vncj3f836j8ipw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733686341-f8b650tnh39el4f9lb0vncj3f836j8ipw.log"
@@ -67853,7 +68571,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733419811",
    "file": "replays/battle-gen9championsvgc2026regmd-2733419811.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733419811.log"
@@ -67933,7 +68651,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733419438",
    "file": "replays/battle-gen9championsvgc2026regmd-2733419438.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733419438.log"
@@ -68808,7 +69526,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733415897",
    "file": "replays/battle-gen9championsvgc2026regmd-2733415897.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733415897.log"
@@ -69208,7 +69926,7 @@
     "Tatsugiri",
     "Sneasler"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733414120",
    "file": "replays/battle-gen9championsvgc2026regmd-2733414120.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733414120.log"
@@ -69802,7 +70520,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733412643",
    "file": "replays/battle-gen9championsvgc2026regmd-2733412643.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733412643.log"
@@ -70279,7 +70997,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733411022",
    "file": "replays/battle-gen9championsvgc2026regmd-2733411022.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733411022.log"
@@ -70358,7 +71076,7 @@
     "Dondozo",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733410762",
    "file": "replays/battle-gen9championsvgc2026regmd-2733410762.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733410762.log"
@@ -70516,7 +71234,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733410224",
    "file": "replays/battle-gen9championsvgc2026regmd-2733410224.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733410224.log"
@@ -71031,7 +71749,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733408826",
    "file": "replays/battle-gen9championsvgc2026regmd-2733408826.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733408826.log"
@@ -71271,7 +71989,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733408363",
    "file": "replays/battle-gen9championsvgc2026regmd-2733408363.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733408363.log"
@@ -73503,7 +74221,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733398559",
    "file": "replays/battle-gen9championsvgc2026regmd-2733398559.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733398559.log"
@@ -73942,7 +74660,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733396129",
    "file": "replays/battle-gen9championsvgc2026regmd-2733396129.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733396129.log"
@@ -74060,7 +74778,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733395549",
    "file": "replays/battle-gen9championsvgc2026regmd-2733395549.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733395549.log"
@@ -74498,7 +75216,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733394050",
    "file": "replays/battle-gen9championsvgc2026regmd-2733394050.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733394050.log"
@@ -75891,7 +76609,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733389136",
    "file": "replays/battle-gen9championsvgc2026regmd-2733389136.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733389136.log"
@@ -77003,7 +77721,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733385544",
    "file": "replays/battle-gen9championsvgc2026regmd-2733385544.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733385544.log"
@@ -82827,7 +83545,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733369077",
    "file": "replays/battle-gen9championsvgc2026regmd-2733369077.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733369077.log"
@@ -82907,7 +83625,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733368654",
    "file": "replays/battle-gen9championsvgc2026regmd-2733368654.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733368654.log"
@@ -83266,7 +83984,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733366653",
    "file": "replays/battle-gen9championsvgc2026regmd-2733366653.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733366653.log"
@@ -84495,7 +85213,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733360719",
    "file": "replays/battle-gen9championsvgc2026regmd-2733360719.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733360719.log"
@@ -84891,7 +85609,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733357165",
    "file": "replays/battle-gen9championsvgc2026regmd-2733357165.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733357165.log"
@@ -86442,7 +87160,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733342129",
    "file": "replays/battle-gen9championsvgc2026regmd-2733342129.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733342129.log"
@@ -87113,7 +87831,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733338502",
    "file": "replays/battle-gen9championsvgc2026regmd-2733338502.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733338502.log"
@@ -87671,7 +88389,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733336584",
    "file": "replays/battle-gen9championsvgc2026regmd-2733336584.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733336584.log"
@@ -87711,7 +88429,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733336365",
    "file": "replays/battle-gen9championsvgc2026regmd-2733336365.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733336365.log"
@@ -88789,7 +89507,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733332047",
    "file": "replays/battle-gen9championsvgc2026regmd-2733332047.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733332047.log"
@@ -88829,7 +89547,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733331830",
    "file": "replays/battle-gen9championsvgc2026regmd-2733331830.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733331830.log"
@@ -89227,7 +89945,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733328321",
    "file": "replays/battle-gen9championsvgc2026regmd-2733328321.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733328321.log"
@@ -89820,7 +90538,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733320127",
    "file": "replays/battle-gen9championsvgc2026regmd-2733320127.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733320127.log"
@@ -90174,7 +90892,7 @@
     "Tatsugiri",
     "Sneasler"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733312978",
    "file": "replays/battle-gen9championsvgc2026regmd-2733312978.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733312978.log"
@@ -90330,7 +91048,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733312099",
    "file": "replays/battle-gen9championsvgc2026regmd-2733312099.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733312099.log"
@@ -90847,7 +91565,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733308443",
    "file": "replays/battle-gen9championsvgc2026regmd-2733308443.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733308443.log"
@@ -91324,7 +92042,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733307298",
    "file": "replays/battle-gen9championsvgc2026regmd-2733307298.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733307298.log"
@@ -91404,7 +92122,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733307128",
    "file": "replays/battle-gen9championsvgc2026regmd-2733307128.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733307128.log"
@@ -91563,7 +92281,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733306455",
    "file": "replays/battle-gen9championsvgc2026regmd-2733306455.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733306455.log"
@@ -91681,7 +92399,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733306281",
    "file": "replays/battle-gen9championsvgc2026regmd-2733306281.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733306281.log"
@@ -91999,7 +92717,7 @@
     "Dondozo",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733303659",
    "file": "replays/battle-gen9championsvgc2026regmd-2733303659.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733303659.log"
@@ -92833,7 +93551,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733300418",
    "file": "replays/battle-gen9championsvgc2026regmd-2733300418.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733300418.log"
@@ -92992,7 +93710,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733299916",
    "file": "replays/battle-gen9championsvgc2026regmd-2733299916.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733299916.log"
@@ -93707,7 +94425,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733297977",
    "file": "replays/battle-gen9championsvgc2026regmd-2733297977.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733297977.log"
@@ -94027,7 +94745,7 @@
     "Sneasler",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733297444",
    "file": "replays/battle-gen9championsvgc2026regmd-2733297444.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733297444.log"
@@ -94067,7 +94785,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733297239",
    "file": "replays/battle-gen9championsvgc2026regmd-2733297239.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733297239.log"
@@ -94267,7 +94985,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296869",
    "file": "replays/battle-gen9championsvgc2026regmd-2733296869.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733296869.log"
@@ -94743,7 +95461,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733296111",
    "file": "replays/battle-gen9championsvgc2026regmd-2733296111.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733296111.log"
@@ -94943,7 +95661,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733295905",
    "file": "replays/battle-gen9championsvgc2026regmd-2733295905.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733295905.log"
@@ -95458,7 +96176,7 @@
     "Tatsugiri",
     "Sneasler"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733294495",
    "file": "replays/battle-gen9championsvgc2026regmd-2733294495.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733294495.log"
@@ -95890,7 +96608,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733293689",
    "file": "replays/battle-gen9championsvgc2026regmd-2733293689.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733293689.log"
@@ -97125,7 +97843,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733292042",
    "file": "replays/battle-gen9championsvgc2026regmd-2733292042.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733292042.log"
@@ -97923,7 +98641,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733289577",
    "file": "replays/battle-gen9championsvgc2026regmd-2733289577.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733289577.log"
@@ -160921,7 +161639,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733034389",
    "file": "replays/battle-gen9championsvgc2026regmd-2733034389.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733034389.log"
@@ -163465,7 +164183,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733020856",
    "file": "replays/battle-gen9championsvgc2026regmd-2733020856.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733020856.log"
@@ -163984,7 +164702,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733018559",
    "file": "replays/battle-gen9championsvgc2026regmd-2733018559.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733018559.log"
@@ -164779,7 +165497,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733015975",
    "file": "replays/battle-gen9championsvgc2026regmd-2733015975.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733015975.log"
@@ -166211,7 +166929,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733009292",
    "file": "replays/battle-gen9championsvgc2026regmd-2733009292.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733009292.log"
@@ -166290,7 +167008,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733008838",
    "file": "replays/battle-gen9championsvgc2026regmd-2733008838.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733008838.log"
@@ -166527,7 +167245,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733007989",
    "file": "replays/battle-gen9championsvgc2026regmd-2733007989.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733007989.log"
@@ -167123,7 +167841,7 @@
     "Heatran",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733005918",
    "file": "replays/battle-gen9championsvgc2026regmd-2733005918.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733005918.log"
@@ -167362,7 +168080,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733005256",
    "file": "replays/battle-gen9championsvgc2026regmd-2733005256.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733005256.log"
@@ -167999,7 +168717,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733002934",
    "file": "replays/battle-gen9championsvgc2026regmd-2733002934.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733002934.log"
@@ -171574,7 +172292,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732985709",
    "file": "replays/battle-gen9championsvgc2026regmd-2732985709.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732985709.log"
@@ -171774,7 +172492,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732984609",
    "file": "replays/battle-gen9championsvgc2026regmd-2732984609.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732984609.log"
@@ -172254,7 +172972,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732982419",
    "file": "replays/battle-gen9championsvgc2026regmd-2732982419.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732982419.log"
@@ -174608,7 +175326,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732971316",
    "file": "replays/battle-gen9championsvgc2026regmd-2732971316.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732971316.log"
@@ -174925,7 +175643,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732969651",
    "file": "replays/battle-gen9championsvgc2026regmd-2732969651.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732969651.log"
@@ -177191,7 +177909,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732961116",
    "file": "replays/battle-gen9championsvgc2026regmd-2732961116.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732961116.log"
@@ -178226,7 +178944,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732957373",
    "file": "replays/battle-gen9championsvgc2026regmd-2732957373.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732957373.log"
@@ -178704,7 +179422,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732955483",
    "file": "replays/battle-gen9championsvgc2026regmd-2732955483.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732955483.log"
@@ -178943,7 +179661,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732953824",
    "file": "replays/battle-gen9championsvgc2026regmd-2732953824.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732953824.log"
@@ -180969,7 +181687,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732941364",
    "file": "replays/battle-gen9championsvgc2026regmd-2732941364.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732941364.log"
@@ -181526,7 +182244,7 @@
     "Golisopod",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732937228",
    "file": "replays/battle-gen9championsvgc2026regmd-2732937228.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732937228.log"
@@ -181963,7 +182681,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732935035",
    "file": "replays/battle-gen9championsvgc2026regmd-2732935035.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732935035.log"
@@ -182598,7 +183316,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732931433",
    "file": "replays/battle-gen9championsvgc2026regmd-2732931433.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732931433.log"
@@ -182877,7 +183595,7 @@
     "Golisopod",
     "Sneasler"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732930363",
    "file": "replays/battle-gen9championsvgc2026regmd-2732930363.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732930363.log"
@@ -183874,7 +184592,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732925589",
    "file": "replays/battle-gen9championsvgc2026regmd-2732925589.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732925589.log"
@@ -184468,7 +185186,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732923150",
    "file": "replays/battle-gen9championsvgc2026regmd-2732923150.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732923150.log"
@@ -184547,7 +185265,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732922736",
    "file": "replays/battle-gen9championsvgc2026regmd-2732922736.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732922736.log"
@@ -184866,7 +185584,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732921850",
    "file": "replays/battle-gen9championsvgc2026regmd-2732921850.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732921850.log"
@@ -185106,7 +185824,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732920164",
    "file": "replays/battle-gen9championsvgc2026regmd-2732920164.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732920164.log"
@@ -185862,7 +186580,7 @@
     "Cobalion",
     "Heatran"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732915382",
    "file": "replays/battle-gen9championsvgc2026regmd-2732915382.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732915382.log"
@@ -186180,7 +186898,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732913070",
    "file": "replays/battle-gen9championsvgc2026regmd-2732913070.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732913070.log"
@@ -186818,7 +187536,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732906936",
    "file": "replays/battle-gen9championsvgc2026regmd-2732906936.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732906936.log"
@@ -186936,7 +187654,7 @@
     "Golisopod",
     "Heatran"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732906501",
    "file": "replays/battle-gen9championsvgc2026regmd-2732906501.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732906501.log"
@@ -187653,7 +188371,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732902728",
    "file": "replays/battle-gen9championsvgc2026regmd-2732902728.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732902728.log"
@@ -187813,7 +188531,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732902308",
    "file": "replays/battle-gen9championsvgc2026regmd-2732902308.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732902308.log"
@@ -188292,7 +189010,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732899937",
    "file": "replays/battle-gen9championsvgc2026regmd-2732899937.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732899937.log"
@@ -191239,7 +191957,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732879282",
    "file": "replays/battle-gen9championsvgc2026regmd-2732879282.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732879282.log"
@@ -192112,7 +192830,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732875130",
    "file": "replays/battle-gen9championsvgc2026regmd-2732875130.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732875130.log"
@@ -192271,7 +192989,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732874567",
    "file": "replays/battle-gen9championsvgc2026regmd-2732874567.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732874567.log"
@@ -194501,7 +195219,7 @@
     "Staraptor",
     "Froslass"
    ],
-   "archetype": "Mega Tatsugiri-Curly / Mega Raichu Y / Dondozo / Glimmora",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732864936",
    "file": "replays/battle-gen9championsvgc2026regmd-2732864936.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732864936.log"
@@ -195015,7 +195733,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732862763",
    "file": "replays/battle-gen9championsvgc2026regmd-2732862763.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732862763.log"
@@ -195733,7 +196451,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732859207",
    "file": "replays/battle-gen9championsvgc2026regmd-2732859207.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732859207.log"
@@ -199635,7 +200353,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732844407",
    "file": "replays/battle-gen9championsvgc2026regmd-2732844407.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732844407.log"
@@ -199993,7 +200711,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732843619",
    "file": "replays/battle-gen9championsvgc2026regmd-2732843619.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732843619.log"
@@ -200790,7 +201508,7 @@
     "Dondozo",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732841672",
    "file": "replays/battle-gen9championsvgc2026regmd-2732841672.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732841672.log"
@@ -201824,7 +202542,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732838942",
    "file": "replays/battle-gen9championsvgc2026regmd-2732838942.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732838942.log"
@@ -204096,7 +204814,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732832528",
    "file": "replays/battle-gen9championsvgc2026regmd-2732832528.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732832528.log"
@@ -204654,7 +205372,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732830102",
    "file": "replays/battle-gen9championsvgc2026regmd-2732830102.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732830102.log"
@@ -205172,7 +205890,7 @@
     "Dondozo",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732828855",
    "file": "replays/battle-gen9championsvgc2026regmd-2732828855.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732828855.log"
@@ -205332,7 +206050,7 @@
     "Golisopod",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732827824",
    "file": "replays/battle-gen9championsvgc2026regmd-2732827824.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732827824.log"
@@ -205731,7 +206449,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732826166",
    "file": "replays/battle-gen9championsvgc2026regmd-2732826166.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732826166.log"
@@ -206446,7 +207164,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732823441",
    "file": "replays/battle-gen9championsvgc2026regmd-2732823441.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732823441.log"
@@ -207045,7 +207763,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732821697",
    "file": "replays/battle-gen9championsvgc2026regmd-2732821697.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732821697.log"
@@ -207677,7 +208395,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732819648",
    "file": "replays/battle-gen9championsvgc2026regmd-2732819648.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732819648.log"
@@ -208194,7 +208912,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732818441",
    "file": "replays/battle-gen9championsvgc2026regmd-2732818441.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732818441.log"
@@ -209065,7 +209783,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732816516",
    "file": "replays/battle-gen9championsvgc2026regmd-2732816516.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732816516.log"
@@ -210256,7 +210974,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732813298",
    "file": "replays/battle-gen9championsvgc2026regmd-2732813298.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732813298.log"
@@ -210336,7 +211054,7 @@
     "Heatran",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732812667",
    "file": "replays/battle-gen9championsvgc2026regmd-2732812667.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732812667.log"
@@ -210895,7 +211613,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732810588",
    "file": "replays/battle-gen9championsvgc2026regmd-2732810588.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732810588.log"
@@ -211934,7 +212652,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732807200",
    "file": "replays/battle-gen9championsvgc2026regmd-2732807200.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732807200.log"
@@ -213726,7 +214444,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732803666",
    "file": "replays/battle-gen9championsvgc2026regmd-2732803666.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732803666.log"
@@ -214953,7 +215671,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732800743",
    "file": "replays/battle-gen9championsvgc2026regmd-2732800743.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732800743.log"
@@ -215863,7 +216581,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732798777",
    "file": "replays/battle-gen9championsvgc2026regmd-2732798777.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732798777.log"
@@ -219117,7 +219835,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732791234",
    "file": "replays/battle-gen9championsvgc2026regmd-2732791234.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732791234.log"
@@ -219674,7 +220392,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732790142",
    "file": "replays/battle-gen9championsvgc2026regmd-2732790142.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732790142.log"
@@ -220470,7 +221188,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732788410",
    "file": "replays/battle-gen9championsvgc2026regmd-2732788410.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732788410.log"
@@ -221427,7 +222145,7 @@
     "Tatsugiri",
     "Cobalion"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732786163",
    "file": "replays/battle-gen9championsvgc2026regmd-2732786163.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732786163.log"
@@ -221666,7 +222384,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732785553",
    "file": "replays/battle-gen9championsvgc2026regmd-2732785553.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732785553.log"
@@ -221865,7 +222583,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732785211",
    "file": "replays/battle-gen9championsvgc2026regmd-2732785211.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732785211.log"
@@ -225521,7 +226239,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732777051",
    "file": "replays/battle-gen9championsvgc2026regmd-2732777051.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732777051.log"
@@ -225840,7 +226558,7 @@
     "Tatsugiri",
     "Golisopod"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732776389",
    "file": "replays/battle-gen9championsvgc2026regmd-2732776389.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732776389.log"
@@ -226120,7 +226838,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732775366",
    "file": "replays/battle-gen9championsvgc2026regmd-2732775366.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732775366.log"
@@ -226520,7 +227238,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732774349",
    "file": "replays/battle-gen9championsvgc2026regmd-2732774349.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732774349.log"
@@ -229068,7 +229786,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732767592",
    "file": "replays/battle-gen9championsvgc2026regmd-2732767592.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732767592.log"
@@ -231422,7 +232140,7 @@
     "Cobalion",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732763121",
    "file": "replays/battle-gen9championsvgc2026regmd-2732763121.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732763121.log"
@@ -232177,7 +232895,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732761895",
    "file": "replays/battle-gen9championsvgc2026regmd-2732761895.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732761895.log"
@@ -233010,7 +233728,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732760436",
    "file": "replays/battle-gen9championsvgc2026regmd-2732760436.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732760436.log"
@@ -233606,7 +234324,7 @@
     "Golisopod",
     "Sneasler"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732759294",
    "file": "replays/battle-gen9championsvgc2026regmd-2732759294.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732759294.log"
@@ -241486,7 +242204,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732741789",
    "file": "replays/battle-gen9championsvgc2026regmd-2732741789.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732741789.log"
@@ -241844,7 +242562,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732741007",
    "file": "replays/battle-gen9championsvgc2026regmd-2732741007.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732741007.log"
@@ -243113,7 +243831,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732738408",
    "file": "replays/battle-gen9championsvgc2026regmd-2732738408.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732738408.log"
@@ -261120,7 +261838,7 @@
     "Golisopod",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732700134",
    "file": "replays/battle-gen9championsvgc2026regmd-2732700134.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732700134.log"
@@ -262077,7 +262795,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732698016",
    "file": "replays/battle-gen9championsvgc2026regmd-2732698016.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732698016.log"
@@ -264380,7 +265098,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732693406",
    "file": "replays/battle-gen9championsvgc2026regmd-2732693406.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732693406.log"
@@ -265016,7 +265734,7 @@
     "Sneasler",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732692147",
    "file": "replays/battle-gen9championsvgc2026regmd-2732692147.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732692147.log"
@@ -265455,7 +266173,7 @@
     "Tatsugiri",
     "Dondozo"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732690642",
    "file": "replays/battle-gen9championsvgc2026regmd-2732690642.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732690642.log"
@@ -266729,7 +267447,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732687439",
    "file": "replays/battle-gen9championsvgc2026regmd-2732687439.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732687439.log"
@@ -269151,7 +269869,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732681253",
    "file": "replays/battle-gen9championsvgc2026regmd-2732681253.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732681253.log"
@@ -271783,7 +272501,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732674548",
    "file": "replays/battle-gen9championsvgc2026regmd-2732674548.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732674548.log"
@@ -274491,7 +275209,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732667510",
    "file": "replays/battle-gen9championsvgc2026regmd-2732667510.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732667510.log"
@@ -274930,7 +275648,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732666701",
    "file": "replays/battle-gen9championsvgc2026regmd-2732666701.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732666701.log"
@@ -276361,7 +277079,7 @@
     "Dondozo",
     "Tatsugiri"
    ],
-   "archetype": "Mega Golisopod / Dragapult / Glimmora / Dondozo",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732663078",
    "file": "replays/battle-gen9championsvgc2026regmd-2732663078.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732663078.log"
@@ -384508,7 +385226,7 @@
     "Rillaboom",
     "Indeedee-F"
    ],
-   "archetype": "Unlisted (no tournament archetype)",
+   "archetype": "Mega Metagross / Quaquaval / Regidrago / Rillaboom",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732283302-gkbvyihb5ibbyqdw3pvpxk6qgbo2qkppw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732283302-gkbvyihb5ibbyqdw3pvpxk6qgbo2qkppw.log"
@@ -394795,7 +395513,7 @@
     "Kingambit",
     "Froslass"
    ],
-   "archetype": "Mega Froslass / Primarina / Kingambit / Rillaboom",
+   "archetype": "Mega Froslass / Dragapult / Kingambit / Primarina",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732260964-sb6flwkno85s4850rqj14udv7iu76a0pw",
    "file": "replays/battle-gen9championsvgc2026regmd-2732260964.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732260964.log"
@@ -396232,7 +396950,7 @@
     "Gardevoir",
     "Torkoal"
    ],
-   "archetype": "Mega Camerupt / Kingambit / Incineroar / Farigiraf",
+   "archetype": "Mega Gardevoir / Farigiraf / Incineroar / Indeedee-F",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732257100",
    "file": "replays/battle-gen9championsvgc2026regmd-2732257100.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732257100.log"
@@ -398339,7 +399057,7 @@
     "Dondozo",
     "Sneasler"
    ],
-   "archetype": "Mega Tatsugiri-Curly / Dondozo / Tatsugiri / Typhlosion-Hisui",
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732253474.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732253474.log"
@@ -411501,7 +412219,7 @@
     "Regidrago",
     "Rillaboom"
    ],
-   "archetype": "Mega Froslass / Heatran / Regidrago / Rillaboom",
+   "archetype": "Mega Floette / Mega Garchomp Z / Floette-Eternal / Heatran",
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732224808",
    "file": "replays/battle-gen9championsvgc2026regmd-2732224808.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732224808.log"
@@ -452803,7 +453521,7 @@
     "Conkeldurr",
     "Dragalge"
    ],
-   "archetype": "Unlisted (no tournament archetype)",
+   "archetype": "Mega Gardevoir / Farigiraf / Incineroar / Indeedee-F",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732094551-lapisp5bnpkvjfcqy74ffngmoicb8bcpw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732094551-lapisp5bnpkvjfcqy74ffngmoicb8bcpw.log"
@@ -453601,7 +454319,7 @@
     "Conkeldurr",
     "Primarina"
    ],
-   "archetype": "Unlisted (no tournament archetype)",
+   "archetype": "Mega Gardevoir / Farigiraf / Incineroar / Indeedee-F",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732090936-x3wyxtth9ho9y51o7mcs9dd34cqy693pw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732090936-x3wyxtth9ho9y51o7mcs9dd34cqy693pw.log"
@@ -462730,7 +463448,7 @@
     "Rillaboom",
     "Floette-Eternal"
    ],
-   "archetype": "Mega Floette / Mega Garchomp Z / Floette-Eternal / Heatran",
+   "archetype": "Mega Garchomp / Mega Metagross / Indeedee-F / Tyranitar",
    "replay": null,
    "file": "replays/battle-gen9championsvgc2026regmd-2732032138-1cdi1o4vtlapxn4aabsn6v89oed29uupw.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2732032138-1cdi1o4vtlapxn4aabsn6v89oed29uupw.log"
