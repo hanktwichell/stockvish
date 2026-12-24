@@ -1,0 +1,300 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733576829-ml88dt542u5cfw45ubqroyp2b1v3q9mpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T23:53:38.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "loss",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff (Kingambit)",
+  "ratingBefore": 1810,
+  "ratingAfter": 1785,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler",
+   "Kingambit",
+   "Incineroar"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Close Combat",
+     "Dire Claw",
+     "Protect"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Throat Chop"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1725,
+  "preview": [
+   "Gengar",
+   "Incineroar",
+   "Rillaboom",
+   "Floette-Eternal",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "brought": [
+   "Gengar",
+   "Dragonite",
+   "Incineroar",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Gengar",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Gengar",
+    "moves": [
+     "Sludge Bomb",
+     "Icy Wind",
+     "Protect",
+     "Shadow Ball"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Low Kick",
+     "Extreme Speed"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 61194 rows 30 cols 62 dets 4 value 0.363 time 2007 human 0.772"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.513
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.341
+    },
+    {
+     "choice": "move 4 1, move 3",
+     "p": 0.146
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 155964 rows 2 cols 2 dets 4 value 0.555 time 2002 human 0.772"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.858",
+    "sims 89068 rows 35 cols 47 dets 4 value 0.551 time 2013 human 0.772"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.512
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.488
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 4 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.858",
+    "sims 84982 rows 40 cols 17 dets 4 value 0.159 time 2004 human 0.772"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 4 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.398",
+    "sims 67947 rows 42 cols 56 dets 4 value 0.053 time 2009 human 0.358"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 4",
+     "p": 0.717
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.132
+    },
+    {
+     "choice": "move 4 1, move 2 1",
+     "p": 0.108
+    },
+    {
+     "choice": "move 4 1, move 3",
+     "p": 0.033
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.820",
+    "sims 100503 rows 35 cols 12 dets 4 value 0.122 time 2004 human 0.738"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

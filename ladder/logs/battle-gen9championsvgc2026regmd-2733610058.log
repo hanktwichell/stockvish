@@ -1,0 +1,137 @@
+|t:|1798075891
+|gametype|doubles
+|player|p1|Stockvishy|266|1552
+|player|p2|Opponent|265|1452
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798075927
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798075944
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Regieleki|Thunderbolt|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Garchomp|[spread] p1a,p1b
+|-damage|p1a: Regieleki|76/157
+|-damage|p1b: Garchomp|131/185
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regieleki|67/157|[from] Sandstorm
+|-damage|p2b: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798075961
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Regieleki|Thunderbolt|p2a: Tyranitar
+|-damage|p2a: Tyranitar|71/100
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|6/100
+|-damage|p1b: Garchomp|113/185|[from] item: Life Orb
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|4/185
+|-damage|p2a: Tyranitar|0 fnt|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-enditem|p1b: Garchomp|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p2a: Tyranitar
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Regieleki|[spread] p1a,p1b
+|-damage|p1a: Regieleki|0 fnt
+|-heal|p2b: Sinistcha|100/100|[from] drain|[of] p1a: Regieleki
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1a: Regieleki
+|faint|p1b: Garchomp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798075963
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Froslass|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798075978
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Froslass|Blizzard|p2b: Sinistcha|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|8/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1a: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1a: Rillaboom|168/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|180/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798075979
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|4
+|
+|t:|1798075988
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Froslass|Blizzard|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Rillaboom|Wood Hammer|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|192/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798075993
+|move|p1a: Rillaboom|Grassy Glide|p2b: Excadrill
+|-damage|p2b: Excadrill|58/100
+|move|p1b: Froslass|Blizzard|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

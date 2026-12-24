@@ -1,0 +1,73 @@
+|t:|1798069587
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1794
+|player|p2|Opponent|101|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798069628
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gengar|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798069635
+|switch|p2b: Dragonite|Dragonite, L50, F|100/100
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Gengar|Sludge Bomb|p1b: Staraptor
+|-damage|p1b: Staraptor|87/189
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|63/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798069647
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-boost|p1b: Staraptor|atk|1
+|move|p1b: Staraptor|Brave Bird|p2a: Incineroar
+|-damage|p2a: Incineroar|29/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|54/100|[from] item: Sitrus Berry
+|-damage|p1b: Staraptor|40/189|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishTyranitar

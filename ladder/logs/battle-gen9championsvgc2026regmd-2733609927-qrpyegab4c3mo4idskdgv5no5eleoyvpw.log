@@ -1,0 +1,70 @@
+|t:|1798075870
+|gametype|doubles
+|player|p1|Opponent|265|1452
+|player|p2|Stockvishy|266|1536
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Grimmsnarl, L50, M, shiny|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p1|Metagross, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798075897
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798075904
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|193/207
+|-damage|p1a: Incineroar|90/100|[from] item: Life Orb
+|cant|p2b: Kingambit|flinch
+|move|p2a: Froslass|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Incineroar|72/100
+|-damage|p1b: Metagross|81/100
+|move|p1b: Metagross|Meteor Mash|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-boost|p1b: Metagross|atk|1
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798075906
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|2
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

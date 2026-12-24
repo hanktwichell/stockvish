@@ -64,7 +64,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 
 These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 px). `scratch/ui-tour.cjs` takes the same screenshots again.
 
-- **Top bar.** The brand and the two tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
+- **Top bar.** The brand and the three tabs sit on the left; the settings (regulation, depth, engine, usage-stats source) are one group on the right.
   - The group wraps as a whole on narrower windows, so the tabs never end up alone on a second row.
   - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
@@ -452,6 +452,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
 - `test/picture.cjs` (part of `test:ui` and `test:web`) draws a team screen and imports it by file, post link and paste. `test/serve.cjs` starts the app for both browser tests.
+- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped.
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
 
@@ -469,6 +470,28 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Names** come from PokéAPI's tables. The game can differ (Italian Zap Cannon is "Elettrocannone" on screen); such names go in `ON_SCREEN` in `scripts/build-names.ts`.
 
 How well it reads: 56 team screens in 98 pictures from public posts were all found, with nothing else taken for one. In the 34 teams whose Pokémon and items were also published as text, all 408 agreed, and on the clean screenshots every move agreed with its type icon. The matcher was adjusted on those pictures, so five teams it had never seen were then checked by eye: four full-size ones were right in every field, and one 768-pixel thumbnail had one wrong move of 24, which it flagged (its Stats tab led to trying every nature). Simplified Chinese is untested on a real picture.
+
+## Watching a match
+
+The Watch tab puts an eval bar under a video. Three parts, each only knowing its own job:
+
+1. **`web/battle-image.js` reads one frame.** The battle screen's layout is fixed, so colours alone say whether it's there, how full each HP bar is, each status, and who has fainted (5 to 20 ms, cheap enough for a playing video). Only then does the text reader get the names, numbers and conditions (about 0.3 s).
+2. **`src/engine/watch.ts` follows the match.** It turns readings into a board, counts turns, and notices a new game or another match. The number and the bar check each other, so "100" read as "700" is still 100. The icons at the edges aren't in the team sheet's order, so whose icon is whose is worked out as Pokémon come and go.
+3. **`web/watch.js` is the page:** the video, the shared tab, the engine and the history.
+
+Choices:
+
+- **Judge when players choose.** The screen has to hold still, and two readings a moment apart have to agree before a turn counts. Mid-turn screens are skipped.
+- **Both sides are asked.** The engine judges the position as the left player and as the right, each knowing only their own bench, and the bar is the average. It answers after 1.5 s, then looks deeper (4 s, 9 s) while the turn stands.
+- **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.
+- **YouTube needs a shared tab.** Browsers don't let a page read an embedded player. Sharing the tab and cropping to the player (Region Capture in Chrome and Edge) does it with one click. The app doesn't download videos.
+- **Starting never waits on the browser.** Cropping, or the first picture, can stall while nothing on the page moves. So the page uses the player's place on the page until the crop arrives, tries without a crop after 2.5 seconds with no picture, and after 5 says so and offers the button again.
+- **Private.** Frames are read on the device and never stored or sent.
+- **Captured colours are a little off.** Chromium mixes up two video colour standards when it captures a tab: a yellow of 245, 234, 160 arrives as 247, 232, 159. The colour tests are set so real frames read the same with and without that.
+- **Ask rather than guess.** A name that fits nobody (a nickname, or a hard one to read) gets the question "Who is …?". Matching more loosely isn't safe: "Fluffy" is as close to Flaaffy as a badly read name is to the right one.
+- **It's an estimate, and says so.** Stat changes aren't on the screen, so only Intimidate's are kept. A Pokémon with its Mega Stone is taken to have used it by its second turn out, which held 89 times of 89 in the simulated games.
+
+How well it reads: on 14 real frames from broadcasts and watched battles (English, Spanish and Japanese), every HP and status was right, and every name but one or two Japanese ones was matched. A player 720 pixels wide was still enough. Of 12 real broadcast team sheets in the current style, all species, moves, abilities and natures that could be checked were right, with a couple of items flagged or missing. Live YouTube playback hasn't been tried from the development machine, which can't play it; a stand-in player was captured instead.
 
 ## Sharing, comparing, notes
 

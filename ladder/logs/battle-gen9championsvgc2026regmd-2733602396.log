@@ -1,0 +1,166 @@
+|t:|1798074554
+|gametype|doubles
+|player|p1|Stockvishy|266|1660
+|player|p2|Opponent|1|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798074562
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1798074564
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Politoed|Muddy Water|p1a: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/187
+|-damage|p1b: Gholdengo|107/183
+|-unboost|p1a: Excadrill|accuracy|1
+|move|p1a: Excadrill|Rock Slide|p2b: Golisopod|[spread] p2a,p2b
+|-supereffective|p2b: Golisopod|1
+|-damage|p2a: Politoed|68/100
+|-damage|p2b: Golisopod|64/100
+|move|p1b: Gholdengo|Shadow Ball|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798074565
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|2
+|
+|t:|1798074567
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Politoed|Muddy Water|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|94/187
+|-damage|p1b: Gholdengo|29/183
+|-unboost|p1a: Sneasler|accuracy|1
+|move|p1b: Gholdengo|Shadow Ball|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798074567
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|turn|3
+|
+|t:|1798074570
+|switch|p1b: Excadrill|Excadrill, L50, F|1/187
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Dragapult|Dragon Darts|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798074572
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|4
+|
+|t:|1798074574
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Dragapult|Dragon Darts|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|92/172
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Sneasler
+|-damage|p1a: Sneasler|21/187
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Sneasler|Rock Slide|p2b: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|90/100
+|-damage|p2b: Dragapult|72/100
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798074575
+|switch|p1a: Gholdengo|Gholdengo, L50|29/183
+|turn|5
+|
+|t:|1798074577
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Salamence|Draco Meteor|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798074579
+|move|p1b: Salamence|Draco Meteor|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Dragapult
+|move|p1a: Gholdengo|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|7/100
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|32/100|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|upkeep
+|turn|7
+|
+|t:|1798074581
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Stockvishy
