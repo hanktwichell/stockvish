@@ -8,7 +8,7 @@ const path = require('path');
 const {runMatch, runBattle} = require('../battle');
 const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {makePlayer} = require('../players');
-const {legalize, parseResponse, defaultEnginePath, fromSpec} = require('../engine_player');
+const {legalize, parseResponse, defaultEnginePath, fromSpec, whoIs} = require('../engine_player');
 const {loadTeams} = require('../lib/teams');
 
 const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
@@ -18,6 +18,15 @@ const mon = (name, cond = '100/100') => ({ident: `p1: ${name}`, details: name, c
 const sideOf = conds => ({id: 'p1', name: 'a', pokemon: conds.map((c, i) => mon('Mon' + (i + 1), c))});
 const free = (canMega = false) => ({moves: [1, 2, 3, 4].map(i => ({move: 'M' + i, id: 'm' + i, pp: 8, maxpp: 8,
   target: i === 4 ? 'self' : 'normal', disabled: false})), canMegaEvo: canMega});
+
+test('who=FILE: the opponent by the name the human model has, anyone else "ladder"', () => {
+  const f = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'who-')), 'who.json');
+  assert.strictEqual(whoIs(f, {name: 'Some One'}), 'ladder');   // no file yet
+  fs.writeFileSync(f, JSON.stringify({someone: 'abc123'}));
+  assert.strictEqual(whoIs(f, {name: ' Some One'}), 'abc123');
+  assert.strictEqual(whoIs(f, {name: 'constructor'}), 'ladder');
+  assert.strictEqual(whoIs(f, null), 'ladder');
+});
 
 test('legalize: locked slots, forced switches, mega, team preview', () => {
   // slot 0 locked into Outrage (one move, no PP, trapped): any answer for it becomes "move 1", counted as corrected
@@ -89,6 +98,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(fromSpec('eng:500:cts:mr=4/0.5/0.6').options.env.VGC_MOVE_RACE, '4/0.5/0.6');
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rc=6:rh=data/x.json').options.env.VGC_RACE_HUMAN2));
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rp=data/x.json').options.env.VGC_REPLY));
+  assert.equal(fromSpec('eng:500:cts:ag=1:fp=1').options.env.VGC_FIRST_PASS, '1');
   assert.throws(() => fromSpec('eng:500:mr=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:rc=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);

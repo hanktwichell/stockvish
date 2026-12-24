@@ -438,8 +438,9 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
                         .chunks(k.div_ceil(threads))
                         .enumerate()
                         .map(|(ti, w)| {
-                            let (look, op) = (&look, openings.clone());
+                            let (look, op, who) = (&look, openings.clone(), super::human::who());
                             s.spawn(move || {
+                                super::human::put_who(who);
                                 super::human::OPENINGS.with(|o| *o.borrow_mut() = op);
                                 look(ti, w)
                             })
@@ -528,6 +529,55 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
         pick[k] = k as u8;
     }
     TeamChoice(pick)
+}
+
+/// One gauntlet team's previews as FILE has them.
+pub struct Seen {
+    pub games: f64,
+    pub hist: PreviewHistory,
+}
+
+/// Reads those: `{"games": N, "leads": {"A+B": times}, "seen": {"A": times}}`, species names of `team`.
+pub fn seen(v: &serde_json::Value, name: &str, team: &[crate::team::PokemonSet]) -> Seen {
+    let id = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase();
+    let ids: Vec<String> = team.iter().map(|s| id(&crate::dex::dex().sp(s.species).name)).collect();
+    let at = |s: &str| {
+        let x = id(s);
+        let hit = ids.iter().position(|y| *y == x).or_else(|| ids.iter().position(|y| y.starts_with(&x) || x.starts_with(y.as_str())));
+        hit.unwrap_or_else(|| panic!("{name}: {s} isn't in the team")) as u8
+    };
+    let mut h = PreviewHistory::default();
+    for (k, n) in v["leads"].as_object().into_iter().flatten() {
+        let (a, b) = k.split_once('+').unwrap_or_else(|| panic!("{name}: lead pair {k}"));
+        let n = n.as_f64().unwrap_or(0.0) as f32;
+        h.leads.push(((at(a), at(b)), n));
+        h.n += n;
+    }
+    for (k, n) in v["seen"].as_object().into_iter().flatten() {
+        h.brought[at(k) as usize] = n.as_f64().unwrap_or(0.0) as f32;
+    }
+    Seen { games: v["games"].as_f64().unwrap_or(h.n as f64), hist: h }
+}
+
+/// A pick drawn from those previews and the human model's.
+pub fn real_pick(b: &Battle, side: usize, h: &PreviewHistory, rng: &mut Xoshiro) -> TeamChoice {
+    let opts = preview_options(b.sides[side].n as usize);
+    let mut q = h.probs(&opts);
+    if let Some(hm) = super::human::model() {
+        let m = hm.preview_probs(b, side, &opts);
+        let w = h.n / (h.n + 3.0);
+        if m.len() == q.len() {
+            q.iter_mut().zip(&m).for_each(|(a, b)| *a = w * *a + (1.0 - w) * b);
+        }
+    }
+    let mut r = rng.random(1 << 24) as f32 / (1 << 24) as f32 * q.iter().sum::<f32>();
+    for (o, p) in opts.iter().zip(&q) {
+        if r < *p {
+            return *o;
+        }
+        r -= p;
+    }
+    opts[opts.len() - 1]
 }
 
 #[cfg(test)]
@@ -729,7 +779,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![play(col)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let play = &play; s.spawn(move || play(col + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (play, who) = (&play, super::human::who()); s.spawn(move || { super::human::put_who(who); play(col + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };
@@ -773,7 +823,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![look(k)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let look = &look; s.spawn(move || look(k + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (look, who) = (&look, super::human::who()); s.spawn(move || { super::human::put_who(who); look(k + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };
