@@ -1,0 +1,172 @@
+|t:|1798084022
+|gametype|doubles
+|player|p1|Stockvishy|266|1663
+|player|p2|Opponent|265|1562
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798084031
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798084051
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Regieleki|Volt Switch|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Floette|62/100
+|move|p2a: Floette|Dazzling Gleam|p1a: Froslass|[spread] p1a,p1b
+|-damage|p1a: Froslass|53/147
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/157
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798084074
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Regieleki|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|59/100
+|
+|t:|1798084077
+|switch|p1b: Heatran|Heatran, L50, F|198/198|[from] Volt Switch
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Floette|19/100
+|-damage|p2b: Kingambit|37/100
+|move|p2a: Floette|Dazzling Gleam|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Heatran|178/198
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798084079
+|switch|p1a: Regieleki|Regieleki, L50|1/157
+|turn|3
+|
+|t:|1798084096
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Garchomp|85/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798084096
+|switch|p2b: Floette|Floette-Mega, L50, F|19/100
+|-ability|p2b: Floette|Fairy Aura
+|turn|4
+|
+|t:|1798084111
+|switch|p1a: Primarina|Primarina, L50, M|187/187
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Garchomp|Earthquake|p1a: Primarina|[spread] p1a
+|-activate|p2b: Floette|move: Protect
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Primarina|93/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|104/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798084123
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|44/198
+|move|p2b: Floette|Moonblast|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|71/100
+|-damage|p2b: Floette|0 fnt
+|-status|p2a: Garchomp|brn
+|faint|p2b: Floette
+|
+|-weather|none
+|-heal|p1a: Primarina|115/187|[from] item: Leftovers
+|-damage|p2a: Garchomp|64/100 brn|[from] brn
+|upkeep
+|
+|t:|1798084124
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798084135
+|switch|p1a: Regieleki|Regieleki, L50|1/157
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-damage|p2a: Garchomp|58/100 brn|[from] brn
+|upkeep
+|
+|t:|1798084135
+|switch|p1a: Primarina|Primarina, L50, M|115/187
+|turn|7
+|
+|t:|1798084146
+|move|p2b: Sneasler|Gunk Shot|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Opponent
