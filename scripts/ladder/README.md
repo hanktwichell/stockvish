@@ -1,0 +1,15 @@
+# How the bots are run on the ladder
+
+Copies of the scripts that run on the ladder machine, so that they outlive it. They expect that machine's folder (`S=` at the top of each script), with the frozen versions, team files and login details in it. The login details, the files with the bots' memory of opponents and the raw game files are not in this repository.
+
+| File | What it does |
+|---|---|
+| `client-v1.7.js` | The ladder client as played, based on `engine/harness/ladder.js` as frozen with Dragonite v1.7. Added since: accounts that take turns searching, and best of three (its comments start at "Best of three"). |
+| `run-ladder.sh` | Plays one account on the normal Reg M-D ladder, and records and publishes the results every 10 minutes. |
+| `ace.sh`, `ace-next.js`, `combos-json.js` | One team and play style at a time on a model's own account, 250 games each. |
+| `grid.sh` | Every team with every play style, on Stockvishy. |
+| `bo3.sh` | The best-of-three ladder, next to an account's normal games. |
+| `combo-count.js` | Games and losses for each version, team and style. |
+| `publish-now.sh` | Records the finished games and publishes the page. |
+
+An account can play both ladders at once, one process each. A process only touches the games of its own format, and the two take turns setting the account's team (`--utm-lock`). Showdown stops all of an account's searches whenever one of its games starts, so the client searches again after each start.
