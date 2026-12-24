@@ -268,6 +268,26 @@ on 15,866 real games after self-play, has a log loss of 0.402 and 0.467 there, t
 
 `TYR_JUDGE=FILE` plays with such a network; none is included.
 
+## v1.7: best-of-three, open sheets
+
+With open sheets the harness read no memory of earlier games and dropped the natures the sheets show. Dragonite's session fixed both in `engine/` (reported from here); v1.7 is Tyranitar built
+on that and set up to use it: `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=...` with `TYR_TRUST=0.3/0.05/0.5/0.95`. The last number of `mw` makes a game the opponent lost
+count 0.35 times as much, since people change their plan after a loss. With closed sheets it plays as v1.6 does.
+
+500 best-of-three matches each in Showdown against Dragonite v1.7, tuned Team S against the teams of recent ladder opponents, 0.15 s a move, the same opponents and seeds. In half of
+the matches Dragonite remembers the earlier games too.
+
+| | v1.6's setup | v1.7 | difference |
+|---|---|---|---|
+| matches won | 67.0% | 70.4% | +3.4 ± 5.4 |
+| games won | 61.9% | 64.4% | +2.5 ± 3.7 |
+| second and later games | 59.7% | 63.1% | +3.4 ± 4.9 |
+
+So it is no worse, and probably a little better; the test can't tell which of the changes does it. The opponents' stat points came from the lists the engine guesses from,
+which may flatter the natures somewhat.
+
+Ladder checks with open sheets and the tuned teams: 3,377 decisions, no illegal move and no fallback; slowest move 2.04 s, slowest preview 7.7 s, largest process 96 MB.
+
 ## Predicting people
 
 v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
