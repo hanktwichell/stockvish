@@ -1,7 +1,88 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T23:58:01.124Z",
+ "updated": "2026-12-24T23:58:51.346Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734033342",
+   "date": "2026-12-24T23:54:51.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1477,
+   "ratingAfter": 1456,
+   "oppRating": 1451,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Charizard",
+    "Garchomp",
+    "Incineroar",
+    "Sylveon",
+    "Venusaur",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Sylveon",
+      "Garchomp",
+      "Incineroar",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734033343"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Sylveon",
+      "Garchomp",
+      "Incineroar",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734033858"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Garchomp",
+      "Charizard",
+      "Incineroar",
+      "Sylveon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734034098"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734033179",
    "date": "2026-12-24T23:54:22.000Z",
