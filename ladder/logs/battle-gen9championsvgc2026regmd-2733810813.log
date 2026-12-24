@@ -1,0 +1,117 @@
+|t:|1798119734
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1904
+|player|p2|Opponent|169|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798119742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|200/200
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798119745
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Milotic|Hypnosis|p2b: Indeedee
+|-status|p2b: Indeedee|slp|[from] move: Hypnosis
+|move|p2a: Gardevoir|Expanding Force|p1b: Staraptor|[spread] p1a,p1b
+|-crit|p1a: Milotic
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Milotic|43/200
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p1a: Milotic|55/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798119746
+|switch|p1b: Kingambit|Kingambit, L50, F|203/203
+|turn|2
+|
+|t:|1798119748
+|move|p1a: Milotic|Hypnosis|p2a: Gardevoir|[miss]
+|-miss|p1a: Milotic|p2a: Gardevoir
+|move|p2a: Gardevoir|Hyper Voice|p1a: Milotic|[spread] p1a,p1b
+|-crit|p1a: Milotic
+|-crit|p1b: Kingambit
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Kingambit|52/203
+|faint|p1a: Milotic
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|cant|p2b: Indeedee|slp
+|
+|upkeep
+|
+|t:|1798119749
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798119751
+|move|p1a: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Sneasler|66/100
+|-damage|p2b: Indeedee|65/100 slp
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|cant|p2b: Indeedee|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798119753
+|move|p1a: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Sneasler|13/100
+|-damage|p2b: Indeedee|31/100 slp
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|14/152
+|-status|p1a: Ninetales|psn
+|-curestatus|p2b: Indeedee|slp|[msg]
+|move|p2b: Indeedee|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Opponent

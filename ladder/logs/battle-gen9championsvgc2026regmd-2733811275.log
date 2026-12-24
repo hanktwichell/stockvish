@@ -1,0 +1,142 @@
+|t:|1798119823
+|gametype|doubles
+|player|p1|Stockvish Bot|266|2025
+|player|p2|Opponent|169|1863
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798119832
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798119835
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Metagross|Steel Roller|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-fieldend|move: Psychic Terrain
+|-damage|p2b: Metagross|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798119837
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798119840
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|180/210
+|-status|p1b: Basculegion|brn
+|move|p1b: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|61/100
+|move|p2b: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|6/210 brn
+|
+|-heal|p2a: Milotic|67/100|[from] item: Leftovers
+|-damage|p1b: Basculegion|0 fnt|[from] brn
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798119840
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|3
+|
+|t:|1798119843
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798119843
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|4
+|
+|t:|1798119845
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Kingambit|Low Kick|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|6/100
+|move|p1b: Farigiraf|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798119846
+|switch|p2a: Metagross|Metagross-Mega, L50|83/100
+|turn|5
+|
+|t:|1798119849
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798119851
+|move|p2a: Metagross|Body Press|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|109/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|3/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798119853
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|win|Stockvish Bot

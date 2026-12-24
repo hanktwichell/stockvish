@@ -1,0 +1,137 @@
+|t:|1798115250
+|gametype|doubles
+|player|p1|Stockvishy|266|1866
+|player|p2|Opponent|169|1791
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798115258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Indeedee|Indeedee, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798115263
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p2a: Indeedee|Expanding Force|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|126/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|94/100|[from] Sandstorm
+|-damage|p2a: Indeedee|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798115265
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|69/207
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Indeedee|Expanding Force|p1b: Rillaboom
+|-damage|p1b: Rillaboom|3/207
+|move|p1a: Gholdengo|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Indeedee|88/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|0 fnt|[from] Sandstorm
+|faint|p1b: Rillaboom
+|-heal|p2a: Indeedee|94/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|137/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798115268
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|turn|3
+|
+|t:|1798115270
+|switch|p2a: Metagross|Metagross, L50|100/100
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Arcanine|Flare Blitz|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798115271
+|switch|p1a: Excadrill|Excadrill, L50, M|187/187
+|turn|4
+|
+|t:|1798115273
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Excadrill|Rock Slide|p2b: Arcanine|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|91/100
+|move|p1b: Tyranitar|Knock Off|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798115274
+|switch|p2a: Indeedee|Indeedee, L50, M|94/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|5
+|
+|t:|1798115276
+|move|p1a: Excadrill|Rock Slide|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Indeedee|45/100
+|-damage|p2b: Arcanine|39/100
+|move|p2a: Indeedee|Trick||[still]
+|-fail|p2a: Indeedee
+|move|p1b: Tyranitar|Rock Slide|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2a: Indeedee
+|faint|p2b: Arcanine
+|
+|win|Stockvishy

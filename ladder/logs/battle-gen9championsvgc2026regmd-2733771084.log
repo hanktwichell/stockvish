@@ -1,0 +1,265 @@
+|t:|1798111178
+|gametype|doubles
+|player|p1|Stockvishy|266|1668
+|player|p2|Opponent|2|1554
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798111185
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798111190
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|131/187
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|142/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798111193
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-heal|p1a: Sneasler|153/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798111198
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|57/100
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|31/100|[from] Recoil
+|move|p1b: Gholdengo|Shadow Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798111201
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|4
+|
+|t:|1798111205
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Gholdengo|Shadow Ball|p2a: Sylveon
+|-damage|p2a: Sylveon|44/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Rillaboom|123/207
+|-damage|p1b: Gholdengo|129/183
+|
+|-heal|p1b: Gholdengo|140/183|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|135/207|[from] Grassy Terrain
+|-heal|p2a: Sylveon|50/100g|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798111208
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|54/100
+|-damage|p1a: Rillaboom|93/207|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|72/177
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|48/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|81/207|[from] Sandstorm
+|-heal|p2a: Regidrago|54/100|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|83/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|93/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798111212
+|switch|p1a: Gholdengo|Gholdengo, L50|140/183
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Regidrago|Draco Meteor|p1b: Tyranitar
+|-damage|p1b: Tyranitar|2/177
+|-unboost|p2a: Regidrago|spa|2
+|move|p1b: Tyranitar|Knock Off|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-enditem|p2a: Regidrago|Choice Scarf|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2a: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798111213
+|switch|p2a: Sylveon|Sylveon, L50, M|50/100g
+|turn|7
+|
+|t:|1798111216
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2a
+|-miss|p1b: Tyranitar|p2b: Kingambit
+|-crit|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|move|p1a: Gholdengo|Trick|p2b: Kingambit
+|-activate|p1a: Gholdengo|move: Trick|[of] p2b: Kingambit
+|-item|p2b: Kingambit|Choice Specs|[from] move: Trick
+|-item|p1a: Gholdengo|Life Orb|[from] move: Trick
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798111219
+|switch|p1a: Rillaboom|Rillaboom, L50, F|93/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|81/207|[from] Sandstorm
+|-heal|p1b: Tyranitar|13/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|93/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798111221
+|switch|p1a: Gholdengo|Gholdengo, L50|140/183
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|none
+|-heal|p1b: Tyranitar|24/177|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|151/183|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798111223
+|switch|p1a: Rillaboom|Rillaboom, L50, F|93/207
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-heal|p1b: Tyranitar|35/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|105/207|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798111226
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Tyranitar|Knock Off|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|41/100
+|-enditem|p2b: Kingambit|Choice Specs|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-heal|p1b: Tyranitar|46/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|117/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|46/100|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798111228
+|move|p2b: Kingambit|Sucker Punch|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|move|p1a: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|16/100
+|-damage|p1a: Rillaboom|97/207|[from] Recoil
+|
+|-heal|p1a: Rillaboom|109/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|22/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798111229
+|switch|p1b: Gholdengo|Gholdengo, L50|151/183
+|turn|13
+|
+|t:|1798111232
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Gholdengo|Shadow Ball|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Gholdengo|133/183|[from] item: Life Orb
+|
+|win|Stockvishy

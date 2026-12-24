@@ -20,7 +20,7 @@ earlier games with the same player: 326-74 against six returning teams, 267-133 
 how their first turns and ours went, and is about even with v1.4 against Dragonite v1.7 (113-87, v1.4 109-91). v1.6 plays the same and keeps searching in
 very long games; with it our ladder teams have Tyranitar's spreads. v1.7 is for best-of-three with open team
 sheets: it remembers the match's earlier games and sees the opponent's natures. Over 2,250 games with both sides remembering, v1.4 lost to Dragonite v1.7 1,041-1,209 and beat
-v1.6 1,200-1,050, so the 200-game results above flatter it. [The player and its results](docs/PLAYER.md)
+v1.6 1,200-1,050, so the 200-game results above flatter it. v1.8 brings a better Team S, with Milotic for Glimmora ([how it was found](docs/RESULTS.md)). [The player and its results](docs/PLAYER.md)
 
 The team builder has a spread search too (`teambuilder/scripts/spread-search.mjs`): it tries the usual shapes one
 Pokémon at a time against 17 fixed lists. Tyranitar searches any split of points on all six at once, against a field that follows

@@ -1,0 +1,154 @@
+|t:|1798120808
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1202
+|player|p2|Opponent|2|1112
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798120817
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798120821
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|119/207
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Gholdengo|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|1/100
+|
+|-heal|p1a: Rillaboom|131/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798120826
+|move|p1a: Rillaboom|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|90/100
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Rillaboom|65/207
+|-damage|p1b: Gholdengo|165/183
+|move|p1b: Gholdengo|Power Gem|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p1b: Gholdengo|176/183|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|77/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798120827
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798120833
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|46/100
+|move|p2a: Salamence|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|21/207
+|-damage|p1b: Salamence|133/172
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Basculegion|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798120835
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798120842
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|15/100
+|
+|-heal|p2b: Rillaboom|20/100y|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798120850
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|107/172
+|-damage|p2b: Rillaboom|11/100|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|cant|p1b: Salamence|flinch
+|
+|-heal|p2b: Rillaboom|17/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798120851
+|switch|p2a: Basculegion|Basculegion, L50, M|52/100
+|turn|6
+|
+|t:|1798120857
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|27/100
+|-status|p2a: Basculegion|par
+|move|p1b: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Rillaboom
+|
+|win|StockvishSalamence

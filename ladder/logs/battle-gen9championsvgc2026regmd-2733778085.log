@@ -1,0 +1,154 @@
+|t:|1798112806
+|gametype|doubles
+|player|p1|Opponent|170|1744
+|player|p2|StockvishTyranitar|170|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798112814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2b: Milotic|Milotic, L50, M|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Gardevoir|Competitive|Trace|[from] ability: Trace|[of] p2b: Milotic
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798112816
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Milotic|34/200
+|move|p2b: Milotic|Hypnosis|p1a: Gardevoir|[miss]
+|-miss|p2b: Milotic|p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|46/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798112819
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Kingambit|107/203
+|move|p2a: Kingambit|Iron Head|p1b: Indeedee
+|-damage|p1b: Indeedee|55/100
+|-damage|p2a: Kingambit|74/203|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|58/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798112822
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2b: Milotic|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|70/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798112825
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Gardevoir|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Milotic|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798112826
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|turn|5
+|
+|t:|1798112829
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Ninetales|Blizzard|p1a: Gardevoir
+|-damage|p1a: Gardevoir|55/100
+|move|p1a: Gardevoir|Hyper Voice|p2b: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Raichu|58/167
+|-damage|p2b: Ninetales|67/152
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798112830
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798112832
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Gardevoir|17/100
+|-damage|p1b: Basculegion|77/100
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798112834
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|move|p2b: Ninetales|Freeze-Dry|p1b: Talonflame
+|-damage|p1b: Talonflame|47/100
+|move|p1a: Gardevoir|Expanding Force|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

@@ -58,7 +58,15 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
 
+- **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
+
 ## Next up
+
+0. **The meta forecast, next steps.**
+   - Score the January 2027 forecast once Atlanta, Sydney, Mérida and Birmingham are played, then refresh weekly with new online events.
+   - Bring in what kind of event it is: Worlds, with its invited field, was the worst forecast.
+   - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
+   - Battle logs of large online tournaments, if enough players' replays are public.
 
 0. **Watching a match, next steps.**
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.

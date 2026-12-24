@@ -224,11 +224,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/jobs/test-team') {
     // Test the user's own team against the metagame.
     const team: PokemonSet[] = body.team || [];
-    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog, body.against));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target, against: body.against }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {

@@ -1,0 +1,163 @@
+|t:|1798121070
+|gametype|doubles
+|player|p1|Opponent|265|1350
+|player|p2|StockvishSalamence|1|1231
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798121078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798121080
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Tyranitar|[spread] 
+|-activate|p2a: Tyranitar|move: Protect
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798121083
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1a: Heatran|Heat Wave|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|156/177
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|88/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798121086
+|move|p2b: Excadrill|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|9/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Sneasler|[spread] p1b
+|-miss|p2a: Tyranitar|p1a: Heatran
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Heatran|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|134/177
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798121088
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798121091
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|39/100
+|move|p1a: Heatran|Heat Wave|p2a: Tyranitar|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|15/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Rillaboom|93/100|[from] Sandstorm
+|-heal|p2a: Tyranitar|145/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|26/183|[from] Grassy Terrain
+|-heal|p1a: Heatran|45/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798121094
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-damage|p1b: Rillaboom|51/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Rillaboom|27/100|[from] Recoil
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|none
+|-heal|p2b: Gholdengo|37/183|[from] Grassy Terrain
+|-heal|p1a: Heatran|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121096
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|6
+|
+|t:|1798121099
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Gholdengo|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|win|StockvishSalamence
