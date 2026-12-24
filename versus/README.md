@@ -4,7 +4,7 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 
 - Salamence (`c25e1e54`) against Tyranitar v1.7 (`9347bdc0`), under ladder conditions, running on a fifth machine (branch `claude/versus-salamence2`) (`results/salamence2/`, `salamence2/`)
 - Dragonite v1.7 against Salamence (`c25e1e54`, no version number yet), under ladder conditions, running on a fourth machine (branch `claude/versus-salamence1`), its first match on our 15 teams (`results/salamence1/`, `salamence1/`)
-- Dragonite v1.7 against Tyranitar v1.5, running on a third machine (branch `claude/versus-tyranitar6`): the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
+- [Dragonite v1.7 against Tyranitar v1.5](#dragonite-v17-against-tyranitar-v15), the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions (`results/tyranitar4/`, `tyranitar4/`)
 - [Dragonite v1.6 against Tyranitar v1.4](#dragonite-v16-against-tyranitar-v14), the same games as v1.7 against v1.4 (`results/tyranitar5/`, `tyranitar5/`)
 - [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
@@ -26,6 +26,13 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## Dragonite v1.7 against Tyranitar v1.5
+
+**Dragonite won 1,172-1,078 (52.1% ± 2.3)**, which can still be chance; see `results/tyranitar6/RESULTS.md`.
+
+The games of v1.7 against v1.4 below, with Tyranitar `fcac2454`: same teams, order, sides and opponent. Tyranitar v1.5 did 1.6 points better than
+v1.4 (± 2.9), so it isn't shown to be stronger.
 
 ## Dragonite v1.7 against Tyranitar v1.4
 

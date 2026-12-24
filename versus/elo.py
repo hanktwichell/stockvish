@@ -6,10 +6,11 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'t16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'s10': 'Salamence v1.0', 't15': 'Tyranitar v1.5–1.7', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7–1.8', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+SAME = {'d18': 'd17', 't16': 't15', 't17': 't15'}   # these play like the earlier version in single games with hidden teams (ladder/versions.json)
 def score(f):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-MATCHES = [('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
+MATCHES = [('d17', 't15', *score('results/tyranitar6/games.jsonl')), ('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
            ('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd16', 348, 252), ('d16', 'd15', 342, 258),                                          # engine/docs/ENGINE.md; the second before v1.6's last fix
            ('d15', 't11', *score('results/tyranitar2/games.jsonl')), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
            ('t15', 'd17', 113, 87), ('t14', 'd17', 109, 91),                                         # tyranitar/docs/PLAYER.md, hidden teams, both without their memory
@@ -20,7 +21,8 @@ MATCHES = [('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't1
 def who(g):
     v, a = g['version'], g['arm']
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
-    return 'pilots' if v == 'pilots' else ('t' + v[10:] if v.startswith('tyranitar-') else 'd' + v).replace('.', '')
+    k = 'pilots' if v == 'pilots' else ((v[0] + v.split('-')[1]) if '-' in v else 'd' + v).replace('.', '')   # tyranitar-1.5: t15
+    return SAME.get(k, k)
 G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
@@ -45,7 +47,7 @@ while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.mean(1 / (1 +
 anchor = lo; perf = np.sqrt(1 / np.sum(1 / (1 + 10 ** ((r - anchor) / 400)) * (1 - 1 / (1 + 10 ** ((r - anchor) / 400))))) * K
 out = []
 for k, name in NAMES.items():
-    if ('m', k) not in ix: continue   # no games yet
+    if sum(who(g) == k for g in G) + sum(w + l for a, c, w, l in MATCHES if k in (a, c)) < 100: continue   # too few games to say anything
     v = np.zeros(P); v[ix['m', k]] += 1; v[ix['m', REF]] -= 1
     out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': sum(who(g) == k for g in G), 'matches': sum(w + l for a, c, w, l in MATCHES if k in (a, c))})
 out.sort(key=lambda e: -e['elo'])
