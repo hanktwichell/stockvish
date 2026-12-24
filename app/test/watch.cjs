@@ -1,4 +1,5 @@
-// Browser test of the Watch page: node test/watch.cjs, or with --site <dir> on the web build.
+// Browser test of the Watch page: node test/watch.cjs, or with --site <dir> on the web build. Its two parts run side
+// by side; --one-by-one runs them in turn.
 // Draws a match as the spectator's screen shows it (nobody's video is needed), first as a video file, then as the
 // picture of a stand-in for YouTube's player, whose tab is really shared and cropped by the browser.
 const assert = require('node:assert/strict');
@@ -130,7 +131,15 @@ async function videoFile(page, errors) {
   }
 
   // ---- a video file, with the left team given and the right one learned from the screen ----
-  const video = Buffer.from(await page.evaluate(async ([source, match, L, R, length]) => {
+  // A busy computer can leave a screen out of the recording, or be stuck on the last picture after a jump. That says
+  // nothing about the page, so the test makes sure that the video shows what was drawn.
+  await page.evaluate(([source, match, L, R]) => {
+    const small = () => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; return c.getContext('2d', { willReadFrequently: true }); }, seen = small(), meant = small(), draw = eval(source)(match, L, R);
+    // Only the lower part: nothing moves there.
+    window.shows = (v, t) => { seen.drawImage(v, 0, 0, 320, 180); draw(meant, t); const [a, b] = [seen, meant].map(g => g.getImageData(0, 125, 320, 55).data); let off = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 60) off++; return off < 0.01 * a.length; };
+    window.jump = async (v, t) => { for (let k = 0; k < 4; k++) { v.pause(); v.currentTime = t + k / 50; for (let i = 0; i < 40; i++) { await new Promise(ok => { setTimeout(ok, 50); }); if (!v.seeking && shows(v, t)) return true; } } return false; };
+  }, [drawer, MATCH, LEFT, RIGHT]);
+  const record = async () => Buffer.from(await page.evaluate(async ([source, match, L, R, length]) => {
     const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
     const g = c.getContext('2d'), draw = eval(source)(match, L, R), rec = new MediaRecorder(c.captureStream(4), { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 6e6 }), parts = [];
     rec.ondataavailable = e => parts.push(e.data);
@@ -151,10 +160,20 @@ async function videoFile(page, errors) {
     let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
     return btoa(s);
   }, [drawer, MATCH, LEFT, RIGHT, LENGTH]), 'base64');
+  const missing = video => page.evaluate(async ([b64, times]) => {
+    const v = document.createElement('video'), out = []; v.muted = true; v.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]));
+    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('the recording doesn’t play')); });
+    for (const t of times) if (!await jump(v, t)) out.push(t);
+    URL.revokeObjectURL(v.src);
+    return out;
+  }, [video.toString('base64'), [...TURNS, ...LINES]]);
+  let video, gone;
+  for (let k = 0; k < 3; k++) { video = await record(); gone = await missing(video); if (!gone.length) break; console.log(`  recorded again: nothing of ${gone.join(', ')} s`); }
+  assert.deepEqual(gone, [], 'this computer is too busy to record the test’s video');
   await page.fill('#watch-left', paste('team-mine'));
   await page.setInputFiles('#watch-file', { name: 'match.webm', mimeType: 'video/webm', buffer: video });
   const bar = async () => { const [l, r] = [await page.innerText('.watch-l'), await page.innerText('.watch-r')].map(x => parseInt(x)); assert.equal(l + r, 100); return l; };
-  const hold = t => page.$eval('#watch-video video', (v, t) => { v.pause(); v.currentTime = t; }, t);
+  const hold = async t => assert.ok(await page.$eval('#watch-video video', (v, t) => jump(v, t), t), `the video never showed ${t} s`);
   await page.waitForFunction(() => document.querySelector('#watch-video video').readyState > 1);
   await hold(TURNS[0]); await middle('^Turn 1$');
   const first = await bar();
@@ -300,7 +319,11 @@ async function youtube(page) {
   // The next game, which a forfeit ends: the page can't know whose, and asks.
   await show(next); await middle('^Turn 1$'); await result('^$');
   await show(forfeit); await middle('^Game over$'); await result('^The game ended by forfeit, .* Who won\\? Left side Right side It isn’t over$');
-  await page.click('#watch-result [data-won="1"]'); await middle('^Right won$'); await result('^The right side won in turn 1 by forfeit\\. That’s 1–1 in the games watched\\.');
+  await page.click('#watch-result [data-won="1"]');
+  // To reach the buttons the page is scrolled, and the player isn't all in sight: the bar still says who won.
+  const hint = there => page.waitForFunction(on => /^Scroll so the whole video shows/.test(document.querySelector('#watch-heard').textContent) === on, there, { timeout: 20000 });
+  await page.$eval('#watch-video', v => scrollBy(0, v.getBoundingClientRect().top + 200)); await hint(true);
+  await page.waitForTimeout(1000); assert.equal(await page.innerText('.watch-m'), 'Right won'); await result('^The right side won in turn 1 by forfeit\\. That’s 1–1 in the games watched\\.');
   assert.deepEqual(await page.$$eval('.watch-games button', x => x.map(b => b.textContent)), ['Game 1: left won', 'Game 2: right won']);
   await page.click('#watch-result [data-wrong]'); await page.click('#watch-result [data-won="0"]'); await middle('^Left won$'); await result('2–0 to the left side');
   if (process.env.KEEP) { await page.setViewportSize({ width: 390, height: 844 }); await page.locator('#watch-stage').screenshot({ path: process.env.KEEP.replace('.png', '-end-phone.png') }); await page.setViewportSize({ width: 1300, height: 950 }); }
@@ -312,7 +335,8 @@ async function youtube(page) {
   await page.click('#watch-result [data-won="0"]'); await middle('^Left won$'); await result('^The left side won in turn 1, as you said\\.');
   // Back to the first game's last turn: its end is still there after it.
   // The clicks may have scrolled the player out of sight, and only all of it can be read.
-  await page.$eval('#watch-video', v => v.scrollIntoView({ block: 'center' }));
+  await page.$eval('#watch-video', v => v.scrollIntoView({ block: 'center' })); await hint(false);
+  assert.equal(await page.innerText('.watch-m'), 'Left won');
   await show(two); await middle('^Turn 2$');
   await result('^The left side won in turn 2');
 
@@ -331,7 +355,11 @@ async function youtube(page) {
   const server = start();
   try {
     await ready();
-    const ends = await Promise.allSettled([part('file', videoFile), part('youtube', youtube)]), bad = ends.filter(r => r.status === 'rejected');
+    // --one-by-one: for a computer that is busy with other things.
+    const parts = [() => part('file', videoFile), () => part('youtube', youtube)], ends = [];
+    if (process.argv.includes('--one-by-one')) for (const p of parts) ends.push(...await Promise.allSettled([p()]));
+    else ends.push(...await Promise.allSettled(parts.map(p => p())));
+    const bad = ends.filter(r => r.status === 'rejected');
     if (bad.length) { for (const r of bad.slice(1)) console.error(r.reason); throw bad[0].reason; }
     console.log(`Watch test passed (${SITE ? 'web build' : 'local app'}).`);
   } finally { server.kill(); }

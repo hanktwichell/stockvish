@@ -29,6 +29,8 @@ const Watch = (() => {
   let pending = null, misses = 0, still = 0, lastSeen = null, lastRead = 0, reads = 0, busy = false;
   let box = null, lastFind = 0, lastSheet = null, sheetAt = 0, sheetDone = '', triedScripts = -1e9;
   let lastT = null, lastAt = 0, judging = 0;
+  /** Looks in a row at a player that is partly scrolled out of sight. */
+  let cutOff = 0;
   /** Seconds of the video jumped over since the last turn that was read. */
   let skipped = 0;
   /** What the game has written since `state` was taken, and what is written now, by place. */
@@ -75,7 +77,7 @@ const Watch = (() => {
     run++;
     clearInterval(timer); timer = null;
     src?.close?.();
-    src = null; box = null; lastSeen = null; writing = {}; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
+    src = null; box = null; cutOff = 0; hinted = false; lastSeen = null; writing = {}; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
     $('#watch-video').replaceChildren();
     $('#watch-ask').classList.add('hidden');
     if (auto[0] || auto[1]) for (const side of [0, 1]) if (auto[side] && at(side).value === auto[side]) fill(side, '', '');
@@ -239,7 +241,8 @@ const Watch = (() => {
   function search(c) {
     const crop = src.crop?.(), whole = crop || wholeOf(c);
     // A player that is partly scrolled away would put everything in the wrong place.
-    if ((src.cropped || crop) && (Math.abs(whole.w / whole.h - 16 / 9) > 0.04 || whole.x < -2 || whole.y < -2 || whole.x + whole.w > c.width + 2 || whole.y + whole.h > c.height + 2)) { status('Scroll so the whole video shows'); return null; }
+    if ((src.cropped || crop) && (Math.abs(whole.w / whole.h - 16 / 9) > 0.04 || whole.x < -2 || whole.y < -2 || whole.x + whole.w > c.width + 2 || whole.y + whole.h > c.height + 2)) { cutOff++; return null; }
+    if (cutOff) { cutOff = 0; if (hinted) { hinted = false; heard(''); draw(); } }
     const seen = (box && BattleImage.look(c, box)) || BattleImage.look(c, whole);
     if (seen) { box = seen.box; return seen; }
     if (crop || performance.now() - lastFind < 4000) return null;
@@ -268,7 +271,10 @@ const Watch = (() => {
     const c = grab(), mine = run;
     busy = true;
     try {
-      const seen = search(c), wrote = await listen(c);
+      const seen = search(c);
+      // Half a picture isn't read. Right after a scroll one old one may still come, so the hint waits for a second.
+      if (cutOff) { still = 0; lastSeen = null; pending = null; if (cutOff > 1) hint(); return; }
+      const wrote = await listen(c);
       if (mine !== run) return;
       if (news) { news = false; if (await conclude(t ?? now / 1000) && mine !== run) return; }
       if (!seen) { still = 0; lastSeen = null; pending = null; if (!wrote) await sheet(c); return; }
@@ -306,6 +312,14 @@ const Watch = (() => {
     news = lines.length > 0;
     if (current && lines.length) heard(lines.map(w => w.text).join(' · '));
     return true;
+  }
+  /** What the bar says stays there: the hint goes below it, unless there is nothing on the bar yet. */
+  let hinted = false;
+  function hint() {
+    hinted = true;
+    if (!current) { status('Scroll so the whole video shows'); return; }
+    const p = $('#watch-heard'), text = 'Scroll so the whole video shows. Until then nothing more is read.';
+    if (p.textContent !== text) p.textContent = text;
   }
   const heard = text => { $('#watch-heard').textContent = text ? `The game says: ${text}` : ''; };
   const ask = (reading, as = script) => api('/api/watch', { format: S.format, script: as, teams: texts(), met, state, named, ...(teams ? { was: teams } : {}), ...(reading ? { reading, said } : {}) });
