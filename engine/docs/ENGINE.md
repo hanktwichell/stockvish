@@ -1572,3 +1572,12 @@ See the log at the end of this file.
   the numbers on repeated leads suggest. In v1.8's match against v1.7 games 2 and 3 looked much better than that because v1.7 repeats itself.
   - The same with the preview network (`VGC_PREVIEW_NET=1`) for the first guess: +0.46 ±1.57 with the set's memory, +0.71 ±1.62 without. It predicts people
     slightly better, but 800 previews can't show that it picks better, so it isn't adopted. With it the memory is worth +1.47 ±1.72.
+- Dec 24, **v1.7 against Tyranitar v1.5** (Versus, 2,250 games, ladder conditions): 1,172-1,078, 52.1% ±2.3, no fallbacks. Weakest teams The Martyrs 31%, Perish
+  Gengar 36% and Team B 36%; Tyranitar did 12 points better with Perish Gengar and 8 with The Martyrs (each about ±11).
+- Dec 24, **which opening pairs we overrate depends on the opponent, so there is no general correction to make**. In three matches of 2,250 games (v1.6 once, v1.7 twice)
+  against Tyranitar the turn-1 estimate is 13 points too high on average, 22 with Perish Gengar and 23 with The Martyrs, and beyond a team's own gap the gap of a
+  lead pair repeats between odd and even games: a true spread of 6.5 points (one standard deviation). It doesn't carry over: over the 69 pairs with
+  enough games in both, the gaps on the ladder and against Tyranitar have a correlation of 0.03. Over 9,284 ladder games (v1.2 to v1.7), once opponent, their six and what a pair
+  does in one pairing are taken out (8 points, which `own` learns already), a pair's gap against everyone has a spread of about 3 points, barely shown (+2.8 log units).
+  - With Perish Gengar Tyranitar leaves Politoed or Archaludon out in almost none of its 450 games; Dragonite brings Politoed in 174 of 450 and leads Gengar with Incineroar or
+    Swampert in 100 (28% and 21% won; Archaludon with Incineroar 59% of 49). To test: that team's preview with longer play-outs, as a perish trap pays off after three turns.
