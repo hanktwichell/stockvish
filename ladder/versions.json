@@ -595,9 +595,10 @@
    "version": "1.8",
    "label": "Stockvish Dragonite v1.8",
    "start": "2026-12-24T08:12:05Z",
-   "end": "2026-12-24T09:15:13Z",
+   "end": null,
    "accounts": [
-    "Stockvish Bot"
+    "Stockvish Bot",
+    "Stockvishy"
    ],
    "engine": "47d7aeb",
    "player": "v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
@@ -776,9 +777,10 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.7",
    "start": "2026-12-24T06:24:36Z",
-   "end": "2026-12-24T09:15:13Z",
+   "end": null,
    "accounts": [
-    "StockvishTyranitar"
+    "StockvishTyranitar",
+    "Stockvishy"
    ],
    "engine": "9347bdc",
    "player": "v1.6 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
@@ -992,6 +994,11 @@
    "date": "2026-12-24T09:15:13Z",
    "takes_effect": "now",
    "change": "The owner: Stockvish Bot and StockvishTyranitar play the normal ladder all the time, and best of three, which few people play, stops for now. StockvishSalamence starts playing before its bot rank shows."
+  },
+  {
+   "date": "2026-12-24T09:22:57Z",
+   "takes_effect": "now",
+   "change": "Best of three moves to Stockvishy, as the owner asked: Dragonite v1.8 and Tyranitar v1.7, shuffled, one match at a time next to its search for the best team and play style. Stockvish Bot, StockvishTyranitar and StockvishSalamence play the normal ladder only."
   }
  ]
 }
