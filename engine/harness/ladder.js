@@ -736,7 +736,7 @@ class LadderClient {
           JSON.stringify({...rec, rejoined: !!g.rejoined, replay: (this.replays || {})[g.room] || null, log: g.lines, raw: g.raw, thinking: (g.ctx && g.ctx.memo.thinking) || null, arm: (g.ctx && g.ctx.memo.arm) || null}));
       }
       if (!this.closed && !g.set) try { this.send(`|/leave ${g.room}`); } catch {}
-      if (!this.closed && g.set) setTimeout(() => { if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {} }, 60000);   // the next game's button shows here too
+      if (!this.closed && g.set) setTimeout(() => { if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {} }, 60000).unref();   // the next game's button shows here too
     }, 8000);
     this.results.push({...rec, arm: (g.ctx && g.ctx.memo.arm) || null});
     this.log(`[${g.room}] ${result} vs ${rec.opponent} in ${rec.turns} turns` +
