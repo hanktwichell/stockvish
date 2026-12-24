@@ -1620,9 +1620,16 @@ See the log at the end of this file.
   | and 8 guesses, first pass shared | +0.17 ±0.47 | +0.20 ±0.49 | +0.51 ±0.51 |
   | new model, 3,060 turns of people's games | -0.13 ±0.31 | -0.02 ±0.32 | +0.24 ±0.33 |
 
-  The new model alone gains nothing we can see. With 8 guesses all three lean the same way, but it isn't proven. It is being judged again on 7,783 turns of 1,062 ladder games of Dec 23-24 that
-  no model has seen; the rule, set before the run: adopt only if the mean of the three judges is above zero with its whole 95% interval.
+  The new model alone gains nothing we can see. With 8 guesses all three lean the same way, but it isn't proven. So it was judged again on ladder games of Dec 23-24 that
+  no model has seen; the rule, set before the run: adopt only if the mean of the three judges is above zero with its whole 95% interval. Result: the last entry of Dec 24.
 - Dec 24, **Revival Blessing** (1.9-candidate, a9e3a652d; found by Salamence's session). When our own Pokémon used it, the harness offered the healthy ones on the bench, Showdown refused
   ("You have to pass to a fainted Pokémon"), and the fallback played. The request marks the slot `reviving`; the harness now offers the fainted ones and passes `reviving` on in the state, and
   `position.rs` sets the simulator's flag. Nothing else in the state or the choices changes. Pawmot teams against the heuristic player: v1.8 refused 20 times in 85 games, now none in 600
   (141 uses). None of our ladder teams has the move. The other fault they met, "unknown item figyberry" (a guess at the other side's item that the regulation lacks), is fixed since v1.7.
+- Dec 24, **the new opponent model with 8 guesses fails its deciding test and isn't adopted: -0.07 ±0.26 points a move** (mean of the three judges; against v1.8's settings, both at 2 s, closed
+  sheets, 512 played-out games a choice and judge). By judge: older model -0.08 ±0.25, v1.7's -0.18 ±0.28, the new one +0.04 ±0.29. 5,232 of the 7,783 turns were scored, from 1,053 games; the rest are
+  turns where the log doesn't show what the opponent chose or we had one choice only, skipped for both settings as in the earlier tests.
+  - The lean of the smaller test (+0.17 to +0.51 on 1,511 turns) was chance. A true gain above about 0.2 points a move is ruled out as far as these judges can tell.
+  - The new model does predict people better on games it hasn't seen (Dec 23), but that doesn't turn into better moves. It joins the hidden sets (Dec 23): a little more knowledge of the
+    opponent is worth little now. The next gain has to come from elsewhere: the preview, the teams and their spreads, or judging positions.
+  - 1.9-candidate is therefore v1.8 plus the Revival Blessing fix, which changes nothing for our ladder teams: no reason to freeze a new version yet.

@@ -46,6 +46,11 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## 1.9-candidate (Dec 24; not a version yet)
+
+- v1.8 plus the Revival Blessing fix. The new opponent model with 8 guesses at hidden sets was meant to be its main gain; on 5,232 fresh ladder turns it was worth -0.07 ±0.26 points a move, so it was
+  dropped by the rule set beforehand. v1.8 stays the version to play.
+
 ## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
 
 - `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
