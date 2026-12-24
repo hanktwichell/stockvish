@@ -111,3 +111,21 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 - `nets/salamence.bin` (r8), `floor=1:pfloor=1`, 2 s a move, 8 s of preview, closed sheets, `teams/final.txt`, seed `final`. Unprepared: 300 pairs (600 games) against each of the four, in turns of 50 pairs. Prepared (leaning on the models fitted to Dragonite v1.5, at most 0.5, and Tyranitar v1.2, at most 0.9, also against their newer versions): 150 pairs each. The brief asks for 2,000 games each; at the 4 games a minute this machine manages, that is about 67 hours for all eight.
 - Added at 06:10 UTC on Dec 24, with 200 unprepared games played against each, because the owner asked for the latest versions too: 300 pairs each against Dragonite v1.7 (`6a9105eb`) and Tyranitar v1.6 (`39bf1387`), same teams, seed and pairings. Both play their ladder settings, and unlike the other four they remember Salamence for the whole match (one memory for each half of the pairings).
 - One of Salamence's first 8,000 decisions or so failed ("unknown item figyberry", from `engine/src/position.rs`) and the harness played a fallback. The build stays as it is during the match.
+
+## The final match, unprepared: result (Dec 24, 16:47 UTC; 300 pairs each)
+| Opponent | Won-lost | Score | 95% interval | 65%? | Interval above 60%? |
+|---|---|---|---|---|---|
+| Dragonite v1.5 | 393-207 | 65.5% | 61.9-69.1 | yes | yes |
+| Dragonite v1.6 | 370-230 | 61.7% | 57.9-65.4 | no | no |
+| Tyranitar v1.2 | 361-239 | 60.2% | 56.8-63.5 | no | no |
+| Tyranitar v1.3 | 366-234 | 61.0% | 57.5-64.5 | no | no |
+| Dragonite v1.7 (added, no target set) | 329-271 | 54.8% | 51.1-58.5 | | |
+| Tyranitar v1.6 (added, no target set) | 324-276 | 54.0% | 50.2-57.8 | | |
+
+- **The target isn't met.** Ahead of all four, but 65% only against Dragonite v1.5, and with 600 games where the brief asks for 2,000. More games would hardly change it: both Tyranitar intervals lie below 65%.
+- By hundred pairs: Dragonite v1.7 57.5 / 53.0 / 54.0, Tyranitar v1.6 52.5 / 57.5 / 52.0. Those two remember Salamence for the whole match; these numbers don't show that it helped them.
+- Salamence's slowest move 2.46 s, slowest preview 8.3 s. In about 37,300 decisions, three went wrong, two different ways, both in what the engines share:
+  - "unknown item figyberry" (`engine/src/position.rs`): one fallback each against Tyranitar v1.2 and v1.3. Tyranitar v1.2 had it once too.
+  - **Revival Blessing**: Showdown refused its choice ("You have to pass to a fainted Pokémon") twice in a row in one game against Dragonite v1.7. Dragonite v1.6 had the same twice in one game. The simulator knows the move, but nothing in the harness or in `position.rs` passes on that the request is a revival. One team of the 79 has it (F70).
+- Another session's match on our own 15 teams, 2,250 games against Dragonite v1.7: 1,115-1,135, 49.6% ± 2.7 (`versus/results/salamence1`). Worst against what Dragonite makes of the same team: The Martyrs 26 / 49, A-Volcarona 37 / 55, Team B 40 / 53.
+- The prepared games follow, 150 pairs against each of the first four.
