@@ -1,0 +1,180 @@
+|t:|1798139764
+|gametype|doubles
+|player|p1|Stockvishy|266|1654
+|player|p2|Opponent|169|1753
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798139773
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798139776
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|35/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Basculegion|Flip Turn|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|24/100
+|
+|t:|1798139778
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172|[from] Flip Turn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Charizard|atk|1
+|move|p2a: Regidrago|Draco Meteor|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Incineroar
+|move|p2b: Charizard|Heat Wave|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798139780
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1798139782
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798139784
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Basculegion|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|63/100
+|-damage|p1b: Basculegion|171/205|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1b: Basculegion|150/205|[from] Recoil
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798139786
+|move|p2a: Indeedee|Helping Hand|p2b: Charizard
+|-singleturn|p2b: Charizard|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Charizard|Weather Ball|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798139789
+|move|p2a: Indeedee|Helping Hand|p2b: Charizard
+|-singleturn|p2b: Charizard|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Charizard|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|88/173
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798139791
+|move|p2a: Indeedee|Helping Hand|p2b: Charizard
+|-singleturn|p2b: Charizard|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Charizard|Heat Wave|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798139793
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Charizard|Heat Wave|p1a: Floette
+|-damage|p1a: Floette|58/173
+|move|p1a: Floette|Dazzling Gleam|p2a: Indeedee|[spread] p2a,p2b
+|-resisted|p2b: Charizard|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Charizard|37/100
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798139794
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798139796
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798139798
+|switch|p2b: Regidrago|Regidrago, L50|24/100
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent
