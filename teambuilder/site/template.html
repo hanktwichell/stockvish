@@ -73,14 +73,15 @@ li{overflow-wrap:anywhere}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .legend{color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
 .legend i{display:inline-block;width:22px;height:8px;vertical-align:middle;margin-right:6px}
-#board,#lad,#ppl{list-style:none;margin:0;padding:0}
+#board,#lad,#ppl,#try{list-style:none;margin:0;padding:0}
 #lad .rk{color:var(--accent)}
-#lad .track::after{display:none}
-#lad .bar{grid-template-columns:5.8em minmax(0,1fr) 3.4em}
-#lad .ci{background:var(--accent);outline:0;top:0;height:10px}
+#lad .track::after,#try .track::after{display:none}
+#lad .bar,#try .bar{grid-template-columns:5.8em minmax(0,1fr) 3.4em}
+#lad .ci,#try .ci{background:var(--accent);outline:0;top:0;height:10px}
 #lad .was .ci{background:var(--muted)}
-#lad .dot{position:absolute;top:-3px;height:16px;width:3px;margin-left:-1.5px;background:var(--text)}
-#lad .bars small{font-size:13px}
+#lad .dot,#try .dot{position:absolute;top:-3px;height:16px;width:3px;margin-left:-1.5px;background:var(--text)}
+#lad .bars small,#try .bars small{font-size:13px}
+#try{margin-bottom:8px}#lad-h2{margin-bottom:6px}
 .row{border-bottom:1px solid var(--line)}
 .row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,280px) 4.2em;gap:8px 18px;align-items:center;width:100%;padding:14px 0;cursor:pointer}
 .row>button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
@@ -172,8 +173,12 @@ a{color:var(--accent);text-underline-offset:3px}
 <div class="wrap">
 <div class="bar-top"><div>
 <h2 id="lad-h">On the real ladder</h2>
-<div class="legend"><span><i style="background:var(--accent)"></i>Now</span><span><i style="background:var(--muted)"></i>Qualifier</span><span>Bars: rating ± one standard error</span></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>On trial or in the rotation</span><span><i style="background:var(--muted)"></i>Qualifier</span><span>Bars: rating ± one standard error</span></div>
 </div></div>
+<h3>On trial now</h3>
+<p style="color:var(--muted);font-size:14px;margin:0 0 6px" id="try-note"></p>
+<ol id="try"></ol>
+<h3 id="lad-h2" style="margin-top:32px">The rotation and its qualifier</h3>
 <ol id="lad"></ol>
 <p style="color:var(--muted);font-size:14px;margin-top:14px" id="lad-note"></p>
 </div>
@@ -302,7 +307,7 @@ const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(
 const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
 $('title').textContent = `${best.team} is our best team on the ladder`.replace(/-/g, '-\u2060');
-$('lede').textContent = `It has won ${best.now.w} of its last ${best.now.w + best.now.l} ladder games, a performance rating of ${best.now.rating}\u00a0±\u00a0${best.now.se}. ` +
+$('lede').textContent = `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${best.now.rating}\u00a0±\u00a0${best.now.se}. ` +
 	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '') +
 	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
@@ -342,15 +347,27 @@ const copyPaste = async (c, text) => {
 const nameOf = id => (T.find(x => x.id === id)?.name) ?? id;
 const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.round(v)}</td>`;
 {
-	const all = L.rows.flatMap(r => [r.now, r.before]).filter(Boolean);
+	const all = [...L.rows, ...L.trials].flatMap(r => [r.now, r.before]).filter(Boolean);
 	const lo = Math.floor((Math.min(...all.map(x => x.rating - x.se)) - 10) / 50) * 50, hi = Math.ceil((Math.max(...all.map(x => x.rating + x.se)) + 10) / 50) * 50;
 	const at = v => 100 * (v - lo) / (hi - lo);
 	const line = (label, x, was) => x ? `<div class="bar${was ? ' was' : ''}"><span>${label}</span><div class="track"><div class="ci" style="left:${at(x.rating - x.se)}%;width:${at(x.rating + x.se) - at(x.rating - x.se)}%"></div><div class="dot" style="left:${at(x.rating)}%"></div></div><b>${was ? x.rating : `${x.w}–${x.l}`}</b></div>` : '';
+	$('try').innerHTML = L.trials.map((r, i) => `<li class="row ours">
+		<button aria-expanded="false" aria-controls="t-${i}" data-try="${i}">
+			<span class="rk"></span>
+			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.now ? `Dragonite v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
+			<span class="bars">${r.now ? line(`${r.now.w}–${r.now.l}`, r.now, true).replace('bar was', 'bar') + (r.plan ? `<small>${r.now.w + r.now.l >= r.plan ? 'Finished' : `${r.now.w + r.now.l} of ${r.plan} games`}</small>` : '') : `<small>Wins ${pct(r.sim.wr)} ± ${pct(r.sim.se)}% in the simulator against the teams we meet most (Team A: ${pct(r.sim.base)}%)</small>`}</span>
+			<span class="avg">${r.now ? `${r.now.rating}<small>± ${r.now.se}</small>` : '–'}</span>
+		</button>
+		<div class="detail" id="t-${i}" hidden>${setCards(r)}
+			<button class="copy" data-trycopy="${i}">Copy Showdown paste</button>
+			<pre>${esc(r.paste)}</pre>
+		</div></li>`).join('');
+	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
 	$('lad').innerHTML = L.rows.map((r, i) => { const x = r.now ?? r.before; return `<li class="row ours">
 		<button aria-expanded="false" aria-controls="l-${i}" data-lad="${i}">
 			<span class="rk">${i + 1}</span>
 			<span><span class="nm">${esc(r.team)}</span><span class="tag">${esc(pname(r.pilot))}${r.now ? '' : ', qualifier only'}</span><span class="mons">${mons(r)}</span></span>
-			<span class="bars">${line('Now', r.now)}${line(r.now ? 'Qualifier' : `${r.before.w}–${r.before.l}`, r.before, true)}</span>
+			<span class="bars">${line('Rotation', r.now)}${line(r.now ? 'Qualifier' : `${r.before.w}–${r.before.l}`, r.before, true)}</span>
 			<span class="avg">${x.rating}<small>± ${x.se}</small></span>
 		</button>
 		<div class="detail" id="l-${i}" hidden>${setCards(r)}
@@ -358,8 +375,17 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`; }).join('');
-	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. “Now” is a rotation of our six best team and pilot-style pairs on our engine Dragonite v${L.version}, finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the “Now” games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
+	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. The rotation played our six best team and pilot-style pairs on our engine Dragonite v${L.version} and finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the rotation’s games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
 }
+$('try').addEventListener('click', async e => {
+	const c = e.target.closest('[data-trycopy]');
+	if (c) return copyPaste(c, L.trials[c.dataset.trycopy].paste);
+	const b = e.target.closest('button[data-try]');
+	if (!b) return;
+	const open = b.getAttribute('aria-expanded') === 'true';
+	b.setAttribute('aria-expanded', !open);
+	$('t-' + b.dataset.try).hidden = open;
+});
 $('lad').addEventListener('click', async e => {
 	const c = e.target.closest('[data-ladcopy]');
 	if (c) return copyPaste(c, L.rows[c.dataset.ladcopy].paste);

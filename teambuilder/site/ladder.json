@@ -2177,5 +2177,826 @@
    ],
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
+ ],
+ "trialsTo": "2026-12-24T07:16:52.000Z",
+ "trials": [
+  {
+   "team": "Team A with Fake Out",
+   "version": "1.7",
+   "styles": false,
+   "plan": 250,
+   "now": {
+    "rating": 1907,
+    "se": 45,
+    "w": 48,
+    "l": 24
+   },
+   "sim": null,
+   "members": [
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Low Kick"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Sassy",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Liquidation",
+      "Last Respects",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Dragonite",
+     "mega": "Dragonite-Mega",
+     "item": "Dragoninite",
+     "ability": "Inner Focus",
+     "nature": "Modest",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Pulse",
+      "Tailwind",
+      "Heat Wave"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "White Herb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Fake Out",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n"
+  },
+  {
+   "team": "Team A",
+   "version": "1.7",
+   "styles": false,
+   "plan": 250,
+   "now": {
+    "rating": 1857,
+    "se": 24,
+    "w": 173,
+    "l": 77
+   },
+   "sim": null,
+   "members": [
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Low Kick"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Sassy",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Liquidation",
+      "Last Respects",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Dragonite",
+     "mega": "Dragonite-Mega",
+     "item": "Dragoninite",
+     "ability": "Inner Focus",
+     "nature": "Modest",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Pulse",
+      "Tailwind",
+      "Heat Wave"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Dire Claw",
+      "Rock Slide",
+      "Close Combat",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
+  },
+  {
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion",
+   "version": "1.5",
+   "styles": true,
+   "plan": null,
+   "now": {
+    "rating": 1724,
+    "se": 37,
+    "w": 65,
+    "l": 38
+   },
+   "sim": null,
+   "members": [
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Jolly",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Last Respects",
+      "Liquidation",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Swords Dance",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Raichu",
+     "mega": "Raichu-Mega-Y",
+     "item": "Raichunite Y",
+     "ability": "Lightning Rod",
+     "nature": "Timid",
+     "types": [
+      "Electric"
+     ],
+     "moves": [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Incineroar",
+     "mega": null,
+     "item": "Assault Vest",
+     "ability": "Intimidate",
+     "nature": "Adamant",
+     "types": [
+      "Fire",
+      "Dark"
+     ],
+     "moves": [
+      "Fake Out",
+      "Flare Blitz",
+      "Snarl",
+      "Throat Chop"
+     ]
+    },
+    {
+     "species": "Salamence",
+     "mega": "Salamence-Mega",
+     "item": "Salamencite",
+     "ability": "Intimidate",
+     "nature": "Timid",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Draco Meteor",
+      "Hyper Voice",
+      "Tailwind",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "White Herb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Gunk Shot",
+      "Protect",
+      "Rock Tomb"
+     ]
+    }
+   ],
+   "paste": "Basculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nJolly Nature\n- Aqua Jet\n- Last Respects\n- Liquidation\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Swords Dance\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 32 HP / 11 Def / 23 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nIncineroar @ Assault Vest\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Snarl\n- Throat Chop\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Hyper Voice\n- Tailwind\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Gunk Shot\n- Protect\n- Rock Tomb\n"
+  },
+  {
+   "team": "Rain",
+   "version": null,
+   "styles": false,
+   "plan": null,
+   "now": null,
+   "sim": {
+    "wr": 57,
+    "se": 2.8,
+    "base": 62.5
+   },
+   "members": [
+    {
+     "species": "Archaludon",
+     "mega": null,
+     "item": "Assault Vest",
+     "ability": "Stamina",
+     "nature": "Bold",
+     "types": [
+      "Steel",
+      "Dragon"
+     ],
+     "moves": [
+      "Aura Sphere",
+      "Dragon Pulse",
+      "Electro Shot",
+      "Snarl"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Choice Band",
+     "ability": "Swift Swim",
+     "nature": "Jolly",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Flip Turn",
+      "Last Respects",
+      "Wave Crash"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Calm",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Protect",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Golisopod",
+     "mega": "Golisopod-Mega",
+     "item": "Golisopite",
+     "ability": "Emergency Exit",
+     "nature": "Adamant",
+     "types": [
+      "Bug",
+      "Steel"
+     ],
+     "moves": [
+      "Protect",
+      "Sucker Punch",
+      "Leech Life",
+      "Iron Head"
+     ]
+    },
+    {
+     "species": "Pelipper",
+     "mega": null,
+     "item": "Damp Rock",
+     "ability": "Drizzle",
+     "nature": "Bold",
+     "types": [
+      "Water",
+      "Flying"
+     ],
+     "moves": [
+      "Weather Ball",
+      "Hurricane",
+      "Helping Hand",
+      "Wide Guard"
+     ]
+    },
+    {
+     "species": "Raichu",
+     "mega": "Raichu-Mega-X",
+     "item": "Raichunite X",
+     "ability": "Lightning Rod",
+     "nature": "Jolly",
+     "types": [
+      "Electric"
+     ],
+     "moves": [
+      "Volt Tackle",
+      "Volt Switch",
+      "Fake Out",
+      "Feint"
+     ]
+    }
+   ],
+   "paste": "Archaludon @ Assault Vest\nAbility: Stamina\nLevel: 50\nEVs: 31 HP / 1 Def / 5 SpA / 29 SpD\nBold Nature\n- Aura Sphere\n- Dragon Pulse\n- Electro Shot\n- Snarl\n\nBasculegion @ Choice Band\nAbility: Swift Swim\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nJolly Nature\n- Aqua Jet\n- Flip Turn\n- Last Respects\n- Wave Crash\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nCalm Nature\n- Psychic\n- Trick Room\n- Protect\n- Helping Hand\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Protect\n- Sucker Punch\n- Leech Life\n- Iron Head\n\nPelipper @ Damp Rock\nAbility: Drizzle\nLevel: 50\nEVs: 31 HP / 25 SpD / 10 Spe\nBold Nature\n- Weather Ball\n- Hurricane\n- Helping Hand\n- Wide Guard\n\nRaichu @ Raichunite X\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Volt Tackle\n- Volt Switch\n- Fake Out\n- Feint\n"
+  },
+  {
+   "team": "Dual weather",
+   "version": null,
+   "styles": false,
+   "plan": null,
+   "now": null,
+   "sim": {
+    "wr": 55.6,
+    "se": 2.8,
+    "base": 62.5
+   },
+   "members": [
+    {
+     "species": "Archaludon",
+     "mega": null,
+     "item": "Leftovers",
+     "ability": "Stamina",
+     "nature": "Calm",
+     "types": [
+      "Steel",
+      "Dragon"
+     ],
+     "moves": [
+      "Protect",
+      "Electro Shot",
+      "Dragon Pulse",
+      "Snarl"
+     ]
+    },
+    {
+     "species": "Charizard",
+     "mega": "Charizard-Mega-Y",
+     "item": "Charizardite Y",
+     "ability": "Blaze",
+     "nature": "Modest",
+     "types": [
+      "Fire",
+      "Flying"
+     ],
+     "moves": [
+      "Weather Ball",
+      "Heat Wave",
+      "Solar Beam",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Calm",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Protect",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Garchomp",
+     "mega": null,
+     "item": "Haban Berry",
+     "ability": "Rough Skin",
+     "nature": "Adamant",
+     "types": [
+      "Dragon",
+      "Ground"
+     ],
+     "moves": [
+      "Stomping Tantrum",
+      "Rock Slide",
+      "Dragon Claw",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Golisopod",
+     "mega": "Golisopod-Mega",
+     "item": "Golisopite",
+     "ability": "Emergency Exit",
+     "nature": "Adamant",
+     "types": [
+      "Bug",
+      "Steel"
+     ],
+     "moves": [
+      "Protect",
+      "Sucker Punch",
+      "Leech Life",
+      "Iron Head"
+     ]
+    },
+    {
+     "species": "Pelipper",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Drizzle",
+     "nature": "Modest",
+     "types": [
+      "Water",
+      "Flying"
+     ],
+     "moves": [
+      "Hurricane",
+      "Tailwind",
+      "Weather Ball",
+      "Wide Guard"
+     ]
+    }
+   ],
+   "paste": "Archaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 1 Def / 2 SpA / 20 SpD / 11 Spe\nCalm Nature\n- Protect\n- Electro Shot\n- Dragon Pulse\n- Snarl\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Weather Ball\n- Heat Wave\n- Solar Beam\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nCalm Nature\n- Psychic\n- Trick Room\n- Protect\n- Helping Hand\n\nGarchomp @ Haban Berry\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stomping Tantrum\n- Rock Slide\n- Dragon Claw\n- Protect\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Protect\n- Sucker Punch\n- Leech Life\n- Iron Head\n\nPelipper @ Focus Sash\nAbility: Drizzle\nLevel: 50\nEVs: 31 HP / 1 Def / 5 SpA / 18 SpD / 11 Spe\nModest Nature\n- Hurricane\n- Tailwind\n- Weather Ball\n- Wide Guard\n"
+  },
+  {
+   "team": "Charizard sun",
+   "version": null,
+   "styles": false,
+   "plan": null,
+   "now": null,
+   "sim": {
+    "wr": 55.6,
+    "se": 3,
+    "base": 62.5
+   },
+   "members": [
+    {
+     "species": "Metagross",
+     "mega": "Metagross-Mega",
+     "item": "Metagrossite",
+     "ability": "Clear Body",
+     "nature": "Jolly",
+     "types": [
+      "Steel",
+      "Psychic"
+     ],
+     "moves": [
+      "Iron Head",
+      "Psychic Fangs",
+      "Stomping Tantrum",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Psychic Seed",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Dire Claw",
+      "Rock Tomb",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Charizard",
+     "mega": "Charizard-Mega-Y",
+     "item": "Charizardite Y",
+     "ability": "Blaze",
+     "nature": "Modest",
+     "types": [
+      "Fire",
+      "Flying"
+     ],
+     "moves": [
+      "Weather Ball",
+      "Heat Wave",
+      "Protect",
+      "Solar Beam"
+     ]
+    },
+    {
+     "species": "Whimsicott",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Prankster",
+     "nature": "Timid",
+     "types": [
+      "Grass",
+      "Fairy"
+     ],
+     "moves": [
+      "Moonblast",
+      "Tailwind",
+      "Protect",
+      "Encore"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Bold",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Protect",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Regidrago",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Dragon's Maw",
+     "nature": "Timid",
+     "types": [
+      "Dragon"
+     ],
+     "moves": [
+      "Dragon Energy",
+      "Protect",
+      "Earth Power",
+      "Draco Meteor"
+     ]
+    }
+   ],
+   "paste": "Metagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 32 Atk / 12 Def / 22 Spe\nJolly Nature\n- Iron Head\n- Psychic Fangs\n- Stomping Tantrum\n- Protect\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Tomb\n- Protect\n\nCharizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Weather Ball\n- Heat Wave\n- Protect\n- Solar Beam\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Tailwind\n- Protect\n- Encore\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Follow Me\n- Psychic\n- Protect\n- Helping Hand\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Protect\n- Earth Power\n- Draco Meteor\n"
+  },
+  {
+   "team": "Torkoal sun",
+   "version": null,
+   "styles": false,
+   "plan": null,
+   "now": null,
+   "sim": {
+    "wr": 49.5,
+    "se": 2.9,
+    "base": 62.5
+   },
+   "members": [
+    {
+     "species": "Delphox",
+     "mega": "Delphox-Mega",
+     "item": "Delphoxite",
+     "ability": "Blaze",
+     "nature": "Timid",
+     "types": [
+      "Fire",
+      "Psychic"
+     ],
+     "moves": [
+      "Heat Wave",
+      "Nasty Plot",
+      "Protect",
+      "Psyshock"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Bold",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Helping Hand",
+      "Protect",
+      "Trick Room"
+     ]
+    },
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Poison Touch",
+     "nature": "Jolly",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Close Combat",
+      "Fake Out",
+      "Poison Jab",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Staraptor",
+     "mega": "Staraptor-Mega",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "types": [
+      "Fighting",
+      "Flying"
+     ],
+     "moves": [
+      "Close Combat",
+      "Brave Bird",
+      "Tailwind",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Torkoal",
+     "mega": null,
+     "item": "Charcoal",
+     "ability": "Drought",
+     "nature": "Quiet",
+     "types": [
+      "Fire"
+     ],
+     "moves": [
+      "Eruption",
+      "Weather Ball",
+      "Earth Power",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Delphox @ Delphoxite\nAbility: Blaze\nLevel: 50\nEVs: 10 HP / 9 Def / 15 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Nasty Plot\n- Protect\n- Psyshock\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 31 HP / 21 Def / 14 SpD\nBold Nature\n- Psychic\n- Helping Hand\n- Protect\n- Trick Room\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Protect\n\nSneasler @ Focus Sash\nAbility: Poison Touch\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Fake Out\n- Poison Jab\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Brave Bird\n- Tailwind\n- Protect\n\nTorkoal @ Charcoal\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Eruption\n- Weather Ball\n- Earth Power\n- Protect\n"
+  }
  ]
 }
