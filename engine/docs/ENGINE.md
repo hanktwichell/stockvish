@@ -1597,3 +1597,11 @@ See the log at the end of this file.
   - What changes most in the ten: Mega Raichu-Y gives up nearly all its Sp. Atk points for bulk (four teams), Mega Floette most of them, Incineroar its speed; Sneasler and
     Milotic run just a few speed points; Regieleki in The Martyrs turns special. Three teams passed the fast check but not both together (Garchomp-Z, Floette Kingambit,
     Raichu-Y Salamence Basculegion): keep both steps.
+- Dec 24, **v1.7 and Salamence v1.0 are level** (Versus, 2,250 games, ladder conditions): 1,135-1,115, 50.4% ± 2.7, no fallbacks (`versus/results/salamence1/`). Same strength, different
+  play. With the same team Salamence got more from Raichu-Y Staraptor (61% to our 40%), Perish Gengar (51 to 31), Salamence Kingambit (59 to 45), Raichu-Y Salamence (45 to 31) and
+  Froslass Veil (41 to 29); we got more from The Martyrs (49 to 26), A-Volcarona (55 to 37), Team A (65 to 49), B (53 to 40) and Gardevoir (66 to 55). Each share is good to ±8.
+  - It Protects far more (2.9 a game to our 1.7).
+  - Our own win chance was 13 points too high on turn 1 and still 8 on turn 5; Salamence's was right to within about a point. Ours is worth against people, whom the search expects 90% of the
+    time, so it promises too much against an engine; as a judge of a game between engines, take it with that in mind.
+  - Tested and refuted: that we lead Mega Raichu-Y too rarely (15% of games with its teams, Salamence 32%, Tyranitar 33%). Against each team's own average, our Raichu leads did +2 to
+    +7 points in the four matches (each ± 9 to 10), theirs -4 ± 7 and -2 ± 4; on the ladder Team S did worse when we led it (-6.0 ± 2.9 against the rating's expectation, +0.4 ± 2.5 without it).
