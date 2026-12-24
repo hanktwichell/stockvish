@@ -55,7 +55,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
-- **`share`** on a `best` question (0.25) says it is one of several that make up one search, so `ms` is that share of the usual time.
+- **Thinking time.** `ms` on a `best` question is the time the user chose, or a part of it, in any whole number of ms: a Best move is several questions of about 2,000 ms, each with its own `seed`, whose answers the page averages. Nothing about it is one of three fixed depths any more. `share` (0.25) still marks the four guesses that make up one question on closed sheets.
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
 - **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
@@ -149,7 +149,7 @@ Its card ranks a replay's actual play the same way the TS card does. The benchma
 - A pick's rate is pulled toward what its leads and backs did in the other picks, so a plan isn't chosen for eight lucky games.
 - On closed sheets, 16 teams drawn from the teams most like theirs take turns.
 - The win chance shown is scaled down to match real battles (`realChance()`), because quick games overstate an edge.
-- Quality sets the number of games: about 2,350 on Fast, twice that on Normal, six times on Deep.
+- The thinking time sets the number of games, about 1,300 a second of it. On 4 cores that takes half the time.
 
 It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480 Showdown games ([measurements](BENCHMARKS.md#team-preview-which-four-to-bring)). That search still answers when the quick games lack something in a team, when a team isn't six Pokémon, or when the engine build has no `policy` op: its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back. The matchup heat table is ours (calcs only, instant).
 
@@ -160,7 +160,19 @@ It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480
 **Game and player review** use it too (`body.engine: 'rust'` on the review jobs). The review loop runs inside the API, so the API gets the simulator through `provideRust()`: the local server hands it a child process (`RustHost`, started on first use), and the web build's API worker a nested Worker on `engine/worker.js` (`web-src/rust-web.ts`). `rustRanking()` (`src/engine/rust-search.ts`, no Node imports) turns the worker's `best` answer into labelled, ranked choices, for the reviews and the benchmark alike. Each turn's ranking comes from `positionLog()` of the replay board, and the played choice is found among the ranked ones by label.
 - **Any play can be asked about.** Dragonite's own search leaves out plays it thinks can't be right: not Mega Evolving when somebody could, a second Protect in a row, a status move that must fail. `best` takes them by name (`plays`, choice strings) and gives each a value beside its own. The review, the coach, puzzles, a replay's "what was played" and the Watch tab all do. The list of what a build can do (`engine/features.json`) says whether it can be asked; with an older one those plays stay unmarked.
 - Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). The review still uses each engine's own limits (see Game review).
-- Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
+- With one seed, values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun. Other seeds move them more ([BENCHMARKS.md](BENCHMARKS.md#thinking-time)).
+
+## Thinking time
+
+A slider from **Speed** to **Depth** in the top bar, as on chess sites, instead of Fast / Normal / Deep. Eleven stops from 1 to 30 s, 4 s to start with, remembered in `vgc.think` (somebody who had picked Fast or Deep starts at 1.5 or 10 s).
+
+- **Only where it means something.** It shows in the Battle Assistant. The Team Finder counts games, not seconds, so it has its own Fast / Normal / Deep in its form (`#quality`). The Meta tab has nothing to set. Watch keeps its own rising looks, since the match sets the pace there.
+- **An answer early, then steadier ones.** The engine can't be read in the middle of a search and starts every question from nothing. So Best move asks a quick first look, then looks of about 2 s, and shows the average so far after each, weighted by time (`looksAt()`). Every look has its own seed.
+- **The least it can take.** The engine does a fixed amount of work first, 0.5 to 1.4 s a question here, however little time it's given. So the slider starts at 1 s. On closed sheets the looks take turns at the four guesses at their team, each shown as it comes in, and all four are asked even past the time: at 1 s that takes about 3.
+- **Averaging costs nothing.** It is what makes more time worth having: one long search is as uncertain about the win chance as a short one, while the average gets steadier ([measured](BENCHMARKS.md#thinking-time)). Puzzles, Grade my play and Compare engines average the same way, and show one answer at the end.
+- **It ends** when the time is up, on **Stop**, when the board changes (the answer was for the old one) or when another question needs the engine. The answer so far stays, with how long it thought. The slider can be moved meanwhile.
+- **Elsewhere:** team preview plays more quick games, and reviews take this long a turn, 10 s at most, because they ask about every turn. The built-in search has three depths, not a clock, so with it the slider shows Fast, Normal or Deep.
+- **Wording.** The page doesn't promise that more time plays better. Our tests don't show it.
 
 ## Static web build (`/app/`)
 
@@ -467,6 +479,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/meta.ts`: the forecast's file agrees with the blind test's own output, holds no player names, and every team to test against is whole and legal. `test/meta.cjs` (in `test:ui` and `test:web`) clicks through the tab and tests a pick.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
+  - `test/think.cjs` (browser): the slider, the early answer and its updates, Stop, a board that changes meanwhile.
   - `test/revive.ts`: Revival Blessing on the board, in real games (also with nobody left on the bench) and in the replay reader, and that it works once. `test/revive.cjs` does it in the browser.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
 - `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
