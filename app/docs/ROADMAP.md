@@ -19,7 +19,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
-- **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
+- **Game review** ("Stockvish analysis"): every turn of a replay marked in chess.com's classes, Brilliant to Blunder, with an accuracy score.
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
@@ -54,6 +54,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 - **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
+- **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 
 ## Next up
 
@@ -61,7 +62,9 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Correct a misread turn in place, without going to the board.
-   - Name the turning points of a finished game, as the game review does.
+   - Say how a game ended. The last turn has no screen after it, and the win message names a player, not a side.
+   - Mark plays the engine's search didn't look at (see the `review` op under Web build follow-ups).
+   - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
    - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.

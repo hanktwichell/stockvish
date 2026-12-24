@@ -625,3 +625,49 @@ The tracker itself, over whole simulated games (`test/watch-text.ts`):
 | Eight other languages, 1% of letters misread | 427 of 435 | 531 of 531 | 154 of 154 |
 
 The messages in this test are made from the same text files the reader uses, so it can't show a wording those files have wrong. The real pictures in [DESIGN.md](DESIGN.md#watching-a-match) check that for English, Japanese and Korean.
+
+The story of a turn, checked against what the simulated players were told to do:
+
+| | Plays right | Plays known | Targets right | Targets known | Faints explained |
+|---|---|---|---|---|---|
+| 60 games, read exactly | 1,259 of 1,259 | 1,259 of 1,407 | 498 of 499 | 499 of 780 | 278 of 296 |
+| 40 games with misreads, closed sheets | 872 of 872 | 872 of 1,011 | 350 of 351 | 351 of 495 | 168 of 190 |
+
+A play stays unknown mostly because the Pokémon fainted before it moved.
+
+## Marks: do they mean anything?
+
+The marks (Brilliant to Blunder) go by how much win chance a play gives up. To see whether that's real, 778 decisions from 60 top-rated open-sheet games were judged by Dragonite for 1 second each. 421 could be marked; in 191 not all of the play was seen, and 166 weren't among the plays the search looked at.
+
+| Points given up | The player went on to win |
+|---|---|
+| 0 to 0.1 | 66% |
+| 0.1 to 3 | 64% |
+| 3 to 7 | 51% |
+| 7 to 15 | 45% |
+| 15 to 25 | 32% |
+| more than 25 | 39% |
+
+A straight-line fit that also knows how good the position was says a play that costs 10 points goes with winning about 8.5 points less often. So the cost is about its real size, a little smaller. Plays of one game share its result, so the bands are less sure than their counts suggest.
+
+| Mark | Share | Went on to win |
+|---|---|---|
+| Brilliant | 2.1% | 3 of 9, too few to say |
+| Great | 7.8% | 67% |
+| Best | 32.5% | 70% |
+| Good | 14.3% | 55% |
+| Book | 2.6% | too few to say |
+| not marked | 12.4% | 56% |
+| Miss | 5.5% | 35% |
+| Mistake | 9.3% | 38% |
+| Blunder | 13.5% | 35% |
+
+Both sides choose at once, so a daring read that the engine calls a gamble counts as a Mistake or Blunder even when it works. The limits for Brilliant and Great (3% and 10%) were picked for how rare those marks should be, not fitted to results.
+
+From a video a target is often unknown, so the same 421 plays were marked again with part of them hidden:
+
+| Targets known | Plays marked | Same mark as with the full play |
+|---|---|---|
+| all | 99% | 100% |
+| 64%, as a video tells them | 86% | 99.5% |
+| none | 61% | 98.8% |

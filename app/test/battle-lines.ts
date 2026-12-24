@@ -50,7 +50,11 @@ export function linesOf(log: string[], dex: any, lang: Lang, flipped: boolean): 
     else if (kind === '-fieldactivate' && effect === 'perishsong') say(r => r.kind === 'perishall');
     else if (kind === '-singleturn' || (kind === '-activate' && effect === 'protect')) { if (effect === 'protect') say(r => r.kind === 'protect', { P: mon(a) }); }
     else if (kind === '-fail') say(r => r.kind === 'fail');
-    else if (kind === '-supereffective') say(r => r.kind === 'none' && !!r.text.en?.[0].includes('super effective on'), { P: mon(a) });
+    else if (kind === '-supereffective' || kind === '-resisted' || kind === '-immune') { const en = { '-supereffective': 'super effective on', '-resisted': 'very effective on', '-immune': "doesn't affect {P}" }[kind]; say(r => r.kind === 'hit' && !!r.text.en?.[0].includes(en), { P: mon(a) }); }
+    else if (kind === '-crit') say(r => r.kind === 'crit' && !!r.text.en?.[0].includes('{P}'), { P: mon(a) });
+    else if (kind === '-miss') say(r => r.kind === 'miss' && !!r.text.en?.[0].includes(b ? '{P}' : '{Q}'), { P: mon(b || a), Q: mon(a) });
+    else if (kind === 'cant') say(r => r.kind === 'cant' && r.why === toID(b), { P: mon(a) });
+    else if (kind === '-damage' && /^(brn|psn|tox|Recoil|Sandstorm|confusion)$/i.test(from)) { const en = ({ brn: 'its burn', psn: 'by poison', tox: 'by poison', recoil: 'recoil', sandstorm: 'sandstorm', confusion: 'in its confusion' } as Record<string, string>)[from.toLowerCase()]; say(r => r.kind === 'hurt' && !!r.text.en?.[0].includes(en), { P: mon(a) }); }
     else if (kind === '-status') say(r => r.kind === 'none' && ({ brn: '{P} was burned!', par: '{P} is paralyzed, so', psn: '{P} was poisoned!', slp: '{P} fell asleep!', tox: '{P} was badly' } as Record<string, string>)[b] !== undefined && !!r.text.en?.[0].startsWith(({ brn: '{P} was burned!', par: '{P} is paralyzed, so', psn: '{P} was poisoned!', slp: '{P} fell asleep!', tox: '{P} was badly' } as Record<string, string>)[b]), { P: mon(a) });
   }
   return out;

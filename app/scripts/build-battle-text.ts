@@ -68,6 +68,13 @@ add('moves/perishsong/start', 'perishall');
 add('moves/perishsong/activate', 'perish');
 for (const k of ['start', 'block']) add(`moves/protect/${k}`, 'protect');
 add('abilities/unburden/start', 'none');
+// Who an attack hit and how, and why a Pokémon did nothing: these change no state, but tell a turn's story.
+for (const k of ['crit', 'critSpread']) add(D + k, 'crit');
+for (const k of ['miss', 'missNoPokemon']) add(D + k, 'miss');
+for (const k of ['superEffective', 'resisted', 'extremelyEffective', 'mostlyIneffective', 'immune']) for (const x of ['', 'Spread', 'NoPokemon']) if (typeof texts.en.default.default[k + x] === 'string') add(D + k + x, 'hit');
+for (const why of ['par', 'slp', 'frz', 'flinch', 'recharge']) add(`default/${why}/cant`, 'cant', { why });
+for (const k of ['brn', 'psn', 'sandstorm', 'recoil', 'confusion']) add(`default/${k}/damage`, 'hurt');
+add(D + 'damageFromPartialTrapping', 'hurt');
 // Messages that change nothing here, so that they aren't taken for the ones they resemble.
 const known = new Set(rules.map(r => r.from));
 const quiet = (from: string) => { if (!known.has(from)) add(from, 'none'); };
