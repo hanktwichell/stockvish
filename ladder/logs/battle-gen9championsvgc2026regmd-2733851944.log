@@ -1,0 +1,148 @@
+|t:|1798126736
+|gametype|doubles
+|player|p1|Opponent|1|1728
+|player|p2|Stockvish Bot|266|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798126745
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|1
+|
+|t:|1798126747
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|173/207
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798126750
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|82/100
+|move|p2a: Farigiraf|Psychic|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Archaludon|Aura Sphere|p2a: Farigiraf
+|-damage|p2a: Farigiraf|186/224
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798126752
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|65/168
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|87/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798126752
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798126754
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1a: Archaludon|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798126757
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|186/224
+|turn|5
+|
+|t:|1798126759
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|126/210
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798126761
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798126763
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|win|Stockvish Bot

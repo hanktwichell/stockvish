@@ -1,0 +1,160 @@
+|t:|1798094794
+|gametype|doubles
+|player|p1|Opponent|102|1635
+|player|p2|Stockvishy|266|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798094802
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1798094804
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Latios|Protect|p1b: Latios
+|-singleturn|p1b: Latios|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Sneasler|Dire Claw|p1b: Latios
+|-activate|p1b: Latios|move: Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|41/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798094807
+|move|p2a: Sneasler|Dire Claw|p1b: Latios
+|-damage|p1b: Latios|64/100
+|move|p1a: Froslass|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Sneasler|79/157
+|-damage|p2b: Heatran|183/198
+|-status|p2a: Sneasler|frz
+|move|p1b: Latios|Luster Purge|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Latios|54/100|[from] item: Life Orb
+|move|p2b: Heatran|Heat Wave|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Latios|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Latios|41/100
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798094809
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798094811
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|87/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Latios|Luster Purge|p2a: Rillaboom
+|-damage|p2a: Rillaboom|110/207
+|-damage|p1b: Latios|31/100|[from] item: Life Orb
+|move|p2b: Heatran|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|122/207|[from] Grassy Terrain
+|-heal|p2b: Heatran|195/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798094811
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1798094813
+|move|p1b: Latios|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1b: Latios|spa|2
+|faint|p2a: Rillaboom
+|-damage|p1b: Latios|22/100|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|83/198
+|move|p2b: Heatran|Heat Wave|p1b: Latios|[spread] p1a
+|-miss|p2b: Heatran|p1b: Latios
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|57/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|95/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798094814
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Latios|atk|1
+|turn|5
+|
+|t:|1798094816
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|28/100
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|move|p1a: Rillaboom|High Horsepower|p2a: Salamence
+|-immune|p2a: Salamence
+|
+|-weather|none
+|-heal|p1a: Rillaboom|33/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|107/198|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798094819
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

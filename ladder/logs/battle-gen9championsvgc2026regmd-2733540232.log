@@ -1,0 +1,235 @@
+|t:|1798064071
+|gametype|doubles
+|player|p1|Stockvishy|266|1587
+|player|p2|Opponent|170|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798064081
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798064088
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] 
+|-activate|p1a: Gholdengo|move: Protect
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Sneasler|Throat Chop|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798064092
+|move|p2a: Regidrago|Dragon Energy|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|97/164
+|-damage|p1b: Milotic|127/202
+|move|p2b: Sneasler|Throat Chop|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Milotic|Hypnosis|p2a: Regidrago
+|-status|p2a: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|139/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798064094
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798064098
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|cant|p2a: Regidrago|slp
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|88/100 slp
+|
+|-heal|p1b: Milotic|151/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798064101
+|cant|p2a: Regidrago|slp
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|2/100
+|-status|p2b: Sneasler|par
+|move|p1b: Milotic|Muddy Water|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|76/100 slp
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Milotic|163/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798064109
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798064115
+|move|p2b: Farigiraf|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|-curestatus|p2a: Regidrago|slp|[msg]
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|175/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798064119
+|move|p2b: Farigiraf|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Milotic|75/202
+|faint|p1a: Raichu
+|move|p1b: Milotic|Hypnosis|p2b: Farigiraf
+|-status|p2b: Farigiraf|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|87/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798064119
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|7
+|
+|t:|1798064121
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine|[spread] p1a
+|-activate|p1b: Milotic|move: Protect
+|-damage|p1a: Arcanine|60/172
+|move|p1a: Arcanine|Head Smash|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|cant|p2b: Farigiraf|slp
+|
+|-heal|p1b: Milotic|99/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798064124
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|8
+|
+|t:|1798064128
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Arcanine|Head Smash|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|cant|p2b: Farigiraf|slp
+|
+|-heal|p1b: Milotic|111/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798064130
+|move|p1a: Arcanine|Head Smash|p2a: Primarina|[miss]
+|-miss|p1a: Arcanine|p2a: Primarina
+|move|p1b: Milotic|Muddy Water|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|90/100
+|-damage|p2b: Farigiraf|82/100 slp
+|move|p2a: Primarina|Moonblast|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-crit|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2a: Primarina|80/100|[from] item: Life Orb
+|-curestatus|p2b: Farigiraf|slp|[msg]
+|move|p2b: Farigiraf|Psyshock|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|18/202
+|
+|-heal|p1b: Milotic|30/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798064132
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Primarina|Moonblast|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p1b: Milotic|42/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798064134
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Farigiraf|Psyshock|p1b: Milotic
+|-damage|p1b: Milotic|2/202
+|move|p1b: Milotic|Hypnosis|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p1b: Milotic|14/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798064138
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Primarina|Moonblast|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|26/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798064140
+|move|p2b: Farigiraf|Protect||[still]
+|-fail|p2b: Farigiraf
+|move|p2a: Primarina|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Primarina|71/100|[from] item: Life Orb
+|
+|win|Opponent

@@ -1,0 +1,120 @@
+|t:|1798097406
+|gametype|doubles
+|player|p1|Opponent|265|1521
+|player|p2|Stockvishy|266|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798097450
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798097464
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|78/100
+|-damage|p2a: Rillaboom|182/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|136/155|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2b: Sneasler|121/155|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|130/155|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097465
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798097482
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|79/207
+|-damage|p2b: Milotic|123/202
+|move|p2a: Rillaboom|Wood Hammer|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Rillaboom|29/207|[from] Recoil
+|
+|-heal|p2a: Rillaboom|41/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|135/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097482
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798097495
+|move|p2a: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|62/100
+|move|p1b: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|47/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|97/202|[from] item: Sitrus Berry
+|move|p2b: Milotic|Ice Beam|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-heal|p2b: Milotic|109/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097497
+|switch|p2a: Sneasler|Sneasler, L50, F|130/155
+|turn|4
+|
+|t:|1798097504
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-damage|p2a: Sneasler|115/155|[from] item: Life Orb
+|
+|win|Stockvishy

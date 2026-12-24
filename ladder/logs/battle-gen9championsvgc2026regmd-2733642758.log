@@ -1,0 +1,171 @@
+|t:|1798081701
+|gametype|doubles
+|player|p1|Opponent|169|1452
+|player|p2|Stockvishy|266|1627
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798081709
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|1
+|
+|t:|1798081711
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Dragapult|Dragon Darts|p2a: Raichu
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798081713
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|11/100
+|-status|p1b: Sneasler|par
+|move|p1a: Dragapult|Dragon Darts|p2a: Raichu
+|-damage|p2a: Raichu|26/137
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Arcanine
+|-damage|p2b: Arcanine|117/202
+|move|p2b: Arcanine|Head Smash|p1a: Dragapult
+|-damage|p1a: Dragapult|1/100
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Raichu
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798081716
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798081718
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Arcanine|Extreme Speed|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|89/100
+|move|p1a: Dragapult|Dragon Darts|p2a: Annihilape
+|-damage|p2a: Annihilape|106/187
+|-anim|p1a: Dragapult|Dragon Darts|p2b: Arcanine
+|-damage|p2b: Arcanine|33/202
+|move|p2a: Annihilape|Rage Fist|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|upkeep
+|
+|t:|1798081719
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798081721
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798081723
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Arcanine|Extreme Speed|p1a: Charizard
+|-damage|p1a: Charizard|66/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|15/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|61/187|[from] item: Sitrus Berry
+|move|p1a: Charizard|Heat Wave|p2b: Arcanine|[spread] p2b
+|-miss|p1a: Charizard|p2a: Annihilape
+|-resisted|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Annihilape|153/187|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798081723
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|11/100 par
+|turn|6
+|
+|t:|1798081725
+|cant|p1b: Sneasler|par
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|2/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Charizard|Heat Wave|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Annihilape|54/187
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798081727
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798081730
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent

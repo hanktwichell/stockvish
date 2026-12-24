@@ -14,6 +14,7 @@ pub mod mlp;
 pub mod nash;
 pub mod player;
 pub mod preview;
+pub mod reply;
 pub mod style;
 
 use crate::dex::*;
@@ -46,12 +47,29 @@ fn move_type_for(b: &Battle, p: Pos, mid: MoveId) -> Type {
     mv.typ
 }
 
+/// Whether it could be snowing by the time a side's Pokémon moves, though it isn't yet: a Mega Evolution that brings
+/// it (Mega Froslass, whose Aurora Veil on the turn it evolves is the point of its teams), one of ours that brings it in
+/// from the bench, or a move of the partner's.
+fn snow_may_come(b: &Battle, p: Pos) -> bool {
+    let k = ids();
+    let d = dex();
+    let brings = |sp: SpeciesId| d.sp(sp).abilities.first() == Some(&k.a_snowwarning);
+    (0..2).any(|s| {
+        !b.sides[s].mega_used
+            && b.sides[s].active.iter().any(|&i| i < 6 && !b.sides[s].mons[i as usize].fainted && b.sides[s].mons[i as usize].can_mega.map_or(false, brings))
+    }) || {
+        let own = &b.sides[p.side as usize];
+        (0..own.n as usize).any(|i| !own.active.contains(&(i as u8)) && !own.mons[i].fainted && own.mons[i].ability == k.a_snowwarning)
+            || b.ally_alive(p).map_or(false, |q| b.m(q).moves.iter().any(|&m| d.mv(m).weather.as_deref().map_or(false, |w| Weather::parse(w) == Weather::Snow)))
+    }
+}
+
 /// Options that can't be right: status moves that must fail, single-target attacks into an immunity, Protect
 /// right after Protect, setting a weather/terrain/Tailwind/screen that is already up.
 pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     let k = ids();
     let d = dex();
-    let SlotChoice::Move { slot, target, .. } = *o else { return false };
+    let SlotChoice::Move { slot, target, mega } = *o else { return false };
     if slot == 4 {
         return false;
     }
@@ -70,7 +88,7 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     }
     if (mid == k.m_reflect && b.sides[side].cond.reflect > 1)
         || (mid == k.m_lightscreen && b.sides[side].cond.light_screen > 1)
-        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || b.weather() != Weather::Snow))
+        || (mid == k.m_auroraveil && (b.sides[side].cond.aurora_veil > 1 || (b.weather() != Weather::Snow && !snow_may_come(b, p))))
     {
         return true;
     }
@@ -132,15 +150,51 @@ pub fn slot_useless(b: &Battle, p: Pos, o: &SlotChoice) -> bool {
     if !mv.target.is_spread() && !mv.ignore_immunity.unwrap_or(false) {
         let mut am = ActiveMove::new(mid);
         am.typ = move_type_for(b, p, mid);
-        if b.move_immune(p, t, &am) {
+        // the weather gives Weather Ball its type, and may yet change
+        if mid != k.m_weatherball && b.move_immune(p, t, &am) {
+            // a Pokémon that Mega Evolves this turn attacks with the new ability (Aerilate, Scrappy)
+            if let Some(forme) = m.can_mega.filter(|_| mega) {
+                let mut after = *b;
+                after.sides[side].mons[b.sides[side].active[p.slot as usize] as usize].ability = d.sp(forme).abilities.first().copied().unwrap_or(m.ability);
+                am.typ = move_type_for(&after, p, mid);
+                return after.move_immune(p, t, &am);
+            }
             return true;
         }
     }
     false
 }
 
+thread_local! {
+    /// Whether the root's search tries a second Protect in a row (a one in three chance): 0 never, 1 for them, 2 for us
+    /// too. A player's own setting (`ag=`), over $VGC_AGAIN. People do it on about one turn in 25.
+    pub static AGAIN: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+fn again() -> u8 {
+    static ENV: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    AGAIN.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_AGAIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0)))
+}
+
+thread_local! {
+    /// With several guesses at their sets (closed sheets): whether the first pass tries each of their choices in all the
+    /// guesses together (N times) instead of twice in each, a guess without its own games reading the others'. 0 off. A
+    /// player's own setting (`fp=N`), over $VGC_FIRST_PASS.
+    pub static FIRST_PASS: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
+fn first_pass() -> u32 {
+    static ENV: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
+    FIRST_PASS.with(|c| c.get()).unwrap_or_else(|| *ENV.get_or_init(|| std::env::var("VGC_FIRST_PASS").ok().and_then(|x| x.parse().ok()).unwrap_or(0))) as u32
+}
+
 /// Joint choices worth searching for `side` at the current request.
 pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
+    candidates_again(b, side, false)
+}
+
+/// The same, with a second Protect in a row among them if `again`.
+fn candidates_again(b: &Battle, side: usize, again: bool) -> Vec<Choice> {
     if b.request != RequestKind::Move {
         return b.legal_choices(side, false);
     }
@@ -149,7 +203,8 @@ pub fn candidates(b: &Battle, side: usize) -> Vec<Choice> {
     for slot in 0..2 {
         let p = Pos::new(side, slot);
         let opts = b.slot_options(side, slot, true);
-        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o)).collect();
+        let twice = |o: &SlotChoice| matches!(*o, SlotChoice::Move { slot, .. } if slot < 4 && dex().mv(b.m(p).moves[slot as usize]).stalling);
+        let kept: Vec<SlotChoice> = opts.iter().copied().filter(|o| !slot_useless(b, p, o) || (again && twice(o))).collect();
         per[slot] = if kept.is_empty() { opts } else { kept };
         can_mega[slot] = per[slot].iter().any(|o| matches!(o, SlotChoice::Move { mega: true, .. }));
     }
@@ -604,7 +659,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         }
         None => p,
     };
-    let mut mine = candidates(b, side);
+    let mut mine = candidates_again(b, side, again() >= 2);
     for c in extra {
         if !mine.contains(c) {
             mine.push(*c);
@@ -614,7 +669,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     let mut blocks: Vec<(usize, usize, f32)> = vec![];
     let mut col_of: Vec<(u16, u16)> = vec![];
     for (k, d) in dets.iter().enumerate() {
-        let t = candidates(d, 1 - side);
+        let t = candidates_again(d, 1 - side, again() >= 1);
         blocks.push((col_of.len(), t.len(), 1.0));
         for j in 0..t.len() {
             col_of.push((k as u16, j as u16));
@@ -626,7 +681,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     // the human policy's play, per guess (block); or, with OPP_PRIOR set, that given play
     let lam = if p.human > 0.0 { p.human.min(1.0) } else { 0.0 };
     let prior = OPP_PRIOR.with(|o| o.borrow().clone());
-    let q_human: Vec<f32> = match (&prior, human::model()) {
+    let mut q_human: Vec<f32> = match (&prior, human::model()) {
         (Some(pr), _) if lam > 0.0 => theirs_k
             .iter()
             .flat_map(|t| {
@@ -640,6 +695,16 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     };
     let lam = if q_human.is_empty() { 0.0 } else { lam };
     let n = rows * cols;
+    // the same choice of theirs in every guess, when the first pass is shared (`FIRST_PASS`)
+    let shared = if dets.len() > 1 { first_pass() } else { 0 };
+    let (group, groups): (Vec<usize>, usize) = if shared > 0 {
+        let mut seen: std::collections::HashMap<Choice, usize> = Default::default();
+        let g = col_of.iter().map(|&(k, j)| { let m = seen.len(); *seen.entry(theirs_k[k as usize][j as usize]).or_insert(m) }).collect();
+        (g, seen.len())
+    } else {
+        (vec![], 0)
+    };
+    let phases = std::env::var_os("VGC_PHASE_DEBUG").is_some();
     let mut sum = vec![0f64; n];
     let mut cnt = vec![0u32; n];
     let mut sims: u64;
@@ -683,8 +748,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         std::thread::scope(|s| {
             let hs: Vec<_> = (0..threads)
                 .map(|_| {
-                    let (pair, cost, crn_rng, next) = (&pair, &cost, &crn_rng, &next);
+                    let (pair, cost, crn_rng, next, who) = (&pair, &cost, &crn_rng, &next, human::who());
                     s.spawn(move || {
+                        human::put_who(who);
                         let mut out = vec![];
                         loop {
                             let at = next.fetch_add(block, std::sync::atomic::Ordering::Relaxed);
@@ -744,8 +810,8 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             let hs: Vec<_> = (0..threads)
                 .map(|ti| {
                     let w: Vec<usize> = work.iter().copied().filter(|i| i % threads == ti).collect();
-                    let one = &one;
-                    s.spawn(move || one(ti, w))
+                    let (one, who) = (&one, human::who());
+                    s.spawn(move || { human::put_who(who); one(ti, w) })
                 })
                 .collect();
             hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
@@ -753,11 +819,32 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     };
     // what our own turn 1s in earlier games against them say about these choices
     let own = human::own_opening_bonus(b, side, &mine);
-    let solve = |sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
+    // each pair's value in one turn's games: its own, and one more's weight of the same pair's in every guess
+    let pooled = |sum: &[f64], cnt: &[u32]| -> Vec<f32> {
+        if groups == 0 {
+            return vec![];
+        }
+        let mut all = vec![(0f64, 0u32); rows * groups];
+        for i in 0..n {
+            let a = &mut all[i / cols * groups + group[i % cols]];
+            a.0 += sum[i];
+            a.1 += cnt[i];
+        }
+        (0..n)
+            .map(|i| {
+                let (s, c) = all[i / cols * groups + group[i % cols]];
+                if c == 0 { 0.5 } else { ((sum[i] + s / c as f64) / (cnt[i] + 1) as f64) as f32 }
+            })
+            .collect()
+    };
+    let solve = |q_human: &[f32], sum: &[f64], cnt: &[u32], dsum: &[f64], dcnt: &[u32], lam: f32| {
+        let pool = pooled(sum, cnt);
         let m: Vec<f32> = (0..n)
             .map(|i| {
                 let v = if dcnt[i] > 0 {
                     (dsum[i] / dcnt[i] as f64) as f32
+                } else if groups > 0 {
+                    pool[i]
                 } else if cnt[i] > 0 {
                     (sum[i] / cnt[i] as f64) as f32
                 } else {
@@ -800,13 +887,52 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
     // first pass: every pair twice
-    let all: Vec<(usize, u32)> = (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect();
+    let all: Vec<(usize, u32)> = if groups > 0 {
+        let mut cols_of: Vec<Vec<usize>> = vec![vec![]; groups];
+        for (j, &g) in group.iter().enumerate() {
+            cols_of[g].push(j);
+        }
+        // in turn round the guesses that have the choice, from another one for each pair
+        (0..rows)
+            .flat_map(|i| {
+                let of = &cols_of;
+                (0..groups).flat_map(move |g| {
+                    (0..shared as usize).map(move |s| { let c = &of[g]; (i * cols + c[(i + g + s) % c.len()], (s / c.len()) as u32) })
+                })
+            })
+            .collect()
+    } else {
+        (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect()
+    };
     for (idx, v) in run(&all, round, false) {
         sum[idx] += v as f64;
         cnt[idx] += 1;
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-    let (mut sol, _) = solve(&sum, &cnt, &dsum, &dcnt, lam);
+    let first_ms = t0.elapsed().as_millis();
+    // the second look (`reply`): the human model's chances again, now that every pair has been tried
+    if lam > 0.0 && prior.is_none() && b.request == RequestKind::Move {
+        let tap = reply::TAP.with(|t| t.borrow().is_some());
+        if let (true, Some(hm)) = (tap || reply::model().is_some(), human::model()) {
+            let pool = pooled(&sum, &cnt);
+            for (k, &(start, len, _)) in blocks.iter().enumerate() {
+                let ours = hm.joint_probs(&dets[k], side, &mine);
+                let at = |i: usize, j: usize| {
+                    let x = i * cols + start + j;
+                    let v = if groups > 0 { pool[x] } else { (sum[x] / cnt[x].max(1) as f64) as f32 };
+                    if side == 0 { v } else { 1.0 - v }
+                };
+                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
+                if let Some(r) = reply::model() {
+                    q_human[start..start + len].copy_from_slice(&r.probs(&f));
+                }
+                if k == 0 && tap {
+                    reply::TAP.with(|t| *t.borrow_mut() = Some(f));
+                }
+            }
+        }
+    }
+    let (mut sol, _) = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam);
     let budget = |sims: u64| (p.max_sims == 0 || sims < p.max_sims) && (t0.elapsed().as_millis() as u64) < p.time_ms;
     let shallow_ms = ((1.0 - p.deep.clamp(0.0, 1.0)) * p.time_ms as f32) as u64;
     while budget(sims) {
@@ -850,7 +976,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 dcnt[idx] += 1;
             }
             sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-            sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
+            sol = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam).0;
             continue;
         }
         // spend samples where the equilibrium (and near-equilibrium) play is
@@ -874,9 +1000,13 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             cnt[idx] += 1;
         }
         sims = cost.load(std::sync::atomic::Ordering::Relaxed);
-        sol = solve(&sum, &cnt, &dsum, &dcnt, lam).0;
+        sol = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam).0;
     }
-    let (sol_m, m_final) = solve(&sum, &cnt, &dsum, &dcnt, lam);
+    if phases {
+        let deep: u32 = dcnt.iter().sum();
+        eprintln!("phases rows {rows} cols {cols} groups {groups} first {} ms {first_ms} shallow {} deep {deep} over {} ms {}", all.len(), cnt.iter().sum::<u32>(), dcnt.iter().filter(|&&c| c > 0).count(), t0.elapsed().as_millis());
+    }
+    let (sol_m, m_final) = solve(&q_human, &sum, &cnt, &dsum, &dcnt, lam);
     let csum: f32 = sol_m.col.iter().sum::<f32>().max(1e-9);
     let mut row_values: Vec<f32> = (0..rows)
         .map(|i| (0..cols).map(|j| m_final[i * cols + j] * sol_m.col[j]).sum::<f32>() / csum)
@@ -932,7 +1062,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                     vec![one(k)]
                 } else {
                     std::thread::scope(|s| {
-                        let hs: Vec<_> = (0..threads as u64).map(|t| { let one = &one; s.spawn(move || one(k + t)) }).collect();
+                        let hs: Vec<_> = (0..threads as u64).map(|t| { let (one, who) = (&one, human::who()); s.spawn(move || { human::put_who(who); one(k + t) }) }).collect();
                         hs.into_iter().map(|h| h.join().unwrap()).collect()
                     })
                 };
@@ -948,6 +1078,9 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                     break;
                 }
             }
+        }
+        if phases {
+            eprintln!("race games {k} ms {}", t0.elapsed().as_millis());
         }
         // each raced choice's rate: a finalist's over all its games, another's as far from the finalists' as it was in
         // the games they shared
@@ -980,7 +1113,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     }
     let opp_policy = sol.col[..theirs.len()].to_vec();
     let (opp_eq, eq_value) = if lam > 0.0 {
-        let e = solve(&sum, &cnt, &dsum, &dcnt, 0.0).0;
+        let e = solve(&q_human, &sum, &cnt, &dsum, &dcnt, 0.0).0;
         (e.col[..theirs.len()].to_vec(), e.value)
     } else {
         (opp_policy.clone(), sol.value)

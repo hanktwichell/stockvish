@@ -1,0 +1,178 @@
+|t:|1798079467
+|gametype|doubles
+|player|p1|Opponent|riley|1623
+|player|p2|Stockvishy|266|1798
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Maushold, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798079477
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F, shiny|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798079482
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798079493
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M, shiny|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|34/100
+|-damage|p2b: Basculegion|157/197|[from] Recoil
+|move|p2a: Rillaboom|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|82/100
+|
+|-heal|p1b: Sneasler|40/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|169/197|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|87/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798079511
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Gunk Shot|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|31/199
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|130/189
+|-damage|p1a: Rillaboom|78/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|30/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Sneasler|46/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798079513
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798079534
+|switch|p1a: Raichu|Raichu, L50, F, shiny|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|13/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1b: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798079534
+|switch|p2a: Basculegion|Basculegion, L50, M|169/197
+|turn|5
+|
+|t:|1798079561
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sneasler|Acrobatics|p2a: Basculegion
+|-damage|p2a: Basculegion|104/197
+|move|p2a: Basculegion|Last Respects|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p1b: Sneasler|58/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|116/197|[from] Grassy Terrain
+|-heal|p1a: Raichu|25/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798079578
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Sneasler|Acrobatics|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|64/189
+|move|p2a: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|14/100
+|move|p2b: Staraptor|Brave Bird|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Staraptor|55/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798079588
+|switch|p1a: Rillaboom|Rillaboom, L50, M|36/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798079592
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Sneasler|Acrobatics|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1b: Sneasler|64/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798079602
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|10/189
+|move|p1b: Sneasler|Acrobatics|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

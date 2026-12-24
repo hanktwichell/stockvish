@@ -1,0 +1,255 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733741573-6gcwhgbeoqdftc5hwic4t3r48q01arupw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T09:18:45.000Z",
+ "version": "salamence-1.0",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1156,
+  "ratingAfter": 1175,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1067,
+  "preview": [
+   "Aurorus",
+   "Aerodactyl",
+   "Tyrantrum",
+   "Sneasler",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Aurorus",
+   "Sneasler",
+   "Heatran",
+   "Tyrantrum"
+  ],
+  "leads": [
+   "Aurorus",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Aurorus",
+    "moves": [
+     "Blizzard",
+     "Aurora Veil"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Quick Guard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [],
+    "item": "Heatranite",
+    "ability": null,
+    "mega": "Heatran-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyrantrum",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7400:ad:tp=teams_md.json:path=salamence-v1.0/salamence-engine",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5623",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 60 value 0.811"
+   ],
+   "policy": [
+    {
+     "choice": "team 5623",
+     "p": 0.984
+    },
+    {
+     "choice": "team 5624",
+     "p": 0.016
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 32636 steps 1252 worlds 6 depth 1.4 value 0.783"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.234,
+     "v": 0.783
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.214,
+     "v": 0.783
+    },
+    {
+     "choice": "move 1 1, move 4 1",
+     "p": 0.167,
+     "v": 0.783
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.142,
+     "v": 0.783
+    },
+    {
+     "choice": "move 1 1, move 4 2",
+     "p": 0.121,
+     "v": 0.783
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.08,
+     "v": 0.783
+    },
+    {
+     "choice": "move 3, move 3 2",
+     "p": 0.023,
+     "v": 0.783
+    },
+    {
+     "choice": "move 3, move 4 1",
+     "p": 0.015,
+     "v": 0.783
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 21979 steps 948 worlds 6 depth 1.6 value 0.997"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.979,
+     "v": 0.997
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.018,
+     "v": 0.997
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 30820 steps 1644 worlds 6 depth 1.4 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.705,
+     "v": 1
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.27,
+     "v": 1
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.024,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+|t:|1798074847
+|gametype|doubles
+|player|p1|Stockvishy|266|1629
+|player|p2|Opponent|169|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798074855
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798074858
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Regieleki|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/157
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Regieleki|Electroweb|p2a: Whimsicott|[spread] p2b
+|-miss|p1b: Regieleki|p2a: Whimsicott
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|77/100
+|-unboost|p2b: Regidrago|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798074861
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Whimsicott|Moonblast|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom
+|-damage|p1a: Rillaboom|65/207
+|-damage|p2b: Regidrago|67/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regidrago|73/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|77/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798074863
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|turn|3
+|
+|t:|1798074867
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Garchomp|Dragon Claw|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regidrago|79/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|89/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798074870
+|switch|p1b: Froslass|Froslass-Mega, L50, F|147/147
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|57/100
+|move|p2a: Whimsicott|Moonblast|p1b: Froslass
+|-damage|p1b: Froslass|89/147
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|10/207
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2b: Regidrago|47/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regidrago|53/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|22/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798074870
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|turn|5
+|
+|t:|1798074873
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|31/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Garchomp|60/185
+|faint|p1a: Rillaboom
+|-damage|p2b: Regidrago|22/100|[from] item: Life Orb
+|move|p1b: Garchomp|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|58/100
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Garchomp|42/185|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p2a: Whimsicott|64/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|53/185|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798074875
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798074878
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p2a: Whimsicott|70/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|64/185|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798074881
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|Opponent

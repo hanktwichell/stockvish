@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fits src/picks.rs on the files of `picks`: picks.py OUT FILE... [--epochs 12] [--held 0.15] [--test FILE] [--seed 1]. Held out: the last
+"""Fits src/picks.rs on the files of `picks`: picks.py OUT FILE... [--epochs 12] [--held 0.15] [--test FILE] [--seed 1] [--init FILE]. With
+--init it starts from a fitted file; with --epochs 0 it only says how well that does. Held out: the last
 games of the last file, or all of --test. A game in which not all four were seen counts the chance of everything that fits.
 Needs PyTorch and numpy."""
 import sys, os, json, numpy as np, torch, torch.nn as nn, torch.nn.functional as fn
@@ -7,7 +8,7 @@ a = sys.argv[1:]
 def opt(k, d):
     if k in a: i = a.index(k); v = type(d)(a[i + 1]); del a[i:i + 2]; return v
     return d
-epochs, held, test, seed, drop, wd = opt("--epochs", 12), opt("--held", 0.15), opt("--test", ""), opt("--seed", 1), opt("--drop", 0.1), opt("--wd", 0.05)
+init = opt("--init", ""); epochs, held, test, seed, drop, wd = opt("--epochs", 12), opt("--held", 0.15), opt("--test", ""), opt("--seed", 1), opt("--drop", 0.1), opt("--wd", 0.05)
 P, Q, SP, IT, T, K = 14, 32, 16, 8, 32, 8; N = 90
 dex = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../data/dex.json"))); NS, NI = len(dex["species"]) + 1, len(dex["items"]) + 1
 torch.manual_seed(seed); torch.set_num_threads(int(os.environ.get("THREADS", 4)))
@@ -48,14 +49,22 @@ def guess(net, d):
     net.eval()
     with torch.no_grad(): q = torch.softmax(net(*d[:3]), 1)
     net.train(); return q
-net = Net(); emb = [net.sp.weight, net.it.weight]; rest = [p for p in net.parameters() if all(p is not e for e in emb)]; bs = 64; steps = epochs * (len(tr) // bs + 1)
-o = torch.optim.AdamW([{"params": rest, "weight_decay": 1e-2}, {"params": emb, "weight_decay": wd}], 1e-3); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=steps)
+net = Net(); order = lambda: ((net.sp.weight, 0), (net.it.weight, 0), (net.a.weight, 1), (net.a.bias, 0), (net.b.weight, 1), (net.lead.weight, 1), (net.all.weight, 1), (net.sl, 0), (net.sa, 0), (net.p1.weight, 1), (net.p1.bias, 0), (net.p2.weight, 1), (net.p3.weight, 1))
+if init:
+    z = torch.from_numpy(np.fromfile(init, np.float32)); pm, ps, qm, qs = z[:P], z[P:2 * P], z[2 * P:2 * P + Q], z[2 * P + Q:2 * P + 2 * Q]; at = 2 * P + 2 * Q
+    with torch.no_grad():
+        for q, t in order(): k = q.numel(); q.copy_(z[at:at + k].reshape(q.shape[1], q.shape[0]).T if t else z[at:at + k].reshape(q.shape)); at += k
+        assert at == len(z); known[:] = True
+emb = [net.sp.weight, net.it.weight]; rest = [p for p in net.parameters() if all(p is not e for e in emb)]; bs = 64; steps = epochs * (len(tr) // bs + 1)
+o = torch.optim.AdamW([{"params": rest, "weight_decay": 1e-2}, {"params": emb, "weight_decay": wd}], 1e-3); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=max(steps, 1))
 print(len(tr), "games to learn from,", len(te), "held out"); y = TE[3]
+if init: print(init + ":", score(guess(net, TE), y))
+if not epochs: sys.exit()
 print("any plan alike:       ", score(torch.full((len(te), N), 1 / N), y)); print("balanced play:        ", score(0.8 * TE[0][:, :, 4] / TE[0][:, :, 4].sum(1, keepdim=True) + 0.2 / N, y)); print("best on average, soft:", score(torch.softmax(TE[0][:, :, 1], 1), y))
 for e in range(epochs):
     tot = 0.0
     for ix in torch.randperm(len(tr)).split(bs): z = net(TR[0][ix], TR[1][ix], TR[2][ix]); l = (torch.logsumexp(z, 1) - torch.logsumexp(z.masked_fill(~TR[3][ix], -1e9), 1)).mean(); o.zero_grad(); l.backward(); o.step(); sch.step(); tot += l.item() * len(ix)
     if e % 3 == 2 or e == epochs - 1: print("round %d: train %.3f; held out %s" % (e + 1, tot / len(tr), score(guess(net, TE), y)), flush=True)
 with torch.no_grad(): net.sp.weight[~known] = net.sp.weight[0].clone()
-np.concatenate([(q.T if isinstance(q, torch.Tensor) and q.dim() == 2 and z else q).detach().numpy().reshape(-1) for q, z in ((pm, 0), (ps, 0), (qm, 0), (qs, 0), (net.sp.weight, 0), (net.it.weight, 0), (net.a.weight, 1), (net.a.bias, 0), (net.b.weight, 1), (net.lead.weight, 1), (net.all.weight, 1), (net.sl, 0), (net.sa, 0), (net.p1.weight, 1), (net.p1.bias, 0), (net.p2.weight, 1), (net.p3.weight, 1))]).astype(np.float32).tofile(a[0])
+np.concatenate([(q.T if isinstance(q, torch.Tensor) and q.dim() == 2 and z else q).detach().numpy().reshape(-1) for q, z in ((pm, 0), (ps, 0), (qm, 0), (qs, 0)) + order()]).astype(np.float32).tofile(a[0])
 np.save(a[0] + ".held.npy", guess(net, TE).numpy()) if os.environ.get("SAVE") else None

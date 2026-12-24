@@ -1,0 +1,114 @@
+|t:|1798137630
+|gametype|doubles
+|player|p1|Stockvishy|266|1747
+|player|p2|Opponent|265|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798137638
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798137656
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Raichu|Fake Out|p2a: Floette
+|-damage|p2a: Floette|88/100
+|move|p1a: Ninetales|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|2
+|-damage|p2a: Floette|56/100
+|-damage|p2b: Garchomp|1/100
+|-status|p2b: Garchomp|frz
+|cant|p2a: Floette|flinch
+|cant|p2b: Garchomp|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798137676
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|82/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798137703
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Ninetales|Encore|p2a: Floette
+|-start|p2a: Floette|Encore
+|move|p2a: Floette|Protect||[still]
+|-fail|p2a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798137705
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798137723
+|switch|p2a: Garchomp|Garchomp, L50, F|1/100 frz
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Ninetales|Blizzard|p2a: Garchomp
+|-supereffective|p2a: Garchomp|2
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798137724
+|switch|p2a: Floette|Floette-Mega, L50, F|56/100
+|-ability|p2a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798137730
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Raichu|Zap Cannon|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Stockvishy

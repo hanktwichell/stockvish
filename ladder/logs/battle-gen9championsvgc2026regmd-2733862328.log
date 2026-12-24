@@ -1,0 +1,189 @@
+|t:|1798128437
+|gametype|doubles
+|player|p1|Opponent|169|1687
+|player|p2|Stockvishy|266|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798128446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|1
+|
+|t:|1798128448
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Excadrill|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|79/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|28/100
+|move|p1a: Golisopod|Drill Run|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|55/183
+|
+|upkeep
+|turn|2
+|
+|t:|1798128450
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Excadrill
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2a: Excadrill|spa|1
+|
+|t:|1798128451
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100|[from] Parting Shot
+|-heal|p1a: Golisopod|52/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Excadrill|Iron Head|p1b: Sinistcha
+|-damage|p1b: Sinistcha|81/100
+|-damage|p2a: Excadrill|156/187|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|move|p2b: Gholdengo|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|3/100
+|-unboost|p1a: Golisopod|spd|1
+|move|p1a: Golisopod|Leech Life|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-crit|p2a: Excadrill
+|-damage|p2a: Excadrill|30/187
+|-heal|p1a: Golisopod|37/100|[from] drain|[of] p2a: Excadrill
+|
+|upkeep
+|turn|3
+|
+|t:|1798128453
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Sinistcha|atk|1
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Gholdengo|Shadow Ball|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|upkeep
+|
+|t:|1798128453
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1798128455
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Grimmsnarl|65/100
+|-damage|p1b: Archaludon|88/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|26/172
+|move|p2b: Gholdengo|Shadow Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|43/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798128458
+|move|p1a: Grimmsnarl|Light Screen|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Salamence|Hyper Voice|p1a: Grimmsnarl|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Grimmsnarl|41/100
+|-damage|p1b: Archaludon|35/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Gholdengo|Shadow Ball|p1a: Grimmsnarl
+|-resisted|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|21/100
+|
+|upkeep
+|
+|t:|1798128460
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|6
+|
+|t:|1798128462
+|move|p1a: Grimmsnarl|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1798128462
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|37/100|[from] Parting Shot
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|18/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|22/183
+|move|p2b: Gholdengo|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798128463
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|21/100
+|turn|7
+|
+|t:|1798128466
+|move|p2a: Sneasler|Dire Claw|p1a: Grimmsnarl
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|0 fnt
+|faint|p1a: Grimmsnarl
+|move|p1b: Archaludon|Dragon Pulse|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798128467
+|switch|p2b: Excadrill|Excadrill, L50, M|30/187
+|turn|8
+|
+|t:|1798128469
+|move|p2b: Excadrill|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Archaludon
+|
+|win|Stockvishy

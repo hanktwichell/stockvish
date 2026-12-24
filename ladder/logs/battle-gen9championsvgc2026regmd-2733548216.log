@@ -1,0 +1,108 @@
+|t:|1798065341
+|gametype|doubles
+|player|p1|Opponent|1|1808
+|player|p2|Stockvishy|266|1622
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798065349
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798065351
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|129/226
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|53/100
+|
+|upkeep
+|
+|t:|1798065352
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1798065354
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Archaludon|Snarl|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|81/226
+|-damage|p2b: Kingambit|196/207
+|-unboost|p2a: Farigiraf|spa|1
+|-unboost|p2b: Kingambit|spa|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|137/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798065358
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Farigiraf|Psychic|p1b: Pelipper
+|-damage|p1b: Pelipper|70/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798065360
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|53/100
+|turn|4
+|
+|t:|1798065362
+|move|p2b: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Farigiraf|Thunderbolt|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Stockvishy

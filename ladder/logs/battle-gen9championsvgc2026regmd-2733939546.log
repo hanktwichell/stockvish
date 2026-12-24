@@ -1,0 +1,212 @@
+|t:|1798140689
+|gametype|doubles
+|player|p1|Opponent|102|1764
+|player|p2|StockvishTyranitar|170|1912
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798140697
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798140700
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|10/100
+|-damage|p1b: Sneasler|37/100
+|cant|p1b: Sneasler|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798140702
+|switch|p2b: Milotic|Milotic, L50, M|200/200
+|turn|2
+|
+|t:|1798140705
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|83/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Milotic|Hypnosis|p1a: Primarina
+|-status|p1a: Primarina|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798140706
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798140709
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|32/100 slp
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|58/200
+|move|p2b: Milotic|Hypnosis|p1b: Charizard|[miss]
+|-miss|p2b: Milotic|p1b: Charizard
+|cant|p1a: Primarina|slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|70/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798140711
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|cant|p1a: Primarina|slp
+|move|p2a: Ninetales|Encore|p1b: Charizard
+|-start|p1b: Charizard|Encore
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Ninetales
+|-damage|p2a: Ninetales|75/152
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798140714
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|-curestatus|p1a: Primarina|slp|[msg]
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|61/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798140716
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|22/100
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|70/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|115/182|[from] item: Sitrus Berry
+|-damage|p1a: Primarina|22/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Charizard|Encore
+|upkeep
+|
+|t:|1798140716
+|switch|p2a: Milotic|Milotic, L50, M|70/200
+|turn|7
+|
+|t:|1798140719
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-weather|none
+|-heal|p2a: Milotic|82/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798140721
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|94/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798140722
+|switch|p1a: Regidrago|Regidrago, L50|10/100
+|turn|9
+|
+|t:|1798140725
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2a: Milotic|106/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798140727
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-heal|p2b: Ceruledge|136/182|[from] drain|[of] p1b: Charizard
+|faint|p1b: Charizard
+|
+|win|StockvishTyranitar

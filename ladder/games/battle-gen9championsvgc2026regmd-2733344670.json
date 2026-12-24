@@ -1,0 +1,292 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733344670",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T14:19:38.000Z",
+ "version": "1.6",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733344670",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1996,
+  "ratingAfter": 2006,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1797,
+  "preview": [
+   "Incineroar",
+   "Rillaboom",
+   "Kingambit",
+   "Floette-Eternal",
+   "Garchomp",
+   "Sneasler"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Sneasler",
+   "Incineroar",
+   "Kingambit"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Gunk Shot"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.6.json:pick=max:style=greedy:te=5:op:hb:tp:own:path=v1.6/engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2613",
+   "engine": true,
+   "info": [
+    "playouts 7084 value 0.742",
+    "oppbring {\"mons\":[{\"name\":\"Incineroar\",\"lead\":0.206,\"bring\":0.457},{\"name\":\"Rillaboom\",\"lead\":0.438,\"bring\":0.771},{\"name\":\"Kingambit\",\"lead\":0.290,\"bring\":0.735},{\"name\":\"Floette-Eternal\",\"lead\":0.438,\"bring\":0.771},{\"name\":\"Garchomp\",\"lead\":0.293,\"bring\":0.682},{\"name\":\"Sneasler\",\"lead\":0.335,\"bring\":0.585}],\"leads\":[{\"lead\":[\"Rillaboom\",\"Floette-Eternal\"],\"p\":0.125},{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.096},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.096},{\"lead\":[\"Rillaboom\",\"Garchomp\"],\"p\":0.084},{\"lead\":[\"Floette-Eternal\",\"Garchomp\"],\"p\":0.084}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2613",
+     "p": 0.994
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 33247 rows 54 cols 61 dets 4 value 0.886 time 2005 human 0.825"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.64
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.264
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.095
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.985",
+    "sims 40366 rows 46 cols 79 dets 4 value 0.992 time 2005 human 0.887"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.581
+    },
+    {
+     "choice": "move 2, move 3 2",
+     "p": 0.168
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.157
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.048
+    },
+    {
+     "choice": "move 1 1, move 2",
+     "p": 0.024
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.021
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.835",
+    "sims 30859 rows 40 cols 42 dets 4 value 1.000 time 2009 human 0.752"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.242
+    },
+    {
+     "choice": "move 1 2, move 2",
+     "p": 0.204
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.18
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.176
+    },
+    {
+     "choice": "move 1 2, switch 4",
+     "p": 0.162
+    },
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.037
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 122294 rows 34 cols 4 dets 4 value 1.000 time 2000 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, switch 4",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, move 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 2, switch 3",
+     "p": 0.167
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

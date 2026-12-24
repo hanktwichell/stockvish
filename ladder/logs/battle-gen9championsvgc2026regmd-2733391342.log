@@ -1,0 +1,292 @@
+|t:|1798042625
+|gametype|doubles
+|player|p1|Opponent|170|1656
+|player|p2|Stockvishy|266|1578
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798042633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Pikachu|Pikachu, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798042640
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Gengar|Sludge Bomb|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798042643
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Gengar|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|40/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Gengar|[spread] p2a,p2b
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Archaludon|36/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Gengar
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Archaludon|Snarl|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1b: Indeedee|1
+|-damage|p1a: Regidrago|76/100
+|-damage|p1b: Indeedee|17/100
+|-unboost|p1a: Regidrago|spa|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|-heal|p2b: Archaludon|48/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798042645
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798042647
+|switch|p1b: Pikachu|Pikachu, L50, M|100/100
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Archaludon|Snarl|p1b: Pikachu|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Pikachu|63/100
+|-unboost|p1b: Pikachu|spa|1
+|
+|-heal|p1b: Pikachu|69/100|[from] Grassy Terrain
+|-heal|p1a: Regidrago|82/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|60/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|72/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798042650
+|switch|p1a: Indeedee|Indeedee-F, L50, F|17/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Pikachu|Thunderbolt|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|163/207
+|move|p2a: Rillaboom|U-turn|p1b: Pikachu
+|-damage|p1b: Pikachu|5/100
+|
+|t:|1798042651
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202|[from] U-turn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Pikachu|atk|1
+|
+|-heal|p2b: Archaludon|84/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798042657
+|switch|p2a: Rillaboom|Rillaboom, L50, F|163/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Pikachu|Alluring Voice|p2b: Archaludon
+|-damage|p2b: Archaludon|50/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Indeedee|Psychic|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|24/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p1b: Pikachu|10/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|23/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|36/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|48/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|175/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798042661
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Pikachu|Thunderbolt|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|16/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot|p1b: Pikachu|[from] lockedmove
+|-ability|p1b: Pikachu|Lightning Rod|boost
+|-boost|p1b: Pikachu|spa|1
+|move|p2a: Rillaboom|U-turn|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|-heal|p1b: Pikachu|16/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|28/197|[from] Grassy Terrain
+|-heal|p1a: Indeedee|29/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|40/197|[from] item: Leftovers
+|-heal|p2a: Rillaboom|187/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798042665
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Pikachu|atk|1
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Pikachu|Alluring Voice|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p1b: Pikachu|21/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|52/197|[from] Grassy Terrain
+|-heal|p1a: Indeedee|36/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|64/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798042668
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Incineroar|Fake Out|p1b: Pikachu
+|-damage|p1b: Pikachu|0 fnt
+|faint|p1b: Pikachu
+|move|p2b: Archaludon|Snarl|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|45/100
+|-unboost|p1a: Basculegion|spa|1
+|
+|-heal|p1a: Basculegion|51/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|76/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|88/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798042677
+|switch|p1b: Regidrago|Regidrago, L50|82/100
+|turn|9
+|
+|t:|1798042683
+|switch|p2a: Rillaboom|Rillaboom, L50, F|187/207
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Regidrago|72/100|[from] item: Life Orb
+|move|p1a: Basculegion|Liquidation|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-heal|p1b: Regidrago|79/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|57/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/197|[from] Grassy Terrain
+|-heal|p2b: Archaludon|112/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798042683
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|10
+|
+|t:|1798042687
+|switch|p1a: Indeedee|Indeedee-F, L50, F|36/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Incineroar|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Psychic Terrain
+|move|p1b: Regidrago|Dragon Energy|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Incineroar|50/202
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1b: Regidrago|69/100|[from] item: Life Orb
+|
+|upkeep
+|turn|11
+|
+|t:|1798042693
+|switch|p1b: Basculegion|Basculegion, L50, M|57/100
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Incineroar|Protect||[still]
+|-fail|p2a: Incineroar
+|
+|upkeep
+|turn|12
+|
+|t:|1798042697
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798042701
+|switch|p1a: Regidrago|Regidrago, L50|69/100
+|move|p1b: Basculegion|Aqua Jet|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Psychic Terrain
+|move|p2a: Incineroar|Parting Shot|p1b: Basculegion
+|-unboost|p1b: Basculegion|atk|1
+|-unboost|p1b: Basculegion|spa|1
+|
+|upkeep
+|turn|14
+|
+|t:|1798042705
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|15
+|
+|t:|1798042709
+|move|p1b: Basculegion|Aqua Jet|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

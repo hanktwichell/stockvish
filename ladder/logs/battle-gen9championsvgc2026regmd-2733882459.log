@@ -1,0 +1,150 @@
+|t:|1798131633
+|gametype|doubles
+|player|p1|Opponent|1|1745
+|player|p2|Stockvishy|266|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798131642
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798131644
+|move|p1b: Sneasler|Rock Slide|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|116/154
+|-damage|p2b: Regidrago|215/275
+|move|p1a: Armarouge|Expanding Force|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|75/154
+|-damage|p2b: Regidrago|82/275
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Armarouge|58/100
+|-damage|p1b: Sneasler|70/100
+|-damage|p2b: Regidrago|55/275|[from] item: Life Orb
+|cant|p2a: Indeedee|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798131647
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|53/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2b: Incineroar
+|-immune|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798131649
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Weak Armor|Trace|[from] ability: Trace|[of] p1a: Armarouge
+|turn|3
+|
+|t:|1798131653
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Armarouge|Armor Cannon|p2a: Gardevoir
+|-crit|p2a: Gardevoir
+|-damage|p2a: Gardevoir|36/171
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|move|p2b: Incineroar|Throat Chop|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1798131653
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798131656
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Incineroar|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|50/100y
+|-damage|p2b: Incineroar|140/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798131657
+|switch|p2a: Regidrago|Regidrago, L50|55/275
+|turn|5
+|
+|t:|1798131659
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|41/100
+|-damage|p2b: Incineroar|100/172|[from] Recoil
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798131661
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|46/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|89/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|8/100
+|-status|p1b: Staraptor|brn
+|-damage|p2b: Incineroar|63/172|[from] Recoil
+|move|p1b: Staraptor|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|win|Opponent

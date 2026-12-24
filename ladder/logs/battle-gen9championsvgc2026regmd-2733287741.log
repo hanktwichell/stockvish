@@ -1,0 +1,157 @@
+|t:|1798024533
+|gametype|doubles
+|player|p1|Stockvishy|266|1775
+|player|p2|Opponent|1|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798024541
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|1
+|
+|t:|1798024549
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Annihilape|69/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|115/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|53/100
+|-heal|p1a: Annihilape|180/187|[from] drain|[of] p2a: Regidrago
+|move|p2b: Primarina|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2b: Primarina|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798024551
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1798024556
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Raichu|53/137
+|-damage|p1b: Arcanine|124/202
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|15/100
+|-status|p2a: Regidrago|par
+|move|p1b: Arcanine|Head Smash|p2b: Farigiraf|[miss]
+|-miss|p1b: Arcanine|p2b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798024559
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1b: Arcanine|Head Smash|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|26/137
+|-damage|p1b: Arcanine|96/202
+|
+|upkeep
+|turn|4
+|
+|t:|1798024564
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|41/100
+|-status|p2b: Farigiraf|par
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|66/100 par|[from] item: Sitrus Berry
+|move|p1b: Arcanine|Head Smash|p2a: Regidrago|[miss]
+|-miss|p1b: Arcanine|p2a: Regidrago
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Raichu|2/137
+|-damage|p1b: Arcanine|68/202
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|5
+|
+|t:|1798024567
+|switch|p2a: Primarina|Primarina, L50, M|90/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Farigiraf|Psyshock|p1b: Arcanine
+|-damage|p1b: Arcanine|1/202
+|move|p1b: Arcanine|Head Smash|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798024571
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1798024574
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Arcanine|Extreme Speed|p2b: Charizard
+|-damage|p2b: Charizard|69/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Charizard
+|-damage|p2b: Charizard|6/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Primarina|Hyper Voice|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Kingambit|136/207
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2a: Primarina|80/100|[from] item: Life Orb
+|move|p2b: Charizard|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798024577
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|2/137
+|turn|7
+|
+|t:|1798024580
+|move|p1a: Raichu|Fake Out|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Primarina|Hyper Voice|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Primarina|71/100|[from] item: Life Orb
+|
+|win|Opponent

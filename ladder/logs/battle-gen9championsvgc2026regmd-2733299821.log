@@ -1,0 +1,132 @@
+|t:|1798027196
+|gametype|doubles
+|player|p1|Opponent|2|1522
+|player|p2|Stockvishy|266|1698
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798027204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798027207
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Salamence
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798027208
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1798027211
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Annihilape|Rage Fist|p1b: Rillaboom
+|-damage|p1b: Rillaboom|53/100
+|move|p1a: Heatran|Heat Wave|p2b: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-crit|p2b: Annihilape
+|-damage|p2a: Salamence|125/172
+|-damage|p2b: Annihilape|69/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|115/187|[from] item: Sitrus Berry
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Annihilape|126/187|[from] Grassy Terrain
+|-heal|p1a: Heatran|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|59/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798027215
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|177/204
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Heatran
+|faint|p1a: Heatran
+|
+|-heal|p2a: Rillaboom|189/204|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|65/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798027219
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798027222
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|82/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|153/204
+|cant|p1a: Sneasler|flinch
+|move|p2b: Annihilape|Drain Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|165/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798027225
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

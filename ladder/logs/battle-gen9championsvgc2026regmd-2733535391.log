@@ -1,0 +1,131 @@
+|t:|1798063324
+|gametype|doubles
+|player|p1|Stockvishy|266|1624
+|player|p2|Opponent|266|1686
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798063333
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798063336
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Primarina|Hyper Voice|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|70/100
+|-damage|p2b: Gholdengo|55/100
+|
+|upkeep
+|
+|t:|1798063338
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|turn|2
+|
+|t:|1798063341
+|move|p2a: Whimsicott|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|135/187
+|move|p2b: Gholdengo|Shadow Ball|p1b: Primarina
+|-damage|p1b: Primarina|29/187
+|-unboost|p1b: Primarina|spd|1
+|move|p1a: Heatran|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Gholdengo
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p1b: Primarina|40/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798063342
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798063346
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Regidrago|Earth Power|p1b: Primarina
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798063347
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|turn|4
+|
+|t:|1798063350
+|move|p1a: Sneasler|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|74/100
+|move|p2a: Sneasler|Gunk Shot|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|64/157
+|cant|p2b: Regidrago|flinch
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798063353
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798063357
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sneasler
+|
+|win|Opponent

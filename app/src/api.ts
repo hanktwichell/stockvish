@@ -44,7 +44,7 @@ async function rustFor(body: any, formatId: string): Promise<RustReview | undefi
   return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
 }
 
-interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
+interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number; /** Nobody is waiting for it any more. */ cancelled?: boolean }
 const jobs = new Map<string, Job>();
 let queue: Promise<void> = Promise.resolve();
 let jobCounter = 0;
@@ -54,10 +54,12 @@ function startJob(kind: string, fn: (progress: (msg: string, frac: number) => vo
   jobs.set(job.id, job);
   // One job at a time: they all share the simulation workers.
   queue = queue.then(async () => {
+    if (job.cancelled) return;
     job.status = 'running';
     job.message = 'Starting…';
     try {
-      job.result = await fn((msg, frac) => { job.message = msg; job.progress = frac; });
+      job.result = await fn((msg, frac) => { if (job.cancelled) throw new Error('Cancelled'); job.message = msg; job.progress = frac; });
+      if (job.cancelled) return;
       job.status = 'done';
       job.progress = 1;
     } catch (e) {
@@ -171,6 +173,36 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/parse-team') {
         return send(200, await parseTeamFor(body.format, body.paste || ''));
   }
+  if (method === 'POST' && p === '/api/read-team') {
+    // A team from the text the page read off a picture of the game's team screen (web/team-image.js).
+    const { languageOf, readTeam } = await import('./data/team-image.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Team pictures come from Pokémon Champions. Choose one of its regulations at the top first.');
+    const script = String(body.script || 'eng');
+    if (body.names) return send(200, languageOf(script, (body.names as unknown[]).map(String)));
+    const r = readTeam(f, script, body.moves || [], body.stats);
+    return send(200, {
+      lang: r.lang, notes: r.notes, paste: exportTeam(r.mons.map(m => m.set)),
+      mons: r.mons.map(m => ({ species: m.set.species, unsure: m.unsure, exactPoints: m.exactPoints })),
+    });
+  }
+  if (method === 'POST' && p === '/api/watch') {
+    // A match on video: what the page read off a frame (web/battle-image.js), as the next board.
+    // `steps`: the match over again from some point on, with the viewer's corrections. `menu`: what those can be.
+    const { watch, watchAgain, watchMenu } = await import('./engine/watch.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Videos are read from Pokémon Champions battles. Choose one of its regulations at the top first.');
+    return send(200, body.steps ? watchAgain(f, body) : body.menu ? watchMenu(f, body) : watch(f, body));
+  }
+  if (method === 'POST' && p === '/api/grade') {
+    // Marks for plays, from the engine's ranking of the position: one that was made ('mine', its place there), or one
+    // seen in a video ('did', by the Pokémon).
+    const { gradePlay, markPlay, costOf, creditOf, RUST_LIMITS, TS_LIMITS } = await import('./engine/grades.ts');
+    const limits = body.engine === 'rust' ? RUST_LIMITS : TS_LIMITS, plays = body.plays;
+    if (body.did) return send(200, { mark: markPlay(plays, body.did, limits, !!body.opening) });
+    const mine = plays[body.mine], { cost, decided } = costOf(plays[0].score, mine.score), grade = gradePlay(plays, mine, limits, !!body.opening);
+    return send(200, { grade, cost, credit: creditOf(grade, decided, limits) });
+  }
   if (method === 'POST' && p === '/api/likely-sets') {
     // Closed team sheets: most likely sets for a list of species (with any revealed info).
         const f = await factoryFor(body.format);
@@ -192,11 +224,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/jobs/test-team') {
     // Test the user's own team against the metagame.
     const team: PokemonSet[] = body.team || [];
-    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog, body.against));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target, against: body.against }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
@@ -311,6 +343,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const job = jobs.get(m[1]);
     if (!job) return send(404, { error: 'No such job' });
     return send(200, job);
+  }
+  // Nobody is waiting for it any more: it doesn't start, or stops at its next step, and the next job gets the workers.
+  const c = /^\/api\/jobs\/([\w-]+)\/cancel$/.exec(p);
+  if (method === 'POST' && c) {
+    const job = jobs.get(c[1]);
+    // Only a move search can stop midway: the others report their progress from inside the workers' answers.
+    if (job && (job.status === 'queued' || (job.status === 'running' && job.kind === 'move'))) Object.assign(job, { cancelled: true, status: 'error', error: 'Cancelled' });
+    return send(200, { ok: !!job });
   }
   return send(404, { error: 'Not found' });
 }

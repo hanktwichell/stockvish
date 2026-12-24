@@ -1,0 +1,129 @@
+|t:|1798063725
+|gametype|doubles
+|player|p1|Opponent|170|1760
+|player|p2|StockvishTyranitar|170|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798063734
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798063741
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Armarouge|Expanding Force|p2a: Ninetales|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-immune|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798063744
+|move|p2a: Ninetales|Encore|p1a: Armarouge
+|-start|p1a: Armarouge|Encore
+|move|p1a: Armarouge|Expanding Force|p2b: Kingambit|[spread] p2a
+|-immune|p2b: Kingambit
+|-damage|p2a: Ninetales|45/150
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Kingambit|144/207
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|56/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798063745
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|3
+|
+|t:|1798063749
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p1b: Primarina|Hydro Cannon|p2a: Staraptor
+|-damage|p2a: Staraptor|48/189
+|-mustrecharge|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798063758
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1798063766
+|move|p2a: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|29/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|110/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|cant|p1b: Primarina|recharge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798063768
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798063772
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishTyranitar

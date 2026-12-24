@@ -1,0 +1,141 @@
+|t:|1798071770
+|gametype|doubles
+|player|p1|Opponent|1|1617
+|player|p2|Stockvishy|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798071778
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1798071780
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|move|p1b: Delphox|Heat Wave|p2b: Heatran|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-damage|p2a: Raichu|52/137
+|cant|p1a: Sneasler|flinch
+|move|p2b: Heatran|Heat Wave|p1b: Delphox|[spread] p1a,p1b
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Delphox|73/100
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798071781
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798071783
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Delphox|atk|1
+|move|p1b: Delphox|Heat Wave|p2a: Salamence|[spread] p2a
+|-immune|p2b: Heatran|[from] ability: Flash Fire
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|131/172
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|70/198
+|move|p2b: Heatran|Heat Wave|p1b: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Basculegion|67/100
+|-damage|p1b: Delphox|45/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798071785
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|move|p1b: Delphox|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|17/172
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1b: Delphox|[spread] p1a
+|-miss|p2b: Heatran|p1b: Delphox
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|upkeep
+|
+|t:|1798071785
+|switch|p1a: Basculegion|Basculegion, L50, M|67/100
+|turn|4
+|
+|t:|1798071787
+|move|p1a: Basculegion|Aqua Jet|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1b: Delphox|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|28/198
+|move|p2b: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Basculegion|32/100
+|-damage|p1b: Delphox|16/100
+|
+|upkeep
+|
+|t:|1798071789
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798071791
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Heatran|Heat Wave|p1b: Delphox
+|-activate|p1b: Delphox|move: Protect
+|
+|-heal|p2b: Heatran|40/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798071793
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Delphox
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|-damage|p2a: Rillaboom|198/207|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,263 @@
+|t:|1798138926
+|gametype|doubles
+|player|p1|Opponent|102|1779
+|player|p2|Stockvishy|266|1694
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798138935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798138937
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|98/182
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|46/100
+|-heal|p2b: Golisopod|154/182|[from] drain|[of] p1a: Kingambit
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798138940
+|move|p2a: Farigiraf|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798138942
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p2a: Farigiraf|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Golisopod|Leech Life|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|61/100
+|-heal|p2b: Golisopod|182/182|[from] drain|[of] p1a: Salamence
+|move|p1b: Sneasler|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|103/182
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798138944
+|switch|p1a: Kingambit|Kingambit, L50, M|46/100
+|move|p2b: Golisopod|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|29/100
+|move|p2a: Farigiraf|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|28/182
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798138946
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798138948
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|move|p1b: Sneasler|Dire Claw|p2a: Farigiraf
+|-damage|p2a: Farigiraf|121/224
+|-status|p2a: Farigiraf|psn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798138950
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|turn|7
+|
+|t:|1798138952
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Garchomp|Dragon Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798138955
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|43/155
+|move|p1b: Sneasler|Dire Claw|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Garchomp|Rock Slide|p1a: Kingambit|[spread] p1a
+|-miss|p2a: Garchomp|p1b: Sneasler
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|22/100
+|
+|upkeep
+|
+|t:|1798138955
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|28/182
+|turn|9
+|
+|t:|1798138957
+|switch|p1b: Salamence|Salamence, L50, M|61/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|upkeep
+|turn|10
+|
+|t:|1798138959
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Garchomp|Dragon Claw|p1b: Floette
+|-immune|p1b: Floette
+|
+|upkeep
+|turn|11
+|
+|t:|1798138962
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798138964
+|move|p1a: Sneasler|Dire Claw|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|144/185
+|-damage|p1a: Sneasler|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1b: Floette|Draining Kiss|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Garchomp|Rock Slide|p1b: Floette
+|-damage|p1b: Floette|76/100
+|
+|upkeep
+|
+|t:|1798138965
+|switch|p1a: Salamence|Salamence, L50, M|61/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|turn|13
+|
+|t:|1798138967
+|switch|p1b: Kingambit|Kingambit, L50, M|22/100
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|14
+|
+|t:|1798138970
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798138971
+|switch|p1b: Floette|Floette-Mega, L50, F|76/100
+|-ability|p1b: Floette|Fairy Aura
+|turn|15
+|
+|t:|1798138973
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|move|p1b: Floette|Dazzling Gleam|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798138976
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|move|p1b: Floette|Dazzling Gleam|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

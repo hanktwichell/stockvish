@@ -118,14 +118,15 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
     let base = if s(p, "baseSpecies").is_empty() { s(p, "species") } else { s(p, "baseSpecies") };
     let species = d.species_id(base).ok_or(format!("unknown species {base}"))?;
     let u = usage().get_or_base(base);
-    let item = match s(p, "item") {
+    // a guess at their set may name something this regulation doesn't have: the same as not knowing
+    let item = match Some(s(p, "item")).filter(|i| !theirs || i.is_empty() || *i == "?" || d.item_id(i).is_some()).unwrap_or("?") {
         "?" => u
             .and_then(|u| draw(&u.items, |i| d.item_id(i).is_some(), &mut r).and_then(|k| d.item_id(&u.items[k].0)))
             .unwrap_or(NO_ITEM),
         "" => NO_ITEM,
         i => d.item_id(i).ok_or(format!("unknown item {i}"))?,
     };
-    let ability = match s(p, "ability") {
+    let ability = match Some(s(p, "ability")).filter(|a| !theirs || d.ability_id(a).is_some()).unwrap_or("") {
         "" => u
             .and_then(|u| draw(&u.abilities, |a| d.ability_id(a).is_some(), &mut r).and_then(|k| d.ability_id(&u.abilities[k].0)))
             .or_else(|| d.sp(species).abilities.first().copied())
@@ -166,8 +167,11 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
         }
     }
     if nature == usize::MAX || !have_sp {
+        // a nature the sheet shows: stat points people give it with that nature, if the usage lists any
+        let fits = |x: &String| parse_spread(x).map_or(false, |(n, _)| d.nature_index(&n) == Some(nature));
+        let known = nature != usize::MAX && u.is_some_and(|u| u.spreads.iter().any(|x| fits(&x.0)));
         let spread = u
-            .and_then(|u| draw(&u.spreads, |x| parse_spread(x).is_some(), &mut r).map(|k| &u.spreads[k]))
+            .and_then(|u| draw(&u.spreads, |x| if known { fits(x) } else { parse_spread(x).is_some() }, &mut r).map(|k| &u.spreads[k]))
             .and_then(|(sp, _)| parse_spread(sp));
         match spread {
             Some((nat, ssp)) => {
@@ -586,7 +590,11 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let i = b.sides[si].active[slot];
                     i == NONE || b.sides[si].mons[i as usize].fainted
                 };
-                if wanted && bench > 0 {
+                // Revival Blessing: this "switch" picks one of our fainted Pokémon to come back, whoever is on the bench
+                if wanted && si == side && v.get("reviving").and_then(|x| x.get(slot)).and_then(|x| x.as_bool()).unwrap_or(false) {
+                    mask |= 1 << slot;
+                    b.sides[si].revival[slot] = true;
+                } else if wanted && bench > 0 {
                     mask |= 1 << slot;
                     bench -= 1;
                 }
@@ -610,4 +618,25 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
 pub fn team_choice_string(pos: &Position, picks: &[u8; 4]) -> String {
     let idx = &pos.source_index[pos.side];
     format!("team {}", picks.iter().map(|&i| (idx[i as usize] + 1).to_string()).collect::<String>())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An open sheet's nature comes with stat points people give it with that nature.
+    #[test]
+    fn a_shown_nature_brings_its_points() {
+        let d = dex();
+        let mut r = Xoshiro::new(1);
+        for nat in ["adamant", "jolly"] {
+            let p = serde_json::json!({"species": "sneasler", "baseSpecies": "Sneasler", "item": "?", "ability": "", "moves": [], "nature": nat});
+            for _ in 0..100 {
+                let set = build_set(&p, Some(&mut r), true).unwrap();
+                assert_eq!(d.nature_index(nat), Some(set.nature as usize));
+                let u = usage().get_or_base("Sneasler").unwrap();
+                assert!(u.spreads.iter().filter_map(|x| parse_spread(&x.0)).any(|(n, sp)| d.nature_index(&n) == Some(set.nature as usize) && sp == set.sp));
+            }
+        }
+    }
 }

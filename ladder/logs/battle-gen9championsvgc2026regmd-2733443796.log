@@ -1,0 +1,232 @@
+|t:|1798050090
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1682
+|player|p2|Opponent|169|1609
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798050109
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798050121
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|23/100
+|-damage|p1b: Staraptor|141/189|[from] Recoil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798050128
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|115/189
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798050134
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Sylveon|Hyper Beam|p1a: Kingambit
+|-damage|p1a: Kingambit|20/207
+|-mustrecharge|p2b: Sylveon
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|-heal|p1a: Kingambit|32/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798050138
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1798050144
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|88/189
+|cant|p1b: Staraptor|flinch
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-heal|p1a: Kingambit|44/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798050149
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|64/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Rillaboom|70/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798050150
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1798050155
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|5/100
+|-damage|p1b: Staraptor|44/189|[from] Recoil
+|move|p1a: Ceruledge|Bitter Blade|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|61/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|98/150|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798050158
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|23/100
+|turn|7
+|
+|t:|1798050162
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Gholdengo|Make It Rain|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Staraptor
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798050162
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|8
+|
+|t:|1798050167
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798050169
+|move|p1a: Ceruledge|Protect||[still]
+|-fail|p1a: Ceruledge
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|move|p2a: Gholdengo|Shadow Ball|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-crit|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|-damage|p2a: Gholdengo|81/100|[from] item: Life Orb
+|move|p1b: Glimmora|Sludge Bomb|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|turn|10
+|
+|t:|1798050172
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Glimmora|Earth Power|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798050174
+|move|p2a: Gholdengo|Make It Rain|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|71/100|[from] item: Life Orb
+|move|p1b: Glimmora|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|1/100
+|
+|upkeep
+|turn|12
+|
+|t:|1798050177
+|move|p2a: Gholdengo|Shadow Ball|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|win|Opponent

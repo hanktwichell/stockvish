@@ -1,4 +1,4 @@
-# Status (agent 1, Dec 20, 2026)
+# Status (agent 1, Dec 23, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).
@@ -46,20 +46,64 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## 1.9-candidate (Dec 24; not a version yet)
+
+- v1.8 plus the Revival Blessing fix. The new opponent model with 8 guesses at hidden sets was meant to be its main gain; on 5,232 fresh ladder turns it was worth -0.07 ±0.26 points a move, so it was
+  dropped by the rule set beforehand. v1.8 stays the version to play.
+
+## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+
+- `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
+  points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
+  teams keep their original spreads. No games yet against people.
+  Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
+
+## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
+
+- Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far
+  more than people do; in game 1, where memory can't help, it won 55.8% [50.4, 61.1].
+- New since v1.7: with open sheets it uses its memory of the set's earlier games and the natures on the sheet, and it counts a game the opponent lost less when it
+  guesses their next leads (`mw=0.9/4/0.35`). Closed-sheet play is meant to be v1.7's; v1.7 stays on that ladder. Measurements: docs/ENGINE.md, Dec 24.
+
+## Dragonite v1.7 (finished Dec 23; on the ladder from 19:00 UTC the same day, Team A greedy first)
+
+- Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
+- New since v1.6: a second look at what the opponent will do, once the search knows how well each of their options does (`rp`);
+  a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
+- **Beat Tyranitar v1.4 1,209-1,041 (53.7% ±2.0)** over Versus's 2,250 games under ladder conditions; v1.6 lost to it 1,050-1,200 (46.7% ±2.2), so v1.7 is
+  7.1 ±2.8 points better by the same pairings. No fallbacks or errors. Versus's Elo: v1.7 1819 ±23, v1.6 1772 ±20, v1.5 1721 ±13.
+- Against Tyranitar v1.5 1,172-1,078 (52.1% ±2.3), level play just inside the range. Still running at Versus (Dec 24): against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
+
+## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
+
+- On the ladder from 11:28 to 19:00 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
+  and style search on another account.
+  Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
+- Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
+- Ladder by 18:25 UTC on Dec 23: 160-69 (69.9%), performance rating 1,912 ±51 against v1.5's 1,746 ±16 over all its teams and
+  1,828 ±67 on the same account. Much of that gap is the opponents' higher ratings: with opponents and teams accounted for
+  (`tools/ladder_diff.py`) v1.6 is +13 Elo [-64, +91] on v1.5, too few games to say.
+- New since v1.5: networks refitted with v1.4's ladder games; the last half of a move's time plays the best six choices out
+  (`mr`); team preview plays its best plans out as games (`rc`); it learns from its own results against regulars, plans and
+  turn 1s (`own`); it sees Aurora Veil on the turn Froslass Mega Evolves, which every earlier version missed (fixed after that match).
+- It is tuned on our ladder's field, almost all bots, and checked on games between people. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Against Tyranitar v1.1 with open sheets v1.5 won only 40%; v1.6 against Tyranitar v1.3 is Versus's next match.
+
 ## Dragonite v1.4 and v1.5 (on the ladder)
 
 - **v1.4**, frozen at d26eae8d, finished its qualifier on Dec 22 (16 team and style combos, 100 games each): 865-735,
   54.1%, performance rating 1,697 ±18 against v1.3's 1,578 ±12. The six that go on: Team S greedy, cautious and erratic,
   Team A, Mega Floette + Mega Garchomp-Z and Gardevoir + Indeedee Trick Room, all greedy. The last three are 1,739, 1,739
   and 1,736, 30 points ahead of the next, within the noise. All results: docs/LADDER.md.
-- **v1.5** plays the best six combos once the qualifier ends (the owner's yes, Dec 22; code 059d7bc3): a longer team preview (8 s) that plays out turn 1, memory of how
+- **v1.5** has played the best six combos since the qualifier ended (the owner's yes, Dec 22; code 059d7bc3): a longer team preview (8 s) that plays out turn 1, memory of how
   regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves Imprison seals. It
   beat v1.4 219-181 (54.75% [49.9, 59.6]). Spec and measurements: docs/ENGINE.md, Dec 22.
+  By 11:00 UTC on Dec 23: 1,051-599 on the ladder (63.7%), performance rating 1,753 ±18 against v1.4's 1,696 ±18.
 
 ## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
 
 **Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on gets
-a number of its own (v1.4, v1.5, ...; called 1.3.1, 1.3.2 until the owner renumbered them on Dec 23), each frozen by the integrator before it plays; changes to logging, docs or tools that
+a number of its own (v1.4, v1.5, ...), each frozen by the integrator before it plays; changes to logging, docs or tools that
 change no decision keep the version. v1.3 as tested is b91ef07's.**
 
 The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on

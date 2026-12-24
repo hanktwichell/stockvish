@@ -1,0 +1,181 @@
+|t:|1798034318
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1849
+|player|p2|Opponent|265|1706
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Absol, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798034326
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Absol|Absol, L50, M|100/100
+|-ability|p2b: Absol|Pressure
+|turn|1
+|
+|t:|1798034334
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Absol|Absol-Mega-Z, L50, M
+|-mega|p2b: Absol|Absol|Absolite Z
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Absol|Shadow Claw|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|move|p2a: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|turn|2
+|
+|t:|1798034337
+|move|p2b: Absol|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Sneasler|Dire Claw|p2b: Absol
+|-resisted|p2b: Absol|1
+|-damage|p2b: Absol|38/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Sneasler|Rock Slide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|102/155
+|
+|upkeep
+|
+|t:|1798034339
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|3
+|
+|t:|1798034342
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Absol|Shadow Claw|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|159/207
+|move|p2a: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|136/224
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798034345
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|move|p2b: Absol|Protect|p2b: Absol
+|-singleturn|p2b: Absol|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Absol
+|-activate|p2b: Absol|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|70/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798034350
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Kingambit|171/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|150/224|[from] Grassy Terrain
+|-heal|p2a: Floette|76/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798034354
+|switch|p2b: Absol|Absol-Mega-Z, L50, M|38/100
+|turn|6
+|
+|t:|1798034358
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1b: Kingambit|183/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|164/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798034361
+|switch|p2a: Absol|Absol-Mega-Z, L50, M|38/100
+|turn|7
+|
+|t:|1798034365
+|move|p2a: Absol|Protect|p2a: Absol
+|-singleturn|p2a: Absol|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1b: Kingambit|195/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|178/224|[from] Grassy Terrain
+|-heal|p2a: Absol|44/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798034368
+|move|p1b: Kingambit|Sucker Punch|p2a: Absol
+|-damage|p2a: Absol|0 fnt
+|faint|p2a: Absol
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|192/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798034368
+|switch|p1b: Sneasler|Sneasler, L50, F|102/155
+|turn|9
+|
+|t:|1798034370
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvish Bot

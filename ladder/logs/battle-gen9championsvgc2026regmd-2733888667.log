@@ -1,0 +1,167 @@
+|t:|1798132601
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1831
+|player|p2|Opponent|169|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798132609
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|1
+|
+|t:|1798132612
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|178/200
+|move|p2b: Salamence|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Ninetales|82/152
+|-damage|p1b: Milotic|123/200
+|move|p1a: Ninetales|Blizzard|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|2
+|-damage|p2a: Sneasler|48/100
+|-damage|p2b: Salamence|0 fnt
+|-status|p2a: Sneasler|frz
+|faint|p2b: Salamence
+|cant|p1b: Milotic|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|135/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132613
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798132615
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|cant|p2a: Sneasler|frz
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|69/200
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|81/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798132617
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|cant|p2a: Sneasler|frz
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|93/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132618
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798132620
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|105/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798132622
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|103/189
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p1b: Milotic|117/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798132625
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|27/100 slp
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|52/100 slp|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|56/189|[from] Recoil
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|17/100 slp
+|-unboost|p2b: Basculegion|accuracy|1
+|
+|-heal|p1b: Milotic|129/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798132627
+|switch|p1a: Ceruledge|Ceruledge, L50, M|182/182
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishTyranitar

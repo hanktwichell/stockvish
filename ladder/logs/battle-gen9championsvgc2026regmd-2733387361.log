@@ -1,0 +1,115 @@
+|t:|1798042060
+|gametype|doubles
+|player|p1|Opponent|170|1745
+|player|p2|Stockvish Bot|266|1914
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798042069
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pikachu|Pikachu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798042077
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Pikachu|Thunderbolt|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] 
+|-activate|p2a: Dragonite|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798042083
+|move|p2b: Sneasler|Rock Slide|p1a: Pikachu|[spread] p1a,p1b
+|-damage|p1a: Pikachu|1/100
+|-damage|p1b: Regidrago|70/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Pikachu|Thunderbolt|p2b: Sneasler
+|-damage|p2b: Sneasler|31/155
+|move|p2a: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798042105
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p1b: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|turn|3
+|
+|t:|1798042129
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Sneasler|Dire Claw|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2b: Sneasler|16/155|[from] item: Life Orb
+|move|p1a: Pikachu|Thunderbolt|p2a: Dragonite
+|-damage|p2a: Dragonite|129/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|
+|t:|1798042132
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1798042137
+|move|p2b: Sneasler|Close Combat|p1a: Pikachu
+|-damage|p1a: Pikachu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Pikachu
+|-damage|p2b: Sneasler|1/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|45/100
+|move|p1b: Indeedee|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|71/168
+|
+|upkeep
+|turn|5
+|
+|t:|1798042139
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Indeedee|Helping Hand|p1: Pikachu|[notarget]
+|-fail|p1b: Indeedee
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|faint|p2b: Sneasler
+|
+|win|Stockvish Bot

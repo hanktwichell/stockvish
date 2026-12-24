@@ -1,0 +1,194 @@
+|t:|1798086655
+|gametype|doubles
+|player|p1|Stockvishy|266|1431
+|player|p2|Opponent|1|1438
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798086663
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798086665
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|122/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Gholdengo|Trick|p2a: Rillaboom
+|-activate|p1b: Gholdengo|move: Trick|[of] p2a: Rillaboom
+|-item|p2a: Rillaboom|Choice Specs|[from] move: Trick
+|-item|p1b: Gholdengo|Assault Vest|[from] move: Trick
+|move|p2a: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|133/183
+|-damage|p2a: Rillaboom|91/100|[from] Recoil
+|
+|-heal|p1b: Gholdengo|144/183|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798086668
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|move|p2b: Sneasler|Dire Claw|p1a: Excadrill
+|-immune|p1a: Excadrill
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|41/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|98/183
+|-damage|p2a: Rillaboom|33/100|[from] Recoil
+|
+|-heal|p1b: Gholdengo|109/183|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|39/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798086671
+|move|p2b: Sneasler|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/187
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Excadrill|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|14/100
+|move|p1b: Gholdengo|Power Gem|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|120/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086671
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798086674
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sneasler|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Excadrill
+|move|p2a: Garchomp|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|32/183
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Garchomp|45/100
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Gholdengo|43/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086676
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|turn|5
+|
+|t:|1798086679
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Garchomp|[spread] p2b
+|-activate|p2a: Garchomp|move: Protect
+|-damage|p2b: Farigiraf|74/100
+|-unboost|p1b: Gholdengo|spa|2
+|move|p1a: Rillaboom|Wood Hammer|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|22/183
+|
+|-heal|p1b: Gholdengo|33/183|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|80/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798086681
+|move|p2a: Garchomp|Dragon Pulse|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|81/207
+|move|p1b: Gholdengo|Make It Rain|p2a: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Garchomp|26/100
+|-damage|p2b: Farigiraf|64/100
+|-unboost|p1b: Gholdengo|spa|2
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|9/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|34/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|43/207|[from] Recoil
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1798086681
+|switch|p1a: Salamence|Salamence, L50, F|122/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|7
+|
+|t:|1798086684
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Garchomp|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Gholdengo|Shadow Ball|p2a: Garchomp
+|-damage|p2a: Garchomp|13/100
+|-unboost|p2a: Garchomp|spd|1
+|move|p2b: Farigiraf|Psychic|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|12/183
+|
+|upkeep
+|turn|8
+|
+|t:|1798086686
+|move|p2a: Garchomp|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

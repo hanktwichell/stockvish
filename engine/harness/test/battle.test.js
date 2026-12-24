@@ -47,3 +47,12 @@ test('every enumerated joint choice is accepted by Showdown', async () => {
     }
   }
 });
+
+test('Revival Blessing: the slot picks a fainted Pokémon to come back', () => {
+  const p = (condition, more = {}) => ({condition, ...more});
+  const req = (pokemon, forceSwitch = [true, false]) => ({forceSwitch, side: {pokemon}});
+  const user = p('90/150', {reviving: true});
+  assert.deepStrictEqual(jointChoices(req([user, p('0 fnt'), p('100/100'), p('0 fnt')])), ['switch 2, pass', 'switch 4, pass']);
+  assert.deepStrictEqual(jointChoices(req([user, p('80/80'), p('0 fnt')])), ['switch 3, pass']); // nobody left to switch in
+  assert.deepStrictEqual(jointChoices(req([p('90/150'), p('0 fnt'), p('100/100'), p('0 fnt')])), ['switch 3, pass']); // a U-turn
+});

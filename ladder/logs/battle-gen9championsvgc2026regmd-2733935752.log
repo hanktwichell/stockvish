@@ -1,0 +1,140 @@
+|t:|1798140097
+|gametype|doubles
+|player|p1|Opponent|1|1755
+|player|p2|Stockvishy|266|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798140105
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798140107
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Sneasler|Poison Jab|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|96/155
+|move|p2b: Indeedee|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798140109
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Sneasler
+|move|p2b: Indeedee|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798140111
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1798140114
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1a: Torkoal|Protect|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Delphox|Nasty Plot|p1b: Delphox
+|-boost|p1b: Delphox|spa|2
+|move|p2a: Regidrago|Dragon Energy|p1a: Torkoal|[spread] p1b
+|-activate|p1a: Torkoal|move: Protect
+|-damage|p1b: Delphox|10/100
+|-damage|p2a: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798140116
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Delphox|Heat Wave|p2b: Indeedee|[spread] p2a
+|-miss|p1b: Delphox|p2b: Indeedee
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|76/277
+|move|p2a: Regidrago|Dragon Energy|p1a: Torkoal|[spread] p1a,p1b
+|-crit|p1b: Delphox
+|-damage|p1a: Torkoal|64/100
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|-damage|p2a: Regidrago|49/277|[from] item: Life Orb
+|move|p1a: Torkoal|Weather Ball|p2b: Indeedee
+|-damage|p2b: Indeedee|41/177
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798140118
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Torkoal|Protect|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Protect
+|move|p2a: Regidrago|Earth Power|p1a: Torkoal
+|-activate|p1a: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798140120
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|move|p2a: Regidrago|Earth Power|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|-damage|p2a: Regidrago|22/277|[from] item: Life Orb
+|
+|win|Stockvishy

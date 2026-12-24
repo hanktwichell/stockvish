@@ -1,0 +1,74 @@
+|t:|1798040044
+|gametype|doubles
+|player|p1|Opponent|102|1192
+|player|p2|StockvishTyranitar|170|1046
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F, shiny|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Garchomp, L50, F, shiny|
+|poke|p1|Indeedee-F, L50, F, shiny|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798040052
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-block|p1b: Whimsicott|ability: Flower Veil|[of] p1a: Floette
+|turn|1
+|
+|t:|1798040067
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Whimsicott|Sunny Day|p1b: Whimsicott
+|-weather|SunnyDay
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Floette|75/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798040083
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishTyranitar

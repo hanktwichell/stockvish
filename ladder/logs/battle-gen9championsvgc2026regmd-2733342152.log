@@ -1,0 +1,185 @@
+|t:|1798035163
+|gametype|doubles
+|player|p1|Stockvishy|266|1759
+|player|p2|Opponent|101|1783
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Altaria, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798035191
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Altaria|Altaria, L50, F|100/100
+|switch|p2b: Gengar|Gengar, L50, M|100/100
+|-ability|p2a: Altaria|Cloud Nine
+|turn|1
+|
+|t:|1798035204
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Dire Claw|p2a: Altaria
+|-damage|p2a: Altaria|17/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Gengar|Sludge Bomb|p1a: Dragonite
+|-damage|p1a: Dragonite|130/168
+|move|p1a: Dragonite|Dragon Pulse|p2b: Gengar
+|-damage|p2b: Gengar|55/100
+|move|p2a: Altaria|Hyper Voice|p1a: Dragonite|[spread] p1a,p1b
+|-damage|p1a: Dragonite|103/168
+|-damage|p1b: Sneasler|104/155
+|
+|upkeep
+|turn|2
+|
+|t:|1798035217
+|move|p1b: Sneasler|Rock Slide|p2b: Gengar|[spread] p2a,p2b
+|-supereffective|p2a: Altaria|1
+|-damage|p2a: Altaria|0 fnt
+|-damage|p2b: Gengar|17/100
+|faint|p2a: Altaria
+|-damage|p1b: Sneasler|89/155|[from] item: Life Orb
+|move|p2b: Gengar|Sludge Bomb|p1a: Dragonite
+|-damage|p1a: Dragonite|31/168
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1798035230
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798035242
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|49/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2a: Rillaboom|[spread] 
+|-activate|p2b: Gengar|move: Protect
+|-miss|p1a: Dragonite|p2a: Rillaboom
+|
+|-heal|p1b: Sneasler|58/155|[from] Grassy Terrain
+|-heal|p2b: Gengar|23/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798035254
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|4/155
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|27/100
+|-status|p2a: Rillaboom|psn
+|-damage|p1b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|upkeep
+|
+|t:|1798035256
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Gengar|Gengar-Mega, L50, M|23/100
+|turn|5
+|
+|t:|1798035267
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-heal|p2a: Gengar|29/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798035276
+|move|p2a: Gengar|Shadow Ball|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Rillaboom|Wood Hammer|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|-damage|p1b: Rillaboom|190/207|[from] Recoil
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|2/207
+|-damage|p2b: Incineroar|69/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|14/207|[from] Grassy Terrain
+|-heal|p2b: Incineroar|75/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|81/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798035276
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798035281
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|
+|-heal|p1b: Rillaboom|26/207|[from] Grassy Terrain
+|-heal|p2b: Incineroar|87/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|93/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798035286
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|
+|-heal|p2b: Incineroar|99/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798035292
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Stockvishy

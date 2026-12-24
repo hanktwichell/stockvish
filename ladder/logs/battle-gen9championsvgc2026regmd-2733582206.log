@@ -1,0 +1,159 @@
+|t:|1798070955
+|gametype|doubles
+|player|p1|Opponent|170|1558
+|player|p2|Stockvishy|266|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798070964
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798070977
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Indeedee|Psyshock|p2b: Raichu
+|-damage|p2b: Raichu|62/137
+|
+|-heal|p2b: Raichu|70/137|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798070979
+|move|p2a: Rillaboom|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|86/100
+|move|p2b: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|28/100
+|-status|p1a: Regidrago|par
+|move|p1b: Indeedee|Psyshock|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|cant|p1a: Regidrago|flinch
+|
+|-heal|p1a: Regidrago|34/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798070982
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|turn|3
+|
+|t:|1798070984
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Indeedee
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Rillaboom|112/204|[from] Recoil
+|move|p1a: Regidrago|Draco Meteor|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Regidrago|40/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798070986
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Salamence|atk|1
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|4
+|
+|t:|1798070990
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Annihilape|Rage Fist|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-heal|p1a: Regidrago|46/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798070992
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Regidrago
+|move|p2b: Annihilape|Rage Fist|p1b: Primarina
+|-damage|p1b: Primarina|48/100
+|move|p1b: Primarina|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p1b: Primarina|54/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798070994
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|6
+|
+|t:|1798070997
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Annihilape|Rage Fist|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Salamence|Double-Edge|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1a: Salamence|63/100|[from] Recoil
+|
+|win|Opponent

@@ -1,0 +1,214 @@
+|t:|1798099690
+|gametype|doubles
+|player|p1|Stockvishy|266|1599
+|player|p2|Opponent|265|1630
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798099701
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|switch|p1b: Charizard|Charizard, L50, F|155/155
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798099714
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Tyranitar|Rock Slide|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-supereffective|p1b: Golisopod|1
+|-damage|p1a: Archaludon|173/197
+|-damage|p1b: Golisopod|102/182
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p1a: Archaludon|flinch
+|move|p2b: Milotic|Ice Beam|p1a: Archaludon
+|-damage|p1a: Archaludon|133/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|-damage|p1b: Golisopod|91/182|[from] Sandstorm
+|-heal|p1a: Archaludon|145/197|[from] item: Leftovers
+|upkeep
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798099716
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|turn|2
+|
+|t:|1798099730
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|move|p2b: Milotic|Ice Beam|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|88/100|[from] Sandstorm
+|-heal|p1a: Archaludon|157/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798099746
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|47/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Archaludon|146/197
+|-damage|p1b: Garchomp|155/185
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p1a: Archaludon|flinch
+|move|p2b: Milotic|Ice Beam|p1b: Garchomp
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|82/100|[from] Sandstorm
+|-heal|p1a: Archaludon|158/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798099749
+|switch|p1b: Golisopod|Golisopod, L50, M|91/182
+|turn|4
+|
+|t:|1798099765
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|move|p2b: Milotic|Ice Beam|p1a: Archaludon
+|-damage|p1a: Archaludon|115/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2b: Milotic
+|-damage|p2b: Milotic|22/100
+|-heal|p1b: Golisopod|151/182|[from] drain|[of] p2b: Milotic
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|47/100|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|41/100|[from] Sandstorm
+|-heal|p1a: Archaludon|127/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798099779
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|4/100
+|move|p1a: Archaludon|Electro Shot|p2a: Gholdengo|[from] lockedmove
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|none
+|-heal|p1a: Archaludon|139/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798099780
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|47/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|6
+|
+|t:|1798099795
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|51/100
+|move|p1b: Golisopod|Leech Life|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|1/100
+|-heal|p1b: Golisopod|182/182|[from] drain|[of] p2b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1a: Archaludon|151/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798099808
+|switch|p2a: Milotic|Milotic, L50, M|41/100
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Archaludon|Snarl|p2a: Milotic|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-damage|p2a: Milotic|26/100
+|-unboost|p2a: Milotic|spa|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|move|p1b: Golisopod|Leech Life|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1a: Archaludon|163/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798099808
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|47/100
+|turn|8
+|
+|t:|1798099819
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1a: Archaludon|175/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798099825
+|move|p2a: Tyranitar|Knock Off|p1b: Golisopod
+|-damage|p1b: Golisopod|139/182
+|move|p1a: Archaludon|Electro Shot|p2a: Tyranitar|[from] lockedmove
+|-damage|p2a: Tyranitar|1/100
+|move|p1b: Golisopod|Iron Head|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|win|Stockvishy

@@ -1,0 +1,157 @@
+|t:|1798079381
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1691
+|player|p2|Stockvish Bot|266|1943
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Annihilape, L50, M, shiny|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798079417
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M, shiny|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798079426
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Sneasler|Rock Slide|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Primarina|76/100
+|faint|p1a: Charizard
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1b: Primarina
+|-immune|p1b: Primarina
+|move|p1b: Primarina|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|163/168
+|-damage|p2b: Sneasler|110/155
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|82/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798079442
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798079448
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798079450
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798079471
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|51/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|-damage|p2b: Sneasler|25/155
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regidrago
+|-damage|p2b: Sneasler|10/155|[from] item: Life Orb
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|26/207
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|94/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798079485
+|switch|p1a: 绝对核心|Incineroar, L50, M, shiny|100/100
+|-ability|p1a: 绝对核心|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798079494
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: 绝对核心|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|66/100
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|72/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798079494
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798079509
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Close Combat|p1a: 绝对核心
+|-supereffective|p1a: 绝对核心|1
+|-damage|p1a: 绝对核心|14/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1a: 绝对核心
+|-resisted|p1a: 绝对核心|1
+|-damage|p1a: 绝对核心|0 fnt
+|faint|p1a: 绝对核心
+|
+|-weather|none
+|-heal|p1b: Primarina|78/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798079521
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvish Bot

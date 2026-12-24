@@ -1,0 +1,298 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733355039-s87m5hbq8e83eqp1hpv5d5yf5vxjpiepw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T14:46:43.000Z",
+ "version": "1.5",
+ "arm": "aggressive",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1800,
+  "ratingAfter": 1770,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Glimmora",
+   "Ceruledge"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1636,
+  "preview": [
+   "Basculegion",
+   "Charizard",
+   "Incineroar",
+   "Regidrago",
+   "Sneasler",
+   "Whimsicott"
+  ],
+  "brought": [
+   "Charizard",
+   "Sneasler",
+   "Regidrago"
+  ],
+  "leads": [
+   "Charizard",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Charizard",
+    "moves": [],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Gunk Shot",
+     "Rock Tomb"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=aggressive:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1325",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.657",
+    "oppbring {\"mons\":[{\"name\":\"Basculegion\",\"lead\":0.165,\"bring\":0.597},{\"name\":\"Charizard\",\"lead\":0.436,\"bring\":0.861},{\"name\":\"Incineroar\",\"lead\":0.202,\"bring\":0.444},{\"name\":\"Regidrago\",\"lead\":0.289,\"bring\":0.639},{\"name\":\"Sneasler\",\"lead\":0.350,\"bring\":0.665},{\"name\":\"Whimsicott\",\"lead\":0.558,\"bring\":0.794}],\"leads\":[{\"lead\":[\"Charizard\",\"Whimsicott\"],\"p\":0.197},{\"lead\":[\"Sneasler\",\"Whimsicott\"],\"p\":0.125},{\"lead\":[\"Regidrago\",\"Whimsicott\"],\"p\":0.115},{\"lead\":[\"Charizard\",\"Sneasler\"],\"p\":0.100},{\"lead\":[\"Charizard\",\"Regidrago\"],\"p\":0.065}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1546",
+     "p": 0.624
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.263
+    },
+    {
+     "choice": "team 1325",
+     "p": 0.112
+    }
+   ],
+   "memory": 70
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 78314 rows 61 cols 70 dets 4 value 0.503 time 2050 human 0.283"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4 mega",
+     "p": 0.262
+    },
+    {
+     "choice": "switch 4, move 4 mega",
+     "p": 0.244
+    },
+    {
+     "choice": "switch 4, move 1 2 mega",
+     "p": 0.186
+    },
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.103
+    },
+    {
+     "choice": "move 4, move 1 1 mega",
+     "p": 0.103
+    },
+    {
+     "choice": "move 4, switch 4",
+     "p": 0.059
+    },
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.044
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 173633 rows 2 cols 2 dets 4 value 0.426 time 2004 human 0.283"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.314",
+    "sims 123644 rows 55 cols 47 dets 4 value 0.314 time 2006 human 0.283"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4",
+     "p": 0.585
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.414
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.756",
+    "sims 135769 rows 55 cols 47 dets 4 value 0.329 time 2007 human 0.680"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.73
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.27
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, pass",
+   "engine": true,
+   "info": [
+    "belief 0.756",
+    "sims 106638 rows 6 cols 19 dets 4 value 0.004 time 2002 human 0.680"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 0.634
+    },
+    {
+     "choice": "move 2 1",
+     "p": 0.366
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

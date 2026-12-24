@@ -1,0 +1,196 @@
+|t:|1798042571
+|gametype|doubles
+|player|p1|Stockvishy|266|1596
+|player|p2|Opponent|265|1489
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798042584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798042601
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|94/202
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|144/202|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|31/100
+|move|p2a: Excadrill|High Horsepower|p1a: Milotic
+|-damage|p1a: Milotic|48/202
+|
+|upkeep
+|turn|2
+|
+|t:|1798042615
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Excadrill|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|14/100
+|move|p1a: Milotic|Ice Beam|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Excadrill|Rock Slide|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Milotic|8/202
+|-damage|p1b: Dragonite|133/168
+|
+|upkeep
+|turn|3
+|
+|t:|1798042629
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Milotic|Scald|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|77/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798042642
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Milotic|Scald|p2a: Gholdengo
+|-damage|p2a: Gholdengo|36/100
+|move|p2b: Milotic|Icy Wind|p1a: Milotic|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|1/202
+|-unboost|p1a: Milotic|spe|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798042658
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Milotic|Scald|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Milotic|Icy Wind|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Dragonite|73/168
+|-unboost|p1b: Dragonite|spe|1
+|faint|p1a: Milotic
+|
+|upkeep
+|
+|t:|1798042660
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798042678
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Basculegion|Liquidation|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Milotic|Icy Wind|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Basculegion|199/210
+|-damage|p1b: Rillaboom|163/207
+|-unboost|p1a: Basculegion|spe|1
+|-unboost|p1b: Rillaboom|spe|1
+|
+|-heal|p1a: Basculegion|210/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|175/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798042678
+|switch|p2a: Excadrill|Excadrill, L50, F|14/100
+|turn|7
+|
+|t:|1798042691
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1b: Rillaboom|119/207|[from] Recoil
+|
+|-heal|p1b: Rillaboom|131/207|[from] Grassy Terrain
+|-heal|p2a: Excadrill|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798042692
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|31/100
+|turn|8
+|
+|t:|1798042704
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Basculegion|Liquidation|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1b: Rillaboom|143/207|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798042713
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Basculegion|Liquidation|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

@@ -129,6 +129,8 @@ function applyBoard(battle: PSBattle, board: ConcreteBoard) {
 function applyMon(battle: PSBattle, p: PSPokemon, m: ConcreteMon) {
   const b = m.board;
   const side = p.side;
+  // Before the fainted check: a revived Pawmot doesn't get the move back.
+  if (b.revivalUsed) for (const x of [...p.moveSlots, ...p.baseMoveSlots]) if (x.id === 'revivalblessing') x.pp = 0;
   if (b.fainted || b.hp <= 0) {
     if (!p.fainted) {
       p.hp = 0;

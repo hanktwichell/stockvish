@@ -1,0 +1,133 @@
+|t:|1798103350
+|gametype|doubles
+|player|p1|Opponent|102|1657
+|player|p2|Stockvishy|266|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798103359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798103393
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|72/100
+|move|p1a: Basculegion|Wave Crash|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Basculegion|70/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|64/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|66/100|[from] Sandstorm
+|-heal|p1a: Basculegion|70/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|72/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103396
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|2
+|
+|t:|1798103428
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|175/207
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Excadrill|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Rillaboom|66/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|163/207|[from] Sandstorm
+|-heal|p2a: Rillaboom|175/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|72/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103430
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1798103459
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Rillaboom|Grassy Glide|p2b: Excadrill
+|-damage|p2b: Excadrill|72/187
+|move|p1a: Froslass|Blizzard|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|61/207
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|31/100
+|-damage|p2a: Rillaboom|34/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|37/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|46/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103459
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|4
+|
+|t:|1798103480
+|move|p1a: Froslass|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Gholdengo|150/183
+|faint|p2a: Rillaboom
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Gholdengo|161/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103482
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798103486
+|move|p1a: Froslass|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|15/183
+|move|p1b: Heatran|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|Opponent

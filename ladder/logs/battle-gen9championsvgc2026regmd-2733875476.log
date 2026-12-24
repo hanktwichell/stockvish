@@ -1,0 +1,183 @@
+|t:|1798130537
+|gametype|doubles
+|player|p1|Opponent|102|1702
+|player|p2|Stockvishy|266|1784
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798130546
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798130549
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|28/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Garchomp|Earth Power|p1a: Farigiraf
+|-damage|p1a: Farigiraf|75/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798130551
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798130553
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Farigiraf|Psyshock|p2a: Floette
+|-damage|p2a: Floette|103/173
+|move|p1b: Primarina|Moonblast|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798130556
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|move|p1a: Farigiraf|Psyshock|p2a: Floette
+|-damage|p2a: Floette|30/173
+|move|p1b: Primarina|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|41/187
+|-damage|p1b: Primarina|90/100|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|20/100y
+|
+|upkeep
+|turn|4
+|
+|t:|1798130558
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Farigiraf|Psyshock|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Sneasler|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798130560
+|move|p1a: Farigiraf|Psyshock|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Primarina|Moonblast|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Primarina|11/100|[from] item: Life Orb
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798130563
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, F|183/183
+|turn|6
+|
+|t:|1798130565
+|move|p2a: Garchomp|Power Gem|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798130566
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|turn|7
+|
+|t:|1798130569
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1a: Farigiraf|Psyshock|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798130571
+|move|p1a: Farigiraf|Psyshock|p2a: Garchomp
+|-damage|p2a: Garchomp|117/183
+|move|p1b: Incineroar|Darkest Lariat|p2a: Garchomp
+|-damage|p2a: Garchomp|24/183
+|move|p2a: Garchomp|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|39/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798130573
+|move|p1a: Farigiraf|Helping Hand|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798130575
+|move|p1a: Farigiraf|Helping Hand|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Incineroar|Flare Blitz|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1b: Incineroar|35/100|[from] Recoil
+|
+|win|Opponent

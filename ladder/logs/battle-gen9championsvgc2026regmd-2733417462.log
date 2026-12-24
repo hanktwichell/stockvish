@@ -1,0 +1,168 @@
+|t:|1798046322
+|gametype|doubles
+|player|p1|Opponent|101|1646
+|player|p2|Stockvishy|266|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798046350
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798046365
+|move|p1a: Sneasler|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|195/207
+|cant|p2a: Kingambit|flinch
+|move|p1b: Basculegion|Flip Turn|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|7/155
+|
+|t:|1798046379
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|-damage|p2b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798046392
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798046405
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|95/207
+|-damage|p1a: Basculegion|83/100|[from] Recoil
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798046417
+|move|p2a: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Dragonite|Heat Wave|p1b: Floette
+|-damage|p1b: Floette|74/100
+|move|p1b: Floette|Draining Kiss|p2a: Kingambit
+|-damage|p2a: Kingambit|16/207
+|-heal|p1b: Floette|100/100|[from] drain|[of] p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798046418
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798046428
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Floette|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Floette|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798046439
+|move|p1a: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|23/100
+|-damage|p1b: Floette|79/100
+|-status|p1b: Floette|brn
+|move|p1b: Floette|Dazzling Gleam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|71/168
+|
+|-damage|p1b: Floette|72/100 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798046439
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798046447
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1a: Kingambit|14/100|[from] item: Life Orb
+|
+|-damage|p1b: Floette|66/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798046451
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|4/100|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Floette|Dazzling Gleam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|win|Opponent

@@ -1,0 +1,162 @@
+|t:|1798026499
+|gametype|doubles
+|player|p1|Opponent|1|1674
+|player|p2|Stockvishy|266|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798026507
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798026509
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Armarouge|Expanding Force|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|163/226
+|move|p2a: Farigiraf|Thunderbolt|p1b: Indeedee
+|-damage|p1b: Indeedee|79/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798026512
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Armarouge|move: Protect
+|-damage|p1b: Indeedee|53/100
+|move|p1b: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|141/168
+|move|p2a: Farigiraf|Thunderbolt|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798026514
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Armarouge|Expanding Force|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|102/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|158/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Thunderbolt|p1b: Indeedee
+|-damage|p1b: Indeedee|31/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798026518
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Armarouge|Expanding Force|p2b: Kingambit|[spread] p2a
+|-immune|p2b: Kingambit
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|86/226
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|5
+|
+|t:|1798026520
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2a: Farigiraf|Psychic|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|69/100
+|move|p1a: Armarouge|Armor Cannon|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Kingambit
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798026522
+|switch|p2b: Dragonite|Dragonite-Mega, L50, F|141/168
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798026524
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|48/168
+|move|p1a: Armarouge|Expanding Force|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798026525
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798026527
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|32/100
+|move|p1a: Armarouge|Expanding Force|p2b: Basculegion
+|-damage|p2b: Basculegion|119/210
+|
+|upkeep
+|turn|8
+|
+|t:|1798026529
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

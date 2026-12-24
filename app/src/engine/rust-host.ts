@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { priorFromPolicy, type EnginePosition } from './position-log.ts';
 import type { RustEngine } from './rust-search.ts';
 
-/** The ops a built worker answers besides its review (read from its source: `op === 'best'`, ...). */
+/** The ops a built worker answers besides its review (read from its source: `op === 'best'`, ...), and `plays` if `best` can be asked about given plays. */
 export function workerOps(workerSource: string): string[] {
-  return [...new Set([...workerSource.matchAll(/op\s*===\s*['"](\w+)['"]/g)].map(m => m[1]))].sort();
+  return [...new Set([...workerSource.matchAll(/op\s*===\s*['"](\w+)['"]/g)].map(m => m[1]).concat(/\bd\.plays\b/.test(workerSource) ? 'plays' : []))].sort();
 }
 
 export interface RustBest { choice?: string; values?: [string, number][]; value?: number; p1_win?: number; sims?: number; error?: string }

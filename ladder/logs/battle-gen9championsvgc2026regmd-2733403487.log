@@ -1,0 +1,179 @@
+|t:|1798044364
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1709
+|player|p2|Opponent|1|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798044372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798044375
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|-status|p2a: Sneasler|par
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Golisopod|84/100
+|faint|p2a: Sneasler
+|move|p2b: Golisopod|Leech Life|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1b: Raichu
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798044377
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798044379
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Regidrago|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|70/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|107/150|[from] item: Sitrus Berry
+|move|p1b: Ninetales|Blizzard|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Regidrago|15/100
+|-damage|p2b: Primarina|83/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798044381
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Earth Power|p1b: Ninetales
+|-damage|p1b: Ninetales|96/150
+|-unboost|p1b: Ninetales|spd|1
+|move|p1b: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|31/100
+|move|p2b: Primarina|Hyper Voice|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|37/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798044382
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798044384
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Ceruledge|Bitter Blade|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|6/100
+|-heal|p1a: Ceruledge|136/150|[from] drain|[of] p2b: Primarina
+|move|p2b: Primarina|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|14/150
+|-damage|p1b: Kingambit|137/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|12/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798044385
+|switch|p2a: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798044387
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Golisopod|Leech Life|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|none
+|-heal|p2b: Primarina|18/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798044389
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Golisopod|Leech Life|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-heal|p2b: Primarina|24/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798044391
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|-heal|p1a: Ceruledge|89/150|[from] drain|[of] p2a: Golisopod
+|faint|p2a: Golisopod
+|
+|-heal|p2b: Primarina|30/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798044393
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1a: Ceruledge|Bitter Blade|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|-heal|p1a: Ceruledge|118/150|[from] drain|[of] p2b: Primarina
+|faint|p2b: Primarina
+|
+|win|StockvishTyranitar

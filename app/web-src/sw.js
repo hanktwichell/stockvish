@@ -1,6 +1,6 @@
 /*
  * Static web build only: lets the installed app work offline. Same-origin files are served from
- * the network when it answers and from the cache when it doesn't, except content-hashed chunks and
+ * the network when it answers and from the cache when it doesn't, except content-hashed chunks, the picture reader and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
 const CACHE = 'stockvish-__BUILD_ID__';
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  const immutable = /\/chunks\/|\/img\//.test(url.pathname);
+  const immutable = /\/chunks\/|\/img\/|\/ocr\//.test(url.pathname);
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (immutable) {

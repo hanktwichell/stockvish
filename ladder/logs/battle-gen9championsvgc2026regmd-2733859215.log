@@ -1,0 +1,163 @@
+|t:|1798127923
+|gametype|doubles
+|player|p1|Stockvishy|266|1705
+|player|p2|Opponent|169|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798127952
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798127964
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|187/204
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Garchomp|Power Gem|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|37/100
+|move|p2b: Ninetales|Aurora Veil|p2b: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|43/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|199/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798127979
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Garchomp|Power Gem|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|148/204
+|-status|p1a: Rillaboom|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|50/100y|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|160/204 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798127996
+|move|p1a: Rillaboom|Grassy Glide|p2b: Ninetales
+|-damage|p2b: Ninetales|28/100
+|move|p1b: Garchomp|Power Gem|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Raichu|Focus Blast|p1b: Garchomp
+|-damage|p1b: Garchomp|103/183
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|172/204 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128013
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798128027
+|move|p1b: Garchomp|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|61/100
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|127/204 par
+|move|p2b: Heatran|Heat Wave|p1b: Garchomp|[spread] p1b
+|-miss|p2b: Heatran|p1a: Rillaboom
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|60/183
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|139/204 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128028
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798128040
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Garchomp|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798128042
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Basculegion|atk|1
+|turn|6
+|
+|t:|1798128048
+|move|p1b: Garchomp|Power Gem|p2b: Basculegion
+|-damage|p2b: Basculegion|75/100
+|move|p2b: Basculegion|Last Respects|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|85/172
+|move|p1a: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|5/100
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|
+|upkeep
+|turn|7
+|
+|t:|1798128050
+|switch|p1a: Rillaboom|Rillaboom, L50, F|139/204 par
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Garchomp|Power Gem|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

@@ -4,7 +4,7 @@
 //!
 //! Each decision is made for several guesses at once (`dets N`, else $TYR_WORLDS, else 8): one mix of ours for all, their best
 //! answer in each. `ad` in the harness's spec sends `oppdid`, which the trust in the predictions needs.
-//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=LADDER/DRAGONITE/CAP: the chances that
+//! $VGC_PICK=max plays the likeliest action instead of drawing one. $TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP: the chances that
 //! the opponent plays like either, before it has moved, and how far to count on a prediction at most; 0/0/0 for none.
 #[allow(dead_code)]
 mod convert;
@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
 use tyranitar::battle as tb;
+use tyranitar::memory::Memory;
 use tyranitar::pilot::{Chart, Joint};
 use tyranitar::player::{Mind, Player};
 use tyranitar::rng::Rng;
@@ -24,16 +25,19 @@ use vgc::state::RequestKind;
 struct Game { p: Player<'static>, last: Vec<tb::Battle> }
 struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize }
 
+/// Makes an item or ability in the state one to be guessed
+fn reopen(v: &mut Value, key: &str, open: &str, x: &str) { match v { Value::Object(o) => for (k, y) in o.iter_mut() { if k == key && y.as_str() == Some(x) { *y = open.into(); } else { reopen(y, key, open, x); } }, Value::Array(l) => l.iter_mut().for_each(|y| reopen(y, key, open, x)), _ => {} } }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 impl Table {
-    /// Positions with their hidden sets filled in: the likeliest first
-    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let v = determinizations(&self.state, n, self.r.next())?; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
+    /// Positions with their hidden sets filled in: the likeliest first. An item or ability the engine doesn't know (the harness's guesses come from
+    /// lists that hold a few) is left open instead of failing the decision
+    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let mut tries = 0; let v = loop { match determinizations(&self.state, n, self.r.next()) { Ok(v) => break v, Err(e) => { let odd = [("item", "?"), ("ability", "")].into_iter().find_map(|(k, open)| Some((k, open, e.split_once(&format!("unknown {k} "))?.1.trim().to_string()))); match odd { Some((k, open, x)) if tries < 8 => { tries += 1; reopen(&mut self.state, k, open, &x); } _ => return Err(e) } } } }; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
     fn take<T: Copy>(&mut self, mix: &[(T, f32)]) -> T { if self.max { return mix.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0; } let mut x = self.r.f() as f32; for (a, w) in mix { x -= w; if x < 0.0 { return *a; } } mix.last().unwrap().0 }
     fn preview(&mut self, ms: u64, dets: usize) -> Result<String, String> {
         let v = self.guesses(dets)?; let me = v[0].side; let team = |p: &Position, s: usize| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>();
-        let mut l = LIMITS; l.time = Duration::from_millis(ms); let (mix, value) = search::preview(&self.mind.judge, &team(&v[0], me), &v.iter().map(|p| team(p, 1 - me)).collect::<Vec<_>>(), me, &self.mind.lean(), l, self.r.next());
+        let mut l = LIMITS; l.time = Duration::from_millis(ms); let past = tyranitar::picks::Past::read(&self.state); let (mix, value) = search::preview_known(&self.mind.judge, &team(&v[0], me), &v.iter().map(|p| team(p, 1 - me)).collect::<Vec<_>>(), me, &self.mind.lean(), &past, l, self.r.next());
         let c = self.take(&mix[me]); let pol: Vec<String> = mix[me].iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0], c))).collect();
-        Ok(format!("info playouts {} value {:.3}\nbestmove {}\npolicy [{}]", v.len(), if me == 0 { value } else { 1.0 - value }, team_choice_string(&v[0], &c), pol.join(",")))
+        Ok(format!("info playouts {} value {:.3} met {:.0} results {}\nbestmove {}\npolicy [{}]", v.len(), if me == 0 { value } else { 1.0 - value }, past.n, past.ours.len(), team_choice_string(&v[0], &c), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
@@ -45,7 +49,7 @@ impl Table {
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
         let mut worlds: Vec<(tb::Battle, Chart)> = vec![]; let mut from: Vec<&Position> = vec![]; for p in &v { let w = convert::read(p, self.r.next()); worlds.push(w); from.push(p); }
         let seed = self.r.next(); let mind = self.mind;
-        let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms);
+        let g = self.games.entry(game.to_string()).or_insert_with(|| Game { p: Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed), last: vec![] }); g.p.time = left(ms); g.p.memory = Memory::read(&self.state);
         if b.request != RequestKind::Move {
             let l: Vec<_> = worlds.iter().zip(&from).map(|((x, c), p)| (*x, *c, [0, 1, 2, 3].map(|q: usize| p.battle.switch_mask[q >> 1] >> (q & 1) & 1 == 1))).collect(); let mut lim = LIMITS; lim.time = left(ms / 4);
             let q = search::replace_worlds(&mind.judge, &l, me, lim, seed); let mut c = Choice::PASS; for k in 0..2 { if b.switch_mask[me] >> k & 1 == 1 && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
@@ -67,7 +71,7 @@ impl Table {
     }
 }
 fn main() {
-    let mut mind = Mind::standard(); if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/CAP")).collect(); mind.start = [v[0], v[1], (1.0 - v[0] - v[1]).max(0.0)]; mind.cap = v[2]; if mind.cap == 0.0 { mind.readers.clear(); } }
+    let mut mind = Mind::standard(); if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP"); mind.start = [v[0], v[1], v[2], (1.0 - v[0] - v[1] - v[2]).max(0.0)]; mind.cap = v[3]; if mind.cap == 0.0 { mind.readers.clear(); } }
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8) };
     let mut out = std::io::stdout();

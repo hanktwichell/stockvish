@@ -5,7 +5,7 @@ use tyranitar::{battle::*, bring::*, pilot::*, foresee::{expect, Reader, Watch},
 #[derive(Clone)] enum P { W(Width), S(Limits, Option<std::sync::Arc<Box<dyn Judge + Send + Sync>>>, Option<(std::sync::Arc<Reader>, f32, f32)>) }
 fn player(s: &str) -> P {
     match s { "wide" => P::W(WIDE), "full" => P::W(FULL), "best" => P::W(Width { one: 12, joint: 200, deep: false, rounds: 0 }),
-        _ => { let mut l = LIMITS; let mut net = None; let (mut reader, mut start, mut cap) = (None, 0.8, 0.95); for kv in s.split(',') { let (k, v) = kv.split_once('=').unwrap(); if k == "net" { net = Some(std::sync::Arc::new(tyranitar::value::judge(v))); continue; } if k == "foresee" { reader = Some(std::sync::Arc::new(Reader::load(&std::fs::read(v).unwrap()))); continue; } let f: f32 = v.parse().unwrap(); match k { "ms" => l.time = std::time::Duration::from_micros((f * 1000.0) as u64), "nodes" => { l.nodes = f as usize; l.time = std::time::Duration::from_secs(1000) } "root" => l.root = f as usize, "one" => l.one = f as usize, "joint" => l.joint = f as usize, "trust" => l.trust = f, "widen" => l.widen = f, "explore" => l.explore = f, "start" => start = f, "cap" => cap = f, _ => panic!("{k}?") } } P::S(l, net, reader.map(|r| (r, start, cap))) } }
+        _ => { let mut l = LIMITS; let mut net = None; let (mut reader, mut start, mut cap) = (None, 0.8, 0.95); for kv in s.split(',') { let (k, v) = kv.split_once('=').unwrap(); if k == "net" { net = Some(std::sync::Arc::new(tyranitar::value::judge(v))); continue; } if k == "foresee" { reader = Some(std::sync::Arc::new(Reader::load(&std::fs::read(v).unwrap()))); continue; } let f: f32 = v.parse().unwrap(); match k { "ms" => l.time = std::time::Duration::from_micros((f * 1000.0) as u64), "nodes" => { l.nodes = f as usize; l.time = std::time::Duration::from_secs(1000) } "root" => l.root = f as usize, "one" => l.one = f as usize, "joint" => l.joint = f as usize, "trust" => l.trust = f, "widen" => l.widen = f, "explore" => l.explore = f, "hold" => l.hold = f as usize, "start" => start = f, "cap" => cap = f, _ => panic!("{k}?") } } P::S(l, net, reader.map(|r| (r, start, cap))) } }
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let (teams, _) = parse_teams(&std::fs::read_to_string(&a[1]).unwrap(), "t"); let n: usize = a[2].parse().unwrap(); let ps = [player(&a[3]), player(&a[4])];
@@ -16,7 +16,7 @@ fn main() {
         let t = [0, 1].map(|_| teams[r.below(teams.len())].sets.iter().map(Mon::new).collect::<Vec<_>>()); let mu = scout(&t[0], &t[1], 300, r.next()); let f = [pick(&t[0], &mu.draw(0, &mut r)), pick(&t[1], &mu.draw(1, &mut r))];
         let mut two = 0.0; let mut st = [0.0f64; 5];
         for sw in 0..2 {     // the first player has side `sw`
-            let c = chart(&f[0], &f[1]); let mut b = Battle::new(&f[0], &f[1], Dice::Keyed(r.next())); b.start(&mut Bench(&c)); let mut watch = [0, 1].map(|k| if let P::S(_, _, Some((_, s, cap))) = &ps[k] { Watch::new([*s, 0.0, 1.0 - *s], *cap) } else { Watch::new([0.0, 0.0, 1.0], 0.0) });
+            let c = chart(&f[0], &f[1]); let mut b = Battle::new(&f[0], &f[1], Dice::Keyed(r.next())); b.start(&mut Bench(&c)); let mut watch = [0, 1].map(|k| if let P::S(_, _, Some((_, s, cap))) = &ps[k] { Watch::one(*s, *cap) } else { Watch::one(0.0, 0.0) });
             while !b.over() && b.turn < MAX_TURNS {
                 let mut acts = [Act::Pass; 4];
                 for k in 0..2 { let side = k ^ sw; let j: Joint = match &ps[k] { P::W(w) => { let x = choose(&b, &c, [&WEIGHTS; 2], [*w; 2]); [x[side * 2], x[side * 2 + 1]] }

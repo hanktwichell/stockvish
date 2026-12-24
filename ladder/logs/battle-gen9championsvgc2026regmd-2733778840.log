@@ -1,0 +1,165 @@
+|t:|1798112987
+|gametype|doubles
+|player|p1|Opponent|170|1657
+|player|p2|StockvishTyranitar|170|1840
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798113003
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798113028
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|77/182
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|122/182 par|[from] item: Sitrus Berry
+|
+|-heal|p2b: Ceruledge|133/182 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798113056
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Basculegion|Wave Crash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1a: Basculegion|77/100|[from] Recoil
+|move|p1b: Raichu|Zap Cannon|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|8/200
+|-status|p2b: Milotic|par
+|move|p2b: Milotic|Hypnosis|p1b: Raichu
+|-status|p1b: Raichu|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Basculegion|83/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|20/200 par|[from] Grassy Terrain
+|-heal|p2b: Milotic|32/200 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798113057
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|turn|3
+|
+|t:|1798113078
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|cant|p1b: Raichu|slp
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|16/100 slp
+|cant|p2b: Milotic|par
+|
+|-heal|p1b: Raichu|22/100 slp|[from] Grassy Terrain
+|-heal|p2b: Milotic|44/200 par|[from] Grassy Terrain
+|-heal|p2b: Milotic|56/200 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798113080
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Raichu|atk|1
+|cant|p1b: Raichu|slp
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|124/189
+|-damage|p1a: Rillaboom|89/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-heal|p1a: Rillaboom|95/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798113081
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798113083
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|70/100
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|139/203
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|151/203|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798113084
+|switch|p1b: Basculegion|Basculegion, L50, M|83/100
+|turn|6
+|
+|t:|1798113086
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|26/100
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|35/203
+|-damage|p1b: Basculegion|64/100|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|upkeep
+|turn|7
+|
+|t:|1798113088
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishTyranitar

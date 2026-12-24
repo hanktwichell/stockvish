@@ -1,0 +1,181 @@
+|t:|1798138264
+|gametype|doubles
+|player|p1|Stockvishy|266|1727
+|player|p2|Opponent|169|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798138273
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798138276
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Metagross|Steel Roller|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-fieldend|move: Psychic Terrain
+|faint|p1a: Farigiraf
+|move|p1b: Indeedee|Psychic|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|upkeep
+|
+|t:|1798138278
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798138281
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p2a: Arcanine|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|140/210
+|move|p1a: Basculegion|Last Respects|p2b: Indeedee
+|-immune|p2b: Indeedee
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|3
+|
+|t:|1798138284
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Indeedee|Psychic|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Basculegion|Liquidation|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798138285
+|switch|p2b: Metagross|Metagross-Mega, L50|100/100
+|turn|4
+|
+|t:|1798138287
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|move|p1b: Indeedee|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|52/100
+|move|p1a: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798138287
+|switch|p2a: Metagross|Metagross-Mega, L50|100/100
+|turn|5
+|
+|t:|1798138289
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Milotic|Scald|p1b: Indeedee
+|-damage|p1b: Indeedee|126/177
+|move|p1a: Basculegion|Last Respects|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798138292
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Milotic|Scald|p1b: Indeedee
+|-damage|p1b: Indeedee|80/177
+|move|p1a: Basculegion|Last Respects|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798138294
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Basculegion|Last Respects|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p2b: Milotic|Icy Wind|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|130/210
+|-damage|p1b: Indeedee|62/177
+|-unboost|p1a: Basculegion|spe|1
+|-unboost|p1b: Indeedee|spe|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798138297
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Metagross|Psychic Fangs|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|8/177
+|-damage|p2a: Metagross|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2b: Milotic|Scald|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Basculegion|Last Respects|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1798138297
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|9
+|
+|t:|1798138299
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798138301
+|move|p2b: Milotic|Scald|p1b: Kingambit
+|-damage|p1b: Kingambit|150/207
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Stockvishy

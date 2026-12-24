@@ -1,0 +1,207 @@
+|t:|1798128544
+|gametype|doubles
+|player|p1|Opponent|169|1735
+|player|p2|Stockvishy|266|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798128553
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Swampert|atk|1
+|-unboost|p2b: Politoed|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1798128555
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Milotic|Scald|p2b: Politoed
+|-resisted|p2b: Politoed|1
+|-damage|p2b: Politoed|159/197
+|move|p2b: Politoed|Weather Ball|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|86/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Milotic|92/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798128558
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Milotic|Scald|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|161/197
+|-status|p2a: Archaludon|brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Politoed|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|173/197 brn|[from] item: Leftovers
+|-heal|p1b: Milotic|98/100|[from] item: Leftovers
+|-damage|p2a: Archaludon|161/197 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798128561
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|35/100
+|move|p1b: Milotic|Ice Beam|p2a: Archaludon
+|-damage|p2a: Archaludon|123/197 brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Politoed|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|51/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|135/197 brn|[from] item: Leftovers
+|-heal|p1b: Milotic|41/100|[from] item: Leftovers
+|-damage|p2a: Archaludon|123/197 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798128563
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Milotic|Ice Beam|p2a: Archaludon
+|-damage|p2a: Archaludon|88/197 brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|100/197 brn|[from] item: Leftovers
+|-heal|p1b: Milotic|47/100|[from] item: Leftovers
+|-damage|p2a: Archaludon|88/197 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798128566
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|4/197 brn
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Politoed|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|none
+|-heal|p2a: Archaludon|16/197 brn|[from] item: Leftovers
+|-damage|p2a: Archaludon|4/197 brn|[from] brn
+|upkeep
+|
+|t:|1798128567
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100 slp
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|6
+|
+|t:|1798128569
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|cant|p1b: Indeedee|slp
+|move|p1a: Salamence|Hyper Voice|p2a: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-damage|p2b: Politoed|95/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|144/197|[from] item: Sitrus Berry
+|faint|p2a: Archaludon
+|move|p2b: Politoed|Hypnosis|p1a: Salamence|[miss]
+|-miss|p2b: Politoed|p1a: Salamence
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798128572
+|switch|p2a: Swampert|Swampert-Mega, L50, M|177/177
+|turn|7
+|
+|t:|1798128574
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-curestatus|p1b: Indeedee|slp|[msg]
+|move|p1b: Indeedee|Expanding Force|p2a: Swampert
+|-damage|p2a: Swampert|113/177
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Swampert|52/177
+|-damage|p2b: Rillaboom|19/207
+|move|p2a: Swampert|Ice Punch|p1a: Salamence
+|-supereffective|p1a: Salamence|2
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p2a: Swampert|63/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|31/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798128576
+|move|p2b: Rillaboom|Fake Out|p1b: Indeedee
+|-damage|p1b: Indeedee|74/100
+|cant|p1b: Indeedee|flinch
+|move|p2a: Swampert|Wave Crash|p1b: Indeedee
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2a: Swampert|29/177|[from] Recoil
+|
+|win|Stockvishy

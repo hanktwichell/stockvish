@@ -1,0 +1,180 @@
+|t:|1798095682
+|gametype|doubles
+|player|p1|Opponent|169|1703
+|player|p2|Stockvishy|266|1603
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798095718
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798095736
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Regidrago|Dragon Energy|p2b: Archaludon|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Archaludon|40/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Archaludon|Snarl|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|78/100
+|-damage|p1b: Regidrago|76/100
+|-unboost|p1a: Indeedee|spa|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|-heal|p2b: Archaludon|52/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798095755
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Swampert|Ice Punch|p1a: Indeedee
+|-damage|p1a: Indeedee|49/100
+|-damage|p2a: Swampert|148/177|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Swampert|66/177
+|-damage|p2b: Politoed|114/197
+|-damage|p1b: Regidrago|66/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798095772
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Swampert|Ice Punch|p1a: Indeedee
+|-damage|p1a: Indeedee|20/100y
+|-damage|p2a: Swampert|37/177|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Regidrago|Draco Meteor|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Politoed
+|-damage|p1b: Regidrago|56/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798095774
+|switch|p2b: Archaludon|Archaludon, L50, M|52/197
+|turn|4
+|
+|t:|1798095790
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Swampert|Ice Punch|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|9/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Indeedee|Psyshock|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|64/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798095802
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|5
+|
+|t:|1798095815
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Incineroar|Fake Out|p1b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Charizard|87/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Charizard|flinch
+|move|p2b: Archaludon|Draco Meteor|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|76/197|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798095816
+|switch|p1a: Regidrago|Regidrago, L50|56/100
+|turn|6
+|
+|t:|1798095826
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Archaludon|[spread] 
+|-activate|p2a: Incineroar|move: Protect
+|-activate|p2b: Archaludon|move: Protect
+|move|p1b: Charizard|Weather Ball|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|88/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798095832
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|107/202
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1a: Regidrago|46/100|[from] item: Life Orb
+|move|p1b: Charizard|Weather Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|13/202
+|move|p2a: Incineroar|Flare Blitz|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|50/100g
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|
+|win|Opponent

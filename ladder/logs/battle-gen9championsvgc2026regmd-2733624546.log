@@ -1,0 +1,99 @@
+|t:|1798078443
+|gametype|doubles
+|player|p1|Stockvishy|266|1743
+|player|p2|Opponent|1|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798078451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Primarina|Primarina, L50, M|187/187
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798078453
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Raichu|Zap Cannon|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798078453
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1798078455
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Raichu|Zap Cannon|p2a: Golisopod
+|-supereffective|p2a: Golisopod|1
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p1b: Primarina|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|32/100
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|57/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798078455
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|
+|t:|1798078457
+|move|p2a: Pelipper|Hurricane|p1b: Primarina
+|-damage|p1b: Primarina|136/187
+|move|p2b: Archaludon|Electro Shot|p1b: Primarina|[from] lockedmove
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|58/187
+|move|p1a: Raichu|Zap Cannon|p2a: Pelipper
+|-supereffective|p2a: Pelipper|2
+|-crit|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1b: Primarina|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

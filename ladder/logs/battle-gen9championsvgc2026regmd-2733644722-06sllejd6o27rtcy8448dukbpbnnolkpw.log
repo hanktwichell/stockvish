@@ -1,0 +1,217 @@
+|t:|1798082056
+|gametype|doubles
+|player|p1|Opponent|lyra|1541
+|player|p2|Stockvishy|266|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798082071
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798082077
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Incineroar|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Incineroar|perish3|[silent]
+|-start|p2a: Ninetales|perish3|[silent]
+|-start|p2b: Glimmora|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2a: Ninetales|perish3
+|-start|p1a: Gengar|perish3
+|-start|p2b: Glimmora|perish3
+|-start|p1b: Incineroar|perish3
+|upkeep
+|turn|2
+|
+|t:|1798082079
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|move|p2a: Ninetales|Encore|p1b: Incineroar
+|-activate|p1b: Incineroar|move: Protect
+|move|p2b: Glimmora|Earth Power|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2a: Ninetales|perish2
+|-start|p1a: Gengar|perish2
+|-start|p2b: Glimmora|perish2
+|-start|p1b: Incineroar|perish2
+|upkeep
+|turn|3
+|
+|t:|1798082084
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1b: Incineroar|Parting Shot|p1a: Primarina
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1a: Primarina|spa|1
+|
+|t:|1798082087
+|switch|p1b: Gengar|Gengar-Mega, L50, M|100/100|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2a: Ninetales|perish1
+|-start|p2b: Glimmora|perish1
+|upkeep
+|turn|4
+|
+|t:|1798082089
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Ninetales|Encore|p2b: Glimmora
+|-start|p2b: Glimmora|Encore
+|move|p2b: Glimmora|Spiky Shield||[still]
+|-fail|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-start|p2a: Ninetales|perish0
+|-start|p2b: Glimmora|perish0
+|faint|p2a: Ninetales
+|faint|p2b: Glimmora
+|upkeep
+|
+|t:|1798082091
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Gengar|atk|1
+|turn|5
+|
+|t:|1798082104
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Staraptor|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|72/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Primarina|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Ceruledge|perish3|[silent]
+|-start|p2b: Staraptor|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p1a: Primarina|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|82/150
+|-damage|p2b: Staraptor|161/189
+|
+|-weather|none
+|-start|p2b: Staraptor|perish3
+|-start|p1b: Gengar|perish3
+|-start|p2a: Ceruledge|perish3
+|-start|p1a: Primarina|perish3
+|upkeep
+|turn|6
+|
+|t:|1798082107
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-start|p2b: Staraptor|perish2
+|-start|p1b: Gengar|perish2
+|-start|p2a: Ceruledge|perish2
+|-start|p1a: Primarina|perish2
+|upkeep
+|turn|7
+|
+|t:|1798082112
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|41/100
+|move|p2b: Staraptor|Brave Bird|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|-damage|p2b: Staraptor|138/189|[from] Recoil
+|move|p1a: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|20/150
+|-damage|p2b: Staraptor|110/189
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|57/150|[from] item: Sitrus Berry
+|
+|-start|p2b: Staraptor|perish1
+|-start|p2a: Ceruledge|perish1
+|-start|p1a: Primarina|perish1
+|upkeep
+|
+|t:|1798082115
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|8
+|
+|t:|1798082118
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Rillaboom|Protect||[still]
+|-fail|p1b: Rillaboom
+|
+|-heal|p2a: Ceruledge|66/150|[from] Grassy Terrain
+|-heal|p1a: Primarina|78/100|[from] Grassy Terrain
+|-start|p2b: Staraptor|perish0
+|-start|p2a: Ceruledge|perish0
+|-start|p1a: Primarina|perish0
+|faint|p2b: Staraptor
+|faint|p2a: Ceruledge
+|faint|p1a: Primarina
+|
+|win|Opponent

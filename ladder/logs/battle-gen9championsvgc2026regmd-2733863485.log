@@ -1,0 +1,196 @@
+|t:|1798128633
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1680
+|player|p2|Opponent|265|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798128674
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798128691
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|89/100
+|cant|p2b: Excadrill|flinch
+|move|p1a: Raichu|Zap Cannon|p2a: Tyranitar
+|-damage|p2a: Tyranitar|56/100
+|-status|p2a: Tyranitar|par
+|move|p2a: Tyranitar|Rock Slide|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|61/137
+|-damage|p1b: Rillaboom|150/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|53/137|[from] Sandstorm
+|-damage|p1b: Rillaboom|138/207|[from] Sandstorm
+|-heal|p2b: Excadrill|95/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|61/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|150/207|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|62/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798128707
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Rillaboom|138/207|[from] Sandstorm
+|-heal|p2b: Excadrill|100/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|150/207|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|68/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798128723
+|move|p2b: Excadrill|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|60/207
+|move|p1a: Arcanine|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Tyranitar|Rock Slide|p1a: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|40/172
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p2b: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|50/172|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|75/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128724
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|61/137
+|turn|4
+|
+|t:|1798128741
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Tyranitar|100/100 par|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p1a: Arcanine|Extreme Speed|p2b: Sinistcha
+|-immune|p2b: Sinistcha
+|move|p1b: Raichu|Focus Blast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|53/137|[from] Sandstorm
+|-damage|p2b: Sinistcha|94/100|[from] Sandstorm
+|-heal|p1b: Raichu|61/137|[from] Grassy Terrain
+|-heal|p1a: Arcanine|60/172|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128742
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798128758
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|60/100
+|-status|p2b: Sinistcha|par
+|move|p1a: Arcanine|Flare Blitz|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1a: Arcanine|32/172|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|
+|-weather|none
+|-heal|p1b: Raichu|69/137|[from] Grassy Terrain
+|-heal|p1a: Arcanine|42/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798128759
+|switch|p2b: Excadrill|Excadrill, L50, F|6/100
+|turn|6
+|
+|t:|1798128771
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798128784
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1a: Arcanine|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798128790
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798128796
+|move|p1b: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|36/100
+|-status|p2a: Gholdengo|par
+|move|p1a: Arcanine|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|StockvishSalamence

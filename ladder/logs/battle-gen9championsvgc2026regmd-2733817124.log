@@ -1,0 +1,294 @@
+|t:|1798120915
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1243
+|player|p2|Opponent|170|1128
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|teampreview|4
+|
+|t:|1798120923
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798120933
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Rillaboom|Fake Out|p2a: Charizard
+|-damage|p2a: Charizard|80/100
+|move|p2b: Grimmsnarl|Reflect|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Sneasler|Dire Claw|p2b: Grimmsnarl
+|-supereffective|p2b: Grimmsnarl|1
+|-damage|p2b: Grimmsnarl|32/100
+|cant|p2a: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Grimmsnarl|38/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798120939
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Grimmsnarl|Light Screen|p2b: Grimmsnarl
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2a: Charizard|Heat Wave|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|152/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2a: Charizard|74/100|[from] Sandstorm
+|-damage|p2b: Grimmsnarl|32/100|[from] Sandstorm
+|-heal|p1a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|163/177|[from] Grassy Terrain
+|-heal|p2b: Grimmsnarl|38/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798120950
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Grimmsnarl|Parting Shot|p1a: Sneasler
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1a: Sneasler|spa|1
+|
+|t:|1798120960
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100|[from] Parting Shot
+|move|p1a: Sneasler|Rock Slide|p2a: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Charizard|20/100y
+|-damage|p2b: Archaludon|96/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Charizard|Heat Wave|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1b: Tyranitar|1
+|-crit|p1b: Tyranitar
+|-damage|p1a: Sneasler|96/187
+|-damage|p1b: Tyranitar|133/177
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|85/187|[from] Sandstorm
+|-damage|p2a: Charizard|14/100|[from] Sandstorm
+|-heal|p1a: Sneasler|96/187|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|144/177|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798120971
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|27/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|16/187|[from] Sandstorm
+|-damage|p2a: Charizard|9/100|[from] Sandstorm
+|-heal|p1a: Sneasler|27/187|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|155/177|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798120981
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Pelipper
+|-damage|p2a: Pelipper|82/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Tyranitar|166/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798120982
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|6
+|
+|t:|1798120993
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Excadrill|Iron Head|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|71/100
+|move|p2b: Archaludon|Flash Cannon|p1b: Rillaboom
+|-damage|p1b: Rillaboom|131/207
+|move|p2a: Pelipper|Weather Ball|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|88/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|100/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798121003
+|move|p1b: Rillaboom|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|62/100
+|move|p1a: Excadrill|High Horsepower|p2a: Pelipper
+|-immune|p2a: Pelipper
+|move|p2b: Archaludon|Flash Cannon|p1b: Rillaboom
+|-damage|p1b: Rillaboom|16/207
+|cant|p2a: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|28/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798121011
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, M|166/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Excadrill|Iron Head|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|49/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|74/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Flash Cannon|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|70/177
+|cant|p2a: Pelipper|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|68/100|[from] Sandstorm
+|-heal|p1b: Tyranitar|81/177|[from] Grassy Terrain
+|-sideend|p2: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1798121022
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1a: Excadrill|High Horsepower|p2b: Archaludon|[miss]
+|-miss|p1a: Excadrill|p2b: Archaludon
+|move|p1b: Tyranitar|Knock Off|p2b: Archaludon
+|-damage|p2b: Archaludon|72/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Leftovers|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p2b: Archaludon|Flash Cannon|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|62/100|[from] Sandstorm
+|-heal|p2b: Archaludon|78/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Light Screen
+|upkeep
+|
+|t:|1798121022
+|switch|p1b: Rillaboom|Rillaboom, L50, F|28/207
+|turn|10
+|
+|t:|1798121033
+|move|p1b: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|75/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Excadrill|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|42/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p2b: Archaludon|flinch
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|56/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|16/207|[from] Sandstorm
+|-heal|p2b: Archaludon|48/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|28/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798121045
+|move|p1a: Excadrill|Rock Slide|p2b: Archaludon|[spread] p2a,p2b
+|-supereffective|p2a: Pelipper|1
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Pelipper|25/100
+|-damage|p2b: Archaludon|45/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|119/187
+|move|p2a: Pelipper|Weather Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|19/100|[from] Sandstorm
+|upkeep
+|turn|12
+|
+|t:|1798121051
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|9/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Pelipper|Weather Ball|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798121057
+|move|p1a: Excadrill|Protect||[still]
+|-fail|p1a: Excadrill
+|move|p2b: Charizard|Weather Ball|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Opponent

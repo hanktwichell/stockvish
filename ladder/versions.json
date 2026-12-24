@@ -268,7 +268,7 @@
    "team": "the qualifier's best six team and play style pairs, shuffled together",
    "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
    "evidence": "219-181 against v1.4 in Showdown's simulator (54.8%, 95% range 49.9 to 59.6). Very likely stronger, not proven.",
-   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop.",
+   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused for a few hours on Dec 24, while Salamence played on Stockvishy.",
    "combos": [
     {
      "team": "Recommended S (ladder Snow)",
@@ -323,7 +323,7 @@
     ]
    },
    "aces": {
-    "account": "StockvishDragonite",
+    "account": "Stockvish Bot",
     "per": 250,
     "rounds": [
      {
@@ -331,11 +331,10 @@
       "team": "Team A (run5 built-02)",
       "style": "greedy",
       "start": "2026-12-23T07:58:22Z",
-      "end": null,
+      "end": "2026-12-23T11:28:03Z",
       "why": "149-50 on the ladder, our best record"
      }
-    ],
-    "standIn": "Stockvish Bot"
+    ]
    },
    "grid": {
     "start": "2026-12-23T08:35:32Z",
@@ -355,7 +354,11 @@
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)",
      "Mega Floette + Mega Garchomp-Z (Dragapult)",
      "Mega Gengar + Incineroar Perish Trap (Taoka)",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)"
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross",
+     "Torkoal sun: Mega Delphox + Mega Staraptor"
     ],
     "arms": [
      "greedy",
@@ -474,7 +477,156 @@
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|aggressive",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|minimax",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic"
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|greedy",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|lookahead",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|aggressive",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|minimax",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|erratic",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|lookahead",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|aggressive",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|minimax",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|erratic",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|aggressive",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|minimax",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|aggressive",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|minimax",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|erratic"
+    ]
+   }
+  },
+  {
+   "version": "1.6",
+   "label": "Stockvish Dragonite v1.6",
+   "start": "2026-12-23T11:28:03Z",
+   "end": "2026-12-23T19:00:08Z",
+   "accounts": [
+    "Stockvish Bot"
+   ],
+   "engine": "14e7b1f",
+   "player": "v1.5 with corrected Speed and damage inputs, new networks for the opponent's habits and for judging positions, the best six choices of each move and each preview played out further, openings learned from its own results against a regular, and good moves on a Mega Evolution turn no longer thrown out",
+   "arms": {},
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp:own",
+    "lookahead": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp:own",
+    "minimax": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp:own",
+    "aggressive": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp:own",
+    "cautious": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp:own",
+    "erratic": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp:own"
+   },
+   "team": "one team and play style at a time, 250 games each",
+   "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
+   "evidence": "342-258 against v1.5 in Showdown's simulator (57.0%, 95% range 53 to 61), before its last fix.",
+   "notes": "Took over Stockvish Bot from v1.5 on Dec 23, as the owner asked. v1.5 goes on with the team search on Stockvishy.",
+   "aces": {
+    "account": "Stockvish Bot",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A (run5 built-02)",
+      "style": "greedy",
+      "start": "2026-12-23T11:28:03Z",
+      "end": "2026-12-23T19:00:08Z",
+      "why": "the pair v1.5 took past 2000 on this account"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.7",
+   "label": "Stockvish Dragonite v1.7",
+   "start": "2026-12-23T19:00:08Z",
+   "end": "2026-12-24T09:30:38Z",
+   "accounts": [
+    "Stockvish Bot",
+    "StockvishDragonite"
+   ],
+   "engine": "6a9105e",
+   "player": "v1.6 with a second look at the opponent's reply: once every pair of moves has been tried, another network corrects its guess of what they will do from what the search has seen, and it expects a second Protect in a row",
+   "arms": {},
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "lookahead": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "minimax": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "aggressive": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "cautious": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "erratic": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1"
+   },
+   "team": "one team and play style at a time, 250 games each",
+   "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
+   "evidence": "348-252 against v1.6 in Showdown's simulator (58.0%, 95% range 54 to 62), before its last fix.",
+   "notes": "Took over Stockvish Bot from v1.6 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its last round ended early, when Dragonite v1.8 took over the normal ladder on Dec 24.",
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A (run5 built-02)",
+      "style": "greedy",
+      "start": "2026-12-23T19:00:08Z",
+      "end": "2026-12-24T04:26:45Z",
+      "why": "the pair v1.6 has just played 250 games with, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "greedy",
+      "start": "2026-12-24T04:26:45Z",
+      "end": "2026-12-24T09:30:38Z",
+      "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+     }
+    ],
+    "standIn": "Stockvish Bot"
+   }
+  },
+  {
+   "version": "1.8",
+   "label": "Stockvish Dragonite v1.8",
+   "start": "2026-12-24T08:12:05Z",
+   "end": null,
+   "accounts": [
+    "Stockvish Bot",
+    "Stockvishy",
+    "StockvishDragonite"
+   ],
+   "engine": "47d7aeb",
+   "player": "v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team A, greedy",
+   "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Best of three, on Stockvish Bot: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "Won 216 of 330 best-of-three sets against v1.7 in Showdown’s simulator (65.5%, 95% range 60 to 71).",
+   "notes": "On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together.",
+   "pilots": {
+    "greedy": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "lookahead": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "minimax": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "aggressive": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "cautious": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
+    "erratic": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1"
+   },
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A Fake Out (forge)",
+      "style": "greedy",
+      "start": "2026-12-24T09:30:38Z",
+      "end": null,
+      "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+     }
     ]
    }
   },
@@ -485,8 +637,7 @@
    "start": "2026-12-23T06:33:51Z",
    "end": null,
    "accounts": [
-    "Stockvishy",
-    "StockvishTyranitar"
+    "Stockvishy"
    ],
    "engine": "c44e8f9",
    "player": "Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents",
@@ -514,7 +665,23 @@
       "arm": "dragonite"
      }
     ]
-   },
+   }
+  },
+  {
+   "version": "tyranitar-1.3",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.3",
+   "start": null,
+   "end": "2026-12-23T19:58:51Z",
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "f5af550",
+   "player": "v1.2 with a third pair of prediction networks, learned from public games of ordinary players, beside those for the ladder's regulars and for Dragonite",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games with hidden teams it won 119 of 200 (59.5%) against Dragonite v1.5, where v1.2 won 121 on the same pairings. Expected to play about as well as v1.2.",
+   "notes": "Starts when StockvishTyranitar has Showdown's bot rank.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -523,9 +690,216 @@
       "arm": "ace1",
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
-      "start": null,
-      "end": null,
+      "start": "2026-12-23T15:30:19Z",
+      "end": "2026-12-23T19:58:51Z",
       "why": "73-33 with it in simulated games against Dragonite v1.5, and 12-3 in its first ladder games"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.4",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.4",
+   "start": "2026-12-23T19:58:51Z",
+   "end": "2026-12-23T23:23:02Z",
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "2f1f262",
+   "player": "v1.3 with a memory of earlier games against the same player and team: the sets they showed, whom they led and brought, and how our own leads did",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "In simulated games it won 326 of 400 (81.5%) against six returning teams, and 267 (66.8%) without its memory. That is the best case for a memory: those six never change.",
+   "notes": "Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games. Its round with Team S ended early, when v1.5 was ready.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": "2026-12-23T19:58:51Z",
+      "end": "2026-12-23T23:23:02Z",
+      "why": "the team v1.3 has just played 250 games with, so the two versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.5",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.5",
+   "start": "2026-12-23T23:23:02Z",
+   "end": "2026-12-24T03:23:57Z",
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fcac245",
+   "player": "v1.4 that also remembers what the opponent did on turn 1 before and how our own openings did, with its model of Dragonite learned again from v1.5 and v1.6",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "About even with v1.4 in simulated games: 336-64 against six returning teams, where v1.4 won 326-74, and 113-87 against Dragonite v1.7, where v1.4 won 109-91.",
+   "notes": "Took over StockvishTyranitar from v1.4 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its round with the tuned Team S ended early, when v1.6 was ready.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "mixed",
+      "start": "2026-12-23T23:23:02Z",
+      "end": "2026-12-24T02:03:34Z",
+      "why": "the team v1.3 and v1.4 played, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T02:03:34Z",
+      "end": "2026-12-24T03:23:57Z",
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.6",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.6",
+   "start": "2026-12-24T03:23:57Z",
+   "end": "2026-12-24T09:30:38Z",
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "71cae49",
+   "player": "v1.5 that keeps searching after turn 40, where earlier versions took their first legal choice",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "As strong as v1.5: with a fixed number of positions it scored the same in 320 simulated games. Only games longer than 40 turns can go differently.",
+   "notes": "Took over StockvishTyranitar from v1.5 on Dec 24, as the owner asked, and goes on with its memory of opponents. It plays like v1.5, so games of both with the same team can be read together. Its last round ended early, when Tyranitar v1.7 took over the normal ladder on Dec 24.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T03:23:57Z",
+      "end": "2026-12-24T09:30:38Z",
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.7",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.7",
+   "start": "2026-12-24T06:24:36Z",
+   "end": "2026-12-24T11:00:16Z",
+   "accounts": [
+    "StockvishTyranitar",
+    "Stockvishy"
+   ],
+   "engine": "9347bdc",
+   "player": "v1.6 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on Stockvishy: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "In 500 practice matches each against Dragonite v1.7 it won 70.4%, v1.6 67.0%: no worse, and probably a little better.",
+   "notes": "On the normal ladder from v1.6 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.6, so games of both with the same team can be read together. Its last round ended early, when Tyranitar v1.8 took over on Dec 24.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T09:30:38Z",
+      "end": "2026-12-24T11:00:16Z",
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.8",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.8",
+   "start": "2026-12-24T11:00:16Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar",
+    "Stockvishy"
+   ],
+   "engine": "dd98905",
+   "player": "v1.7 with a better Team S: Milotic in Glimmora’s place, and new spreads",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Milotic",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "In place of Glimmora, Milotic won 2.8 ± 2.6 points more than tuned Team S: 503 to 470 of 700 Showdown games against Dragonite v1.7, and 2.0 ± 3.1 points in 800 simulated ladder games each. In 180 practice matches each of best of three, both teams won 132.",
+   "notes": "Took over both ladders from v1.7 on Dec 24, as the owner asked, with its memory of opponents. It plays every other team as v1.7 does, so games of both with the same team can be read together.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S with Milotic; Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T11:00:16Z",
+      "end": "2026-12-24T19:56:18Z",
+      "why": "In place of Glimmora, Milotic won 2.8 ± 2.6 points more than tuned Team S: 503 to 470 of 700 Showdown games against Dragonite v1.7, and 2.0 ± 3.1 points in 800 simulated ladder games each"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T19:56:18Z",
+      "end": null,
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     }
+    ]
+   }
+  },
+  {
+   "version": "salamence-1.0",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.0",
+   "start": "2026-12-24T09:12:23Z",
+   "end": null,
+   "accounts": [
+    "StockvishSalamence",
+    "Stockvishy"
+   ],
+   "engine": "c25e1e5",
+   "player": "the first Salamence: a third engine with its own neural network, search and team preview, trained by playing itself. It keeps no memory of opponents",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "In Showdown’s simulator, 300 games each: 193-107 against Dragonite v1.5, 185-115 against v1.6, 183-117 against Tyranitar v1.2 and 177-123 against v1.3. Level with Dragonite v1.7 after 758 games of an unfinished match (385-373).",
+   "notes": "The owner opened the StockvishSalamence account for it on Dec 24. It played on Stockvishy on Dec 24, as the owner asked, until StockvishSalamence had its bot rank that day.",
+   "aces": {
+    "account": "StockvishSalamence",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Mega Tyranitar Sand",
+      "style": "its own",
+      "start": "2026-12-24T09:12:23Z",
+      "end": "2026-12-24T15:30:29Z",
+      "why": "its best team, 32-14, in its games against Dragonite v1.7 so far"
+     },
+     {
+      "arm": "ace2",
+      "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+      "style": "its own",
+      "start": "2026-12-24T15:30:29Z",
+      "end": null,
+      "why": "29-19 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -635,6 +1009,131 @@
    "date": "2026-12-23T10:18:24Z",
    "takes_effect": "now",
    "change": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built) joins the search in all six play styles, asked for by the owner. The team builder made it from real matches between people. The search is now 15 teams and 90 pairs."
+  },
+  {
+   "date": "2026-12-23T11:28:03Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.6 takes over Stockvish Bot, asked for by the owner, and starts with Team A, greedy, for 250 games. v1.5’s round there ends early. v1.5 goes on with the search for the best team and play style on Stockvishy."
+  },
+  {
+   "date": "2026-12-23T12:15:02Z",
+   "takes_effect": "when StockvishTyranitar has the bot rank",
+   "change": "Tyranitar v1.3 takes v1.2’s place on StockvishTyranitar, asked for by the owner. It starts with the same pick."
+  },
+  {
+   "date": "2026-12-23T19:00:08Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.7 takes over Stockvish Bot from v1.6, as the owner asked, and starts with Team A, greedy, for 250 games. v1.5 goes on with the search for the best team and play style on Stockvishy."
+  },
+  {
+   "date": "2026-12-23T19:58:51Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.4 takes over StockvishTyranitar from v1.3, as the owner asked, and starts with the same team, for 250 games."
+  },
+  {
+   "date": "2026-12-23T23:23:02Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.5 takes over StockvishTyranitar from v1.4, as the owner asked, and starts with the same team, for 250 games. v1.4’s round ends early."
+  },
+  {
+   "date": "2026-12-24T02:03:34Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each)."
+  },
+  {
+   "date": "2026-12-24T03:23:57Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.6 takes over StockvishTyranitar from v1.5, as the owner asked, and goes on with the same team, for 250 games. v1.5’s round ends early."
+  },
+  {
+   "date": "2026-12-24T04:26:45Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: Team A Fake Out (forge), greedy, for 250 games (a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams)."
+  },
+  {
+   "date": "2026-12-24T06:24:36Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.7 takes over the best-of-three ladder on StockvishTyranitar from v1.6, as the owner asked, with the same team, for 250 matches. The normal ladder stays with v1.6."
+  },
+  {
+   "date": "2026-12-24T07:49:13Z",
+   "takes_effect": "now",
+   "change": "Four weather teams, asked for by the owner, join the search for the best team and play style on Dragonite v1.5: Rain, Dual weather, Charizard sun, Torkoal sun. Each plays all six styles, 30 games per pair, like the other teams."
+  },
+  {
+   "date": "2026-12-24T08:12:05Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.8 takes over the best-of-three ladder on Stockvish Bot from v1.7, as the owner asked, with the same team and play style, for 250 matches. The normal ladder stays with v1.7."
+  },
+  {
+   "date": "2026-12-24T08:26:05Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 1: Mega Tyranitar Sand, its own, for 250 games (its best team, 32-14, in its games against Dragonite v1.7 so far)."
+  },
+  {
+   "date": "2026-12-24T08:57:32Z",
+   "takes_effect": "now",
+   "change": "Stockvish Bot and StockvishTyranitar now play the normal ladder and best of three in turns of 45 minutes, in opposite order. Side by side, each best-of-three game that started cancelled the search on the normal ladder, which had nearly stopped finding opponents."
+  },
+  {
+   "date": "2026-12-24T09:15:13Z",
+   "takes_effect": "now",
+   "change": "The owner: Stockvish Bot and StockvishTyranitar play the normal ladder all the time, and best of three, which few people play, stops for now. StockvishSalamence starts playing before its bot rank shows."
+  },
+  {
+   "date": "2026-12-24T09:22:57Z",
+   "takes_effect": "now",
+   "change": "Best of three moves to Stockvishy, as the owner asked: Dragonite v1.8 and Tyranitar v1.7, shuffled, one match at a time next to its search for the best team and play style. Stockvish Bot, StockvishTyranitar and StockvishSalamence play the normal ladder only."
+  },
+  {
+   "date": "2026-12-24T09:25:05Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.0 pauses until Showdown gives StockvishSalamence the bot rank, as the owner asked. Its round goes on from there."
+  },
+  {
+   "date": "2026-12-24T09:30:38Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.7 takes over the normal ladder on StockvishTyranitar from v1.6, as the owner asked, and goes on with the same team, for 250 games. v1.6’s round ends early."
+  },
+  {
+   "date": "2026-12-24T09:30:38Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.8 takes over the normal ladder on Stockvish Bot from v1.7, as the owner asked, and goes on with the same team, for 250 games. v1.7’s round ends early."
+  },
+  {
+   "date": "2026-12-24T11:00:16Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.8 takes over from v1.7 on both ladders, as the owner asked, with a new team, Team S with Milotic; Tyranitar spreads: 250 games on StockvishTyranitar, and 250 best-of-three matches on Stockvishy. v1.7’s round ends early."
+  },
+  {
+   "date": "2026-12-24T11:06:56Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.0 takes over Stockvishy, as the owner asked, and plays the normal ladder there: Mega Tyranitar Sand first, up to 250 games. Best of three stops, and Dragonite v1.5’s search for the best team and play style is paused."
+  },
+  {
+   "date": "2026-12-24T11:08:57Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.8 on Stockvish Bot and Tyranitar v1.8 on StockvishTyranitar play best of three again, one match at a time next to their normal games, as the owner asked."
+  },
+  {
+   "date": "2026-12-24T11:11:20Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.0 plays best of three on Stockvishy too, one match at a time next to its normal games, with Mega Tyranitar Sand, as the owner asked."
+  },
+  {
+   "date": "2026-12-24T15:17:16Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence has its bot rank: Salamence v1.0 plays both ladders there. Stockvishy goes on with Dragonite v1.5’s search for the best team and play style."
+  },
+  {
+   "date": "2026-12-24T15:30:29Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (29-19 in its games against Dragonite v1.7 so far)."
+  },
+  {
+   "date": "2026-12-24T19:56:18Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each)."
   }
  ]
 }

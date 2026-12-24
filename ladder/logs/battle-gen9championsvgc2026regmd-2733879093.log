@@ -1,0 +1,132 @@
+|t:|1798131100
+|gametype|doubles
+|player|p1|Opponent|101|1517
+|player|p2|Stockvishy|266|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798131120
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798131137
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Sneasler|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|82/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|131/197|[from] item: Sitrus Berry
+|move|p2a: Gengar|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|49/100
+|-unboost|p1a: Heatran|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798131173
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Gengar|Shadow Ball|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Politoed|Weather Ball|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798131192
+|move|p1b: Sneasler|Dire Claw|p2a: Gengar
+|-resisted|p2a: Gengar|2
+|-damage|p2a: Gengar|114/137
+|move|p2a: Gengar|Shadow Ball|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2b: Politoed|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798131247
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p1a: Regice|Regice, L50|100/100
+|turn|4
+|
+|t:|1798131302
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regice|atk|1
+|-unboost|p1b: Froslass|atk|1
+|move|p2a: Gengar|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Regice|Blizzard|p2a: Gengar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Gengar|9/137
+|-damage|p2b: Incineroar|151/202
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798131357
+|move|p2a: Gengar|Sludge Bomb|p1a: Regice
+|-damage|p1a: Regice|69/100
+|move|p1a: Regice|Blizzard|p2a: Gengar|[spread] p2b
+|-miss|p1a: Regice|p2a: Gengar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|93/202
+|move|p2b: Incineroar|Flare Blitz|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|26/100
+|-damage|p2b: Incineroar|67/202|[from] Recoil
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798131412
+|move|p2a: Gengar|Sludge Bomb|p1a: Regice
+|-damage|p1a: Regice|0 fnt
+|faint|p1a: Regice
+|
+|win|Stockvishy

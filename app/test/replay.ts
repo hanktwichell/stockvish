@@ -33,4 +33,10 @@ assert.ok(r.turns[2].actions[0].some(a => a.kind === 'switch' && a.species === '
 // Turn 10: Basculegion is Encored into Protect.
 assert.equal(mon(10, 0, 'Basculegion').fx.encoreMove, 'Protect');
 assert.equal(mon(10, 1, 'Whimsicott').fainted, true);
+// Whom a move was aimed at: who stood there when it was chosen, not who switched in. Unsure when Follow Me drew it, or a Pokémon on that side had just fainted.
+const short = (turn: string) => parseReplay(['|gametype|doubles', '|player|p1|A|1|', '|player|p2|B|2|', '|gen|9', '|tier|[Gen 9 Champions] VGC 2026 Reg M-D', '|teampreview|4', '|start',
+  '|switch|p1a: Garchomp|Garchomp, L50|100/100', '|switch|p1b: Sneasler|Sneasler, L50|100/100', '|switch|p2a: Heatran|Heatran, L50|100/100', '|switch|p2b: Clefairy|Clefairy, L50|100/100', '|turn|1', ...turn.split('\n'), '|', '|upkeep', '|turn|2'].join('\n')).turns[0].actions[0].map(a => [a.move, a.targetSpecies, !!a.unsure]);
+assert.deepEqual(short('|switch|p2a: Gholdengo|Gholdengo, L50|100/100\n|move|p1a: Garchomp|Earth Power|p2a: Gholdengo\n|move|p1b: Sneasler|Protect|p1b: Sneasler'), [['Earth Power', 'Heatran', false], ['Protect', 'Sneasler', false]]);
+assert.deepEqual(short('|move|p2b: Clefairy|Follow Me|p2b: Clefairy\n|move|p1a: Garchomp|Earth Power|p2b: Clefairy'), [['Earth Power', 'Clefairy', true]]);
+assert.deepEqual(short('|move|p1b: Sneasler|Close Combat|p2a: Heatran\n|-damage|p2a: Heatran|0 fnt\n|faint|p2a: Heatran\n|move|p1a: Garchomp|Earth Power|p2b: Clefairy'), [['Close Combat', 'Heatran', false], ['Earth Power', 'Clefairy', true]]);
 console.log('Replay test passed.');

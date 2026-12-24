@@ -269,3 +269,120 @@ fn own_openings_move_our_choices() {
         assert!(with < without - 0.05, "{race:?}: {with} against {without}");
     }
 }
+
+/// Moves that only work because of what the same turn brings are worth a look: Aurora Veil as Froslass Mega Evolves into
+/// Snow Warning (its teams' usual turn 1), Mega Salamence's Aerilate Double-Edge into a Ghost, Weather Ball in the sun.
+#[test]
+fn moves_that_the_turn_makes_work() {
+    let mon = |sp: &str, ability: &str, item: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": ability, "item": item, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let read = |ours: serde_json::Value, weather: &str| {
+        let foes = serde_json::json!([
+            mon("gholdengo", "goodasgold", "lifeorb", ["makeitrain", "shadowball", "nastyplot", "protect"], Some(0)),
+            mon("kingambit", "defiant", "blackglasses", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1)),
+        ]);
+        let side = |p: serde_json::Value| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": p});
+        let field = if weather.is_empty() { serde_json::json!({}) } else { serde_json::json!({"weather": weather, "weatherTurns": 4}) };
+        from_json(&serde_json::json!({"request": "move", "side": 0, "turn": 1, "field": field, "sides": [side(ours), side(foes)]})).unwrap().battle
+    };
+    let useless = |b: &vgc::state::Battle, slot: u8, target: i8, mega: bool| {
+        vgc::search::slot_useless(b, vgc::state::Pos::new(0, 0), &vgc::sim::choice::SlotChoice::Move { slot, target, mega })
+    };
+    let veil = ["auroraveil", "blizzard", "shadowball", "protect"];
+    let partner = || mon("kingambit", "defiant", "chopleberry", ["kowtowcleave", "suckerpunch", "ironhead", "protect"], Some(1));
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "froslassite", veil, Some(0)), partner()]), "");
+    assert!(!useless(&b, 0, 0, true));
+    let c = vgc::search::candidates(&b, 0);
+    assert!(c.iter().any(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })), "{c:?}");
+    // it really goes up
+    let mut won = b;
+    let mut rng = vgc::rng::Xoshiro::new(5);
+    let mut cx = vgc::sim::Ctx::new(&mut rng);
+    let foe = vgc::search::candidates(&b, 1)[0];
+    vgc::search::advance(&mut won, &mut cx, [*c.iter().find(|c| matches!(c.slots[0], vgc::sim::choice::SlotChoice::Move { slot: 0, mega: true, .. })).unwrap(), foe]);
+    assert!(won.sides[0].cond.aurora_veil > 0);
+    // without the stone and with nobody to bring snow it still fails
+    let b = read(serde_json::json!([mon("froslass", "cursedbody", "focussash", veil, Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 0, false));
+    let b = read(serde_json::json!([mon("salamence", "intimidate", "salamencite", ["doubleedge", "dragonclaw", "tailwind", "protect"], Some(0)), partner()]), "");
+    assert!(useless(&b, 0, 1, false) && !useless(&b, 0, 1, true));
+    let b = read(serde_json::json!([mon("charizard", "solarpower", "choicescarf", ["weatherball", "heatwave", "solarbeam", "protect"], Some(0)), partner()]), "sunnyday");
+    assert!(!useless(&b, 0, 1, false));
+}
+
+/// A guess at their set may name an item or ability this regulation doesn't have (the team book has a few): it counts as
+/// not known, and the search goes on. In our own sets it is an error.
+#[test]
+fn unknown_guesses_are_not_known() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cts_state.json")).unwrap();
+    let v: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let us = v["side"].as_u64().unwrap_or(0) as usize;
+    for (side, ok) in [(1 - us, true), (us, false)] {
+        for (key, x) in [("item", "aguavberry"), ("ability", "noability")] {
+            let mut v = v.clone();
+            for p in v["sides"][side]["pokemon"].as_array_mut().unwrap() {
+                p[key] = x.into();
+                p.as_object_mut().unwrap().remove("inferred");
+            }
+            assert_eq!(from_json(&v).is_ok(), ok, "{key} of side {side}");
+            assert_eq!(determinizations(&v, 4, 1).is_ok(), ok, "{key} of side {side}");
+        }
+    }
+}
+
+/// A caller can have plays valued that the search leaves out (the App's reviews: what was really played).
+#[test]
+fn asked_plays_get_a_value() {
+    let mon = |sp: &str, item: &str, moves: [&str; 4], active: Option<u8>| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": item, "itemKnown": true, "moves": moves, "hpPercent": 100,
+            "active": active, "fainted": false, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = || serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("salamence", "salamencite", ["hypervoice", "tailwind", "dracometeor", "protect"], Some(0)),
+        mon("whimsicott", "focussash", ["encore", "moonblast", "tailwind", "protect"], Some(1)),
+        mon("garchomp", "lifeorb", ["earthquake", "dragonclaw", "rockslide", "protect"], None),
+    ]});
+    let mut state = serde_json::json!({"request": "move", "side": 0, "turn": 2, "field": {}, "sides": [side(), side()]});
+    let ask = |s: &serde_json::Value, top: usize| -> Vec<String> {
+        let r = vgc::advise::best(s, 150, 1, 1, top, 0.9);
+        r["values"].as_array().unwrap_or_else(|| panic!("{r}")).iter().map(|v| v[0].as_str().unwrap().to_string()).collect()
+    };
+    // not Mega Evolving is left out of the search, unless asked for
+    let odd = "move 1, move 2 1".to_string();
+    let all = ask(&state, 1000);
+    assert!(all.contains(&"move 1 mega, move 2 1".to_string()) && !all.contains(&odd), "{all:?}");
+    state["plays"] = serde_json::json!([odd, "move 9, nonsense", 3]);
+    let few = ask(&state, 2);
+    assert!(few.contains(&odd) && few.len() <= 3, "{few:?}");
+    assert_eq!(ask(&state, 1000).len(), all.len() + 1);
+}
+
+/// Revival Blessing: the "switch" its user is asked for picks a fainted Pokémon, one still in its slot included.
+#[test]
+fn a_revival_picks_a_fainted_one() {
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>, hp: u32| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "itemKnown": true, "moves": moves, "hpPercent": hp,
+            "active": active, "fainted": hp == 0, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = |ally: u32, back: u32| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("pawmot", ["doubleshock", "revivalblessing", "fakeout", "closecombat"], Some(0), 60),
+        mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], Some(1), ally),
+        mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], None, back),
+        mon("salamence", ["hypervoice", "tailwind", "dracometeor", "protect"], None, 0)]});
+    let read = |ally, back, reviving: bool| {
+        let mut v = serde_json::json!({"format": "gen9championsvgc2026regmd", "request": "switch", "side": 0, "turn": 5, "midTurn": true,
+            "forceSwitch": [true, false], "field": {}, "sides": [side(ally, back), side(100, 100)]});
+        if reviving {
+            v["reviving"] = serde_json::json!([true, false]);
+        }
+        let b = from_json(&v).unwrap().battle;
+        let mut c: Vec<String> = b.legal_choices(0, false).iter().map(|c| b.choice_string(0, c)).collect();
+        c.sort();
+        c
+    };
+    assert_eq!(read(0, 100, true), ["switch 2, pass", "switch 4, pass"]);
+    assert_eq!(read(100, 0, true), ["switch 3, pass", "switch 4, pass"]); // nobody on the bench, still a choice
+    assert_eq!(read(100, 100, false), ["switch 3, pass"]); // U-turn: only the ones who can fight
+}

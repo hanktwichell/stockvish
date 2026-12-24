@@ -1,0 +1,220 @@
+|t:|1798102358
+|gametype|doubles
+|player|p1|Stockvishy|266|1695
+|player|p2|Opponent|170|1610
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798102367
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798102375
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|175/204
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|13/187
+|-damage|p1b: Rillaboom|93/204
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|59/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Rage Fist|p2a: Floette
+|-damage|p2a: Floette|23/100
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p2a: Floette|29/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|70/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|105/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798102381
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2a: Floette|35/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|81/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798102383
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798102385
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Floette|Protect||[still]
+|-fail|p2a: Floette
+|move|p1b: Arcanine|Extreme Speed|p2a: Floette
+|-damage|p2a: Floette|1/100
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2a: Floette|6/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|92/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798102388
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2a: Floette|12/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p1a: Annihilape|103/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798102390
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Arcanine|Extreme Speed|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|82/187
+|move|p1a: Annihilape|Drain Punch|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|-heal|p1a: Annihilape|93/187|[from] Grassy Terrain
+|-heal|p1b: Arcanine|25/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798102392
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|111/172
+|move|p2a: Basculegion|Wave Crash|p1a: Annihilape
+|-damage|p1a: Annihilape|49/187
+|-damage|p2a: Basculegion|92/100|[from] Recoil
+|move|p1a: Annihilape|Rage Fist|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798102397
+|switch|p2a: Floette|Floette-Mega, L50, F|12/100
+|-ability|p2a: Floette|Fairy Aura
+|turn|7
+|
+|t:|1798102401
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Kingambit|79/100
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1798102404
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|8
+|
+|t:|1798102408
+|move|p2a: Sneasler|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|89/172
+|cant|p1b: Salamence|flinch
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Annihilape|132/187|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798102410
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|22/100
+|-heal|p1a: Annihilape|187/187|[from] drain|[of] p2a: Sneasler
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|168/187
+|
+|upkeep
+|turn|10
+|
+|t:|1798102412
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798102414
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|25/202
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

@@ -1,0 +1,131 @@
+|t:|1798083735
+|gametype|doubles
+|player|p1|Stockvishy|266|1694
+|player|p2|Opponent|265|1508
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798083777
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798083791
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|77/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|78/187
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798083793
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1798083807
+|move|p1b: Basculegion|Flip Turn|p2a: Staraptor
+|-damage|p2a: Staraptor|53/100
+|
+|t:|1798083807
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|32/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|125/204
+|-damage|p2b: Gholdengo|80/100|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|89/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|86/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|137/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798083824
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|22/100
+|cant|p2a: Staraptor|flinch
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|1/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|59/204
+|-damage|p2b: Gholdengo|77/100|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|100/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|83/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|71/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798083838
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1a: Sneasler|Rock Slide|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Sinistcha|89/100
+|-damage|p2b: Gholdengo|93/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Sneasler
+|faint|p1b: Rillaboom
+|-damage|p2b: Gholdengo|83/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|89/100|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|94/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798083840
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1798083849
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Gholdengo|79/100|[from] item: Life Orb
+|
+|win|Opponent

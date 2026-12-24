@@ -1,0 +1,84 @@
+{
+ "args": {
+  "seed": "team-a.txt",
+  "guard": "tour-field",
+  "name": "team-a",
+  "out": "forge-team-a",
+  "budget": "24000",
+  "rounds": "3",
+  "rungs": "96,192,288",
+  "combo-rungs": "192,384",
+  "guard-games": "300",
+  "seed-base": "860",
+  "records": "ratings-frozen.json",
+  "lists": "lists-frozen.json",
+  "compare": "team-a-volcarona.txt",
+  "final-games": "600",
+  "final-strong": "300",
+  "holdout-games": "200",
+  "holdout-strong-games": "200",
+  "threads": "4"
+ },
+ "budget": 24000,
+ "fit": [
+  "ladder-field"
+ ],
+ "weights": "meta/ladder-field/weights.json,meta/tour-field/weights.json",
+ "guard": [
+  "tour-field"
+ ],
+ "guardGames": 300,
+ "holdout": [
+  "holdout-dec",
+  "holdout-official"
+ ],
+ "holdoutStrong": [
+  "holdout-dec",
+  "holdout-official"
+ ],
+ "fast": "search:20:hp=0.9:max:p=48:te=5",
+ "strong": "search:200:hp=0.9:max:p=480:te=5",
+ "strongEnv": {
+  "VGC_EVAL_WEIGHTS": "data/candidates/vnet_v13.json",
+  "VGC_HUMAN": "data/candidates/human_policy_v13f.json"
+ },
+ "rungs": [
+  96,
+  192,
+  288
+ ],
+ "comboRungs": [
+  192,
+  384
+ ],
+ "keep": 0.3333333333333333,
+ "slack": 0.5,
+ "listMembers": 8,
+ "confirm": 720,
+ "finalists": 3,
+ "comboTop": 6,
+ "minZ": 1.5,
+ "rounds": 3,
+ "finalGames": 600,
+ "finalStrong": 300,
+ "holdoutGames": 200,
+ "holdoutStrongGames": 200,
+ "threads": 4,
+ "seedBase": 860,
+ "compare": [
+  "team-a-volcarona.txt"
+ ],
+ "pool": [
+  "meta/gauntlet",
+  "meta/holdout",
+  "meta/holdout-official",
+  "meta/holdout-extra",
+  "meta/sets-extra.txt",
+  "teams",
+  "../engine/teams/real/lasvegas-regional-2026-12.txt"
+ ],
+ "spreadopt": true,
+ "records": "ratings-frozen.json",
+ "lists": "lists-frozen.json",
+ "strongCost": 2.5
+}

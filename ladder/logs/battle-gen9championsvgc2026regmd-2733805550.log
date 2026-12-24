@@ -1,0 +1,96 @@
+|t:|1798118741
+|gametype|doubles
+|player|p1|Opponent|1|1795
+|player|p2|Stockvishy|266|1811
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798118752
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798118765
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Regidrago|Dragon Energy|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Gholdengo|113/183
+|faint|p2a: Salamence
+|move|p1a: Heatran|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798118766
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798118778
+|move|p2a: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|82/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Rillaboom|91/207
+|-damage|p2b: Tyranitar|154/177
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|76/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|79/207|[from] Sandstorm
+|-heal|p1b: Regidrago|82/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|165/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|91/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798118794
+|move|p1b: Regidrago|Dragon Energy|p2b: Tyranitar|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Tyranitar|86/177
+|faint|p2a: Rillaboom
+|move|p2b: Tyranitar|Rock Slide|p1a: Heatran|[spread] p1a,p1b
+|-damage|p1a: Heatran|50/100y
+|-damage|p1b: Regidrago|35/100
+|move|p1a: Heatran|Flash Cannon|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|win|Opponent

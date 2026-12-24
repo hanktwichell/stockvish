@@ -3,7 +3,6 @@
 // engine running in Web Workers and a plain static file server in place of the app's server.
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium); skips if missing.
 // Starts its own server on a spare port and uses fixtures, so it needs no network once usage stats are cached.
-const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -11,47 +10,15 @@ const assert = require('node:assert/strict');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('UI test skipped: Playwright is not installed.'); process.exit(0); }
 
-const root = path.join(__dirname, '..');
 const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8');
-const PORT = 3400 + Math.floor(Math.random() * 400);
-const base = `http://127.0.0.1:${PORT}`;
-
-const siteArg = process.argv.indexOf('--site');
-const SITE = siteArg > 0 ? path.resolve(process.argv[siteArg + 1]) : null;
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-
-/** A static file server for the web build, like GitHub Pages. */
-function serveStatic(dir) {
-  const server = require('node:http').createServer((req, res) => {
-    const rel = decodeURIComponent(new URL(req.url, base).pathname).replace(/\/$/, '/index.html');
-    const file = path.join(dir, path.normalize(rel));
-    if (!file.startsWith(dir)) { res.writeHead(403); return res.end(); }
-    fs.readFile(file, (err, data) => {
-      if (err) { res.writeHead(404); return res.end('Not found'); }
-      res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
-      res.end(data);
-    });
-  });
-  server.listen(PORT, '127.0.0.1');
-  return { kill: () => server.close() };
-}
-
-async function waitForServer() {
-  if (SITE) return;
-  for (let i = 0; i < 120; i++) {
-    try { if ((await fetch(`${base}/api/formats`)).ok) return; } catch { /* not up yet */ }
-    await new Promise(r => setTimeout(r, 500));
-  }
-  throw new Error('server did not start');
-}
+const { base, SITE, start, ready } = require('./serve.cjs');
 
 (async () => {
-  const server = SITE ? serveStatic(SITE)
-    : spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' });
+  const server = start();
   const errors = [];
   let browser;
   try {
-    await waitForServer();
+    await ready();
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
     page.on('pageerror', e => errors.push(e.message));
@@ -196,6 +163,8 @@ async function waitForServer() {
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
     assert.ok(grades >= 3, 'review grades several turns');
+    const marks = await page.locator('#review-box .review td .grade').allInnerTexts();
+    for (const m of marks) assert.match(m, /Brilliant|Great move|Best move|Good move|Book move|Miss|Mistake|Blunder/, 'review marks plays in chess.com\'s words');
     const reviewEngine = /Dragonite/.test(await page.locator('#review-box .review-head').innerText()) ? 'Rust' : 'TS';
     console.log(`  review [${reviewEngine}]: accuracy ${await page.locator('#review-box .accuracy .big-num').innerText()}, ${grades} graded turns`);
     // Eval graph: a line across the turns, and hovering shows a tooltip with the score.

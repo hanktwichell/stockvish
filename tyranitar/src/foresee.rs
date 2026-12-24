@@ -13,7 +13,7 @@ pub type Row = [f32; F + 2];
 pub struct View { pub js: [Vec<(Joint, f32)>; 2], pub a: Vec<f32> }
 pub fn view<J: Judge + ?Sized>(judge: &J, c: &Chart, b: &Battle, s: usize) -> View {
     let mut js: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for k in 0..2 { joints(b, k, 14, &mut js[k]); js[k].sort_by(|x, y| y.1.total_cmp(&x.1)); } js[s].truncate(100);
-    let ahead = |x: &Joint, y: &Joint| { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(c)); if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { judge.value(&g, c) } };
+    let ahead = |x: &Joint, y: &Joint| { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(c)); if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { judge.quick(&g, c) } };
     let o = 1 - s;
     if js[o].len() > 30 {      // the answers worth a look: the best against the likeliest actions, by the value and the rough score
         let few: Vec<Joint> = js[s].iter().take(6).map(|x| x.0).collect(); let mut v: Vec<(f32, (Joint, f32))> = js[o].iter().map(|e| (few.iter().map(|f| if o == 0 { ahead(&e.0, f) } else { 1.0 - ahead(f, &e.0) }).sum::<f32>() / few.len() as f32 + 0.05 * e.1, *e)).collect();
@@ -61,7 +61,7 @@ impl Reader {
 /// The same action, whether or not it Mega Evolves on the way
 pub fn alike(a: &Joint, b: &Joint) -> bool { (0..2).all(|i| match (a[i], b[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: s, target: t, .. }) => slot == s && target == t, (x, y) => x == y }) }
 /// An action of the other side: how likely each of the fitted players is to take it, then some other sensible player
-pub const KINDS: usize = 3;
+pub const KINDS: usize = 4;
 pub type Guess = (Joint, [f32; KINDS]);
 /// What `side` might do here, by each kind of player
 pub fn expect<J: Judge + ?Sized>(r: &[Reader], judge: &J, c: &Chart, b: &Battle, side: usize) -> Vec<Guess> {
@@ -79,6 +79,8 @@ pub const LEAST: f32 = 0.018;
 impl Watch {
     /// `start`: the kinds' chances before the first move; `cap`: how far to count on a prediction when it is surely one of them
     pub fn new(start: [f32; KINDS], cap: f32) -> Watch { let mut w = Watch { odds: start, cap, last: vec![] }; w.level(); w }
+    /// Only the first kind or a stranger
+    pub fn one(p: f32, cap: f32) -> Watch { let mut s = [0.0; KINDS]; s[0] = p; s[KINDS - 1] = 1.0 - p; Watch::new(s, cap) }
     /// Chances again, none of those we began with below the least (a kind that began with none stays out)
     fn level(&mut self) { for _ in 0..2 { let t: f32 = self.odds.iter().sum(); for x in &mut self.odds { if *x > 0.0 { *x = (*x / t).max(LEAST); } } } let t: f32 = self.odds.iter().sum(); self.odds.iter_mut().for_each(|x| *x /= t); }
     pub fn trust(&self) -> f32 { self.cap * (1.0 - self.odds[KINDS - 1]) }

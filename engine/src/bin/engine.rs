@@ -36,7 +36,7 @@ const PREVIEW_BOARDS: usize = 16;
 
 /// The model that plays, Stockvish Dragonite v1.x, as the ladder counts its versions (the crate's own version stays put: other
 /// builds lock it).
-const VERSION: &str = "1.5";
+const VERSION: &str = "1.9-candidate";
 
 /// `$VGC_BRING=1`, closed sheets: each unrevealed opponent entry's chance of having been brought, from the preview
 /// model's distribution over the opponent's picks given which entries have been seen (in place of a uniform
@@ -195,6 +195,11 @@ fn main() {
                 let op = parsed.as_ref().ok().and_then(|v| v.get("oppOpenings")).map(vgc::search::human::Openings::from_json);
                 let them = pos.as_ref().map(|p| 1 - p.side);
                 vgc::search::human::OPENINGS.with(|x| *x.borrow_mut() = them.zip(op.filter(|o| !o.games.is_empty())));
+                // who the opponent is, for a human model that knows some players by name (`oppWho`, `human::set_who`)
+                if let Some(t) = them {
+                    vgc::search::human::set_who(1 - t, None);
+                    vgc::search::human::set_who(t, parsed.as_ref().ok().and_then(|v| v["oppWho"].as_str()));
+                }
                 // our own turn 1s then and how those games ended (`ownOpenings`, `human::OwnOpenings`)
                 let us = parsed.as_ref().ok().and_then(|v| v.get("ownOpenings")).map(vgc::search::human::OwnOpenings::from_json);
                 vgc::search::human::OWN_OPENINGS.with(|x| *x.borrow_mut() = pos.as_ref().map(|p| p.side).zip(us.filter(|o| !o.games.is_empty())));

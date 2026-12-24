@@ -23,3 +23,9 @@ fn six(k: usize) -> Vec<Mon> { parse_teams(include_str!("../teams/ours.txt"), "o
     let t = parse_packed("farigiraf||sitrusberry|armortail|trickroom,helpinghand,psychic,protect|calm|29,,14,,23,||||50|]Indeedee-F||RockyHelmet|PsychicSurge|FollowMe,HelpingHand,TrickRoom,Protect|Sassy|9,,32,,25,||||50|").unwrap();
     assert_eq!(t.len(), 2); assert_eq!(t[0].spread.sp, [29, 0, 14, 0, 23, 0]); assert_eq!(t[1].item_id(), "rockyhelmet"); assert_eq!(t[1].moves.len(), 4); assert!(parse_packed("nobody||||tackle|calm|").is_none());
 }
+#[test] fn earlier_games_move_the_prediction_and_our_choice() {
+    use tyranitar::picks::Past; let ps = plans(6); let v = serde_json::json!({"oppPreview": {"n": 30, "leads": [[1, 0, 24], [2, 3, 6]], "brought": [30, 30, 24, 24, 6, 6]}, "ownResults": {"games": [[[2, 3], [2, 3, 0, 1], 0], [[3, 2], [2, 3, 0, 1], 0], [[0, 1], [0, 1, 2, 3], 1]]}});
+    let past = Past::read(&v); assert_eq!((past.leads.len(), past.ours.len()), (2, 3)); let mut q = vec![0.8 / 90.0; 90]; past.recall(&mut q, &ps); assert!((q.iter().sum::<f32>() - 0.8).abs() < 1e-3);
+    let lead = |a: u8, b: u8| ps.iter().zip(&q).filter(|(p, _)| p[..2] == [a, b]).map(|x| x.1).sum::<f32>(); assert!(lead(0, 1) > 0.4 && lead(2, 3) > lead(4, 5)); let w = past.worth(&ps); let at = |a: u8, b: u8| w[ps.iter().position(|p| p[..2] == [a, b]).unwrap()];
+    assert!(at(0, 1) > 0.0 && at(2, 3) < 0.0 && at(4, 5) == 0.0); let mut z = vec![0.8 / 90.0; 90]; Past::default().recall(&mut z, &ps); assert!(z.iter().all(|x| *x == 0.8 / 90.0)); assert!(Past::default().worth(&ps).iter().all(|x| *x == 0.0));
+}

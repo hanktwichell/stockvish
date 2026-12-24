@@ -1,0 +1,148 @@
+|t:|1798095151
+|gametype|doubles
+|player|p1|Opponent|266|1781
+|player|p2|Stockvish Bot|266|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798095160
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798095163
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|95/100
+|move|p2a: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|7/100
+|-status|p1a: Golisopod|brn
+|cant|p1a: Golisopod|flinch
+|
+|-damage|p1a: Golisopod|1/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798095165
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|6/100
+|-status|p1b: Primarina|par
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|62/155
+|move|p1b: Primarina|Hyper Voice|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|156/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Primarina|12/100 par|[from] item: Leftovers
+|-damage|p1a: Golisopod|0 fnt|[from] brn
+|faint|p1a: Golisopod
+|upkeep
+|
+|t:|1798095167
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798095169
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1798095170
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798095172
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798095174
+|move|p2b: Kingambit|Sucker Punch|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|10/210
+|-damage|p2b: Kingambit|110/207
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|8/100
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798095176
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798095178
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|win|Stockvish Bot

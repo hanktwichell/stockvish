@@ -1,0 +1,180 @@
+|t:|1798064056
+|gametype|doubles
+|player|p1|Opponent|lucas|1395
+|player|p2|Stockvishy|266|1587
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M, shiny|
+|poke|p1|Gardevoir, L50, M, shiny|
+|poke|p1|Indeedee-F, L50, F, shiny|
+|poke|p1|Starmie, L50, shiny|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798064078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Starmie|Starmie, L50, shiny|100/100
+|switch|p1b: Armarouge|Armarouge, L50, M, shiny|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1798064083
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Starmie|Flip Turn|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|62/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|-enditem|p1b: Armarouge|Weakness Policy
+|-boost|p1b: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1b: Armarouge|spa|2|[from] item: Weakness Policy
+|
+|t:|1798064086
+|switch|p1a: Indeedee|Indeedee-F, L50, F, shiny|100/100|[from] Flip Turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Armarouge|Expanding Force|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Heatran|94/198
+|faint|p2a: Raichu
+|move|p2b: Heatran|Flash Cannon|p1b: Armarouge
+|-resisted|p1b: Armarouge|1
+|-damage|p1b: Armarouge|32/100
+|
+|upkeep
+|
+|t:|1798064088
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Armarouge|atk|1
+|turn|2
+|
+|t:|1798064098
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Indeedee|Helping Hand|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Armarouge|Expanding Force|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Heatran|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Armarouge|1
+|-damage|p1a: Indeedee|63/100
+|-damage|p1b: Armarouge|5/100
+|
+|-heal|p1b: Armarouge|11/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|106/198|[from] Grassy Terrain
+|-heal|p1a: Indeedee|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798064098
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Armarouge|atk|1
+|turn|3
+|
+|t:|1798064102
+|switch|p1a: Starmie|Starmie, L50, shiny|100/100
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1b: Armarouge|[spread] 
+|-activate|p1b: Armarouge|move: Protect
+|-miss|p2b: Heatran|p1a: Starmie
+|
+|-heal|p1b: Armarouge|17/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|118/198|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798064115
+|move|p2a: Salamence|Hyper Voice|p1a: Starmie|[spread] p1a,p1b
+|-damage|p1a: Starmie|70/100
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|move|p1a: Starmie|Flip Turn|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-crit|p2b: Heatran
+|-damage|p2b: Heatran|44/198
+|
+|t:|1798064119
+|switch|p1a: Indeedee|Indeedee-F, L50, F, shiny|70/100|[from] Flip Turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2b: Heatran|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|37/100
+|-unboost|p1a: Indeedee|spd|1
+|
+|upkeep
+|
+|t:|1798064124
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798064138
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|88/172
+|-status|p2a: Salamence|psn
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|6/100
+|-damage|p1b: Sneasler|82/100
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|-damage|p2a: Salamence|67/172 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798064150
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Heatran|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Sneasler|45/100
+|faint|p1a: Indeedee
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-damage|p2a: Salamence|46/172 psn|[from] psn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798064154
+|switch|p1a: Starmie|Starmie, L50, shiny|70/100
+|turn|7
+|
+|t:|1798064161
+|move|p2b: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Salamence|Draco Meteor|p1a: Starmie
+|-damage|p1a: Starmie|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Starmie
+|
+|win|Stockvishy

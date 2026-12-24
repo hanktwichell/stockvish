@@ -1,0 +1,221 @@
+|t:|1798091533
+|gametype|doubles
+|player|p1|Stockvishy|266|1641
+|player|p2|Opponent|2|1730
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798091549
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Dragonite|Dragonite, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798091561
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|63/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Claw|p1b: Sneasler
+|-damage|p1b: Sneasler|11/155
+|move|p1a: Indeedee|Psychic|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798091575
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Dragonite|Extreme Speed|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Indeedee|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|43/100
+|
+|upkeep
+|
+|t:|1798091578
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798091586
+|switch|p2b: Gengar|Gengar-Mega, L50, M|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|67/100
+|
+|-heal|p2a: Rillaboom|73/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798091592
+|move|p1a: Indeedee|Helping Hand|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Gengar|Icy Wind|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Indeedee|151/177
+|-damage|p1b: Dragonite|124/168
+|-unboost|p1a: Indeedee|spe|1
+|-unboost|p1b: Dragonite|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Rillaboom|57/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2a: Rillaboom|32/100|[from] Recoil
+|-damage|p2a: Rillaboom|22/100|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2b: Gengar
+|-damage|p2b: Gengar|9/100
+|
+|-heal|p2b: Gengar|15/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798091593
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798091608
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2a: Rillaboom|19/100|[from] item: Life Orb
+|move|p1a: Basculegion|Aqua Jet|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p1a: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798091627
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|6
+|
+|t:|1798091634
+|switch|p2a: Dragonite|Dragonite, L50, M|43/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|107/168
+|cant|p1b: Dragonite|flinch
+|
+|-heal|p1a: Basculegion|27/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798091658
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|38/100
+|-unboost|p2b: Incineroar|def|1
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|63/100|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Incineroar|58/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798091666
+|switch|p2a: Rillaboom|Rillaboom, L50, M|25/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798091671
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-heal|p2a: Rillaboom|31/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|64/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798091694
+|move|p2a: Rillaboom|Low Kick|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|63/168
+|-damage|p2a: Rillaboom|21/100|[from] item: Life Orb
+|move|p1b: Dragonite|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Incineroar|52/100
+|faint|p2a: Rillaboom
+|move|p2b: Incineroar|Flare Blitz|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|30/168
+|-damage|p2b: Incineroar|47/100|[from] Recoil
+|
+|-heal|p2b: Incineroar|53/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798091706
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-heal|p2b: Incineroar|59/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798091709
+|move|p1b: Dragonite|Dragon Pulse|p2b: Incineroar
+|-damage|p2b: Incineroar|16/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2b: Incineroar|11/100|[from] Recoil
+|
+|win|Opponent

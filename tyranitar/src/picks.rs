@@ -34,6 +34,36 @@ pub fn sheet(a: &[f32], theirs: &[Plan], team: &[Mon], across: &[Mon]) -> Sheet 
     Sheet { plans, mons, ids: [team, across].map(|t| t.iter().map(|m| (m.sp, m.item_ix)).collect()) }
 }
 
+/// Earlier games against the same player with the same team
+#[derive(Clone, Debug, Default)]
+pub struct Past { /// how much they weigh together, how often each pair led and each Pokémon came, by its place in their team
+    pub n: f32, pub leads: Vec<([u8; 2], f32)>, pub brought: Vec<f32>, /// our leads with the team we have now, and whether we won
+    pub ours: Vec<([u8; 2], bool)> }
+impl Past {
+    /// From what the first engine's harness sends at team preview with `mem=` and `own`: `oppPreview` and `ownResults`
+    pub fn read(state: &serde_json::Value) -> Past {
+        let two = |x: &serde_json::Value| -> Option<[u8; 2]> { let f = |i: usize| x.get(i)?.as_u64().filter(|&k| k < 6).map(|k| k as u8); Some([f(0)?, f(1)?]) };
+        let h = &state["oppPreview"]; let list = |x: &serde_json::Value| x.as_array().cloned().unwrap_or_default();
+        Past { n: h["n"].as_f64().unwrap_or(0.0) as f32, leads: list(&h["leads"]).iter().filter_map(|x| Some((two(x)?, x.get(2)?.as_f64()? as f32))).collect(), brought: list(&h["brought"]).iter().map(|x| x.as_f64().unwrap_or(0.0) as f32).collect(),
+            ours: list(&state["ownResults"]["games"]).iter().filter_map(|x| Some((two(x.get(0)?)?, x.get(2)?.as_f64()? > 0.5))).collect() }
+    }
+    /// Moves a prediction towards what they brought before: the pair by how often it led, the two behind by the prediction and how often
+    /// each came. The prediction weighs as much as 12 games. Fitted on 1,161 ladder games against teams met before, where the surprise
+    /// fell from 3.26 to about 2.86
+    pub fn recall(&self, held: &mut [f32], plans: &[Plan]) {
+        let t: f32 = held.iter().sum(); let c: f32 = self.leads.iter().map(|x| x.1).sum(); if t <= 0.0 || c <= 0.0 || self.n <= 0.0 || self.brought.len() != 6 { return; } const K: f32 = 12.0; let n = self.n.max(c);
+        let odds: Vec<f32> = self.brought.iter().map(|b| { let r = (b + 0.47) / (n + 1.0); (r / (1.0 - r).max(0.05)).sqrt() }).collect(); let same = |p: &Plan, l: &[u8; 2]| p[..2].contains(&l[0]) && p[..2].contains(&l[1]);
+        let mut seen = vec![0.0; held.len()]; for (l, w) in &self.leads { let q: Vec<f32> = plans.iter().zip(held.iter()).map(|(p, h)| if same(p, l) { (h + 1e-6) * odds[p[2] as usize] * odds[p[3] as usize] } else { 0.0 }).collect(); let z: f32 = q.iter().sum(); if z > 0.0 { for (s, q) in seen.iter_mut().zip(&q) { *s += w / c * q / z; } } }
+        for (h, s) in held.iter_mut().zip(&seen) { *h = (K * *h + n * t * s) / (K + n); }
+    }
+    /// What our plans are worth beyond the table, from how the same leads did against them: the mean of our results less what we win on
+    /// the whole, shrunk by 20 games. Over 7,915 ladder games against teams met before, this foretold results with a slope of 1.2 (95% 0.9 to 1.5)
+    pub fn worth(&self, plans: &[Plan]) -> Vec<f32> {
+        let (n, w) = (self.ours.len() as f32, self.ours.iter().filter(|x| x.1).count() as f32); let m = (w + 5.0) / (n + 10.0);
+        plans.iter().map(|p| { let l: Vec<f32> = self.ours.iter().filter(|x| p[..2].contains(&x.0[0]) && p[..2].contains(&x.0[1])).map(|x| x.1 as u8 as f32 - m).collect(); l.iter().sum::<f32>() / (l.len() as f32 + 20.0) }).collect()
+    }
+}
+
 /// numbers learned of a species and an item, units for a Pokémon, numbers for a pair, units for a plan
 const SP: usize = 16; const IT: usize = 8; const T: usize = 32; const K: usize = 8; const U: usize = 16; const IN: usize = 3 * SP + IT + Q;
 /// A Pokémon's units see what is learned of it, its team and the other team, and what it can do in the matchup; a plan adds up its leads,

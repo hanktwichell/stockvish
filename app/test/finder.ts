@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { findTeams, testTeam } from '../src/engine/teamfinder.ts';
-import { race } from '../src/engine/race.ts';
+import { combined, race } from '../src/engine/race.ts';
 import { SetFactory, exportTeam, importTeam } from '../src/data/sets.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { loadFastGames } from '../src/engine/games-file.ts';
@@ -91,6 +91,24 @@ const one = [{ a: paste(mine), b: open.teams[0].paste, seed: 7, lo: 0, hi: 60, s
 assert.deepEqual([...fast.play(one)], [...fast.play(one)], 'repeatable');
 assert.deepEqual([...fast.play([{ ...one[0], lo: 20, hi: 40 }])], [...fast.play(one)].slice(20, 40), 'game numbers, not order, set the luck');
 assert.ok(fast.play([{ ...one[0], b: paste(weak) }]).reduce((a, b) => a + b, 0) > 50, 'beats a team that only protects');
+
+// The better player: the same luck, other plays.
+const wide = one.map(x => ({ ...x, wide: true }));
+assert.deepEqual([...fast.play(wide)], [...fast.play(wide)], 'repeatable');
+assert.notDeepEqual([...fast.play(wide)], [...fast.play(one)], 'another player');
+
+// Both players' games together: with many, the better one decides; teams it didn't play stay in between, on its scale.
+const tally = (...x: [number, number][]) => ({ sum: x.map(([rate, n]) => rate * n), count: x.map(([, n]) => n) });
+const fused = combined(tally([0.6, 1000], [0.56, 1000], [0.5, 1000], [0.48, 100]), tally([0.55, 2000], [0.6, 2000], [0, 0], [0, 0]));
+assert.ok(fused[1] > fused[0] && fused[0] > fused[2] && fused[1] - fused[0] < 0.05, `${fused}`);
+const higher = combined(tally([0.6, 1000], [0.5, 1000]), tally([0.7, 2000], [0.6, 2000])), level = combined(tally([0.6, 1000], [0.5, 1000]), tally([0.6, 2000], [0.5, 2000]));
+assert.ok(higher.every((x, i) => Math.abs(x - level[i] - 0.1) < 1e-9), 'a player that scores every team higher changes no ranking');
+const mixed = race(4, [10, { wide: 10 }]), seen: string[] = [];
+for (let next = mixed.next(); ; next = mixed.next(next.value.teams.map(t => new Array(10).fill(0).map((_, g) => +(g < 8 - t))))) {
+  if (next.done) { assert.deepEqual(next.value.slice(0, 2).map(x => x.i), [0, 1]); break; }
+  seen.push(`${next.value.teams.join()} ${next.value.lo}-${next.value.hi} ${next.value.wide}`);
+}
+assert.deepEqual(seen, ['0,1,2,3 0-10 false', '0,1 10-20 true'], 'the better player gets the last round');
 
 // Tournament ratings: found through luck, pulled toward the last regulation's, and capped for a team.
 const standings: Standing[] = [], filler = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];

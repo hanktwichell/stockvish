@@ -21,6 +21,8 @@ export interface MonBoard {
   /** Your side: in the 4 brought. Opponent: known to be brought (true), known not (false), unknown (undefined). */
   brought?: boolean;
   itemConsumed?: boolean;
+  /** Has used Revival Blessing (it has 1 PP, so it's gone for the game). */
+  revivalUsed?: boolean;
   /** Already Mega Evolved. */
   mega?: boolean;
   /** Already Terastallized. */

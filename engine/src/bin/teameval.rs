@@ -16,59 +16,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::{from_spec, Player};
-use vgc::search::preview::{preview_options, PreviewHistory};
-use vgc::sim::choice::TeamChoice;
+use vgc::search::preview::{real_pick, seen, PreviewHistory, Seen};
 use vgc::sim::Ctx;
 use vgc::state::*;
 use vgc::team::{parse_team_file, PokemonSet};
-
-/// One gauntlet team's previews as FILE has them.
-struct Seen {
-    games: f64,
-    hist: PreviewHistory,
-}
-
-fn seen(v: &serde_json::Value, name: &str, team: &[PokemonSet]) -> Seen {
-    let id = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase();
-    let ids: Vec<String> = team.iter().map(|s| id(&vgc::dex::dex().sp(s.species).name)).collect();
-    let at = |s: &str| {
-        let x = id(s);
-        let hit = ids.iter().position(|y| *y == x).or_else(|| ids.iter().position(|y| y.starts_with(&x) || x.starts_with(y.as_str())));
-        hit.unwrap_or_else(|| panic!("{name}: {s} isn't in the team")) as u8
-    };
-    let mut h = PreviewHistory::default();
-    for (k, n) in v["leads"].as_object().into_iter().flatten() {
-        let (a, b) = k.split_once('+').unwrap_or_else(|| panic!("{name}: lead pair {k}"));
-        let n = n.as_f64().unwrap_or(0.0) as f32;
-        h.leads.push(((at(a), at(b)), n));
-        h.n += n;
-    }
-    for (k, n) in v["seen"].as_object().into_iter().flatten() {
-        h.brought[at(k) as usize] = n.as_f64().unwrap_or(0.0) as f32;
-    }
-    Seen { games: v["games"].as_f64().unwrap_or(h.n as f64), hist: h }
-}
-
-/// A pick drawn from those previews and the human model's.
-fn real_pick(b: &Battle, side: usize, h: &PreviewHistory, rng: &mut Xoshiro) -> TeamChoice {
-    let opts = preview_options(b.sides[side].n as usize);
-    let mut q = h.probs(&opts);
-    if let Some(hm) = vgc::search::human::model() {
-        let m = hm.preview_probs(b, side, &opts);
-        let w = h.n / (h.n + 3.0);
-        if m.len() == q.len() {
-            q.iter_mut().zip(&m).for_each(|(a, b)| *a = w * *a + (1.0 - w) * b);
-        }
-    }
-    let mut r = rng.random(1 << 24) as f32 / (1 << 24) as f32 * q.iter().sum::<f32>();
-    for (o, p) in opts.iter().zip(&q) {
-        if r < *p {
-            return *o;
-        }
-        r -= p;
-    }
-    opts[opts.len() - 1]
-}
 
 /// `real`: the side that previews as real players did with its team, and those previews.
 fn play(a: &mut dyn Player, b: &mut dyn Player, t0: &[PokemonSet], t1: &[PokemonSet], seed: u64, real: Option<(usize, &PreviewHistory)>) -> f32 {

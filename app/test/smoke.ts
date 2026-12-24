@@ -10,7 +10,8 @@ import { analysePreview } from '../src/engine/preview.ts';
 import { bestMove } from '../src/engine/search.ts';
 import { boardReport } from '../src/engine/report.ts';
 import { reviewGame } from '../src/engine/review.ts';
-import { inferReplaySets } from '../src/engine/replay-board.ts';
+import { inferReplaySets, boardFromReplay } from '../src/engine/replay-board.ts';
+import { positionLog } from '../src/engine/position-log.ts';
 import { parseReplay } from '../src/data/replay.ts';
 import { readFileSync } from 'node:fs';
 import { getPool } from '../src/engine/pool.ts';
@@ -70,6 +71,17 @@ const review = await reviewGame(replay, 0, factory, 'fast', undefined, 3);
 assert.equal(review.turns.length, 3);
 assert.ok(review.turns.some(t => t.grade), 'review grades at least one turn');
 console.log(`Review: ${review.turns.map(t => t.grade || 'skipped').join(', ')} — accuracy ${review.accuracy}`);
+// With one Pokémon left the engine writes "move 4" where we write "move 4, pass": both have a name. And it's asked about the play that was made.
+const last = replay.turns.flatMap(t => ([0, 1] as const).map(side => ({ t: t.turn, side, out: t.sides[side].mons.filter(m => m.slot !== null && !m.fainted).length }))).find(x => x.out === 1);
+if (last) {
+  const { labels } = positionLog(boardFromReplay(replay, last.t, last.side, inferReplaySets(replay, factory), 'open'), factory), lone = Object.keys(labels).filter(c => /^move \d/.test(c) && !c.includes(','));
+  assert.ok(lone.length && lone.every(c => labels[c].length), 'a lone Pokémon’s choices are named');
+}
+assert.ok(last, 'the game has such a turn');
+const asked: any[] = [], fake = { ask: async (m: any) => { asked.push(m); return m.op === 'policy' ? { op: 'policy', policy: [] } : { values: [[m.plays?.[0] || 'move 1', 0.5]], policy: [], value: 0.5 }; } };
+const rusty = await reviewGame(replay, 0, factory, 'fast', undefined, 2, { engine: fake, ms: 1 });
+assert.ok(asked.filter(m => m.op === 'best').every(m => m.plays?.length), 'the review asks about the plays that were made');
+assert.ok(rusty.turns.every(t => t.grade === 'best'), 'and marks them');
 // Open team sheets (|showteam|) carry no EVs / SP: inference fills spreads and keeps the nature.
 const sheet = { ...replay, sets: [replay.teams[0].map(sp => ({ ...factory.likelySet(sp), evs: undefined as any, nature: 'Hasty' })), null] as any };
 const filled = inferReplaySets(sheet, factory)[0];

@@ -5,7 +5,7 @@
 //!
 //! Writes OUT_PREFIX.x (f32 rows of `human::N` features, little-endian) and OUT_PREFIX.g (per row, two i32: the
 //! decision's number and 1 if chosen) OUT_PREFIX.ex (per row, `human::option_ids`' five i32) and OUT_PREFIX.id (per row, two i32: the Pokémon's base species and the
-//! option's move, -1 a switch, -2 pass, -3 Struggle). A choice whose option can't be told (an unknown move, an ambiguous target)
+//! option's move, -1 a switch, -2 pass, -3 Struggle), and OUT_PREFIX.d (per decision, a line "BATTLE_ID SIDE TURN"). A choice whose option can't be told (an unknown move, an ambiguous target)
 //! is left out.
 //!
 //! With LOGACTS_SIDE_RATING=LO[:HI] set, only the choices of a side whose own rating is in [LO, HI) (0 for an
@@ -18,6 +18,8 @@
 //! With LOGACTS_CALIB=MOVE,MOVE,... (move ids, e.g. followme,ragepowder,trickroom), in --score mode also each of
 //! those moves' calibration where it was legal: the probability the model gave it against how often it was chosen,
 //! in all and by the Pokémon's species.
+//! With VGC_WHO=FILE (lines "BATTLE_ID NAME"), the choices are those of a player of that name, for a model that knows
+//! some players by name (`human::set_who`).
 //! With LOGACTS_SIDES=FILE (lines "BATTLE_ID SIDE", SIDE 0 for p1), only those sides' choices: e.g. the ladder
 //! opponents' in our own games.
 //! With LOGACTS_DUMP=FILE, in --score mode also each choice as a JSON line: battle, turn, side, slot, species, the
@@ -41,6 +43,12 @@ fn fnv(s: &str) -> u64 {
     h
 }
 
+/// `$VGC_WHO` (lines "BATTLE NAME"): who the opponent was in each battle, for a human model that knows players by name.
+fn who_file() -> std::collections::HashMap<String, String> {
+    let Ok(f) = std::env::var("VGC_WHO") else { return Default::default() };
+    std::fs::read_to_string(f).expect("$VGC_WHO").lines().filter_map(|l| l.split_once(' ').map(|(a, b)| (a.to_string(), b.trim().to_string()))).collect()
+}
+
 fn main() {
     let mut a: Vec<String> = std::env::args().collect();
     let pairs = a.iter().any(|x| x == "--pairs");
@@ -57,6 +65,7 @@ fn main() {
         let mut it = x.split(':').map(|y| y.parse::<i64>().unwrap());
         (it.next().unwrap(), it.next().unwrap_or(i64::MAX))
     });
+    let who = who_file();
     let sides_only: Option<std::collections::HashSet<(String, usize)>> = std::env::var("LOGACTS_SIDES").ok().map(|f| {
         std::fs::read_to_string(f)
             .unwrap()
@@ -89,6 +98,7 @@ fn main() {
     let mut og = std::io::BufWriter::new(std::fs::File::create(format!("{}.g", a[2])).unwrap());
     let mut oe = std::io::BufWriter::new(std::fs::File::create(format!("{}.ex", a[2])).unwrap());
     let mut oi = std::io::BufWriter::new(std::fs::File::create(format!("{}.id", a[2])).unwrap());
+    let mut od = std::io::BufWriter::new(std::fs::File::create(format!("{}.d", a[2])).unwrap());
     let (mut opx, mut opg) = if pairs {
         (
             Some(std::io::BufWriter::new(std::fs::File::create(format!("{}.px", a[2])).unwrap())),
@@ -149,6 +159,8 @@ fn main() {
                     continue;
                 }
             }
+            vgc::search::human::put_who([None, None]);
+            vgc::search::human::set_who(s, who.get(g).map(|x| x.as_str()));
             let mut matched: Vec<(usize, Vec<SlotChoice>, usize)> = vec![];
             for k in 0..2usize {
                 let act = &v["acts"][s][k];
@@ -300,6 +312,7 @@ fn main() {
                     }
                     rows += 1;
                 }
+                writeln!(od, "{g} {s} {turn}").unwrap();
                 decisions += 1;
             }
             if score && hm.is_some() {

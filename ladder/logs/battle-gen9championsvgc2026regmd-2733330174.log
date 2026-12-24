@@ -1,0 +1,143 @@
+|t:|1798033133
+|gametype|doubles
+|player|p1|Opponent|101|1682
+|player|p2|Stockvishy|266|1861
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798033159
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Floette|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798033172
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Incineroar|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|137/157
+|cant|p2a: Sneasler|flinch
+|move|p2b: Salamence|Hyper Voice|p1b: Floette|[spread] p1a,p1b
+|-damage|p1a: Incineroar|66/100
+|-damage|p1b: Floette|72/100
+|move|p1b: Floette|Dazzling Gleam|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Sneasler|32/157
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798033174
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|2
+|
+|t:|1798033186
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|move|p2b: Heatran|Flash Cannon|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1798033198
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798033208
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Sneasler|Dire Claw|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Basculegion|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Basculegion|66/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798033209
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798033218
+|switch|p1a: Floette|Floette-Mega, L50, F|72/100
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|32/100
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Sneasler|41/157|[from] Grassy Terrain
+|-heal|p1a: Floette|38/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798033228
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Floette|44/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798033233
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|5/100
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom
+|-damage|p2b: Rillaboom|111/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Kingambit|87/100|[from] item: Life Orb
+|
+|win|Opponent

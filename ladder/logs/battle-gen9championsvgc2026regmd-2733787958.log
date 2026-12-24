@@ -1,0 +1,177 @@
+|t:|1798115116
+|gametype|doubles
+|player|p1|Opponent|170|1774
+|player|p2|Stockvishy|266|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798115124
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1798115126
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|168/177
+|move|p2b: Excadrill|High Horsepower|p1b: Incineroar|[miss]
+|-miss|p2b: Excadrill|p1b: Incineroar
+|cant|p2a: Tyranitar|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Incineroar|94/100|[from] Sandstorm
+|-damage|p1a: Farigiraf|93/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798115129
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Farigiraf|Psyshock|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Tyranitar|Rock Slide|p1b: Incineroar|[spread] p1a,p1b
+|-crit|p1a: Farigiraf
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Farigiraf|49/100
+|-damage|p1b: Incineroar|51/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|74/100|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|68/100|[from] Sandstorm
+|-damage|p1b: Incineroar|45/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798115131
+|move|p1b: Incineroar|Flare Blitz|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|-damage|p1b: Incineroar|15/100|[from] Recoil
+|move|p1a: Farigiraf|Psyshock|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Tyranitar|Rock Slide|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Farigiraf|45/100
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|38/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798115132
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798115135
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|32/100|[from] Sandstorm
+|-damage|p1b: Primarina|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1a: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|177/177|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798115138
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Primarina|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Primarina|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Rillaboom|151/207|[from] Recoil
+|
+|-weather|none
+|-heal|p1a: Farigiraf|45/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|163/207|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798115139
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798115142
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|81/183
+|-damage|p2b: Rillaboom|3/207
+|move|p2a: Gholdengo|Make It Rain|p1b: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Regidrago|14/100
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Farigiraf
+|
+|-heal|p1b: Regidrago|20/100y|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|92/183|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|15/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798115144
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

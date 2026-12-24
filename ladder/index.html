@@ -93,7 +93,7 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar, a rebuild from scratch, is starting to play here too. The accounts are Stockvishy, Stockvish Bot and Stockvish 1.0 (paused), in [Gen 9 Champions] VGC 2026 Reg M-D. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar and Salamence, two rebuilds from scratch, play here too. The accounts are Stockvishy, Stockvish Bot and Stockvish 1.0 (paused), in [Gen 9 Champions] VGC 2026 Reg M-D. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">All accounts</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -140,6 +140,7 @@
     <div class="scroll"><table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <div id="bo3-card"></div>
   <div id="combo-cards"></div>
   <div id="pilot-cards"></div>
 </main>
@@ -156,7 +157,7 @@ const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
 const mons = (all, brought) => '<div class="mons">' + all.map(m =>
   `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
 
-const vname = n => { const v = versions.find(v => v.version === n); return v && v.kind === 'tyranitar' ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
+const vname = n => { const v = versions.find(v => v.version === n); return v && /^(tyranitar|salamence)$/.test(v.kind) ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
 
 const view = () => games.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
 
@@ -226,16 +227,16 @@ function gridTable(v) {
     ${R.teams.map(t => `<tr><td>${esc(t.team)}</td><td class="num">${num(t)}<div class="small">${rec(t)}</div></td>${R.arms.map(a => { const c = by.get(t.team + '|' + a.arm); return `<td class="num"${on(c) ? '' : ' style="color:var(--muted)"'}>${Math.round(c.rating)}<div class="small">${rec(c)}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details></section>`;
 }
 
-// A version with `trial` ({start, per, teams, sides: [{name, version, arm}, …]}): two models on the same teams, dealt together from `start`.
+// A version with `trial` ({start, per, teams, sides: [{name, version, arm}, …], arms}): two models on the same teams, dealt together from `start`; a side without `arm` counts all of `arms`.
 function trialTable(v) {
   if (!v.trial || !v.trial.start) return '';
-  const x = v.trial, S = x.sides.map(s => games.filter(g => g.version === s.version && g.arm === s.arm && g.date >= x.start && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot)));
+  const x = v.trial, S = x.sides.map(s => games.filter(g => g.version === s.version && (s.arm ? g.arm === s.arm : x.arms.includes(g.arm)) && g.date >= x.start && /^(win|loss)$/.test(g.result) && (!state.bot || g.bot === state.bot)));
   const cell = gs => { const w = gs.filter(g => g.result === 'win').length; return `<td class="num">${w}-${gs.length - w}</td><td class="num">${pct(w, gs.length)}</td>`; };
   const rate = gs => { const p = gs.length > 9 ? performance(gs) : null; return `<td class="num" colspan="2">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td>`; };
   const p = S.map(gs => gs.filter(g => g.result === 'win').length / (gs.length || 1)), d = 100 * (p[0] - p[1]), se = 100 * Math.sqrt(p.reduce((a, q, i) => a + q * (1 - q) / (S[i].length || 1), 0));
   const n = S.map(gs => gs.length), names = x.sides.map(s => esc(s.name));
   return `<section class="part"><h2>${names.join(' against ')}, on the ladder</h2>
-    <p class="note">Both play the same ${x.teams.length} teams, shuffled together in one run. They face the ladder’s opponents, not each other: ${n[0]} and ${n[1]} games so far, aiming for ${x.per} each. ${Math.min(...n) > 9 ? `${names[0]}’s win rate is ${Math.abs(d).toFixed(1)} points ${d < 0 ? 'lower' : 'higher'}, ±${se.toFixed(1)} (one standard error); a difference smaller than about twice that could be luck. ` : ''}Performance is the rating at which the expected wins against the opponents met equal the actual wins.</p>
+    <p class="note">Both play the same ${x.teams.length} teams${x.arms ? ` in the same ${x.arms.length} play styles` : ''}, shuffled together in one run. They face the ladder’s opponents, not each other: ${n[0]} and ${n[1]} games so far, aiming for ${x.per} each. ${Math.min(...n) > 9 ? `${names[0]}’s win rate is ${Math.abs(d).toFixed(1)} points ${d < 0 ? 'lower' : 'higher'}, ±${se.toFixed(1)} (one standard error); a difference smaller than about twice that could be luck. ` : ''}Performance is the rating at which the expected wins against the opponents met equal the actual wins.</p>
     <div class="scroll"><table><thead><tr><th>Team</th>${names.map(s => `<th class="num">${s}</th><th class="num">Win rate</th>`).join('')}</tr></thead><tbody>` +
     x.teams.map(t => `<tr><td>${esc(t)}</td>${S.map(gs => cell(gs.filter(g => g.team === t))).join('')}</tr>`).join('') + `<tr><td><b>All teams</b></td>${S.map(cell).join('')}</tr><tr><td>Performance</td>${S.map(rate).join('')}</tr></tbody></table></div></section>`;
 }
@@ -349,14 +350,32 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => v.kind === 'tyranitar' && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => /^(tyranitar|salamence)$/.test(v.kind) && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
-function render() { state.shown = 25; versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+// The best-of-three ladder (bo3.json): matches, not games; it has its own ratings.
+let bo3 = [];
+function bo3Table() {
+  const box = $('bo3-card');
+  if (!bo3.length) { box.innerHTML = ''; return; }
+  const all = bo3.filter(m => (!state.bot || m.bot === state.bot) && (!state.ver || m.version === state.ver)), wl = ms => { const w = ms.filter(m => m.result === 'win').length; return `${w}-${ms.filter(m => m.result === 'loss').length}`; };
+  const keys = [...new Set(all.map(m => [m.version, m.bot, m.team].join('|')))];
+  const rows = keys.map(k => { const ms = all.filter(m => [m.version, m.bot, m.team].join('|') === k), g = ms.reduce((a, m) => [a[0] + m.wins, a[1] + m.losses], [0, 0]), p = performance(ms), rated = ms.filter(m => m.ratingAfter != null), w = ms.filter(m => m.result === 'win').length;
+    return `<tr><td>${esc(vname(ms[0].version))}</td><td>${esc(ms[0].team)}</td><td class="num">${wl(ms)}</td><td class="num">${pct(w, ms.length)}</td><td class="num">${g[0]}-${g[1]}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${rated.length ? `${rated[0].ratingAfter}<div class="small">highest ${Math.max(...rated.map(m => m.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('');
+  const list = all.slice(0, state.bo3Shown || 10).map(m => `<tr><td class="num">${esc(m.date.slice(5, 16).replace('T', ' '))}</td><td><b>${m.result === 'win' ? 'Win' : m.result === 'loss' ? 'Loss' : 'Tie'}</b> ${m.wins}-${m.losses}</td><td>${esc(vname(m.version))}</td><td class="num">${m.oppRating ?? '–'}</td><td style="min-width:14rem">${esc(m.oppTeam.join(', '))}</td><td class="links">${m.games.map((g, i) => g.replay ? `<a href="${esc(g.replay)}">Game ${i + 1}</a>` : `Game ${i + 1} `).join('')}</td></tr>`).join('');
+  box.innerHTML = `<section class="part"><h2>Best of three</h2>
+    <p class="note">A second ladder: up to three games against the same opponent with the same teams, and one rating change per match. Showdown shows both team sheets in every match there. Its ratings are separate, so these matches aren’t counted anywhere else on this page. Performance is the rating at which the expected match wins equal the actual ones.</p>
+    ${all.length ? `<div class="scroll"><table><thead><tr><th>Version</th><th>Team</th><th class="num">Matches</th><th class="num">Win rate</th><th class="num">Games</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h3>Latest matches</h3><div class="scroll"><table><thead><tr><th class="num">Date (UTC)</th><th>Result</th><th>Version</th><th class="num">Opponent’s rating</th><th>Their team</th><th>Replays</th></tr></thead><tbody>${list}</tbody></table></div>
+    ${all.length > (state.bo3Shown || 10) ? '<button class="more" id="more-bo3">Show more matches</button>' : ''}` : '<p>No best-of-three matches for this choice.</p>'}</section>`;
+  if ($('more-bo3')) $('more-bo3').onclick = () => { state.bo3Shown = (state.bo3Shown || 10) + 50; bo3Table(); };
+}
+
+function render() { state.shown = 25; bo3Table(); versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -391,6 +410,7 @@ fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   if (known.length) $('sub').insertAdjacentHTML('beforeend', ` Showdown pairs a bot only with other bots and with players who agreed to meet them, so ${(100 * vsBots / known.length).toFixed(0)}% of these games were against other bots.`);
   $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
   setup(); render();
+  fetch('bo3.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {matches: []}).then(b => { bo3 = b.matches; bo3Table(); }).catch(() => {});
 }).catch(e => { $('t-rec').textContent = 'The games did not load'; $('sub').textContent = 'Reload the page to try again. The reason given was: ' + e.message; });
 </script>
 </body>

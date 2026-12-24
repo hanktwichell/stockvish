@@ -34,7 +34,7 @@ const hasSpread = (set: PokemonSet) => !!set.evs && Object.values(set.evs).some(
 
 const baseId = (name: string) => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));
 /** Same Pokémon, allowing for formes (Floette vs Floette-Eternal, Charizard-Mega-Y vs Charizard). Species Clause makes this safe within a side. */
-const samePokemon = (a: string, b: string) => {
+export const samePokemon = (a: string, b: string) => {
   const x = baseId(a), y = baseId(b);
   return x === y || x.startsWith(y) || y.startsWith(x);
 };
@@ -49,6 +49,7 @@ function monBoard(m: ReplayMonState | undefined, species: string, set: PokemonSe
     boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
     protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
   };
+  if (m.revivalUsed) out.revivalUsed = true;
   if (withSet) out.set = set; else out.known = knownOf(m);
   if (fx.encoreMove) out.encore = { move: fx.encoreMove, turns: fx.encoreTurns || 3 };
   if (fx.subHp > 0) out.substituteHp = fx.subHp;
@@ -96,7 +97,7 @@ export function labelMatches(label: string, x: ReplayAction): boolean {
   if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo || '');
   const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
   if (!m || toID(m[3]) !== toID(x.move || '') || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+  return !m[4] || !x.targetSpecies || !!x.unsure || samePokemon(m[4], x.targetSpecies);
 }
 
 /** Rank (0-based) of the played actions among the engine's plays, or -1 if absent. */

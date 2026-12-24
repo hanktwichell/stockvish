@@ -50,6 +50,7 @@ function hardest(games) {
 	}).filter(o => o.w + o.l >= 5 && o.short >= 1.5).sort((a, b) => b.short - a.short).slice(0, 3).map(({ short, ...o }) => o);
 }
 
+const members = sets => sets.map(s => { const m = Dex.megaFor(s.species, s.item), sp = m ?? Dex.species(s.species); return { species: s.species, mega: m?.name ?? null, item: s.item, ability: s.ability, nature: s.nature, types: sp?.types ?? [], moves: s.moves }; });
 const byTeam = by(played, g => g.team);
 const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 	const [team, pilot] = k.split('|'), now = gs.filter(g => ver(g) === NOW), before = gs.filter(g => ver(g) === BEFORE);
@@ -58,11 +59,37 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 	const sets = parseTeam(paste);
 	return {
 		team: shown(team), pilot, now: now.length >= MIN ? perf(now) : null, before: before.length >= MIN ? perf(before) : null,
-		members: sets.map(s => { const m = Dex.megaFor(s.species, s.item), sp = m ?? Dex.species(s.species); return { species: s.species, mega: m?.name ?? null, item: s.item, ability: s.ability, nature: s.nature, types: sp?.types ?? [], moves: s.moves }; }),
+		members: members(sets),
 		hardest: hardest(byTeam.get(team)), paste: exportTeam(sets),
 	};
 }).filter(r => r.now || r.before)
 	.sort((a, b) => !!b.now - !!a.now || (b.now ?? b.before).rating - (a.now ?? a.before).rating);
+
+// teams on trial since the rotation: every game of that team on that version, whatever the pilot style. A team with
+// too few games for a rating shows its simulator result ([file in results/engine, id] there) instead.
+const ENOUGH = 20; // no rating before this many games
+const TRIALS = [
+	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
+	{ team: 'Team A Fake Out (forge)', version: '1.7', name: 'Team A with Fake Out', ended: 'Ended early for v1.8' },
+	{ team: 'Team A (run5 built-02)', version: '1.7', name: 'Team A', plan: 250 },
+	{ team: 'Mega Raichu-Y + Mega Salamence + Basculegion (match-built)', version: '1.5', name: 'Mega Raichu-Y + Mega Salamence + Basculegion', styles: true },
+	{ team: 'Rain: Mega Golisopod + Mega Raichu-X + Archaludon', version: '1.5', styles: true, plan: 180, name: 'Rain', sim: ['weather-strong', 'rain-archalud-basculeg-farigira'] },
+	{ team: 'Dual weather: Mega Charizard-Y + Pelipper + Archaludon', version: '1.5', styles: true, plan: 180, name: 'Dual weather', sim: ['weather-strong', 'dual-pelipper-garchomp'] },
+	{ team: 'Charizard sun: Mega Charizard-Y + Mega Metagross', version: '1.5', styles: true, plan: 180, name: 'Charizard sun', sim: ['weather-strong', 'zard-metagross-ladder'] },
+	{ team: 'Torkoal sun: Mega Delphox + Mega Staraptor', version: '1.5', styles: true, plan: 180, name: 'Torkoal sun', sim: ['weather-strong', 'tork-delphox-farigira-kingambi'] },
+];
+const trials = TRIALS.map(t => {
+	const gs = raw.games.filter(g => g.team === t.team && g.oppRating && ver(g) === t.version);
+	if (!pastes[t.team]) throw new Error(`no paste for trial team ${t.team}`);
+	const simOf = id => JSON.parse(fs.readFileSync(path.join(ROOT, `results/engine/${t.sim[0]}.json`), 'utf8')).rows.find(r => r.id === id);
+	const s = t.sim && gs.length < ENOUGH ? simOf(t.sim[1]) : null;
+	return {
+		team: t.name, version: t.version, styles: !!t.styles, plan: t.plan ?? null, ended: t.ended ?? null, w: gs.filter(g => g.result === 'win').length, l: gs.filter(g => g.result !== 'win').length, now: gs.length >= ENOUGH ? perf(gs) : null,
+		sim: s && { wr: s.wr, se: s.sd, base: simOf('team-a').wr },
+		members: members(parseTeam(pastes[t.team])), paste: exportTeam(parseTeam(pastes[t.team])),
+	};
+});
+for (const t of trials) console.log(`trial ${t.team} v${t.version}: ${t.now ? `${t.now.rating} ± ${t.now.se} ${t.now.w}-${t.now.l}` : `${t.w}-${t.l}, simulator ${t.sim?.wr}`}`);
 const out = path.resolve(args.out ?? path.join(ROOT, 'site/ladder.json'));
-fs.writeFileSync(out, JSON.stringify({ updated: played.reduce((a, g) => (g.date > a ? g.date : a), ''), version: NOW, games: played.length, rows }, null, 1) + '\n');
+fs.writeFileSync(out, JSON.stringify({ updated: played.reduce((a, g) => (g.date > a ? g.date : a), ''), version: NOW, games: played.length, rows, trialsTo: raw.games.reduce((a, g) => (g.date > a ? g.date : a), ''), trials }, null, 1) + '\n');
 for (const r of rows) console.log(`${r.team} (${r.pilot}): ${r.now ? `now ${r.now.rating} ± ${r.now.se} ${r.now.w}-${r.now.l}` : ''}${r.before ? ` qualifier ${r.before.rating} ± ${r.before.se} ${r.before.w}-${r.before.l}` : ''}; hardest ${r.hardest.map(o => `${o.name} ${o.w}-${o.l}`).join('; ')}`);

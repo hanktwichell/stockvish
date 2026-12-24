@@ -16,10 +16,11 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
+- **Revival Blessing:** the board, both kinds of search and the Showdown player choose whom to bring back, and remember that the move is spent.
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
-- **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
+- **Game review** ("Stockvish analysis"): every turn of a replay marked in chess.com's classes, Brilliant to Blunder, with an accuracy score.
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
@@ -52,8 +53,29 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Surer, faster team ranking:** finalists race, so the leading teams get most of the games, and each win rate shows its margin of luck.
 - **Bars in the options tables**, for mixes, likelihoods and win chance given up.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
+- **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
+- **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
+- **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
+- **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
+- **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
+
+- **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 
 ## Next up
+
+0. **The meta forecast, next steps.**
+   - Score the January 2027 forecast once Atlanta, Sydney, Mérida and Birmingham are played, then refresh weekly with new online events.
+   - Bring in what kind of event it is: Worlds, with its invited field, was the worst forecast.
+   - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
+   - Battle logs of large online tournaments, if enough players' replays are public.
+
+0. **Watching a match, next steps.**
+   - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
+   - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
+   - Put in a turn the page missed. A misread turn can be corrected or taken out, but not added.
+   - See what broadcasts really show when a game ends. No real picture of it was found, so the page goes by the faints. A result screen that names the winner would settle forfeits too.
+   - Tell who lost when both sides' last Pokémon faint in one turn. The page asks for now.
+   - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
    - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
@@ -66,7 +88,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
-   - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Closed-sheet follow-ups.**
    - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
    - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).
@@ -89,8 +110,9 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Re-run `scripts/finder-vs-tournaments.ts` and `.py` when a regulation has a few new events, and check the weights still hold.
    - The quick games overrate Indeedee-F with Armarouge (52% where real teams won 45% in Reg M-C). Find out which habit of the pilots causes it.
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
-   - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). The points gained; the items and moves came out level with the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves, not for more precision.
-   - Choose items and moves with a stronger player. The quick pilots' favourites beat the most common sets, but a second round of them gained nothing with Tyranitar's strongest player. Its games are far slower, so let the quick ones shortlist and the strong one decide.
+   - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). With a strong player they win 1.5 points more than the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves.
+   - Tried: a strong player picking among the quick one's favourite items and moves. It mostly agrees, and its other picks win no more ([BENCHMARKS.md](BENCHMARKS.md#letting-a-strong-player-pick-the-items-and-moves)). Sets are about as good as this kind of tuning gets.
+   - Done: a better player for the finder's last rounds, at Deep only. It adds 0.2 to 0.4 points to the best team and stops its games flattering it; at Fast and Normal luck hides the difference ([BENCHMARKS.md](BENCHMARKS.md#a-better-player-for-the-finders-last-race)). More would need a better quick player: it still picks who gets that far.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 

@@ -56,7 +56,7 @@ Click **Find best teams**. You can optionally:
 Each result shows:
 
 - **what to expect in real matches** against tournament teams, for two equally good players. It weighs two things the way real results say they should count:
-  - its win rate in simulated games against the metagame: recent tournament top-cut teams plus teams sampled from usage stats
+  - its win rate in simulated games against the metagame (see **Test against** below)
   - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
 - just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
 - **tuned sets:** where another set people run did better than a Pokémon's most common one, what's different and what that won over thousands of games in real tournament teams
@@ -83,6 +83,15 @@ Each result shows:
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
 - **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** loads that player's exact list as an open sheet, and **Use as my team** loads it as yours (stat points aren't published, so those are the usual ones). Where a list isn't available, **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones.
 
+**Test against** picks who the simulated games are against: the field forecast for the next major (real teams with their real sets, the default where there is one), or recent top cuts and teams drawn from usage.
+
+### Meta
+
+- **What people will bring** to the next major: each Pokémon's share of teams with a likely range, next to the last major and the latest week online.
+- **What to bring against it:** eight teams people have played, with their real records. Load one as yours or as the opponent, or test it against the forecast field.
+- **The season so far:** every Champions major, who won, what did well and badly, and how the next one answered.
+- **How far to trust it:** the blind test. The method is in [docs/META.md](docs/META.md).
+
 ### Battle Assistant
 
 0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, or press **Browse top-rated games** to pick from the highest-rated public games of the selected regulation. Then choose which player you are and pick a turn.
@@ -95,9 +104,12 @@ Each result shows:
    - Sets nobody showed are guessed from what was revealed and from teams like theirs. Games with open team sheets use the real sets.
    - After **Find best move**, the result shows what the player actually clicked on that turn and where the engine ranks it.
    - **Review the game** grades every turn of the chosen player's game, like a chess engine's analysis.
-     - Each turn gets a verdict: ★ Best, ! Excellent, ✓ Good, ?! Inaccuracy, ? Mistake or ?? Blunder.
+     - Plays are marked in chess.com's words: !! Brilliant, ! Great, ★ Best, ✓ Good, ≡ Book, ✕ Miss, ? Mistake and ?? Blunder. What lies between Good and Mistake isn't marked.
+       - **Brilliant** and **Great** are the engine's best play when few people would find one as good (at most 3 in 100, or 10 in 100) and the usual play is much worse.
+       - **Book** is a usual, sound first turn. **Miss** lets a winning position go to about even.
+       - Brilliant, Great and Book need Stockvish Dragonite, which knows how people play.
      - Each turn shows the engine's preferred play and an overall accuracy score.
-     - An **eval graph** plots how good the position was turn by turn, with the inaccuracies, mistakes and blunders marked. Click a point to load that turn.
+     - An **eval graph** plots how good the position was turn by turn, with the brilliant and great moves, misses, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
    - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay. **Daily puzzle** is the same game and turn for everyone that day (UTC). Only your first answer counts, and it keeps a streak.
    - **Review player** takes a Showdown username and reviews their most recent public games in the regulation (3 to 20). You get:
@@ -105,6 +117,10 @@ Each result shows:
      - **What to work on**: the mistake patterns they repeat (Protected when attacking was better, stayed in when a switch was better, wrong target...), ranked by how many position points they cost
      - the costliest turns, each with an **Open** button that loads it onto the board
 1. **Teams.** Choose **Open** or **Closed** team sheets.
+   - **From a picture** (above either team box) reads a screenshot of Pokémon Champions' team screen instead, in any of the game's languages. Choose, drop or paste the picture, or give a link to a post on X that has one.
+     - The **Moves** tab gives the Pokémon, items, abilities and moves. Add the **Stats** tab (as a second picture, or both in one) for the exact natures and stat points; without it they're the usual ones.
+     - Anything hard to read is listed under the team, with what the picture seemed to say. A picture too blurry to trust is refused.
+     - Pictures are read on your device and never uploaded. The first one downloads the text reader (about 5 MB). A post link is looked up through fxtwitter.com.
    - Paste your team in Showdown export format. **Save** keeps it in this browser under a name, and the **Saved teams** list loads it back (this regulation's teams first).
    - **Open sheets:** paste the opponent's sheet. Stat spreads aren't on open sheets, so missing EVs / stat points are filled from usage data.
    - **Closed sheets:** type the six Pokémon from team preview. The engine guesses their sets from the teams most like theirs that people have played (Reg M-D: 14,147 real teams; elsewhere usage stats).
@@ -131,7 +147,7 @@ Each result shows:
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
 4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
    - **Compare engines** (Champions regulations, when Stockvish Dragonite is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
-   - **Play a turn ▸** picks your play and their reply from every legal option. It starts on the engine's pick and likeliest reply after **Find best move**. The simulator plays the turn and the board moves to the result: HP, boosts, field, effects, KOs. It asks you who comes in after a KO or a U-turn. **◂ Back** undoes the turn, and **Same plays, other luck** replays it with other damage rolls, accuracy and speed ties. It's an analysis board for exploring lines. Choose **Engine picks (hidden until played)** as their reply to practice against the engine. It draws a human-like reply, picks its own switch-ins, and tells you what it played after each turn. Tick **Grade my play** and each of your plays is graded against the engine's ranking (Best … Blunder, as in the game review), with your accuracy for the game so far.
+   - **Play a turn ▸** picks your play and their reply from every legal option. It starts on the engine's pick and likeliest reply after **Find best move**. The simulator plays the turn and the board moves to the result: HP, boosts, field, effects, KOs. It asks you who comes in after a KO or a U-turn, and whom Revival Blessing brings back. **◂ Back** undoes the turn, and **Same plays, other luck** replays it with other damage rolls, accuracy and speed ties. It's an analysis board for exploring lines. Choose **Engine picks (hidden until played)** as their reply to practice against the engine. It draws a human-like reply, picks its own switch-ins, and tells you what it played after each turn. Tick **Grade my play** and each of your plays is marked against the engine's ranking (Brilliant … Blunder, as in the game review), with your accuracy for the game so far.
    - **Copy link to this turn** (on an imported Showdown replay) copies a short link that opens that replay at that turn, from that side.
    - **Share position** copies a link that opens this board and both teams in anyone's Stockvish. Everything travels inside the link; nothing is uploaded. Links from the web version work anywhere; links from the desktop app open that computer's app.
 
@@ -141,6 +157,35 @@ What the numbers mean:
 - **Worst case:** the score against their most punishing likely reply. Hover it to see which reply. When that reply costs the recommendation 3+ points, the card names it under **Watch out for**.
 - **Win chance:** games played to the end by the engine's own heuristic players.
 - **Mix:** how often the game-theory optimal strategy uses this play. Doubles turns are simultaneous guessing games, so mixing your plays is often correct.
+
+### Watch a match
+
+The **Watch** tab plays a Pokémon Champions battle with an eval bar under it: each side's chance to win, both sides' best play, and a graph by turn. Choose the match's regulation at the top first.
+
+1. **Pick the video.**
+   - A **YouTube link**, to a video or a live stream. Press **Start the eval bar** and share this tab when the browser asks: a page can't see inside YouTube's player otherwise. This needs Chrome or Edge on a computer.
+   - **Open a video file** you've downloaded or recorded. Nothing has to be shared, and it works in any browser.
+   - **Share another tab or window**, for other sites and for videos YouTube won't play inside a page.
+2. **Give the teams, if you like.** Broadcasts' current team sheets are read when they're shown. Otherwise paste the sheets or use pictures. With closed sheets, leave the boxes empty or type the names you know, and the likeliest sets are used. A sheet added in the middle of a game keeps the turn and HP.
+3. **Watch.** When both players are choosing and the screen holds still, the turn is read and judged, quickly at first and then deeper. Click the graph to go back to a turn, or **Open this turn on the board** to study it.
+
+Under the graph the page tells the story of the match, and adds to it turn by turn:
+
+- **Turning points:** the up to three turns that moved the bar most, with what happened in them ("Garchomp used Earthquake: Gholdengo fainted") and how both sides' plays were marked. Click one to go to that moment.
+- **Every play:** what each side did each turn, marked Brilliant to Blunder as in the game review, with what the engine would have played. A play is only marked if the video showed enough of it. One the engine hadn't thought of is marked a little later, once it has had time to look. Marks need Stockvish Dragonite; the turning points don't.
+
+**Who won?** When the game is over, the page says who won, in which turn and with how many Pokémon left, and marks the last turn too. It goes by the faints it read. If the video doesn't tell, as with a forfeit or a cut at the end, it asks you. **Who won?** under the teams says so at any time, and **Not right?** changes it. Over several games it keeps the score.
+
+**Something misread?** Press **Correct this turn** under the teams. You can put right who's out, HP, status, Mega Evolution, items, stat changes, weather and the like, and what each Pokémon did. Later turns are worked out again from there, and the marks with them. If the page counted a turn that wasn't one, press **This wasn't a new turn**. Where a play is missing from the table, **Fill in** opens the same form. Everything can be undone.
+
+What it reads, in any of the game's languages:
+
+- **The battle screen:** who's out, HP, status, who has fainted, and weather, terrain, Tailwind, screens and their turns.
+- **What the game writes during a turn** ("The opposing Sneasler's Attack fell!"): stat changes, used-up items, moves and abilities, Mega Evolutions, Protect, Taunt, Encore and the like. They're listed under each side's team. On closed sheets, the guessed sets follow what each Pokémon has shown.
+
+It can't know a hidden set, or what the video skips: after a jump, stat changes from before it are only known if you watched them. So the bar is an estimate.
+
+The spectator's screen (broadcasts and watched battles) is read best. Your own screen works too, without the conditions on each side.
 
 ## How it works
 
@@ -160,6 +205,7 @@ What the numbers mean:
 | Heuristic player | `src/engine/policy.ts` | A fast rule-and-damage-based player used for playouts and as the default opponent. |
 | Move search | `src/engine/search.ts` | For each scenario: enumerate both sides' joint actions, screen them by simulation, build a payoff matrix, solve for the Nash equilibrium and expand it with best responses. Then look a second turn ahead for the leading plays, and play out the top options for win chances. |
 | Game review | `src/engine/review.ts` | Runs the search on every turn of a replay and grades each play by how much position the engine thinks it gave up. |
+| Marks | `src/engine/grades.ts` | Brilliant to Blunder, from what a play gave up and how many people would find a better one. Used by the reviews, the coach and the Watch tab. |
 | Player review | `src/engine/profile.ts` | Reviews a player's recent games and groups their mistakes into patterns. |
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
@@ -168,13 +214,20 @@ What the numbers mean:
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
 | Tournament ratings | `src/data/results.ts` | How each Pokémon has really done, from the standings in `teambuilder/meta/events`. Worked out when the app loads them, so new events count by themselves. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
+| Team pictures | `web/team-image.js`, `web/picture.js`, `src/data/team-image.ts`, `web/ocr/` | Finds the six panels in a screenshot and reads the text in the browser ([Tesseract.js](https://github.com/naptha/tesseract.js), Apache 2.0, with its trained data), then matches it to the names in `src/data/names.json` (from [PokéAPI](https://github.com/PokeAPI/pokeapi); rebuild with `scripts/build-names.ts`). |
+| Watching | `web/watch.js`, `web/watch-fix.js`, `web/battle-image.js`, `src/engine/watch.ts`, `src/engine/watch-fix.ts`, `src/engine/battle-text.ts`, `src/engine/watch-story.ts` | Plays the video, reads the battle screen and the game's messages off its frames, follows the match turn by turn for the engine, and says what happened in each turn. The messages' wording (`src/data/battle-text.json`) comes from the text files in the pokemon-showdown package; rebuild with `scripts/build-battle-text.ts`. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
 `npm test` runs these tests:
 
 - the replay parser
-- player-review mistake classification
+- teams read from pictures, on the text of real screenshots in eight languages
+- following a match from what its screen shows, over 24 simulated games
+- correcting a misread turn: 12 simulated games with one thing misread at a time, which have to come out as if it was read right
+- how a watched game ended: 16 simulated games, also with lines misread and missing, which may be left open but never given to the wrong side
+- move marks and player-review mistake classification
 - board effects
+- Revival Blessing: whom it brings back, and that it works once a game
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
 
 `npm run typecheck` type-checks the code.
@@ -184,6 +237,8 @@ What the numbers mean:
 - open-sheet preview, board, damage panel, Encore and best move
 - replay import, with the engine-vs-played comparison
 - the Team Finder
+- a team from a picture (`test/picture.cjs`, which draws its own team screen)
+- a match on video, as a file and in a shared tab (`test/watch.cjs`, which draws its own match)
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
 

@@ -1,0 +1,181 @@
+|t:|1798111020
+|gametype|doubles
+|player|p1|Opponent|102|1673
+|player|p2|StockvishTyranitar|170|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Pawmot, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798111028
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Regice|atk|1
+|turn|1
+|
+|t:|1798111053
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Milotic|171/200
+|-damage|p2b: Kingambit|162/203
+|move|p2a: Milotic|Hypnosis|p1a: Froslass|[miss]
+|-miss|p2a: Milotic|p1a: Froslass
+|move|p1b: Regice|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Milotic|135/200
+|-damage|p2b: Kingambit|113/203
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|147/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798111071
+|switch|p1b: Pawmot|Pawmot, L50, F|100/100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Milotic|Hypnosis|p1b: Pawmot
+|-status|p1b: Pawmot|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|27/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|159/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798111093
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|44/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|171/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798111116
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p2a: Milotic|Hypnosis|p1b: Regice
+|-status|p1b: Regice|slp|[from] move: Hypnosis
+|cant|p1b: Regice|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|183/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798111137
+|move|p1a: Sneasler|Gunk Shot|p2a: Milotic
+|-damage|p2a: Milotic|107/200
+|move|p2a: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|move|p2b: Ceruledge|Bitter Blade|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-crit|p1b: Regice
+|-damage|p1b: Regice|12/100 slp
+|-curestatus|p1b: Regice|slp|[msg]
+|move|p1b: Regice|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|none
+|upkeep
+|
+|t:|1798111139
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regice|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|6
+|
+|t:|1798111162
+|switch|p1b: Froslass|Froslass-Mega, L50, F|27/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|cant|p1a: Sneasler|slp
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798111164
+|switch|p1b: Regice|Regice, L50|12/100
+|turn|7
+|
+|t:|1798111186
+|cant|p1a: Sneasler|slp
+|move|p2a: Staraptor|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regice
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798111188
+|switch|p1a: Pawmot|Pawmot, L50, F|100/100 slp
+|turn|8
+|
+|t:|1798111195
+|cant|p1a: Pawmot|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Pawmot
+|-damage|p1a: Pawmot|9/100 slp
+|-damage|p2a: Staraptor|145/189|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Pawmot
+|-crit|p1a: Pawmot
+|-damage|p1a: Pawmot|0 fnt
+|faint|p1a: Pawmot
+|
+|win|StockvishTyranitar

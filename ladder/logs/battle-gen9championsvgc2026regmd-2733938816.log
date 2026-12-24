@@ -1,0 +1,158 @@
+|t:|1798140571
+|gametype|doubles
+|player|p1|Opponent|169|1622
+|player|p2|Stockvishy|266|1666
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798140602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798140616
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Froslass|Blizzard|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Farigiraf|148/224
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Farigiraf|75/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|131/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798140627
+|switch|p2a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Golisopod|Iron Head|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Pelipper|[spread] p2a,p2b
+|-resisted|p2a: Pelipper|1
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Pelipper|148/166
+|-damage|p2b: Golisopod|50/182
+|-status|p2a: Pelipper|brn
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Pelipper|138/166 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798140639
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Golisopod|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|38/100
+|move|p2a: Pelipper|Weather Ball|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Golisopod|61/182|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|44/100|[from] Grassy Terrain
+|-damage|p2a: Pelipper|128/166 brn|[from] brn
+|upkeep
+|
+|t:|1798140666
+|switch|p1b: Terrakion|Terrakion, L50|100/100
+|turn|4
+|
+|t:|1798140672
+|switch|p2a: Farigiraf|Farigiraf, L50, M|131/224
+|move|p1a: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1a: Rillaboom
+|move|p2b: Golisopod|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Terrakion|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|-unboost|p1b: Terrakion|def|1
+|-unboost|p1b: Terrakion|spd|1
+|faint|p2b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Farigiraf|145/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798140674
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|5
+|
+|t:|1798140681
+|move|p1b: Terrakion|Protect|p1b: Terrakion
+|-singleturn|p1b: Terrakion|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Terrakion
+|-activate|p1b: Terrakion|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Farigiraf|159/224|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798140685
+|switch|p2a: Pelipper|Pelipper, L50, F|128/166 brn
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p2b: Basculegion|Last Respects|p1b: Terrakion
+|-crit|p1b: Terrakion
+|-enditem|p1b: Terrakion|Focus Sash
+|-damage|p1b: Terrakion|1/100
+|move|p1b: Terrakion|Swords Dance|p1b: Terrakion
+|-boost|p1b: Terrakion|atk|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Terrakion|6/100|[from] Grassy Terrain
+|-damage|p2a: Pelipper|118/166 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798140689
+|move|p2b: Basculegion|Last Respects|p1b: Terrakion
+|-crit|p1b: Terrakion
+|-damage|p1b: Terrakion|0 fnt
+|faint|p1b: Terrakion
+|
+|win|Stockvishy

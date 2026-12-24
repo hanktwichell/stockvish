@@ -1,0 +1,166 @@
+|t:|1798103689
+|gametype|doubles
+|player|p1|Stockvishy|266|1734
+|player|p2|Opponent|265|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798103730
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798103745
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|1/100
+|-damage|p1b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-damage|p1b: Rillaboom|118/207|[from] Recoil
+|
+|-heal|p2b: Garchomp|7/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|130/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103747
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798103766
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|80/100
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|88/202
+|move|p1a: Milotic|Hypnosis|p2a: Charizard
+|-status|p2a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|142/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|100/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|112/202|[from] item: Leftovers
+|-heal|p2b: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798103778
+|cant|p2a: Charizard|slp
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|38/100
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|46/202
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|154/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|58/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|70/202|[from] item: Leftovers
+|-heal|p2b: Kingambit|43/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798103800
+|cant|p2a: Charizard|slp
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Milotic|Hypnosis|p2a: Charizard
+|-fail|p2a: Charizard|slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|166/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|82/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|94/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798103801
+|switch|p2b: Garchomp|Garchomp, L50, F|7/100
+|turn|5
+|
+|t:|1798103814
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Rillaboom|141/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-curestatus|p2a: Charizard|slp|[msg]
+|move|p2a: Charizard|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|106/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|118/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798103814
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|6
+|
+|t:|1798103820
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p1b: Arcanine|Flare Blitz|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|30/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798103824
+|move|p1b: Arcanine|Extreme Speed|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy

@@ -1,0 +1,160 @@
+|t:|1798047727
+|gametype|doubles
+|player|p1|Opponent|parasollady|1606
+|player|p2|Stockvishy|266|1743
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798047736
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798047767
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Sneasler|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|169/187
+|cant|p2b: Excadrill|flinch
+|move|p1b: Charizard|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-crit|p2a: Tyranitar
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|145/177
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|94/100|[from] Sandstorm
+|-damage|p1b: Charizard|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798047770
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798047801
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|77/100
+|move|p2a: Tyranitar|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Sneasler|50/100g
+|-damage|p1b: Incineroar|31/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|56/100|[from] item: Sitrus Berry
+|cant|p1a: Sneasler|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|44/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-damage|p1b: Incineroar|50/100g|[from] Sandstorm
+|-heal|p2a: Tyranitar|156/177|[from] Grassy Terrain
+|-heal|p1a: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|56/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798047833
+|move|p1b: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|147/177
+|cant|p2a: Tyranitar|flinch
+|move|p1a: Sneasler|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Tyranitar
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Rillaboom|181/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|169/207|[from] Sandstorm
+|-damage|p1b: Incineroar|50/100g|[from] Sandstorm
+|-heal|p2b: Rillaboom|181/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798047864
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|94/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798047896
+|move|p2a: Sneasler|Rock Slide|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-crit|p1a: Charizard
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Incineroar|17/100
+|faint|p1a: Charizard
+|move|p2b: Rillaboom|Wood Hammer|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Rillaboom|169/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|181/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798047925
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798047943
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|26/100
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy
