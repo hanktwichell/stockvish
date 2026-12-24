@@ -1,0 +1,130 @@
+|t:|1798097177
+|gametype|doubles
+|player|p1|Opponent|266|1564
+|player|p2|Stockvishy|266|1561
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798097185
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798097193
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|61/172
+|-status|p2a: Salamence|par
+|move|p2b: Annihilape|Drain Punch|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1798097200
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798097215
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Annihilape|Rage Fist|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Sylveon|66/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-supereffective|p2b: Annihilape|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Annihilape|43/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|89/187|[from] item: Sitrus Berry
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798097217
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798097231
+|move|p1a: Basculegion|Aqua Jet|p2b: Annihilape
+|-damage|p2b: Annihilape|31/187
+|move|p2b: Annihilape|Rage Fist|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2a: Rillaboom|165/204|[from] Recoil
+|
+|-heal|p2b: Annihilape|42/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|177/204|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097240
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|4
+|
+|t:|1798097250
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Annihilape|Drain Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|1/100
+|-heal|p2b: Annihilape|131/187|[from] drain|[of] p1b: Staraptor
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|win|Stockvishy
