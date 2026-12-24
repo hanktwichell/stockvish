@@ -533,6 +533,20 @@ On 14 real frames from broadcasts and watched battles (English, Spanish and Japa
 - **Not Mega Evolving is a play of its own.** The tracker knows who Mega Evolved in a turn (1,066 moves of 1,066 in the simulated games), so a move without it is never marked as the one with it.
 - **Rushed turns are judged again.** A video moves on faster than the engine thinks, so while the picture is idle the page goes back to turns it only had a moment for. A turn is also judged again when a play shows a move the guessed set didn't have.
 - **Both sides, the same marks.** Each side's play is marked from its own seat, knowing only its own bench.
+- **Every look asks again** for the plays it was asked about before, also when the look before was cut short, since each look ranks the plays anew.
+
+### Correcting a turn
+
+The viewer can put right what was misread (`web/watch-fix.js` is the form, `src/engine/watch-fix.ts` what it does).
+
+- **What was read is kept, and played again.** Each turn keeps the readings and lines it came from. A correction is stored with them, and everything from there on is worked out again by the same tracker. So a wrong HP also puts right the turn it made up, and a Pokémon wrongly taken for fainted no longer starts a "new game" when it comes back.
+- **A correction outlives the screen it's about.** The screen goes on showing what was misread. So a correction holds as long as the reading stays the same, even into the next turn, and ends when it changes. The cost: if the wrong number happens to be the right one a turn later, it's taken for the old mistake.
+- **"This wasn't a new turn"** treats that screen like the pause in which a replacement is chosen: what was read of it stays, and the turn goes on.
+- **A play filled in counts like one that was read.** It goes into the guessed set, a Choice lock and the like, and is marked. It comes after the lines that were read, so no faint is put down to it by mistake.
+- **A wrong name is wrong everywhere.** Saying who it really is goes back to the first turn of the game in which that name was read.
+- **Only positions that changed are judged again,** with a quick look at each before a deep one at the turn on show.
+- **Undo, always.** One press takes back the last correction, and a turn's own form takes back all of its own.
+- **Tested by breaking games.** `test/watch-fix.ts` misreads one thing in a simulated game, corrects it, and compares every later turn with the game as it was.
 
 ## Sharing, comparing, notes
 

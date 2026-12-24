@@ -452,6 +452,23 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .watch-plays th { font-size: 13px; font-weight: 500; color: var(--muted); }
 .watch-plays .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .watch-who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 8px 12px; background: var(--mark); border-radius: 4px; }
+.fix { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); }
+.fix h3 { margin: 0; outline: none; }
+.fix h4 { margin: 14px 0 8px; }
+.fix-mon { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fix-mon .sprite { width: 40px; }
+.fix-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0; }
+.fix-name { width: 10em; }
+.fix input.mini { width: 52px; }
+.fix summary { cursor: pointer; }
+.fix-stats { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; }
+.fix-stats label { display: grid; justify-items: center; }
+.fix-field { margin: 14px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; }
+.fix-field legend { padding: 0 4px; font-size: 13px; color: var(--muted); }
+.fix-what { min-width: 6em; }
+.fix-play { padding: 6px 0; }
+.fix-says:empty { display: none; }
+.fix-done { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 10px 0; padding: 8px 12px; background: var(--mark); border-radius: 4px; }
 .watch-games .on { border-color: var(--accent); font-weight: 600; }
 .file-button { display: inline-flex; cursor: pointer; }
 .file-button input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
