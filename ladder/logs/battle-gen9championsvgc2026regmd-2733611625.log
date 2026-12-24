@@ -1,0 +1,156 @@
+|t:|1798076156
+|gametype|doubles
+|player|p1|Stockvishy|266|1550
+|player|p2|Opponent|169|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798076164
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798076167
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Excadrill|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798076168
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798076172
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|103/177
+|move|p1b: Excadrill|Rock Slide|p2a: Whimsicott|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-damage|p2a: Whimsicott|62/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Charizard|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Charizard|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798076173
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798076176
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Charizard|Heat Wave|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2a: Regidrago|Dragon Energy|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798076178
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|103/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|4
+|
+|t:|1798076182
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Charizard|Heat Wave|p1a: Tyranitar|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/187
+|move|p2a: Regidrago|Dragon Energy|p1a: Tyranitar|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Charizard|88/100|[from] Sandstorm
+|-damage|p2a: Regidrago|84/100|[from] Sandstorm
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798076182
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1798076185
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Charizard|Heat Wave|p1a: Tyranitar|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|81/177
+|move|p2a: Regidrago|Draco Meteor|p1a: Tyranitar
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Tyranitar
+|-damage|p2a: Regidrago|74/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Charizard|82/100|[from] Sandstorm
+|-damage|p2a: Regidrago|68/100|[from] Sandstorm
+|-damage|p1b: Sneasler|176/187|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798076188
+|move|p2b: Charizard|Heat Wave|p1b: Sneasler
+|-damage|p1b: Sneasler|46/187
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|58/100|[from] item: Life Orb
+|
+|win|Opponent

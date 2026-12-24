@@ -1,0 +1,153 @@
+|t:|1798076050
+|gametype|doubles
+|player|p1|Stockvishy|266|1558
+|player|p2|Opponent|101|1507
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798076075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798076088
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p2b: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798076100
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|142/205
+|-status|p1b: Basculegion|par
+|move|p2b: Charizard|Weather Ball|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798076102
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1798076114
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Sneasler|Rock Tomb|p1b: Basculegion
+|-damage|p1b: Basculegion|82/205 par
+|-unboost|p1b: Basculegion|spe|1
+|move|p2b: Charizard|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Floette|80/173
+|-damage|p1b: Basculegion|8/205 par
+|move|p1a: Floette|Moonblast|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|63/100
+|move|p1b: Basculegion|Last Respects|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798076127
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1798076144
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798076162
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798076163
+|switch|p1a: Basculegion|Basculegion, L50, M|8/205 par
+|turn|6
+|
+|t:|1798076172
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Indeedee
+|-immune|p2b: Indeedee
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798076174
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent
