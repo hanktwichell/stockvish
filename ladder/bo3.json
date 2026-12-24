@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T17:07:55.738Z",
+ "updated": "2026-12-24T17:08:30.094Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733884476",
@@ -13,8 +13,8 @@
    "bot": "Stockvish Bot",
    "team": "Team A (run5 built-02)",
    "rating": 1578,
-   "ratingAfter": null,
-   "oppRating": 1489,
+   "ratingAfter": 1552,
+   "oppRating": 1469,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -44,6 +44,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733884477"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Dondozo",
+      "Tatsugiri",
+      "Whimsicott",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733884932"
     }
    ]
   },
