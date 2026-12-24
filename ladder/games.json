@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:21:04.961Z",
+ "updated": "2026-12-24T14:22:27.135Z",
  "versions": [
   {
    "version": "1.0",
@@ -919,6 +919,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733823654",
+   "date": "2026-12-24T14:21:15.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "salamence-1.0",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1689,
+   "ratingAfter": 1667,
+   "oppRating": 1662,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Gholdengo",
+    "Tyranitar",
+    "Excadrill"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Basculegion-F",
+    "Golisopod",
+    "Archaludon"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733823654",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733823654.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733823654.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733823623",
+   "date": "2026-12-24T14:21:11.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.8",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "teamId": null,
+   "rating": 1892,
+   "ratingAfter": 1908,
+   "oppRating": 1813,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Milotic",
+    "Staraptor",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Gardevoir",
+    "Sneasler",
+    "Regidrago",
+    "Indeedee-F",
+    "Rhyperior"
+   ],
+   "oppBrought": [
+    "Gardevoir",
+    "Indeedee-F",
+    "Sneasler",
+    "Regidrago"
+   ],
+   "archetype": "Mega Dragonite / Mega Gardevoir / Basculegion / Charizard",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733823623",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733823623.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733823623.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733823123",
    "date": "2026-12-24T14:19:44.000Z",
