@@ -1,0 +1,276 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733686341-f8b650tnh39el4f9lb0vncj3f836j8ipw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T05:32:35.000Z",
+ "version": "1.5",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Froslass + Regieleki Aurora Veil",
+  "ratingBefore": 1533,
+  "ratingAfter": 1547,
+  "preview": [
+   "Froslass",
+   "Regieleki",
+   "Garchomp",
+   "Rillaboom",
+   "Primarina",
+   "Heatran"
+  ],
+  "brought": [
+   "Froslass",
+   "Heatran",
+   "Primarina"
+  ],
+  "leads": [
+   "Froslass",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Blizzard",
+     "Shadow Ball"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Heat Wave",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1425,
+  "preview": [
+   "Indeedee-F",
+   "Dragalge",
+   "Incineroar",
+   "Gardevoir",
+   "Farigiraf",
+   "Conkeldurr"
+  ],
+  "brought": [
+   "Incineroar",
+   "Farigiraf",
+   "Dragalge",
+   "Conkeldurr"
+  ],
+  "leads": [
+   "Incineroar",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Parting Shot"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Imprison",
+     "Protect",
+     "Psychic Fangs"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dragalge",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Conkeldurr",
+    "moves": [
+     "Drain Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=aggressive:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1645",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.914",
+    "oppbring {\"mons\":[{\"name\":\"Indeedee-F\",\"lead\":0.322,\"bring\":0.620},{\"name\":\"Dragalge\",\"lead\":0.339,\"bring\":0.755},{\"name\":\"Incineroar\",\"lead\":0.451,\"bring\":0.642},{\"name\":\"Gardevoir\",\"lead\":0.335,\"bring\":0.655},{\"name\":\"Farigiraf\",\"lead\":0.388,\"bring\":0.529},{\"name\":\"Conkeldurr\",\"lead\":0.165,\"bring\":0.799}],\"leads\":[{\"lead\":[\"Incineroar\",\"Gardevoir\"],\"p\":0.131},{\"lead\":[\"Incineroar\",\"Farigiraf\"],\"p\":0.127},{\"lead\":[\"Indeedee-F\",\"Dragalge\"],\"p\":0.093},{\"lead\":[\"Dragalge\",\"Incineroar\"],\"p\":0.086},{\"lead\":[\"Dragalge\",\"Farigiraf\"],\"p\":0.085}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1645",
+     "p": 0.91
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.088
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "sims 71027 rows 38 cols 61 dets 4 value 0.883 time 2006 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 64094 rows 54 cols 19 dets 4 value 0.825 time 2010 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "masked 0.000",
+    "sims 27220 rows 38 cols 22 dets 4 value 0.921 time 2040 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 84768 rows 33 cols 14 dets 4 value 0.982 time 2009 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 102818 rows 28 cols 41 dets 4 value 0.989 time 2017 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 0.827
+    },
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.173
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.921",
+    "sims 114822 rows 33 cols 41 dets 4 value 1.000 time 2016 human 0.829"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
