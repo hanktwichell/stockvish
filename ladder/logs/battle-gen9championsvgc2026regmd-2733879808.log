@@ -1,0 +1,136 @@
+|t:|1798131211
+|gametype|doubles
+|player|p1|Stockvishy|266|1643
+|player|p2|Opponent|169|1545
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798131239
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|167/167
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798131252
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Incineroar|Throat Chop|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798131265
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|71/100|[from] Recoil
+|move|p2a: Raichu|Zap Cannon|p1b: Incineroar
+|-damage|p1b: Incineroar|126/202
+|-status|p1b: Incineroar|par
+|cant|p1b: Incineroar|par
+|
+|-heal|p2b: Basculegion|77/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|138/202 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798131267
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|turn|3
+|
+|t:|1798131279
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Basculegion|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|106/195
+|-damage|p2b: Basculegion|63/100|[from] Recoil
+|move|p2a: Raichu|Focus Blast|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|34/202 par
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1a: Basculegion|118/195|[from] Grassy Terrain
+|-heal|p1b: Incineroar|46/202 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798131291
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1798131303
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p1a: Basculegion|130/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798131303
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798131311
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798131316
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|35/155
+|-status|p1b: Sneasler|par
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Rillaboom|94/100|[from] Recoil
+|
+|win|Opponent

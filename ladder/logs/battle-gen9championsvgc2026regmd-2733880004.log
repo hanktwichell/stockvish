@@ -1,0 +1,181 @@
+|t:|1798131241
+|gametype|doubles
+|player|p1|Opponent|1|1728
+|player|p2|Stockvishy|266|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798131250
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798131254
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|155/173
+|cant|p2a: Floette|flinch
+|move|p2b: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|57/100
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|63/100|[from] Grassy Terrain
+|-heal|p2a: Floette|165/173|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798131257
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Rillaboom|U-turn|p2b: Incineroar
+|-damage|p2b: Incineroar|139/172
+|
+|t:|1798131258
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100|[from] U-turn
+|move|p2b: Incineroar|Throat Chop|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|85/100
+|-start|p1b: Kingambit|Throat Chop|[silent]
+|
+|-heal|p1b: Kingambit|90/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|149/172|[from] Grassy Terrain
+|-heal|p2a: Floette|173/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798131261
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Camerupt|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|97/173
+|-damage|p2b: Rillaboom|12/204
+|move|p1b: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1b: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|24/204|[from] Grassy Terrain
+|-end|p1b: Kingambit|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798131263
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798131265
+|switch|p1b: Farigiraf|Farigiraf, L50, F|63/100
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1a: Camerupt|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Farigiraf|70/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|36/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798131266
+|switch|p2a: Incineroar|Incineroar, L50, F|149/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Camerupt|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|5
+|
+|t:|1798131269
+|switch|p1a: Kingambit|Kingambit, L50, F|96/100
+|move|p2a: Incineroar|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Incineroar
+|move|p1b: Farigiraf|Psychic|p2a: Incineroar
+|-immune|p2a: Incineroar
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|41/100
+|
+|-heal|p1a: Kingambit|47/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|76/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|48/204|[from] Grassy Terrain
+|-heal|p2a: Incineroar|159/172|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798131271
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|11/100
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798131273
+|move|p1a: Kingambit|Low Kick|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Incineroar|127/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798131273
+|switch|p1a: Camerupt|Camerupt-Mega, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798131275
+|move|p1a: Camerupt|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

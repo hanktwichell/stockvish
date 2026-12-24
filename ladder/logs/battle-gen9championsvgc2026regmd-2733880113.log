@@ -1,0 +1,166 @@
+|t:|1798131261
+|gametype|doubles
+|player|p1|Opponent|102|1782
+|player|p2|StockvishSalamence|1|1813
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798131269
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798131272
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|2/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798131274
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Regidrago|Draco Meteor|p2b: Milotic
+|-damage|p2b: Milotic|64/202
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|move|p2a: Arcanine|Head Smash|p1b: Indeedee|[miss]
+|-miss|p2a: Arcanine|p1b: Indeedee
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|76/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131275
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|turn|3
+|
+|t:|1798131278
+|move|p1a: Talonflame|Protect|p1a: Talonflame
+|-singleturn|p1a: Talonflame|Protect
+|move|p1b: Indeedee|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Milotic|Muddy Water|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Talonflame|move: Protect
+|-damage|p1b: Indeedee|76/100
+|
+|-heal|p2b: Milotic|88/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131278
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798131281
+|move|p2a: Rillaboom|Fake Out|p1a: Talonflame
+|-damage|p1a: Talonflame|77/100
+|cant|p1a: Talonflame|flinch
+|move|p1b: Indeedee|Psychic|p2b: Milotic
+|-damage|p2b: Milotic|52/202
+|move|p2b: Milotic|Muddy Water|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Talonflame|1
+|-damage|p1a: Talonflame|7/100
+|-damage|p1b: Indeedee|52/100
+|
+|-heal|p1b: Indeedee|58/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|64/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|76/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798131283
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Talonflame
+|-resisted|p1a: Talonflame|2
+|-damage|p1a: Talonflame|0 fnt
+|faint|p1a: Talonflame
+|move|p2b: Milotic|Muddy Water|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|-heal|p1b: Indeedee|64/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|88/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|100/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131284
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798131287
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Rillaboom|Grassy Glide|p1b: Indeedee
+|-damage|p1b: Indeedee|16/100
+|-damage|p2a: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Muddy Water|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|86/100
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p1a: Basculegion|accuracy|1
+|faint|p1b: Indeedee
+|
+|-heal|p1a: Basculegion|92/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|112/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|124/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131287
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|7
+|
+|t:|1798131289
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|14/100
+|-damage|p2a: Staraptor|111/162|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p1: Indeedee|[notarget]
+|-fail|p1a: Basculegion
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|StockvishSalamence
