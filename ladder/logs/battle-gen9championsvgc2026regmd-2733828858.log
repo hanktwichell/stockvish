@@ -1,0 +1,200 @@
+|t:|1798122965
+|gametype|doubles
+|player|p1|Opponent|1|1618
+|player|p2|StockvishSalamence|1|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798122973
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798122977
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p1b: Incineroar|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|157/172
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Basculegion|81/100
+|-damage|p1b: Incineroar|75/100
+|cant|p1a: Basculegion|flinch
+|
+|-heal|p1a: Basculegion|87/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|81/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798122983
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|5/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|30/100|[from] item: Sitrus Berry
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Incineroar|1/100
+|move|p1b: Incineroar|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1798122984
+|switch|p1b: Froslass|Froslass, L50, F|100/100|[from] Parting Shot
+|
+|-heal|p1a: Basculegion|93/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798122992
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Froslass
+|-damage|p1a: Basculegion|79/100
+|move|p1b: Froslass|Blizzard|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Sneasler|28/187
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798122993
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|4
+|
+|t:|1798123001
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Tyranitar|Knock Off|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Basculegion|Liquidation|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|33/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|147/172|[from] Sandstorm
+|-damage|p1a: Basculegion|79/100|[from] Sandstorm
+|-heal|p2a: Tyranitar|44/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798123001
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798123007
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|137/172|[from] Sandstorm
+|-damage|p1b: Sneasler|94/100|[from] Sandstorm
+|-damage|p1a: Basculegion|79/100|[from] Sandstorm
+|-heal|p2a: Tyranitar|55/177|[from] Grassy Terrain
+|-heal|p1b: Sneasler|100/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798123010
+|switch|p1b: Incineroar|Incineroar, L50, F|1/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Salamence|atk|1
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|127/172|[from] Sandstorm
+|-damage|p1a: Basculegion|79/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798123010
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798123012
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-enditem|p1a: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|117/172|[from] Sandstorm
+|-damage|p1b: Sneasler|94/100|[from] Sandstorm
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798123014
+|move|p2b: Salamence|Hyper Voice|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishSalamence
