@@ -56,7 +56,7 @@ Click **Find best teams**. You can optionally:
 Each result shows:
 
 - **what to expect in real matches** against tournament teams, for two equally good players. It weighs two things the way real results say they should count:
-  - its win rate in simulated games against the metagame: recent tournament top-cut teams plus teams sampled from usage stats
+  - its win rate in simulated games against the metagame (see **Test against** below)
   - how teams with each of its Pokémon really did, from every player's record in the regulation's online tournaments
 - just the simulated win rate where there are no tournament records (Reg M-B, Scarlet/Violet formats)
 - **tuned sets:** where another set people run did better than a Pokémon's most common one, what's different and what that won over thousands of games in real tournament teams
@@ -82,6 +82,15 @@ Each result shows:
 
 - **Tested teams** (Reg M-D) are ranked as in `teambuilder/docs/TEAMS.md`. Load one as your team or as an open-sheet opponent.
 - **Recent event top cuts** list the top 8 of the latest events for the regulation. **Use as opponent** loads that player's exact list as an open sheet, and **Use as my team** loads it as yours (stat points aren't published, so those are the usual ones). Where a list isn't available, **Use as opponent** fills a closed-sheet opponent with those six Pokémon and that player's Mega Stones.
+
+**Test against** picks who the simulated games are against: the field forecast for the next major (real teams with their real sets, the default where there is one), or recent top cuts and teams drawn from usage.
+
+### Meta
+
+- **What people will bring** to the next major: each Pokémon's share of teams with a likely range, next to the last major and the latest week online.
+- **What to bring against it:** eight teams people have played, with their real records. Load one as yours or as the opponent, or test it against the forecast field.
+- **The season so far:** every Champions major, who won, what did well and badly, and how the next one answered.
+- **How far to trust it:** the blind test. The method is in [docs/META.md](docs/META.md).
 
 ### Battle Assistant
 

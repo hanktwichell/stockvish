@@ -1,0 +1,51 @@
+// The Meta tab in a browser: npm run test:meta (or with --site <dir>, the static build).
+const assert = require('node:assert/strict');
+let chromium;
+try { ({ chromium } = require('playwright')); } catch { console.log('Meta test skipped: Playwright is not installed.'); process.exit(0); }
+const { base, SITE, start, ready } = require('./serve.cjs');
+const shot = process.env.META_SHOTS;
+
+(async () => {
+  const server = start(), errors = [];
+  let browser;
+  try {
+    await ready();
+    browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, colorScheme: process.env.DARK ? 'dark' : 'light' });
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(base + (SITE ? '/' : ''));
+    await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
+    await page.selectOption('#format', 'gen9championsvgc2026regmc');
+    await page.selectOption('#quality', 'fast');
+    await page.click('[data-tab=meta]');
+    await page.waitForSelector('#meta-next tr:nth-child(5)');
+    assert.equal(await page.locator('#meta-next .fore-table tr').count(), 21);
+    await page.click('#meta-all'); assert.ok(await page.locator('#meta-next .fore-table tr').count() > 40); await page.click('#meta-all');
+    assert.ok(await page.locator('#meta-bring .team-card').count() >= 6);
+    // Every major is in the table; picking one tells its story.
+    assert.equal(await page.locator('[data-event]').count(), 16);
+    await page.click('[data-event="6"]');
+    assert.match(await page.textContent('#meta-event'), /Frankfurt.*Won by.*Did well.*Changed since Baltimore.*team slots right/s);
+    await page.click('[data-event="0"]');
+    assert.match(await page.textContent('#meta-event'), /Indianapolis.*first major of Reg M-A/s);
+    assert.match(await page.textContent('#meta-test'), /88\.6%/);
+    if (shot) {
+      await page.click('[data-event="11"]');
+      await page.screenshot({ path: `${shot}-desk.png`, fullPage: true });
+      await page.setViewportSize({ width: 400, height: 860 }); await page.screenshot({ path: `${shot}-phone.png`, fullPage: true });
+    }
+    for (const width of [400, 1400]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `the page scrolls sideways at ${width}`);
+    }
+    // A pick goes to the finder's test, in the forecast's regulation, against the forecast's field.
+    await page.click('[data-meta-test="0"]');
+    await page.waitForSelector('#finder-results .test-team', { timeout: 120000 });
+    assert.equal(await page.inputValue('#format'), 'gen9championsvgc2026regmd');
+    assert.match(await page.textContent('#finder-results h2'), /field forecast for Atlanta/);
+    assert.match(await page.textContent('#against'), /real teams.*recent top cuts/s);
+    if (shot) await page.screenshot({ path: `${shot}-finder.png` });
+    assert.deepEqual(errors, []);
+    console.log('Meta tab passed' + (SITE ? ' (static build)' : ''));
+  } catch (e) { console.error(e, errors); process.exitCode = 1; } finally { await browser?.close(); server?.kill?.(); process.exit(); }
+})();

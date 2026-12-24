@@ -63,11 +63,11 @@ points):
 | Average error, Pokémon at 3% or more | **1.8 points** | | 3.0 | 2.2 | |
 
 Direction of changes of three points or more since the last major: 330 of 376 right. Fifths of the field from best-rated to
-worst: 56.5%, 53.5%, 50.7%, 48.1%, 40.8% of games won. Players near one of the ten best-rated teams won 55.1%; near the
+worst: 56.5%, 53.5%, 50.7%, 48.1%, 40.8% of matches won. Players near one of the ten best-rated teams won 55.1%; near the
 last top 8, 52.5%; near the most popular teams, 52.3%.
 
 **What I expect from Champions:** about the same, a little worse. Forecast near 90%, ahead of all three guesses at three
-events in four or more; top fifth above 54% of games and bottom fifth below 45%. If it falls well short, that is the result.
+events in four or more; top fifth above 54% of matches and bottom fifth below 45%. If it falls well short, that is the result.
 
 ---
 
@@ -82,20 +82,20 @@ season's results stayed the same to the last digit). Two more starts ran out of 
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-05-29 | Indianapolis | M-A | 1010 | **87.6** | 14.8 | 14.3 | 89.2 | 96.0 | 74 of 75 | 55.0 / 42.3 |
 | 2026-06-06 | Turin | M-A | 938 | **88.9** | 88.0 | 88.0 | 86.8 | 96.1 | 11 of 13 | 57.5 / 41.2 |
-| 2026-06-12 | North America | M-A | 1090 | **87.0** | 86.2 | 85.8 | 83.7 | 96.1 | 8 of 14 | 59.0 / 39.3 |
+| 2026-06-12 | NAIC | M-A | 1090 | **87.0** | 86.2 | 85.8 | 83.7 | 96.1 | 8 of 14 | 59.0 / 39.3 |
 | 2026-08-28 | Worlds | M-B | 394 | **83.2** | 74.8 | 75.6 | 83.2 | 94.6 | 26 of 29 | 53.6 / 49.7 |
-| 2026-09-18 | 2027 Baltimore | M-C | 1073 | **89.2** | 52.7 | 52.0 | 88.7 | 96.0 | 37 of 37 | 52.9 / 42.4 |
-| 2026-09-26 | 2027 Brisbane | M-C | 325 | **87.8** | 86.7 | 86.7 | 85.7 | 92.8 | 15 of 20 | 60.0 / 41.3 |
-| 2026-09-26 | 2027 Frankfurt | M-C | 1126 | **91.5** | 89.1 | 89.1 | 89.0 | 95.9 | 11 of 12 | 53.4 / 44.8 |
-| 2026-10-03 | 2027 Recife | M-C | 220 | **86.4** | 85.0 | 83.8 | 84.5 | 91.6 | 14 of 16 | 57.9 / 36.5 |
-| 2026-10-09 | 2027 Louisville | M-C | 1009 | **87.6** | 87.3 | 83.4 | 86.5 | 95.9 | 10 of 15 | 56.1 / 40.8 |
-| 2026-10-17 | 2027 Nice | M-C | 859 | **88.3** | 90.3 | 84.9 | 87.5 | 95.9 | 4 of 9 | 53.5 / 43.8 |
-| 2026-10-24 | 2027 Puebla | M-C | 333 | **86.8** | 86.8 | 86.3 | 86.6 | 93.1 | 12 of 15 | 57.8 / 38.7 |
-| 2026-10-31 | 2027 Gdansk | M-C | 756 | **91.3** | 86.4 | 89.7 | 87.9 | 95.2 | 17 of 17 | 56.9 / 42.2 |
-| 2026-11-14 | 2027 Buenos Aires | M-C | 126 | **83.8** | 85.1 | 83.5 | 78.5 | 90.7 | 13 of 18 | 53.8 / 47.3 |
-| 2026-11-20 | 2027 Latin America | M-C | 651 | **92.7** | 88.2 | 89.0 | 90.6 | 95.1 | 11 of 11 | 53.4 / 42.3 |
-| 2026-11-28 | 2027 Stuttgart | M-C | 980 | **92.5** | 91.1 | 90.4 | 91.8 | 95.8 | 5 of 9 | 54.5 / 42.4 |
-| 2026-12-04 | 2027 Las Vegas | M-C | 978 | **93.6** | 93.3 | 93.5 | 91.6 | 95.7 | 3 of 3 | 54.3 / 40.3 |
+| 2026-09-18 | Baltimore | M-C | 1073 | **89.2** | 52.7 | 52.0 | 88.7 | 96.0 | 37 of 37 | 52.9 / 42.4 |
+| 2026-09-26 | Brisbane | M-C | 325 | **87.8** | 86.7 | 86.7 | 85.7 | 92.8 | 15 of 20 | 60.0 / 41.3 |
+| 2026-09-26 | Frankfurt | M-C | 1126 | **91.5** | 89.1 | 89.1 | 89.0 | 95.9 | 11 of 12 | 53.4 / 44.8 |
+| 2026-10-03 | Recife | M-C | 220 | **86.4** | 85.0 | 83.8 | 84.5 | 91.6 | 14 of 16 | 57.9 / 36.5 |
+| 2026-10-09 | Louisville | M-C | 1009 | **87.6** | 87.3 | 83.4 | 86.5 | 95.9 | 10 of 15 | 56.1 / 40.8 |
+| 2026-10-17 | Nice | M-C | 859 | **88.3** | 90.3 | 84.9 | 87.5 | 95.9 | 4 of 9 | 53.5 / 43.8 |
+| 2026-10-24 | Puebla | M-C | 333 | **86.8** | 86.8 | 86.3 | 86.6 | 93.1 | 12 of 15 | 57.8 / 38.7 |
+| 2026-10-31 | Gdansk | M-C | 756 | **91.3** | 86.4 | 89.7 | 87.9 | 95.2 | 17 of 17 | 56.9 / 42.2 |
+| 2026-11-14 | Buenos Aires | M-C | 126 | **83.8** | 85.1 | 83.5 | 78.5 | 90.7 | 13 of 18 | 53.8 / 47.3 |
+| 2026-11-20 | Latin America | M-C | 651 | **92.7** | 88.2 | 89.0 | 90.6 | 95.1 | 11 of 11 | 53.4 / 42.3 |
+| 2026-11-28 | Stuttgart | M-C | 980 | **92.5** | 91.1 | 90.4 | 91.8 | 95.8 | 5 of 9 | 54.5 / 42.4 |
+| 2026-12-04 | Las Vegas | M-C | 978 | **93.6** | 93.3 | 93.5 | 91.6 | 95.7 | 3 of 3 | 54.3 / 40.3 |
 | | **Average** | | | **88.6** | 80.4 | 79.8 | 87.0 | 94.8 | **271 of 313** | **55.6 / 42.2** |
 
 **It works, about as well as expected.** Better than "same as the last major" at 14 of 16 majors, than the mean of the last
@@ -109,9 +109,60 @@ points. Of the changes of three points or more since the last major, 87% went th
 - **Worlds** was the worst (83%), and there the team ratings meant next to nothing (best fifth 53.6%, worst 49.7%): 11 weeks
   without a major, an invited field, a new regulation.
 - **The first major of a regulation** can only be read from online play: Indianapolis was slightly worse than online alone.
-- **"What to bring" is a nudge, not a secret weapon.** Players near one of its ten best-rated teams won 53.7% of their games
+- **"What to bring" is a nudge, not a secret weapon.** Players near one of its ten best-rated teams won 53.7% of their matches
   (1,517 players), against 52.9% near the last top 8 and 51.7% near the most popular teams. The lead over simply copying
   the last top 8 is within chance. What it does tell well is which builds to avoid: the worst-rated fifth won 42.2%, at
   16 of 16 majors less than the best-rated.
-- Teams alone pick the winner of a game 55.7% of the time, with the players' past results 57.6%. Most of a match is played,
+- Teams alone pick the winner of a match 55.7% of the time, with the players' past results 57.6%. Most of a match is played,
   not built.
+
+---
+
+## What happened this season
+
+**Reg M-A (May and June).** Basculegion (50%), Kingambit (48%) and Garchomp (45%) led the first event, Indianapolis. What
+did best there was Eternal Floette, 5.7 points of win rate above the average team, and it grew from 21% to 30% to 37% over
+the next two majors. Sinistcha rose with it, 17% to 29%. Aerodactyl, at 22%, won less than average and fell to 13%.
+
+**Reg M-B (Worlds, August).** Kingambit (53%), Charizard (45%), Incineroar (41%) and Garchomp (40%). Little separated the
+teams: hardly any Pokémon won clearly more or less than the others.
+
+**Reg M-C (September to December).** Rillaboom came in at 55% of teams in Baltimore and never fell under 41%.
+- *Salamence and Gholdengo* started at 37% and 31% and were answered: 8% and 19% by Nice. Salamence came back to 19% and
+  won Stuttgart, where it was on 38% of the top 32.
+- *Garchomp* went the other way, from 15% to 43% by Puebla, then down to 23% by Stuttgart.
+- *Kingambit* was over-represented on top nearly everywhere (56% of the top 32 on 29% of the teams in Gdańsk). It is
+  the only one that won more than average at all 12 majors, and yet it climbed only slowly, from 20% to 30%.
+- *Basculegion* won more than average again and again and doubled, from 13% in Puebla to 25% in Gdańsk a week later.
+- *Tyranitar, Milotic and Indeedee-F* kept losing more than average and never took off. A Tyranitar team still won twice.
+
+**How the meta answers** (`response.py`, all 44 majors since September 2025): a Pokémon's share at the next major goes up 7%
+of itself after it clearly won more than average, and down 9% after it clearly won less; up 13% if it was at least twice as
+common in the top 32 as in the field, down 12% if at most half as common. Only about 60% of clear winners grow at all.
+People follow results, but slowly. That is why "same as last time" is hard to beat within a regulation, and why the trend
+online says more than who won.
+
+## The forecast for January 2027
+
+Made on 24 December 2026 for the first Reg M-D majors (Atlanta, 15 January) from 27 online tournaments, before any of them
+was played: `scripts/meta/results/forecast-2026-12-24-atlanta.json`. That Reg M-D is what they will play is an assumption
+from the season so far. When they have been played, this is a second blind test, to be reported here whatever it says.
+
+## Running it
+
+```
+python3 scripts/fetch-majors.py          # new majors into cache/ (not committed: they hold names)
+python3 scripts/fetch-online.py          # new online tournaments
+cd scripts/meta
+python3 response.py                      # how the meta answers
+python3 publish.py Atlanta 2027-01-15 M-D
+cd ../.. && npx tsx scripts/build-meta.ts   # web/meta.json and src/data/field/
+```
+
+`python3 onebyone.py` (in `scripts/meta`) repeats the blind test and adds majors played since; `python3 honest.py` is the
+proof by damage; `python3 fit.py check` the leave-a-regulation-out check. To change the forecaster, delete `FROZEN`, and call
+whatever comes out for these 16 majors not blind.
+
+**For the engine.** `src/data/field/<format>.json` holds real teams as Showdown exports: for Reg M-D 94 drawn so that
+together they look like the forecast field (any number of the first ones is a fair sample), for Reg M-C and M-B the top cuts
+of their majors. Majors' lists don't give natures, and none give stat points: those are the usual ones for the set.

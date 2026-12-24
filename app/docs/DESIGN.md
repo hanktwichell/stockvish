@@ -107,6 +107,15 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 - **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
 - **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
 
+## The meta forecast
+
+What it is, how it was tested and how to run it: [META.md](META.md). What was decided for the app:
+
+- **Worked out beforehand, shown as one file.** Python scripts read the raw tournaments (kept out of the repository: they hold names) and `scripts/build-meta.ts` writes `web/meta.json`, which the tab fetches when it is first opened. No server code, the same on the site and the laptop.
+- **Every number next to what it's worth.** The forecast comes with ranges as wide as the blind test needed. The teams to bring show their real record, not the model's rating: that rating has seen those very results, and would say 67% where such picks won 54%.
+- **History as a table of shares**, one shade, rather than twenty lines crossing. Picking an event tells who won, what did clearly well or badly, what moved since the last large major of an earlier weekend, and what the forecast had said.
+- **The finder plays the forecast field.** Its test games are against real teams from `src/data/field`, drawn so that the first 30 or 64 already have the forecast's usage. Before, half were drawn from usage stats. "Test against" switches back. The tournament records behind "expected" didn't change.
+
 ## Guessing closed teams
 
 A closed opponent's sets come from whole teams people played (`src/data/teams/<format>.json`, `src/data/teams.ts`), not from each Pokémon's usage:
@@ -454,6 +463,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/finder-web.cjs` (part of `npm run test:web`): the finder on the built site with default settings, as a visitor finds it, failing on any error shown. On 23 December a data refresh made the pool 1 over a multiple of 20, the damage table's last block had one Pokémon, and doubles can't start with one. The other tests only used the quickest setting. `calcBattle()` now stands a plain partner beside a lone Pokémon.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/team-image.ts`: teams from pictures, on the text the reader really gave for ten screenshots in eight languages, against what a person sees in them.
+  - `test/meta.ts`: the forecast's file agrees with the blind test's own output, holds no player names, and every team to test against is whole and legal. `test/meta.cjs` (in `test:ui` and `test:web`) clicks through the tab and tests a pick.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.

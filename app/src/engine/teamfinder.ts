@@ -22,7 +22,7 @@ import { loadFastGames } from './games-file.ts';
 import type { MatchItem } from './fast-games.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
-import { loadCurated, type EventTop } from '../data/curated.ts';
+import { loadCurated, type EventTop, type Field } from '../data/curated.ts';
 import { LEAST_GAIN, USUAL, setKey } from '../data/tuned-sets.ts';
 import { expectedWinRate, ratingBonus, type Results } from '../data/results.ts';
 
@@ -51,6 +51,8 @@ export interface FinderOptions {
    * against it.
    */
   target?: PokemonSet[];
+  /** Who it plays: the field file's real teams (the forecast for the next major) where there is one, or `recent`: recent top cuts and teams drawn from usage. */
+  against?: 'field' | 'recent';
   /** For measurement scripts: finalists, and games per finalist and metagame team (all of them, no race). */
   tune?: { seed?: number; slow?: boolean; noResults?: boolean; top?: number; games?: number; q?: Record<string, unknown>; onGames?: (g: { t: number; o: number; g: number; v: number; model: number }[]) => void };
 }
@@ -139,6 +141,8 @@ export interface FinderResult {
   locked?: number;
   /** The team the search was asked to beat (its species), when there was one. */
   target?: string[];
+  /** The field file it played, if it did: how many real teams, and the major they are a forecast for (none: a past regulation's top cuts). */
+  field?: { teams: number; forecast?: string; date?: string; made?: string };
   /** Played by Tyranitar's quick pilots (fast-games.ts), not the app's own simulator. */
   quick?: boolean;
   /** The tournament records behind `expected`. */
@@ -411,8 +415,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     }
   }
   // Recent tournament top cuts: their Pokémon join the pool (as Megas when they Mega Evolved).
-  let events: EventTop[] = [], results: Results | null = null;
-  try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; } catch { /* no teambuilder data */ }
+  let events: EventTop[] = [], results: Results | null = null, field: Field | null = null;
+  try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; if (opts.against !== 'recent') field = c?.field || null; } catch { /* no teambuilder data */ }
   if (opts.tune?.noResults) results = null;
   const eventTeams: { species: string[]; source: string; short: string; paste?: string }[] = [];
   const addToPool = (name: string): boolean => {
@@ -429,6 +433,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     return true;
   };
   const ordinal = (n: number | null) => n === null ? '' : n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `top ${n <= 4 ? 4 : 8}`;
+  const place = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
   for (const ev of [...events].sort((a, b) => b.date.localeCompare(a.date))) {
     for (const t of ev.teams) {
       // Each Pokémon as its Mega forme if it Mega Evolved in that run.
@@ -443,6 +448,8 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
       }
     }
   }
+  // The field file's teams are drawn so that any number of the first ones is a fair sample of it.
+  const fieldTeams = (field?.teams || []).filter(t => t.species.every(addToPool)).map(t => ({ species: t.species, paste: t.paste, source: `${t.place ? `${place(t.place)} at ` : ''}${t.event} (${t.date})`, short: `${t.event}${t.place ? ` (${place(t.place)})` : ''}` }));
   // And everyone who did better than average in this regulation's tournaments.
   for (const [id, r] of Object.entries(results?.ratings || {})) if (r.rating > 0) addToPool(id);
   pool = pool.filter((p, i) => pool.findIndex(q => q.key === p.key) === i);
@@ -452,14 +459,14 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   }).filter(i => i >= 0);
 
   const rng = makeRng(opts.tune?.seed || 20261219);
-  // Metagame: up to half recent tournament teams (newest first, no repeats), the rest sampled from
+  // Metagame: the field file's teams, all of them real; else up to half recent tournament teams (newest first, no repeats), the rest sampled from
   // usage, interleaved so the test games (the first simMeta) cover both kinds.
   const real: number[][] = [], realSource: string[] = [], realShort: string[] = [];
   /** Their exact lists, by team. */
   const sheets = new Map<number[], PokemonSet[]>();
   const seenTeam = new Set<string>();
-  for (const t of eventTeams) {
-    if (real.length >= Math.floor(Q.meta / 2)) break;
+  for (const t of fieldTeams.length >= 40 ? fieldTeams : eventTeams) {
+    if (real.length >= (fieldTeams.length >= 40 ? Q.meta : Math.floor(Q.meta / 2))) break;
     const idx = t.species.map(n => pool.findIndex(p => p.species === n));
     const key = [...idx].sort((a, b) => a - b).join(',');
     if (idx.some(i => i < 0) || !legalTeam(pool, idx) || seenTeam.has(key)) continue;
@@ -983,6 +990,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     ...(locked.length ? { locked: locked.length } : {}),
     ...(aiming ? { target: targetIdx.map(i => pool[i].species) } : {}),
     ...(results && !aiming ? { results: { events: results.events, teams: results.teams, matches: results.matches } } : {}),
+    ...(field && fieldTeams.length >= 40 && !aiming ? { field: { teams: real.length, forecast: field.forecast, date: field.date, made: field.made } } : {}),
     ...(readable ? { quick: true } : {}),
     games: gamesPlayed,
     ms: Date.now() - t0,
@@ -1007,9 +1015,9 @@ function threatsTo(pool: PoolMon[], m: number[][], team: number[], meta: number[
 }
 
 /** How a given team does against the regulation's metagame (recent tournament teams included). */
-export function testTeam(formatId: string, mine: PokemonSet[], quality: FinderOptions['quality'], onProgress?: (msg: string, frac: number) => void) {
+export function testTeam(formatId: string, mine: PokemonSet[], quality: FinderOptions['quality'], onProgress?: (msg: string, frac: number) => void, against?: FinderOptions['against']) {
   if (mine.length < 4) throw new Error('Paste at least four Pokémon to test a team.');
-  return findTeams(formatId, { quality, mine }, onProgress);
+  return findTeams(formatId, { quality, mine, against }, onProgress);
 }
 
 /** Resolve Item Clause conflicts by giving later members their next most common item. */
