@@ -60,7 +60,7 @@ fi
 # COMBOS_FILE: a shuffled set of team × style combos (qualifier.sh)
 if [ -n "${COMBOS_FILE:-}" ]; then PLAYERARGS=(--combos "$COMBOS_FILE"); TEAMARGS=""; fi
 # a top-rated account waits longer: Showdown only reaches opponents 300 points away after 60 s
-case $BOT in stockvishbot|stockvishdragonite) TURN_MS=${TURN_MS:-120000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
+case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar) TURN_MS=${TURN_MS:-150000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
 # the same account may play best of three from another process (bo3.sh): they take turns setting the team
 LOCK=; grep -q -- '--utm-lock' harness/ladder.js && LOCK="--utm-lock $S/utm-$BOT"
 trap "kill \$PUB 2>/dev/null; publish &" EXIT   # in the background: after a lost connection the open games are waiting
