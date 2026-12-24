@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:41:16.898Z",
+ "updated": "2026-12-24T21:41:37.523Z",
  "versions": [
   {
    "version": "1.0",
@@ -906,8 +906,16 @@
       "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
       "style": "its own",
       "start": "2026-12-24T15:30:29Z",
-      "end": null,
+      "end": "2026-12-24T21:41:25Z",
       "why": "29-19 in its games against Dragonite v1.7 so far"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Gardevoir + Indeedee Trick Room",
+      "style": "its own",
+      "start": "2026-12-24T21:41:25Z",
+      "end": null,
+      "why": "28-20 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -943,6 +951,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733986903",
+   "date": "2026-12-24T21:40:54.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+   "teamId": null,
+   "rating": 1695,
+   "ratingAfter": 1717,
+   "oppRating": 1729,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Archaludon",
+    "Golisopod",
+    "Pelipper",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Sneasler",
+    "Rillaboom",
+    "Kingambit",
+    "Latios",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Rillaboom",
+    "Heatran",
+    "Kingambit"
+   ],
+   "archetype": "Mega Froslass / Heatran / Primarina / Regieleki",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733986903",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733986903.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733986903.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733986636",
    "date": "2026-12-24T21:40:10.000Z",
