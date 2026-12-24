@@ -21,20 +21,26 @@ const Watch = (() => {
    * plays made from it (`marks`). `story` is of the turn before; `gap`: some of the match before it wasn't watched.
    * `steps` are the readings it came from and `base` how things stood before them, so that a correction by the viewer
    * can be put in and everything after it worked out again; `raw` is its key as it was read.
+   * How a game ended is an entry of its own after its last turn (`closing`, `end`), since no screen comes after that:
+   * `resume` is how things stand for whatever is read next.
    */
-  let entries = [], current = null, game = 0;
+  let entries = [], current = null, game = 0, match = 0;
   /** A reading waiting for a second one that agrees; names nobody fits, in a row; the last frame's looks. */
   let pending = null, misses = 0, still = 0, lastSeen = null, lastRead = 0, reads = 0, busy = false;
   let box = null, lastFind = 0, lastSheet = null, sheetAt = 0, sheetDone = '', triedScripts = -1e9;
   let lastT = null, lastAt = 0, judging = 0;
+  /** Looks in a row at a player that is partly scrolled out of sight. */
+  let cutOff = 0;
   /** Seconds of the video jumped over since the last turn that was read. */
   let skipped = 0;
   /** What the game has written since `state` was taken, and what is written now, by place. */
-  let said = [], writing = {};
+  let said = [], writing = {}, news = false;
   /** Readings that changed something since the current turn, for the next one, and how things stood before them. */
   let since = [], base = null;
   /** Corrections: the turn the form is open for, and whether turns are being worked out again. */
   let fixing = null, redoing = false;
+  /** The game the viewer is asked about, who won it; and whether the video has run out. */
+  let asking = null, ranOut = false;
   /** Which team boxes were filled from the video's own sheets, and so may be replaced by it. */
   const auto = [null, null];
 
@@ -71,7 +77,7 @@ const Watch = (() => {
     run++;
     clearInterval(timer); timer = null;
     src?.close?.();
-    src = null; box = null; lastSeen = null; writing = {}; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
+    src = null; box = null; cutOff = 0; hinted = false; lastSeen = null; writing = {}; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
     $('#watch-video').replaceChildren();
     $('#watch-ask').classList.add('hidden');
     if (auto[0] || auto[1]) for (const side of [0, 1]) if (auto[side] && at(side).value === auto[side]) fill(side, '', '');
@@ -79,7 +85,7 @@ const Watch = (() => {
   }
   /** Forget the match, not the video. */
   function startOver() {
-    state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; skipped = 0; judging++; since = []; base = null;
+    state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; skipped = 0; judging++; since = []; base = null; match = 0; asking = null; ranOut = false;
     closeFix();
     $('#watch-who').classList.add('hidden');
     note(''); heard('');
@@ -109,7 +115,7 @@ const Watch = (() => {
     v.controls = true; v.playsInline = true; v.src = url;
     v.addEventListener('error', () => say('This browser can’t play that file. MP4 (H.264) and WebM work nearly everywhere.', true));
     $('#watch-video').append(v);
-    begin({ kind: 'file', video: v, time: () => v.currentTime, seek: t => { v.currentTime = t; }, pause: () => v.pause(), playing: () => !v.paused && !v.ended, rate: () => v.playbackRate, close: () => { v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); } });
+    begin({ kind: 'file', video: v, time: () => v.currentTime, seek: t => { v.currentTime = t; }, pause: () => v.pause(), playing: () => !v.paused && !v.ended, done: () => v.ended, rate: () => v.playbackRate, close: () => { v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); } });
     v.play().catch(() => { /* waits for the play button */ });
   }
 
@@ -131,13 +137,13 @@ const Watch = (() => {
       const i = d.info;
       if (!i || typeof i !== 'object') return;
       if (typeof i.currentTime === 'number') { info.time = i.currentTime; info.at = performance.now(); }
-      if (typeof i.playerState === 'number') info.playing = i.playerState === 1;
+      if (typeof i.playerState === 'number') { info.playing = i.playerState === 1; info.done = i.playerState === 0; }
       if (typeof i.playbackRate === 'number') info.rate = i.playbackRate;
     };
     addEventListener('message', hear);
     f.addEventListener('load', () => { tell({ event: 'listening' }); setTimeout(() => tell({ event: 'command', func: 'addEventListener', args: ['onError'] }), 500); });
     const time = () => (info.time === null ? null : info.time + (info.playing ? (performance.now() - info.at) / 1000 * info.rate : 0));
-    const source = { kind: 'youtube', frame: f, video: null, time, seek: t => tell({ event: 'command', func: 'seekTo', args: [t, true] }), pause: () => tell({ event: 'command', func: 'pauseVideo', args: [] }), playing: () => info.playing, rate: () => info.rate, close: () => { removeEventListener('message', hear); source.track?.stop(); } };
+    const source = { kind: 'youtube', frame: f, video: null, time, seek: t => tell({ event: 'command', func: 'seekTo', args: [t, true] }), pause: () => tell({ event: 'command', func: 'pauseVideo', args: [] }), playing: () => info.playing, done: () => !!info.done, rate: () => info.rate, close: () => { removeEventListener('message', hear); source.track?.stop(); } };
     begin(source);
     if (!navigator.mediaDevices?.getDisplayMedia) say('This browser can’t share a tab with the page, so there is no eval bar here. Chrome or Edge on a computer can.', true);
     else $('#watch-ask').classList.remove('hidden');
@@ -235,7 +241,8 @@ const Watch = (() => {
   function search(c) {
     const crop = src.crop?.(), whole = crop || wholeOf(c);
     // A player that is partly scrolled away would put everything in the wrong place.
-    if ((src.cropped || crop) && (Math.abs(whole.w / whole.h - 16 / 9) > 0.04 || whole.x < -2 || whole.y < -2 || whole.x + whole.w > c.width + 2 || whole.y + whole.h > c.height + 2)) { status('Scroll so the whole video shows'); return null; }
+    if ((src.cropped || crop) && (Math.abs(whole.w / whole.h - 16 / 9) > 0.04 || whole.x < -2 || whole.y < -2 || whole.x + whole.w > c.width + 2 || whole.y + whole.h > c.height + 2)) { cutOff++; return null; }
+    if (cutOff) { cutOff = 0; if (hinted) { hinted = false; heard(''); draw(); } }
     const seen = (box && BattleImage.look(c, box)) || BattleImage.look(c, whole);
     if (seen) { box = seen.box; return seen; }
     if (crop || performance.now() - lastFind < 4000) return null;
@@ -260,11 +267,16 @@ const Watch = (() => {
       }
       lastT = t; lastAt = now;
     }
+    if (ranOut !== !!src.done?.()) { ranOut = !ranOut; draw(); }
     const c = grab(), mine = run;
     busy = true;
     try {
-      const seen = search(c), wrote = await listen(c);
+      const seen = search(c);
+      // Half a picture isn't read. Right after a scroll one old one may still come, so the hint waits for a second.
+      if (cutOff) { still = 0; lastSeen = null; pending = null; if (cutOff > 1) hint(); return; }
+      const wrote = await listen(c);
       if (mine !== run) return;
+      if (news) { news = false; if (await conclude(t ?? now / 1000) && mine !== run) return; }
       if (!seen) { still = 0; lastSeen = null; pending = null; if (!wrote) await sheet(c); return; }
       still = alike(seen, lastSeen) ? still + 1 : 0;
       if (!still) { reads = 0; pending = null; }
@@ -297,8 +309,17 @@ const Watch = (() => {
       said.push(w);
       if (said.length > 120) said.shift();
     }
+    news = lines.length > 0;
     if (current && lines.length) heard(lines.map(w => w.text).join(' · '));
     return true;
+  }
+  /** What the bar says stays there: the hint goes below it, unless there is nothing on the bar yet. */
+  let hinted = false;
+  function hint() {
+    hinted = true;
+    if (!current) { status('Scroll so the whole video shows'); return; }
+    const p = $('#watch-heard'), text = 'Scroll so the whole video shows. Until then nothing more is read.';
+    if (p.textContent !== text) p.textContent = text;
   }
   const heard = text => { $('#watch-heard').textContent = text ? `The game says: ${text}` : ''; };
   const ask = (reading, as = script) => api('/api/watch', { format: S.format, script: as, teams: texts(), met, state, named, ...(teams ? { was: teams } : {}), ...(reading ? { reading, said } : {}) });
@@ -315,9 +336,13 @@ const Watch = (() => {
     misses = 0;
     $('#watch-who').classList.add('hidden');
     if (a.change === 'none' || !a.state) return;
-    const key = keyOf(a.state), prior = { state, met, teams }, step = { reading, said, script, t, raw: key };
+    const key = keyOf(a.state), step = { reading, said, script, t, raw: key };
+    // The viewer said that it's over, so whatever isn't another game is still that last screen.
+    if (current?.closing && current.end.how === 'viewer' && a.change !== 'game') return;
+    let prior = { state, met, teams };
     if (a.change === 'same' || (a.change === 'conditions' && current)) {
       pending = null;
+      reopen();
       state = a.state; met = a.met; teams = a.teams; said = [];
       if (!current) { keep(step, prior); commit(a, key, t); return; }
       // While a replacement is chosen, this is no longer the turn that's shown.
@@ -329,6 +354,10 @@ const Watch = (() => {
     // Anything bigger has to be seen twice, a moment apart, so a screen caught mid-change doesn't count.
     if (pending?.key !== key || pending.change !== a.change) { pending = { key, change: a.change }; return; }
     pending = null;
+    const back = entries.some(e => (e.key === key || e.raw === key) && Math.abs(e.t - t) < 30);
+    if (a.change !== 'game') reopen();
+    // The next game is on, and nothing has said how this one ended.
+    else if (!back && current && !current.end) { const mine = run; await conclude(t, { force: true }); if (mine !== run) return; prior = { state, met, teams }; }
     state = a.state; met = a.met; teams = a.teams; said = [];
     keep(step, prior);
     if (a.change === 'replacing') { status('Sending in a replacement'); return; }
@@ -339,10 +368,10 @@ const Watch = (() => {
       if (mine === run) { step.fix = no.fix; state = b.state; }
       return;
     }
-    if (a.change === 'game' && !entries.some(e => (e.key === key || e.raw === key) && Math.abs(e.t - t) < 30)) game = Math.max(0, ...entries.map(e => e.game)) + 1;
+    if (a.change === 'game' && !back) game = Math.max(0, ...entries.map(e => e.game)) + 1;
     commit(a, key, t);
   }
-  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, heard: a.heard, sig: JSON.stringify(a.boards) });
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, heard: a.heard, end: a.end, sig: JSON.stringify(a.boards) });
 
   function commit(a, key, t) {
     const turn = a.state.turn;
@@ -355,10 +384,10 @@ const Watch = (() => {
     if (e) {
       game = e.game;
       // Whichever time more of the battle's text was read is the better one.
-      if (a.heard > e.heard && e.turn === turn && !corrected(e)) { Object.assign(e, pick(a), own, { score: null, plays: null, depth: 0 }); since.at(-1).entry = e; } else ({ state, met, teams } = structuredClone({ state: e.state, met: e.met, teams: e.teams }));
+      if (a.heard > e.heard && e.turn === turn && !corrected(e)) { Object.assign(e, pick(a), own, { score: null, plays: null, depth: 0 }); since.at(-1).entry = e; } else ({ state, met, teams } = standing(e));
     } else {
       entries = entries.filter(x => x.game !== game || x.turn !== turn);
-      e = { game, turn, t, key, raw: key, ...own, ...pick(a), gap: skipped > 40, score: null, plays: null, depth: 0 };
+      e = { game, match, turn, t, key, raw: key, ...own, ...pick(a), gap: skipped > 40, score: null, plays: null, depth: 0 };
       since.at(-1).entry = e;
       entries.push(e);
       sort();
@@ -367,6 +396,8 @@ const Watch = (() => {
     skipped = 0;
     show(e);
   }
+  /** What the next reading goes on from after an entry. */
+  const standing = e => structuredClone(e.resume || { state: e.state, met: e.met, teams: e.teams });
   const sort = () => entries.sort((x, y) => x.game - y.game || x.turn - y.turn);
   const corrected = e => e.steps.some(s => s.fix || s.names);
   function show(e) {
@@ -382,7 +413,7 @@ const Watch = (() => {
     skipped += Math.max(0, t - lastT);
     pending = null; reads = 0; still = 0; lastSeen = null; misses = 0; lastSheet = null; said = []; writing = {}; since = [];
     const e = entries.filter(x => x.t <= t + 1).sort((x, y) => y.t - x.t)[0];
-    if (e) { state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; if (e !== current) show(e); }
+    if (e) { ({ state, met, teams } = standing(e)); game = e.game; if (e !== current) show(e); }
     else { state = null; current = null; game = 0; judging++; draw(); }
   }
 
@@ -415,7 +446,7 @@ const Watch = (() => {
       if (auto.some((x, i) => x && x === at(i).value)) {
         // The sheets were another match's.
         for (const i of [0, 1]) if (auto[i]) fill(i, '', '');
-        const old = entries; startOver(); entries = old; game = Math.max(0, ...old.map(e => e.game));
+        const old = entries, m = match; startOver(); entries = old; match = m + 1; game = Math.max(0, ...old.map(e => e.game));
         return;
       }
       const who = $('#watch-who');
@@ -474,7 +505,7 @@ const Watch = (() => {
     changed();
   }
   const names = paste => paste.split(/\n\s*\n/).map(p => p.trim().split('\n')[0].replace(/\s*@.*/, '')).sort().join();
-  function nextMatch() { state = null; met = [[], []]; teams = null; named = []; said = []; pending = null; since = []; }
+  function nextMatch() { match++; state = null; met = [[], []]; teams = null; named = []; said = []; pending = null; since = []; }
 
   /** A team box was changed: the position stays, judged with the new sets. */
   async function changed() {
@@ -484,6 +515,7 @@ const Watch = (() => {
     try {
       const a = await ask();
       if (mine !== run || !a.state) return;
+      if (current?.closing) { const why = await redo(current.steps.at(-1)); if (why) note(why); return; }
       state = a.state; met = a.met; teams = a.teams;
       if (current && a.boards) { Object.assign(current, pick(a), { score: null, depth: 0, key: keyOf(a.state), sheets: texts() }); show(current); }
     } catch (e) { note(e.message); }
@@ -495,7 +527,7 @@ const Watch = (() => {
   const nameKey = n => n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   /** Open the form for a turn. `plays`: at what they did in it. */
   async function openFix(e, plays) {
-    if (!e?.shown || redoing) return;
+    if (!e?.shown || e.closing || redoing) return;
     const mine = run, box = $('#watch-fix');
     src?.pause?.();
     fixing = e;
@@ -531,10 +563,10 @@ const Watch = (() => {
   }
   /** Make a change to a turn's steps and work out the match again from there, or put everything back. Returns what went wrong. */
   async function change(e, step, done, edit) {
-    const undo = { steps: [...entries.flatMap(x => x.steps), ...since].map(s => [s, s.fix, s.names]), named: [e.named, [...e.named]] };
-    const back = () => { for (const [s, fix, names] of undo.steps) { if (fix) s.fix = fix; else delete s.fix; if (names) s.names = names; else delete s.names; } undo.named[0].splice(0, Infinity, ...undo.named[1]); };
+    const undo = { steps: [...entries.flatMap(x => x.steps), ...since].map(s => [s, s.fix, s.names, s.ending]), named: [e.named, [...e.named]] };
+    const back = () => { for (const [s, fix, names, ending] of undo.steps) { if (ending) s.ending = ending; if (fix) s.fix = fix; else delete s.fix; if (names) s.names = names; else delete s.names; } undo.named[0].splice(0, Infinity, ...undo.named[1]); };
     // A name that was taken for another may have been read before this turn, too.
-    const from = names => (names ? entries.filter(x => x.game === e.game).flatMap(x => x.steps).find(s => names.some(n => s.reading.slots.some((r, i) => r && i >> 1 === n.side && nameKey(r.name) === nameKey(n.name)))) : null) || step;
+    const from = names => (names ? entries.filter(x => x.game === e.game).flatMap(x => x.steps).find(s => names.some(n => s.reading?.slots.some((r, i) => r && i >> 1 === n.side && nameKey(r.name) === nameKey(n.name)))) : null) || step;
     const were = step.names;
     edit();
     const start = from(step.names || were), why = await redo(start);
@@ -542,7 +574,7 @@ const Watch = (() => {
     closeFix();
     const box = $('#watch-fix');
     box.innerHTML = `<p class="fix-done" role="status">${esc(done)} <button type="button" class="small">Undo</button></p>`;
-    $('button', box).onclick = async () => { const now = undo.steps.map(([s]) => [s, s.fix, s.names]), names = [...undo.named[0]]; back(); const bad = await redo(start); if (!bad) closeFix(); else { for (const [s, fix, n] of now) Object.assign(s, { fix, names: n }); undo.named[0].splice(0, Infinity, ...names); note(bad); } };
+    $('button', box).onclick = async () => { const now = undo.steps.map(([s]) => [s, s.fix, s.names, s.ending]), names = [...undo.named[0]]; back(); const bad = await redo(start); if (!bad) closeFix(); else { for (const [s, fix, n, ending] of now) Object.assign(s, { fix, names: n, ending }); undo.named[0].splice(0, Infinity, ...names); note(bad); } };
     return '';
   }
   /** Work out the match again from the turn `step` belongs to. Returns why that didn't work. */
@@ -559,7 +591,7 @@ const Watch = (() => {
         old.push(x);
       }
       const live = state && (!holder || current === old.at(-1)), steps = [...old.flatMap(x => x.steps), ...(live ? since : [])], end = old.at(-1) || current, from = holder ? holder.base : base;
-      const r = await api('/api/watch', { format: S.format, teams: live ? texts() : end.sheets, named: end.named, base: { state: from.state, met: from.met, ...(from.teams ? { teams: from.teams } : {}) }, steps: steps.map(({ reading, said, script, fix }) => ({ reading, said, script, fix })) });
+      const r = await api('/api/watch', { format: S.format, teams: live ? texts() : end.sheets, named: end.named, base: { state: from.state, met: from.met, ...(from.teams ? { teams: from.teams } : {}) }, steps: steps.map(({ reading, said, script, fix, ending }) => ({ reading, said, script, fix, ending })) });
       if (mine !== run) return '';
       const before = holder ? entries[entries.indexOf(holder) - 1] : current;
       judging++; // what the engine is thinking about may be gone
@@ -570,7 +602,8 @@ const Watch = (() => {
         // What the engine made of it stays if the position is the same. Sets learned from a play that may be another now don't.
         const same = e.sig === next.sig && !e.relearned;
         if (same) for (const k of ['boards', 'pastes', 'guessed']) delete next[k];
-        Object.assign(e, { game: g, turn: a.state.turn, t: own.t, key: keyOf(a.state), raw: keyOf(t.raw), steps: steps.slice(t.from, t.to + 1), base: { ...t.base, from: prev }, named: end.named, sheets: live ? texts() : end.sheets, ...next, failed: false, markedFor: null, marks: null, wanted: false, asked: '' }, same ? {} : { score: null, plays: null, depth: 0, ranked: null, human: null, also: null, legal: null, relearned: false });
+        Object.assign(e, { game: g, match: end.match, turn: a.state.turn, t: own.t, key: keyOf(a.state), raw: keyOf(t.raw), steps: steps.slice(t.from, t.to + 1), base: { ...t.base, from: prev }, named: end.named, sheets: live ? texts() : end.sheets, ...next, failed: false, markedFor: null, marks: null, wanted: false, asked: '' }, same ? {} : { score: null, plays: null, depth: 0, ranked: null, human: null, also: null, legal: null, relearned: false });
+        if (t.change === 'end') Object.assign(e, { key: 'end', raw: 'end', resume: t.next }, scored(e.end));
         prev = e;
         return e;
       });
@@ -585,15 +618,91 @@ const Watch = (() => {
         // What was read since the last turn still counts for the next one.
         const a = r.turns.at(-1)?.answer;
         since = steps.slice(r.turns.length ? r.turns.at(-1).to + 1 : 0);
-        base = { ...(a ? { state: a.state, met: a.met, teams: a.teams } : from), from: now };
+        base = { ...(r.turns.at(-1)?.next || (a ? { state: a.state, met: a.met, teams: a.teams } : from)), from: now };
         ({ state, met, teams } = r.end);
-      } else if (now) { ({ state, met, teams } = structuredClone({ state: now.state, met: now.met, teams: now.teams })); since = []; }
+      } else if (now) { ({ state, met, teams } = standing(now)); since = []; }
       if (now) game = now.game;
       for (const x of [before, ...made]) if (x) { x.markedFor = null; await markTurn(x); }
       if (mine !== run) return '';
       if (now) show(now); else { current = null; draw(); }
       return '';
     } catch (err) { return mine === run ? err.message : ''; } finally { redoing = false; }
+  }
+
+  // ---- how a game ended ----
+
+  const scored = end => ({ score: end.won === null ? null : end.won ? 0 : 100, plays: null, ranked: null, depth: DEPTHS.length });
+  /** The end of a game as an entry, if it's over: after `last`, from how things stood then and what was written since. */
+  async function endOf(last, from, { sheets, named, lines, script: as, steps, base, t, ending, old }) {
+    const a = await api('/api/watch', { format: S.format, script: as, teams: sheets, met: from.met, state: from.state, named, was: from.teams, said: lines, ending });
+    if (a.change !== 'end') return null;
+    const step = { said: lines, script: as, t, raw: 'end', ending }, what = pick(a);
+    if (old && old.heard === what.heard && JSON.stringify(old.end) === JSON.stringify(what.end)) return old;
+    return { closing: true, game: last.game, match: last.match, turn: a.state.turn, t, key: 'end', raw: 'end', steps: [...steps, step], base, named, sheets, gap: old ? old.gap : skipped > 40, ...what, ...scored(a.end), resume: { ...from, state: { ...from.state, over: a.state.over } } };
+  }
+  /**
+   * After what was just read, is the game over? Its end is then what's shown. `ending`: the viewer says who won
+   * (`won`), or the next game is on (`force`). Returns whether anything was asked.
+   */
+  async function conclude(t, ending = {}) {
+    const viewer = ending.won !== undefined, last = current?.closing ? entries[entries.indexOf(current) - 1] : current;
+    if (!last || !state?.turn || (!viewer && (last.end || state.over === 'viewer'))) return false;
+    // A turn that came after this one was watched before: it goes on.
+    if (entries.some(x => x.game === last.game && x.turn > last.turn && !x.closing)) return false;
+    const mine = run, on = current, old = entries.find(x => x.closing && x.game === last.game), again = old === on, from = { state, met, teams };
+    if (old && !again && old.end.how === 'viewer' && !viewer) return false;
+    const e = await endOf(last, from, { sheets: texts(), named, lines: said, script, steps: [...(again ? old.steps.slice(0, -1) : []), ...since], base: again ? old.base : since.length ? base : { ...from, from: last }, t: again ? old.t : t, ending, old });
+    if (mine !== run || current !== on || !e) return true;
+    since = [];
+    // Seen before, and more of it was read then.
+    if (old && (e === old || (!again && !viewer && e.heard < old.heard && old.end.won !== null))) { if (!again) { ({ state, met, teams } = standing(old)); show(old); } return true; }
+    settled(e, old);
+    ({ state, met, teams } = structuredClone(e.resume));
+    skipped = 0;
+    show(e.steps.at(-1).entry);
+    return true;
+  }
+  /** Put the end of a game in its place. */
+  function settled(e, old) {
+    const own = old ? Object.assign(old, e) : e;
+    e.steps.at(-1).entry = own;
+    if (!old) entries.push(own);
+    sort();
+  }
+  /** It went on after all: the end goes, and what was read counts for the turn that's coming. */
+  function reopen() {
+    if (!current?.closing) return;
+    const e = current, i = entries.indexOf(e);
+    since = [...e.steps.slice(0, -1), ...since]; base = e.base;
+    entries.splice(i, 1);
+    if (entries[i - 1]) Object.assign(entries[i - 1], { marks: null, markedFor: null, wanted: false });
+    delete state.over;
+    show(entries[i - 1]);
+  }
+  /** The viewer says who won the game that's shown (0 left, 1 right), or that it isn't over (null). */
+  async function settle(won) {
+    const list = entries.filter(x => x.game === current?.game), last = list.at(-1), mine = run;
+    asking = null;
+    if (!last || redoing) return;
+    if (last.closing && won !== null) {
+      const step = last.steps.at(-1), why = await change(last, step, `The ${SIDES[won]} side won, then.`, () => { step.ending = { won }; });
+      if (why && mine === run) note(why);
+    } else {
+      redoing = true;
+      try {
+        while (busy) { await new Promise(r => setTimeout(r, 30)); if (mine !== run) return; }
+        if (won === null) { if (last === current) { reopen(); said = []; } }
+        else if (last === current) await conclude(src?.time() ?? last.t + 1, { won });
+        else {
+          // Another turn is shown, or even another game is on: that stays as it is.
+          const from = standing(last), e = await endOf(last, from, { sheets: last.sheets, named: last.named, lines: [], script, steps: [], base: { ...from, from: last }, t: last.t + 1, ending: { won } });
+          if (mine !== run || !e) return;
+          settled(e);
+          await markTurn(last);
+        }
+      } catch (err) { if (mine === run) note(err.message); } finally { redoing = false; }
+    }
+    if (mine === run) { draw(); $('#watch-result').focus({ preventScroll: true }); }
   }
 
   // ---- the engine ----
@@ -615,11 +724,7 @@ const Watch = (() => {
     }
   }
   async function think(e, depth, on) {
-    if (!e.boards) {
-      const left = (e.shown || []).map(s => s.some(m => !m.fainted));
-      if (left[0] !== left[1]) { e.score = left[0] ? 100 : 0; e.depth = DEPTHS.length; }
-      draw(); return;
-    }
+    if (!e.boards) { if (e.end) Object.assign(e, scored(e.end)); draw(); return; }
     let owed = false; // a question about a play that got no answer: to be asked again
     try {
       if (!S.rustAvailable) { if (e.depth < depth) await judgeBuiltIn(e, on); return; }
@@ -738,13 +843,13 @@ const Watch = (() => {
       $('.watch-fill').style.width = `${v}%`;
       $('.watch-l').textContent = has ? `${v}%` : ''; $('.watch-r').textContent = has ? `${100 - v}%` : '';
       bar.setAttribute('aria-valuenow', v);
-      bar.setAttribute('aria-valuetext', has ? `Left ${v}%, right ${100 - v}%` : 'No battle yet');
+      bar.setAttribute('aria-valuetext', has ? (over ? `The ${SIDES[v ? 0 : 1]} side won` : `Left ${v}%, right ${100 - v}%`) : 'No battle yet');
     }
     bar.classList.toggle('waiting', !has);
-    const turn = e && (over ? 'Game over' : `Turn ${e.turn}`);
-    status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has ? turn : `${turn}, thinking`);
-    $('#watch-board').disabled = !e?.boards; $('#watch-correct').disabled = !e?.shown;
-    sides(e); graph(); recap();
+    const turn = e && (over ? (e.end?.won == null ? 'Game over' : `${sideName(e.end.won)} won`) : `Turn ${e.turn}`);
+    status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has || over ? turn : `${turn}, thinking`);
+    $('#watch-board').disabled = !e?.boards; $('#watch-correct').disabled = !e?.shown || !!e.closing;
+    sides(e); result(); graph(); recap();
     if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. Stat changes, used-up items and the like come from what the game writes, so what the video doesn’t show is missing.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
   }
 
@@ -761,24 +866,57 @@ const Watch = (() => {
       return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>
         ${notes.length ? `<ul class="watch-notes small">${notes.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x.join(', '))}</li>`).join('')}</ul>` : ''}
         ${mark && mark.grade !== 'unmarked' ? `<p class="watch-last"><span class="muted small">Last turn</span><br>${gradeBadge(mark.grade)} ${mark.labels.map(esc).join(' <span class="muted">and</span> ')}</p>` : ''}
-        <p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">${e.boards ? 'Thinking…' : 'None'}</span>`}</p></div>`;
+        ${e.end ? '' : `<p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">Thinking…</span>`}</p>`}</div>`;
     }).join('');
+  }
+
+  const sideName = side => (side ? 'Right' : 'Left');
+  const endIn = g => entries.filter(e => e.game === g).at(-1)?.end;
+  /** How the match stands after game `g`, from its left side's view; null if not every game's winner is known. */
+  function tally(g) {
+    const own = entries.find(e => e.game === g), games = [...new Set(entries.filter(e => e.match === own.match && e.game <= g).map(e => e.game))], wins = [0, 0];
+    for (const x of games) {
+      const won = endIn(x)?.won;
+      if (won == null) return null;
+      // The same players can sit the other way round in another game.
+      const swapped = !!entries.find(e => e.game === x).state.swapped !== !!own.state.swapped;
+      wins[swapped ? 1 - won : won]++;
+    }
+    return games.length > 1 && games.length < 4 && Math.max(...wins) < 3 ? wins : null;
+  }
+  /** How the game that's shown ended, or, where the video doesn't tell, the question who won it. */
+  let shownEnd = '';
+  function result() {
+    const box = $('#watch-result'), button = $('#watch-over'), g = current?.game, list = entries.filter(e => e.game === g), last = list.at(-1), end = last?.end, newest = !entries.some(e => e.game > g);
+    const ask = !!last && (asking === g || (!end && (!newest || ranOut)) || (!!end && end.won === null)), wins = end ? tally(g) : null;
+    button.classList.toggle('hidden', !last || !!end || ask);
+    const what = JSON.stringify([g, end, last?.turn, last?.closing, ask, newest, wins, last === current]);
+    if (what === shownEnd) return;
+    shownEnd = what;
+    if (!end && !ask) { box.replaceChildren(); return; }
+    const turn = last.closing && last.state.fromStart && !last.gap ? ` in turn ${last.turn - 1}` : '', n = end?.won != null ? end.left[end.won] : 0;
+    const how = !end ? '' : end.won === null ? (end.how === 'forfeit' ? '<b>The game ended by forfeit</b>, and the video doesn’t say whose.' : end.how === 'faints' ? '<b>The game is over</b>: both sides’ last Pokémon fainted in the same turn.' : '<b>The game is over</b>, but its end wasn’t read.')
+      : `<b>The ${SIDES[end.won]} side won</b>${turn}${end.how === 'faints' && n ? `, with ${n} Pokémon left` : end.how === 'forfeit' ? ' by forfeit' : end.how === 'viewer' ? ', as you said' : ''}.${end.last ? ` ${esc(end.last)}.` : ''}${wins ? ` That’s ${Math.max(...wins)}–${Math.min(...wins)}${wins[0] === wins[1] ? '' : ` to the ${SIDES[wins[0] > wins[1] ? 0 : 1]} side`} in the games watched.` : ''}`;
+    box.innerHTML = `${how ? `<span>${how}</span>` : ''}${ask ? `<span class="watch-ask-won">${end?.won != null ? '' : '<span>Who won?</span> '}${[0, 1].map(side => `<button type="button" class="small" data-won="${side}">${sideName(side)} side</button>`).join('')}${end ? (last === current && newest && last.closing ? '<button type="button" class="small" data-won="">It isn’t over</button>' : '') : ''}${asking === g ? '<button type="button" class="small" data-won="no">Cancel</button>' : ''}</span>` : last.closing ? '<button type="button" class="link small" data-wrong>Not right?</button>' : ''}`;
+    for (const b of $$('[data-won]', box)) b.onclick = () => { if (b.dataset.won === 'no') { asking = null; result(); box.focus({ preventScroll: true }); } else settle(b.dataset.won === '' ? null : Number(b.dataset.won)); };
+    const wrong = $('[data-wrong]', box);
+    if (wrong) wrong.onclick = () => { asking = g; result(); $('[data-won]', box).focus({ preventScroll: true }); };
   }
 
   let drawn = '';
   function graph() {
-    const list = entries.filter(e => e.game === (current?.game ?? game)), games = [...new Set(entries.map(e => e.game))];
-    const what = JSON.stringify([current && list.indexOf(current), games, list.map(e => [e.turn, e.score && Math.round(e.score), e.marks?.map(m => m?.grade)])]);
+    const all = entries.filter(e => e.game === (current?.game ?? game)), list = all.filter(e => !e.closing), games = [...new Set(entries.map(e => e.game))];
+    const what = JSON.stringify([current && list.indexOf(current), games.map(g => [g, endIn(g)?.won]), list.map(e => [e.turn, e.score && Math.round(e.score), e.marks?.map(m => m?.grade)])]);
     if (what === drawn) return;
     drawn = what;
     const box = $('#watch-graph');
-    const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score, marks: (e.marks || []).flatMap((m, side) => (m ? [{ grade: m.grade, below: side === 1 }] : [])) })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
-    box.innerHTML = (games.length > 1 ? `<div class="row small watch-games">${games.map((g, i) => `<button type="button" class="small${g === (current?.game ?? game) ? ' on' : ''}" data-game="${g}">Game ${i + 1}</button>`).join('')}</div>` : '') + evalGraph(r);
+    const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: all.at(-1)?.closing && all.at(-1).end.won !== null ? !all.at(-1).end.won : null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score, marks: (e.marks || []).flatMap((m, side) => (m ? [{ grade: m.grade, below: side === 1 }] : [])) })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
+    box.innerHTML = (games.length > 1 ? `<div class="row small watch-games">${games.map((g, i) => `<button type="button" class="small${g === (current?.game ?? game) ? ' on' : ''}" data-game="${g}">Game ${i + 1}${endIn(g)?.won != null ? `: ${SIDES[endIn(g).won]} won` : ''}</button>`).join('')}</div>` : '') + evalGraph(r);
     if (src?.seek || src?.kind === 'share') wireEvalGraph(box, r, k => go(list[k - 1]));
     for (const b of $$('[data-game]', box)) b.onclick = () => go(entries.find(e => e.game === Number(b.dataset.game)));
   }
   /** To the start of a turn, in the video too where it can be moved. */
-  function go(e) { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; said = []; writing = {}; skipped = 0; since = []; }
+  function go(e) { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); ({ state, met, teams } = standing(e)); game = e.game; pending = null; said = []; writing = {}; skipped = 0; since = []; }
 
   // ---- the match so far ----
 
@@ -804,14 +942,14 @@ const Watch = (() => {
   const SOUND = ['brilliant', 'great', 'best', 'good', 'book'];
   let told = '';
   function recap() {
-    const list = entries.filter(e => e.game === (current?.game ?? game)), points = turningPoints(list), over = list.at(-1) && !list.at(-1).boards;
-    const what = JSON.stringify([list.map(e => [e.turn, e.t, e.gap, e.score && Math.round(e.score), e.markedFor && e.marks, !!e.wanted && !e.failed, !!e.ranked, corrected(e), e.story?.clauses]), !!src?.seek]);
+    const list = entries.filter(e => e.game === (current?.game ?? game)), points = turningPoints(list), over = !!list.at(-1)?.end;
+    const what = JSON.stringify([list.map(e => [e.turn, e.t, e.gap, e.score && Math.round(e.score), e.markedFor && e.marks, e.end?.won, !!e.wanted && !e.failed, !!e.ranked, corrected(e), e.story?.clauses]), !!src?.seek]);
     if (what === told) return;
     told = what;
     const box = $('#watch-recap'), at = e => (src?.seek ? ` <span class="muted small">${clock(e.t)}</span>` : ''), on = e => (e.gap ? ' and on' : ''), known = e => !!after(e);
     const cell = (e, side) => { const m = e.marks?.[side]; return m && m.grade !== 'unmarked' ? `${gradeBadge(m.grade)}<br>${m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}` : m ? m.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('') : e.wanted && !e.failed ? '<span class="muted">Thinking…</span>' : e.ranked && known(e) ? `<button type="button" class="link" data-fill="${list.indexOf(e)}">Fill in</button>` : '<span class="muted">—</span>'; };
     const counts = [0, 1].map(side => list.reduce((c, e) => { const g = e.marks?.[side]?.grade; if (g) c[g] = (c[g] || 0) + 1; return c; }, {}));
-    const turns = list.slice(0, -1);
+    const turns = list.slice(0, -1); // and what comes after each
     box.innerHTML = `${points.length ? `<h3>Turning points${over ? '' : ' so far'}</h3>
       <ol class="turning">${points.map(p => `<li class="${SIDES[p.side]}"><button type="button" class="link" data-turn="${list.indexOf(p.from)}">Turn ${p.from.turn}${on(p.to)}</button>${at(p.from)}
         <b>${headline(p)}: ${pct(p.was)}% → ${p.to.boards ? pct(p.now) : p.now}%</b>
@@ -821,7 +959,7 @@ const Watch = (() => {
         ${(p.from.marks || []).some(m => m && m.grade !== 'unmarked') ? `<ul class="small">${p.from.marks.map((m, side) => (m && m.grade !== 'unmarked' ? markHtml(m, side) : '')).join('')}</ul>` : ''}</li>`).join('')}</ol>` : ''}
       ${turns.some(e => e.marks?.some(Boolean)) ? `<details class="watch-turns" ${$('.watch-turns', box)?.open === false ? '' : 'open'}><summary>Every play</summary>
       <div class="two-col">${counts.map((c, side) => `<div><span class="watch-dot ${SIDES[side]}">${side ? 'Right' : 'Left'}</span> ${gradeCounts(c, false)}</div>`).join('')}</div>
-      <div class="table-wrap"><table class="watch-plays"><tr><th>Turn</th><th>Left</th><th>Right</th><th class="num">Left’s chance after</th></tr>${turns.map((e, i) => `<tr><td><button type="button" class="link" data-turn="${i}">${e.turn}${on(list[i + 1])}</button>${corrected(e) ? '<br><span class="muted small">corrected</span>' : ''}</td><td>${cell(e, 0)}</td><td>${cell(e, 1)}</td><td class="num">${list[i + 1].score == null ? '—' : `${list[i + 1].boards ? pct(list[i + 1].score) : list[i + 1].score}%`}</td></tr>`).join('')}</table></div>
+      <div class="table-wrap"><table class="watch-plays"><tr><th>Turn</th><th>Left</th><th>Right</th><th class="num">Left’s chance after</th></tr>${turns.map((e, i) => `<tr><td><button type="button" class="link" data-turn="${i}">${e.turn}${on(list[i + 1])}</button>${corrected(e) ? '<br><span class="muted small">corrected</span>' : ''}</td><td>${cell(e, 0)}</td><td>${cell(e, 1)}</td><td class="num">${list[i + 1].score == null ? '—' : list[i + 1].boards ? `${pct(list[i + 1].score)}%` : list[i + 1].score ? 'won' : 'lost'}</td></tr>`).join('')}</table></div>
       <p class="muted small">Marks as on chess.com, by ${DRAGONITE}: what a play gave up against the best one, and how few players would have found it. Where the video didn’t tell enough of a play, you can fill it in.</p></details>` : ''}`;
     for (const b of $$('[data-turn]', box)) b.onclick = () => go(list[Number(b.dataset.turn)]);
     for (const b of $$('[data-fill]', box)) b.onclick = () => { const e = list[Number(b.dataset.fill)]; if (e !== current) go(e); openFix(e, true); };
@@ -845,6 +983,7 @@ const Watch = (() => {
     $('#watch-start').addEventListener('click', startYoutube);
     $('#watch-board').addEventListener('click', toBoard);
     $('#watch-correct').addEventListener('click', () => openFix(current));
+    $('#watch-over').addEventListener('click', () => { asking = current?.game ?? null; result(); $('#watch-result [data-won]')?.focus({ preventScroll: true }); });
     $('#watch-reset').addEventListener('click', () => { sheetDone = ''; startOver(); });
     $('#format').addEventListener('change', () => { if (src) { startOver(); if (!fmt().champions) say('Watching works for Pokémon Champions. Choose one of its regulations at the top.', true); else say(''); } });
     const typed = debounce(changed, 600);
