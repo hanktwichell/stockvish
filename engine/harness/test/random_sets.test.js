@@ -5,14 +5,16 @@ const assert = require('node:assert');
 const {runBattle} = require('../battle');
 const {heuristicPlayer, randomPlayer} = require('../players');
 const {StateBuilder} = require('../state');
-const {setsFor, unseen, fits, ownPoints, setSpecies} = require('../random_sets');
+const {setsFor, unseen, fits, ownPoints, setSpecies, generatorId, tableId} = require('../random_sets');
 const {Teams, dex, toID} = require('../lib/sd');
 
 const FORMAT = 'gen9championsrandomdoublesbattle';
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+// against another version of Showdown's generator than the table's, the sets differ: nothing to check
+const skip = generatorId() !== tableId() && 'data/random_doubles.json is from another version of Showdown (tools/random_sets.js)';
 const gen = Teams.getGenerator(FORMAT, [9, 9, 9, 9]);
 
-test('a set the generator deals is always among the sets listed for its species and level', () => {
+test('a set the generator deals is always among the sets listed for its species and level', {skip}, () => {
   for (let i = 0; i < 300; i++) {
     for (const s of gen.getTeam()) {
       const seen = {item: toID(s.item), ability: toID(s.ability), moves: s.moves.slice(0, 2).map(toID)};
@@ -33,7 +35,7 @@ test('the guesses at the rest of a team are teams the generator could deal', () 
   assert.strictEqual(unseen(seen, 2).length, 0);
 });
 
-test('states of random games: our stats exact, their true set possible, nobody counted twice', async () => {
+test('states of random games: our stats exact, their true set possible, nobody counted twice', {skip}, async () => {
   let ditto;
   while (!ditto) ditto = gen.getTeam().find(s => s.species === 'Ditto');
   let states = 0, reads = 0, kept = 0, copies = 0, copied = 0;
@@ -59,7 +61,7 @@ test('states of random games: our stats exact, their true set possible, nobody c
             const at = x => Math.floor((2 * base[k] + 31 + Math.max(2 * x - 1, 0)) * m.level / 100);
             assert.strictEqual(at(p.sp[k]), at(m.set.evs[k]), `${m.set.species} ${k}`);
           }
-          if (m.isActive && !m.fainted && !m.transformed) assert.strictEqual(p.species, m.species.id);
+          if (m.isActive && !m.fainted && !m.transformed) assert.strictEqual(p.species, m.species.isCosmeticForme ? toID(m.species.baseSpecies) : m.species.id);
           if (!m.isActive || m.fainted || !m.transformed) return assert.strictEqual(p.transform, undefined);
           copies++;
           assert.strictEqual(p.transform.species, m.species.id);

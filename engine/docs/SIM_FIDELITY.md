@@ -568,6 +568,13 @@ value f.
   RNG values) but the three Imprison-quirk games, and on the generated, real (103 teams), Outrage-lock and seed 1-2
   sets.
 
+- Batch 42 (Dec 24, Random Doubles: six a side, levels, Sleep Clause Mod; 24,000 games on generated teams, then 9,000 of
+  Reg M-D again, all identical): a partner's Yawn counts as the side's own sleep for Sleep Clause; only the first of a batch
+  of switch-ins can Emergency Exit on hazards, by action speed; the user's Emergency Exit comes before its Berry; Unnerve
+  waits until its holder's switch-in effects run; a fainted Pokémon's queued action is gone even if it is revived that turn;
+  Stone Axe and Ceaseless Edge set their hazards even if Rocky Helmet knocks the user out; a flinch stays on a Pokémon that
+  has already moved (an Instruct after it fails).
+
 ## Known remaining mismatches
 
 Three show up in the 200-game coverage-fuzz runs of seeds 1 to 460 (seeds 158, 211 and 262 at 0.999, one game each; below); none in the other 200-game runs of seeds 1 to 8 or the 1000-game runs of seeds 9 to 11. Mechanics known to be missing or approximated, each too rare in

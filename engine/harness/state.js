@@ -72,7 +72,7 @@ function identName(ident) { return ident.slice(ident.indexOf(': ') + 2); }
  * see them (our own active one). */
 function transformOf(mon, act) {
   const t = mon && mon.slot !== null && mon.volatiles.transform;
-  if (!t) return null;
+  if (!t || mon.fainted) return null;
   const out = {species: toID(t.species), baseSpecies: toID(t.baseSpecies), side: t.side === 'p1' ? 0 : 1};
   // (a request with a forced move, Struggle or a locked Outrage, lists only that one)
   if (act && act.moves.length > 1) { out.moves = act.moves.map(m => m.id); out.pp = act.moves.map(m => m.pp ?? 5); } else out.ppUsed = {...t.ppUsed};
@@ -122,6 +122,7 @@ function ownSide(request, tracker, sideId, team, points) {
     if (points) {
       out.level = parseDetails(p.details).level;
       out.sp = points(name, p, c);
+      hiddenForme(out, require('./random_sets').setSpecies);
       if (out.maxhp === null) out.maxhp = tm && tm.maxhp > 100 ? tm.maxhp : 1;
     }
     return out;
@@ -143,20 +144,29 @@ function pointsReader() {
   };
 }
 
+/** Greninja-Bond is written as Greninja, in the log and in our own requests: the forme the generator deals. */
+function hiddenForme(p, setSpecies) {
+  const id = setSpecies(p.baseSpecies);
+  if (id === p.baseSpecies) return;
+  if (p.species === p.baseSpecies) p.species = id;
+  p.baseSpecies = id;
+}
+
 /** Random formats: the opponent's side as far as the generator tells. Each one seen gets the sets it can still have, and
  * `unseen` the guesses at the rest of the team (kept while nobody new appears). */
-function randomFoe(foe, trSide, memo, size) {
-  const {setsFor, unseen} = require('./random_sets');
+function randomFoe(foe, trSide, memo, size, guesses) {
+  const {setsFor, unseen, setSpecies} = require('./random_sets');
   const mons = foe.pokemon.map(p => trSide.mons.find(m => toID(m.species) === p.species));
   foe.pokemon.forEach((p, i) => {
     const m = mons[i];
+    hiddenForme(p, setSpecies);
     p.level = m.level;
     p.brought = 1;
     p.sets = setsFor(m.species, m.level, {item: m.firstItem, ability: m.megaEvolved ? '' : m.baseAbility || m.ability, moves: m.moves});
   });
   const seen = foe.pokemon.map((p, i) => ({species: p.species, level: mons[i].level}));
   const key = seen.map(x => x.species).join();
-  if (memo.key !== key) { memo.key = key; memo.unseen = unseen(seen, size); }
+  if (memo.key !== key) { memo.key = key; memo.unseen = unseen(seen, size, guesses); }
   if (memo.unseen.length) foe.unseen = memo.unseen;
 }
 
@@ -343,4 +353,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {buildState, makeTracker, StateBuilder, maxPP, baseSpeciesOf, singleAbility};
+module.exports = {oppSide, randomFoe, buildState, makeTracker, StateBuilder, maxPP, baseSpeciesOf, singleAbility};

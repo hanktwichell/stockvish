@@ -5,7 +5,7 @@
 // made around those seen. Everything here is public: the generator is Showdown's, the level is on the screen.
 const fs = require('fs');
 const path = require('path');
-const {dex, toID} = require('./lib/sd');
+const {dex, toID, SD_DIR} = require('./lib/sd');
 
 const FILE = path.join(__dirname, '..', 'data', 'random_doubles.json');
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -13,6 +13,16 @@ const TYPES = dex.types.names().filter(t => t !== 'Stellar');
 
 /** Whether a format deals its teams (no team of ours, no preview, no sheets). */
 const isRandom = format => /random/.test(toID(format || ''));
+
+/** Which generator a Showdown checkout has (a hash of its files): the table says which one it was made from. */
+function generatorId() {
+  const dir = path.join(SD_DIR, 'dist', 'data', 'random-battles', 'champions');
+  const h = require('crypto').createHash('sha1');
+  for (const f of ['doubles-sets.json', 'teams.js']) h.update(fs.readFileSync(path.join(dir, f)));
+  return h.digest('hex').slice(0, 12);
+}
+/** The generator the table was made from. */
+const tableId = (file = FILE) => JSON.parse(fs.readFileSync(file, 'utf8')).generator;
 
 let table = null;
 /** species id -> [{level, n, mega, sets: [{w, item, ability, moves, sp, nature}]}] */
@@ -32,7 +42,11 @@ function load(file = FILE) {
 function setSpecies(name) {
   let s = dex.species.get(name);
   if (s.battleOnly) s = dex.species.get(Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly);
-  return s.isCosmeticForme || !load().has(s.id) && load().has(toID(s.baseSpecies)) ? toID(s.baseSpecies) : s.id;
+  if (load().has(s.id) && !s.isCosmeticForme) return s.id;
+  const base = toID(s.baseSpecies);
+  if (s.isCosmeticForme || load().has(base)) return base;
+  // a forme the log doesn't tell from its base: a Greninja is the generator's Greninja-Bond
+  return dex.species.get(base).otherFormes?.map(toID).find(f => load().has(f)) || s.id;
 }
 
 /** The generator's entry for a species at a level (the nearest level if this one was never drawn), or null. */
@@ -137,4 +151,4 @@ function ownPoints(species, level, stats, maxhp) {
   }));
 }
 
-module.exports = {isRandom, setsFor, entryOf, setSpecies, unseen, ownPoints, fits, load};
+module.exports = {isRandom, setsFor, entryOf, setSpecies, unseen, ownPoints, fits, load, generatorId, tableId};

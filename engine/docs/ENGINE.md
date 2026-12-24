@@ -152,6 +152,24 @@ node tools/sd_arena.js --p1 eng:300:ots --p2 heuristic --games 100 --jobs 1
 `eng[:MS][:ots|cts][:tN]` is the engine through `tools/engine_player.js` (agent 2's harness builds the state from
 the protocol). A choice Showdown would reject falls back to the harness's heuristic player (counted).
 
+## Random Doubles (`gen9championsrandomdoublesbattle`)
+
+Showdown deals both teams: six a side, all six play, no team preview, no sheets, levels 45 to 60 by strength. The format's
+name turns the mode on (`random` in it): no `--team`, always closed, spec options for preview, memory and team priors have
+nothing to do. What is different:
+
+- **Their sets.** `data/random_doubles.json` (made by `tools/random_sets.js` from Showdown's own generator) lists the sets of
+  each species at its level: three on average. What a Pokémon shows leaves the ones that fit (`harness/random_sets.js`).
+  Pokémon not seen yet are drawn as whole teams the generator could deal (types and weaknesses balanced, one Mega Stone).
+  Each guess the search makes takes one such team.
+- **Keep the table current.** Showdown changes these sets often (Dec 15 to 24: 344 to 375 entries, Choice Band and Specs
+  new). After updating Showdown: `node tools/random_sets.js`, then `tools/difftest.js` on teams from `--paste`.
+- **The search.** With four on the bench a side has some 95 joint choices. When a side has more than four Pokémon the search
+  keeps their likeliest choices and our best by a quick look, as many as let the first pass fit in 30% of the time
+  (`wide_size`); replacements after a knock-out are chosen in turn instead of by every pair.
+- **People's games.** `tools/logs/fetch_replays.py` with this format, then `tools/logs/ingest_random.js` (`--closed` adds
+  what one player knew) gives the same records as ingest.js; `tools/train/tune_human.py` adapts a human model to them.
+
 ## Browser (WebAssembly)
 
 `web/build.js` builds `web/dist/`: `vgc.wasm` (the library, one thread, its clock from the host's `env.now_ms`) and
@@ -1633,3 +1651,10 @@ See the log at the end of this file.
   - The new model does predict people better on games it hasn't seen (Dec 23), but that doesn't turn into better moves. It joins the hidden sets (Dec 23): a little more knowledge of the
     opponent is worth little now. The next gain has to come from elsewhere: the preview, the teams and their spreads, or judging positions.
   - 1.9-candidate is therefore v1.8 plus the Revival Blessing fix, which changes nothing for our ladder teams: no reason to freeze a new version yet.
+- Dec 24, **longer play-outs at team preview don't help slow teams**: 400 previews with Perish Gengar and The Martyrs, 10 turns played on instead of 6: -0.24 ±0.60 points of win chance,
+  20 turns: -0.38 ±0.67 (mean of two judges). Dropped by the rule set before the run.
+- Dec 24, **Random Doubles, first version** (the owner's wish: this format on the Stockvishy account). Simulator: 18,000 of 18,000 random-choice games as on Showdown, and 6,000 of 6,001 more on the
+  Dec 24 sets (the one: a flinch stays on a Pokémon that has moved, so an Instruct then fails; fixed). Play at 1 s a move with v1.8's networks: 60 of 64 against the heuristic player. The search's first
+  pass took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 against the build before, no timeout in 4,168 decisions.
+  - Players of this format aren't the players of Reg M-D: v1.6's human model scores 1.759 a choice on 372 held-out games (its guesses too sure of themselves), adapted on 1,600 other games 1.603;
+    the exact joint choice named first 21.3% of the time instead of 18.1%.

@@ -3120,17 +3120,13 @@ impl Battle {
                 true
             }
             "flinch" => {
-                // flinching only works if the target hasn't moved yet
-                if self.queued_move(t).is_some() {
-                    let ta = self.target_ability(t, p, mid);
-                    if ta == k.a_innerfocus || self.m(t).vol.focus_punch {
-                        return false;
-                    }
-                    self.mm(t).vol.flinch = true;
-                    true
-                } else {
-                    false
+                // it stays on one that has moved already: an Instruct or a Dancer's copy later in the turn fails to it
+                let ta = self.target_ability(t, p, mid);
+                if ta == k.a_innerfocus || self.m(t).vol.focus_punch {
+                    return false;
                 }
+                self.mm(t).vol.flinch = true;
+                true
             }
             "confusion" => self.try_confuse(cx, t, Some(p), Some(mid)),
             "protect" => {

@@ -5,12 +5,13 @@
 //
 //   node tools/random_sets.js [--teams 60000] [--out data/random_doubles.json] [--seed 4] [--paste FILE --pastes 400]
 //
-// {"format", "teams", "mons": {"<species>|<level>": {"n": times drawn, "mega": 0|1, "sets": [[count, item, ability, [moves],
+// {"format", "generator" (a hash of Showdown's), "teams", "mons": {"<species>|<level>": {"n": times drawn, "mega": 0|1, "sets": [[count, item, ability, [moves],
 // [stat points, hp to spe]], ...]}}}; sets drawn once in a table's worth of samples are kept only where the entry is rare.
 // --paste also writes whole teams in the paste format, for the simulator's own games (`vgen`, `arena`).
 const fs = require('fs');
 const path = require('path');
 const {Teams, Dex, toID} = require('../harness/lib/sd');
+const {generatorId} = require('../harness/random_sets');
 
 const FORMAT = 'gen9championsrandomdoublesbattle';
 const args = process.argv.slice(2);
@@ -48,7 +49,7 @@ for (const [key, m] of [...mons].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
   table[key] = {n: m.n, mega: m.mega, sets: kept.map(([k, c]) => [c, ...JSON.parse(k)])};
 }
 const lines = Object.entries(table).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);
-fs.writeFileSync(out, `{"format":"${FORMAT}","teams":${N},"mons":{\n${lines.join(',\n')}\n}}\n`);
+fs.writeFileSync(out, `{"format":"${FORMAT}","generator":"${generatorId()}","teams":${N},"mons":{\n${lines.join(',\n')}\n}}\n`);
 if (opt('paste')) {
   // one block a team, as teams/*.txt have them; the level says how the stats are made (src/team.rs)
   fs.writeFileSync(opt('paste'), pastes.map((t, i) => `=== [${FORMAT}] random ${i + 1} ===\n\n` + t.map(s => {
