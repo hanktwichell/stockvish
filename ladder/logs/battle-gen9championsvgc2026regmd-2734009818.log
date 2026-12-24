@@ -1,0 +1,219 @@
+|t:|1798152301
+|gametype|doubles
+|player|p1|Opponent|169|1725
+|player|p2|Stockvishy|266|1671
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798152309
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798152316
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Pelipper|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|87/207
+|move|p2b: Incineroar|Throat Chop|p1a: Pelipper
+|-damage|p1a: Pelipper|43/100
+|-start|p1a: Pelipper|Throat Chop|[silent]
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|21/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798152322
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Pelipper|Weather Ball|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|100/172
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-end|p1a: Pelipper|Throat Chop|[silent]
+|upkeep
+|turn|3
+|
+|t:|1798152329
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Pelipper|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798152331
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798152338
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798152345
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|74/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|136/202
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798152348
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|58/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Incineroar|Throat Chop|p1a: Golisopod
+|-damage|p1a: Golisopod|32/100
+|-start|p1a: Golisopod|Throat Chop|[silent]
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798152354
+|switch|p1a: Pelipper|Pelipper, L50, F|43/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2a: Basculegion|Last Respects|p1b: Archaludon
+|-damage|p1b: Archaludon|56/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/195
+|move|p2b: Incineroar|Throat Chop|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|62/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798152355
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798152358
+|switch|p2b: Salamence|Salamence-Mega, L50, F|100/172
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Archaludon|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|68/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798152360
+|switch|p2a: Incineroar|Incineroar, L50, F|136/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|9
+|
+|t:|1798152366
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|32/100
+|move|p2a: Incineroar|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|64/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|cant|p1b: Archaludon|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|71/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798152373
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|13/202
+|move|p2a: Incineroar|Throat Chop|p1b: Archaludon
+|-damage|p1b: Archaludon|53/100
+|-start|p1b: Archaludon|Throat Chop|[silent]
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-heal|p1a: Golisopod|36/100|[from] drain|[of] p2a: Incineroar
+|faint|p2a: Incineroar
+|
+|win|Opponent

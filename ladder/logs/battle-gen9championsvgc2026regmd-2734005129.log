@@ -1,0 +1,116 @@
+|t:|1798151502
+|gametype|doubles
+|player|p1|Opponent|sabrina|1377
+|player|p2|StockvishDragonite|170|1484
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Maushold-Four, L50|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798151530
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798151569
+|move|p1b: Garchomp|Earthquake|p2b: Farigiraf|[spread] p1a,p2a,p2b
+|-supereffective|p1a: Armarouge|1
+|-supereffective|p2a: Kingambit|1
+|-damage|p1a: Armarouge|5/100
+|-damage|p2a: Kingambit|63/207
+|-damage|p2b: Farigiraf|131/224
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|-enditem|p1a: Armarouge|Weakness Policy
+|-boost|p1a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p1a: Armarouge|Burn Up|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-start|p1a: Armarouge|typechange|???/Psychic|[from] move: Burn Up
+|faint|p2b: Farigiraf
+|move|p2a: Kingambit|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|50/100g
+|-damage|p2a: Kingambit|38/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798151571
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|2
+|
+|t:|1798151592
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Armarouge|Endure|p1a: Armarouge
+|-singleturn|p1a: Armarouge|move: Endure
+|move|p1b: Garchomp|Earthquake|p2a: Kingambit|[spread] p1a,p2a
+|-immune|p2b: Dragonite
+|-supereffective|p2a: Kingambit|1
+|-activate|p1a: Armarouge|move: Endure
+|-damage|p1a: Armarouge|1/100
+|-damage|p2a: Kingambit|0 fnt
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|
+|t:|1798151592
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798151621
+|switch|p1b: Maushold|Maushold-Four, L50|100/100
+|move|p1a: Armarouge|Stored Power|p2b: Dragonite
+|-damage|p2b: Dragonite|45/168
+|move|p2b: Dragonite|Dragon Pulse|p1a: Armarouge
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2a: Basculegion|Liquidation|p1b: Maushold
+|-damage|p1b: Maushold|27/100
+|
+|upkeep
+|
+|t:|1798151627
+|switch|p1a: Garchomp|Garchomp, L50, F|50/100g
+|turn|4
+|
+|t:|1798151636
+|move|p1b: Maushold|Follow Me|p1b: Maushold
+|-singleturn|p1b: Maushold|move: Follow Me
+|move|p2a: Basculegion|Aqua Jet|p1b: Maushold
+|-damage|p1b: Maushold|0 fnt
+|faint|p1b: Maushold
+|move|p2b: Dragonite|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishDragonite

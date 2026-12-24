@@ -1,0 +1,161 @@
+|t:|1798150966
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1362
+|player|p2|Opponent|102|1279
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798150975
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798150978
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Sneasler|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Froslass|56/100
+|-damage|p2b: Sneasler|84/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798150981
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Froslass|[spread] p2b
+|-miss|p1b: Sneasler|p2a: Froslass
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|68/100
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|27/155
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798150984
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|move|p2a: Froslass|Shadow Ball|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|164/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798150986
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798150988
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Gunk Shot|p1b: Dragonite
+|-damage|p1b: Dragonite|114/168
+|-status|p1b: Dragonite|psn
+|move|p1b: Dragonite|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Dragonite|93/168 psn|[from] psn
+|upkeep
+|
+|t:|1798150989
+|switch|p2b: Froslass|Froslass-Mega, L50, F|56/100
+|turn|5
+|
+|t:|1798150991
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Froslass|Blizzard|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Dragonite|2
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Heatran|Heat Wave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798150992
+|switch|p1b: Kingambit|Kingambit, L50, M|164/207
+|turn|6
+|
+|t:|1798150994
+|move|p1b: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1a: Basculegion|Liquidation|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|
+|t:|1798150994
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798150996
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|5/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit|[miss]
+|-miss|p2a: Rillaboom|p1b: Kingambit
+|move|p1b: Kingambit|Low Kick|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|StockvishDragonite

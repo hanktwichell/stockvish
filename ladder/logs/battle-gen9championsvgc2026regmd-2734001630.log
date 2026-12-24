@@ -1,0 +1,121 @@
+|t:|1798150904
+|gametype|doubles
+|player|p1|Opponent|265|1436
+|player|p2|StockvishDragonite|170|1345
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798150917
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798150938
+|move|p2a: Kingambit|Sucker Punch|p1b: Milotic
+|-damage|p1b: Milotic|60/100
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Milotic
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798150940
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798150969
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Excadrill|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Heat Wave|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Excadrill|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Excadrill|24/100
+|-damage|p1b: Tyranitar|91/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|158/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798150970
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798150990
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Excadrill|Rock Slide|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|84/168
+|-damage|p2b: Basculegion|153/210
+|move|p2a: Dragonite|Dragon Pulse|p1b: Tyranitar
+|-damage|p1b: Tyranitar|62/100
+|move|p1b: Tyranitar|Knock Off|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|74/168|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798151000
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Excadrill|Rock Slide|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|64/168|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798151006
+|move|p1a: Excadrill|Iron Head|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent
