@@ -268,6 +268,7 @@ Choices:
   - Shown teams share fewer than 4 members. Only the free places count when some are fixed: under 60% of them may match.
   - **The last race** (`race.ts`): each round the better half plays on, until two are left. It plays new games: the ones before chose who's in it, so they flatter the winner.
     - Game *g* against a metagame team uses the same seed for every team, so they share their luck.
+    - **At Deep a better player plays the last two rounds** (`wide` rounds, five times slower). The quick player misjudges a team by about 2 points however long it plays. Only Deep plays enough games for that to matter more than luck. Both players' results count, each by how far it can be trusted, on the better one's scale.
     - Win rates, shown and ranked, are pulled toward the group's average as if by 30 extra games, so 60% over 16 games doesn't outrank 56% over 200.
     - Single matchups ("Best into", "Struggles into") count the matchup model as two extra games. One or two games alone say 0% or 100%.
   - **"Dragonite" means a Dragonite that doesn't Mega Evolve** (`usualSet`, `noMega` in `sets.ts`). It used to get the most common set, which holds the stone, without counting as a Mega, so found teams could carry four stones.
@@ -482,6 +483,7 @@ The Watch tab puts an eval bar under a video. Four parts, each only knowing its 
 
 Choices:
 
+- **A paused picture is still looked at once a second.** After a jump the new picture can come long after the new time; stopping once all was read left the page on the old turn for good.
 - **Judge when players choose.** The screen has to hold still, and two readings a moment apart have to agree before a turn counts. Mid-turn screens are skipped.
 - **Both sides are asked.** The engine judges the position as the left player and as the right, each knowing only their own bench, and the bar is the average. It answers after 1.5 s, then looks deeper (4 s, 9 s) while the turn stands.
 - **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.

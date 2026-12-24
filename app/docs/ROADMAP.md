@@ -99,7 +99,7 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
    - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). With a strong player they win 1.5 points more than the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves.
    - Tried: a strong player picking among the quick one's favourite items and moves. It mostly agrees, and its other picks win no more ([BENCHMARKS.md](BENCHMARKS.md#letting-a-strong-player-pick-the-items-and-moves)). Sets are about as good as this kind of tuning gets.
-   - **Next: a better player for the finder's own games.** It picks whole teams with the quick player, which wins 23% against the best pilot. One three times slower wins 45%. Try it for the final rounds, where a few teams play the most games, and check the teams it finds with the strong player.
+   - Done: a better player for the finder's last rounds, at Deep only. It adds 0.2 to 0.4 points to the best team and stops its games flattering it; at Fast and Normal luck hides the difference ([BENCHMARKS.md](BENCHMARKS.md#a-better-player-for-the-finders-last-race)). More would need a better quick player: it still picks who gets that far.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 

@@ -3,6 +3,10 @@
 //! WebAssembly here has one thread, so the statics are never shared.
 use tyranitar::{battle::Mon, bring::*, pilot::*, rng::Rng, team::parse_teams};
 
+/// Who plays: 0 the quick pilot, 1 one that looks wider, three times slower. Against Tyranitar's best the quick one wins
+/// 23%, this one 45%, and its games say more about real tournament results (docs/BENCHMARKS.md).
+const PILOTS: [Width; 2] = [FAST, Width { one: 7, joint: 10, deep: false, rounds: 2 }];
+
 static mut TEAMS: Vec<Vec<Mon>> = Vec::new();
 static mut BUF: Vec<u8> = Vec::new();
 
@@ -26,17 +30,18 @@ pub extern "C" fn team(len: usize) -> i32 {
 /// the same places brought, whatever `a` is, so two versions of a team share their luck. `scout` quick games first
 /// decide what each side likes to bring; with 0 any four are as likely.
 #[no_mangle]
-pub extern "C" fn play_games(a: usize, b: usize, seed: u32, lo: u32, hi: u32, scouting: usize) -> *const u8 {
+pub extern "C" fn play_games(a: usize, b: usize, seed: u32, lo: u32, hi: u32, scouting: usize, pilot: usize) -> *const u8 {
     let teams = unsafe { &*std::ptr::addr_of!(TEAMS) };
     let (x, y) = (&teams[a], &teams[b]);
     let m = (x.len() == 6 && y.len() == 6 && scouting > 0).then(|| scout(x, y, scouting, seed as u64));
     let (px, py) = (plans(x.len()), plans(y.len()));
     let out = buffer((hi - lo) as usize * 4) as *mut f32;
+    let width = PILOTS[pilot.min(1)];
     for g in lo..hi {
         let mut r = Rng::new((seed as u64) << 32 | g as u64);
         let dice = r.next();
         let (p, q) = match &m { Some(m) => (m.draw(0, &mut r), m.draw(1, &mut r)), None => (px[r.below(px.len())], py[r.below(py.len())]) };
-        let v = play(&pick(x, &p), &pick(y, &q), dice, [&WEIGHTS; 2], [FAST; 2]);
+        let v = play(&pick(x, &p), &pick(y, &q), dice, [&WEIGHTS; 2], [width; 2]);
         unsafe { *out.add((g - lo) as usize) = v; }
     }
     out as *const u8
