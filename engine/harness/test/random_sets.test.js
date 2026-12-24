@@ -1,5 +1,8 @@
 'use strict';
 // Random Doubles: the state an engine gets, against the truth of games between generated teams.
+const fs = require('fs');
+const path = require('path');
+const {execFileSync} = require('child_process');
 const test = require('node:test');
 const assert = require('node:assert');
 const {runBattle} = require('../battle');
@@ -89,4 +92,28 @@ test('states of random games: our stats exact, their true set possible, nobody c
   assert.ok(copies > 5 && copied > 3, `${copies} states with our Ditto transformed`);
   assert.ok(kept / reads > 0.99, `the true set stayed possible in ${kept} of ${reads}`);
   assert.strictEqual(ownPoints('Milotic', 50, null, null).hp, 11);
+});
+
+test('every name the generator deals is one the engine knows, on our side and on theirs', {skip}, async t => {
+  const exe = [process.env.VGC_ENGINE, path.join(__dirname, '..', '..', 'target', 'release', 'engine')].find(f => f && fs.existsSync(f));
+  if (!exe) return t.skip('no engine built');
+  const sets = new Map();
+  for (let i = 0; i < 6000; i++) for (const s of gen.getTeam()) sets.set(s.species, s);
+  assert.ok(sets.size > 320, `${sets.size} names`);
+  const all = [...sets.values()], states = [];
+  // each name leads once: the first turn's state from both sides
+  for (let i = 0; i < all.length; i += 4) {
+    const four = [0, 1, 2, 3].map(k => all[(i + k) % all.length]);
+    const spy = {name: 'spy', choose(req, ctx) {
+      const st = new StateBuilder(ctx, 'cts').build(req);
+      states.push([ctx.battle.sides[ctx.sideIndex].active.map(m => m.set.species).join(' + '), st]);
+      return 'default';
+    }};
+    // (a species twice on the two sides is fine; on one side the format's validator isn't asked)
+    await runBattle({seed: i, format: FORMAT, maxTurns: 1, p1: {name: 'a', team: four.slice(0, 2), player: spy}, p2: {name: 'b', team: four.slice(2), player: spy}});
+  }
+  const text = states.map(([, st]) => `position ${JSON.stringify(st)}\nisready\n`).join('') + 'quit\n';
+  const answers = execFileSync(exe, {input: text, encoding: 'utf8', maxBuffer: 1 << 28}).split('readyok\n').slice(0, -1);
+  assert.strictEqual(answers.length, states.length);
+  answers.forEach((a, i) => assert.ok(!/error/.test(a), `${states[i][0]}: ${a}`));
 });
