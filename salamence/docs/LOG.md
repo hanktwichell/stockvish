@@ -140,4 +140,4 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 | Tyranitar v1.3 | 176-124 | 58.7% | 54.1-63.2 | 177 |
 
 - **Preparing gained nothing**: 736 of 1,200 against 738 of the same 1,200 unprepared, -0.2 ± 3.4 points. The target isn't met prepared either.
-- Two more games against Dragonite v1.5 had a slow stretch on both sides (previews to 11.5 s, moves to 6.7 s): the machine again.
+- **The last round against Dragonite v1.5 was disturbed by our own work.** While pairs 100 to 126 were played (from 19:46 UTC), the study for v1.1 ran on the same four cores, at the lowest priority but not for free: 24 of those games had a move above 2.65 s on one side or the other, up to 6.7 s, and one preview took 11.5 s. Dragonite's answers slowed more than Salamence's. The games stay in; without those pairs it is 166 of 246 (67.5%), against 159 unprepared in the same games. No conclusion changes.
