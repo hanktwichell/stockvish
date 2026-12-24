@@ -1,10 +1,11 @@
 /**
  * Fair play study, step 1: every decision of many logged games, with the engine's values and the model of human play.
  *
- *   npx tsx scripts/fairplay/extract.ts tour|bots|ladder SHARD/SHARDS [--games N] [--regs regmd,regmc]
+ *   npx tsx scripts/fairplay/extract.ts tour|bots|ladder|external|closed SHARD/SHARDS [--games N] [--regs regmd,regmc]
  *
  * Reads cache/fairplay (tour: the claude/tournament-logs branch; bots: our own bots' best-of-three games; ladder: the
- * best rated best-of-three games) and appends to cache/fairplay/out/SOURCE-SHARD.jsonl, one line a decision; games
+ * best rated best-of-three games; external: best-of-three games of bots we didn't write, their side only;
+ * closed: best-of-one games with closed sheets, by two such bots and by the best rated people) and appends to cache/fairplay/out/SOURCE-SHARD.jsonl, one line a decision; games
  * already there are skipped. Player names stay out of it: players are scrambled labels.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -21,7 +22,7 @@ const [source, shardText] = process.argv.slice(2), [shard, shards] = shardText.s
 const opt = (n: string, d: string) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const DIR = 'cache/fairplay', LOOKS = Number(opt('looks', '2')), MS = Number(opt('ms', '300')), regs = opt('regs', 'regmb,regmc,regmd').split(',');
 const hash = (s: string) => createHash('sha256').update('fairplay' + toID(s)).digest('hex').slice(0, 10);
-interface Game { id: string; order: string; log: () => string; meta: (p: [string, string]) => object; /** The other games of its match, itself included, in order. */ mates: () => string[] }
+interface Game { id: string; /** Judge this player only. */ only?: string; order: string; log: () => string; meta: (p: [string, string]) => object; /** The other games of its match, itself included, in order. */ mates: () => string[] }
 const json = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 let games: Game[] = [];
 const text = (f: string) => f.endsWith('.gz') ? gunzipSync(readFileSync(f)).toString() : json(f).log as string;
@@ -34,6 +35,10 @@ if (source === 'bots') json(`${DIR}/bots.json`).forEach((m: any, k: number) => m
   meta: p => { const us = toID(p[0]) === toID(m.bot) ? 0 : 1; return { match: m.match, game: g + 1, players: p.map(hash), kind: [0, 1].map(s => s === us ? m.engine : m.oppBot ? 'otherbot' : 'unknown'), version: m.version, ratings: us ? [m.oppRating, m.rating] : [m.rating, m.oppRating] }; } }); }));
 if (source === 'ladder') for (const f of readdirSync(`${DIR}/ladder`)) games.push({ id: f.slice(0, -5), order: hash(f), log: () => text(`${DIR}/ladder/${f}`),
   mates: () => links[f.slice(0, -5)].match ? readdirSync(`${DIR}/ladder`).filter(x => links[x.slice(0, -5)]?.match === links[f.slice(0, -5)].match).sort().map(x => `${DIR}/ladder/${x}`) : [`${DIR}/ladder/${f}`], meta: p => ({ players: p.map(hash) }) });
+if (source === 'external') json(`${DIR}/external-index.json`).forEach((m: any, k: number) => { const have = m.games.map((x: string) => `${DIR}/external/${x}.json`).filter(existsSync); m.games.forEach((id: string, g: number) => { const f = `${DIR}/external/${id}.json`; if (existsSync(f)) games.push({ id, only: m.bot, order: String(k).padStart(5, '0'), log: () => text(f), mates: () => have,
+  meta: p => ({ match: 'ext-' + m.games[0], game: g + 1, players: p.map(hash), kind: p.map(n => toID(n) === toID(m.bot) ? 'outside' : 'unknown'), version: m.key, ratings: ['p1', 'p2'].map(x => Number(text(f).match(new RegExp(`^\\|player\\|${x}\\|[^|]*\\|[^|]*\\|(\\d+)`, 'm'))?.[1] || 0)) }) }); }); });
+if (source === 'closed') json(`${DIR}/closed-index.json`).forEach((x: any, k: number) => { const f = `${DIR}/${x.dir}/${x.id}.json`; if (existsSync(f)) games.push({ id: x.id, only: x.bot, order: String(k).padStart(5, '0'), log: () => text(f), mates: () => [f],
+  meta: p => ({ match: x.id, game: 1, players: p.map(hash), kind: p.map(n => !x.bot ? 'person' : toID(n) === toID(x.bot) ? 'outside' : 'unknown'), version: x.key, ratings: ['p1', 'p2'].map(s => Number(text(f).match(new RegExp(`^\\|player\\|${s}\\|[^|]*\\|[^|]*\\|(\\d+)`, 'm'))?.[1] || 0)) }) }); });
 games = games.filter(g => regs.some(r => g.id.includes(r))).sort((a, b) => a.order.localeCompare(b.order)).slice(0, Number(opt('games', '99999'))).filter((_, i) => i % shards === shard);
 
 mkdirSync(`${DIR}/out`, { recursive: true });
@@ -47,10 +52,11 @@ for (const [i, g] of games.entries()) {
   try {
     if (!factories.has(formatId)) factories.set(formatId, new SetFactory(formatId, (await loadUsage(formatId))!));
     const factory = factories.get(formatId)!, r = parseReplay(g.log(), { id: g.id, formatId });
-    if (!r.sets[0] || !r.sets[1]) throw new Error('no open team sheets');
+    if (source !== 'closed' && (!r.sets[0] || !r.sets[1])) throw new Error('no open team sheets');
     // What the match has shown of everyone's stat points so far, this game's earlier turns included.
     const mates = g.mates().map(f => f.includes(g.id) ? r : parseReplay(text(f), { formatId })), known = new MatchGuesses(mates, factory, LOOKS, [...g.order].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7)), nth = mates.indexOf(r), meta = g.meta(r.players), won = r.players.indexOf(r.winner || '');
     for (const turn of r.turns) for (const side of [0, 1] as const) {
+      if (g.only && toID(r.players[side]) !== toID(g.only)) continue;
       const d = await decisionAt(engine, r, turn.turn, side, known.at(nth, turn.turn, side), factory, { looks: LOOKS, ms: MS, seed: 11 }).catch(e => ({ skipped: String(e.message).slice(0, 80) }));
       if ('skipped' in d) { skips[d.skipped] = (skips[d.skipped] || 0) + 1; continue; }
       n++;

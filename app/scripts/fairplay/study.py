@@ -20,7 +20,8 @@ seen = collections.Counter('one play' if r['w'] and len(r['y']) == 1 else 'sever
 rows = [r for r in rows if r['w'] and len(r['y']) == 1]
 def who(r):
     g = games[r['g']]
-    return g['kind'][r['s']] if g['src'] == 'bots' else 'top ladder' if g['src'] == 'ladder' else 'tournament'
+    if g['src'] == 'closed': return 'closed, person' if g['kind'][r['s']] == 'person' else 'closed, bot'
+    return g['kind'][r['s']] if g['src'] in ('bots', 'external') else 'top ladder' if g['src'] == 'ladder' else 'tournament'
 def match(r):
     g = games[r['g']]
     return (g.get('match') or links[r['g']]['match'] or g['g'], g['players'][r['s']])
@@ -53,7 +54,7 @@ def of(name, default=None): return np.array([games[r['g']].get(name, default) fo
 place = np.array([(games[r['g']].get('place') or [999, 999])[r['s']] or 999 for r in rows])
 won = of('won') == np.array([r['s'] for r in rows]); bracket = of('phase', '') == 'bracket'; game = of('game', 0); reg = np.array([r['g'].split('-')[0].replace('gen9championsvgc2026', '').replace('bo3', '') for r in rows])
 # Whom to draw when working out an error: people; for the few engines, their matches.
-units = np.array([str(p) if k not in ENGINES + ['otherbot', 'unknown'] else str(match(r)) for p, k, r in zip(person, kind, rows)])
+units = np.array([str(p) if k not in ENGINES + ['otherbot', 'unknown', 'outside', 'closed, bot'] else str(match(r)) for p, k, r in zip(person, kind, rows)])
 def boot(a, u, n=300):
     """The error of a mean over turns, drawing whole people."""
     _, k = np.unique(u, return_inverse=True); s = np.bincount(k, a); c = np.bincount(k); g = np.random.default_rng(1)
@@ -71,7 +72,12 @@ line('best rated, best of three', kind == 'top ladder')
 line('engines, all', E)
 for e in ENGINES: line('  ' + e, kind == e); line('    games won', (kind == e) & won); line('    games lost', (kind == e) & ~won)
 for k in (1, 2, 3): line(f'  engines, game {k}', E & (game == k))
-line("other people's bots", kind == 'otherbot'); line("our bots' other opponents", kind == 'unknown')
+line("other people's bots, met by ours", kind == 'otherbot'); O = kind == 'outside'; line("bots we didn't write", O)
+# Each outside bot by a letter, the most points kept first.
+bot = np.array([games[r['g']].get('version') if k in ('outside', 'closed, bot') else None for r, k in zip(rows, kind)], object)
+outside = sorted({b for b in bot if b}, key=lambda b: np.nanmean(V[bot == b])); letter = {b: 'ABCDEFGHIJ'[i] for i, b in enumerate(outside)}; rated = np.array([(games[r['g']].get('ratings') or [0, 0])[r['s']] or 0 for r in rows])
+for b in outside: line(f"  bot {letter[b]}, rated about {np.median(rated[bot == b]):.0f}{', closed sheets' if 'closed, bot' in kind[bot == b] else ''}", bot == b)
+line('best rated people, closed sheets', kind == 'closed, person'); line("our bots' other opponents", kind == 'unknown')
 
 # How much people truly differ, luck taken out, and where the best of them would be.
 def truly(sel, least=25):
@@ -95,7 +101,7 @@ for k in range(5): judge(people & (fold == k), M.fit(sub(people & (fold != k))),
 for e in ENGINES:
     rest = np.isin(kind, [x for x in ENGINES if x != e])
     if (kind == e).any() and rest.any(): judge(kind == e, human_all, M.fit(sub(rest)))
-judge(np.isin(kind, ['otherbot', 'unknown']), human_all, engine_all)
+judge(np.isin(kind, ['otherbot', 'unknown', 'outside', 'closed, person', 'closed, bot']), human_all, engine_all)
 print('\nIs the human model at home here? Its chance for the play made, against an even guess (bits a turn):')
 lp = np.log2(np.maximum(d.sum(np.exp(d.X[:, 0]) * d.y), 1e-9) * np.bincount(d.of)); date = of('date', '')
 for name, s in [('M-C', T & (reg == 'regmc')), ('M-D to 16 December', T & (reg == 'regmd') & (date < '2026-12-20')), ('M-D 23 December (after its training)', T & (date >= '2026-12-20')), ('ladder', kind == 'top ladder'), ('engines', E)]:
@@ -136,6 +142,9 @@ alarms('  matches mostly won', held(by_match, [k for k in hm_keys if np.mean(win
 alarms('  finished in the top 16', held(by_match, [k for k in hm_keys if lead[k][1] <= 16]))
 for g in ('regmc', 'regmd'): alarms('  ' + g, held(by_match, [k for k in hm_keys if lead[k][2] == g]))
 alarms('  top ladder', held(by_match, [k for k in hm_keys if k[0] == 'top ladder']))
+for name, t in (('closed sheets, all their games', by_person), ('closed sheets, single games', by_match)):
+    t = table(t, 'closed, person')
+    if len(t) > 9: alarms(name, z(t)); print(f'{"":48} excess a turn {t[:, 0].sum() / t[:, 2].sum():.3f}')
 print('  highest:', np.round(np.sort(zp)[::-1][:8], 2))
 
 rng = np.random.default_rng(2)
@@ -147,6 +156,8 @@ def power(name, t):
     by = [[n, round(caught(t, n))] for n in COUNTS]
     print(f'{name:34}{len(t):8}{t[:, 0].sum() / t[:, 2].sum():15.3f}' + ''.join(f'{p:5}%' for _, p in by)); return by
 for k, t in tables.items(): power(k, t)
+def of_bot(b, bb=None): return np.array(list(add(match_keys, bot == b, b=bb).values())).reshape(-1, 3)
+for b in outside: power(f'outside bot {letter[b]}', of_bot(b))
 
 # ---- 4. a person who follows an engine's advice on some of the turns ----
 advice = {}; follow = None
