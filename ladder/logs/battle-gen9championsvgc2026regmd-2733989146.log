@@ -1,0 +1,190 @@
+|t:|1798148839
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1721
+|player|p2|Opponent|1|1615
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798148846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-ability|p1a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p2b: Kingambit
+|turn|1
+|
+|t:|1798148849
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Kingambit|Sucker Punch|p1a: Gardevoir
+|-damage|p1a: Gardevoir|15/171
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|1/100
+|-damage|p1b: Incineroar|111/172|[from] Recoil
+|move|p1a: Gardevoir|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|34/100
+|-damage|p2b: Kingambit|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|59/100|[from] item: Sitrus Berry
+|faint|p2b: Kingambit
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798148849
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|2
+|
+|t:|1798148851
+|move|p2b: Torkoal|Protect|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Protect
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Farigiraf|Thunderbolt|p1b: Incineroar
+|-damage|p1b: Incineroar|69/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|112/172|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Throat Chop|p2b: Torkoal
+|-activate|p2b: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798148854
+|move|p2a: Farigiraf|Helping Hand|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Torkoal|Eruption|p1a: Gardevoir|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Gardevoir
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798148856
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1798148858
+|move|p2a: Farigiraf|Helping Hand|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Torkoal|Eruption|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|130/275
+|move|p1a: Regidrago|Dragon Energy|p2b: Torkoal|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|13/100
+|-damage|p2b: Torkoal|33/100
+|-damage|p1a: Regidrago|103/275|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798148860
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Indeedee|Protect||[still]
+|-fail|p1b: Indeedee
+|move|p2b: Torkoal|Weather Ball|p1b: Indeedee
+|-damage|p1b: Indeedee|51/154
+|move|p2a: Farigiraf|Psychic|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798148863
+|move|p2b: Torkoal|Protect|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Torkoal|[spread] p2a
+|-activate|p2b: Torkoal|move: Protect
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Regidrago|76/275|[from] item: Life Orb
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|none
+|upkeep
+|
+|t:|1798148863
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|7
+|
+|t:|1798148866
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Torkoal|Eruption|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|56/275
+|-damage|p1b: Indeedee|24/154
+|move|p1a: Regidrago|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Staraptor
+|-damage|p1a: Regidrago|29/275|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1798148868
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Torkoal|Eruption|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|10/275
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Regidrago|Earth Power|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|
+|win|StockvishSalamence
