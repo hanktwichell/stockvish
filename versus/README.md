@@ -4,7 +4,7 @@ Internal matches, for every pairing of our teams. Watch them at https://hanktwic
 
 - Dragonite v1.7 against Salamence (`c25e1e54`, no version number yet), under ladder conditions, running on a fourth machine (branch `claude/versus-salamence1`), its first match on our 15 teams (`results/salamence1/`, `salamence1/`)
 - Dragonite v1.7 against Tyranitar v1.5, running on a third machine (branch `claude/versus-tyranitar6`): the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
-- [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions, running (`results/tyranitar4/`, `tyranitar4/`)
+- [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions (`results/tyranitar4/`, `tyranitar4/`)
 - Dragonite v1.6 against Tyranitar v1.4, running on a second machine (branch `claude/versus-tyranitar5`): the same games as v1.7 against v1.4, to compare the two (`results/tyranitar5/`, `tyranitar5/`)
 - [Dragonite v1.6 against Tyranitar v1.3](#dragonite-v16-against-tyranitar-v13), under ladder conditions (`results/tyranitar3/`, `tyranitar3/`)
 - [Dragonite v1.5 against Tyranitar v1.1](#dragonite-v15-against-tyranitar-v11), open teams (`results/tyranitar2/`, `tyranitar2/`)
@@ -27,6 +27,8 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
 ## Dragonite v1.7 against Tyranitar v1.4
+
+**Dragonite won 1,209-1,041 (53.7% ± 2.0)**; see `results/tyranitar4/RESULTS.md`.
 
 Dragonite `6a9105eb` against Tyranitar `2f1f2624`, played like v1.6 against v1.3 below (`results/tyranitar4/run.sh`).
 
