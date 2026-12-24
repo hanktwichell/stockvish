@@ -102,3 +102,10 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 ## Round 9 (90,000 games by r8 at 50.7 a second, same settings; r6-r9, 8,000 steps)
 - Held-out losses the best so far (r8 / r9 value 0.3757 / 0.3719, policy 1.230 / 1.224), and again not in play: 47.4% ± 3.6 against r8 at 48 steps, Dragonite v1.5 61.2% ± 3.5, Tyranitar v1.2 55.6% ± 3.6 (500 games each, the same fixed games). The third round without a gain: self-play stops, as planned.
 - `nets/salamence.bin` is r8 (61.8 and 56.0 on those games). Chosen on the simulator's development games only.
+
+## Is more time worth it? And averaging, once more
+- r8 at 2,000 ms against itself at 500 ms: 50.9% ± 4.2 (340 games, same fours). **2 s is not shown to beat 0.5 s**, as stage 3 asked: past half a second the search is as good as this evaluation lets it be.
+- So time could pay for a better judge. On 48,000 held-out positions of r9, loss against results: r5 / r6 / r7 / r8 / r9 0.3786 / 0.3750 / 0.3729 / 0.3709 / 0.3705; r8 and r9 averaged 0.3703, r6 to r9 averaged 0.3709; the search that played those games 0.3569. Averaging buys nothing: the networks share their mistakes.
+
+## The final match, as decided before it starts
+- `nets/salamence.bin` (r8), `floor=1:pfloor=1`, 2 s a move, 8 s of preview, closed sheets, `teams/final.txt`, seed `final`. Unprepared: 300 pairs (600 games) against each of the four, in turns of 50 pairs. Prepared (leaning on the models fitted to Dragonite v1.5, at most 0.5, and Tyranitar v1.2, at most 0.9, also against their newer versions): 150 pairs each. The brief asks for 2,000 games each; that is 50 hours for all eight on this machine.
