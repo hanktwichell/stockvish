@@ -1,0 +1,142 @@
+|t:|1798110247
+|gametype|doubles
+|player|p1|Opponent|2|1544
+|player|p2|Stockvishy|266|1586
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798110255
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798110259
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|31/207
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798110260
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798110263
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Dragonite|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|74/100
+|move|p1a: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|upkeep
+|turn|3
+|
+|t:|1798110267
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1b: Kingambit|65/100|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Staraptor|80/100
+|-damage|p1b: Kingambit|10/100
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|44/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798110271
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|85/100
+|move|p1a: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798110272
+|switch|p1b: Kingambit|Kingambit, L50, M|10/100
+|turn|5
+|
+|t:|1798110275
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798110279
+|move|p1b: Kingambit|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|126/168
+|-damage|p1b: Kingambit|1/100|[from] item: Life Orb
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Staraptor|17/100|[from] Recoil
+|move|p2b: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Staraptor
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

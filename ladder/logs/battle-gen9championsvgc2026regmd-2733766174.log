@@ -1,0 +1,152 @@
+|t:|1798110012
+|gametype|doubles
+|player|p1|Stockvishy|266|1701
+|player|p2|Opponent|170|1774
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1798110021
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p1a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798110033
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Kingambit|[spread] 
+|-activate|p1a: Ninetales|move: Protect
+|-immune|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798110036
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Ninetales|Blizzard|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|62/100
+|-damage|p2b: Indeedee|62/100
+|move|p2a: Gardevoir|Hyper Voice|p1a: Ninetales|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|9/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798110039
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|28/100
+|-damage|p2b: Indeedee|24/100
+|move|p2a: Gardevoir|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Ceruledge|92/150
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110042
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1798110044
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1b: Ceruledge|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110047
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Pikachu|Pikachu, L50, M|100/100
+|turn|5
+|
+|t:|1798110051
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Pikachu|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|108/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798110053
+|move|p1a: Kingambit|Sucker Punch|p2b: Pikachu
+|-damage|p2b: Pikachu|0 fnt
+|faint|p2b: Pikachu
+|move|p2a: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|25/207
+|
+|upkeep
+|
+|t:|1798110055
+|switch|p2b: Gardevoir|Gardevoir-Mega, L50, F|28/100
+|turn|7
+|
+|t:|1798110058
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Gardevoir|Hyper Voice|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

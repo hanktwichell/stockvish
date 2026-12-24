@@ -25,7 +25,7 @@ VERSION=${VERSION:-1.1}
   const fs = require("fs"), f = "ladder/versions.json", d = JSON.parse(fs.readFileSync(f, "utf8"));
   const v = d.versions.find(x => x.version === process.argv[1]); if (!v) { console.error("no version " + process.argv[1]); process.exit(2); }
   v.start ||= new Date().toISOString().slice(0, 19) + "Z"; v.engine ||= process.argv[3];
-  if (!/^Stockvish(Tyranitar|Salamence)$/.test(process.argv[2]) && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
+  if (!/^Stockvish(Tyranitar|Salamence)$/.test(process.argv[2]) && !/salamence/.test(process.env.COMBOS_FILE || "") && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
   if (v.notes === "Not started yet.") v.notes = "";
   fs.writeFileSync(f, JSON.stringify(d, null, 1) + "\n");' "$VERSION" "$SHOWDOWN_USER" "$([ "$VERSION" = pilots ] && git -C $S/vpilots log -1 --format=%h || git log -1 --format=%h -- engine)" )
 mkdir -p $S/games
