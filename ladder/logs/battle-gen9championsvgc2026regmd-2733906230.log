@@ -1,0 +1,218 @@
+|t:|1798135395
+|gametype|doubles
+|player|p1|Opponent|102|1756
+|player|p2|StockvishTyranitar|170|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798135403
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|1
+|
+|t:|1798135406
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Milotic|121/200
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion|[miss]
+|-miss|p2a: Milotic|p1a: Basculegion
+|
+|-heal|p2a: Milotic|133/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798135409
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|91/189
+|-damage|p1a: Basculegion|83/100|[from] Recoil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Milotic|Hypnosis|p1b: Floette
+|-status|p1b: Floette|slp|[from] move: Hypnosis
+|cant|p1b: Floette|slp
+|
+|-heal|p2a: Milotic|145/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798135412
+|move|p2b: Staraptor|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|62/100 slp
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|31/189
+|-damage|p1a: Basculegion|73/100|[from] Recoil
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|cant|p1b: Floette|slp
+|
+|-heal|p2a: Milotic|157/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798135414
+|-curestatus|p1b: Floette|slp|[msg]
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|cant|p1a: Basculegion|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|169/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798135416
+|move|p1b: Floette|Protect||[still]
+|-fail|p1b: Floette
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|cant|p1a: Basculegion|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|181/200|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798135419
+|switch|p2b: Kingambit|Kingambit, L50, M|203/203
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798135422
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|76/100
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-heal|p2a: Milotic|193/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798135424
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|cant|p1a: Sneasler|slp
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|14/100 slp
+|
+|-heal|p2a: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798135426
+|-curestatus|p1a: Sneasler|slp|[msg]
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|cant|p1b: Kingambit|slp
+|
+|upkeep
+|
+|t:|1798135427
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|9
+|
+|t:|1798135429
+|cant|p1b: Kingambit|slp
+|move|p1a: Sneasler|Dire Claw|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|131/182
+|move|p2a: Milotic|Muddy Water|p1b: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Kingambit|54/100 slp
+|faint|p1a: Sneasler
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2b: Ceruledge|182/182|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798135430
+|switch|p1a: Basculegion|Basculegion, L50, M|73/100 slp
+|turn|10
+|
+|t:|1798135433
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|17/100 slp
+|-curestatus|p1a: Basculegion|slp|[msg]
+|move|p1a: Basculegion|Last Respects|p1: Kingambit|[notarget]
+|-fail|p1a: Basculegion
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|11
+|
+|t:|1798135435
+|cant|p1a: Basculegion|slp
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-fail|p1a: Basculegion|slp
+|move|p2b: Ceruledge|Bitter Blade|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|StockvishTyranitar
