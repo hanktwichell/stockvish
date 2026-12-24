@@ -2178,7 +2178,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-24T09:52:47.000Z",
+ "trialsTo": "2026-12-24T15:34:34.000Z",
  "trials": [
   {
    "team": "Team A with Fake Out",
@@ -2186,9 +2186,14 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 7,
-   "l": 1,
-   "now": null,
+   "w": 110,
+   "l": 47,
+   "now": {
+    "rating": 1944,
+    "se": 31,
+    "w": 110,
+    "l": 47
+   },
    "sim": null,
    "members": [
     {
@@ -2544,12 +2549,12 @@
    "styles": true,
    "plan": null,
    "ended": null,
-   "w": 68,
+   "w": 69,
    "l": 43,
    "now": {
-    "rating": 1714,
+    "rating": 1717,
     "se": 35,
-    "w": 68,
+    "w": 69,
     "l": 43
    },
    "sim": null,
@@ -2664,8 +2669,8 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 4,
-   "l": 6,
+   "w": 5,
+   "l": 8,
    "now": null,
    "sim": {
     "wr": 57,
@@ -2783,8 +2788,8 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 3,
-   "l": 5,
+   "w": 6,
+   "l": 6,
    "now": null,
    "sim": {
     "wr": 55.6,
@@ -2903,8 +2908,8 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 6,
-   "l": 2,
+   "w": 10,
+   "l": 4,
    "now": null,
    "sim": {
     "wr": 55.6,
@@ -3023,7 +3028,7 @@
    "plan": 180,
    "ended": null,
    "w": 6,
-   "l": 3,
+   "l": 6,
    "now": null,
    "sim": {
     "wr": 49.5,

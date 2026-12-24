@@ -382,3 +382,16 @@ Finals (fresh seeds, the same games for every team in a column):
 - **Real matches between people hardly tell the two apart:** 49.2 ± 2.6 for the new version, 48.4 ± 2.4 for Team A (`scripts/match-model.py`). It stays a ladder team. White Herb with these four moves is the most common Sneasler set of all at tournaments (429 of 1,556 White Herb Sneasler).
 - **Known clash:** Psychic Terrain from our own Indeedee-F stops Fake Out against targets on the ground.
 - **The budget ran out before round 2**, so further changes on top of this one have not been tried.
+
+## Weather teams (Dec 24)
+
+One run for each weather team on the ladder, with a new `--lock` for its weather setter: 9,000 search games, one round, then 2,320 fresh games.
+
+**Rain: nothing proven, so the ladder team stays as it is.** Run: `results/forge/weather-rain/` (`seed.txt` is the team on the ladder). The search picked Modest Pelipper with 11 Speed for Bold, and Protect for Feint on Raichu (+5.1 ± 2.7 when it was chosen). `best.txt` has both changes. On fresh games most of the gain is gone:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) | All 1,160 |
+|---|---|---|---|---|---|---|
+| On the ladder | 56.0 | 60.0 | 54.5 | 52.0 | 45.6 | |
+| Changed | 59.8 | 56.5 | 56.5 | 50.5 | 48.1 | +1.1 ± 2.1 |
+
+Charizard sun, dual weather and Torkoal sun follow.
