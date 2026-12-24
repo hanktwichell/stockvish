@@ -1,0 +1,145 @@
+|t:|1798087443
+|gametype|doubles
+|player|p1|Stockvishy|266|1504
+|player|p2|Opponent|1|1390
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798087451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798087454
+|move|p2a: Farigiraf|Helping Hand|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|28/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Garchomp|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798087456
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|2
+|
+|t:|1798087459
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Garchomp
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|50/100g
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798087460
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798087462
+|move|p2b: Rillaboom|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|151/172
+|cant|p1a: Salamence|flinch
+|move|p1b: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|1/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|26/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2a: Farigiraf|31/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798087464
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|84/172
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/195
+|-damage|p2b: Rillaboom|69/100|[from] Recoil
+|move|p1b: Basculegion|Liquidation|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|45/100
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Farigiraf
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Basculegion|13/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087465
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798087467
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1b: Basculegion|25/195|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798087469
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|71/100
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

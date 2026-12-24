@@ -1,0 +1,180 @@
+|t:|1798086395
+|gametype|doubles
+|player|p1|Opponent|lucas|1496
+|player|p2|Stockvishy|266|1544
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, F|
+|poke|p1|Grapploct, L50, M|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798086404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|turn|1
+|
+|t:|1798086410
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1b: Sableye|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|252/275
+|move|p2b: Gengar|Shadow Ball|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|5/100
+|-enditem|p1a: Sinistcha|Weakness Policy
+|-boost|p1a: Sinistcha|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Sinistcha|spa|2|[from] item: Weakness Policy
+|cant|p2a: Regidrago|flinch
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|upkeep
+|turn|2
+|
+|t:|1798086418
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p1a: Sinistcha|Shadow Ball|p2a: Regidrago
+|-damage|p2a: Regidrago|105/275
+|move|p2a: Regidrago|Dragon Energy|p1b: Sableye|[spread] p1a,p1b
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Sableye|68/100
+|faint|p1a: Sinistcha
+|-enditem|p1b: Sableye|Eject Button
+|-damage|p2a: Regidrago|78/275|[from] item: Life Orb
+|
+|t:|1798086426
+|switch|p1b: Mawile|Mawile, L50, F|100/100
+|-ability|p1b: Mawile|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798086427
+|switch|p1a: Grapploct|Grapploct, L50, M|100/100
+|turn|3
+|
+|t:|1798086436
+|detailschange|p1b: Mawile|Mawile-Mega, L50, F
+|-mega|p1b: Mawile|Mawile|Mawilite
+|move|p2b: Sneasler|Fake Out|p1b: Mawile
+|-resisted|p1b: Mawile|1
+|-damage|p1b: Mawile|94/100
+|move|p1a: Grapploct|Storm Throw|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|cant|p1b: Mawile|flinch
+|
+|upkeep
+|
+|t:|1798086438
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Grapploct|atk|1
+|-unboost|p1b: Mawile|atk|1
+|turn|4
+|
+|t:|1798086449
+|switch|p2a: Gengar|Gengar-Mega, L50, M|135/135
+|move|p1a: Grapploct|Storm Throw|p2a: Gengar
+|-immune|p2a: Gengar
+|move|p1b: Mawile|Play Rough|p2b: Sneasler
+|-damage|p2b: Sneasler|73/187
+|move|p2b: Sneasler|Close Combat|p1b: Mawile
+|-damage|p1b: Mawile|35/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798086456
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Mawile|Sucker Punch||[still]
+|-fail|p1b: Mawile
+|move|p1a: Grapploct|Storm Throw|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798086467
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Grapploct|atk|1
+|-unboost|p1b: Mawile|atk|1
+|move|p2b: Sneasler|Close Combat|p1a: Grapploct
+|-damage|p1a: Grapploct|41/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Mawile|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Incineroar|100/172
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Grapploct|Storm Throw|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|
+|t:|1798086470
+|switch|p2a: Gengar|Gengar-Mega, L50, M|135/135
+|turn|7
+|
+|t:|1798086479
+|move|p2a: Gengar|Shadow Ball|p1b: Mawile
+|-damage|p1b: Mawile|0 fnt
+|faint|p1b: Mawile
+|move|p1a: Grapploct|Soak|p2a: Gengar
+|-start|p2a: Gengar|typechange|Water
+|
+|upkeep
+|
+|t:|1798086481
+|switch|p1b: Sableye|Sableye, L50, M|68/100
+|turn|8
+|
+|t:|1798086490
+|move|p1b: Sableye|Fake Out|p2a: Gengar
+|-damage|p2a: Gengar|119/135
+|cant|p2a: Gengar|flinch
+|move|p1a: Grapploct|Storm Throw|p2a: Gengar
+|-crit|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|win|Opponent

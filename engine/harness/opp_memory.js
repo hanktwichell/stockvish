@@ -169,14 +169,16 @@ const sixKey = preview => [...preview].map(baseId).sort().join(',');
 /**
  * An entry's previews with the latest games counting most: a game's weight is `decay` for each game since, times `same`
  * if we brought the team we bring now (`ourSix`, sixKey). Games from before `recent` was kept count as average ones of
- * their age. {n, leads, brought}, as the entry's own but for the weights.
+ * their age. {n, leads, brought}, as the entry's own but for the weights. `lost`: a game they lost counts this many times
+ * as much (people change their plan after a loss: in best-of-threes 24% lead alike in the next game, 49% after a win).
  */
-function weighted(entry, ourSix, {decay = 0.9, same = 4} = {}) {
+function weighted(entry, ourSix, {decay = 0.9, same = 4, lost = 1} = {}) {
   const out = {n: 0, leads: {}, brought: {}};
   const add = (o, k, w) => { if (w) o[k] = (o[k] || 0) + w; };
-  const recent = entry.recent || [];
+  const recent = entry.recent || [], ours = entry.ours || [];
   recent.forEach((g, i) => {
-    const w = decay ** (recent.length - 1 - i) * (g.us && g.us === ourSix ? same : 1);
+    const res = ours[ours.length - recent.length + i];   // both lists end with the latest game
+    const w = decay ** (recent.length - 1 - i) * (g.us && g.us === ourSix ? same : 1) * (res && res.won ? lost : 1);
     out.n += w;
     add(out.leads, g.l, g.l ? w : 0);
     for (const id of g.b) add(out.brought, id, w);

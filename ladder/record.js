@@ -5,6 +5,7 @@
 //   ladder/RESULTS.md            record, rating, and every game with both teams and a link to its replay
 //   ladder/logs/ROOM.log         the battle log, turn by turn (Showdown's protocol, what its replay viewer plays)
 //   ladder/replays/ROOM.html     a replay file like Showdown's "Download replay": open it in a browser
+//   ladder/bo3.json              the best-of-three ladder's matches, from GAMES_DIR/../bo3/games (record-bo3.js)
 //   ladder/games/ROOM.json       the game's facts as data (teams, what each side revealed, ratings, result)
 // Opponents' user names are replaced with "Opponent": the repository is public. Everything else is as played.
 //
@@ -202,6 +203,8 @@ function main() {
   if (rooms.length) fs.writeFileSync(oppFile, '{"about": "Each game\'s opponent: a scrambled label for the account, and whether it has Showdown\'s bot rank (true, false, or null when not known). Written by ladder/record.js.",\n"games": {\n' + rooms.map(r => JSON.stringify(r) + ': ' + JSON.stringify(met[r])).join(',\n') + '\n}}\n');
   fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games, ownGames));
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
+  const bo3 = path.join(dir, '..', 'bo3', 'games');   // the best-of-three ladder's matches, if there are any
+  if (fs.existsSync(bo3)) require('child_process').execFileSync(process.execPath, [path.join(OUT, 'record-bo3.js'), bo3], {stdio: 'ignore'});
   console.log(`recorded ${games.length} games`);
 }
 

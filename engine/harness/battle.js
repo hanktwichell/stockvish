@@ -8,7 +8,7 @@
 //   battle   - the live Showdown Battle. It is omniscient: players must only read public state from it
 //              (or use ctx.log(), the protocol as that side's client sees it).
 //   team     - own PokemonSets (full, with SPs/nature)
-//   oppSheet - the opponent's open team sheet: species, item, ability, moves (no SPs, no nature)
+//   oppSheet - the opponent's open team sheet: species, item, ability, moves, nature (no SPs), as Champions' sheets show
 //   log()    - this side's protocol lines so far (the |split| secrets of the other side removed)
 //   memo     - per-game, per-side scratch object for player state
 //
@@ -23,7 +23,7 @@ const {loadTeams, fixGenders} = require('./lib/teams');
 
 function openSheet(sets) {
   return sets.map(s => ({species: s.species, item: s.item || '', ability: s.ability || '', moves: [...s.moves],
-    gender: s.gender || ''}));
+    gender: s.gender || '', nature: s.nature || ''}));
 }
 
 /** Makes a Showdown PRNG seed string from any integer/string. */
