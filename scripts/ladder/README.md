@@ -5,6 +5,7 @@ Copies of the scripts that run on the ladder machine, so that they outlive it. T
 | File | What it does |
 |---|---|
 | `client-v1.7.js` | The ladder client as played, based on `engine/harness/ladder.js` as frozen with Dragonite v1.7. Added since: accounts that take turns searching, and best of three (its comments start at "Best of three"). |
+| `turns.js` | How our accounts take turns searching, so that Showdown doesn't pair them with each other. The client needs it beside it. |
 | `run-ladder.sh` | Plays one account on the normal Reg M-D ladder, and records and publishes the results every 10 minutes. |
 | `ace.sh`, `ace-next.js`, `combos-json.js` | One team and play style at a time on a model's own account, 250 games each. |
 | `grid.sh` | Every team with every play style, on Stockvishy. |
