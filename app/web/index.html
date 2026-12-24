@@ -25,17 +25,16 @@
     <label class="field-inline">Regulation
       <select id="format"></select>
     </label>
-    <label class="field-inline" title="Search depth: more simulations take longer and are more accurate">Depth
-      <select id="quality">
-        <option value="fast">Fast</option>
-        <option value="normal" selected>Normal</option>
-        <option value="deep">Deep</option>
-      </select>
-    </label>
-    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations)">Engine
+    <div class="field-inline think hidden" id="think-field" title="How long the engine thinks about each question">
+      <span aria-hidden="true">Speed</span>
+      <input type="range" id="think" min="0" max="10" step="1" value="4" aria-label="Thinking time, from speed to depth">
+      <span aria-hidden="true">Depth</span>
+      <output id="think-out" for="think">4 s</output>
+    </div>
+    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations). Dragonite is recommended.">Engine
       <select id="engine">
-        <option value="rust">Dragonite (recommended)</option>
-        <option value="ts">Built-in search (full analysis)</option>
+        <option value="rust">Dragonite</option>
+        <option value="ts">Built-in search</option>
       </select>
     </label>
     <span id="source" class="muted small source"></span>
@@ -63,7 +62,16 @@
           <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
           <button id="beat-team" title="Find teams built to beat the opponent's team in the Battle Assistant (e.g. an event winner you expect to face)">Beat their team</button>
         </div>
-        <div class="row wrap hidden" id="against-row"><label class="field-inline">Test against <select id="against"></select></label></div>
+        <div class="row wrap">
+          <label class="field-inline" title="How many teams and games the finder tries: a deeper search takes longer">Search
+            <select id="quality">
+              <option value="fast">Fast</option>
+              <option value="normal" selected>Normal</option>
+              <option value="deep">Deep</option>
+            </select>
+          </label>
+          <span class="hidden" id="against-row"><label class="field-inline">Test against <select id="against"></select></label></span>
+        </div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="finder-results"></div>

@@ -198,6 +198,27 @@ Open questions for the next round:
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
 
+## Thinking time
+
+What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 12 positions from Reg M-C replays (open sheets, one thread, turns 1 to 5) again and again with different seeds.
+
+| Way | Win chance varies by | Same play twice | Value given up |
+|---|---|---|---|
+| One search of 0.5 s | ±2.7 points | 60% | 0.78 |
+| One search of 1.5 s | ±2.6 | 67% | 0.71 |
+| One search of 4 s | ±2.8 | 66% | 0.55 |
+| One search of 10 s | ±2.7 | 72% | 0.66 |
+| One search of 30 s | ±3.2 | 83% | 0.30 |
+| Two of 2 s, averaged | ±2.0 | 72% | 0.56 |
+| **Five of 2 s, averaged** | **±1.2** | 72% | 0.49 |
+
+"Varies by" is the standard deviation of the shown win chance between repeats. "Value given up" is how far the recommended play is below the best one, by the mean of the 10 s and 30 s searches (which flatters those two rows).
+
+- **A longer search doesn't make the win chance steadier. Averaging short ones does.** So Best move averages looks of 2 s, which also lets it show an answer from the start.
+- The engine does a fixed amount of work before it looks at the clock, 0.5 to 1.4 s here, so the 0.5 s row really took about 0.7 s.
+- The recommended play changes little with time: even the shortest search gives up less than a point. With 12 positions the differences in the last two columns are within chance, except perhaps from the shortest to the longest.
+- In real play the Engine project found no gain from more time either (6 s against 2 s: -0.5 ±0.8 points a move).
+
 ## The meta forecast, blind
 
 Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).

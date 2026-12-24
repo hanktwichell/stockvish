@@ -32,8 +32,8 @@ export { loadUsage, listVgcFormats };
  */
 let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
-/** Team preview: how many quick games, as a multiple of quick-preview.ts's rounds (2,350). */
-const QUICK_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 6 };
+/** Team preview: how many quick games for this thinking time, as a multiple of quick-preview.ts's rounds (2,350). */
+const previewScale = (ms: any) => Math.max(0.5, (Number(ms) || 1800) / 1800);
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -255,7 +255,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/quick-preview') {
     // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
     // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
-    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality], seen: body.seen, last: body.last }));
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: previewScale(body.ms), seen: body.seen, last: body.last }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
@@ -322,7 +322,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     return send(200, { ...positionLog(board, f), guesses: closedGuesses(board, f) });
   }
   // The engine's answers for each guess at a closed team, as one.
-  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || []));
+  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || [], body.weights));
   if (method === 'POST' && p === '/api/turn-options') {
     // Every legal play for both sides (analysis board).
     const board: Board = body.board;

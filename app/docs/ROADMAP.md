@@ -16,6 +16,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
+- **Thinking time slider:** from speed to depth like on chess sites, with an answer at once that gets steadier while the engine thinks, and Stop.
 - **Revival Blessing:** the board, both kinds of search and the Showdown player choose whom to bring back, and remember that the move is spent.
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
