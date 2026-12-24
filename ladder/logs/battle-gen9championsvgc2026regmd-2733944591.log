@@ -1,0 +1,236 @@
+|t:|1798141482
+|gametype|doubles
+|player|p1|Opponent|169|1793
+|player|p2|StockvishSalamence|1|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798141490
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798141492
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798141493
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|2
+|
+|t:|1798141495
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Metagross|Psychic Fangs|p2b: Staraptor
+|-damage|p2b: Staraptor|47/162
+|
+|upkeep
+|turn|3
+|
+|t:|1798141498
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Metagross|Psychic Fangs|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|120/164
+|
+|-heal|p2b: Gholdengo|130/164|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798141500
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Milotic|Hypnosis|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-heal|p2b: Gholdengo|140/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798141503
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Gholdengo|Shadow Ball|p1b: Indeedee
+|-immune|p1b: Indeedee
+|move|p2a: Milotic|Hypnosis|p1a: Arcanine
+|-status|p1a: Arcanine|slp|[from] move: Hypnosis
+|cant|p1a: Arcanine|slp
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798141505
+|move|p1b: Indeedee|Trick|p2a: Milotic
+|-activate|p1b: Indeedee|move: Trick|[of] p2a: Milotic
+|-item|p2a: Milotic|Choice Scarf|[from] move: Trick
+|-item|p1b: Indeedee|Leftovers|[from] move: Trick
+|cant|p1a: Arcanine|slp
+|move|p2a: Milotic|Muddy Water|p1a: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100 slp
+|-damage|p1b: Indeedee|66/100
+|-unboost|p1a: Arcanine|accuracy|1
+|move|p2b: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Arcanine
+|faint|p1b: Indeedee
+|-damage|p2b: Gholdengo|124/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798141506
+|switch|p1a: Metagross|Metagross-Mega, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|7
+|
+|t:|1798141508
+|switch|p2b: Staraptor|Staraptor, L50, F|47/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Milotic|188/202
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|130/202
+|move|p2a: Milotic|Muddy Water|p1a: Metagross|[spread] p1a,p1b
+|-damage|p1a: Metagross|76/100
+|-damage|p1b: Sneasler|78/100
+|-unboost|p1a: Metagross|accuracy|1
+|-unboost|p1b: Sneasler|accuracy|1
+|
+|upkeep
+|
+|t:|1798141509
+|switch|p2b: Gholdengo|Gholdengo, L50|124/164
+|turn|8
+|
+|t:|1798141511
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Sneasler|Throat Chop|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|52/164
+|-start|p2b: Gholdengo|Throat Chop|[silent]
+|move|p2a: Milotic|Muddy Water|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Sneasler|57/100
+|-unboost|p1b: Sneasler|accuracy|1
+|move|p2b: Gholdengo|Shadow Ball|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798141513
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Sneasler|Throat Chop|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|70/202
+|move|p2a: Milotic|Muddy Water|p1a: Metagross|[spread] p1a,p1b
+|-damage|p1a: Metagross|53/100
+|-damage|p1b: Sneasler|35/100
+|-unboost|p1b: Sneasler|accuracy|1
+|
+|-end|p2b: Gholdengo|Throat Chop|[silent]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|10
+|
+|t:|1798141515
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1b: Sneasler|Throat Chop|p2b: Gholdengo|[miss]
+|-miss|p1b: Sneasler|p2b: Gholdengo
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|16/202
+|move|p2a: Milotic|Muddy Water|p1a: Metagross|[spread] p1a,p1b
+|-damage|p1a: Metagross|29/100
+|-damage|p1b: Sneasler|15/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798141517
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Sneasler|Throat Chop|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p2b: Gholdengo|Make It Rain|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Sneasler
+|-damage|p2b: Gholdengo|36/164|[from] item: Life Orb
+|
+|upkeep
+|turn|12
+|
+|t:|1798141519
+|move|p1a: Metagross|Psychic Fangs|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|Opponent
