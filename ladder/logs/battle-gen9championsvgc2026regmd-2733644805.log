@@ -1,0 +1,164 @@
+|t:|1798082071
+|gametype|doubles
+|player|p1|Stockvishy|266|1616
+|player|p2|Opponent|102|1560
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regice, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798082080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798082105
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Wave Crash|p1b: Gengar
+|-damage|p1b: Gengar|29/135
+|-damage|p2b: Basculegion|82/100|[from] Recoil
+|move|p1b: Gengar|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798082107
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798082134
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|130/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798082154
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|94/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Basculegion|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|24/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/172|[from] item: Sitrus Berry
+|-damage|p2b: Basculegion|56/100|[from] Recoil
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|30/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798082180
+|switch|p2a: Regice|Regice, L50|100/100
+|move|p1b: Incineroar|Fake Out|p2a: Regice
+|-damage|p2a: Regice|91/100
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|33/100
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|16/187
+|-damage|p2b: Basculegion|20/100r|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regice|97/100|[from] ability: Ice Body
+|upkeep
+|turn|5
+|
+|t:|1798082206
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Incineroar|Flare Blitz|p2a: Regice
+|-supereffective|p2a: Regice|1
+|-damage|p2a: Regice|17/100
+|-damage|p1b: Incineroar|17/172|[from] Recoil
+|move|p2a: Regice|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Incineroar
+|
+|-weather|none
+|upkeep
+|
+|t:|1798082208
+|switch|p2b: Sneasler|Sneasler, L50, M|30/100
+|switch|p1a: Gengar|Gengar-Mega, L50, M|29/135
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|6
+|
+|t:|1798082214
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|235/275
+|move|p1a: Gengar|Sludge Bomb|p2a: Regice
+|-damage|p2a: Regice|0 fnt
+|faint|p2a: Regice
+|cant|p1b: Regidrago|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798082219
+|move|p1a: Gengar|Sludge Bomb|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

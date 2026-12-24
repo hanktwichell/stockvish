@@ -1,0 +1,123 @@
+|t:|1798082253
+|gametype|doubles
+|player|p1|Opponent|101|1619
+|player|p2|Stockvishy|266|1576
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798082286
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798082303
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|111/168
+|-unboost|p2b: Dragonite|spa|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Milotic|Ice Beam|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|18/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798082321
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Milotic|72/202
+|-damage|p2b: Dragonite|0 fnt
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|122/202|[from] item: Sitrus Berry
+|faint|p2b: Dragonite
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Milotic|Icy Wind|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Regidrago|64/100
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p1a: Regidrago|spe|1
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798082337
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798082352
+|move|p1b: Metagross|Psychic Fangs|p2a: Milotic
+|-damage|p2a: Milotic|34/202
+|move|p1a: Regidrago|Dragon Energy|p2a: Milotic|[spread] p2a,p2b
+|-damage|p2a: Milotic|0 fnt
+|-damage|p2b: Basculegion|74/210
+|faint|p2a: Milotic
+|-damage|p1a: Regidrago|54/100|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1798082352
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1798082362
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Sneasler|52/155
+|-damage|p1a: Regidrago|44/100|[from] item: Life Orb
+|move|p1b: Indeedee|Psyshock|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|turn|5
+|
+|t:|1798082365
+|move|p1a: Regidrago|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|3/210
+|-damage|p1a: Regidrago|34/100|[from] item: Life Orb
+|move|p1b: Indeedee|Psyshock|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
