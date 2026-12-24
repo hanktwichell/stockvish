@@ -1,0 +1,153 @@
+|t:|1798142823
+|gametype|doubles
+|player|p1|Opponent|169|1746
+|player|p2|StockvishTyranitar|170|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798142831
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798142834
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|164/178
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Staraptor
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798142835
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|2
+|
+|t:|1798142837
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|74/178
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|46/100
+|-damage|p1b: Primarina|82/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142838
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798142841
+|move|p1a: Regidrago|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|36/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|81/182|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|31/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|1/100
+|-heal|p2b: Ceruledge|110/182|[from] drain|[of] p1b: Primarina
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|11/178
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|6/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142841
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798142844
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1b: Primarina|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|96/207
+|-unboost|p2b: Kingambit|spa|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|12/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142845
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798142847
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-damage|p1a: Farigiraf|69/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|none
+|-heal|p1b: Primarina|18/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798142849
+|move|p2b: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishTyranitar

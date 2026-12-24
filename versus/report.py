@@ -32,7 +32,19 @@ print(f"- {sum(r['turns'] for r in R)/n:.1f} turns a game", end="")
 if "tyranitar_actions" in R[0]: print(f"; Tyranitar actions the referee couldn't take as given: {sum(len(r['tyranitar_replaced']) for r in R)} of {sum(r['tyranitar_actions'] for r in R)}", end="")
 print("\n")
 if "at" in R[0]:   # ladder conditions: blocks of 225 games, each starting with empty memories
-    if who.get("rounds"):   # one memory for the whole match, half of the pairings each
+    if who.get("sets"):   # best of three: a set's games are 0-2, 3-5, ... of a pairing
+        S = collections.defaultdict(list)
+        for r in R: S[r["i"], r["j"], r["set"]].append(r)
+        full = [sorted(s, key=lambda r: r["n"]) for s in S.values() if len(s) == 3]
+        won = lambda s: sum(r["winner"] == KA for r in s) - sum(r["winner"] == KB for r in s)
+        a, b = sum(won(s) > 0 for s in full), sum(won(s) < 0 for s in full)
+        q = a / max(1, a + b); by = collections.defaultdict(float)
+        for s in full: by[tuple(sorted((s[0]["i"], s[0]["j"])))] += (won(s) > 0) - q if won(s) else 0
+        print(f"## Sets of three\n\n**{A} {a}-{b} {B}** in sets ({100*q:.1f}% ± {196*math.sqrt(sum(x*x for x in by.values()))/max(1, a+b):.1f}). All three games of a set are played, whatever the score.\n\n| Game of the set | {A} |\n|---|---|")
+        for k in range(3):
+            x = [r for r in R if r["n"] == k]
+            if x: print(f"| {k+1} | {rec(x)} ({pct(x):.1f}%) |")
+    elif who.get("rounds"):   # one memory for the whole match, half of the pairings each
         print(f"## Round by round\n\nEach round is every pairing once. The memories last the whole match, one for each half of the pairings.\n\n| Round | {A} |\n|---|---|")
         for k in sorted({r["game"] for r in R}):
             x = [r for r in R if r["game"] == k]; print(f"| {k+1} | {rec(x)} ({pct(x):.1f}%) |")

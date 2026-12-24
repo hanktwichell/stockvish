@@ -42,16 +42,21 @@ for _ in range(50):
     p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); b += d
     if abs(d).max() < 1e-9: break
 C = np.linalg.inv(H)
-r = np.array([g['oppRating'] for g in G if who(g) == REF]); won = np.mean([g['result'] == 'win' for g in G if who(g) == REF]); lo, hi = 0., 4000.
-while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.mean(1 / (1 + 10 ** ((r - mid) / 400))) < won else (lo, mid)
-anchor = lo; perf = np.sqrt(1 / np.sum(1 / (1 + 10 ** ((r - anchor) / 400)) * (1 - 1 / (1 + 10 ** ((r - anchor) / 400))))) * K
+def ladder_only(k):   # the rating at which a version's ladder wins are what its opponents' shown ratings predict, and its error; no allowance for its teams
+    x = [g for g in G if who(g) == k and g['oppRating']]; r = np.array([g['oppRating'] for g in x], float); won = sum(g['result'] == 'win' for g in x); lo, hi = 0., 4000.
+    p = lambda m: 1 / (1 + 10 ** ((r - m) / 400))
+    while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if p(mid).sum() < won else (lo, mid)
+    return lo, K / np.sqrt(np.sum(p(lo) * (1 - p(lo)))), len(x)
+anchor, perf, _ = ladder_only(REF)
 out = []
 for k, name in NAMES.items():
     n1, n2 = sum(who(g) == k for g in G), sum(w + l for a, c, w, l in MATCHES if k in (a, c))
     if n1 + n2 == 0: continue
+    only = {}
+    if n1 >= 100: m, s, _ = ladder_only(k); only = {'only': round(float(m)), 'onlypm': round(float(1.96 * s))}   # shown from 100 ladder games
     if n1 + n2 < 100: out.append({'key': k, 'name': name, 'elo': None, 'ladder': n1, 'matches': n2}); continue   # too few games for a rating
     v = np.zeros(P); v[ix['m', k]] += 1; v[ix['m', REF]] -= 1
-    out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': n1, 'matches': n2})
+    out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': n1, 'matches': n2, **only})
 out.sort(key=lambda e: -(e['elo'] or 0))   # those without a rating last
 json.dump({'updated': int(time.time()), 'ref': REF, 'engines': out}, open(sys.argv[2], 'w'), indent=1)
-for e in out: print(f"{e['name']:24} {e['elo']} ± {e.get('pm')}  ladder {e['ladder']}, matches {e['matches']}")
+for e in out: print(f"{e['name']:24} {e['elo']} ± {e.get('pm')}  ladder {e['ladder']}, matches {e['matches']}, ladder only {e.get('only')} ± {e.get('onlypm')}")

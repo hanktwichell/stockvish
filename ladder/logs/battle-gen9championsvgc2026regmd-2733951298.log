@@ -1,0 +1,264 @@
+|t:|1798142560
+|gametype|doubles
+|player|p1|Opponent|169|1740
+|player|p2|StockvishSalamence|1|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798142568
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|1
+|
+|t:|1798142570
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Raichu|Fake Out|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798142573
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] p2a
+|-miss|p1b: Charizard|p2b: Arcanine
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|166/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798142577
+|move|p2b: Arcanine|Extreme Speed|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Charizard|Scorching Sands|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|190/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142578
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798142580
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Arcanine|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798142584
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Arcanine|Extreme Speed||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p2b: Arcanine
+|move|p1a: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-crit|p2b: Arcanine
+|-damage|p2a: Milotic|91/202
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Hypnosis|p1b: Farigiraf
+|-status|p1b: Farigiraf|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|103/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798142584
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|6
+|
+|t:|1798142586
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|cant|p1b: Farigiraf|slp
+|
+|-weather|none
+|-heal|p2a: Milotic|115/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798142589
+|move|p2b: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|56/100
+|move|p2a: Milotic|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|cant|p1a: Regidrago|slp
+|cant|p1b: Farigiraf|slp
+|
+|-heal|p2a: Milotic|127/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798142591
+|-curestatus|p1a: Regidrago|slp|[msg]
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Milotic|Muddy Water|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Farigiraf|77/100 slp
+|-unboost|p1b: Farigiraf|accuracy|1
+|-curestatus|p1b: Farigiraf|slp|[msg]
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2a: Milotic|139/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798142594
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Farigiraf|Thunderbolt|p2a: Milotic|[miss]
+|-miss|p1b: Farigiraf|p2a: Milotic
+|move|p1a: Regidrago|Draco Meteor|p2a: Milotic
+|-damage|p2a: Milotic|7/202
+|-unboost|p1a: Regidrago|spa|2
+|move|p2a: Milotic|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|19/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798142596
+|move|p1b: Farigiraf|Psychic Noise|p2b: Raichu
+|-damage|p2b: Raichu|50/137
+|-start|p2b: Raichu|move: Heal Block
+|cant|p1a: Regidrago|slp
+|move|p2a: Milotic|Hypnosis|p1b: Farigiraf
+|-status|p1b: Farigiraf|slp|[from] move: Hypnosis
+|move|p2b: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|22/100 slp
+|
+|-heal|p2a: Milotic|31/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798142598
+|cant|p1b: Farigiraf|slp
+|cant|p1a: Regidrago|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-heal|p2a: Milotic|43/202|[from] item: Leftovers
+|-end|p2b: Raichu|move: Heal Block
+|upkeep
+|
+|t:|1798142599
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|12
+|
+|t:|1798142601
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|-curestatus|p1a: Regidrago|slp|[msg]
+|move|p1a: Regidrago|Draco Meteor|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|55/202|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|13
+|
+|t:|1798142603
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Milotic|Hypnosis|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|67/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798142606
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|StockvishSalamence
