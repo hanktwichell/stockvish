@@ -1,0 +1,194 @@
+|t:|1798151161
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1441
+|player|p2|Opponent|1|1377
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798151179
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798151187
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|31/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|38/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798151194
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|87/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|99/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Kingambit|111/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|93/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798151201
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798151204
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1798151209
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798151214
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|76/100
+|-unboost|p2b: Basculegion|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dragonite
+|-resisted|p1a: Dragonite|2
+|-damage|p1a: Dragonite|151/168
+|-damage|p2a: Rillaboom|97/100|[from] Recoil
+|move|p2b: Basculegion|Wave Crash|p1b: Farigiraf
+|-damage|p1b: Farigiraf|12/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|68/224|[from] item: Sitrus Berry
+|-damage|p2b: Basculegion|40/100|[from] Recoil
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|
+|-weather|none
+|-heal|p2a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|46/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|82/224|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798151220
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion|[spread] 
+|-miss|p1a: Dragonite|p2a: Rillaboom
+|-miss|p1a: Dragonite|p2b: Basculegion
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|73/100
+|move|p2b: Basculegion|Last Respects|p1a: Dragonite
+|-damage|p1a: Dragonite|37/168
+|move|p2a: Rillaboom|High Horsepower|p1b: Farigiraf
+|-damage|p1b: Farigiraf|2/224
+|
+|upkeep
+|turn|7
+|
+|t:|1798151226
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|15/100
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Rillaboom|14/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798151227
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798151231
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798151234
+|switch|p2a: Froslass|Froslass-Mega, L50, F|38/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|9
+|
+|t:|1798151238
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Froslass|Blizzard|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|159/210
+|move|p1b: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|StockvishDragonite
