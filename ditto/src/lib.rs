@@ -3,6 +3,16 @@
 //! are `engine/`'s; Ditto's settings and data are here.
 use std::path::{Path, PathBuf};
 
+pub mod arena;
+pub mod big;
+pub mod enc;
+pub mod facts;
+pub mod net;
+pub mod player;
+pub mod rec;
+pub mod search;
+pub mod table;
+
 /// The model's name, the one place it is written. Its versions are counted apart from the other models'.
 pub const NAME: &str = "Stockvish Ditto";
 /// The version that plays: "candidate" until it has passed its tests (docs/WORKING_TOGETHER.md). Not the crate's version.
