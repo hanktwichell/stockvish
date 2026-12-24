@@ -1,0 +1,234 @@
+|t:|1798081602
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|265|1475
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798081611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1798081628
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|85/197
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|134/197|[from] item: Sitrus Berry
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p1b: Politoed|Hypnosis|p2a: Charizard|[miss]
+|-miss|p1b: Politoed|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798081643
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Politoed
+|-activate|p1b: Politoed|move: Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|150/202
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798081656
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|87/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|174/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Incineroar|Parting Shot|p2a: Charizard
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2a: Charizard|spa|1
+|
+|t:|1798081659
+|switch|p1a: Politoed|Politoed, L50, F|134/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|186/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798081676
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Politoed
+|-crit|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Politoed
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798081678
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, F|87/202
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Charizard|atk|1
+|turn|5
+|
+|t:|1798081696
+|move|p1a: Incineroar|Fake Out|p2b: Charizard
+|-damage|p2b: Charizard|85/100
+|cant|p2b: Charizard|flinch
+|move|p1b: Archaludon|Draco Meteor|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|-unboost|p1b: Archaludon|spa|2
+|faint|p2b: Charizard
+|move|p2a: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798081697
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|switch|p1a: Swampert|Swampert-Mega, L50, F|177/177
+|turn|6
+|
+|t:|1798081711
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798081721
+|move|p2b: Garchomp|Dragon Claw|p1a: Swampert
+|-damage|p1a: Swampert|111/177
+|move|p1a: Swampert|Ice Punch|p2b: Garchomp
+|-supereffective|p2b: Garchomp|2
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Swampert|89/177|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p1b: Archaludon|Electro Shot|p2a: Kingambit|[from] lockedmove
+|-damage|p2a: Kingambit|66/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798081726
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Kingambit|Low Kick|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|99/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|111/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798081730
+|move|p1b: Archaludon|Electro Shot|p2a: Kingambit|[from] lockedmove
+|-damage|p2a: Kingambit|10/100
+|move|p2a: Kingambit|Low Kick|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|37/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|none
+|-heal|p1b: Archaludon|49/197|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798081734
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|15/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

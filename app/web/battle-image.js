@@ -217,6 +217,69 @@ const BattleImage = (() => {
     return best?.box || null;
   }
 
+  // ---- what the game writes ----
+
+  /**
+   * The lines the game writes during a turn. The message is white on the bare scene, always starting at the same
+   * place, on one line or two; an ability's banner is two lines beside the edge of its Pokémon's side.
+   */
+  const MESSAGE = { x: 204, end: 1190, rows: [[531, 563], [573, 607]] };
+  const BANNER = { rows: [[262, 292], [292, 324]], right: [960, 1177], left: [103, 320] };
+  const CELL = 8;
+  /** Rows of the frame as one array of where it's white. */
+  function whites(source, box, y0, y1) {
+    const c = canvasOf(W, y1 - y0), g = c.getContext('2d', { willReadFrequently: true }), k = box.h / H;
+    g.drawImage(source, box.x, box.y + y0 * k, box.w, (y1 - y0) * k, 0, 0, W, y1 - y0);
+    const { data } = g.getImageData(0, 0, W, y1 - y0), on = new Uint8Array(W * (y1 - y0));
+    // Thin strokes lose brightness when the picture is small.
+    const bright = box.w > 1150 ? 208 : box.w > 900 ? 190 : box.w > 700 ? 170 : 150;
+    for (let i = 0; i < on.length; i++) on[i] = Math.min(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) > bright ? 1 : 0;
+    const count = (a, b, c, d) => { let n = 0; for (let y = c - y0; y < d - y0; y++) for (let x = a; x < b; x++) n += on[y * W + x]; return n; };
+    return { count, share: (a, b, c, d) => count(a, b, c, d) / ((b - a) * (d - c)) };
+  }
+  /** Where a line that starts at `from` ends: at the first wide gap. `step` -1 goes left. */
+  function extent(w, from, to, [y0, y1]) {
+    const step = to > from ? 1 : -1;
+    let last = from, gap = 0;
+    for (let x = from; x !== to && gap < 46; x += step) if (w.count(x, x + 1, y0 + 3, y1 - 5) > 1) { last = x; gap = 0; } else gap++;
+    return last;
+  }
+  const print = (w, a, b, rows) => { const out = []; for (const [y0, y1] of rows) for (let x = a; x < b; x += CELL) for (let k = 0; k < 3; k++) out.push(w.count(x, x + CELL, y0 + 9 * k, k < 2 ? y0 + 9 * k + 9 : y1)); return out; };
+  /** The lines on the screen now: `at` '' for the message, 'left' or 'right' for a banner; `mark` to tell one from another. */
+  function written(source, box) {
+    const out = [], m = whites(source, box, 515, 612), [one, two] = MESSAGE.rows;
+    // Written at its place, with nothing right above it or in front of it.
+    if (m.share(200, 260, 536, 558) > 0.055 && m.share(196, 700, 536, 558) > 0.012 && m.share(196, 700, 520, 530) < 0.012 && m.share(150, 194, 536, 558) < 0.02 && Math.min(m.share(196, 300, 565, 571), m.share(196, 700, 565, 571)) < 0.03) {
+      const rows = m.share(200, 260, 578, 602) > 0.05 && m.share(150, 194, 578, 602) < 0.03 ? [one, two] : [one];
+      out.push({ at: '', mark: print(m, 196, MESSAGE.end, rows), lines: rows.map(r => [MESSAGE.x - 10, Math.min(W - 40, extent(m, MESSAGE.x, MESSAGE.end, r) + 14), ...r]) });
+    }
+    const b = whites(source, box, 252, 332);
+    for (const at of ['left', 'right']) {
+      const [x0, x1] = BANNER[at], near = at === 'left' ? [x0, x0 + 66] : [x1 - 70, x1 - 4];
+      const text = BANNER.rows.map(([y0, y1]) => b.share(...near, y0 + 4, y1 - 6)), none = [[254, 260], [289, 294], [325, 331]].map(([y0, y1]) => b.share(x0, x1, y0, y1));
+      if (Math.min(...text) < 0.07 || Math.max(...text) > 0.5 || Math.max(...none) > 0.02) continue;
+      out.push({ at, mark: print(b, x0, x1, BANNER.rows), lines: BANNER.rows.map(r => (at === 'left' ? [x0 - 8, extent(b, x0, x1, r) + 12, ...r] : [extent(b, x1, x0, r) - 12, x1 + 2, ...r])) });
+    }
+    return out;
+  }
+  /** Whether two marks are of the same lines. Looked at three letters at a time: "Sp. Def fell!" isn't "Sp. Atk fell!". */
+  function sameLines(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (let i = 0; i + 12 <= a.length; i += 3) {
+      let off = 0, all = 0;
+      for (let k = i; k < i + 12; k++) { off += Math.abs(a[k] - b[k]); all += Math.max(a[k], b[k]); }
+      if (off > 0.25 * all + 14) return false;
+    }
+    return true;
+  }
+  /** Those lines as text, each with its `at`. */
+  async function words(source, box, found, script) {
+    const lines = found.flatMap(f => f.lines.map(([x0, x1, y0, y1]) => ({ f, pic: TeamImage.line(source, box, [x0 / W, x1 / W, y0 / H, y1 / H]) }))).filter(l => l.pic);
+    if (!lines.length) return [];
+    const read = await (await TeamImage.reader(script))(lines.map(l => l.pic));
+    return found.map(f => ({ ...(f.at ? { at: f.at } : {}), text: lines.flatMap((l, i) => (l.f === f ? [read[i].trim()] : [])).join(' ').trim() })).filter(s => s.text);
+  }
+
   // ---- text ----
   const place = (box, x0, x1, y0, y1) => TeamImage.line(source_, box, [x0 / W, x1 / W, y0 / H, y1 / H]);
   let source_ = null;
@@ -253,5 +316,5 @@ const BattleImage = (() => {
     return { ...seen, slots, conditions };
   }
 
-  return { look, find, read };
+  return { look, find, read, written, sameLines, words };
 })();

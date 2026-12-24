@@ -1,0 +1,189 @@
+|t:|1798082404
+|gametype|doubles
+|player|p1|Opponent|1|1669
+|player|p2|Stockvish Bot|266|1809
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798082412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798082415
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|7/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|66/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798082417
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Pelipper|Hurricane|p2b: Dragonite
+|-damage|p2b: Dragonite|132/168
+|move|p1b: Archaludon|Aura Sphere|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798082420
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2b: Dragonite|Dragon Pulse|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798082420
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|4
+|
+|t:|1798082423
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Basculegion|Ice Beam|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|48/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798082425
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Sneasler|59/155
+|-damage|p2b: Kingambit|108/207
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1b: Archaludon|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|54/207
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798082427
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798082429
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|10/100
+|-damage|p2b: Kingambit|29/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798082432
+|switch|p2b: Basculegion|Basculegion, L50, M|1/210
+|turn|8
+|
+|t:|1798082434
+|move|p2b: Basculegion|Aqua Jet|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Basculegion|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2b: Basculegion
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Archaludon
+|-damage|p2a: Sneasler|44/155|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798082434
+|switch|p1a: Basculegion|Basculegion-F, L50, F|48/100
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|132/168
+|turn|9
+|
+|t:|1798082437
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|8/100
+|-damage|p2a: Sneasler|29/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvish Bot

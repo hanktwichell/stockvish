@@ -1,0 +1,209 @@
+|t:|1798081323
+|gametype|doubles
+|player|p1|Opponent|170|1770
+|player|p2|Stockvish Bot|266|1915
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798081332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798081340
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Farigiraf|157/224
+|-damage|p2b: Kingambit|149/207
+|move|p1a: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|18/224
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|74/224|[from] item: Sitrus Berry
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798081342
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|58/100
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|19/100
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|2/224
+|-damage|p2b: Kingambit|107/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798081346
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Low Kick|p1a: Rillaboom
+|-damage|p1a: Rillaboom|71/100
+|move|p2a: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|44/100
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Kingambit|70/207
+|faint|p2a: Farigiraf
+|
+|-heal|p2b: Kingambit|82/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798081348
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798081351
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|40/210
+|move|p2b: Kingambit|Low Kick|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|93/100
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Kingambit|94/207|[from] Grassy Terrain
+|-heal|p2a: Basculegion|53/210|[from] Grassy Terrain
+|-heal|p1b: Floette|99/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798081356
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798081361
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2a: Basculegion|66/210|[from] Grassy Terrain
+|-heal|p1b: Floette|100/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798081363
+|move|p2b: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|78/155
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Sneasler|87/155|[from] Grassy Terrain
+|-heal|p2a: Basculegion|79/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798081366
+|switch|p1a: Salamence|Salamence-Mega, L50, F|19/100
+|turn|7
+|
+|t:|1798081371
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-heal|p2b: Sneasler|96/155|[from] Grassy Terrain
+|-heal|p2a: Basculegion|92/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798081374
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|7/100
+|move|p1a: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Basculegion|5/210
+|
+|upkeep
+|turn|9
+|
+|t:|1798081377
+|switch|p2b: Kingambit|Kingambit, L50, F|94/207
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798081380
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Kingambit|Low Kick|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798081382
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Stockvish Bot

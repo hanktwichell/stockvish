@@ -9,8 +9,9 @@ use crate::pilot::*;
 use crate::rng::Rng;
 use std::time::{Duration, Instant};
 
-pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; }
-impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } }
+/// `quick` is what the predictions of the other side see of a position. They were trained on one network's values and keep to it when `value` is another's
+pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.value(b, c) } }
+impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { (**self).quick(b, c) } }
 /// The fitted linear evaluation
 pub struct Linear;
 impl Judge for Linear { fn value(&self, b: &Battle, c: &Chart) -> f32 { eval(b, c, &WEIGHTS) } }
@@ -53,7 +54,8 @@ pub fn nash(a: &[f32], n: usize, m: usize, iters: usize) -> ([Vec<f32>; 2], f32)
     ([sx, sy], v)
 }
 
-pub struct Search<'a, J: Judge> { judge: &'a J, c: &'a Chart, lim: Limits, nodes: Vec<Node>, r: Rng, pub sims: u64, deepest: u32, lean: Option<Lean>, q: Vec<f32>, /// one of several worlds: the first game is solved with the others'
+pub struct Search<'a, J: Judge> { judge: &'a J, c: &'a Chart, lim: Limits, nodes: Vec<Node>, r: Rng, pub sims: u64, deepest: u32, /// the turn the tree ends at
+    until: u8, lean: Option<Lean>, q: Vec<f32>, /// one of several worlds: the first game is solved with the others'
     shared: bool, ok: Option<&'a dyn Fn(&Joint) -> bool>, me: usize }
 /// The same action with the Mega Evolution kept for later, if it has one
 pub fn plain(j: &Joint) -> Option<Joint> { let mut out = *j; let mut any = false; for a in &mut out { if let Act::Move { mega, .. } = a { any |= *mega; *mega = false; } } any.then_some(out) }
@@ -66,7 +68,7 @@ pub struct Found { pub mix: [Vec<(Joint, f32)>; 2], pub value: f32, pub nodes: u
     pub raced: usize }
 
 impl<'a, J: Judge> Search<'a, J> {
-    pub fn new(judge: &'a J, c: &'a Chart, lim: Limits, seed: u64) -> Self { Search { judge, c, lim, nodes: vec![], r: Rng::new(seed), sims: 0, deepest: 0, lean: None, q: vec![], shared: false, ok: None, me: 0 } }
+    pub fn new(judge: &'a J, c: &'a Chart, lim: Limits, seed: u64) -> Self { Search { judge, c, lim, nodes: vec![], r: Rng::new(seed), sims: 0, until: MAX_TURNS, deepest: 0, lean: None, q: vec![], shared: false, ok: None, me: 0 } }
     pub fn leaning(mut self, l: Option<Lean>) -> Self { self.lean = l.filter(|l| l.trust > 0.0 && !l.mix.is_empty()); self }
     /// The first game's solution, with the expected play mixed into the other side's
     fn settle(&self, a: &[f32], n: usize, m: usize, iters: usize) -> ([Vec<f32>; 2], f32) {
@@ -95,7 +97,8 @@ impl<'a, J: Judge> Search<'a, J> {
     }
     fn grow(&mut self, b: Battle, root: bool) -> u32 {
         let id = self.nodes.len() as u32;
-        if b.over() || b.turn >= MAX_TURNS { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
+        if root { self.until = MAX_TURNS.max(b.turn.saturating_add(20)); }      // a long game still has to be played
+        if b.over() || !root && b.turn >= self.until { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
         let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
         if root { if let Some(ok) = self.ok { let me = self.me; if j[me].iter().any(|x| ok(&x.0)) { j[me].retain(|x| ok(&x.0)); } } }
         self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint });
@@ -230,7 +233,7 @@ pub fn replace_worlds<J: Judge>(judge: &J, worlds: &[(Battle, Chart, [bool; 4])]
 /// Chances of `me`'s team by its plan (rows) and the other's, one look each with both pairs of leads out and no dice
 pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
     use crate::bring::{pick, plans}; let (pa, pb, big) = (plans(team.len()), plans(foe.len()), chart6(team, foe)); let mut v = Vec::with_capacity(pa.len() * pb.len());
-    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.value(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
+    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.quick(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
 }
 type Big = Vec<Vec<[(f32, [f32; 4]); 2]>>;
 fn meet(big: &Big, x: &crate::bring::Plan, y: &crate::bring::Plan, me: usize) -> Chart { let mut c = Chart::default(); for i in 0..4 { for j in 0..4 { let [u, v] = big[x[i] as usize][y[j] as usize]; (c.best[me][i][j], c.more[me][i][j]) = u; (c.best[1 - me][j][i], c.more[1 - me][j][i]) = v; } } c }

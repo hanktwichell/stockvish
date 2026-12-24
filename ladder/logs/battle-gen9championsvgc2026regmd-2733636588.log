@@ -1,0 +1,144 @@
+|t:|1798080599
+|gametype|doubles
+|player|p1|Opponent|170|1683
+|player|p2|Stockvishy|266|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798080617
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798080627
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Regidrago|55/100
+|-damage|p1b: Indeedee|62/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Annihilape|102/187
+|faint|p2a: Salamence
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798080629
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798080634
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Energy|p2b: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|156/207
+|-damage|p2b: Annihilape|26/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|72/187|[from] item: Sitrus Berry
+|move|p2b: Annihilape|Drain Punch|p1b: Indeedee
+|-damage|p1b: Indeedee|7/100
+|-heal|p2b: Annihilape|120/187|[from] drain|[of] p1b: Indeedee
+|-damage|p2b: Annihilape|89/187|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|122/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|102/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798080641
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|3
+|
+|t:|1798080648
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Double-Edge|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1b: Salamence|83/100|[from] Recoil
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798080650
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798080652
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|70/100
+|cant|p1b: Salamence|flinch
+|
+|-heal|p1a: Regidrago|61/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798080654
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Regidrago|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|11/204
+|-unboost|p1a: Regidrago|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|27/100
+|
+|-heal|p1a: Regidrago|33/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|23/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798080658
+|move|p1b: Sneasler|Throat Chop|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

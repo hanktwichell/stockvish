@@ -19,7 +19,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
-- **Game review** ("Stockvish analysis"): every turn of a replay graded from Best to Blunder, with an accuracy score.
+- **Game review** ("Stockvish analysis"): every turn of a replay marked in chess.com's classes, Brilliant to Blunder, with an accuracy score.
 - **Eval graph** in the game review: position score turn by turn, with the swing turns marked.
 - **Player review**: a player's recent games reviewed together, with accuracy, mistake patterns ranked by cost, and the costliest turns.
 - **Switch-in calcs** in the damage panel, for both benches, with Intimidate on entry.
@@ -53,16 +53,18 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Bars in the options tables**, for mixes, likelihoods and win chance given up.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 - **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
-- **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
+- **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
+- **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 
 ## Next up
 
 0. **Watching a match, next steps.**
-   - **Read the battle text** ("Sneasler's Attack rose!"). It gives what the screen doesn't keep: stat changes, items used, moves and abilities seen, which matters most on closed sheets.
-   - Check it on more real streams: other overlays, cameras over the game, phone recordings.
+   - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Correct a misread turn in place, without going to the board.
-   - Name the turning points of a finished game, as the game review does.
+   - Say how a game ended. The last turn has no screen after it, and the win message names a player, not a side.
+   - Mark plays the engine's search didn't look at (see the `review` op under Web build follow-ups).
+   - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
    - **Behavioural priors** (the main reason the Engine agrees more; see BENCHMARKS): learn from many top replays how often each species Protects, switches or uses each move in comparable spots (turn number, HP, speed matchup), and use that as the opponent model's prior instead of a flat heuristic.
@@ -100,7 +102,7 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Tuned sets fit the metagame, not the team they're on. Fitting them to one team needs far more games than anyone waits for; the desktop app could do it in the background.
    - Done: sets and stat points tuned again for Reg M-D on 4,798 lists (121 Pokémon instead of 70, 74 better stat points). With a strong player they win 1.5 points more than the first tuning (see [BENCHMARKS.md](BENCHMARKS.md#the-second-tuning-against-the-first)). Repeat it when the metagame moves.
    - Tried: a strong player picking among the quick one's favourite items and moves. It mostly agrees, and its other picks win no more ([BENCHMARKS.md](BENCHMARKS.md#letting-a-strong-player-pick-the-items-and-moves)). Sets are about as good as this kind of tuning gets.
-   - **Next: a better player for the finder's own games.** It picks whole teams with the quick player, which wins 23% against the best pilot. One three times slower wins 45%. Try it for the final rounds, where a few teams play the most games, and check the teams it finds with the strong player.
+   - Done: a better player for the finder's last rounds, at Deep only. It adds 0.2 to 0.4 points to the best team and stops its games flattering it; at Fast and Normal luck hides the difference ([BENCHMARKS.md](BENCHMARKS.md#a-better-player-for-the-finders-last-race)). More would need a better quick player: it still picks who gets that far.
    - Stat points for one exact team: Tyranitar's optimizer does it in a minute natively and could run behind a button in the desktop app.
    - Weight the metagame by what the ladder plays (`ladder/` has opponents' teams), not only usage and top cuts.
 

@@ -612,6 +612,7 @@ impl VNet {
     }
 
     /// Per side: [sum of the encoded Pokémon, sum of the encoded active ones], 2 H1 each.
+    #[inline(always)]
     fn sides(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> [[f32; 2 * H1]; 2] {
         let mut out = [[0f32; 2 * H1]; 2];
         for s in 0..2 {
@@ -654,6 +655,7 @@ impl VNet {
         out
     }
 
+    #[inline(always)]
     fn head(&self, a: &[f32], c: &[f32], ga: &[f32], gc: &[f32], f: &[f32]) -> f32 {
         let mut acc = self.b2c;
         let mut row = 0;
@@ -675,6 +677,22 @@ impl VNet {
 
     /// Win probability for side 0 of an encoded position.
     pub fn value_encoded(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+        #[cfg(target_arch = "x86_64")]
+        if std::arch::is_x86_feature_detected!("avx2") {
+            // the same sums, eight at a time instead of four
+            return unsafe { self.value_avx2(x, ids) };
+        }
+        self.value_in(x, ids)
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn value_avx2(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+        self.value_in(x, ids)
+    }
+
+    #[inline(always)]
+    fn value_in(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
         let [a, c] = self.sides(x, ids);
         let ga = &x[8 * MF..8 * MF + SG];
         let gc = &x[8 * MF + SG..8 * MF + 2 * SG];

@@ -193,6 +193,15 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     if (!f.champions) throw new Error('Videos are read from Pokémon Champions battles. Choose one of its regulations at the top first.');
     return send(200, watch(f, body));
   }
+  if (method === 'POST' && p === '/api/grade') {
+    // Marks for plays, from the engine's ranking of the position: one that was made ('mine', its place there), or one
+    // seen in a video ('did', by the Pokémon).
+    const { gradePlay, markPlay, costOf, creditOf, RUST_LIMITS, TS_LIMITS } = await import('./engine/grades.ts');
+    const limits = body.engine === 'rust' ? RUST_LIMITS : TS_LIMITS, plays = body.plays;
+    if (body.did) return send(200, { mark: markPlay(plays, body.did, limits, !!body.opening) });
+    const mine = plays[body.mine], { cost, decided } = costOf(plays[0].score, mine.score), grade = gradePlay(plays, mine, limits, !!body.opening);
+    return send(200, { grade, cost, credit: creditOf(grade, decided, limits) });
+  }
   if (method === 'POST' && p === '/api/likely-sets') {
     // Closed team sheets: most likely sets for a list of species (with any revealed info).
         const f = await factoryFor(body.format);

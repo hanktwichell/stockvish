@@ -1,0 +1,189 @@
+|t:|1798078253
+|gametype|doubles
+|player|p1|Stockvishy|266|1769
+|player|p2|Opponent|102|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798078262
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798078264
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Regieleki|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|57/100
+|
+|t:|1798078266
+|switch|p1b: Primarina|Primarina, L50, F|187/187|[from] Volt Switch
+|move|p2a: Froslass|Shadow Ball|p1b: Primarina
+|-damage|p1b: Primarina|133/187
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|144/187|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798078270
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|55/147
+|move|p1b: Primarina|Hyper Voice|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|59/100
+|-damage|p2b: Kingambit|18/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|155/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798078272
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1798078274
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|64/157
+|move|p1a: Regieleki|Thunderbolt|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|81/100
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regieleki|73/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|86/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|166/187|[from] Grassy Terrain
+|-heal|p1b: Primarina|177/187|[from] item: Leftovers
+|-heal|p2b: Kingambit|24/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798078276
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Rillaboom|Wood Hammer|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|187/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|30/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798078279
+|switch|p1b: Regieleki|Regieleki, L50|73/157
+|move|p1a: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|39/100
+|-damage|p1a: Garchomp|167/185|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Regieleki
+|-crit|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|-damage|p2a: Rillaboom|28/100|[from] Recoil
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|none
+|-heal|p1a: Garchomp|178/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|33/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798078280
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|turn|6
+|
+|t:|1798078282
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|65/185
+|-damage|p2b: Kingambit|24/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Garchomp|47/185|[from] item: Life Orb
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p1a: Garchomp|58/185|[from] Grassy Terrain
+|-heal|p2b: Kingambit|29/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Aurora Veil
+|upkeep
+|
+|t:|1798078282
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1798078285
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1a: Garchomp|69/185|[from] Grassy Terrain
+|-heal|p2b: Kingambit|35/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798078287
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Kingambit|23/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Opponent

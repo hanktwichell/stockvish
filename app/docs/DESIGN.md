@@ -150,7 +150,7 @@ It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480
 
 **Game and player review** use it too (`body.engine: 'rust'` on the review jobs). The review loop runs inside the API, so the API gets the simulator through `provideRust()`: the local server hands it a child process (`RustHost`, started on first use), and the web build's API worker a nested Worker on `engine/worker.js` (`web-src/rust-web.ts`). `rustRanking()` (`src/engine/rust-search.ts`, no Node imports) turns the worker's `best` answer into labelled, ranked choices, for the reviews and the benchmark alike. Each turn's ranking comes from `positionLog()` of the replay board, and the played choice is found among the ranked ones by label.
 - The worker can't be asked about one given play, as `bestMove()`'s `include` can. A play its search didn't explore therefore isn't graded; the turn says so. That's about 1 in 5 turns.
-- Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). So the review uses the same grade limits for both.
+- Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). The review still uses each engine's own limits (see Game review).
 - Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
 
 ## Static web build (`/app/`)
@@ -268,6 +268,7 @@ Choices:
   - Shown teams share fewer than 4 members. Only the free places count when some are fixed: under 60% of them may match.
   - **The last race** (`race.ts`): each round the better half plays on, until two are left. It plays new games: the ones before chose who's in it, so they flatter the winner.
     - Game *g* against a metagame team uses the same seed for every team, so they share their luck.
+    - **At Deep a better player plays the last two rounds** (`wide` rounds, five times slower). The quick player misjudges a team by about 2 points however long it plays. Only Deep plays enough games for that to matter more than luck. Both players' results count, each by how far it can be trusted, on the better one's scale.
     - Win rates, shown and ranked, are pulled toward the group's average as if by 30 extra games, so 60% over 16 games doesn't outrank 56% over 200.
     - Single matchups ("Best into", "Struggles into") count the matchup model as two extra games. One or two games alone say 0% or 100%.
   - **"Dragonite" means a Dragonite that doesn't Mega Evolve** (`usualSet`, `noMega` in `sets.ts`). It used to get the most common set, which holds the stone, without counting as a Mega, so found teams could carry four stones.
@@ -368,26 +369,33 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 - **What it does.** Runs the search on every turn of a replay from one player's side, as they saw it: closed sheets unless the game had open team sheets.
 - **How the played move is scored.** It's always evaluated, through `SearchOptions.include`, even when screening would have dropped it. It also goes through the second-turn lookahead, so the comparison with the engine's best is on one scale.
-- **Grades** use regret, in position points against the engine's best:
+- **Marks** are chess.com's classes, by what a play gives up against the engine's best (`src/engine/grades.ts`, one place for the reviews, the coach and the Watch tab):
 
-  | Grade | Regret |
+  | Mark | Dragonite (win chance) | Built-in search (position points) |
   |---|---|
-  | Best | rank 1 or ≤ 0.05 |
-  | Excellent | ≤ 0.75 |
-  | Good | ≤ 2 |
-  | Inaccuracy | ≤ 4.5 |
-  | Mistake | ≤ 9 |
-  | Blunder | more than 9 |
+  | !! Brilliant | best play; at most 3% of players would find one as good | not given |
+  | ! Great | the same, at most 10% | not given |
+  | ★ Best | rank 1 or ≤ 0.75 | rank 1 or ≤ 0.75 |
+  | ✓ Good | under 3, or 10%+ of the engine's mix | ≤ 2, or 10%+ of the mix |
+  | ≡ Book | first turn, among the 10 usual plays, and at least Good | not given |
+  | not marked | 3 to 7 | ≤ 4.5 |
+  | ✕ Miss | Mistake or worse, from 65+ down to 45–60 | the same |
+  | ? Mistake | from 7 | ≤ 9 |
+  | ?? Blunder | from 15 | more than 9 |
 
-  Two adjustments:
+  How they were chosen:
+  - **"Would find"** is the share of human play, by the Engine project's model, on plays within 3 points of the best. Brilliant and Great also need the usual player to lose 10 points or more and the position to be open (10 to 90): a rare play that's no better than the usual one isn't brilliant. chess.com asks for a sacrifice; here being hard to find stands in for it.
+  - **No Inaccuracy.** It isn't one of the classes asked for, so what costs 3 to 7 stays unmarked, but still lowers the accuracy.
+  - **A Miss** comes before Mistake and Blunder when a clearly won position is let go to about even.
+  - Dragonite's limits are the Engine project's own cut-offs. That a cost is real, and how often each mark comes up: [BENCHMARKS.md](BENCHMARKS.md#marks-do-they-mean-anything).
   - **Mixed plays.** A play the engine's own equilibrium mixes in at least 10% of the time is never graded below Good, because doubles turns are mixed strategies.
   - **Decided positions.** When both plays score at least 75 or at most 25, regret counts half, as chess engines treat slips in won positions.
-- **Rust engine reviews use the Engine project's cut-offs** (`RUST_GRADE_LIMITS`), because its losses are win-chance points, not position points: Excellent up to 0.75, Good under 3, Inaccuracy from 3, Mistake from 7, Blunder from 15. The practice-mode coach uses the same ones.
+- **An abandoned scale.**
   - For part of Dec 21 the app used a laxer scale (Blunder above 30) and gave Protects and switches 10 points back. Both came from an Engine study that was withdrawn the same day. Its redo against final results (983 games, reported by the Engine agent) found that losses from 3 points up do cost games, at about 56% of their size [43%, 70%], with no clear difference between Protects, switches and attacks. So a cost is real, but likely smaller than the number shown.
-- **Accuracy.** 100 × average credit: Best/Excellent 1, Good 0.85, Inaccuracy 0.55, Mistake 0.25, Blunder 0.
+- **Accuracy.** 100 × average credit: Brilliant, Great, Best and Book 1, Good 0.85, unmarked 0.55, Mistake 0.25, Blunder 0. A Miss counts as the Mistake or Blunder its cost makes it.
 - **Eval graph.** The engine's best-play score at the start of each turn, from the reviewed player's side, drawn as a line around the dashed 50 "even" line and ending at 100 or 0 for the result.
   - Turns that can't be graded (a Pokémon never got to act) still get a score, so the line has no gaps.
-  - Only Inaccuracies, Mistakes and Blunders get markers, with their symbol, so the swing turns stand out. A crosshair and tooltip show each turn; clicking loads that turn on the board. The table's Position column has every value, for keyboard and screen-reader users.
+  - Only Brilliant, Great, Miss, Mistake and Blunder get markers, with their symbol, so the swing turns stand out. A crosshair and tooltip show each turn; clicking loads that turn on the board. The table's Position column has every value, for keyboard and screen-reader users.
   - One series, so there's no legend. The line uses the app accent at 2px with a 10% wash, and the grid is hairline, following the dataviz rules.
 - **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
 - **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
@@ -398,7 +406,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 
 - **Input.** A Showdown username, a regulation and a game count (3 to 20). The server asks Showdown's replay search for the player's most recent public games in that format and runs the game review on each, from the player's side. Games that fail to load or parse are listed as skipped instead of failing the whole job.
 - **Accuracy** is turn-weighted over every graded turn of every game, not an average of per-game scores, so a 4-turn game doesn't count as much as a 15-turn one.
-- **Mistake patterns.** Each Inaccuracy, Mistake and Blunder is classified by comparing the played play with the engine's best, Pokémon by Pokémon:
+- **Mistake patterns.** Each unmarked play that cost something, Miss, Mistake and Blunder is classified by comparing the played play with the engine's best, Pokémon by Pokémon:
 
   | Pattern | Played vs engine |
   |---|---|
@@ -452,7 +460,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - replay import → turn 9 → best move with the replay comparison
   - the Team Finder
 - `test/picture.cjs` (part of `test:ui` and `test:web`) draws a team screen and imports it by file, post link and paste. `test/serve.cjs` starts the app for both browser tests.
-- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped.
+- `test/watch.ts` plays 24 whole games in the simulator and shows each turn to the match tracker as the screen would; its board has to agree with the simulator's. `test/watch-text.ts` does the same with the game's messages, written out in nine languages with misread letters and some missing, and has to get every stat change right when they're read exactly. `test/watch.cjs` (part of `test:ui` and `test:web`) draws a match, records it as a video file, and also plays it in a stand-in for YouTube's player that is really captured and cropped.
 - `npm run test:web` runs the same browser test against the static web build (`node test/ui.cjs --site <dir>`), with a plain static file server in place of the app's server.
 - Playwright isn't a dependency, to keep `npm install` small. The test skips if it's missing.
 
@@ -473,14 +481,16 @@ How well it reads: 56 team screens in 98 pictures from public posts were all fou
 
 ## Watching a match
 
-The Watch tab puts an eval bar under a video. Three parts, each only knowing its own job:
+The Watch tab puts an eval bar under a video. Four parts, each only knowing its own job:
 
 1. **`web/battle-image.js` reads one frame.** The battle screen's layout is fixed, so colours alone say whether it's there, how full each HP bar is, each status, and who has fainted (5 to 20 ms, cheap enough for a playing video). Only then does the text reader get the names, numbers and conditions (about 0.3 s).
 2. **`src/engine/watch.ts` follows the match.** It turns readings into a board, counts turns, and notices a new game or another match. The number and the bar check each other, so "100" read as "700" is still 100. The icons at the edges aren't in the team sheet's order, so whose icon is whose is worked out as Pokémon come and go.
-3. **`web/watch.js` is the page:** the video, the shared tab, the engine and the history.
+3. **`src/engine/battle-text.ts` reads what the game writes** and says what happened (below).
+4. **`web/watch.js` is the page:** the video, the shared tab, the engine and the history.
 
 Choices:
 
+- **A paused picture is still looked at once a second.** After a jump the new picture can come long after the new time; stopping once all was read left the page on the old turn for good.
 - **Judge when players choose.** The screen has to hold still, and two readings a moment apart have to agree before a turn counts. Mid-turn screens are skipped.
 - **Both sides are asked.** The engine judges the position as the left player and as the right, each knowing only their own bench, and the bar is the average. It answers after 1.5 s, then looks deeper (4 s, 9 s) while the turn stands.
 - **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.
@@ -489,9 +499,36 @@ Choices:
 - **Private.** Frames are read on the device and never stored or sent.
 - **Captured colours are a little off.** Chromium mixes up two video colour standards when it captures a tab: a yellow of 245, 234, 160 arrives as 247, 232, 159. The colour tests are set so real frames read the same with and without that.
 - **Ask rather than guess.** A name that fits nobody (a nickname, or a hard one to read) gets the question "Who is …?". Matching more loosely isn't safe: "Fluffy" is as close to Flaaffy as a badly read name is to the right one.
-- **It's an estimate, and says so.** Stat changes aren't on the screen, so only Intimidate's are kept. A Pokémon with its Mega Stone is taken to have used it by its second turn out, which held 89 times of 89 in the simulated games.
+- **It's an estimate, and says so.** What the video skips is missing. Two things are filled in when nobody read about them: Intimidate, and a Mega Evolution. A Pokémon with its Mega Stone is taken to have used it by its second turn out (89 times of 89 in the simulated games), or a turn later if the turn was read without a word of it.
 
-How well it reads: on 14 real frames from broadcasts and watched battles (English, Spanish and Japanese), every HP and status was right, and every name but one or two Japanese ones was matched. A player 720 pixels wide was still enough. Of 12 real broadcast team sheets in the current style, all species, moves, abilities and natures that could be checked were right, with a couple of items flagged or missing. Live YouTube playback hasn't been tried from the development machine, which can't play it; a stand-in player was captured instead.
+### What the game writes
+
+A turn's messages say what the screen of choice doesn't: stat changes, used-up items, moves, abilities, who is taunted.
+
+- **Finding a line is cheap.** The message is always white, starts at the same place and has one or two lines; an ability's banner sits at the edge of its Pokémon's side. So every look (about three a second) checks those places for white strokes, and only a new line goes to the text reader. Two lines are compared a few letters at a time, because "Sp. Atk fell!" and "Sp. Def fell!" are nearly the same picture.
+- **Whole messages, not keywords.** Every message in nine languages is a template with gaps. The Pokémon's names are found first, then the template that fits best with a few letters wrong, then the stat, move or item in its gap. The games' own wording comes with the pokemon-showdown package, so nothing had to be translated by hand. Messages that change nothing are templates too, so that they aren't taken for ones they resemble.
+- **Which side:** "The opposing Sneasler" is on the right, on broadcasts too.
+- **A line is dropped rather than guessed.** Two-letter stat names in Japanese and Chinese differ by one letter, so a misread one is left out.
+- **Everything goes in with the next screen.** The page collects lines and sends them with the next reading, so the tracker stays a plain function of the state, the reading and the lines. Moving the video throws the lines away. When a turn is seen twice, the time more was read counts.
+- **A turn that changed nothing still counts** if moves were read. Before, two Protects and two misses looked like no turn at all.
+- **Closed sheets learn.** Moves, items and abilities shown go into the set guess and stay for the whole match. A Pokémon that used two different moves in a row isn't given a Choice item.
+- **The leads' own Intimidate** is left to the engine on turn 1, which plays out their arrival itself, and is counted from turn 2.
+
+
+How well it reads: of 2,341 still pictures of battle videos, 26 show a message in English, Japanese or Korean. 25 were found and read well enough to understand, the last was caught fading in, and nearly all still worked at 640 pixels wide. Four other pictures were taken for a message and read as nonsense, which fits no template. The left side's ability banner hasn't been seen on a real picture yet, so its place is the right one's, mirrored. What the messages are worth to the bar is in [BENCHMARKS.md](BENCHMARKS.md#watching-what-the-messages-are-worth).
+
+On 14 real frames from broadcasts and watched battles (English, Spanish and Japanese), every HP and status was right, and every name but one or two Japanese ones was matched. A player 720 pixels wide was still enough. Of 12 real broadcast team sheets in the current style, all species, moves, abilities and natures that could be checked were right, with a couple of items flagged or missing. Live YouTube playback hasn't been tried from the development machine, which can't play it; a stand-in player was captured instead.
+
+### The story of a match
+
+`src/engine/watch-story.ts` says what each Pokémon did in a turn and why things changed; `web/watch.js` picks the turns worth telling.
+
+- **A turning point is a swing of the bar** of 12 points or more between two turns, at most three a match. It goes by the bar, not by the marks: a critical hit or a good read turns a match without anyone playing badly, and the page says so ("Neither play was a mistake").
+- **What happened, most important first:** faints with what caused them, Mega Evolutions, then crits, misses, turns lost to flinching or sleep, weather and the like. Each is put for or against a side, and those that explain the swing come first.
+- **A target is worked out, not read.** The game never writes whom a move was aimed at. It's known when one Pokémon alone was hurt, fainted or protected right after; otherwise it stays unknown.
+- **Marked from what was seen.** With a target or a partner's play missing, several plays fit. Each counts by how likely people are to play it, and the mark is given only if 80% of that agrees. Over 60 top games that marks 86% of plays with targets known as often as a video tells them, 99.5% of them the same as with the full play known.
+- **Rushed turns are judged again.** A video moves on faster than the engine thinks, so while the picture is idle the page goes back to turns it only had a moment for. A turn is also judged again when a play shows a move the guessed set didn't have.
+- **Both sides, the same marks.** Each side's play is marked from its own seat, knowing only its own bench.
 
 ## Sharing, comparing, notes
 
@@ -531,7 +568,7 @@ The Tournament teams card starts with the ten Pokémon whose teams did best and 
 - **Reading slots.** Showdown clears `isActive` when a Pokémon faints, so the slot comes from `side.active.indexOf(p)`. Otherwise KO'd slots read as empty and nothing asks for a replacement.
 - **Luck.** "Play this turn" uses seed 1, so the same plays give the same turn. "Same plays, other luck" undoes and replays with the next seed.
 - **Practice mode.** "Engine picks (hidden until played)" draws their reply at random from a model of their play. That's the Rust build's model of how people play (op `policy`, merged onto our labels like the Best move card) when it's there; otherwise Stockvish's fast search and its mix of replies. Drawing from the distribution rather than taking the top play keeps the opponent human-like and not predictable. The pick holds through the turn's switch stages and "other luck" rerolls; the next turn draws again. Their switch-ins are the heuristic player's (`policyChoice()`: the least threatened, most threatening replacement), returned as `pending.suggested` and also preselected for both sides in normal mode.
-- **Grade my play (coach).** With the box ticked, the page ranks the board before the turn (`rankBoard()`, the same as puzzles: Rust `best` with top 60, or the TS job) while the turn plays. The play you made is then graded against it with the game review's regret limits (copied as `COACH_LIMITS`; the scales match, see Rust review above). That ranking has no mix, so the review's "a play in the mix of 10%+ is at least Good" rule doesn't apply here. Plays outside the ranking aren't graded, and the result says which play the engine wanted. A running accuracy (the review's credit per grade) covers the game since the board started; Back takes that turn's grade off too.
+- **Grade my play (coach).** With the box ticked, the page ranks the board before the turn (`rankBoard()`, the same as puzzles: Rust `best` with top 60, or the TS job) while the turn plays. The play you made is then graded against it with the game review's own rules (`POST /api/grade`). Plays outside the ranking aren't graded, and the result says which play the engine wanted. A running accuracy (the review's credit per grade) covers the game since the board started; Back takes that turn's grade off too.
 - **History.** Each played turn pushes the previous board (JSON) onto `S.boardHistory`; Back pops it. A new board from preview, a replay or a shared link clears the history.
 - **Defaults.** When Best move has run on this exact board (`S.lastPlays.key` is the engine board's JSON), the selects start on the engine's pick and its likeliest reply: Stockvish's top opponent play, or the Rust card's human-play model.
 

@@ -1,0 +1,193 @@
+|t:|1798083093
+|gametype|doubles
+|player|p1|Opponent|1|1720
+|player|p2|Stockvish Bot|266|1813
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798083102
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798083104
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|51/100
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|62/207
+|
+|-heal|p1a: Rillaboom|57/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|74/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798083107
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Rillaboom|[spread] 
+|-activate|p1b: Golisopod|move: Protect
+|-miss|p2b: Dragonite|p1a: Rillaboom
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Rillaboom|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798083109
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798083111
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|77/100
+|
+|-heal|p2a: Sneasler|149/155|[from] Grassy Terrain
+|-heal|p1b: Regidrago|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798083111
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|4
+|
+|t:|1798083114
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|63/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|134/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|-heal|p2a: Sneasler|143/155|[from] Grassy Terrain
+|-heal|p1b: Regidrago|90/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798083114
+|switch|p1a: Rillaboom|Rillaboom, L50, M|63/100
+|turn|5
+|
+|t:|1798083116
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Dragonite|move: Protect
+|
+|-heal|p2a: Sneasler|152/155|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|69/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798083118
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Sneasler|137/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798083120
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|34/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|122/155|[from] item: Life Orb
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Regidrago|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Dragonite
+|-damage|p1b: Regidrago|24/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798083121
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798083123
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798083125
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Sneasler|107/155|[from] item: Life Orb
+|
+|win|Stockvish Bot

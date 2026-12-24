@@ -236,12 +236,16 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .grade-counts { display: flex; gap: 6px; flex-wrap: wrap; }
 .grade { display: inline-block; font-size: 14px; padding: 1px 7px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
 .grade { color: var(--text); background: color-mix(in srgb, var(--g) 24%, var(--panel)); }
-.g-best { --g: var(--good); }
-.g-excellent { --g: #2c9c8c; }
-.g-good { --g: var(--blue); }
-.g-inaccuracy { --g: #d3a916; }
-.g-mistake { --g: #dd6f1c; }
-.g-blunder { --g: var(--red); }
+.grade > i { display: inline-block; min-width: 1.1em; margin-right: 5px; text-align: center; font-style: normal; font-weight: 700; }
+.grade.none { opacity: .5; }
+.g-brilliant { --g: #12a594; }
+.g-great { --g: #4c86c6; }
+.g-best { --g: #6a9f3a; }
+.g-good { --g: #93b36f; }
+.g-book { --g: #a9794d; }
+.g-miss { --g: #e8604f; }
+.g-mistake { --g: #e08a1e; }
+.g-blunder { --g: #cc2222; }
 .replay-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; margin-bottom: 8px; }
 .replay-item { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 6px 10px; }
 
@@ -255,7 +259,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .eg-area { fill: var(--accent); opacity: .1; }
 .eg-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .eg-dot { stroke: var(--panel); stroke-width: 2; }
-.g-dot-inaccuracy { fill: #d3a916; } .g-dot-mistake { fill: #dd6f1c; } .g-dot-blunder { fill: var(--red); }
+.g-dot { fill: var(--g); }
 .eg-sym { fill: var(--text); font-size: 13px; font-weight: 600; }
 .eg-end { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
 .eg-cross { stroke: var(--muted); stroke-width: 1; }
@@ -418,6 +422,8 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .watch-side { min-width: 0; padding-top: 10px; }
 .watch-side.right { text-align: right; }
 .watch-side p { margin: 6px 0; }
+.watch-heard { min-height: 1.4em; margin: 6px 0 0; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.watch-notes { list-style: none; margin: 6px 0 0; padding: 0; }
 .watch-team { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .watch-side.right .watch-team { justify-content: flex-end; }
 .watch-mon { width: 46px; padding: 2px 3px 4px; border-radius: 4px; }
@@ -428,6 +434,23 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .watch-mon > i { display: block; height: 4px; margin-top: 2px; background: color-mix(in srgb, var(--line) 70%, transparent); border-radius: 2px; overflow: hidden; }
 .watch-mon > i > i { display: block; height: 100%; background: var(--blue); }
 .watch-side.right .watch-mon > i > i { background: var(--red); }
+.watch-last { overflow-wrap: anywhere; }
+.watch-recap h3 { margin: 14px 0 6px; }
+.turning { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.turning > li { padding: 2px 0 2px 12px; border-left: 4px solid var(--blue); }
+.turning > li.right { border-left-color: var(--red); }
+.turning > li > b { display: block; margin: 2px 0; }
+.turning p { margin: 2px 0; }
+.turning .link, .watch-plays .link { margin-left: -4px; }
+.turning ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.watch-dot { display: inline-block; min-width: 3.2em; font-weight: 600; color: var(--blue); }
+.watch-dot.right { color: var(--red); }
+.watch-turns summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.watch-turns .grade-counts { margin: 4px 0 10px; }
+.watch-plays { border-collapse: collapse; width: 100%; }
+.watch-plays td, .watch-plays th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.watch-plays th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.watch-plays .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .watch-who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 8px 12px; background: var(--mark); border-radius: 4px; }
 .watch-games .on { border-color: var(--accent); font-weight: 600; }
 .file-button { display: inline-flex; cursor: pointer; }
