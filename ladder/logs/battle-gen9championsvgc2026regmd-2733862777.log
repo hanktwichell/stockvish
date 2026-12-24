@@ -1,0 +1,312 @@
+|t:|1798128511
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1680
+|player|p2|Opponent|1|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798128519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|1
+|
+|t:|1798128523
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|84/100
+|cant|p2a: Sneasler|flinch
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|65/137
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798128527
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798128528
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|3
+|
+|t:|1798128533
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|4
+|
+|t:|1798128538
+|cant|p2a: Sneasler|slp
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Archaludon|Aura Sphere|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|78/172
+|move|p1b: Milotic|Hypnosis|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798128539
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798128545
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|cant|p2b: Archaludon|slp
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798128551
+|move|p1a: Arcanine|Extreme Speed|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|88/100
+|cant|p2b: Archaludon|slp
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|cant|p2a: Kingambit|slp
+|
+|upkeep
+|turn|7
+|
+|t:|1798128556
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|cant|p2a: Kingambit|slp
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Aura Sphere|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798128560
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798128561
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|9
+|
+|t:|1798128565
+|move|p2b: Archaludon|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|122/207
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|32/100 slp
+|move|p1b: Milotic|Hypnosis|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Hypnosis
+|cant|p2a: Kingambit|slp
+|
+|-heal|p1a: Rillaboom|134/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|38/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798128569
+|cant|p2a: Kingambit|slp
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|51/100 slp
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p2b: Archaludon|slp
+|move|p1b: Milotic|Muddy Water|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Kingambit|14/100 slp
+|-damage|p2b: Archaludon|40/100 slp
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|65/100 slp|[from] item: Sitrus Berry
+|
+|-heal|p1a: Rillaboom|146/207|[from] Grassy Terrain
+|-heal|p2b: Archaludon|71/100 slp|[from] Grassy Terrain
+|-heal|p2a: Kingambit|20/100y slp|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798128574
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2b: Archaludon|slp
+|move|p1b: Milotic|Muddy Water|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Kingambit|1/100
+|-damage|p2b: Archaludon|61/100 slp
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p2b: Archaludon|67/100 slp|[from] Grassy Terrain
+|-heal|p2a: Kingambit|6/100|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798128579
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1b: Milotic|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Archaludon|58/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Archaludon|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128579
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|13
+|
+|t:|1798128582
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Archaludon|Electro Shot|p1b: Milotic|[from] lockedmove
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Archaludon|70/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|14
+|
+|t:|1798128585
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|110/202
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1b: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|122/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798128587
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|cant|p2a: Basculegion|slp
+|move|p2b: Archaludon|Electro Shot|p1b: Milotic|[from] lockedmove
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|134/202|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798128590
+|cant|p2a: Basculegion|slp
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1b: Milotic|Muddy Water|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Basculegion|78/100 slp
+|-damage|p2b: Archaludon|59/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p1b: Milotic|146/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798128593
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Aqua Jet|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Archaludon|Electro Shot|p1b: Milotic|[from] lockedmove
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|158/202|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1798128596
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|66/202
+|move|p2b: Archaludon|Dragon Pulse|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent
