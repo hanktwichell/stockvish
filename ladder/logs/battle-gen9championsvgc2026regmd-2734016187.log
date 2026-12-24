@@ -1,0 +1,204 @@
+|t:|1798153443
+|gametype|doubles
+|player|p1|Opponent|1|1745
+|player|p2|StockvishSalamence|1|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798153451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-ability|p2a: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p1a: Basculegion
+|turn|1
+|
+|t:|1798153454
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Basculegion|Wave Crash|p2a: Gardevoir
+|-damage|p2a: Gardevoir|37/171
+|-damage|p1a: Basculegion|77/100|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Basculegion|19/100
+|-damage|p1b: Pelipper|52/100
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798153457
+|switch|p1a: Gardevoir|Gardevoir, L50, M|100/100
+|move|p1b: Pelipper|Muddy Water|p2a: Gardevoir|[spread] p2a,p2b
+|-crit|p2a: Gardevoir
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Regidrago|242/275
+|faint|p2a: Gardevoir
+|move|p2b: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1b
+|-immune|p1a: Gardevoir
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2b: Regidrago|215/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798153457
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1798153459
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Regidrago|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798153462
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Incineroar|73/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|116/172|[from] item: Sitrus Berry
+|move|p1b: Indeedee|Psychic|p2a: Incineroar
+|-immune|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798153464
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Incineroar|26/172
+|-damage|p2b: Sneasler|79/187
+|move|p2a: Incineroar|Parting Shot|p1b: Indeedee
+|-unboost|p1b: Indeedee|atk|1
+|-unboost|p1b: Indeedee|spa|1
+|
+|t:|1798153465
+|switch|p2a: Regidrago|Regidrago, L50|215/275|[from] Parting Shot
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798153467
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2a: Regidrago|[spread] 
+|-activate|p2a: Regidrago|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798153469
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798153470
+|switch|p2b: Incineroar|Incineroar, L50, M|26/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|8
+|
+|t:|1798153473
+|switch|p1b: Basculegion|Basculegion, L50, M|19/100
+|move|p2b: Incineroar|Fake Out|p1a: Gardevoir
+|-damage|p1a: Gardevoir|74/100
+|cant|p1a: Gardevoir|flinch
+|move|p2a: Regidrago|Draco Meteor|p1b: Basculegion|[miss]
+|-miss|p2a: Regidrago|p1b: Basculegion
+|
+|upkeep
+|turn|9
+|
+|t:|1798153475
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Gardevoir|Hyper Voice|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798153478
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p1b: Basculegion|Aqua Jet|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|179/275
+|move|p1a: Gardevoir|Hyper Voice|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent
