@@ -1,0 +1,224 @@
+|t:|1798103803
+|gametype|doubles
+|player|p1|Opponent|1|1114
+|player|p2|StockvishSalamence|266|1052
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798103812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798103831
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Rillaboom|Fake Out|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|86/100
+|cant|p1b: Grimmsnarl|flinch
+|move|p2a: Sneasler|Dire Claw|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|move|p1a: Charizard|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|51/187
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|62/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103837
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|2
+|
+|t:|1798103852
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Pelipper|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|62/100
+|move|p1b: Pelipper|Hurricane|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Charizard|94/100|[from] Sandstorm
+|-damage|p1b: Pelipper|56/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798103853
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|3
+|
+|t:|1798103863
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Excadrill|Rock Slide|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Charizard|Heat Wave|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Excadrill|1
+|-resisted|p2b: Tyranitar|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/187
+|-damage|p2b: Tyranitar|152/177
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Charizard|88/100|[from] Sandstorm
+|-damage|p1b: Pelipper|50/100g|[from] Sandstorm
+|-heal|p2a: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|163/177|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798103877
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Tyranitar|Knock Off|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|-enditem|p1b: Pelipper|Sitrus Berry|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1b: Pelipper
+|move|p1a: Charizard|Heat Wave|p2a: Excadrill|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|139/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Charizard|82/100|[from] Sandstorm
+|-heal|p2a: Excadrill|23/187|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|150/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103882
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|5
+|
+|t:|1798103896
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Tyranitar|Rock Slide|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|1/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Charizard|76/100|[from] Sandstorm
+|-heal|p2b: Tyranitar|161/177|[from] Grassy Terrain
+|-heal|p1b: Archaludon|7/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|13/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798103904
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Tyranitar|Knock Off|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Archaludon|Flash Cannon|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|89/177
+|
+|-weather|none
+|-heal|p1b: Archaludon|19/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798103912
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Charizard|Hurricane|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Archaludon|Flash Cannon|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-heal|p1b: Archaludon|25/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798103920
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Tyranitar|Rock Slide|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Archaludon|move: Protect
+|
+|-heal|p1b: Archaludon|31/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798103927
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Tyranitar|Knock Off|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|-enditem|p1b: Archaludon|Leftovers|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1b: Archaludon
+|
+|upkeep
+|turn|10
+|
+|t:|1798103932
+|move|p1a: Charizard|Protect||[still]
+|-fail|p1a: Charizard
+|move|p2b: Tyranitar|Knock Off|p1a: Charizard
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|StockvishSalamence
