@@ -37,7 +37,7 @@ Nothing failed in setup, the test or the match so far.
 
 ## Open issues
 
-- `versus/live.sh` builds the page's live data URL from `hanktwichell/stockvish`, while this checkout's remote is `hanktwichell/vgc-engine`. This session could not confirm they are the same repository. It was flagged to the managing session and left unchanged.
+None. `versus/live.sh` uses `hanktwichell/stockvish` in the page's live data URL while this checkout's remote says `hanktwichell/vgc-engine`. Pushing this note returned "This repository moved" with `hanktwichell/stockvish` as the new location, so the URL is right. The earlier question sent to the managing session needs no action.
 
 ## Next steps
 
