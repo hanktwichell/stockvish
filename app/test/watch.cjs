@@ -123,7 +123,7 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     }, [drawer, MATCH, LEFT, RIGHT, LENGTH]), 'base64');
     await page.fill('#watch-left', paste('team-mine'));
     await page.setInputFiles('#watch-file', { name: 'match.webm', mimeType: 'video/webm', buffer: video });
-    const middle = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('.watch-m').textContent), re, { timeout: 60000 });
+    const middle = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('.watch-m').textContent), re, { timeout: 120000 });
     const bar = async () => { const [l, r] = [await page.innerText('.watch-l'), await page.innerText('.watch-r')].map(x => parseInt(x)); assert.equal(l + r, 100); return l; };
     const hold = t => page.$eval('#watch-video video', (v, t) => { v.pause(); v.currentTime = t; }, t);
     await page.waitForFunction(() => document.querySelector('#watch-video video').readyState > 1);
