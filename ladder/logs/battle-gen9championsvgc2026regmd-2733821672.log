@@ -1,0 +1,163 @@
+|t:|1798121729
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1839
+|player|p2|Opponent|169|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798121738
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798121740
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Ninetales|Blizzard|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|64/100
+|-damage|p2b: Indeedee|62/100
+|move|p2a: Gardevoir|Expanding Force|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Milotic|31/200
+|faint|p1a: Ninetales
+|move|p1b: Milotic|Hypnosis|p2b: Indeedee
+|-status|p2b: Indeedee|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|43/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798121743
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798121745
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|cant|p2b: Indeedee|slp
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2a: Gardevoir
+|-status|p2a: Gardevoir|slp|[from] move: Hypnosis
+|cant|p2a: Gardevoir|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|55/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798121747
+|move|p1a: Staraptor|Close Combat|p2b: Indeedee
+|-damage|p2b: Indeedee|14/100 slp
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-damage|p1a: Staraptor|158/189|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1b: Milotic|Muddy Water|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|40/100 slp
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|cant|p2a: Gardevoir|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|67/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798121748
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798121750
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1a: Staraptor|139/189|[from] Recoil
+|move|p2b: Sneasler|Acrobatics|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|37/189
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|79/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798121750
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798121753
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Hypnosis|p2a: Regidrago
+|-status|p2a: Regidrago|slp|[from] move: Hypnosis
+|cant|p2a: Regidrago|slp
+|
+|-weather|none
+|-heal|p1b: Milotic|91/200|[from] item: Leftovers
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798121753
+|switch|p1a: Kingambit|Kingambit, L50, M|203/203
+|turn|6
+|
+|t:|1798121755
+|cant|p2a: Regidrago|slp
+|move|p1b: Milotic|Muddy Water|p2a: Regidrago|[miss]
+|-miss|p1b: Milotic|p2a: Regidrago
+|move|p1a: Kingambit|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|50/100g slp
+|
+|-heal|p1b: Milotic|103/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798121757
+|-curestatus|p2a: Regidrago|slp|[msg]
+|move|p2a: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|91/203
+|move|p1b: Milotic|Muddy Water|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|32/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|StockvishTyranitar

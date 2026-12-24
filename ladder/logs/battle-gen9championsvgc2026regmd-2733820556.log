@@ -1,0 +1,289 @@
+|t:|1798121531
+|gametype|doubles
+|player|p1|Opponent|2|1540
+|player|p2|StockvishSalamence|1|1505
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798121539
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798121548
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798121558
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Whimsicott|Encore|p2b: Tyranitar
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Tyranitar
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|1/100|[from] Sandstorm
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798121567
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|160/207
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|1/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|148/207|[from] Sandstorm
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|160/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798121579
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|42/177
+|-damage|p1b: Garchomp|86/100|[from] item: Life Orb
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Garchomp
+|-crit|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|135/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2a: Rillaboom|83/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|71/207|[from] Sandstorm
+|-heal|p2b: Tyranitar|53/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|83/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798121580
+|switch|p1b: Whimsicott|Whimsicott, L50, M|6/100
+|turn|5
+|
+|t:|1798121590
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|38/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|1/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|71/207|[from] Sandstorm
+|-heal|p1b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|64/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|45/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|83/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798121600
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|move|p1b: Whimsicott|Moonblast|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|146/187
+|move|p1a: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|upkeep
+|
+|t:|1798121600
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|64/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|7
+|
+|t:|1798121610
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|70/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|1/100|[from] Sandstorm
+|-damage|p2a: Sneasler|59/187|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798121619
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Tyranitar|Tyranitar-Mega, L50, F|64/177
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Charizard|94/100|[from] Sandstorm
+|-damage|p2a: Sneasler|48/187|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798121628
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798121638
+|switch|p2a: Excadrill|Excadrill, L50, F|146/187
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798121638
+|switch|p2b: Sneasler|Sneasler, L50, M|48/187
+|turn|11
+|
+|t:|1798121646
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Excadrill|Rock Slide|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|35/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798121654
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Excadrill|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Kingambit|26/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798121655
+|switch|p1b: Whimsicott|Whimsicott, L50, M|1/100
+|turn|13
+|
+|t:|1798121659
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|34/187
+|move|p1b: Whimsicott|Moonblast|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|none
+|upkeep
+|turn|14
+|
+|t:|1798121663
+|move|p1b: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Excadrill|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|StockvishSalamence
