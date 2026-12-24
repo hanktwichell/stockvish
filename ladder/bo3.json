@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T08:26:22.948Z",
+ "updated": "2026-12-24T08:26:53.029Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733729276",
@@ -75,9 +75,9 @@
    "arm": "bo3-1",
    "bot": "StockvishTyranitar",
    "team": "Team S (ladder Snow); Tyranitar spreads",
-   "rating": 1615,
-   "ratingAfter": null,
-   "oppRating": 1607,
+   "rating": 1628,
+   "ratingAfter": 1607,
+   "oppRating": 1605,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -107,6 +107,23 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733729219"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Charizard",
+      "Venusaur",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733729414"
     }
    ]
   },
