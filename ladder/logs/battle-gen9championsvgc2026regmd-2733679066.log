@@ -1,0 +1,144 @@
+|t:|1798088784
+|gametype|doubles
+|player|p1|Opponent|1|1682
+|player|p2|Stockvishy|266|1598
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798088793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gengar|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798088795
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Gengar|Shadow Ball|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Indeedee
+|-damage|p2a: Indeedee|60/154
+|-damage|p1a: Staraptor|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1a: Staraptor|67/100|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1798088797
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Indeedee|Helping Hand|p2b: Gengar
+|-singleturn|p2b: Gengar|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Gengar|Shadow Ball|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|64/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798088800
+|move|p2a: Indeedee|Helping Hand|p2b: Gengar
+|-singleturn|p2b: Gengar|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Gengar|Sludge Bomb|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|upkeep
+|
+|t:|1798088802
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798088804
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|48/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798088805
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1798088807
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Regidrago|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-miss|p1a: Gholdengo|p2b: Regidrago
+|move|p2b: Regidrago|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|3/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798088809
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|100/275
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Sneasler
+|faint|p2b: Regidrago
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|win|Opponent

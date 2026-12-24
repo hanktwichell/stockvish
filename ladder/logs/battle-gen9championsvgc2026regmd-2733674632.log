@@ -1,0 +1,143 @@
+|t:|1798087848
+|gametype|doubles
+|player|p1|Stockvishy|266|1529
+|player|p2|Opponent|102|1506
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798087856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798087858
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Rock Slide|p1a: Milotic|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-crit|p1b: Dragonite
+|-damage|p1a: Milotic|166/202
+|-damage|p1b: Dragonite|116/168
+|move|p2a: Salamence|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Dragonite
+|move|p1a: Milotic|Ice Beam|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798087861
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798087864
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|28/210
+|move|p2b: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Milotic|126/202
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|cant|p1a: Milotic|flinch
+|
+|-heal|p1a: Milotic|138/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087865
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|turn|3
+|
+|t:|1798087867
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|86/100
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|13/207
+|-status|p1b: Rillaboom|par
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|14/100
+|
+|-heal|p2b: Sneasler|20/100r|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|150/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/207 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798087869
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Rillaboom|67/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|37/207 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087870
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798087873
+|move|p2a: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|3/207 par
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p2a: Rillaboom|79/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|15/207 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798087875
+|move|p2a: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

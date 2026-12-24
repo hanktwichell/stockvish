@@ -15,6 +15,7 @@
 //   crash    exit without answering        hang     never answer
 //   illegal  answer an illegal choice      garbage  answer something that is not a choice
 //   slow     answer after STUB_SLOW_MS (default 3000)
+// STUB_STATES=FILE: every state it is sent is added to FILE, a line each.
 const readline = require('readline');
 
 let seed = +(process.env.STUB_SEED || Date.now()) >>> 0;
@@ -124,6 +125,7 @@ function setState(json) {
     out(`info error bad json: ${e.message}`);
     return;
   }
+  if (process.env.STUB_STATES) require('fs').appendFileSync(process.env.STUB_STATES, json + '\n');
   const errs = schemaErrors(state);
   if (errs.length) out(`info error schema: ${errs.slice(0, 5).join('; ')}`);
 }
