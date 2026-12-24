@@ -117,6 +117,8 @@ It also fixes a fallback v1.3 could have: when the team file names an item or ab
 
 v1.5 went through them too: 3,227 decisions, no illegal move and no fallback; slowest move 2.03 s, slowest preview 7.7 s, largest process 95 MB.
 
+v1.6 with the tuned teams: 3,387 decisions, no illegal move and no fallback; slowest move 2.03 s, slowest preview 7.7 s, largest process 116 MB.
+
 For v1.2: at 2 s the slowest move took 2.05 s. Previews at `pv=8000` took up to 8.3 s, so use `pv=7500` where 8 s is the limit. The largest process
 was 56 MB. After a restart it forgets what kind of player it is facing and starts again from `TYR_TRUST`. The transformed Ditto is played as the referee's simulator sees it; Tyranitar's own simulator doesn't
 foresee a transformation.
@@ -247,6 +249,24 @@ even with v1.4**; the two rows of v1.5 differ by 10.0 ± 8.8, and v1.5 was picke
 
 At the end of a turn's time, playing the few best actions further against likely replies (`Limits::race`) gave 0.0 ± 0.4 points a turn over 2,433 turns.
 It is off.
+
+## v1.6: past turn 40, and what didn't help
+
+From turn 40 on, versions up to v1.5 played their first legal choice, because the search counted that turn as the end of the game. v1.6 keeps searching. No ladder game
+of 11,032 had got there. Otherwise it plays v1.5's games move for move (320 games with a fixed number of positions). What is new on the ladder with it is the teams' tuned spreads, see
+[RESULTS.md](RESULTS.md).
+
+**Better judgement didn't win more.** `ladder/`'s `judged` scores value networks on who won 1,006 later ladder games and 1,105 of people's. The large network of `src/value.rs`, trained
+on 18,000 real games after self-play, has a log loss of 0.402 and 0.467 there, the one in use 0.418 and 0.496; the small network taught by it gets 0.409 and 0.476 at no cost in speed. In play:
+
+| | large, slower | small, taught by it |
+|---|---|---|
+| Dragonite v1.7, 200 games on v1.5's pairings | -5.5 points ± 8.9 | |
+| 2,433 ladder turns played on to the end, a turn | +0.1 ± 0.4 | +0.1 ± 0.3 |
+| 977 turns against Dragonite v1.7, a turn | -0.1 ± 0.6 | -0.2 ± 0.5 |
+| self-play at 0.1 s, 1,200 games | | 48.9% ± 2.6 |
+
+`TYR_JUDGE=FILE` plays with such a network; none is included.
 
 ## Predicting people
 
