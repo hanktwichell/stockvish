@@ -2,7 +2,8 @@
  * "Watch": a match on video with an eval bar. The video plays here (a YouTube player, a file, or another tab or
  * window that is shared); a few times a second the page looks at its picture, and when the battle screen holds still
  * its names, HP and conditions are read (battle-image.js), followed turn by turn (/api/watch) and judged by the
- * engine from both sides. Everything happens on this device.
+ * engine from both sides. In between, the lines the game writes are read as they come and sent with the next screen.
+ * Everything happens on this device.
  */
 const Watch = (() => {
   /** Milliseconds between looks; how long between two readings that have to agree; how long the engine gets. */
@@ -20,6 +21,8 @@ const Watch = (() => {
   let pending = null, misses = 0, still = 0, lastSeen = null, lastRead = 0, reads = 0, busy = false;
   let box = null, lastFind = 0, lastSheet = null, sheetAt = 0, sheetDone = '', triedScripts = -1e9;
   let lastT = null, lastAt = 0, judging = 0;
+  /** What the game has written since `state` was taken, and what is written now, by place. */
+  let said = [], writing = {};
   /** Which team boxes were filled from the video's own sheets, and so may be replaced by it. */
   const auto = [null, null];
 
@@ -56,7 +59,7 @@ const Watch = (() => {
     run++;
     clearInterval(timer); timer = null;
     src?.close?.();
-    src = null; box = null; lastSeen = null; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
+    src = null; box = null; lastSeen = null; writing = {}; lastSheet = null; sheetDone = ''; triedScripts = -1e9; busy = false; judging++;
     $('#watch-video').replaceChildren();
     $('#watch-ask').classList.add('hidden');
     if (auto[0] || auto[1]) for (const side of [0, 1]) if (auto[side] && at(side).value === auto[side]) fill(side, '', '');
@@ -64,9 +67,9 @@ const Watch = (() => {
   }
   /** Forget the match, not the video. */
   function startOver() {
-    state = null; met = [[], []]; teams = null; named = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; judging++;
+    state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; judging++;
     $('#watch-who').classList.add('hidden');
-    note('');
+    note(''); heard('');
     draw();
   }
 
@@ -242,8 +245,9 @@ const Watch = (() => {
     const c = grab(), mine = run;
     busy = true;
     try {
-      const seen = search(c);
-      if (!seen) { still = 0; lastSeen = null; pending = null; await sheet(c); return; }
+      const seen = search(c), wrote = await listen(c);
+      if (mine !== run) return;
+      if (!seen) { still = 0; lastSeen = null; pending = null; if (!wrote) await sheet(c); return; }
       still = alike(seen, lastSeen) ? still + 1 : 0;
       if (!still) { reads = 0; pending = null; }
       lastSeen = seen;
@@ -262,7 +266,24 @@ const Watch = (() => {
       if (mine === run) busy = false;
     }
   }
-  const ask = (reading, as = script) => api('/api/watch', { format: S.format, script: as, teams: texts(), met, state, named, ...(teams ? { was: teams } : {}), ...(reading ? { reading } : {}) });
+  /** Read what the game has written, if that's new. Returns whether anything is written. */
+  async function listen(c) {
+    const at = box || src.crop?.() || wholeOf(c), found = BattleImage.written(c, at), mine = run, now = {};
+    const fresh = found.filter(f => { now[f.at] = f.mark; return !BattleImage.sameLines(f.mark, writing[f.at]); }), before = writing;
+    writing = now;
+    if (!fresh.length) return found.length > 0;
+    const lines = await BattleImage.words(c, at, fresh, script);
+    if (mine !== run) return true;
+    for (const w of lines) {
+      if (!before[w.at || '']) w.gap = true;
+      said.push(w);
+      if (said.length > 120) said.shift();
+    }
+    if (current && lines.length) heard(lines.map(w => w.text).join(' · '));
+    return true;
+  }
+  const heard = text => { $('#watch-heard').textContent = text ? `The game says: ${text}` : ''; };
+  const ask = (reading, as = script) => api('/api/watch', { format: S.format, script: as, teams: texts(), met, state, named, ...(teams ? { was: teams } : {}), ...(reading ? { reading, said } : {}) });
 
   // ---- what a reading changes ----
 
@@ -277,7 +298,7 @@ const Watch = (() => {
     const key = keyOf(a.state);
     if (a.change === 'same' || (a.change === 'conditions' && current)) {
       pending = null;
-      state = a.state; met = a.met; teams = a.teams;
+      state = a.state; met = a.met; teams = a.teams; said = [];
       if (!current) { commit(a, key, t); return; }
       if (a.change === 'conditions') { Object.assign(current, pick(a), { key, score: null, depth: 0 }); judge(current); }
       return;
@@ -285,19 +306,24 @@ const Watch = (() => {
     // Anything bigger has to be seen twice, a moment apart, so a screen caught mid-change doesn't count.
     if (pending?.key !== key || pending.change !== a.change) { pending = { key, change: a.change }; return; }
     pending = null;
-    state = a.state; met = a.met; teams = a.teams;
+    state = a.state; met = a.met; teams = a.teams; said = [];
     if (a.change === 'replacing') { status('Sending in a replacement'); return; }
     if (a.change === 'game' && !entries.some(e => e.key === key && Math.abs(e.t - t) < 30)) game = Math.max(0, ...entries.map(e => e.game)) + 1;
     commit(a, key, t);
   }
-  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed });
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, heard: a.heard });
 
   function commit(a, key, t) {
     const turn = a.state.turn;
     // Seen before (the video was wound back): that turn again, with what was worked out for it.
-    let e = entries.find(x => x.key === key && (x.game === game || Math.abs(x.t - t) < 30));
-    if (e) game = e.game;
-    else {
+    // A turn that changed nothing on the screen looks like the one before, but moves were read.
+    let e = entries.find(x => x.key === key && (x.game === game || Math.abs(x.t - t) < 30) && (x.turn === turn || !a.heard || a.change === 'game'));
+    if (e) {
+      game = e.game;
+      // Whichever time more of the battle's text was read is the better one.
+      if (a.heard > e.heard && e.turn === turn) Object.assign(e, pick(a), { score: null, plays: null, depth: 0 });
+      else state = structuredClone(e.state);
+    } else {
       entries = entries.filter(x => x.game !== game || x.turn !== turn);
       e = { game, turn, t, key, ...pick(a), score: null, plays: null, depth: 0 };
       entries.push(e);
@@ -313,7 +339,7 @@ const Watch = (() => {
 
   /** The video was moved: back to what was known at that point. */
   function jumped(t) {
-    pending = null; reads = 0; still = 0; lastSeen = null; misses = 0; lastSheet = null;
+    pending = null; reads = 0; still = 0; lastSeen = null; misses = 0; lastSheet = null; said = []; writing = {};
     const e = entries.filter(x => x.t <= t + 1).sort((x, y) => y.t - x.t)[0];
     if (e) { state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; if (e !== current) show(e); }
     else { state = null; current = null; game = 0; judging++; draw(); }
@@ -333,7 +359,7 @@ const Watch = (() => {
         const r = await BattleImage.read(c, seen, s), b = mine === run && await ask(r, s);
         if (mine !== run) return;
         if (r.slots.filter(Boolean).length - b.unknown.filter(u => !u.species).length < 2) continue;
-        script = s; misses = 0;
+        script = s; misses = 0; said = [];
         localStorage.setItem('vgc.watchScript', s);
         await take(b, r, t, c, seen);
         return;
@@ -407,7 +433,7 @@ const Watch = (() => {
     changed();
   }
   const names = paste => paste.split(/\n\s*\n/).map(p => p.trim().split('\n')[0].replace(/\s*@.*/, '')).sort().join();
-  function nextMatch() { state = null; met = [[], []]; teams = null; named = []; pending = null; }
+  function nextMatch() { state = null; met = [[], []]; teams = null; named = []; said = []; pending = null; }
 
   /** A team box was changed: the position stays, judged with the new sets. */
   async function changed() {
@@ -483,7 +509,7 @@ const Watch = (() => {
     status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has ? turn : `${turn}, thinking`);
     $('#watch-board').disabled = !e?.boards;
     sides(e); graph();
-    if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. It can’t see most stat changes or used-up items.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
+    if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. Stat changes, used-up items and the like come from what the game writes, so what the video doesn’t show is missing.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
   }
 
   function sides(e) {
@@ -494,8 +520,10 @@ const Watch = (() => {
         const what = m.fainted ? 'fainted' : `${m.hp}%${m.status ? ` ${m.status}` : ''}`;
         return `<span class="watch-mon${m.slot !== null ? ' out' : ''}${m.fainted ? ' down' : ''}${m.seen ? '' : ' unseen'}" title="${esc(`${m.species}: ${m.seen ? what : 'not seen yet'}`)}">${showdownSprite(m.species)}<i><i style="width:${m.fainted ? 0 : m.hp}%"></i></i></span>`;
       }).join('');
+      const notes = team.map(m => [m.species, [...Object.entries(m.boosts).map(([s, n]) => `${n > 0 ? '+' : '−'}${Math.abs(n)} ${BOOST_LABEL[s] || (s === 'accuracy' ? 'accuracy' : 'evasion')}`), ...m.notes]]).filter(([, n]) => n.length);
       const play = e.plays?.[side];
       return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>
+        ${notes.length ? `<ul class="watch-notes small">${notes.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x.join(', '))}</li>`).join('')}</ul>` : ''}
         <p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">${e.boards ? 'Thinking…' : 'None'}</span>`}</p></div>`;
     }).join('');
   }
@@ -509,7 +537,7 @@ const Watch = (() => {
     const box = $('#watch-graph');
     const r = { player: 'the left side', label: 'Win chance of the left side by turn', won: null, turns: list.map((e, i) => ({ turn: i + 1, engineScore: e.score })), tip: t => `left side${src?.seek ? `, at ${clock(list[t.turn - 1].t)}` : ''}` };
     box.innerHTML = (games.length > 1 ? `<div class="row small watch-games">${games.map((g, i) => `<button type="button" class="small${g === (current?.game ?? game) ? ' on' : ''}" data-game="${g}">Game ${i + 1}</button>`).join('')}</div>` : '') + evalGraph(r);
-    const go = e => { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; };
+    const go = e => { if (src?.seek) src.seek(Math.max(0, e.t - 1)); show(e); state = structuredClone(e.state); met = structuredClone(e.met); teams = e.teams; game = e.game; pending = null; said = []; writing = {}; };
     if (src?.seek || src?.kind === 'share') wireEvalGraph(box, r, k => go(list[k - 1]));
     for (const b of $$('[data-game]', box)) b.onclick = () => go(entries.find(e => e.game === Number(b.dataset.game)));
   }

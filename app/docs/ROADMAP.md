@@ -53,13 +53,12 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Bars in the options tables**, for mixes, likelihoods and win chance given up.
 - **Tournament teams** in the Team Finder: the team builder's tested teams and recent event top cuts, each one click from the Battle Assistant. The finder also tests its teams against those top cuts: up to half its metagame is real tournament teams.
 - **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
-- **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
+- **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 
 ## Next up
 
 0. **Watching a match, next steps.**
-   - **Read the battle text** ("Sneasler's Attack rose!"). It gives what the screen doesn't keep: stat changes, items used, moves and abilities seen, which matters most on closed sheets.
-   - Check it on more real streams: other overlays, cameras over the game, phone recordings.
+   - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Correct a misread turn in place, without going to the board.
    - Name the turning points of a finished game, as the game review does.
