@@ -55,7 +55,10 @@ class FakeServer {
     } else if (body.startsWith('/utm ')) {
       c.team = body.slice(5);
     } else if (body.startsWith('/search ')) {
-      this.startBattle(c);
+      this.format = body.slice(8);
+      if (/bo3$/.test(this.format)) this.startMatch(c); else this.startBattle(c);
+    } else if (this.match && room === this.match.id && body === '/confirmready') {
+      this.nextGame(this.match);
     } else if (room && this.rooms.has(room)) {
       const r = this.rooms.get(room);
       if ((m = /^\/choose (.*)\|(\d+)$/.exec(body))) r.ps[r.clientSide].write(m[1]);
@@ -75,16 +78,32 @@ class FakeServer {
       r.ps.omniscient.write('>show-openteamsheets');
     }
   }
-  startBattle(c) {
-    const id = `battle-${FORMAT}-${++this.n}`;
-    const clientSide = this.n % 2 ? 'p1' : 'p2';
+  /** A best of three as server/room-battle-bestof.ts runs it: a room for the match, a battle room a game. */
+  startMatch(c) {
+    const m = this.match = {id: `game-bestof3-${this.format}-${++this.n}`, c, side: this.n % 2 ? 'p1' : 'p2', games: 0, wins: {}};
+    m.send = lines => { if (c.ws.readyState === 1) c.ws.send(`>${m.id}\n${lines.join('\n')}`); };
+    m.over = name => {
+      m.wins[name] = (m.wins[name] || 0) + 1;
+      m.send([`|html|${name} won game ${m.games}!`]);
+      if (m.wins[name] === 2) m.send([`|win|${name}`]);
+      else m.send([`|c|~|/uhtml controls,<button class="button notifying" name="send" value="/msgroom ${m.id},/confirmready">I'm ready!</button>`]);
+    };
+    if (!this.opts.battleFirst) m.send(['|init|game', '|title|a match']);
+    this.nextGame(m);
+    if (this.opts.battleFirst) setTimeout(() => m.send(['|init|game', '|title|a match']), 60);
+  }
+  nextGame(m) { m.games++; this.startBattle(m.c, m); }
+  startBattle(c, match = null) {
+    const id = `battle-${match ? this.format : FORMAT}-${++this.n}`;
+    const clientSide = match ? match.side : this.n % 2 ? 'p1' : 'p2';
     const botSide = clientSide === 'p1' ? 'p2' : 'p1';
     const stream = new BattleStream();
     const ps = getPlayerStreams(stream);
     const r = {id, stream, ps, clientSide, clientName: c.name, botOts: this.opts.botOts, first: true, held: [],
       timer: null, rqid: 0};
     r.send = lines => {
-      const head = r.first ? ['|init|battle', `|title|${c.name} vs. Bot`, '|j|☆' + c.name] : [];
+      const head = r.first ? ['|init|battle', `|title|${c.name} vs. Bot`, '|j|☆' + c.name,
+        ...(match ? [`|uhtml|bestof|<h2><strong>Game ${match.games}</strong> of <a href="/${match.id}">a best-of-3</a></h2>`] : [])] : [];
       r.first = false;
       if (c.ws.readyState === 1) c.ws.send(`>${id}\n` + [...head, ...lines].join('\n'));
     };
@@ -92,7 +111,7 @@ class FakeServer {
     const botTeam = Teams.pack(this.opts.botTeam || teams[5].sets);
     const names = {[clientSide]: c.name, [botSide]: 'Bot'};
     const seed = [this.n, 2, 3, 4];
-    ps.omniscient.write(`>start ${JSON.stringify({formatid: FORMAT, seed})}\n` +
+    ps.omniscient.write(`>start ${JSON.stringify({formatid: match ? this.format : FORMAT, seed})}\n` +
       `>player p1 ${JSON.stringify({name: names.p1, team: clientSide === 'p1' ? c.team : botTeam})}\n` +
       `>player p2 ${JSON.stringify({name: names.p2, team: clientSide === 'p2' ? c.team : botTeam})}`);
     (async () => {
@@ -104,6 +123,8 @@ class FakeServer {
           req.rqid = ++r.rqid;
           return '|request|' + JSON.stringify(req);
         });
+        const won = match && lines.map(l => /^\|win\|(.*)/.exec(l)).find(Boolean);
+        if (won) setTimeout(() => match.over(won[1]), 30);
         const isRequest = lines[0].startsWith('|request|') || lines[0].startsWith('|error|');
         if (!this.opts.requestFirst) { r.send(lines); continue; }
         // hold the log until the request that follows it has gone out
@@ -282,7 +303,45 @@ test('a rejoined game keeps the team, arm and spec it was dealt, and leaves the 
   const n = b.game('battle-2');
   assert.deepStrictEqual([n.team.name, n.arm, n.rejoined, b.searching], ['Sun', 'minimax', false, false]);
   // a room nothing is known about, with no search open: no labels rather than wrong ones
+  b.searchEnd -= 20000;
   const u = b.game('battle-3');
   assert.deepStrictEqual([u.team, u.arm, u.rejoined], [null, null, true]);
   fs.rmSync(dir, {recursive: true});
+});
+
+test('best of three: whole matches, sheets always open, one deal a match, other formats left alone', async () => {
+  const fs = require('fs');
+  const format = FORMAT + 'bo3';
+  for (const battleFirst of [false, true]) {   // the match's room may open after its first battle's
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'bo3-'));
+    const srv = new FakeServer({battleFirst, requestFirst: battleFirst});
+    const url = await srv.start();
+    try {
+      const sheets = [];
+      const heur = P.makePlayer('heuristic');
+      const player = {name: 'spy', choose(req, ctx) {
+        if (req.teamPreview) sheets.push(ctx.oppSheet.filter(s => s.nature).length);
+        return heur.choose(req, ctx);
+      }};
+      const c = client(url, {player, format, games: 2, logDir: path.join(dir, 'logs'), settle: 5000});
+      c.onFrame && c.onFrame(`>battle-${FORMAT}-999\n|init|battle`);
+      assert.ok(!c.games.size && c.ours(`battle-${format}-1`) && c.ours(`game-bestof3-${format}-1`) && !c.ours(`battle-${FORMAT}-1`));
+      const games = await c.run();
+      assert.strictEqual(c.setResults.length, 2);
+      assert.strictEqual(srv.received.filter(m => m.includes('|/search ')).length, 2);
+      assert.strictEqual(srv.received.filter(m => m.endsWith('|/confirmready')).length, games.length - 2);
+      assert.ok(games.length >= 4 && games.length <= 6 && games.every(g => g.ots && !g.errors.length), JSON.stringify(games));
+      assert.deepStrictEqual(sheets, games.map(() => 6));
+      for (const m of c.setResults) {
+        const mine = games.filter(g => g.match === m.room), wins = mine.filter(g => g.result === 'win').length;
+        assert.deepStrictEqual(mine.map(g => g.game), mine.map((_, i) => i + 1));
+        assert.strictEqual(m.result, wins === 2 ? 'win' : 'loss');
+        const saved = JSON.parse(fs.readFileSync(path.join(dir, 'logs', m.room + '.json'), 'utf8'));
+        assert.deepStrictEqual([saved.wins, saved.losses, saved.games.length], [wins, mine.length - wins, mine.length]);
+      }
+    } finally {
+      await srv.stop();
+      fs.rmSync(dir, {recursive: true, force: true});
+    }
+  }
 });
