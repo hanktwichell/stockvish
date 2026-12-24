@@ -21,7 +21,7 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 
 1. **Turning points of a watched match** (live). Up to three turns that moved the bar by 12 points or more, with what happened and how both plays were marked, and a table of every play. `src/engine/watch-story.ts`, `web/watch.js`.
 2. **chess.com's marks** (live): Brilliant, Great, Best, Good, Book, Miss, Mistake, Blunder, in the Watch tab, both reviews and the coach. All rules are in `src/engine/grades.ts`.
-3. **Marking plays the engine didn't look at** (handed over, not live yet):
+3. **Marking plays the engine didn't look at** (live):
    - Dragonite's `best` now takes `plays`, choices to value even if its search would leave them out. The Engine session added it (commit `2a1a788cd`, on main).
    - The review, coach, puzzles, best move on an imported replay, and the Watch tab ask about the play that was made. The Watch tab does so when it has time, and shows "Thinking…" until then.
    - With one Pokémon left, Dragonite's choices had no names ("move 4"). Fixed in `position-log.ts`.
@@ -32,7 +32,8 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 ## Where things stand
 
 - **Live:** `main` has the app up to `b0f064e94` (items 1 and 2). The Watch test passed on the live site.
-- **Handed to the integrator, not merged when this was written:** `claude/nice-fermi-jbh448` at `f2e4c686a`, item 3 with the site rebuilt on the new engine.
+- **Item 3 is live too:** `f2e4c686a`, merged to `main` as `ebdcf6db`. The Watch test passed against the live site.
+- **Not merged yet:** one later commit on `claude/nice-fermi-jbh448` that only gives a step of the Watch test more time on a busy machine.
 - **Tests on it:** typecheck and all 13 suites pass. So do the UI, picture and Watch tests on the local app and the web build, the finder test on the web build, and the Watch test without an engine build. After the last fix, in `web/watch.js`, the typecheck and the UI, Watch and finder tests were run again; the suites and picture tests weren't.
 
 ## Key decisions, and why
@@ -64,9 +65,8 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 
 ## Next steps
 
-1. Once the integrator has merged it, run the Watch test against the live site.
-2. Try the Watch tab on real streams.
-3. From the roadmap: read other broadcasts' team sheets, correct a misread turn in place, and say how a watched game ended.
+1. Try the Watch tab on real streams.
+2. From the roadmap: read other broadcasts' team sheets, correct a misread turn in place, and say how a watched game ended.
 
 ## Practical notes
 
