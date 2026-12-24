@@ -13,4 +13,7 @@ Copies of the scripts that run on the ladder machine, so that they outlive it. T
 | `combo-count.js` | Games and losses for each version, team and style. |
 | `publish-now.sh` | Records the finished games and publishes the page. |
 
-An account can play both ladders at once, one process each. A process only touches the games of its own format, and the two take turns setting the account's team (`--utm-lock`). Showdown stops all of an account's searches whenever one of its games starts, so the client searches again after each start.
+An account can play both ladders at once, one process each. A process only touches the games of its own format, and the two take turns setting the account's team (`--utm-lock`). Showdown stops all of an account's searches whenever one of its games starts, so the client searches again after each start. Two more things follow from it:
+
+- When one process loses its connection, the other keeps the account online, and with it the lost process's search. The account keeps its turn until that process is back and has cancelled the search; otherwise another of our accounts could be paired with it, which happened once on Dec 24, 2026.
+- Showdown refuses new games to a player already in more than five. A best-of-three match counts as two, its own room and the game's.

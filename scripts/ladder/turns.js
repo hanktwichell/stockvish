@@ -45,6 +45,8 @@ class Turns {
     const t = new Date(); try { fs.utimesSync(this.on, t, t); } catch { try { fs.writeFileSync(this.on, JSON.stringify(this.mine)); } catch {} }
     return !this.others().some(x => x.since <= this.mine.since && !this.apart(x, this.mine, 5000));
   }
+  /** Our search may still be open on the server while we are away (the account is online from another process): the others keep off for `ms` more. */
+  hold(ms) { const t = new Date(Date.now() + Math.max(0, ms - this.stale)); if (this.mine) try { fs.utimesSync(this.on, t, t); } catch {} }
   drop() { if (this.mine) { this.last = Date.now(); this.mine = null; } for (const f of [this.on, this.want]) try { fs.unlinkSync(f); } catch {} }
 }
 module.exports = {Turns, range};

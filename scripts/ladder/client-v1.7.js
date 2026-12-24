@@ -131,7 +131,8 @@ class LadderClient {
   fail(e) {
     if (this.closed) return;
     this.closed = true;
-    this.endTurn();
+    // the account's other process keeps it online, and its search open: hold our turn until we are back and have cancelled it
+    if (this.turns && this.opts.utmLock && (this.searching || this.open)) { clearInterval(this.turnWatch); this.turns.hold(120000); } else this.endTurn();
     for (const g of this.games.values()) this.clearTimers(g);
     clearTimeout(this.challengeTimer);
     try { this.ws.close(); } catch {}
@@ -183,7 +184,11 @@ class LadderClient {
         this.loggedIn = true;
         this.userName = parts[2].trim();
         this.log(`logged in as ${this.userName} on ${this.opts.server}`);
-        this.next();
+        if (this.opts.mode === 'search' && this.opts.utmLock) {   // a search our last connection left open
+          this.send(`|/cancelsearch ${this.opts.format}`);
+          this.holding = true; clearTimeout(this.holdTimer);
+          this.holdTimer = setTimeout(() => { this.holding = false; if (!this.closed) { this.endTurn(); this.next(); } }, 1500);
+        } else this.next();
       }
       break;
     }
@@ -202,6 +207,9 @@ class LadderClient {
       }
       if (/already searching/i.test(msg)) break;   // the watchdog's repeat search
       this.log(`popup: ${msg.slice(0, 160)}`);
+      // the search was refused: give the turn back and wait a little
+      const limit = /limited to \d+ (games|battles)/.exec(msg);
+      if (limit && this.searching && !this.open) { this.notBefore = Date.now() + (limit[1] === 'games' ? 10000 : 30000); this.redeal(); this.release(); }
       if (/team was rejected|could not be validated|isn't a valid format|format .* not found/i.test(msg)) {
         this.fail(new Error(msg));
       } else if (/challenged less than \d+ seconds after/i.test(msg) && this.opts.mode === 'challenge') {
@@ -215,11 +223,12 @@ class LadderClient {
       let j = null;
       try { j = JSON.parse(parts.slice(2).join('|')); } catch {}
       if (j) this.open = (j.searching || []).includes(this.opts.format);   // what the server says, whatever we think
+      if (j) this.rooms = Object.keys(j.games || {}).length;   // of every format; a best of three counts twice (its own room and the game's)
       if (!j || !this.searching || Date.now() - (this.searchAt || 0) < 3000) break;
       const starting = Object.keys(j.games || {}).some(r => this.ours(r) && !this.games.has(r) && !this.sets.has(r) && !this.finished.has(r));
       if (!(j.searching || []).includes(this.opts.format) && !starting) {
         this.release();
-        if (this.opts.combos && this.searchTeam) { this.searchTeam.left++; (this.deck ||= []).push(this.searchTeam); this.dropped = this.searchTeam; this.searchTeam = null; }   // not played: deal it again, unless its game is about to appear
+        this.redeal();
         this.log(this.yielding ? 'letting our other account search' : 'search dropped by the server: searching again');
         this.yielding = false;
       }
@@ -265,6 +274,9 @@ class LadderClient {
     this.send(`|/trn ${name},0,${assertion}`);
   }
 
+  /** The team we searched with wasn't played: deal it again, unless its game is about to appear. */
+  redeal() { if (this.opts.combos && this.searchTeam) { this.searchTeam.left++; (this.deck ||= []).push(this.searchTeam); this.dropped = this.searchTeam; this.searchTeam = null; } }
+
   /** The account's team is shared by its processes: hold a lock for 1.5 s around setting it and searching. */
   lockTeam() {
     const f = this.opts.utmLock;
@@ -282,6 +294,9 @@ class LadderClient {
     if (played + busy >= this.opts.games) return;
     const {mode, format} = this.opts;
     if (mode === 'search') {
+      // Showdown refuses a search from a player in more than 5 games (whatever the format)
+      const wait = Math.max((this.notBefore || 0) - Date.now(), this.turns && this.rooms > 5 ? 2000 : 0);
+      if (wait > 0) { clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.next(), wait); return; }
       // --turn-file: our accounts search at the same time only while Showdown can't pair them with each other (turns.js)
       if (this.turns && !this.turns.take()) { clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.next(), 1000); return; }
       // --utm-lock: the account's other process may be about to search too, and the team is kept per account: one of them at a time
