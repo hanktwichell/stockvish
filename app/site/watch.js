@@ -237,9 +237,14 @@ const Watch = (() => {
   async function tick() {
     if (!src?.video || busy || src.video.readyState < 2 || !src.video.videoWidth || document.hidden && src.kind !== 'share') return;
     const now = performance.now(), t = src.time(), playing = src.playing();
+    let idle = false; // paused, and all read
     if (t !== null) {
       if (lastT !== null && src.seek && Math.abs(t - lastT - (playing ? (now - lastAt) / 1000 * src.rate() : 0)) > 2.5) jumped(t);
-      else if (!playing && t === lastT && still > 3 && !pending && reads > (misses || !current ? 12 : 3)) return; // paused, and all read
+      else if (!playing && t === lastT && still > 3 && !pending && reads > (misses || !current ? 12 : 3)) {
+        // Its picture can still change: after a jump it may take a while to load.
+        if (now - lastAt < 1000) return;
+        idle = true;
+      }
       lastT = t; lastAt = now;
     }
     const c = grab(), mine = run;
@@ -252,7 +257,7 @@ const Watch = (() => {
       if (!still) { reads = 0; pending = null; }
       lastSeen = seen;
       const gap = pending || misses ? AGREE : reads < 6 ? 1500 : 5000;
-      if (still < 1 || (reads && now - lastRead < gap)) return;
+      if (still < 1 || idle || (reads && now - lastRead < gap)) return;
       lastRead = now; reads++;
       if (!current) status('Reading the battle');
       const reading = await BattleImage.read(c, seen, script);

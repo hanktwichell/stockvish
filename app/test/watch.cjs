@@ -82,9 +82,9 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     if (process.env.BUILT_IN) await page.route('**/engine/features.json', r => r.fulfill({ status: 204 }));
     await page.route('https://www.youtube.com/embed/**', r => r.fulfill({ contentType: 'text/html', body: `<body style="margin:0;background:#000"><canvas width="1280" height="720" style="display:block;width:100vw;height:100vh"></canvas><script>
       const draw = (${drawer})(${JSON.stringify(MATCH)}, ${JSON.stringify(LEFT)}, ${JSON.stringify(RIGHT)}), g = document.querySelector('canvas').getContext('2d');
-      window.at = ${TURNS[0]}; // held there; something on the screen keeps moving, as in a battle
-      setInterval(() => { draw(g, at, performance.now() / 1000); parent?.postMessage(JSON.stringify({ event: 'infoDelivery', info: { currentTime: at, playerState: 2, playbackRate: 1 } }), '*'); }, 100);
-      addEventListener('message', e => { const d = JSON.parse(e.data); if (d.func === 'seekTo') at = d.args[0]; });
+      window.at = window.picture = ${TURNS[0]}; // held there; something on the screen keeps moving, as in a battle
+      setInterval(() => { draw(g, picture, performance.now() / 1000); parent?.postMessage(JSON.stringify({ event: 'infoDelivery', info: { currentTime: at, playerState: 2, playbackRate: 1 } }), '*'); }, 100);
+      addEventListener('message', e => { const d = JSON.parse(e.data); if (d.func === 'seekTo') at = picture = d.args[0]; });
     </script>` }));
     await page.goto(base + '/');
     await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
@@ -173,10 +173,11 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     await page.click('[data-tab=watch]');
     await page.fill('#watch-link', 'https://youtu.be/abcdefghijk?t=1m'); await page.press('#watch-link', 'Enter');
     assert.match(await page.getAttribute('#watch-video iframe', 'src'), /embed\/abcdefghijk\?.*start=60/);
-    const show = async t => { for (const f of page.frames()) if (/youtube/.test(f.url())) await f.evaluate(t => { window.at = t; }, t); };
+    /** Move the player there, with its picture so many ms late, as while it loads. */
+    const show = async (t, late = 0) => { for (const f of page.frames()) if (/youtube/.test(f.url())) await f.evaluate(([t, late]) => { window.at = t; setTimeout(() => { window.picture = t; }, late); }, [t, late]); };
     await page.click('#watch-start');
     await page.waitForSelector('#watch-ask.hidden', { state: 'attached' }).catch(async e => { throw new Error(`the eval bar didn’t start: ${await page.innerText('#watch-says') || 'no message'}`, { cause: e }); });
-    for (const [i, t] of TURNS.entries()) { await show(t); await middle(`^Turn ${i + 1}$`); }
+    for (const [i, t] of TURNS.entries()) { await show(t, i === 1 ? 9000 : 0); await middle(`^Turn ${i + 1}$`); }
     assert.equal((await mons('left')).filter(x => /fainted|45% brn/.test(x)).length, 2);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP.replace('.png', '-yt.png') });
     // Back by the graph.

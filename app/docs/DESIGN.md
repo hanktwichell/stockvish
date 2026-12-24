@@ -483,6 +483,7 @@ The Watch tab puts an eval bar under a video. Four parts, each only knowing its 
 
 Choices:
 
+- **A paused picture is still looked at once a second.** After a jump the new picture can come long after the new time; stopping once all was read left the page on the old turn for good.
 - **Judge when players choose.** The screen has to hold still, and two readings a moment apart have to agree before a turn counts. Mid-turn screens are skipped.
 - **Both sides are asked.** The engine judges the position as the left player and as the right, each knowing only their own bench, and the bar is the average. It answers after 1.5 s, then looks deeper (4 s, 9 s) while the turn stands.
 - **A bar that lies flat.** The game puts one player left and one right, so left is blue and right is red, in the video, the bar and the teams under it.
