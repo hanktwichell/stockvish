@@ -635,6 +635,8 @@ class LadderClient {
       return;
     }
     if (!/^\[(Invalid|Unavailable) choice\]/.test(msg)) return;
+    // the server already has our answer to this request (sent just before the connection dropped): nothing to do until the next one
+    if (/nothing to choose|too late to make a different move/i.test(msg)) { g.errors.push(msg); clearTimeout(g.timers.retry); return; }
     g.error = msg;
     g.attempts++;
     g.errors.push(msg);
