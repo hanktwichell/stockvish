@@ -34,7 +34,7 @@ The user named it **Stockvish**. The logo is Dracovish: logo A in the website he
 - **Live:** `main` has the app up to `b0f064e94` (items 1 and 2). The Watch test passed on the live site.
 - **Item 3 is live too:** `f2e4c686a`, merged to `main` as `ebdcf6db`. The Watch test passed against the live site.
 - **Not merged yet:** one later commit on `claude/nice-fermi-jbh448` that only gives a step of the Watch test more time on a busy machine.
-- **Tests on it:** typecheck and all 13 suites pass. So do the UI, picture and Watch tests on the local app and the web build, the finder test on the web build, and the Watch test without an engine build. After the last fix, in `web/watch.js`, the typecheck and the UI, Watch and finder tests were run again; the suites and picture tests weren't.
+- **Tests on `f2e4c686a`:** the integrator reported that typecheck and all suites, the finder, UI, picture and Watch tests pass on it. The Watch test on the local app timed out 3 of 3 times while their machine was busy, as `main`'s version did too, and passed 2 of 2 once it was quiet. The later commit gives that step 120 seconds instead of 60; the Watch test passes with it here.
 
 ## Key decisions, and why
 
