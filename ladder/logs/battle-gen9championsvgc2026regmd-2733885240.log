@@ -1,0 +1,185 @@
+|t:|1798132067
+|gametype|doubles
+|player|p1|Opponent|102|1820
+|player|p2|StockvishTyranitar|170|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798132075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Staraptor
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Staraptor|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798132078
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Milotic|52/200
+|move|p2a: Milotic|Hypnosis|p1a: Gardevoir|[miss]
+|-miss|p2a: Milotic|p1a: Gardevoir
+|
+|-heal|p2a: Milotic|64/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798132081
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1a: Gardevoir|Expanding Force|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p2a: Milotic|76/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132082
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|turn|3
+|
+|t:|1798132084
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|58/203
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|25/203|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-heal|p2a: Milotic|88/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132086
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798132089
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Milotic|Hypnosis|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-heal|p2a: Milotic|100/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798132091
+|move|p2a: Milotic|Hypnosis|p1a: Gardevoir
+|-status|p1a: Gardevoir|slp|[from] move: Hypnosis
+|cant|p1a: Gardevoir|slp
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1b: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798132092
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|6
+|
+|t:|1798132094
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Gardevoir|64/100 slp
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-curestatus|p1a: Gardevoir|slp|[msg]
+|move|p1a: Gardevoir|Hyper Voice|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Ninetales|64/152
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798132095
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|7
+|
+|t:|1798132098
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Talonflame|Brave Bird|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Talonflame|94/100|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798132100
+|move|p1b: Talonflame|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Talonflame|81/100|[from] Recoil
+|
+|win|Opponent
