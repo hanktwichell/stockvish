@@ -354,8 +354,12 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 	$('try').innerHTML = L.trials.map((r, i) => `<li class="row ours">
 		<button aria-expanded="false" aria-controls="t-${i}" data-try="${i}">
 			<span class="rk"></span>
-			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.now ? `Dragonite v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
-			<span class="bars">${r.now ? line(`${r.now.w}–${r.now.l}`, r.now, true).replace('bar was', 'bar') + (r.plan ? `<small>${r.now.w + r.now.l >= r.plan ? 'Finished' : `${r.now.w + r.now.l} of ${r.plan} games`}</small>` : '') : `<small>Wins ${pct(r.sim.wr)} ± ${pct(r.sim.se)}% in the simulator against the teams we meet most (Team A: ${pct(r.sim.base)}%)</small>`}</span>
+			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.w + r.l ? `Dragonite v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
+			<span class="bars">${r.now ? line(`${r.w}–${r.l}`, r.now, true).replace('bar was', 'bar') : ''}<small>${[
+				r.now ? '' : r.w + r.l ? `${r.w}–${r.l} so far, too few games for a rating.` : '',
+				r.ended ?? (r.plan && r.w + r.l ? (r.w + r.l >= r.plan ? 'Finished' : r.now ? `${r.w + r.l} of ${r.plan} games` : '') : ''),
+				r.sim ? `Simulator: wins ${pct(r.sim.wr)} ± ${pct(r.sim.se)}% against the teams we meet most (Team A: ${pct(r.sim.base)}%)` : '',
+			].filter(Boolean).join(' ')}</small></span>
 			<span class="avg">${r.now ? `${r.now.rating}<small>± ${r.now.se}</small>` : '–'}</span>
 		</button>
 		<div class="detail" id="t-${i}" hidden>${setCards(r)}
