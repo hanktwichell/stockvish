@@ -675,8 +675,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "mixed",
       "start": "2026-12-23T23:23:02Z",
-      "end": null,
+      "end": "2026-12-24T02:03:34Z",
       "why": "the team v1.3 and v1.4 played, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T02:03:34Z",
+      "end": null,
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
      }
     ]
    }
@@ -811,6 +819,11 @@
    "date": "2026-12-23T23:23:02Z",
    "takes_effect": "now",
    "change": "Tyranitar v1.5 takes over StockvishTyranitar from v1.4, as the owner asked, and starts with the same team, for 250 games. v1.4’s round ends early."
+  },
+  {
+   "date": "2026-12-24T02:03:34Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each)."
   }
  ]
 }
