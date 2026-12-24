@@ -1,0 +1,114 @@
+|t:|1798091987
+|gametype|doubles
+|player|p1|Opponent|1|1648
+|player|p2|Stockvishy|266|1709
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798091995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798091998
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Dragapult|Draco Meteor|p2a: Dragonite|[miss]
+|-miss|p1a: Dragapult|p2a: Dragonite
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|upkeep
+|
+|t:|1798091998
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798092000
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|123/168
+|-status|p2a: Dragonite|par
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Raichu
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|41/100
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798092003
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Farigiraf|Grassy Seed
+|-boost|p1a: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798092005
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|109/207
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Rillaboom|78/207|[from] Recoil
+|move|p2a: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|90/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798092007
+|move|p2b: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|23/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Rillaboom|9/100|[from] Recoil
+|move|p2a: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy
