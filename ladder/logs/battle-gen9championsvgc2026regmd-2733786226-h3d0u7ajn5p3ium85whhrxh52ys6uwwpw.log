@@ -1,0 +1,145 @@
+|t:|1798114724
+|gametype|doubles
+|player|p1|Opponent|170|1726
+|player|p2|Stockvish Bot|266|1975
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798114748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798114753
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|91/100
+|move|p1a: Gengar|Icy Wind|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|118/168
+|-damage|p2b: Sneasler|123/155
+|-unboost|p2a: Dragonite|spe|1
+|-unboost|p2b: Sneasler|spe|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|cant|p1b: Dragonite|flinch
+|move|p2a: Dragonite|Dragon Pulse|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|19/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798114764
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragonite|Extreme Speed|p2a: Dragonite
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|40/168
+|move|p1a: Gengar|Icy Wind|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798114766
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798114776
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Dragonite|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|41/155
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|
+|t:|1798114785
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798114797
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|36/100
+|move|p1b: Rillaboom|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|51/207
+|-damage|p1b: Rillaboom|27/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Sneasler|50/155|[from] Grassy Terrain
+|-heal|p2a: Kingambit|63/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798114811
+|switch|p1b: Gengar|Gengar-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798114821
+|move|p1a: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|55/207
+|cant|p2a: Kingambit|flinch
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|15/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|40/100|[from] item: Sitrus Berry
+|move|p1b: Gengar|Shadow Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|9/207
+|
+|-heal|p2b: Sneasler|59/155|[from] Grassy Terrain
+|-heal|p1a: Incineroar|46/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|21/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvish Bot
