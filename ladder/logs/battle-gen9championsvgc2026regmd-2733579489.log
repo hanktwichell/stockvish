@@ -1,0 +1,141 @@
+|t:|1798070478
+|gametype|doubles
+|player|p1|Opponent|1|1559
+|player|p2|Stockvishy|266|1785
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798070487
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798070489
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Bullet Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|147/207
+|move|p2b: Excadrill|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|25/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|135/207|[from] Sandstorm
+|-heal|p2b: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p1b: Metagross|31/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|147/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798070491
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|68/100
+|-damage|p2a: Rillaboom|125/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|113/207|[from] Sandstorm
+|-heal|p2b: Excadrill|23/187|[from] Grassy Terrain
+|-heal|p1b: Metagross|37/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|125/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798070494
+|move|p1b: Metagross|Bullet Punch|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|7/207
+|-damage|p1a: Kingambit|64/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|0 fnt|[from] Sandstorm
+|faint|p2a: Rillaboom
+|-heal|p1a: Kingambit|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798070496
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798070498
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|38/100
+|-damage|p2a: Tyranitar|155/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-enditem|p1b: Garchomp|Choice Scarf|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1a: Kingambit|Low Kick|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Kingambit|60/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|44/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|66/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798070501
+|move|p2b: Sneasler|Dire Claw|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|21/100
+|-damage|p2b: Sneasler|164/187|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

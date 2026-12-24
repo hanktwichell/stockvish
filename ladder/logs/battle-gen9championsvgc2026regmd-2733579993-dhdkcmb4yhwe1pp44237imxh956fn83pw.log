@@ -1,0 +1,81 @@
+|t:|1798070568
+|gametype|doubles
+|player|p1|Opponent|riley|1549
+|player|p2|Stockvishy|266|1754
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798070602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F, shiny|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M, shiny|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798070622
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F, shiny
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|86/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|126/168
+|-status|p2a: Dragonite|par
+|move|p2a: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|29/100
+|
+|-heal|p1b: Sneasler|35/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798070640
+|move|p1b: Sneasler|Gunk Shot|p2b: Rillaboom|[miss]
+|-miss|p1b: Sneasler|p2b: Rillaboom
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|42/168 par
+|move|p2b: Rillaboom|Wood Hammer|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Rillaboom|157/207|[from] Recoil
+|move|p2a: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Rillaboom|169/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798070648
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
