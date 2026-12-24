@@ -15,7 +15,8 @@ import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
-const ENGINE_DIST = process.env.VGC_ENGINE_DIST || path.join(ROOT, '..', 'engine', 'web', 'dist');
+/** The Engine project's own build if there is one, else the copy the web app ships. */
+const ENGINE_DIST = process.env.VGC_ENGINE_DIST || [path.join(ROOT, '..', 'engine', 'web', 'dist'), path.join(ROOT, 'site', 'engine')].find(d => existsSync(path.join(d, 'worker.js'))) || path.join(ROOT, 'site', 'engine');
 const PORT = Number(process.env.PORT || 3000);
 /** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
 const HOST = process.env.HOST || '127.0.0.1';

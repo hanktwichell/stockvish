@@ -34,6 +34,10 @@ export interface MonBoard {
   /** Taunt: true (3 turns) or the number of turns left. */
   taunted?: boolean | number;
   confused?: boolean;
+  /** The last move it used since it came in, when known (what Encore and Disable hit). */
+  lastMove?: string;
+  /** Turns it has slept through so far. */
+  slept?: number;
   /** Choice-locked into this move. */
   lockedMove?: string;
   /** Encored into a move for this many more turns (including this one). */
@@ -83,4 +87,6 @@ export interface Board {
   mine: SideBoard;
   opp: SideBoard;
   field: FieldBoard;
+  /** A logged game's own lines up to this decision, player 1 being you: says more than the board can. */
+  log?: string;
 }

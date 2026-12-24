@@ -92,6 +92,16 @@ Each result shows:
 - **The season so far:** every Champions major, who won, what did well and badly, and how the next one answered.
 - **How far to trust it:** the blind test. The method is in [docs/META.md](docs/META.md).
 
+### Fair Play
+
+Paste the replay links of a match (or name a player, and it looks up their latest public best-of-three games) and click **Check**. For each player it shows:
+
+- **How unusual their play is for a strong person,** next to where strong people and engines end up over as many turns. One match is almost never enough, and it says so.
+- **How well they played:** win chance given up a turn, and how often it was the engine's pick, against tournament players and engines.
+- **The turns that weigh most,** for and against. **Open** loads one on the board.
+
+It says how unusual the choices are, never that somebody cheated: don't accuse anyone over it. Champions regulations with open team sheets only. Everything runs on your device. How often it's wrong: [docs/BENCHMARKS.md](docs/BENCHMARKS.md#fair-play).
+
 ### Battle Assistant
 
 0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, or press **Browse top-rated games** to pick from the highest-rated public games of the selected regulation. Then choose which player you are and pick a turn.

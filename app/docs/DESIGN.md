@@ -55,7 +55,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
-- **Thinking time.** `ms` on a `best` question is the time the user chose, or a part of it, in any whole number of ms: a Best move is several questions of about 2,000 ms, each with its own `seed`, whose answers the page averages. Nothing about it is one of three fixed depths any more. `share` (0.25) still marks the four guesses that make up one question on closed sheets.
+- **Thinking time.** `ms` on a `best` question is the time the user chose, or a part of it, in any whole number of ms: a Best move is several questions of about 2,000 ms, each with its own `seed`, whose answers the page averages. Nothing about it is one of three fixed depths any more. On closed sheets the questions take turns at the four guesses. The old `share` field is gone.
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
 - **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
@@ -349,7 +349,7 @@ Under the recommended play, one line per action, built in the browser from the d
   - This couples the parser to the UI model. We accepted that because the board shape is the app's lingua franca.
 - **Turns left are counted.**
   - Conditions start at their normal duration and tick at each `|upkeep|`.
-  - If one is still up when its count runs out, it was extended (Heat Rock, Light Clay, Terrain Extender), so it gets 3 more.
+  - With an open sheet we know whether the setter held the item that extends it, so the count starts at 8. Without one, a condition still up when its count runs out was extended, so it gets 3 more.
 - **Team species vs battle formes.**
   - `-*` wildcards in team preview (Urshifu-*, Zamazenta-*) and battle-only formes (Megas, Crowned, Hero) map back to the team species through `battleOnly`.
   - Set inference uses the battle forme when usage stats list it separately (Zamazenta-Crowned uses the Rusted Shield set).
@@ -362,6 +362,13 @@ Under the recommended play, one line per action, built in the browser from the d
   - Each turn records what each side clicked: the move and target, Mega or Tera, or a switch.
   - A `|switch|` counts as a switch action only when it comes before any move that turn. Later ones are pivots (U-turn, Eject Button) or replacements after a faint.
   - This is what the replay comparison and the benchmark use.
+  - A move that Encore changed before its user acted is marked `forced`: the player asked for something else, so it isn't graded.
+- **Dragonite gets the real log, not one rebuilt from the board** (`boardFromReplay()` attaches it as `Board.log`, `positionLog()` passes it on).
+  - The board can't say everything: turns slept, Protects in a row, hazards, who holds the rock behind the rain, an item handed over by Trick. Dragonite's own log reader keeps track of all of it.
+  - The lines are fitted to the player asked about: they are always player 1, their Pokémon go by the request's names instead of nicknames, and their HP is in points. Players' names, chat and sheets are left out.
+  - The request (which plays are legal) still comes from the battle built from the board.
+  - An audit of 33,356 positions from 2,124 games, comparing both ways of reading a log, found why this matters: the rebuilt log was one turn late in every position, named Struggle as the last move in most, and forgot a side's used Mega once that Pokémon had fainted. Now the two readings agree but for a few dozen cases (Aegislash's forme, Illusion).
+  - Boards set by hand have no log, so theirs is still written from the board, with the first and third of those mistakes fixed.
 
 ## Board effects
 
@@ -423,6 +430,28 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
 - **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
 
+## Fair play
+
+`src/engine/fairplay.ts`, `decisions.ts` and `spread-evidence.ts`, the page in `web/fair.js`, the study in `scripts/fairplay/`. What it found and how often it's wrong: [BENCHMARKS.md](BENCHMARKS.md#fair-play).
+
+The question is whether somebody had an engine's help in a match. The method follows Ken Regan's for chess.
+
+- **Playing well isn't evidence.** Some positions play themselves, and strong people find strong moves. So the check has two models of how likely each legal play is in a position: one fitted to people in tournaments and at the top of the ladder, one to three of our own engines. A play counts for an engine only as far as engines make it more often than people do there. One that everybody finds counts for nothing.
+  - Both models weigh the same facts about each legal play: what it gives up, whether it's the engine's pick, how much the engine mixes it in, how likely a person is to play it (Dragonite's model of human play), and what kind of play it is (switch, Protect, Mega Evolution, leaving a Choice lock).
+- **How unusual, not how guilty.** The human model also says what evidence a person would give by luck in the same positions, and how much people differ from each other in style. The score is how many standard deviations a player is away from that. "One strong player in N" is never put rarer than the number of people it was checked on.
+- **It never says "cheated".** The page says how unusual the play is, how likely it would have noticed somebody following Stockvish (or another engine) with that many turns, and how many more matches would tell. While it would miss most people who follow Stockvish on every turn, it says "too few turns to tell", unless the score is over 2.33. Under eight turns it says so whatever the score.
+  - Checks on named people stay on the device. Nothing is saved or sent.
+- **What the player could know.** Open sheets show all but the stat points, and those come out over a match: from how much a hit took, and who moved first.
+  - `spread-evidence.ts` reads the same facts. For each Pokémon it weighs the spreads people run by how well they explain every hit and every order seen so far, both teams at once, since a big hit may mean a strong attacker or a frail target.
+  - Each decision is judged with what had been seen by then, earlier games of the match included. The player's own points come from the whole match: they knew them all along.
+  - The engine looks twice, once with the likeliest points and once with drawn ones. A play that is only good against one spread isn't "the engine's move".
+- **Choice items.** Taking a Pokémon out to choose its move again is a normal human plan, so leaving a lock is one of the facts both models weigh, and the page marks it.
+- **Only clear turns count.** If a Pokémon never got to act, or several choices fit the log (Follow Me drew the move, Encore changed it), the turn is left out. Adding up the chances of several plays would count against the player.
+- **A cap.** No turn counts for more than 8 to 1 either way, since a rebuilt position can be wrong.
+- **Every legal play gets a value,** not only those the search would look at and the one played. Otherwise having a value gives away which one it was, and the check would find "engines" everywhere.
+- **Time isn't used.** A log shows only when both players were done, so it's the slower one's time, and anyone with help can wait.
+- **Champions with open sheets only.** That's what Dragonite plays and what was measured.
+
 ## Player review
 
 `src/engine/profile.ts` and `POST /api/jobs/player-review`.
@@ -480,6 +509,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/think.cjs` (browser): the slider, the early answer and its updates, Stop, a board that changes meanwhile.
+  - `test/fairplay.ts`: the fair play check gives the same numbers as the study's Python, counts only clear turns, and is told of Choice locks. `test/spread-evidence.ts`: in random games with known points, every hit and order read from the log is possible with the true ones. `test/fair.cjs` (browser) checks a made-up game with the real engine.
   - `test/revive.ts`: Revival Blessing on the board, in real games (also with nobody left on the bench) and in the replay reader, and that it works once. `test/revive.cjs` does it in the browser.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
 - `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
