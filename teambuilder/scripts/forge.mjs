@@ -56,6 +56,7 @@ const C = {
 	finalStrong: +(args['final-strong'] ?? 188),
 	holdoutGames: +(args['holdout-games'] ?? 380),
 	holdoutStrongGames: +(args['holdout-strong-games'] ?? 240),
+	lock: (args.lock ?? '').split(',').map(x => x.trim()).filter(Boolean), // species that are never swapped out, and keep their ability
 	threads: +(args.threads ?? os.cpus().length),
 	seedBase: +(args['seed-base'] ?? 500),
 	compare: (args.compare ?? '').split(',').filter(Boolean),
@@ -253,7 +254,8 @@ for (let round = 1; round <= C.rounds; round++) {
 	if (left < 20 * C.rungs[0]) { say(`round ${round}: budget left (${C.budget - gamesUsed}) too small, stopping`); break; }
 	// a change cut on the first rung of an earlier round is not raced again; near misses are, on the new team
 	const all = F.neighborhood(incTeam, usage, pool, { extraSpreads: spreadoptProposals(incTeam), listMembers: C.listMembers, listSets })
-		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); });
+		.filter(ch => { const r = tried.get(ch.sig) ?? 0; return r === 0 || (r >= 2 && r < 99); })
+		.filter(ch => !(C.lock.includes(ch.who) && ['member', 'ability'].includes(ch.kind)));
 	const singlesBudget = Math.floor(left * 0.6);
 	// fewer candidates rather than fewer games: drop the least likely ones until every rung fits (slack keeps some extra)
 	const singles = F.trimByPrior(records ? F.weighByRecords(all, records) : all, F.entrantsFor(singlesBudget, C.rungs, Math.min(0.5, C.keep * (C.slack ? 1.25 : 1)), all.length));
