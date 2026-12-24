@@ -1548,7 +1548,15 @@ See the log at the end of this file.
     same four 60%; whoever lost 24% and 30%. A game they lost should count less when the memory guesses the next one: log loss of the next lead pair over
     25,374 previews 2.685 with no memory, 2.329 with `mw=0.9/4`, 2.256 with lost games at 0.375 (2.262 at 0.25, 2.262 at 0.5). `mw=D/S/L` does it; use
     `mw=0.9/4/0.35` in best-of-threes. The bots of the closed ladder haven't been checked for this, so L stays 1 there.
-  - Not measured yet: whether any of it wins more games.
+  - Whether it wins games: see the v1.8 match below.
 - Dec 24, **v1.7 beats Tyranitar v1.4** (Versus, 2,250 games, ladder conditions): 1,209-1,041, 53.7% ±2.0; v1.6 on the same pairings 1,050-1,200, 46.7% ±2.2. The
   gain of 7.1 ±2.8 points, about 49 Elo, agrees with v1.7's own match against v1.6 (+56 Elo). By team +0 to +13 points (each about ±11): largest for Froslass Veil,
   S, A, Raichu-Y Salamence, B and A-Volcarona; none for Raichu-Y Staraptor. Neither side gained from its memory over ten rounds (v1.7 54.2% in rounds 1-5, 53.2% in 6-10).
+- Dec 24, **Dragonite v1.8 beats v1.7 in best-of-threes: 216 sets to 114 (65.5% [60.3, 70.6]); 59.5% [56.1, 62.9] of the 812 games**. Open sheets, 2 s a move and 8 s
+  a preview, every ordered pair of the 11 ladder teams three times, both sides on greedy with the memory on and a new name each set, so all they knew came from the
+  set itself. The rule, set before the match and applied once at its end: the whole 95% interval of the game score above 50%. No fallbacks, refused choices or
+  errors. v1.8 is v1.7 plus the three open-sheet changes above and the faster human model; with closed sheets it is meant to play like v1.7 and wasn't tested against it.
+  - Game 1, where there is nothing to remember yet: 55.8% [50.4, 61.1] (330 games). Game 2: 60.0% [54.7, 65.3]. Game 3: 66.4% [58.9, 74.0] (152).
+  - **The gain from memory is flattered.** v1.7 led the same pair again after 69% of its losses and 73% of its wins; people do after 24% and 49%. It is much easier to
+    remember than a person is. The game 1 figure doesn't have this problem; the memory's worth against people is being tested on previews of public sets.
+  - v1.8 led the same pair again after 92% of its wins and 43% of its losses, so a person who expects a repeat can prepare for it. To be looked at.

@@ -46,6 +46,13 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
+
+- Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far
+  more than people do; in game 1, where memory can't help, it won 55.8% [50.4, 61.1].
+- New since v1.7: with open sheets it uses its memory of the set's earlier games and the natures on the sheet, and it counts a game the opponent lost less when it
+  guesses their next leads (`mw=0.9/4/0.35`). Closed-sheet play is meant to be v1.7's; v1.7 stays on that ladder. Measurements: docs/ENGINE.md, Dec 24.
+
 ## Dragonite v1.7 (finished Dec 23; on the ladder from 19:00 UTC the same day, Team A greedy first)
 
 - Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
