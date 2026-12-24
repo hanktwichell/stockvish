@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:28:32.332Z",
+ "updated": "2026-12-24T17:29:25.713Z",
  "versions": [
   {
    "version": "1.0",
@@ -928,6 +928,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733892802",
+   "date": "2026-12-24T17:27:40.000Z",
+   "result": "win",
+   "turns": 11,
+   "version": "tyranitar-1.8",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "teamId": null,
+   "rating": 1783,
+   "ratingAfter": 1799,
+   "oppRating": 1718,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Raichu",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Tatsugiri",
+    "Dondozo",
+    "Sneasler",
+    "Kingambit",
+    "Rillaboom"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Kingambit",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Tatsugiri-Droopy / Mega Froslass / Dondozo / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733892802",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733892802.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733892802.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733892739",
    "date": "2026-12-24T17:27:29.000Z",
    "result": "win",
@@ -966,6 +1006,45 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733892739",
    "file": "replays/battle-gen9championsvgc2026regmd-2733892739.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733892739.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733892622-vj90cfbgf1w27bhwnl9kp5bih624n83pw",
+   "date": "2026-12-24T17:27:07.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1579,
+   "ratingAfter": 1602,
+   "oppRating": 1633,
+   "opp": "c256f68fdf",
+   "oppBot": null,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Basculegion",
+    "Rillaboom",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Basculegion",
+    "Sneasler",
+    "Incineroar",
+    "Heatran"
+   ],
+   "archetype": "Mega Floette / Mega Garchomp Z / Basculegion / Floette-Eternal",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733892622-vj90cfbgf1w27bhwnl9kp5bih624n83pw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733892622-vj90cfbgf1w27bhwnl9kp5bih624n83pw.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733892452",
