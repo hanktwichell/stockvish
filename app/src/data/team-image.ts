@@ -26,7 +26,7 @@ type StatId = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 const STAT_IDS: StatId[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 export type Rgb = [number, number, number];
 /** One panel of the Moves tab, as read. `icons`: the colours of the gender mark and the two types; `moveIcons`: of each move's type. */
-export interface PanelText { name: string; ability: string; item: string; moves: string[]; icons?: Rgb[]; moveIcons?: Rgb[] }
+export interface PanelText { name: string; ability: string; item: string; moves: string[]; icons?: Rgb[]; moveIcons?: Rgb[]; /** A broadcast's team sheet names the nature too, in English. */ nature?: string }
 /** One stat of the Stats tab: the two numbers, and how much of the raised / lowered mark is there. */
 export interface StatText { value: string; points: string; up: number; down: number }
 export interface PanelStats { name?: string; stats: Record<StatId, StatText> }
@@ -44,7 +44,7 @@ export interface ReadTeam { lang: Lang; mons: ReadMon[]; notes: string[] }
 
 /** Text as it's compared: no accents, spaces or marks; the letters readers mix up made one. */
 export function plain(text: string): string {
-  let s = text.normalize('NFKD').toLowerCase()
+  let s = text.replace(/¥/g, 'Y').normalize('NFKD').toLowerCase()
     .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/æ/g, 'ae')
     // Katakana and hiragana share shapes (リ/り, ヘ/へ), and small kana read as large ones.
     .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
@@ -170,9 +170,11 @@ function formesOf(factory: SetFactory): Forme[] {
   return out;
 }
 
+/** A line read more than once (at two sizes) comes as several lines; whichever fits a name best counts. */
+const tries = (read: string) => read.split('\n').map(plain);
 const scores = (read: string, kind: 'species' | 'moves' | 'abilities' | 'items', lang: Lang) => {
-  const text = plain(read);
-  return new Map(Object.keys(names[kind]).map(id => [id, likeness(text, nameIn(kind, id, lang))]));
+  const texts = tries(read);
+  return new Map(Object.keys(names[kind]).map(id => [id, Math.max(...texts.map(t => likeness(t, nameIn(kind, id, lang))))]));
 };
 const top = (all: Map<string, number>, ids: Iterable<string> = all.keys()): { id: string; score: number } => {
   let id = '', score = 0;
@@ -217,7 +219,7 @@ function readMon(factory: SetFactory, lang: Lang, p: PanelText): ReadMon | null 
     const any = top(moveFit[i]);
     if (any.score > m.score + 0.25) m = any;
     const name = m.score >= READABLE ? dex.moves.get(m.id).name : '';
-    check('move', read, name || 'left out', name ? likeness(plain(read), nameIn('moves', m.id, lang)) : 0);
+    check('move', read, name || 'left out', name ? Math.max(...tries(read).map(t => likeness(t, nameIn('moves', m.id, lang)))) : 0);
     if (name && !set.moves.includes(name)) set.moves.push(name);
   });
   return { set, unsure, exactPoints: false };
@@ -299,9 +301,33 @@ export function readTeam(factory: SetFactory, script: string, moves: PanelText[]
       m.unsure.push(...r.unsure);
       return;
     }
-    const usual = factory.likelySet(set.species, { item: set.item || undefined, ability: set.ability, moves: set.moves, team });
-    set.nature = usual.nature; set.evs = usual.evs;
+    const nature = moves[at[k]].nature && factory.dex.natures.all().map((n: any) => ({ n: n.name as string, score: likeness(plain(moves[at[k]].nature!), plain(n.name)) })).reduce((a: any, b: any) => (b.score > a.score ? b : a));
+    const known = nature?.score >= 0.6 ? nature.n as string : undefined;
+    const usual = factory.likelySet(set.species, { item: set.item || undefined, ability: m.unsure.some(u => u.field === 'ability') && !tries(moves[at[k]].ability).some(Boolean) ? undefined : set.ability, moves: set.moves, team, nature: known });
+    set.ability = usual.ability || set.ability;
+    for (const u of m.unsure) if (u.field === 'ability') u.got = set.ability;
+    set.nature = known || usual.nature; set.evs = usual.evs;
   });
   if (stats && mons.some(m => !m.exactPoints)) notes.push(mons.some(m => m.exactPoints) ? 'Some Pokémon on the Stats picture are not the ones on the Moves picture, so theirs are the usual stat points.' : 'The Stats picture shows another team, so the stat points are the usual ones.');
   return { lang, mons, notes };
+}
+
+const speciesCache = new Map<string, string[]>();
+/** A Pokémon's names as a battle shows them (the species' name, whatever the forme), in the languages of a script. */
+export function speciesNames(factory: SetFactory, species: string, script: string): string[] {
+  const sp = factory.dex.species.get(species), num = String(sp.num), key = `${script}/${num}`;
+  let out = speciesCache.get(key);
+  if (!out) speciesCache.set(key, out = names.species[num] ? [...new Set((SCRIPT_LANGS[script] || SCRIPT_LANGS.eng).map(l => nameIn('species', num, l)))] : [plain(sp.baseSpecies)]);
+  return out;
+}
+/** The Pokémon a name on the screen is, of all in the regulation, or null. The plain forme where there are several. */
+export function speciesOfName(factory: SetFactory, name: string, script: string): string | null {
+  const text = plain(name);
+  let best = { name: '', score: 0 };
+  if (text.length < 2) return null;
+  for (const f of formesOf(factory)) for (const n of speciesNames(factory, f.name, script)) {
+    const score = likeness(text, n);
+    if (score > best.score + 1e-9) best = { name: f.name, score };
+  }
+  return best.score >= 0.7 ? best.name : null;
 }

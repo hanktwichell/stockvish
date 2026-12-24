@@ -50,7 +50,7 @@ const Picture = (() => {
 
   function show(which) {
     side = which; run++; busy = false; pictures = [];
-    el('#picture-title').textContent = which === 'mine' ? 'Your team from a picture' : 'Opponent’s team from a picture';
+    el('#picture-title').textContent = hooks.titles[which];
     el('.picture-link input').value = '';
     say(''); progress(null); render();
     if (!box.open) box.showModal();
@@ -201,6 +201,10 @@ const Picture = (() => {
     at.append(head, ul);
   }
 
+  /** Another box a team can go to: its title, and where its text and notes are. */
+  function addBox(which, h) {
+    for (const k of ['areas', 'paste', 'noteAt', 'titles', 'use']) hooks[k][which] = h[k];
+  }
   function init(h) {
     hooks = h;
     build();
@@ -213,5 +217,5 @@ const Picture = (() => {
       area.addEventListener('drop', e => straight(e, e.dataTransfer));
     }
   }
-  return { init, note };
+  return { init, note, addBox };
 })();

@@ -146,6 +146,21 @@ What the numbers mean:
 - **Win chance:** games played to the end by the engine's own heuristic players.
 - **Mix:** how often the game-theory optimal strategy uses this play. Doubles turns are simultaneous guessing games, so mixing your plays is often correct.
 
+### Watch a match
+
+The **Watch** tab plays a Pokémon Champions battle with an eval bar under it: each side's chance to win, both sides' best play, and a graph by turn. Choose the match's regulation at the top first.
+
+1. **Pick the video.**
+   - A **YouTube link**, to a video or a live stream. Press **Start the eval bar** and share this tab when the browser asks: a page can't see inside YouTube's player otherwise. This needs Chrome or Edge on a computer.
+   - **Open a video file** you've downloaded or recorded. Nothing has to be shared, and it works in any browser.
+   - **Share another tab or window**, for other sites and for videos YouTube won't play inside a page.
+2. **Give the teams, if you like.** Broadcasts' current team sheets are read when they're shown. Otherwise paste the sheets or use pictures. With closed sheets, leave the boxes empty or type the names you know, and the likeliest sets are used. A sheet added in the middle of a game keeps the turn and HP.
+3. **Watch.** When both players are choosing and the screen holds still, the turn is read and judged, quickly at first and then deeper. Click the graph to go back to a turn, or **Open this turn on the board** to study it.
+
+What it reads: who's out, HP, status, who has fainted, and weather, terrain, Tailwind, screens and their turns, in any of the game's languages. What it can't see: stat changes other than Intimidate's, used-up items, and hidden sets. So the bar is an estimate.
+
+The spectator's screen (broadcasts and watched battles) is read best. Your own screen works too, without the conditions on each side.
+
 ## How it works
 
 | Piece | File | What it does |
@@ -173,12 +188,14 @@ What the numbers mean:
 | Tournament ratings | `src/data/results.ts` | How each Pokémon has really done, from the standings in `teambuilder/meta/events`. Worked out when the app loads them, so new events count by themselves. |
 | Workers | `src/engine/pool.ts`, `worker.ts` | Spreads simulations across your CPU cores. |
 | Team pictures | `web/team-image.js`, `web/picture.js`, `src/data/team-image.ts`, `web/ocr/` | Finds the six panels in a screenshot and reads the text in the browser ([Tesseract.js](https://github.com/naptha/tesseract.js), Apache 2.0, with its trained data), then matches it to the names in `src/data/names.json` (from [PokéAPI](https://github.com/PokeAPI/pokeapi); rebuild with `scripts/build-names.ts`). |
+| Watching | `web/watch.js`, `web/battle-image.js`, `src/engine/watch.ts` | Plays the video, reads the battle screen off its frames, and follows the match turn by turn for the engine. |
 | App | `src/server.ts`, `web/` | Local web server and browser UI. |
 
 `npm test` runs these tests:
 
 - the replay parser
 - teams read from pictures, on the text of real screenshots in eight languages
+- following a match from what its screen shows, over 24 simulated games
 - player-review mistake classification
 - board effects
 - an end-to-end smoke test: stats, sets, team preview, the damage panel, and move search with open and closed sheets
@@ -191,6 +208,7 @@ What the numbers mean:
 - replay import, with the engine-vs-played comparison
 - the Team Finder
 - a team from a picture (`test/picture.cjs`, which draws its own team screen)
+- a match on video, as a file and in a shared tab (`test/watch.cjs`, which draws its own match)
 
 It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`) and skips if they're missing.
 

@@ -1,0 +1,1 @@
+import{a,b,c,d,e,f,g,h,i,j}from"./chunk-D4MNRF5G.js";import"./chunk-L4W3TENU.js";export{a as LANGS,f as finalStat,d as languageOf,c as likeness,b as plain,g as readPoints,h as readTeam,i as speciesNames,j as speciesOfName,e as typeOf};

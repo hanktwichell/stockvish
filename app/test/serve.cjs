@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const PORT = 3400 + Math.floor(Math.random() * 4000);
+// Above the ports browsers refuse to open (6697 and the like).
+const PORT = 20000 + Math.floor(Math.random() * 20000);
 const base = `http://127.0.0.1:${PORT}`;
 const siteArg = process.argv.indexOf('--site');
 const SITE = siteArg > 0 ? path.resolve(process.argv[siteArg + 1]) : null;

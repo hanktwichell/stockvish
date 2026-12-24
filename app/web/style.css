@@ -401,3 +401,38 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .picture-go { display: flex; justify-content: flex-end; margin-top: 12px; }
 .read-note p { margin: 6px 0 2px; }
 .read-note ul { margin: 0 0 6px; padding-left: 18px; }
+
+/* Watching a match (watch.js): blue is the left side, red the right. */
+.watch-video { width: min(100%, calc((100dvh - var(--bar, 0px) - 120px) * 16 / 9)); min-width: min(100%, 640px); margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
+.watch-video > * { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+#watch-stage { scroll-margin-top: calc(var(--bar, 0px) + 8px); }
+.watch-ask { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 12px; background: var(--mark); }
+.watch-bar { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 12px; background: var(--red); color: var(--panel); overflow: hidden; font-size: 20px; font-variant-numeric: tabular-nums; }
+.watch-bar > :not(.watch-fill) { position: relative; }
+.watch-fill { position: absolute; inset: 0 auto 0 0; width: 50%; background: var(--blue); transition: width .5s; }
+.watch-bar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--panel); opacity: .55; }
+.watch-m { z-index: 1; padding: 2px 10px; border-radius: 4px; background: var(--panel); color: var(--text); font-size: 15px; font-weight: 600; }
+.watch-r { text-align: right; }
+.watch-bar.waiting { filter: saturate(.4); }
+.watch-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.watch-side { min-width: 0; padding-top: 10px; }
+.watch-side.right { text-align: right; }
+.watch-side p { margin: 6px 0; }
+.watch-team { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.watch-side.right .watch-team { justify-content: flex-end; }
+.watch-mon { width: 46px; padding: 2px 3px 4px; border-radius: 4px; }
+.watch-mon .sprite { display: block; width: 40px; }
+.watch-mon.out { background: var(--panel-2); }
+.watch-mon.unseen { opacity: .45; }
+.watch-mon.down .sprite { filter: grayscale(1); opacity: .5; }
+.watch-mon > i { display: block; height: 4px; margin-top: 2px; background: color-mix(in srgb, var(--line) 70%, transparent); border-radius: 2px; overflow: hidden; }
+.watch-mon > i > i { display: block; height: 100%; background: var(--blue); }
+.watch-side.right .watch-mon > i > i { background: var(--red); }
+.watch-who { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 8px 12px; background: var(--mark); border-radius: 4px; }
+.watch-games .on { border-color: var(--accent); font-weight: 600; }
+.file-button { display: inline-flex; cursor: pointer; }
+.file-button input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
+.file-button span { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; }
+.file-button:hover span { border-color: var(--accent); }
+.file-button:focus-within span { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .watch-video { min-width: 100%; } .watch-sides { gap: 10px; } }
