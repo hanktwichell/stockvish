@@ -1,0 +1,180 @@
+|t:|1798144082
+|gametype|doubles
+|player|p1|Opponent|1|1662
+|player|p2|Stockvishy|266|1734
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|teampreview|4
+|
+|t:|1798144091
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798144094
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-enditem|p2a: Garchomp|Haban Berry|[eat]
+|-enditem|p2a: Garchomp|Haban Berry|[weaken]
+|-damage|p2a: Garchomp|98/185
+|-damage|p1a: Garchomp|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2a: Garchomp|Rock Slide|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|76/100
+|move|p2b: Pelipper|Tailwind|p2b: Pelipper
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798144098
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|move|p2a: Garchomp|Rock Slide|p1a: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|65/100
+|-damage|p1b: Glimmora|72/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1a: Garchomp|Dragon Claw|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Garchomp|52/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798144100
+|switch|p2a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|3
+|
+|t:|1798144102
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Golisopod|Iron Head|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2b: Golisopod|160/182|[from] Spiky Shield|[of] p1b: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798144104
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Glimmora|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|73/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|85/197|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798144105
+|switch|p1a: Garchomp|Garchomp, L50, F|52/100
+|turn|5
+|
+|t:|1798144107
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1b: Glimmora|Power Gem|p2b: Pelipper
+|-supereffective|p2b: Pelipper|1
+|-enditem|p2b: Pelipper|Focus Sash
+|-damage|p2b: Pelipper|1/166
+|move|p2b: Pelipper|Weather Ball|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798144107
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|160/182
+|turn|6
+|
+|t:|1798144110
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Golisopod
+|-damage|p2a: Golisopod|114/182
+|move|p2b: Pelipper|Weather Ball|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|48/182
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|41/100
+|-heal|p2a: Golisopod|99/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798144112
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Pelipper|Weather Ball|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798144114
+|move|p2b: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

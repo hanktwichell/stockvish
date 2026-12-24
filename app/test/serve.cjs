@@ -40,4 +40,7 @@ async function ready() {
   throw new Error('server did not start');
 }
 
-module.exports = { base, PORT, SITE, start, ready };
+/** Move the thinking-time slider to one of its stops, in seconds. */
+const think = (page, seconds) => page.evaluate(s => { const t = document.querySelector('#think'); t.value = THINK.indexOf(s); t.dispatchEvent(new Event('input')); }, seconds);
+
+module.exports = { base, PORT, SITE, start, ready, think };

@@ -371,7 +371,7 @@
     "rounds": [
      {
       "target": 30,
-      "keep": 90
+      "keep": 68
      },
      {
       "target": 60,
@@ -390,118 +390,87 @@
     "active": [
      "Recommended S (ladder Snow)|greedy",
      "Recommended S (ladder Snow)|lookahead",
-     "Recommended S (ladder Snow)|aggressive",
      "Recommended S (ladder Snow)|cautious",
-     "Recommended S (ladder Snow)|minimax",
      "Recommended S (ladder Snow)|erratic",
      "Team A (run5 built-02)|greedy",
      "Team A (run5 built-02)|lookahead",
-     "Team A (run5 built-02)|aggressive",
      "Team A (run5 built-02)|cautious",
-     "Team A (run5 built-02)|minimax",
      "Team A (run5 built-02)|erratic",
      "Team B (run3 built-02)|greedy",
      "Team B (run3 built-02)|lookahead",
-     "Team B (run3 built-02)|aggressive",
      "Team B (run3 built-02)|cautious",
-     "Team B (run3 built-02)|minimax",
      "Team B (run3 built-02)|erratic",
      "Team A-Volcarona (run6 built-04)|greedy",
      "Team A-Volcarona (run6 built-04)|lookahead",
-     "Team A-Volcarona (run6 built-04)|aggressive",
      "Team A-Volcarona (run6 built-04)|cautious",
-     "Team A-Volcarona (run6 built-04)|minimax",
      "Team A-Volcarona (run6 built-04)|erratic",
      "Mega Froslass + Regieleki Aurora Veil|greedy",
      "Mega Froslass + Regieleki Aurora Veil|lookahead",
-     "Mega Froslass + Regieleki Aurora Veil|aggressive",
      "Mega Froslass + Regieleki Aurora Veil|cautious",
-     "Mega Froslass + Regieleki Aurora Veil|minimax",
      "Mega Froslass + Regieleki Aurora Veil|erratic",
-     "Mega Gardevoir + Indeedee Trick Room|greedy",
-     "Mega Gardevoir + Indeedee Trick Room|lookahead",
-     "Mega Gardevoir + Indeedee Trick Room|aggressive",
-     "Mega Gardevoir + Indeedee Trick Room|cautious",
-     "Mega Gardevoir + Indeedee Trick Room|minimax",
-     "Mega Gardevoir + Indeedee Trick Room|erratic",
      "Mega Raichu-Y + Mega Salamence Offense|greedy",
      "Mega Raichu-Y + Mega Salamence Offense|lookahead",
-     "Mega Raichu-Y + Mega Salamence Offense|aggressive",
      "Mega Raichu-Y + Mega Salamence Offense|cautious",
-     "Mega Raichu-Y + Mega Salamence Offense|minimax",
      "Mega Raichu-Y + Mega Salamence Offense|erratic",
      "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|greedy",
      "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|lookahead",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|aggressive",
      "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|cautious",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|minimax",
      "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|erratic",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
      "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|aggressive",
      "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|minimax",
      "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
      "Mega Tyranitar Sand|greedy",
      "Mega Tyranitar Sand|lookahead",
-     "Mega Tyranitar Sand|aggressive",
      "Mega Tyranitar Sand|cautious",
-     "Mega Tyranitar Sand|minimax",
      "Mega Tyranitar Sand|erratic",
      "Mega Floette Goodstuff (Kingambit)|greedy",
      "Mega Floette Goodstuff (Kingambit)|lookahead",
-     "Mega Floette Goodstuff (Kingambit)|aggressive",
      "Mega Floette Goodstuff (Kingambit)|cautious",
-     "Mega Floette Goodstuff (Kingambit)|minimax",
      "Mega Floette Goodstuff (Kingambit)|erratic",
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|greedy",
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|lookahead",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|aggressive",
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|minimax",
      "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|erratic",
      "Mega Floette + Mega Garchomp-Z (Dragapult)|greedy",
      "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|aggressive",
      "Mega Floette + Mega Garchomp-Z (Dragapult)|cautious",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|minimax",
      "Mega Floette + Mega Garchomp-Z (Dragapult)|erratic",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|greedy",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|lookahead",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|aggressive",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|cautious",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|minimax",
-     "Mega Gengar + Incineroar Perish Trap (Taoka)|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|aggressive",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|minimax",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
      "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|greedy",
      "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|lookahead",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|aggressive",
      "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|minimax",
      "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|erratic",
      "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
      "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|lookahead",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|aggressive",
      "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|minimax",
      "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|erratic",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|aggressive",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|minimax",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
      "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|aggressive",
      "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|minimax",
      "Torkoal sun: Mega Delphox + Mega Staraptor|erratic"
+    ]
+   },
+   "duel": {
+    "start": "2026-12-24T21:51:24Z",
+    "per": 200,
+    "arms": [
+     "greedy",
+     "cautious"
+    ],
+    "teams": [
+     "Mega Salamence + Kingambit + Arcanine-Hisui",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+     "Team A Fake Out (forge)",
+     "Team A (run5 built-02)",
+     "Recommended S (ladder Snow)"
     ]
    }
   },
@@ -624,8 +593,16 @@
       "team": "Team A Fake Out (forge)",
       "style": "greedy",
       "start": "2026-12-24T09:30:38Z",
-      "end": null,
+      "end": "2026-12-24T21:06:39Z",
       "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A (run5 built-02)",
+      "style": "greedy",
+      "start": "2026-12-24T21:06:39Z",
+      "end": null,
+      "why": "149-50 on the ladder, our best record"
      }
     ]
    }
@@ -851,8 +828,16 @@
       "team": "Team S with Milotic; Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-24T11:00:16Z",
-      "end": null,
+      "end": "2026-12-24T19:56:18Z",
       "why": "In place of Glimmora, Milotic won 2.8 ± 2.6 points more than tuned Team S: 503 to 470 of 700 Showdown games against Dragonite v1.7, and 2.0 ± 3.1 points in 800 simulated ladder games each"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T19:56:18Z",
+      "end": null,
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
      }
     ]
    }
@@ -890,8 +875,16 @@
       "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
       "style": "its own",
       "start": "2026-12-24T15:30:29Z",
-      "end": null,
+      "end": "2026-12-24T21:41:25Z",
       "why": "29-19 in its games against Dragonite v1.7 so far"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Gardevoir + Indeedee Trick Room",
+      "style": "its own",
+      "start": "2026-12-24T21:41:25Z",
+      "end": null,
+      "why": "28-20 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -1121,6 +1114,26 @@
    "date": "2026-12-24T15:30:29Z",
    "takes_effect": "now",
    "change": "StockvishSalamence, round 2: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (29-19 in its games against Dragonite v1.7 so far)."
+  },
+  {
+   "date": "2026-12-24T19:56:18Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each)."
+  },
+  {
+   "date": "2026-12-24T21:06:39Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: Team A (run5 built-02), greedy, for 250 games (149-50 on the ladder, our best record)."
+  },
+  {
+   "date": "2026-12-24T21:41:25Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 3: Mega Gardevoir + Indeedee Trick Room, its own, for 250 games (28-20 in its games against Dragonite v1.7 so far)."
+  },
+  {
+   "date": "2026-12-24T21:51:24Z",
+   "takes_effect": "now",
+   "change": "Cautious against greedy on the ladder, asked for by the owner: the five best teams of the simulated test play until each has 200 games in both styles. The search drops Mega Gengar + Incineroar Perish Trap and Mega Gardevoir + Indeedee Trick Room (under 50% in the simulator with either style) and the two weakest styles, minimax and aggressive. 68 pairs go on."
   }
  ]
 }

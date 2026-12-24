@@ -1,0 +1,175 @@
+|t:|1798149579
+|gametype|doubles
+|player|p1|Stockvishy|266|1693
+|player|p2|Opponent|169|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798149588
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798149590
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Garchomp|Power Gem|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798149593
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Garchomp|Power Gem|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|89/100
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|37/183
+|move|p1a: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798149595
+|move|p2a: Whimsicott|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p2b: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Sneasler|Dire Claw|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798149597
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798149601
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1b: Incineroar|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|79/172
+|
+|upkeep
+|
+|t:|1798149601
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798149604
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Charizard|Heat Wave|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|9/172
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798149604
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|6
+|
+|t:|1798149606
+|move|p2a: Charizard|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Farigiraf|Psychic Noise|p1a: Floette
+|-damage|p1a: Floette|133/173
+|-start|p1a: Floette|move: Heal Block
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798149608
+|move|p2a: Charizard|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|36/173
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Farigiraf|Thunderbolt|p1a: Floette
+|-damage|p1a: Floette|13/173
+|-status|p1a: Floette|par
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Floette|move: Heal Block
+|upkeep
+|turn|8
+|
+|t:|1798149610
+|move|p2b: Farigiraf|Helping Hand|p2a: Charizard
+|-singleturn|p2a: Charizard|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Charizard|Weather Ball|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798149613
+|move|p2a: Charizard|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Opponent

@@ -1,0 +1,109 @@
+|t:|1798142003
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1770
+|player|p2|Opponent|1|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798142011
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1798142014
+|move|p1a: Raichu|Fake Out|p2a: Politoed
+|-damage|p2a: Politoed|89/100
+|cant|p2a: Politoed|flinch
+|move|p2b: Dragapult|Dragon Darts|p1a: Raichu
+|-damage|p1a: Raichu|56/137
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Arcanine
+|-damage|p1b: Arcanine|109/172
+|move|p1b: Arcanine|Head Smash|p2b: Dragapult
+|-damage|p2b: Dragapult|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798142017
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Politoed|Muddy Water|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Arcanine
+|move|p2b: Dragapult|Curse|p1: Raichu|[notarget]
+|-fail|p2b: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798142019
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|3
+|
+|t:|1798142022
+|move|p2a: Politoed|Muddy Water|p1b: Gholdengo|[spread] p1a,p1b
+|-damage|p1a: Staraptor|59/162
+|-damage|p1b: Gholdengo|77/164
+|move|p2b: Dragapult|Dragon Darts|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|52/164
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2a: Politoed
+|-damage|p2a: Politoed|23/100
+|-damage|p1b: Gholdengo|36/164|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798142024
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Politoed|Muddy Water|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p2b: Dragapult|Dragon Darts|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798142026
+|move|p2a: Politoed|Muddy Water|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

@@ -1,0 +1,210 @@
+|t:|1798141255
+|gametype|doubles
+|player|p1|Opponent|169|1775
+|player|p2|StockvishSalamence|1|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798141285
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798141300
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Milotic|Hypnosis|p1a: Froslass|[miss]
+|-miss|p2b: Milotic|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798141316
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798141331
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798141333
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798141347
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Froslass|Blizzard|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|181/202
+|move|p1b: Basculegion|Liquidation|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Froslass|[miss]
+|-miss|p2b: Milotic|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|193/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798141362
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Froslass|Blizzard|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|168/202
+|faint|p2a: Rillaboom
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|62/202
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|74/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|86/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798141363
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|162/162
+|turn|5
+|
+|t:|1798141375
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Froslass|Blizzard|p2b: Milotic|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|none
+|-heal|p2b: Milotic|98/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|110/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798141388
+|move|p1a: Froslass|Blizzard|p2b: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Milotic|89/202
+|faint|p2a: Staraptor
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|21/202
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|33/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|45/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798141395
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|cant|p1b: Basculegion|slp
+|
+|-heal|p2b: Milotic|57/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|69/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798141403
+|cant|p1b: Basculegion|slp
+|move|p1a: Froslass|Shadow Ball|p2b: Milotic
+|-damage|p2b: Milotic|18/202
+|-unboost|p2b: Milotic|spd|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2b: Milotic|Muddy Water|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Froslass|51/100
+|-damage|p1b: Basculegion|75/100 slp
+|
+|-heal|p1a: Froslass|57/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|81/100 slp|[from] Grassy Terrain
+|-heal|p2b: Milotic|30/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|42/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798141406
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|54/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798141408
+|move|p1a: Froslass|Shadow Ball|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent

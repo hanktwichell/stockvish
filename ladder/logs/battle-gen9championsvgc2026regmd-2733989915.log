@@ -1,0 +1,200 @@
+|t:|1798148969
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1717
+|player|p2|Opponent|169|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798148977
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1a: Gardevoir|Poison Touch|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|turn|1
+|
+|t:|1798148984
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798148991
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|73/154
+|-status|p1b: Indeedee|psn
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798148992
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1798148999
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Kingambit|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|7/171
+|cant|p1a: Gardevoir|flinch
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798149000
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798149006
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Heatran|Earth Power|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798149006
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1798149013
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|33/187
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|30/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798149020
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798149021
+|switch|p2b: Sneasler|Sneasler, L50, F|83/100
+|turn|7
+|
+|t:|1798149028
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|207/275
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Regidrago|123/275
+|cant|p1a: Regidrago|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798149035
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|61/100
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|turn|9
+|
+|t:|1798149042
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago
+|-damage|p1a: Regidrago|12/275
+|move|p1a: Regidrago|Earth Power|p2a: Salamence
+|-immune|p2a: Salamence
+|
+|upkeep
+|turn|10
+|
+|t:|1798149049
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent

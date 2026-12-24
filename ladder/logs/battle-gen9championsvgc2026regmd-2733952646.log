@@ -1,0 +1,295 @@
+|t:|1798142780
+|gametype|doubles
+|player|p1|Opponent|169|1829
+|player|p2|StockvishSalamence|1|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798142811
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798142827
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|133/172
+|-damage|p2b: Milotic|157/202
+|move|p2b: Milotic|Hypnosis|p1a: Salamence
+|-status|p1a: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Arcanine|143/172|[from] Grassy Terrain
+|-heal|p2b: Milotic|169/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|181/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798142842
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|129/172
+|cant|p2a: Arcanine|flinch
+|move|p2b: Milotic|Hypnosis|p1b: Rillaboom|[miss]
+|-miss|p2b: Milotic|p1b: Rillaboom
+|
+|-heal|p2a: Arcanine|139/172|[from] Grassy Terrain
+|-heal|p2b: Milotic|193/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798142857
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|126/207
+|-damage|p1b: Rillaboom|86/100|[from] Recoil
+|
+|-heal|p2a: Arcanine|149/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|138/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798142872
+|switch|p1a: Salamence|Salamence-Mega, L50, M|100/100 slp
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Salamence
+|-resisted|p1a: Salamence|2
+|-damage|p1a: Salamence|89/100 slp
+|move|p2a: Arcanine|Flare Blitz|p1b: Heatran
+|-start|p1b: Heatran|ability: Flash Fire
+|
+|-heal|p2a: Arcanine|159/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|150/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798142888
+|switch|p1a: Rillaboom|Rillaboom, L50, M|92/100
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|move|p2a: Arcanine|Head Smash|p1a: Rillaboom
+|-damage|p1a: Rillaboom|22/100
+|move|p1b: Heatran|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-heal|p1a: Rillaboom|28/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798142889
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|6
+|
+|t:|1798142904
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798142920
+|switch|p1b: Salamence|Salamence-Mega, L50, M|89/100 slp
+|turn|7
+|
+|t:|1798142935
+|switch|p2b: Rillaboom|Rillaboom, L50, F|150/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|cant|p1b: Salamence|slp
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|cant|p1a: Basculegion|slp
+|
+|-heal|p2b: Rillaboom|162/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798142950
+|move|p2a: Staraptor|Brave Bird|p1b: Salamence
+|-damage|p1b: Salamence|31/100 slp
+|-damage|p2a: Staraptor|129/162|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|98/207|[from] Recoil
+|-curestatus|p1b: Salamence|slp|[msg]
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|25/162
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798142950
+|switch|p1a: Rillaboom|Rillaboom, L50, M|28/100
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|9
+|
+|t:|1798142962
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1b: Salamence
+|-status|p1b: Salamence|slp|[from] move: Hypnosis
+|cant|p1b: Salamence|slp
+|
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798142974
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|3/162
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|cant|p1b: Salamence|slp
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798142985
+|-curestatus|p1b: Salamence|slp|[msg]
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Milotic|Muddy Water|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798142997
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Milotic|154/202
+|move|p2b: Milotic|Muddy Water|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|14/100
+|
+|-heal|p2b: Milotic|166/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798143002
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Milotic|121/202
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Muddy Water|p1b: Salamence|[miss]
+|-miss|p2b: Milotic|p1b: Salamence
+|
+|-heal|p2b: Milotic|133/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798143009
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Salamence|Draco Meteor|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|145/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798143014
+|move|p1b: Salamence|Hyper Voice|p2b: Milotic
+|-damage|p2b: Milotic|88/202
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|100/202|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798143018
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|112/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798143020
+|move|p1b: Salamence|Draco Meteor|p2b: Milotic|[miss]
+|-miss|p1b: Salamence|p2b: Milotic
+|move|p2b: Milotic|Muddy Water|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|StockvishSalamence

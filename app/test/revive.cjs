@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('Revival Blessing browser test skipped: Playwright is not installed.'); process.exit(0); }
 const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8');
-const { base, start, ready } = require('./serve.cjs');
+const { base, start, ready, think } = require('./serve.cjs');
 
 (async () => {
   const server = start(), errors = [];
@@ -20,7 +20,7 @@ const { base, start, ready } = require('./serve.cjs');
     await page.goto(base + '/');
     await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
     await page.selectOption('#format', 'gen9championsvgc2026regmc');
-    await page.selectOption('#quality', 'fast');
+    await think(page, 1.5);
     await page.click('text=Battle Assistant');
     await page.fill('#my-paste', fixture('team-revive.txt')); await page.dispatchEvent('#my-paste', 'input');
     await page.fill('#opp-paste', fixture('team-opp.txt')); await page.dispatchEvent('#opp-paste', 'input');

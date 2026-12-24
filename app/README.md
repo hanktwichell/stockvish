@@ -17,7 +17,7 @@ Supported regulations: every current Showdown VGC format from 2024 on. That incl
 Stockvish also runs entirely in the browser, from the project site's [`/app/`](https://hanktwichell.github.io/stockvish/app/) page. The same engine, simulator and usage stats run in Web Workers in your tab, and nothing is sent to a server. It works on a phone too.
 
 - **First load** downloads about 6 MB (the simulator and engine, about 1 MB compressed), plus 1 to 2 MB of usage stats and teams per regulation.
-- **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so **Deep** is slower than on the desktop app with all its cores.
+- **Speed.** Searches run on up to 6 threads (2 on devices with 4 GB of memory or less), so the same thinking time gets less done than in the desktop app with all its cores.
 - **Offline.** After the first visit it works without a connection (install it from the browser menu for an app icon). Regulations other than the newest need one online visit each first.
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
@@ -44,11 +44,11 @@ The first time you pick a regulation, the app downloads its usage stats (about 1
 
 ## Using it
 
-Pick a **Regulation** and a **Search depth** (Fast / Normal / Deep) in the top bar.
+Pick a **Regulation** in the top bar. In the Battle Assistant, the slider from **Speed** to **Depth** sets how long the engine thinks, from 1 to 30 seconds. More time makes the win chances steadier; it rarely changes the best play ([measurements](docs/BENCHMARKS.md#thinking-time)).
 
 ### Team Finder
 
-Click **Find best teams**. You can optionally:
+Click **Find best teams**. **Search** (Fast / Normal / Deep) sets how many teams and games it tries. You can optionally:
 
 - **Build around** Pokémon by name (the finder chooses their sets), or **leave out** others.
 - **Keep from your team:** paste one or more Pokémon under **Your team** in the Battle Assistant, then click the ones to keep. Their exact sets stay and the finder fills the other places.
@@ -145,7 +145,7 @@ Each result shows:
    - Under closed sheets, it also shows how fast each opponent could be.
    - A **Crits** toggle redoes every calc as a critical hit.
    - **Switch-ins:** the strongest hit each benched Pokémon (yours and theirs) would take if it came in now, with Intimidate on entry applied.
-4. **Find best move.** The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
+4. **Find best move.** A first answer comes within a few seconds and gets steadier until the thinking time is up. **Stop** ends it early and keeps the answer so far. The engine ranks your plays (move + target, Mega/Tera, or switch for each Pokémon) and shows the opponent's likely plays. Under the recommendation, a short **why** gives the numbers behind each action: damage and KO chance with who moves first, or how hard a switch-in gets hit. After the turn plays out, update the board and click **Next turn**. It counts down durations (including Encore, Taunt, Disable and Perish Song), turns drowsy into sleep, and marks the active Pokémon as no longer able to Fake Out. Then ask again.
    - **Compare engines** (Champions regulations, when Stockvish Dragonite is there) runs both engines on the board and lists their plays side by side, marking the plays both list. When they disagree, it's a close or tricky turn.
    - **Play a turn ▸** picks your play and their reply from every legal option. It starts on the engine's pick and likeliest reply after **Find best move**. The simulator plays the turn and the board moves to the result: HP, boosts, field, effects, KOs. It asks you who comes in after a KO or a U-turn, and whom Revival Blessing brings back. **◂ Back** undoes the turn, and **Same plays, other luck** replays it with other damage rolls, accuracy and speed ties. It's an analysis board for exploring lines. Choose **Engine picks (hidden until played)** as their reply to practice against the engine. It draws a human-like reply, picks its own switch-ins, and tells you what it played after each turn. Tick **Grade my play** and each of your plays is marked against the engine's ranking (Brilliant … Blunder, as in the game review), with your accuracy for the game so far.
    - **Copy link to this turn** (on an imported Showdown replay) copies a short link that opens that replay at that turn, from that side.
@@ -237,6 +237,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 - open-sheet preview, board, damage panel, Encore and best move
 - replay import, with the engine-vs-played comparison
 - the Team Finder
+- the thinking-time slider, with answers that update and Stop (`test/think.cjs`)
 - a team from a picture (`test/picture.cjs`, which draws its own team screen)
 - a match on video, as a file and in a shared tab (`test/watch.cjs`, which draws its own match)
 

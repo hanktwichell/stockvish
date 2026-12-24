@@ -1,0 +1,156 @@
+|t:|1798146822
+|gametype|doubles
+|player|p1|Opponent|170|1840
+|player|p2|Stockvishy|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798146830
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|-ability|p1b: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p2b: Basculegion
+|turn|1
+|
+|t:|1798146840
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|78/177
+|-damage|p2b: Basculegion|71/197
+|move|p2b: Basculegion|Last Respects|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p2a: Froslass|Blizzard|p1a: Talonflame
+|-damage|p1a: Talonflame|23/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798146852
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798146863
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Kingambit|139/207
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|151/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798146865
+|switch|p2a: Froslass|Froslass-Mega, L50, F|78/177
+|turn|3
+|
+|t:|1798146867
+|move|p1a: Indeedee|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|25/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|52/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|58/100|[from] Grassy Terrain
+|-heal|p2a: Froslass|89/177|[from] Grassy Terrain
+|-heal|p2b: Kingambit|37/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798146870
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|64/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798146872
+|switch|p2a: Basculegion|Basculegion, L50, M|71/197
+|turn|5
+|
+|t:|1798146875
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Last Respects|p1a: Indeedee
+|-immune|p1a: Indeedee
+|
+|-weather|none
+|-heal|p2a: Basculegion|83/197|[from] Grassy Terrain
+|-heal|p1b: Regidrago|70/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798146877
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Last Respects|p1a: Indeedee
+|-immune|p1a: Indeedee
+|move|p1b: Regidrago|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|20/197
+|
+|-heal|p2a: Basculegion|32/197|[from] Grassy Terrain
+|-heal|p1b: Regidrago|76/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798146879
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Indeedee|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

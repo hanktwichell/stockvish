@@ -1,0 +1,143 @@
+|t:|1798148454
+|gametype|doubles
+|player|p1|Opponent|102|1729
+|player|p2|Stockvishy|266|1734
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798148463
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|196/196
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798148465
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Rillaboom|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|175/182
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|cant|p2b: Golisopod|flinch
+|
+|-heal|p2b: Golisopod|182/182|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798148468
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1a: Heatran|Heat Wave|p2b: Pelipper|[spread] p2a,p2b
+|-resisted|p2b: Pelipper|1
+|-crit|p2b: Pelipper
+|-damage|p2a: Archaludon|163/196
+|-damage|p2b: Pelipper|133/166
+|-status|p2a: Archaludon|brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|111/196 brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot|p1a: Heatran|[from] lockedmove
+|-damage|p1a: Heatran|57/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Heatran|63/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|123/196 brn|[from] Grassy Terrain
+|-damage|p2a: Archaludon|111/196 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798148470
+|move|p2b: Pelipper|Helping Hand|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Helping Hand|[of] p2b: Pelipper
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|11/196 brn
+|-unboost|p2a: Archaludon|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|23/196 brn|[from] Grassy Terrain
+|-damage|p2a: Archaludon|11/196 brn|[from] brn
+|upkeep
+|
+|t:|1798148472
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|182/182
+|turn|4
+|
+|t:|1798148474
+|move|p1b: Rillaboom|Wood Hammer|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|1/196 brn
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1b: Rillaboom|83/100|[from] Recoil
+|move|p2a: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|13/196 brn|[from] Grassy Terrain
+|-damage|p2a: Archaludon|1/196 brn|[from] brn
+|upkeep
+|
+|t:|1798148474
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1798148476
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Golisopod|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Stockvishy
