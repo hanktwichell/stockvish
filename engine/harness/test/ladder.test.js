@@ -309,6 +309,20 @@ test('a rejoined game keeps the team, arm and spec it was dealt, and leaves the 
   fs.rmSync(dir, {recursive: true});
 });
 
+test('an answer the server already has is not sent again; a refused one is', async () => {
+  const kicked = [];
+  const c = Object.assign(Object.create(LadderClient.prototype), {log() {}, kick(g) { kicked.push(g.room); }});
+  const game = room => ({room, errors: [], attempts: 0, timers: {}, pending: null, busy: false, ended: false, last: {req: {rqid: 5}}});
+  const refuse = async msg => { const g = game(msg); c.onError(g, msg); await new Promise(r => setTimeout(r, 400)); return g; };
+  for (const msg of ["[Invalid choice] There's nothing to choose", '[Invalid choice] Sorry, too late to make a different move; the next turn has already started']) {
+    const g = await refuse(msg);
+    assert.strictEqual(g.pending, null); assert.strictEqual(g.attempts, 0); assert.deepStrictEqual(g.errors, [msg]);
+  }
+  assert.deepStrictEqual(kicked, []);
+  const bad = "[Invalid choice] Can't move: Kingambit's Protect is disabled";
+  assert.strictEqual((await refuse(bad)).pending.rqid, 5); assert.deepStrictEqual(kicked, [bad]);
+});
+
 test('best of three: whole matches, sheets always open, one deal a match, other formats left alone', async () => {
   const fs = require('fs');
   const format = FORMAT + 'bo3';
