@@ -10,8 +10,8 @@ cd $S/v$(node -p "require('$C').client")/engine
 while :; do
   [ ! -e $S/STOP-$BOT-bo3 ] || { echo "=== stop file"; exit 0; }
   n=$(node -e 'const fs=require("fs"),[S,f,B]=process.argv.slice(1),c=JSON.parse(fs.readFileSync(f)),G=S+"/bo3/games/",n={};
-    for(const x of fs.readdirSync(G)){if(!x.startsWith("game-"))continue;try{const m=JSON.parse(fs.readFileSync(G+x)),k=m.arm;n[k]=(n[k]||0)+1}catch{}}
-    const o=c.combos.map(x=>({file:S+"/teamfiles/"+x.file,arm:x.arm,spec:x.spec,left:Math.max(0,c.per-(n[x.arm]||0))}));
+    for(const x of fs.readdirSync(G)){if(!x.startsWith("game-"))continue;try{const m=JSON.parse(fs.readFileSync(G+x)),k=m.arm+m.spec;n[k]=(n[k]||0)+1}catch{}}
+    const o=c.combos.map(x=>({file:S+"/teamfiles/"+x.file,arm:x.arm,spec:x.spec,left:Math.max(0,c.per-(n[x.arm+x.spec]||0))}));
     fs.writeFileSync(S+"/bo3/combos-"+B+".json",JSON.stringify(o));console.log(o.reduce((a,x)=>a+x.left,0))' $S $C $BOT)
   [ "$n" -gt 0 ] || { echo "=== all matches played"; exit 0; }
   echo "=== $BOT: $n matches left, at $(date -u +%H:%M:%S)"
