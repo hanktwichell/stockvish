@@ -1,0 +1,142 @@
+|t:|1798137008
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1802
+|player|p2|Opponent|169|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798137016
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|200/200
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798137019
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|53/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Milotic|Hypnosis|p2b: Kingambit|[miss]
+|-miss|p1a: Milotic|p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798137021
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Milotic
+|-damage|p1a: Milotic|145/200
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|33/200
+|move|p1a: Milotic|Hypnosis|p2a: Whimsicott|[miss]
+|-miss|p1a: Milotic|p2a: Whimsicott
+|
+|-heal|p1a: Milotic|45/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798137023
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Kingambit|Iron Head|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|57/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798137025
+|switch|p1b: Kingambit|Kingambit, L50, F|203/203
+|turn|4
+|
+|t:|1798137028
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2a: Whimsicott|Encore|p1a: Milotic
+|-start|p1a: Milotic|Encore
+|move|p1a: Milotic|Protect||[still]
+|-fail|p1a: Milotic
+|move|p2b: Kingambit|Low Kick|p1b: Ninetales
+|-damage|p1b: Ninetales|117/152
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|69/200|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798137031
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|81/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798137032
+|switch|p1b: Kingambit|Kingambit, L50, F|203/203
+|turn|6
+|
+|t:|1798137034
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Milotic|Protect||[still]
+|-fail|p1a: Milotic
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|93/200|[from] item: Leftovers
+|-end|p1a: Milotic|Encore
+|upkeep
+|turn|7
+|
+|t:|1798137036
+|move|p2b: Kingambit|Iron Head|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|38/200
+|move|p2a: Regidrago|Dragon Energy|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Opponent
