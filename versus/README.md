@@ -2,8 +2,8 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- Salamence (`c25e1e54`) against Tyranitar v1.7 (`9347bdc0`), under ladder conditions, running on a fifth machine (branch `claude/versus-salamence2`) (`results/salamence2/`, `salamence2/`)
-- Dragonite v1.7 against Salamence (`c25e1e54`, no version number yet), under ladder conditions, running on a fourth machine (branch `claude/versus-salamence1`), its first match on our 15 teams (`results/salamence1/`, `salamence1/`)
+- Salamence v1.0 (`c25e1e54`) against Tyranitar v1.7 (`9347bdc0`), under ladder conditions, running on a fifth machine (branch `claude/versus-salamence2`) (`results/salamence2/`, `salamence2/`)
+- [Dragonite v1.7 against Salamence v1.0](#dragonite-v17-against-salamence-v10), under ladder conditions (`results/salamence1/`, `salamence1/`)
 - [Dragonite v1.7 against Tyranitar v1.5](#dragonite-v17-against-tyranitar-v15), the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
 - [Dragonite v1.7 against Tyranitar v1.4](#dragonite-v17-against-tyranitar-v14), under ladder conditions (`results/tyranitar4/`, `tyranitar4/`)
 - [Dragonite v1.6 against Tyranitar v1.4](#dragonite-v16-against-tyranitar-v14), the same games as v1.7 against v1.4 (`results/tyranitar5/`, `tyranitar5/`)
@@ -26,6 +26,16 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## Dragonite v1.7 against Salamence v1.0
+
+**Dragonite won 1,135-1,115 (50.4% ± 2.7)**: level; see `results/salamence1/RESULTS.md`.
+
+Dragonite `6a9105eb` against Salamence `c25e1e54`, with the same teams, order and sides as the matches against Tyranitar below. Salamence's
+engine is built for the processor it plays on and needs one with AMX to be at full strength (`salamence/docs/HANDOFF.md`).
+
+- Dragonite remembers earlier games, Salamence keeps nothing. Salamence's models of other engines stay off.
+- The two do well with quite different teams, so the result depends on the teams more than in the other matches.
 
 ## Dragonite v1.7 against Tyranitar v1.5
 
