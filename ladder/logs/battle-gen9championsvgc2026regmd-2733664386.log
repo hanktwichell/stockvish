@@ -1,0 +1,142 @@
+|t:|1798085780
+|gametype|doubles
+|player|p1|Opponent|170|1763
+|player|p2|Stockvish Bot|266|1902
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798085789
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798085795
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|158/224
+|-damage|p2b: Kingambit|168/207
+|move|p1a: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|111/207
+|-damage|p1a: Rillaboom|90/100|[from] Recoil
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2b: Kingambit|123/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|172/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798085799
+|move|p2b: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|52/100
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|59/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|21/207
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|105/224
+|-damage|p2b: Kingambit|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|161/224|[from] item: Sitrus Berry
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Farigiraf|175/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798085802
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798085815
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-damage|p2b: Basculegion|123/210
+|
+|-heal|p2a: Farigiraf|189/224|[from] Grassy Terrain
+|-heal|p2b: Basculegion|136/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798085820
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798085825
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-heal|p2a: Farigiraf|203/224|[from] Grassy Terrain
+|-heal|p2b: Basculegion|149/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798085828
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798085833
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p2a: Farigiraf|217/224|[from] Grassy Terrain
+|-heal|p2b: Basculegion|162/210|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798085835
+|move|p1b: Sneasler|Dire Claw|p2a: Farigiraf
+|-damage|p2a: Farigiraf|115/224
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvish Bot

@@ -3,8 +3,10 @@
 **Names (the owner, Dec 22, 2026).** Stockvish is the engine, and each model that plays has a name of its own. This
 folder's is **Stockvish Dragonite v1.x**: the search with its settings, value network and human model, frozen under
 one number. The numbers v1.0 to v1.3 are as they were; the owner renumbered the later ones on
-Dec 23: **v1.4** was called 1.3.1 (d26eae8d), **v1.5** 1.3.2 (059d7bc3, on the ladder now) and **v1.6** 1.3.3 (the candidate).
-Their data files were renamed with them (`vnet_v14.json`, `human_policy_v14.json`, which v1.5 uses too; `vnet_v16.json`,
+Dec 23: **v1.4** was called 1.3.1 (d26eae8d), **v1.5** 1.3.2 (059d7bc3; on the ladder as Stockvishy) and **v1.6** 1.3.3 (14e7b1fa).
+**v1.7** (6a9105eb) is on the ladder as Stockvish Bot. A version gets its number once it has passed its tests, is a candidate until then, and never
+changes it (`../docs/WORKING_TOGETHER.md`).
+The renumbered versions' data files were renamed too (`vnet_v14.json`, `human_policy_v14.json`, which v1.5 uses too; `vnet_v16.json`,
 `human_policy_v16.json`); commits and game records from before Dec 23 have the old names (`..._v131.json`, `..._v133.json`). The new engine rebuild, another session's, is **Stockvish Tyranitar
 vX.Y**. (In the team lists, Dragonite and Tyranitar are the Pokémon.)
 
@@ -166,12 +168,13 @@ For the App (built Dec 20, `web/test_best.js` checks it on live positions):
 
 | Message in | Answer |
 |---|---|
-| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
+| `{op: "best", id, log, request, ms, sheets: "open" \| "closed", teams?: [p1Export, p2Export], top?: 10, seed?, plays?: [choice...]}`: the battle's log so far as one player sees it, and that player's current `|request|` JSON (an object or its text) | `{op: "best", id, choice, policy: [[choice, p]...], values: [[choice, win]...], value, p1_win, sims, dets, sheets}` or `{op: "best", id, error}` |
 
 - `choice` is Showdown's choice string (`"move 1 2, move 3 -1 mega"`, `"switch 4, pass"`, `"team 1234"`): the
   likeliest choice of the search's mix (`pick=max`, which beat drawing from the mix 50-30 in Showdown). `policy` is
   that mix. `values` holds the `top` choices with the highest win chance against the opponent's predicted play,
-  best first. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
+  best first; `plays` are legal choices to value even where the search would leave them out (not Mega Evolving, a
+  second Protect in a row), and are in `values` whatever `top` is. `value` is the player's own win chance and `p1_win` player 1's. A team preview request answers the
   same way, with `playouts` in place of `sims`, `dets` and `values`. A request with a single legal choice answers
   at once (`forced: true`).
 - The position is built from the log and the request as the ladder player builds it (`harness/state.js`, bundled).
@@ -1446,3 +1449,92 @@ See the log at the end of this file.
   measured against Tyranitar or on the ladder.
 - Dec 23, **v1.7 as proposed**: v1.6's spec with `:rp=…/data/candidates/reply_v17.json:ag=1` added:
   `eng:2000:cts:pv=8000:rc=6:rh=…/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=…/vnet_v16.json:h=…/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:tp:own:rp=…/reply_v17.json:ag=1`.
+- Dec 23, **the human model 2.4 times faster** (the v1.8 candidate; the engine calls itself `1.8-candidate` from here). Nine tenths of a played-on game was
+  the model choosing the players' moves. It now works its embeddings and standardization out once as it loads, skips features that are 0,
+  uses eight-wide instructions where the processor has them (x86-64 with AVX2, tested for at run time; elsewhere as before), finds
+  features by number instead of by name, makes one damage estimate for both Pokémon, and has no hash maps. `bench_search`: `joint_probs`
+  79 to 33 us a side; four turns as people play them and the evaluation 500 to 240 us, so the move race and the preview race get
+  twice the games in the same time. The probabilities agree to about seven digits (rounding).
+- Dec 23, **tried for v1.8 and not taken**:
+  - *Full trust in the second look* (`hp=1` over 0.9): +0.09 ±0.21 points a move over 6,550 unseen turns.
+  - *Second Protects in a row among our own options* (`ag=2`): -0.06 ±0.36 on the first 858 turns, changing 10% of moves; stopped there.
+  - *A model of our own play for the games played on.* The human model fitted on 72,000 decisions of our own versions
+    predicts our next version's choices hardly better than the model of people does (1.422 against 1.440 a choice, 6,504 unseen
+    choices): what sets the engine's play apart isn't in features this cheap, so our side goes on playing as people do.
+  - *Sharing the first pass between the guesses* (`fp=1`, `$VGC_FIRST_PASS`). With hidden sheets the first pass plays every pair of
+    choices twice in each of the four guesses at their sets: on 27 real turns 605 ms of the 2 s on average and up to 2.2 s, so 8 of them
+    got no lookahead at all. Shared, it takes 87 ms and every turn gets one. Yet the moves are no better: -0.16 ±0.41 points a move over
+    1,352 hidden-sheet turns, and no better on turn 1 either (-0.19 ±1.28). The setting stays in the code, off.
+  - *More time to search.* 6 s a move against 2 s (about what three cores would give): -0.51 ±0.82 points a move on 266 hidden-sheet turns.
+    A small sample, but no sign that search time is what limits the engine, so v1.8 doesn't ask for a second thread.
+- Dec 23, **playing on beats the evaluation at naming the winner** (`src/bin/posval.rs`). A position's value taken as the mean of the value
+  network's after a few turns of the human model on both sides, scored against who really won, on 2,742 ladder positions no network was
+  trained on (1,184 games, log loss, each recalibrated the same way): the network alone 0.434; one turn on 0.420, two 0.418, four 0.422, eight 0.427,
+  to the end 0.428. Two turns are 0.016 ±0.010 better than the network. No refit of the network ever gained as much, so v1.8's first
+  aim was to teach the network those two-turn values (many positions, little noise), instead of single results.
+  - **Teaching it to the network doesn't work.** 636,000 positions from people's games, each labelled with the mean of 12 two-turn games. Trained
+    on the labels, networks do come closer to them (squared distance 0.0120 for v1.6's network, 0.0097 refitted, 0.0086 for one that also
+    sees every pair of foes: who hits whom how hard, who is faster), but name the winner no better: on 8,226 unseen ladder positions +0.0016 ±0.0040,
+    +0.0059 ±0.0057 (higher is worse); on people's 2,564, +0.0060 ±0.0092 and -0.0018 ±0.0100. Half labels and half results: -0.0020 ±0.0032 and
+    +0.0004 ±0.0074. What the two turns add is what a glance can't hold, so it has to be played: the lever is how the search spends its time on
+    played-on games (`mr`), which now cost half as much.
+- Dec 23, **v1.7 went 4-11 against one ladder regular** (34-13 against the rest; v1.6 was 30-12 against it with the same team and style). Asked by
+  the integrator whether the second look or `ag=1` misreads that bot. On 13 of those games: the second look predicts its replies better
+  than the human model alone (by 0.28 ±0.19 a decision; 0.32 ±0.09 against everyone else); replayed against its real replies, v1.6's
+  settings, each new part alone and both are worth the same (53.1% to 53.6%, ±3, 53 turns); the moves really played gained as much over
+  random ones as v1.6's did (14.9 and 14.1 points a turn); the rolls cost 7.5 points a game (3.6 for v1.6). At a true rate of 60% a 4-11
+  comes up about 1% of the time for one named opponent, more for the worst of several. So: probably luck, a small real drop not excluded,
+  preview not examined. Nothing changed. To be counted again with more games.
+- Dec 23, **Dragonite v1.6 beat Tyranitar v1.3 1,241-1,009 (55.2% ±2.4)**. Played by the Versus session: 2,250 games, 15 teams each way, hidden
+  sheets, no fallback in 22,519 decisions (`versus/results/tyranitar3/`). Rounds 1-5 53.0%, 6-10 57.3% (+4.4 ±3.9), so the memory of
+  earlier games probably helps. Won out of 150 with each team in Dragonite's hands: Gardevoir Trick Room 110, Floette + Garchomp-Z 105, Team A 102,
+  Floette Goodstuff 98, Raichu + Staraptor 95, Floette + Kingambit 88, A-Volcarona 83, Team S 79, Tyranitar Sand 79, Salamence + Kingambit 75, Team B 70,
+  Raichu + Salamence 67, The Martyrs 66, Froslass Veil 63, Perish Gengar 61. Perish Gengar is the only team Dragonite plays clearly worse than Tyranitar
+  does (-10 points); untested guess: Perish Song pays three turns later, past the main search's two. v1.6 and v1.7 now each play the same games against Tyranitar v1.4.
+- Dec 23, **how the search splits its 2 seconds makes no difference** (v1.8 candidate, 1,120 hidden-sheet ladder turns, points of win chance a move
+  over v1.7's `mr=4/0.5/1`): played on for two turns instead of four +0.06 ±0.40; two turns with 80% of the time (and `fp=1`) -0.02 ±0.55; four turns
+  with 80% +0.08 ±0.42. With the results above (more time, a shared first pass, a retaught network), the search is on a plateau: what it doesn't
+  know is what they will do and what they hold.
+- Dec 23, **the second look refitted, and told who the opponent is** (`fopp.py`, not in the repo yet; 1,494 decisions of v1.6's and v1.7's ladder games, all
+  later than its training games; surprise per decision, lower is better): the human model alone 2.33, v1.7's network 2.06, refitted on newer
+  ladder games counted three times 2.05, with a learned vector per regular (those with 80 decisions or more) 2.015. A bigger network or other ways of
+  comparing the actions do no better. A small, real gain; next: 5,000 newer open-sheet replays for the human model under it.
+- Dec 23, **the opponent model for v1.8** (`human_policy`; not adopted yet, the play test comes next). Four changes, each scored on games no model saw: the ladder
+  games of Dec 23 (306 games, 3,195 choices of the opponents'), people's replays of Dec 20-23 (711 games, 15,876 choices) and the older
+  held-out replays (370 games, 8,104). Surprise a choice, lower is better:
+
+  | model | ladder | newest replays | older replays |
+  |---|---|---|---|
+  | v1.7's (`human_policy_v16.json`) | 1.383 | 1.441 | 1.442 |
+  | the same network on newer replays and ladder games | 1.363 | 1.414 | 1.422 |
+  | and told who the opponent is | 1.336 | 1.412 | 1.421 |
+  | and a layer that compares the slot's options, smaller training steps | 1.307 | 1.384 | 1.402 |
+  | and 1.5 million choices of Reg M-A and M-B players, then a last round on M-D and the ladder | **1.302** | **1.351** | **1.370** |
+
+  - *Who the opponent is.* A learned vector for each of the 22 regulars with 60 games or more, one for the ladder's others, one for replays and one
+    for each older regulation. It moves the hidden layer and the linear part, so it costs nothing a move. Names in the model are the codes of
+    `games.json`; live, `who=FILE` turns a name into its code from a file that stays on the ladder machine (`oppWho` in the state). With
+    everyone taken for "ladder" an earlier version had 1.348 on regulars (1.326 knowing them, v1.7's 1.399) and 1.189 on the others (v1.7's
+    1.285, only 435 choices): most of the gain needs no name.
+  - *Comparing options* (`human::Pool`): each option's score sees the maximum and mean of all of the slot's options through a second layer. It costs
+    about half as much again as the scoring before, after the sums were kept in registers.
+  - **It doesn't play better** (Dec 24). The model with its refitted second look (surprise a decision of the reply network: ladder 2.25 to 2.02, people
+    2.45 to 2.31) against v1.7's settings, each choosing at 2 s, the choices judged by 512 played-out games each against what the other side really did
+    (`offeval --judge none --save`, then `--choices`), points of win chance a move:
+
+    | | 1,511 ladder turns, hidden sheets | 3,060 turns of people's games |
+    |---|---|---|
+    | the new opponent model | +0.06 ±0.44 | -0.13 ±0.31 |
+    | and 8 guesses at hidden sets, first pass shared (`nd=8:fp=1`) | +0.17 ±0.47 | |
+
+    The two choose the same move in half the turns, and where they differ it's by moves worth about the same. So a clearly better
+    prediction of people is worth no more than half a point a move. An early lean against it on people's games (-0.6 ±0.6 after 892 turns) was noise. The
+    judge plays on like v1.7's model, which may favour v1.7; two other judges are still to be asked. No v1.8 from this alone.
+- Dec 24, **Dragonite tunes its own spreads** (`src/bin/spreadtune.rs`, asked for by the owner). `spreadopt`'s 1v1 races proposed bulk that lost games, so
+  now games decide everything. Every game deals each of our six a candidate spread; blocks of eight games share opponent, previews and dice, and are
+  compared within the block; one Bayesian regression reads all six at once: what moving first, hitting hard and lasting are worth to *this* Pokémon on *this*
+  team, plus a remainder for each spread. Thompson sampling deals the next games and picks new candidates from the whole grid (any nature, any split).
+  First 400,000 games by the model of people's play at 3,400 a second, which count a tenth, then 60,000 in Dragonite's own style, one turn deep (`lite` in
+  `player.rs`, 140-270 a second), against people's play and against itself. Opponents (`tools/logs/tune_field.py`): 350 people's teams from the public replays and
+  the 50 sixes our bots meet most (`teambuilder/meta/ladder-field` on main), half of the games each, the latter previewing as they really do. The whole new team then meets the
+  old one in new games against 350 other people's teams, the regulars with spreads drawn anew. About 11 minutes a team.

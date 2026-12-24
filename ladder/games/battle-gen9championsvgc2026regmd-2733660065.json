@@ -1,0 +1,316 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733660065",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T04:02:16.000Z",
+ "version": "1.7",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733660065",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1821,
+  "ratingAfter": 1840,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind",
+     "Heat Wave",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects",
+     "Liquidation"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1812,
+  "preview": [
+   "Gardevoir",
+   "Basculegion",
+   "Regidrago",
+   "Indeedee-F",
+   "Pikachu",
+   "Talonflame"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Basculegion",
+   "Regidrago"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Expanding Force",
+     "Protect"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Unburden",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Protect",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.7.json:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1:path=v1.7/engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 7200 value 0.768",
+    "own +0.100",
+    "oppbring {\"mons\":[{\"name\":\"Gardevoir\",\"lead\":0.488,\"bring\":0.915},{\"name\":\"Basculegion\",\"lead\":0.183,\"bring\":0.773},{\"name\":\"Regidrago\",\"lead\":0.353,\"bring\":0.715},{\"name\":\"Indeedee-F\",\"lead\":0.333,\"bring\":0.650},{\"name\":\"Pikachu\",\"lead\":0.194,\"bring\":0.366},{\"name\":\"Talonflame\",\"lead\":0.448,\"bring\":0.581}],\"leads\":[{\"lead\":[\"Gardevoir\",\"Talonflame\"],\"p\":0.194},{\"lead\":[\"Gardevoir\",\"Indeedee-F\"],\"p\":0.109},{\"lead\":[\"Regidrago\",\"Talonflame\"],\"p\":0.109},{\"lead\":[\"Gardevoir\",\"Regidrago\"],\"p\":0.088},{\"lead\":[\"Regidrago\",\"Indeedee-F\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 1
+    }
+   ],
+   "memory": 91
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 35497 rows 46 cols 47 dets 4 value 0.759 time 2003 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 3 2",
+     "p": 0.992
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 57160 rows 2 cols 1 dets 4 value 0.588 time 2011 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.907",
+    "sims 41103 rows 27 cols 47 dets 4 value 0.759 time 2002 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.666
+    },
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.292
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.041
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.804",
+    "sims 39658 rows 27 cols 47 dets 4 value 0.946 time 2002 human 0.724"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.964
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.036
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.804",
+    "sims 25752 rows 47 cols 47 dets 4 value 0.985 time 2007 human 0.724"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.768
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.084
+    },
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.07
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.057
+    },
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.017
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.737",
+    "sims 31946 rows 41 cols 35 dets 4 value 1.000 time 2009 human 0.663"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.168
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.167
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.166
+    },
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.166
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.166
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

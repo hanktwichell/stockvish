@@ -521,7 +521,8 @@
    "start": "2026-12-23T19:00:08Z",
    "end": null,
    "accounts": [
-    "Stockvish Bot"
+    "Stockvish Bot",
+    "StockvishDragonite"
    ],
    "engine": "6a9105e",
    "player": "v1.6 with a second look at the opponent's reply: once every pair of moves has been tried, another network corrects its guess of what they will do from what the search has seen, and it expects a second Protect in a row",
@@ -547,8 +548,16 @@
       "team": "Team A (run5 built-02)",
       "style": "greedy",
       "start": "2026-12-23T19:00:08Z",
-      "end": null,
+      "end": "2026-12-24T04:26:45Z",
       "why": "the pair v1.6 has just played 250 games with, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "greedy",
+      "start": "2026-12-24T04:26:45Z",
+      "end": null,
+      "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
      }
     ],
     "standIn": "Stockvish Bot"
@@ -859,6 +868,11 @@
    "date": "2026-12-24T03:23:57Z",
    "takes_effect": "now",
    "change": "Tyranitar v1.6 takes over StockvishTyranitar from v1.5, as the owner asked, and goes on with the same team, for 250 games. v1.5’s round ends early."
+  },
+  {
+   "date": "2026-12-24T04:26:45Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: Team A Fake Out (forge), greedy, for 250 games (a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams)."
   }
  ]
 }

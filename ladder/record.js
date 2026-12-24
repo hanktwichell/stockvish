@@ -137,6 +137,12 @@ function setLine(m) {
   return `${m.species}${m.fainted ? ' (fainted)' : ''}${bits.length ? ': ' + bits.join(' · ') : ''}`;
 }
 
+/** Writes a file only when its text changed: thousands of games are already there. */
+function put(file, text) {
+  try { if (fs.readFileSync(file, 'utf8') === text) return; } catch {}
+  fs.writeFileSync(file, text);
+}
+
 function main() {
   for (const d of ['logs', 'replays', 'games']) fs.mkdirSync(path.join(OUT, d), {recursive: true});
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
@@ -177,8 +183,8 @@ function main() {
       thinking: g.thinking || null,   // each decision: turn, choice, the engine's info line and policy (or why it fell back)
       p1: info.sides.p1.name || 'p1', p2: info.sides.p2.name || 'p2',
     };
-    fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
-    fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
+    put(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
+    put(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
     // v1.3 and later by the player that played it (its value net, and `tp` for v1.5, which has v1.4's nets; the files were named v131 until Dec 23), so a game running at a switch keeps its own version; earlier ones by start time
     const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));   // Tyranitar plays from a folder named after its version (v1.2 from tyranitar-v0.1, its name until Dec 23)
     rec.version = ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /reply_v17\.json/.test(String(g.player || '')) ? '1.7' : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
@@ -188,7 +194,7 @@ function main() {
     const oppId = String(oppName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     if (labels && oppId) met[g.room] = [crypto.createHash('sha256').update(labels.salt + oppId).digest('hex').slice(0, 10), labels.ranks[oppId] ?? null];
     const {p1, p2, ...data} = rec;
-    fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
+    put(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
     games.push(rec);
   }
   games.sort((a, b) => a.date.localeCompare(b.date));

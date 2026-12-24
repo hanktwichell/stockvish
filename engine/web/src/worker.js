@@ -7,6 +7,7 @@
 // id, choice, policy, values, value, p1_win, sims} (team preview too: the request says which), or {op: 'best', id,
 // error}. The position is built from the log as the player sees it and the request, as the ladder player builds it
 // (harness/state.js); on closed sheets the engine fills what wasn't seen from usage.
+// `plays: [choice, ...]` (optional) are valued too, even those the search would leave out, and are always in `values`.
 // Policy: the same message with op 'policy', `who: 'self'|'opp'` and `top` -> {op: 'policy', id, side, policy:
 // [[choice, p, label]...]}: the human model's distribution over that side's joint choices, no search (`label` in
 // words, "Fake Out 1, Tailwind"); team preview: this side's [[team string, p]...].
@@ -71,6 +72,7 @@ function positionOf(d) {
 /** The decision for one player: see the header. */
 async function best(d) {
   const {state, mode} = positionOf(d);
+  if (Array.isArray(d.plays)) state.plays = d.plays;
   await engine();
   const out = JSON.parse(call(E.vgc_best, JSON.stringify(state), d.ms || 1000, (d.seed || 1) >>> 0, d.top || 10));
   return {op: 'best', id: d.id, sheets: mode === 'ots' ? 'open' : 'closed', ...out};
