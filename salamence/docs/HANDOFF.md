@@ -7,7 +7,7 @@
 
 ## Known faults, both in what the engines share
 - **Figy Berry**: a set with one ends in "unknown item figyberry" (`engine/src/position.rs`, `item_id`), and the harness plays its fallback. Three times in the 3,600 games, once to Tyranitar.
-- **Revival Blessing**: when the user's side has to pick who comes back, the engine isn't told that the switch is a revival, so Showdown refuses the choice and the harness plays its fallback. Two games in the 3,600, one of them Dragonite v1.6's.
+- **Revival Blessing**: when the user's side has to pick who comes back, the engine isn't told that the switch is a revival, so Showdown refuses the choice and the harness turns to its fallback. Two games in the 3,600, one of them Dragonite v1.6's. The fallback is refused as well: `benchIndices` in `engine/harness/lib/choices.js` never offers a fainted Pokémon. Both places need the fix.
 
 ## Build and run
 1. `cd salamence && RUSTFLAGS="-C target-cpu=native" cargo build --release`, **on the machine that will play**. The program picks up the
