@@ -1,0 +1,212 @@
+|t:|1798100352
+|gametype|doubles
+|player|p1|Opponent|265|1532
+|player|p2|Stockvishy|266|1634
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798100378
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|turn|1
+|
+|t:|1798100391
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Gholdengo
+|-damage|p1b: Gholdengo|36/100
+|-status|p1b: Gholdengo|par
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Raichu|88/137
+|-damage|p2b: Heatran|189/198
+|move|p1b: Gholdengo|Shadow Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Gholdengo|26/100 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798100394
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798100406
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Rillaboom|190/207|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|-heal|p2a: Rillaboom|202/207|[from] Grassy Terrain
+|-heal|p2b: Heatran|198/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798100406
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|3
+|
+|t:|1798100421
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|24/198
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|80/100
+|-damage|p2a: Rillaboom|190/207|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|17/100
+|-damage|p1b: Staraptor|53/100
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Heatran
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|164/207
+|-heal|p1a: Sinistcha|25/100|[from] drain|[of] p2a: Rillaboom
+|
+|-heal|p2a: Rillaboom|176/207|[from] Grassy Terrain
+|-heal|p2b: Heatran|36/198|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|30/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798100437
+|move|p1b: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Heatran
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|40/100
+|-damage|p2a: Rillaboom|168/207|[from] Recoil
+|move|p1a: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1a: Sinistcha|100/100
+|
+|-heal|p2a: Rillaboom|180/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798100437
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|turn|5
+|
+|t:|1798100449
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|33/100
+|cant|p1b: Staraptor|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|22/100
+|-damage|p2a: Rillaboom|173/207|[from] Recoil
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Sneasler|[spread] p2b
+|-miss|p1a: Sinistcha|p2a: Rillaboom
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|125/157
+|-status|p2b: Sneasler|brn
+|
+|-heal|p2b: Sneasler|134/157 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|185/207|[from] Grassy Terrain
+|-damage|p2b: Sneasler|125/157 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798100463
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|82/100
+|-damage|p2b: Sneasler|99/157 brn|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|77/207
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|13/100
+|-damage|p2a: Rillaboom|71/207|[from] Recoil
+|
+|-heal|p2b: Sneasler|108/157 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|83/207|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|88/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|99/157 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798100472
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|70/100
+|-damage|p2b: Sneasler|73/157 brn|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Rillaboom
+|
+|-damage|p2b: Sneasler|64/157 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798100479
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-damage|p2b: Sneasler|55/157 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798100488
+|switch|p1a: Sinistcha|Sinistcha, L50|70/100
+|-heal|p1b: Staraptor|38/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|32/100
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Sneasler
+|
+|win|Opponent
