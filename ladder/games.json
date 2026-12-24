@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:40:16.225Z",
+ "updated": "2026-12-24T17:40:46.602Z",
  "versions": [
   {
    "version": "1.0",
@@ -927,6 +927,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733897250",
+   "date": "2026-12-24T17:39:18.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1757,
+   "ratingAfter": 1734,
+   "oppRating": 1698,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Staraptor",
+    "Arcanine-Hisui",
+    "Rillaboom",
+    "Gholdengo"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Floette-Eternal",
+    "Kingambit",
+    "Rillaboom",
+    "Salamence",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733897250",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733897250.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733897250.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733897014",
    "date": "2026-12-24T17:38:42.000Z",
