@@ -13,7 +13,7 @@ table{width:100%;border-collapse:collapse;border-top:2px solid var(--text)}
 th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
 thead th{color:var(--muted);font-size:15px;padding-block:6px}
 .pic{width:76px}.pic img{display:block;max-width:60px;height:44px;object-fit:contain;margin:auto}
-tbody th{font-weight:600}
+tbody th{font-weight:600}th small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 .elo{text-align:right;font:600 27px/1.2 var(--display);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .pm{text-align:right;color:var(--muted);width:4.2em;font-variant-numeric:tabular-nums;white-space:nowrap}
 thead .elo{font:inherit;font-size:15px}
@@ -26,8 +26,7 @@ p{color:var(--muted);font-size:16px;margin:20px 0 0}a{color:var(--accent)}
 <main><h1>Engine Elo</h1>
 <table><thead><tr><th class="pic"></th><th scope="col">Engine</th><th scope="col" class="elo">Elo</th><th scope="col" class="pm">95% ±</th></tr></thead><tbody id="rows"></tbody></table>
 <p>Estimated from our <a href="../../ladder/">Showdown ladder games</a> and the <a href="../">matches between versions</a>, on the ladder’s scale. Each ± is against Dragonite v1.5. <span id="when"></span></p>
-<p>Dragonite v1.8 and Tyranitar v1.6 and v1.7 share a row with the version they play like. What they changed is for best-of-three with open team sheets, or for games past turn 40.</p>
-<p>A version gets its row after 100 games.</p>
+<p>A version gets its rating after 100 games.</p>
 <p>Tyranitar v1.1 and v1.0 never played the ladder. Their ratings come only from matches where both sides saw full teams.</p>
 </main>
 <script>
@@ -36,7 +35,7 @@ fetch('elo.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   for(const e of d.engines){const tr=body.insertRow(),mon={d:'dragonite',t:'tyranitar',s:'salamence'}[e.key[0]];
     const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/ani/${mon}.gif`;im.alt='';pic.append(im);
     const th=document.createElement('th');th.scope='row';th.textContent=e.name;tr.append(th);
-    const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo;const pm=tr.insertCell();pm.className='pm';pm.textContent='±'+e.pm}
+    const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo??'–';const pm=tr.insertCell();pm.className='pm';if(e.elo)pm.textContent='±'+e.pm;else{const s=document.createElement('small');s.textContent=`${e.ladder+e.matches} games so far`;th.append(s)}}
   document.getElementById('when').textContent='Updated '+new Date(d.updated*1000).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
 });
 </script></body></html>
