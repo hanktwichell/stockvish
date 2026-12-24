@@ -1,1 +1,12 @@
-{"human":"(draft)","groups":"(draft)","trust":["(draft)"]}
+{
+ "human": "The best people give up about 8 to 9 points of win chance a turn against the engine’s best play. That isn’t 8 points of mistakes: a turn is a guessing game, a good player mixes several plays, and even Stockvish Dragonite gives up 4.5 when it’s judged like this. People who finish higher play a little better, but only by about a point.",
+ "groups": "Best-of-three games with open sheets, December 2026, on turns where the game was still open. ± is the 95% margin. The judge is a build of Dragonite, which flatters engines, Dragonite most of all.",
+ "trust": [
+  "<b>It notices copying, not talent.</b> Somebody who plays Stockvish’s move every turn stands out within a few matches. Help on a quarter of the turns mostly doesn’t show, even after 20.",
+  "<b>That’s the best case.</b> The advice came from the same engine that judges, and was put in place of tournament players’ own moves. Nobody known to have had help was in the data.",
+  "<b>Other engines are hard to see.</b> We tested three, all ours, with about one team each. Bots written by others play about as well as people do, and go unnoticed.",
+  "<b>Most flags would be wrong.</b> If 1 player in 100 copied every move, about 1 flag in 4 would be right after two or three matches. For our engines playing on their own it’s about 1 in 10, after 12 matches.",
+  "<b>Winning doesn’t set it off.</b> None of the 185 matches by players who finished in a top 16 scored over 2.33.",
+  "<b>Normal habits are allowed for.</b> Switching out to reset a Choice item is part of the model of human play. And each turn is judged with the stat points a player could have worked out by then."
+ ]
+}

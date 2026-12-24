@@ -543,11 +543,14 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .fair-curves path.engines { fill: color-mix(in srgb, var(--warn) 18%, transparent); }
 .fair-curves path.line { fill: none; stroke: var(--blue); stroke-width: 2; }
 .fair-curves path.engines.line { stroke: var(--warn); stroke-dasharray: 6 4; }
+.fair-curves path.followers { fill: color-mix(in srgb, var(--plum) 14%, transparent); }
+.fair-curves path.followers.line { stroke: var(--plum); stroke-dasharray: 2 3; }
 .fair-curves .base { stroke: var(--line); }
 .fair-curves line.me { stroke: var(--text); stroke-width: 2; }
 .fair-curves .key { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
 .fair-curves .key i { width: 18px; border-top: 2px solid var(--blue); }
 .fair-curves .key i.engines { border-top: 2px dashed var(--warn); }
+.fair-curves .key i.followers { border-top: 2px dotted var(--plum); }
 .fair-play tr.me td { background: var(--mark); }
 .fair-person td { vertical-align: top; }
 .fair-groups tr.engine td { background: color-mix(in srgb, var(--warn) 8%, transparent); }

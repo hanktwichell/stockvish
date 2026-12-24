@@ -29,7 +29,7 @@ const v = fairStudy.variance;
 assert.ok(scoreOf(40, 60 * v, 60).oneIn <= fairStudy.people.count + 1, 'no rarer than one in the people tested');
 assert.equal(scoreOf(0, 0, 0).z, 0);
 assert.ok(scoreOf(10, 20 * v, 20).z > scoreOf(10, 80 * v, 80).z, 'the same excess over more turns is less unusual');
-assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 15 * v, 15).caught < fairStudy.least, 'one match is too little');
+assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 12 * v, 12).followed < fairStudy.least, 'one match is too little');
 
 // A whole check with a stand-in engine that likes the first legal play best.
 const LOG = (sheets: boolean) => ['|gametype|doubles', '|player|p1|Ann|1|', '|player|p2|Ben|2|', '|gen|9', '|tier|[Gen 9 Champions] VGC 2026 Reg M-D', '|poke|p1|Garchomp, L50|', '|poke|p1|Sneasler, L50|', '|poke|p2|Heatran, L50|', '|poke|p2|Rillaboom, L50|', '|teampreview|4',

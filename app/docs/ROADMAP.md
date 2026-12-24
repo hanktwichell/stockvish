@@ -69,6 +69,8 @@ This is a living plan. Move items between sections as they land or get repriorit
    - More engines, above all ones we didn't write, and people known to have had help. It has only been checked on three engines of ours with a team each.
    - Show what a match gave away about stat points in the Battle Assistant's best-of-three mode: `spread-evidence.ts` already works it out.
    - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
+   - Somebody who asks an engine only on the big decisions: `advice.ts` must save the advised values first, so the turns aren't picked by the judge's own.
+   - More Scarlet/Violet games (Reg I has open sheets): 60 turns so far say nothing.
    - Learn from more games: a season of tournament logs would tell the best players from the rest more surely.
 
 0. **The meta forecast, next steps.**

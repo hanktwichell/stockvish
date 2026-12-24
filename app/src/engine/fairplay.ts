@@ -87,8 +87,8 @@ export interface FairPerson {
   oneIn: number;
   /** Over the open turns (game not decided) with the whole play in the log: win chance given up, share of engine picks. */
   open: number; givenUp: number | null; picks: number | null;
-  /** How often known engines are caught with this many turns, in per cent: what "nothing unusual" is worth. */
-  caught: number;
+  /** How often the check notices, with this many turns and in per cent: engines playing on their own, and people who follow Stockvish on every turn. What "nothing unusual" is worth. */
+  caught: number; followed: number;
   turns: FairTurn[];
 }
 export interface FairReport { people: FairPerson[]; left: { id: string; why: string }[]; ms: number }
@@ -112,7 +112,7 @@ function between(points: [number, number][], x: number): number {
 }
 export function scoreOf(excess: number, variance: number, decisions: number) {
   const { phi, tau, count, highest } = model.people, z = decisions ? excess / Math.sqrt(phi * variance + (tau * decisions) ** 2) : 0;
-  return { z, oneIn: Math.min(1 / tail(z), (count + 1) / (highest.filter(x => x >= z).length + 1)), caught: between(model.caught as [number, number][], decisions) };
+  return { z, oneIn: Math.min(1 / tail(z), (count + 1) / (highest.filter(x => x >= z).length + 1)), caught: between(model.caught as [number, number][], decisions), followed: between(model.followed as [number, number][], decisions) };
 }
 
 /** Check one player's games (`player`), or both players of every game. Only open team sheets: that's what was measured. */
@@ -143,7 +143,7 @@ export async function checkFairPlay(engine: RustEngine, games: { id: string; loa
       const known = guesses.get(match)!, nth = mates.findIndex(m => m.r === r);
       for (const side of sides) {
         const key = toId(r.players[side]) || `player ${side + 1}`, opponent = r.players[1 - side];
-        if (!people.has(key)) people.set(key, { name: r.players[side], games: [], matches: 0, decisions: 0, skipped: {}, excess: 0, variance: 0, z: 0, oneIn: 2, open: 0, givenUp: 0, picks: 0, caught: 0, turns: [] });
+        if (!people.has(key)) people.set(key, { name: r.players[side], games: [], matches: 0, decisions: 0, skipped: {}, excess: 0, variance: 0, z: 0, oneIn: 2, open: 0, givenUp: 0, picks: 0, caught: 0, followed: 0, turns: [] });
         const p = people.get(key)!, entry = { id, side, opponent, decisions: 0 };
         p.games.push(entry);
         met.set(key, (met.get(key) || new Set()).add(match)); p.matches = met.get(key)!.size;

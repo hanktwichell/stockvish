@@ -26,7 +26,7 @@ const LOG = sheets => ['|gametype|doubles', '|player|p1|Ann <b>|1|', '|player|p2
     // What it was measured on is there before anything is checked.
     await page.waitForSelector('.fair-groups');
     const study = await page.locator('#fair-study').innerText();
-    assert.match(study, /finished in the top 16/); assert.match(study, /Engine: Dragonite/); assert.doesNotMatch(study, /draft|undefined|NaN/);
+    assert.match(study, /finished in the top 16/); assert.match(study, /Follows Stockvish every turn/); assert.doesNotMatch(study, /draft|undefined|NaN/);
 
     const check = async log => { await page.fill('#fair-source', log); await page.click('#fair-go'); await page.waitForSelector('#fair-result .card, #fair-progress .error', { timeout: 120000 }); return page.locator('#fair-result').innerText(); };
     const text = await check(LOG(true));
