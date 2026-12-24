@@ -2,6 +2,8 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [The newest versions in sets of three](#the-newest-versions-in-sets-of-three), open team sheets: Dragonite v1.8 against Salamence v1.0 (`results/salamence3/`, `salamence3/`),
+  Dragonite v1.8 against Tyranitar v1.8 (`results/tyranitar7/`, `tyranitar7/`), Salamence v1.0 against Tyranitar v1.8 (`results/salamence4/`, `salamence4/`)
 - [Salamence v1.0 against Tyranitar v1.7](#salamence-v10-against-tyranitar-v17), under ladder conditions (`results/salamence2/`, `salamence2/`)
 - [Dragonite v1.7 against Salamence v1.0](#dragonite-v17-against-salamence-v10), under ladder conditions (`results/salamence1/`, `salamence1/`)
 - [Dragonite v1.7 against Tyranitar v1.5](#dragonite-v17-against-tyranitar-v15), the same games as v1.7 against v1.4 (`results/tyranitar6/`, `tyranitar6/`)
@@ -26,6 +28,16 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+
+## The newest versions in sets of three
+
+Running since December 24, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd98905d`) improve best-of-three play with open team sheets, and with
+hidden teams are meant to play like the versions already matched below. So these matches use the best-of-three ladder's rules: each side sees the other's
+items, moves and natures, and remembers the earlier games of the set (Salamence remembers nothing).
+
+- Every ordered pairing of the 15 teams, 3 sets each: 675 sets, 2,025 games. All three games of a set are played, whatever the score.
+- Both players have a new name each set, so nothing is remembered from one set to the next.
+- `ladder/match.js` with `SETS=3`; the settings are in each match's `run.sh`.
 
 ## Salamence v1.0 against Tyranitar v1.7
 
