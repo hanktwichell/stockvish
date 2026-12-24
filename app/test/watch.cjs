@@ -162,7 +162,7 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     if (marks) { assert.match(plays, /Whimsicott: Tailwind/); assert.doesNotMatch(plays, /Mega Evolve/, 'nobody Mega Evolved'); }
     // Charizard didn't Mega Evolve, which the engine's search leaves out: it goes back to that play once it has time.
     if (marks && await page.evaluate("S.rustOps.includes('plays')")) {
-      await page.waitForFunction(() => /Charizard: Heat Wave/.test(document.querySelector('.watch-plays tr:nth-child(2) td:nth-child(2)')?.textContent || ''), null, { timeout: 90000 });
+      await page.waitForFunction(() => /Charizard: Heat Wave/.test(document.querySelector('.watch-plays tr:nth-child(2) td:nth-child(2)')?.textContent || ''), null, { timeout: 90000 }).catch(async e => { throw new Error(`the left side's first turn was never marked: ${await page.innerText('#watch-recap')}`, { cause: e }); });
       if (process.env.UI_DEBUG) console.log(await page.innerText('.watch-plays'));
     }
     if (!marks) assert.equal(await page.locator('.watch-recap .grade').count(), 0);

@@ -472,8 +472,10 @@ const Watch = (() => {
     // With time on its hands (a long turn, a paused video, the end of a game), it goes back to the turns it had to rush,
     // and to those where somebody made a play it hadn't looked at.
     for (let x; S.rustAvailable && on() && (x = entries.find(x => x.game === e.game && x.boards && (x.depth < 2 || x.wanted) && !x.failed));) {
+      const learned = x.relearned;
       await think(x, 2, on);
-      if (on() && (x.depth < 2 || x.wanted)) x.failed = true;
+      // Not if it only stopped to start over with sets it has learned more about.
+      if (on() && x.relearned === learned && (x.depth < 2 || x.wanted)) x.failed = true;
     }
   }
   async function think(e, depth, on) {
@@ -487,10 +489,14 @@ const Watch = (() => {
       if (!S.rustAvailable) { await judgeBuiltIn(e, on); return; }
       const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
       e.legal = pos.map(p => p.labels);
+      if (!e.depth) Object.assign(e, { ranked: null, human: null, also: null }); // from the start, maybe with other sets
       while ((e.depth < depth || e.wanted) && on()) {
         // `again`: only to value the plays that were made, so the verdict on the position stays.
-        const again = !!e.wanted && e.depth >= depth, ms = DEPTHS[again ? depth - 1 : e.depth], next = after(e), wanted = pos.map((p, i) => (next?.story ? unlooked(e, i, didOf(next, i)) : []));
-        e.asked = JSON.stringify(next?.story?.did);
+        const again = !!e.wanted && e.depth >= depth, ms = DEPTHS[again ? depth - 1 : e.depth], next = after(e), told = JSON.stringify(next?.story?.did);
+        // What it was asked about before, it's asked again: every look ranks the plays anew.
+        const wanted = pos.map((p, i) => (!next?.story ? [] : told === e.asked && e.also?.[i].length ? e.also[i] : unlooked(e, i, didOf(next, i))));
+        e.asked = told;
+        e.also = wanted;
         e.wanted = false;
         owed = wanted.some(w => w.length);
         const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
