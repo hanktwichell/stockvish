@@ -4,7 +4,7 @@
  * damage calculations and simple tactical rules, then combines the two Pokémon's choices.
  */
 import { toID, type PSBattle, type PSPokemon } from '../ps.ts';
-import { monOptions, jointChoiceString, forcedSwitchChoices, type MonAction } from './choices.ts';
+import { monOptions, jointChoiceString, forcedSwitchChoices, isReviving, type MonAction } from './choices.ts';
 import { damage, bestHit, monValue } from './eval.ts';
 import { isSpread } from './calc.ts';
 import type { Rng } from '../data/sets.ts';
@@ -123,6 +123,9 @@ function scoreOptions(battle: PSBattle, sideIdx: number, pos: number, options: M
       s = (me.boosts.atk + me.boosts.spa >= 2) ? 0.02 : 0.32 * (1 - myThreat);
     } else if (RECOVERY.has(id)) {
       s = (1 - me.hp / me.maxhp) * 0.55;
+    } else if (id === 'revivalblessing') {
+      // A teammate back at half HP: worth more than most plays, and nothing at all while everyone stands.
+      s = side.pokemon.some((p: PSPokemon) => p.fainted) ? 0.5 : -1;
     } else if (['reflect', 'lightscreen', 'auroraveil'].includes(id)) {
       s = side.sideConditions[id] ? -1 : 0.3;
       if (id === 'auroraveil' && !['snowscape', 'hail'].includes(battle.field.weather)) s = -1;
@@ -158,13 +161,18 @@ export function policyChoice(battle: PSBattle, sideIdx: number, rng: Rng, opts: 
     const foes = aliveFoes(battle, sideIdx);
     let best = opts2[0], bestScore = -Infinity;
     for (const c of opts2) {
-      const ids = [...c.matchAll(/switch (\d)/g)].map(m => Number(m[1]));
       let sc = 0;
-      for (const i of ids) {
+      c.split(', ').forEach((part, pos) => {
+        const i = Number(/^switch (\d+)$/.exec(part)?.[1]);
+        if (!i) return;
         const p = side.pokemon[i - 1];
+        // Whoever Revival Blessing brings back has half its HP: judge it as it will be.
+        const was = isReviving(side, pos) ? { hp: p.hp, fainted: p.fainted, status: p.status } : null;
+        if (was) { p.hp = Math.ceil(p.maxhp / 2); p.fainted = false; p.status = ''; }
         const h = bestHit(battle, p, foes, monValue);
         sc += (h?.value || 0) - threatOn(battle, p, foes) * 0.8 + p.hp / p.maxhp * 0.2;
-      }
+        if (was) Object.assign(p, was);
+      });
       sc += rng() * 0.15;
       if (sc > bestScore) { bestScore = sc; best = c; }
     }
