@@ -1,4 +1,4 @@
-//! Dragonite tunes a team's stat points and natures by playing: `spreadtune TEAMS FIELD [team=N] [stages=human/human:300000:6:0.1,lite/human+lite:60000:4:1] [block=8]
+//! Dragonite tunes a team's stat points and natures by playing: `spreadtune TEAMS FIELD [team=N] [stages=human/human:400000:6:0.2,lite/human+lite:70000:4:1] [block=8]
 //! [threads=4] [seed=1] [leads=FILE] [share=0.5] [lock=I,J] [check=FIELD2] [cplay=lite/human+lite] [cgames=20000] [out=FILE] [log=FILE] [new=FILE]`.
 //!
 //! Every game gives each of our Pokémon one of its candidate spreads. Games come in blocks of `block` that share the opponent (a team
@@ -37,7 +37,7 @@ use vgc::team::{calc_stats, parse_team_file, to_paste, PokemonSet};
 const F: usize = 8;
 /// How much the worth of each feature may differ from 0 (one standard deviation, in win chance for going from 0 to 1), and of a
 /// spread's own remainder.
-const PRIOR: [f64; F] = [0.12, 0.08, 0.15, 0.10, 0.10, 0.15, 0.10, 0.10];
+const PRIOR: [f64; F] = [0.17, 0.11, 0.21, 0.14, 0.14, 0.21, 0.14, 0.14];
 const REST: f64 = 0.006;
 
 #[derive(Clone)]
@@ -465,7 +465,7 @@ fn main() {
     let leads: Option<serde_json::Value> = kv.get("leads").map(|f| serde_json::from_str(&std::fs::read_to_string(f).unwrap()).unwrap());
     let (name, team) = &teams[num("team", 0)];
     let (block, threads) = (num("block", 8), num("threads", 4));
-    let stages: Vec<(String, String, usize, usize, f64)> = get("stages", "human/human:300000:6:0.1,lite/human+lite:60000:4:1")
+    let stages: Vec<(String, String, usize, usize, f64)> = get("stages", "human/human:400000:6:0.2,lite/human+lite:70000:4:1")
         .split(',')
         .map(|s| {
             let p: Vec<&str> = s.split(':').collect();
