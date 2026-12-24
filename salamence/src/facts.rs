@@ -7,7 +7,7 @@ use vgc::sim::damage::{resist_berry, type_boost_item};
 use vgc::state::*;
 
 #[derive(Copy, Clone, Debug, PartialEq)]
-pub enum Var { No, UserHp, LowHp, Weight, WeightRatio, SpeedUp, SpeedDown, Boosts, FoeHp, Hex, Acro, KnockOff, Facade, Weather, Faint, Terrain(u8), RageFist, Fixed(u16), HalfHp, FoulPlay, BodyPress, Quake, Solar, Pulse, Expand, Tantrum, Endeavor, Darkest }
+pub enum Var { No, UserHp, LowHp, Weight, WeightRatio, SpeedUp, SpeedDown, Boosts, FoeHp, Hex, Acro, KnockOff, Facade, Weather, Faint, Terrain(u8), RageFist, Fixed(u16), HalfHp, FoulPlay, BodyPress, Quake, Solar, Pulse, Expand, Tantrum, Endeavor, Darkest, Gambit, FreezeDry }
 
 /// One attack or status move of a set, with everything the set itself does to its power.
 #[derive(Copy, Clone, Debug)]
@@ -117,6 +117,8 @@ fn var_of(id: &str) -> Var {
         "expandingforce" => Var::Expand,
         "stompingtantrum" | "temperflare" => Var::Tantrum,
         "endeavor" => Var::Endeavor,
+        "finalgambit" => Var::Gambit,
+        "freezedry" => Var::FreezeDry,
         "darkestlariat" | "sacredsword" | "chipaway" => Var::Darkest,
         _ => Var::No,
     }
@@ -275,10 +277,14 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
         Var::Expand => if l.terrain == Terrain::Psychic && ac.ground { p *= 1.5; if b.foes_alive(Pos::new(ts, 0)).count() > 0 && b.sides[ts].active.iter().filter(|i| **i != NONE && b.sides[ts].mons[**i as usize].alive()).count() > 1 { fin *= 0.75 } },
         Var::Tantrum => if am.move_last_turn_failed { p *= 2.0 },
         Var::Endeavor => return if tc.chart[typ] == 0.0 { 0.0 } else { (tm.hp as f32 - am.hp as f32).max(0.0) / tm.maxhp as f32 },
-        Var::FoulPlay | Var::BodyPress | Var::Darkest => {}
+        // the user's whole HP, and it faints
+        Var::Gambit => return if tc.chart[typ] == 0.0 { 0.0 } else { am.hp as f32 / tm.maxhp as f32 },
+        Var::FoulPlay | Var::BodyPress | Var::Darkest | Var::FreezeDry => {}
     }
     if am.vol.protean_used && a.fin >= 1.5 && ac.protean && !am.has_type(all_types()[typ]) { fin /= 1.5 }
     let e = if a.ignores_ability { tc.chart[typ] } else { tc.eff[typ] };
+    // Freeze-Dry hits Water for double, not for half
+    let e = if a.var == Var::FreezeDry && tm.has_type(Type::Water) { e * 4.0 } else { e };
     let e = if e == 0.0 && a.scrappy && (typ == Type::Normal as usize || typ == Type::Fighting as usize) { 1.0 } else { e };
     if e == 0.0 || p <= 0.0 { return 0.0; }
     if !a.ignores_ability && ((a.sound && tc.soundproof) || (a.bullet && tc.bulletproof)) { return 0.0; }
@@ -314,6 +320,11 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
         Terrain::Misty if tt == Type::Dragon as u8 && tc.ground => p *= 0.5,
         _ => {}
     }
+    if am.ability == k.a_supremeoverlord && !am.vol.ability_suppressed {
+        // counted as it comes in: one on the bench would come in with today's count
+        let n = if am.active { am.vol.fallen } else { b.sides[1 - ts].fainted_total };
+        p *= 1.0 + 0.1 * n.min(5) as f32;
+    }
     if l.fairy_aura && tt == Type::Fairy as u8 { p *= 1.33 }
     if ac.pinch == Some(tt) && am.hp as u32 * 3 <= am.maxhp as u32 { s *= 1.5 }
     if am.vol.flash_fire && tt == Type::Fire as u8 { s *= 1.5 }
@@ -328,6 +339,10 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     if a.contact && !a.ignores_ability { dmg *= tc.contact_mult }
     let c = &b.sides[ts].cond;
     if (c.aurora_veil > 0 || (a.phys && c.reflect > 0) || (!a.phys && c.light_screen > 0)) && am.ability != k.a_infiltrator && !dex().mv(a.id).will_crit { dmg *= 0.667 }
+    if tm.active && !a.ignores_ability {
+        let guard = b.sides[ts].active.iter().any(|i| *i != NONE && { let x = &b.sides[ts].mons[*i as usize]; x.alive() && x.ability == k.a_friendguard && !x.vol.ability_suppressed && !std::ptr::eq(x, tm) && x.species != tm.species });
+        if guard { dmg *= 0.75 }
+    }
     dmg / tm.maxhp as f32
 }
 
