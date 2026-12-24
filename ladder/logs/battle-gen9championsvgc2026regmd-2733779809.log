@@ -1,0 +1,134 @@
+|t:|1798113218
+|gametype|doubles
+|player|p1|Opponent|169|1664
+|player|p2|StockvishTyranitar|170|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798113225
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798113228
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Milotic|Hypnosis|p1b: Indeedee|[miss]
+|-miss|p2a: Milotic|p1b: Indeedee
+|move|p1a: Gardevoir|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Milotic|131/200
+|-damage|p2b: Staraptor|3/189
+|
+|-heal|p2a: Milotic|143/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798113231
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Brave Bird|p1b: Indeedee
+|-damage|p1b: Indeedee|45/100
+|-damage|p2b: Staraptor|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p2b: Staraptor
+|move|p2a: Milotic|Hypnosis|p1b: Indeedee
+|-status|p1b: Indeedee|slp|[from] move: Hypnosis
+|move|p1a: Gardevoir|Expanding Force|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798113233
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1798113235
+|cant|p1b: Indeedee|slp
+|move|p2b: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|62/100
+|-damage|p1b: Indeedee|9/100 slp
+|move|p2a: Ceruledge|Bitter Blade|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798113236
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798113238
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2b: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|64/100
+|-damage|p1b: Regidrago|19/100
+|move|p1a: Sneasler|Acrobatics|p2a: Ceruledge
+|-damage|p2a: Ceruledge|85/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|130/182|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|181/182|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798113239
+|switch|p1a: Indeedee|Indeedee-F, L50, F|9/100 slp
+|turn|5
+|
+|t:|1798113241
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|cant|p1a: Indeedee|slp
+|move|p1b: Regidrago|Draco Meteor|p2a: Ninetales
+|-immune|p2a: Ninetales
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar
