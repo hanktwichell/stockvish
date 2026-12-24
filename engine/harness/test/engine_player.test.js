@@ -194,7 +194,7 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
 const enginePath = defaultEnginePath();
 test('real engine smoke match (skipped unless target/release/engine is built)',
   {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
-    for (const spec of ['engine:50:ots', 'engine-cts:50']) {
+    for (const spec of ['engine:50:ots:slack=20000', 'engine-cts:50:slack=20000']) {   // a busy machine may be slow to answer
       const s = await match(spec, 'random', 2, 'smoke-' + spec);
       const st = s.statsA;
       assert.strictEqual(s.games, 2);

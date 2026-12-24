@@ -53,7 +53,7 @@ const NON_BATTLE = new Set(['c', 'c:', 'chat', 'j', 'J', 'join', 'l', 'L', 'leav
 
 function sheetFromPacked(packed) {
   return (Teams.unpack(packed) || []).map(s => ({species: s.species, item: s.item || '', ability: s.ability || '',
-    moves: [...s.moves], gender: s.gender || ''}));
+    moves: [...s.moves], gender: s.gender || '', nature: s.nature || ''}));
 }
 
 class LadderClient {

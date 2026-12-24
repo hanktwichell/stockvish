@@ -169,7 +169,7 @@ test('plays ladder games with open team sheets, log before request', async () =>
     const sheets = [];
     const heur = P.makePlayer('heuristic');
     const player = {name: 'spy', choose(req, ctx) {
-      if (req.teamPreview) sheets.push(ctx.oppSheet.length);
+      if (req.teamPreview) sheets.push(ctx.oppSheet.filter(s => s.nature).length);   // Champions' sheets show natures
       assert.strictEqual(ctx.battle, null);
       return heur.choose(req, ctx);
     }};

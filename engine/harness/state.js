@@ -2,8 +2,8 @@
 'use strict';
 // Engine state JSON (docs/ARCHITECTURE.md) for one side's decision.
 //
-//   OTS: the opponent's species, moves, items and abilities come from the open team sheet; their stat points and
-//        natures are omitted. Item loss / changes seen in the log override the sheet.
+//   OTS: the opponent's species, moves, items, abilities and natures (Champions' sheets show them) come from the open
+//        team sheet; their stat points are omitted. Item loss / changes seen in the log override the sheet.
 //   CTS: the opponent is built only from the protocol log (Tracker): revealed moves, items ("?" until seen),
 //        abilities ("" until seen, or when the species has only one), HP percentages.
 // The dynamic state of both sides (HP, status, boosts, volatiles, field, side conditions, durations) always comes
@@ -142,6 +142,7 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
       revealed: !!(mon && mon.revealed),
       brought: mon && mon.revealed ? 1 : (nUnrevealed ? unrevealedBrought / nUnrevealed : 0),
     };
+    if (sh && sh.nature) out.nature = toID(sh.nature);
     if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
     if (mon && mon.ppUsed && Object.keys(mon.ppUsed).length) out.ppUsed = {...mon.ppUsed};
     const inf = inference && inference[idx];
@@ -259,7 +260,7 @@ function main() {
   const team = Teams.unpack(players[opt.side].team);
   const foe = opt.side === 'p1' ? 'p2' : 'p1';
   const oppSheet = Teams.unpack(players[foe].team).map(s => ({species: s.species, item: s.item, ability: s.ability,
-    moves: s.moves}));
+    moves: s.moves, nature: s.nature}));
   const tracker = makeTracker(opt.side, {team, oppSheet, mode: opt.mode});
   let fed = 0;
   const Infer = opt.infer ? require('./infer') : null;
