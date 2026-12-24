@@ -1,0 +1,202 @@
+|t:|1798133524
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1771
+|player|p2|Opponent|266|1843
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798133544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798133567
+|switch|p1a: Kingambit|Kingambit, L50, F|203/203
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Milotic|Hypnosis|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798133593
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|20/200
+|-status|p1b: Milotic|par
+|move|p2b: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798133594
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|turn|3
+|
+|t:|1798133609
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798133617
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|28/100
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Gholdengo|Shadow Ball|p1b: Raichu
+|-damage|p1b: Raichu|68/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798133618
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|turn|5
+|
+|t:|1798133621
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Raichu|Zap Cannon|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|13/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798133623
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Whimsicott|Light Screen|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2b: Gholdengo|Shadow Ball|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|turn|7
+|
+|t:|1798133626
+|move|p2a: Whimsicott|Charm|p1a: Ninetales
+|-unboost|p1a: Ninetales|atk|2
+|move|p2b: Gholdengo|Shadow Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|80/152
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Gholdengo|87/100
+|-status|p2b: Gholdengo|frz
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1798133626
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798133628
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|cant|p2b: Gholdengo|frz
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|75/100 frz
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798133630
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a
+|-miss|p1a: Ninetales|p2b: Gholdengo
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|cant|p2b: Gholdengo|frz
+|
+|upkeep
+|turn|10
+|
+|t:|1798133632
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[miss]
+|-miss|p1a: Ninetales|p2b: Gholdengo
+|-curestatus|p2b: Gholdengo|frz|[msg]
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-sideend|p2: Opponent|move: Light Screen
+|upkeep
+|turn|11
+|
+|t:|1798133634
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|50/100g
+|move|p2b: Gholdengo|Shadow Ball|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Opponent

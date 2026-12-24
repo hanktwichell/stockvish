@@ -1,0 +1,155 @@
+|t:|1798133467
+|gametype|doubles
+|player|p1|Opponent|102|1734
+|player|p2|Stockvishy|266|1629
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798133476
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1798133479
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Primarina|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-immune|p2b: Primarina
+|
+|upkeep
+|turn|2
+|
+|t:|1798133481
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a
+|-immune|p2b: Primarina
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Sneasler|Gunk Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798133483
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798133485
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|136/198
+|-damage|p2b: Rillaboom|89/207
+|move|p2a: Heatran|Flash Cannon|p1a: Regidrago
+|-damage|p1a: Regidrago|44/100
+|
+|-heal|p1a: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|101/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|148/198|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798133487
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|99/198
+|-damage|p2b: Rillaboom|13/207
+|move|p2b: Rillaboom|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|12/100
+|move|p2a: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|65/100
+|
+|-heal|p1a: Regidrago|19/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|111/198|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|71/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798133490
+|move|p1a: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|100/198
+|-damage|p2b: Rillaboom|4/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Farigiraf
+|-damage|p1b: Farigiraf|41/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2a: Heatran|Earth Power|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Psyshock|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|73/198
+|
+|-heal|p2b: Rillaboom|16/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|85/198|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|72/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798133491
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|6
+|
+|t:|1798133494
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Primarina|[spread] p1b
+|-activate|p1a: Primarina|move: Protect
+|-damage|p1b: Farigiraf|42/100
+|move|p1b: Farigiraf|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Heatran|97/198|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|49/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798133496
+|move|p2a: Heatran|Flash Cannon|p1a: Primarina
+|-damage|p1a: Primarina|61/100
+|move|p1a: Primarina|Hyper Voice|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1a: Primarina|51/100|[from] item: Life Orb
+|
+|win|Opponent
