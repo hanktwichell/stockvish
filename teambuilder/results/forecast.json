@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T04:38:15.242Z",
+ "generated": "2026-12-24T03:10:01.628Z",
  "events": [
   {
    "date": "2026-09-13",
@@ -623,6 +623,20 @@
    "regulation": "M-D",
    "kind": "online",
    "teams": 157
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Alpensee Tour (Reg M-D) #89",
+   "regulation": "M-D",
+   "kind": "online",
+   "teams": 118
+  },
+  {
+   "date": "2026-12-23",
+   "name": "GLORY OF CHAMPIONS #4 - REGULATION M-D",
+   "regulation": "M-D",
+   "kind": "online",
+   "teams": 97
   }
  ],
  "params": {
@@ -1249,13 +1263,48 @@
     "model": -4.385253233987377,
     "last": -4.717148320985805,
     "uniform": -6.118130270133198
+   },
+   {
+    "date": "2026-12-23",
+    "name": "Alpensee Tour (Reg M-D) #89",
+    "model": -4.490981634046223,
+    "last": -4.829835353265419,
+    "uniform": -6.099372618738566
+   },
+   {
+    "date": "2026-12-23",
+    "name": "GLORY OF CHAMPIONS #4 - REGULATION M-D",
+    "model": -4.576635444678306,
+    "last": -5.068724023436043,
+    "uniform": -6.150299213050622
    }
   ],
-  "model": -4.17054306561132,
-  "last": -4.545493146902134,
-  "uniform": -5.509807486975704
+  "model": -4.178615631694674,
+  "last": -4.554466181156547,
+  "uniform": -5.523474785396124
  },
  "forecast": [
+  {
+   "id": 124,
+   "name": "Mega Froslass / Heatran / Primarina / Regieleki",
+   "rep": [
+    "Froslass",
+    "Heatran",
+    "Primarina",
+    "Regieleki",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Froslass-Mega"
+   ],
+   "predicted": 0.054495912750405925,
+   "last": 0.041237113402061855,
+   "base": 0.06000612355776347,
+   "fit": 0.43674574677479283,
+   "list": "g02-froslass-eleki-chomp",
+   "built": false
+  },
   {
    "id": 184,
    "name": "Mega Charizard X / Mega Floette / Basculegion / Floette-Eternal",
@@ -1271,32 +1320,11 @@
     "Charizard-Mega-X",
     "Floette-Mega"
    ],
-   "predicted": 0.05979969708061767,
-   "last": 0.07643312101910828,
-   "base": 0.06581815029770828,
-   "fit": 0.4279171381093245,
+   "predicted": 0.05199811671481699,
+   "last": 0.010309278350515464,
+   "base": 0.05725118599345812,
+   "fit": 0.4504638508297394,
    "list": "g07-floette-chomp-mega",
-   "built": false
-  },
-  {
-   "id": 124,
-   "name": "Mega Froslass / Heatran / Primarina / Regieleki",
-   "rep": [
-    "Froslass",
-    "Heatran",
-    "Primarina",
-    "Regieleki",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Froslass-Mega"
-   ],
-   "predicted": 0.05556647835832993,
-   "last": 0.06369426751592357,
-   "base": 0.06115180645983488,
-   "fit": 0.4203729570393334,
-   "list": "g02-froslass-eleki-chomp",
    "built": false
   },
   {
@@ -1314,10 +1342,10 @@
     "Absol-Mega-Z",
     "Metagross-Mega"
    ],
-   "predicted": 0.05336083638320594,
-   "last": 0.044585987261146494,
-   "base": 0.058720492484729804,
-   "fit": 0.40332681778713125,
+   "predicted": 0.049853233959522514,
+   "last": 0.041237113402061855,
+   "base": 0.05488549320293438,
+   "fit": 0.405379176753055,
    "list": "g14-zard-metagross-indeedee",
    "built": false
   },
@@ -1336,32 +1364,11 @@
     "Floette-Mega",
     "Salamence-Mega"
    ],
-   "predicted": 0.048062914343593326,
-   "last": 0.03821656050955414,
-   "base": 0.052880509369064174,
-   "fit": 0.41935405195395237,
+   "predicted": 0.04805549152155033,
+   "last": 0.061855670103092786,
+   "base": 0.0529026779118741,
+   "fit": 0.42548498220889147,
    "list": "g15-raichu-regirock",
-   "built": false
-  },
-  {
-   "id": 68,
-   "name": "Mega Raichu Y / Camerupt / Farigiraf / Incineroar",
-   "rep": [
-    "Camerupt",
-    "Farigiraf",
-    "Incineroar",
-    "Primarina",
-    "Raichu",
-    "Rillaboom"
-   ],
-   "megas": [
-    "Raichu-Mega-Y"
-   ],
-   "predicted": 0.04087180488226154,
-   "last": 0.044585987261146494,
-   "base": 0.044953635866004545,
-   "fit": 0.42458807248272995,
-   "list": "g05-camerupt-tr",
    "built": false
   },
   {
@@ -1378,33 +1385,11 @@
    "megas": [
     "Tyranitar-Mega"
    ],
-   "predicted": 0.04019951066275333,
-   "last": 0.03821656050955414,
-   "base": 0.044212555332668754,
-   "fit": 0.4376395907965979,
+   "predicted": 0.04101126410424039,
+   "last": 0.05154639175257732,
+   "base": 0.045133265819392684,
+   "fit": 0.42133741838684946,
    "list": "h04-tzegu-ttar-sand",
-   "built": false
-  },
-  {
-   "id": 0,
-   "name": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
-   "rep": [
-    "Arcanine-Hisui",
-    "Gholdengo",
-    "Primarina",
-    "Raichu",
-    "Rillaboom",
-    "Staraptor"
-   ],
-   "megas": [
-    "Raichu-Mega-Y",
-    "Staraptor-Mega"
-   ],
-   "predicted": 0.03560542421140152,
-   "last": 0.03821656050955414,
-   "base": 0.03914842129913653,
-   "fit": 0.3946273956916916,
-   "list": "p04-pereira-raichu-staraptor-arcanine",
    "built": false
   },
   {
@@ -1421,33 +1406,32 @@
    "megas": [
     "Salamence-Mega"
    ],
-   "predicted": 0.03441108024048593,
-   "last": 0.03821656050955414,
-   "base": 0.03783187708193357,
-   "fit": 0.42144458594547124,
+   "predicted": 0.03692056973032334,
+   "last": 0.05154639175257732,
+   "base": 0.04062144522466607,
+   "fit": 0.44781997377844995,
    "list": "g04-raichu-salamence",
    "built": false
   },
   {
-   "id": 20,
-   "name": "Mega Charizard Y / Mega Glimmora / Basculegion / Floette-Eternal",
+   "id": 68,
+   "name": "Mega Raichu Y / Camerupt / Farigiraf / Incineroar",
    "rep": [
-    "Basculegion",
-    "Charizard",
-    "Floette-Eternal",
-    "Garchomp",
-    "Kingambit",
-    "Whimsicott"
+    "Camerupt",
+    "Farigiraf",
+    "Incineroar",
+    "Primarina",
+    "Raichu",
+    "Rillaboom"
    ],
    "megas": [
-    "Charizard-Mega-Y",
-    "Glimmora-Mega"
+    "Raichu-Mega-Y"
    ],
-   "predicted": 0.03350222385999964,
-   "last": 0.05732484076433121,
-   "base": 0.036830030343359625,
-   "fit": 0.45918696369723233,
-   "list": "g09-whimsi-floette-zard",
+   "predicted": 0.03440015427867395,
+   "last": 0.030927835051546393,
+   "base": 0.03784155963494161,
+   "fit": 0.4346096871882162,
+   "list": "g05-camerupt-tr",
    "built": false
   },
   {
@@ -1465,11 +1449,55 @@
     "Metagross-Mega",
     "Salamence-Mega"
    ],
-   "predicted": 0.031663584404044764,
-   "last": 0.044585987261146494,
-   "base": 0.034803269039911267,
-   "fit": 0.5240457097365366,
+   "predicted": 0.033382107467656706,
+   "last": 0.061855670103092786,
+   "base": 0.0367187075838007,
+   "fit": 0.5141614298279032,
    "list": "q04-irwin-zard-dragapult-milotic",
+   "built": false
+  },
+  {
+   "id": 20,
+   "name": "Mega Charizard Y / Mega Glimmora / Basculegion / Floette-Eternal",
+   "rep": [
+    "Basculegion",
+    "Charizard",
+    "Floette-Eternal",
+    "Garchomp",
+    "Kingambit",
+    "Whimsicott"
+   ],
+   "megas": [
+    "Charizard-Mega-Y",
+    "Glimmora-Mega"
+   ],
+   "predicted": 0.03181684233148734,
+   "last": 0.020618556701030927,
+   "base": 0.0349923025209815,
+   "fit": 0.4678058249300417,
+   "list": "g09-whimsi-floette-zard",
+   "built": false
+  },
+  {
+   "id": 0,
+   "name": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "rep": [
+    "Arcanine-Hisui",
+    "Gholdengo",
+    "Primarina",
+    "Raichu",
+    "Rillaboom",
+    "Staraptor"
+   ],
+   "megas": [
+    "Raichu-Mega-Y",
+    "Staraptor-Mega"
+   ],
+   "predicted": 0.029760067178794758,
+   "last": 0.010309278350515464,
+   "base": 0.0327237877788854,
+   "fit": 0.3991121062399598,
+   "list": "p04-pereira-raichu-staraptor-arcanine",
    "built": false
   },
   {
@@ -1486,10 +1514,10 @@
    "megas": [
     "Charizard-Mega-Y"
    ],
-   "predicted": 0.029429001530719395,
-   "last": 0.012738853503184714,
-   "base": 0.03234005305575723,
-   "fit": 0.4335506372596591,
+   "predicted": 0.027910306132843843,
+   "last": 0.020618556701030927,
+   "base": 0.030683598701046068,
+   "fit": 0.40208134491877884,
    "list": "g01-zard-whimsicott",
    "built": false
   },
@@ -1508,75 +1536,11 @@
     "Tyranitar-Mega",
     "Salamence-Mega"
    ],
-   "predicted": 0.015269376816173474,
-   "last": 0.01910828025477707,
-   "base": 0.016731675159891456,
-   "fit": 0.40837559468202556,
+   "predicted": 0.019390819074627315,
+   "last": 0.030927835051546393,
+   "base": 0.021287052869888932,
+   "fit": 0.4361891758980462,
    "list": "q09-loseto-ttar-salamence-primarina",
-   "built": false
-  },
-  {
-   "id": 31,
-   "name": "Mega Golisopod / Mega Alakazam / Archaludon / Basculegion-F",
-   "rep": [
-    "Archaludon",
-    "Basculegion-F",
-    "Golisopod",
-    "Pelipper",
-    "Raichu",
-    "Sneasler"
-   ],
-   "megas": [
-    "Golisopod-Mega",
-    "Alakazam-Mega"
-   ],
-   "predicted": 0.014381997295840207,
-   "last": 0.012738853503184714,
-   "base": 0.015753502703372505,
-   "fit": 0.44810036418226273,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 268,
-   "name": "Mega Froslass / Heatran / Latias / Regieleki",
-   "rep": [
-    "Froslass",
-    "Heatran",
-    "Latias",
-    "Regieleki",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Froslass-Mega"
-   ],
-   "predicted": 0.013088654771410127,
-   "last": 0.006369426751592357,
-   "base": 0.014327830817495465,
-   "fit": 0.43738311759565834,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 139,
-   "name": "Mega Gengar / Hippowdon / Incineroar / Kingambit",
-   "rep": [
-    "Gengar",
-    "Hippowdon",
-    "Incineroar",
-    "Kingambit",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Gengar-Mega"
-   ],
-   "predicted": 0.0114177377975736,
-   "last": 0.025477707006369428,
-   "base": 0.012485952654335879,
-   "fit": 0.36339046661011287,
-   "list": null,
    "built": false
   },
   {
@@ -1594,10 +1558,10 @@
     "Delphox-Mega",
     "Heracross-Mega"
    ],
-   "predicted": 0.011102779244719498,
-   "last": 0.01910828025477707,
-   "base": 0.01213876886849502,
-   "fit": 0.5629308876616611,
+   "predicted": 0.014390311898068959,
+   "last": 0.030927835051546393,
+   "base": 0.015771756638733318,
+   "fit": 0.5414875731337324,
    "list": "q01-vasquez-delphox-floette-sinistcha",
    "built": false
   },
@@ -1615,10 +1579,32 @@
    "megas": [
     "Staraptor-Mega"
    ],
-   "predicted": 0.011074480737373063,
-   "last": 0,
-   "base": 0.012107574977028501,
-   "fit": 0.41025000589939387,
+   "predicted": 0.013342330767765784,
+   "last": 0.030927835051546393,
+   "base": 0.014615888608910506,
+   "fit": 0.43875094954727467,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 31,
+   "name": "Mega Golisopod / Mega Alakazam / Archaludon / Basculegion-F",
+   "rep": [
+    "Archaludon",
+    "Basculegion-F",
+    "Golisopod",
+    "Pelipper",
+    "Raichu",
+    "Sneasler"
+   ],
+   "megas": [
+    "Golisopod-Mega",
+    "Alakazam-Mega"
+   ],
+   "predicted": 0.01316463060621997,
+   "last": 0.020618556701030927,
+   "base": 0.01441989468336555,
+   "fit": 0.4366445891246727,
    "list": null,
    "built": false
   },
@@ -1637,55 +1623,11 @@
     "Gardevoir-Mega",
     "Garchomp-Mega-Z"
    ],
-   "predicted": 0.010454431355172655,
-   "last": 0.03184713375796178,
-   "base": 0.011424084752775593,
-   "fit": 0.4624821091499541,
+   "predicted": 0.01141699509073636,
+   "last": 0.020618556701030927,
+   "base": 0.012492344690603736,
+   "fit": 0.4239009814576003,
    "list": "q05-grissmer-blastoise-gardevoir-tr",
-   "built": false
-  },
-  {
-   "id": 129,
-   "name": "Mega Staraptor / Mega Glimmora / Gholdengo / Incineroar",
-   "rep": [
-    "Gholdengo",
-    "Incineroar",
-    "Raichu",
-    "Regidrago",
-    "Staraptor",
-    "Whimsicott"
-   ],
-   "megas": [
-    "Staraptor-Mega",
-    "Glimmora-Mega"
-   ],
-   "predicted": 0.00905529763319573,
-   "last": 0.006369426751592357,
-   "base": 0.009881797559455341,
-   "fit": 0.4066639265363327,
-   "list": "h03-braydenthe-staraptor-baxcalibur",
-   "built": false
-  },
-  {
-   "id": 281,
-   "name": "Mega Raichu Y / Mega Froslass / Heatran / Kingambit",
-   "rep": [
-    "Heatran",
-    "Kingambit",
-    "Latias",
-    "Raichu",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Raichu-Mega-Y",
-    "Froslass-Mega"
-   ],
-   "predicted": 0.008613688167575035,
-   "last": 0.006369426751592357,
-   "base": 0.009395004472720618,
-   "fit": 0.37479623152833924,
-   "list": "h07-ibrahim-latias-mega",
    "built": false
   },
   {
@@ -1702,33 +1644,11 @@
    "megas": [
     "Salamence-Mega"
    ],
-   "predicted": 0.008379535667387738,
-   "last": 0,
-   "base": 0.009136894474619418,
-   "fit": 0.47947128441131465,
+   "predicted": 0.010519481913495126,
+   "last": 0.010309278350515464,
+   "base": 0.011502434893642301,
+   "fit": 0.4968187273669934,
    "list": "q06-singh-zard-salamence-whimsicott",
-   "built": false
-  },
-  {
-   "id": 15,
-   "name": "Mega Raichu Y / Mega Salamence / Archaludon / Basculegion-F",
-   "rep": [
-    "Archaludon",
-    "Basculegion-F",
-    "Golisopod",
-    "Pelipper",
-    "Raichu",
-    "Sneasler"
-   ],
-   "megas": [
-    "Raichu-Mega-Y",
-    "Salamence-Mega"
-   ],
-   "predicted": 0.007716017641430902,
-   "last": 0.006369426751592357,
-   "base": 0.00840548807800679,
-   "fit": 0.4493424530564884,
-   "list": "g17-rain-golisopod",
    "built": false
   },
   {
@@ -1746,41 +1666,75 @@
     "Charizard-Mega-Y",
     "Golisopod-Mega"
    ],
-   "predicted": 0.007707967452680501,
-   "last": 0.012738853503184714,
-   "base": 0.008396614227838975,
-   "fit": 0.46244972981812915,
+   "predicted": 0.009935227144414223,
+   "last": 0.030927835051546393,
+   "base": 0.01085803263359707,
+   "fit": 0.447850089652468,
    "list": "g13-sun-rain-swampert",
    "built": false
   },
   {
-   "id": 162,
-   "name": "Mega Camerupt / Dragapult / Farigiraf / Incineroar",
+   "id": 16,
+   "name": "Mega Froslass / Basculegion / Kingambit / Lycanroc-Dusk",
    "rep": [
-    "Camerupt",
-    "Dragapult",
-    "Farigiraf",
-    "Incineroar",
-    "Rillaboom",
-    "Sylveon"
+    "Basculegion",
+    "Froslass",
+    "Kingambit",
+    "Lycanroc-Dusk",
+    "Scovillain",
+    "Sneasler"
    ],
    "megas": [
-    "Camerupt-Mega"
+    "Froslass-Mega"
    ],
-   "predicted": 0.007688819578150742,
-   "last": 0.006369426751592357,
-   "base": 0.008375507223409963,
-   "fit": 0.38282341389101143,
-   "list": "arch-162",
-   "built": true,
-   "sets": [
-    "Camerupt @ Cameruptite",
-    "Dragapult @ Life Orb",
-    "Farigiraf @ Mental Herb",
-    "Incineroar @ Sitrus Berry",
-    "Rillaboom @ Assault Vest",
-    "Sylveon @ Fairy Feather"
-   ]
+   "predicted": 0.009883076250757659,
+   "last": 0.010309278350515464,
+   "base": 0.010800512942677759,
+   "fit": 0.40550719984551836,
+   "list": "p07-pietrusinski-froslass-salamence-volcarona",
+   "built": false
+  },
+  {
+   "id": 139,
+   "name": "Mega Gengar / Hippowdon / Incineroar / Kingambit",
+   "rep": [
+    "Gengar",
+    "Hippowdon",
+    "Incineroar",
+    "Kingambit",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Gengar-Mega"
+   ],
+   "predicted": 0.009582637349584493,
+   "last": 0.010309278350515464,
+   "base": 0.010469144647257504,
+   "fit": 0.4203346178824531,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 83,
+   "name": "Mega Blaziken / Kingambit / Primarina / Raichu",
+   "rep": [
+    "Blaziken",
+    "Kingambit",
+    "Primarina",
+    "Raichu",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Blaziken-Mega"
+   ],
+   "predicted": 0.009581574947867667,
+   "last": 0.020618556701030927,
+   "base": 0.010467972874079717,
+   "fit": 0.4560441738988167,
+   "list": null,
+   "built": false
   },
   {
    "id": 4,
@@ -1797,33 +1751,149 @@
     "Froslass-Mega",
     "Gengar-Mega"
    ],
-   "predicted": 0.006958775510218767,
-   "last": 0.012738853503184714,
-   "base": 0.007570768120316944,
-   "fit": 0.3813596796899144,
+   "predicted": 0.009515428110022088,
+   "last": 0.010309278350515464,
+   "base": 0.010395016393348562,
+   "fit": 0.3724930716881965,
    "list": "p01-taoka-perish-rain-gengar-swampert",
    "built": false
   },
   {
-   "id": 7,
-   "name": "Mega Charizard Y / Mega Aerodactyl / Kingambit / Farigiraf",
+   "id": 162,
+   "name": "Mega Camerupt / Dragapult / Farigiraf / Primarina",
+   "rep": [
+    "Camerupt",
+    "Dragapult",
+    "Farigiraf",
+    "Primarina",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Camerupt-Mega"
+   ],
+   "predicted": 0.009462532186046082,
+   "last": 0.020618556701030927,
+   "base": 0.010336674973199029,
+   "fit": 0.4122264452845257,
+   "list": "arch-162",
+   "built": true,
+   "sets": [
+    "Camerupt @ Cameruptite",
+    "Dragapult @ Life Orb",
+    "Farigiraf @ Mental Herb",
+    "Primarina @ Leftovers",
+    "Rillaboom @ Assault Vest",
+    "Sneasler @ White Herb"
+   ]
+  },
+  {
+   "id": 268,
+   "name": "Mega Froslass / Heatran / Latias / Regieleki",
+   "rep": [
+    "Froslass",
+    "Heatran",
+    "Latias",
+    "Regieleki",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Froslass-Mega"
+   ],
+   "predicted": 0.009276331789496954,
+   "last": 0,
+   "base": 0.01013130573582621,
+   "fit": 0.44382821354080504,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 73,
+   "name": "Mega Charizard Y / Mega Garchomp Z / Incineroar / Sylveon",
    "rep": [
     "Charizard",
-    "Aerodactyl",
-    "Kingambit",
-    "Farigiraf",
+    "Garchomp",
+    "Incineroar",
     "Sylveon",
-    "Garchomp"
+    "Toxapex",
+    "Venusaur"
    ],
    "megas": [
     "Charizard-Mega-Y",
-    "Aerodactyl-Mega"
+    "Garchomp-Mega-Z"
    ],
-   "predicted": 0.006886693741738723,
-   "last": 0.006369426751592357,
-   "base": 0.007491311248788208,
-   "fit": 0.3808921674172907,
-   "list": "h02-darxzy-zard-sun-tr",
+   "predicted": 0.009021798080751457,
+   "last": 0.041237113402061855,
+   "base": 0.009850568451590914,
+   "fit": 0.3802812261126697,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 281,
+   "name": "Mega Raichu Y / Mega Froslass / Heatran / Kingambit",
+   "rep": [
+    "Heatran",
+    "Kingambit",
+    "Latias",
+    "Raichu",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Raichu-Mega-Y",
+    "Froslass-Mega"
+   ],
+   "predicted": 0.008628992867210241,
+   "last": 0.010309278350515464,
+   "base": 0.009417324975013562,
+   "fit": 0.35807566579648853,
+   "list": "h07-ibrahim-latias-mega",
+   "built": false
+  },
+  {
+   "id": 15,
+   "name": "Mega Raichu Y / Mega Salamence / Archaludon / Basculegion-F",
+   "rep": [
+    "Archaludon",
+    "Basculegion-F",
+    "Golisopod",
+    "Pelipper",
+    "Raichu",
+    "Sneasler"
+   ],
+   "megas": [
+    "Raichu-Mega-Y",
+    "Salamence-Mega"
+   ],
+   "predicted": 0.008453770583779484,
+   "last": 0.020618556701030927,
+   "base": 0.009224064018614885,
+   "fit": 0.4251150682210009,
+   "list": "g17-rain-golisopod",
+   "built": false
+  },
+  {
+   "id": 3,
+   "name": "Mega Golisopod / Mega Garchomp Z / Gholdengo / Incineroar",
+   "rep": [
+    "Garchomp",
+    "Gholdengo",
+    "Incineroar",
+    "Raichu",
+    "Rillaboom",
+    "Volcarona"
+   ],
+   "megas": [
+    "Golisopod-Mega",
+    "Garchomp-Mega-Z"
+   ],
+   "predicted": 0.007117202358971139,
+   "last": 0.010309278350515464,
+   "base": 0.007749899612347319,
+   "fit": 0.3943333392344222,
+   "list": null,
    "built": false
   },
   {
@@ -1840,10 +1910,139 @@
    "megas": [
     "Gardevoir-Mega"
    ],
-   "predicted": 0.006317563953358347,
-   "last": 0.006369426751592357,
-   "base": 0.006863950496796703,
-   "fit": 0.4774055699791234,
+   "predicted": 0.0065471545620605295,
+   "last": 0,
+   "base": 0.0071211668948705465,
+   "fit": 0.4648655343700524,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 129,
+   "name": "Mega Staraptor / Mega Glimmora / Gholdengo / Incineroar",
+   "rep": [
+    "Gholdengo",
+    "Incineroar",
+    "Raichu",
+    "Regidrago",
+    "Staraptor",
+    "Whimsicott"
+   ],
+   "megas": [
+    "Staraptor-Mega",
+    "Glimmora-Mega"
+   ],
+   "predicted": 0.0064259509177115185,
+   "last": 0,
+   "base": 0.006987485654292764,
+   "fit": 0.41848099026528,
+   "list": "h03-braydenthe-staraptor-baxcalibur",
+   "built": false
+  },
+  {
+   "id": 302,
+   "name": "Mega Gengar / Mega Tatsugiri-Curly / Farigiraf / Flamigo",
+   "rep": [
+    "Farigiraf",
+    "Flamigo",
+    "Gengar",
+    "Incineroar",
+    "Primarina",
+    "Regidrago"
+   ],
+   "megas": [
+    "Gengar-Mega",
+    "Tatsugiri-Curly-Mega"
+   ],
+   "predicted": 0.006106444616644018,
+   "last": 0,
+   "base": 0.006635087020336417,
+   "fit": 0.4468171893139142,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 11,
+   "name": "Mega Glimmora / Garchomp / Kingambit / Rillaboom",
+   "rep": [
+    "Garchomp",
+    "Glimmora",
+    "Kingambit",
+    "Rillaboom",
+    "Salamence",
+    "Volcarona"
+   ],
+   "megas": [
+    "Glimmora-Mega"
+   ],
+   "predicted": 0.006076590789378454,
+   "last": 0.020618556701030927,
+   "base": 0.006602159820116569,
+   "fit": 0.4272177700450798,
+   "list": "h06-disciplined-froslass-talonflame",
+   "built": false
+  },
+  {
+   "id": 18,
+   "name": "Mega Salamence / Corviknight / Excadrill / Indeedee",
+   "rep": [
+    "Corviknight",
+    "Excadrill",
+    "Indeedee",
+    "Salamence",
+    "Sneasler",
+    "Tyranitar"
+   ],
+   "megas": [
+    "Salamence-Mega"
+   ],
+   "predicted": 0.006071175626292611,
+   "last": 0.010309278350515464,
+   "base": 0.006596187180241466,
+   "fit": 0.5381975490495743,
+   "list": "p03-kinugawa-ttar-salamence-sand",
+   "built": false
+  },
+  {
+   "id": 53,
+   "name": "Mega Gardevoir / Dragapult / Golisopod / Incineroar",
+   "rep": [
+    "Dragapult",
+    "Gardevoir",
+    "Golisopod",
+    "Incineroar",
+    "Indeedee-F",
+    "Sneasler"
+   ],
+   "megas": [
+    "Gardevoir-Mega"
+   ],
+   "predicted": 0.005877818081248393,
+   "last": 0,
+   "base": 0.006382923984770589,
+   "fit": 0.4807835882971522,
+   "list": null,
+   "built": false
+  },
+  {
+   "id": 27,
+   "name": "Mega Dragonite / Mega Floette / Basculegion / Delphox",
+   "rep": [
+    "Basculegion",
+    "Delphox",
+    "Dragonite",
+    "Kingambit",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "megas": [
+    "Dragonite-Mega",
+    "Floette-Mega"
+   ],
+   "predicted": 0.0057087486736005465,
+   "last": 0.010309278350515464,
+   "base": 0.006196449326524895,
+   "fit": 0.5170029342198758,
    "list": null,
    "built": false
   },
@@ -1862,10 +2061,10 @@
     "Heatran-Mega",
     "Garchomp-Mega-Z"
    ],
-   "predicted": 0.00625660187700712,
+   "predicted": 0.005476090027757897,
    "last": 0,
-   "base": 0.0067967510374756426,
-   "fit": 0.4154403465902584,
+   "base": 0.005939839085352335,
+   "fit": 0.42935629206366765,
    "list": "arch-254",
    "built": true,
    "sets": [
@@ -1876,27 +2075,6 @@
     "Rillaboom @ Assault Vest",
     "Sneasler @ White Herb"
    ]
-  },
-  {
-   "id": 16,
-   "name": "Mega Froslass / Basculegion / Kingambit / Lycanroc-Dusk",
-   "rep": [
-    "Basculegion",
-    "Froslass",
-    "Kingambit",
-    "Lycanroc-Dusk",
-    "Scovillain",
-    "Sneasler"
-   ],
-   "megas": [
-    "Froslass-Mega"
-   ],
-   "predicted": 0.006024386558146347,
-   "last": 0.006369426751592357,
-   "base": 0.006540776424937749,
-   "fit": 0.45496256396379453,
-   "list": "p07-pietrusinski-froslass-salamence-volcarona",
-   "built": false
   },
   {
    "id": 168,
@@ -1913,106 +2091,34 @@
     "Staraptor-Mega",
     "Floette-Mega"
    ],
-   "predicted": 0.006008926400049861,
-   "last": 0.012738853503184714,
-   "base": 0.00652373444856023,
-   "fit": 0.3942106887199507,
+   "predicted": 0.005301057314874493,
+   "last": 0,
+   "base": 0.005746787215289989,
+   "fit": 0.3713111433509419,
    "list": "g10-heatran-mega-tr",
    "built": false
   },
   {
-   "id": 302,
-   "name": "Mega Gengar / Mega Tatsugiri-Curly / Farigiraf / Flamigo",
+   "id": 7,
+   "name": "Mega Charizard Y / Mega Aerodactyl / Kingambit / Farigiraf",
    "rep": [
-    "Farigiraf",
-    "Flamigo",
-    "Gengar",
-    "Incineroar",
-    "Primarina",
-    "Regidrago"
-   ],
-   "megas": [
-    "Gengar-Mega",
-    "Tatsugiri-Curly-Mega"
-   ],
-   "predicted": 0.005693948835174387,
-   "last": 0.006369426751592357,
-   "base": 0.006176529705468026,
-   "fit": 0.45892771125945303,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 249,
-   "name": "Mega Tatsugiri-Curly / Dondozo / Kingambit / Ninetales-Alola",
-   "rep": [
-    "Dondozo",
+    "Charizard",
+    "Aerodactyl",
     "Kingambit",
-    "Ninetales-Alola",
-    "Rillaboom",
-    "Sneasler",
-    "Tatsugiri"
+    "Farigiraf",
+    "Sylveon",
+    "Garchomp"
    ],
    "megas": [
-    "Tatsugiri-Curly-Mega"
+    "Charizard-Mega-Y",
+    "Aerodactyl-Mega"
    ],
-   "predicted": 0.005657965125919658,
-   "last": 0.006369426751592357,
-   "base": 0.006136864294592708,
-   "fit": 0.3818948165548941,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 53,
-   "name": "Mega Gardevoir / Dragapult / Golisopod / Incineroar",
-   "rep": [
-    "Dragapult",
-    "Gardevoir",
-    "Golisopod",
-    "Incineroar",
-    "Indeedee-F",
-    "Sneasler"
-   ],
-   "megas": [
-    "Gardevoir-Mega"
-   ],
-   "predicted": 0.005370436816955725,
-   "last": 0.006369426751592357,
-   "base": 0.005819917299701096,
-   "fit": 0.47769113821423403,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 110,
-   "name": "Mega Garchomp Z / Mega Raichu Y / Basculegion / Heatran",
-   "rep": [
-    "Basculegion",
-    "Garchomp",
-    "Heatran",
-    "Ninetales-Alola",
-    "Regieleki",
-    "Rillaboom"
-   ],
-   "megas": [
-    "Garchomp-Mega-Z",
-    "Raichu-Mega-Y"
-   ],
-   "predicted": 0.005346341249582705,
+   "predicted": 0.004893394578446945,
    "last": 0,
-   "base": 0.005793356375329485,
-   "fit": 0.4110435768352375,
-   "list": "arch-110",
-   "built": true,
-   "sets": [
-    "Basculegion @ Choice Scarf",
-    "Garchomp @ Garchompite Z",
-    "Heatran @ Shuca Berry",
-    "Ninetales-Alola @ Light Clay",
-    "Regieleki @ Focus Sash",
-    "Rillaboom @ Assault Vest"
-   ]
+   "base": 0.005297156672943901,
+   "fit": 0.39672046050440096,
+   "list": "h02-darxzy-zard-sun-tr",
+   "built": false
   },
   {
    "id": 67,
@@ -2029,119 +2135,33 @@
     "Lucario-Mega-Z",
     "Gardevoir-Mega"
    ],
-   "predicted": 0.005228652818334922,
+   "predicted": 0.004749636546550368,
    "last": 0,
-   "base": 0.00566362655932667,
-   "fit": 0.4066428776288147,
+   "base": 0.005138599129974183,
+   "fit": 0.4038019703142334,
    "list": "g16-gardevoir-gengar-tr",
    "built": false
   },
   {
-   "id": 3,
-   "name": "Mega Golisopod / Mega Garchomp Z / Gholdengo / Incineroar",
+   "id": 29,
+   "name": "Mega Charizard Y / Mega Baxcalibur / Farigiraf / Garchomp",
    "rep": [
-    "Garchomp",
-    "Gholdengo",
-    "Incineroar",
-    "Raichu",
-    "Rillaboom",
-    "Volcarona"
-   ],
-   "megas": [
-    "Golisopod-Mega",
-    "Garchomp-Mega-Z"
-   ],
-   "predicted": 0.005019848555517742,
-   "last": 0.01910828025477707,
-   "base": 0.0054334583235138775,
-   "fit": 0.3864702230672283,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 18,
-   "name": "Mega Salamence / Corviknight / Excadrill / Indeedee",
-   "rep": [
-    "Corviknight",
-    "Excadrill",
-    "Indeedee",
-    "Salamence",
-    "Sneasler",
-    "Tyranitar"
-   ],
-   "megas": [
-    "Salamence-Mega"
-   ],
-   "predicted": 0.004994315567575502,
-   "last": 0.01910828025477707,
-   "base": 0.005405312907752707,
-   "fit": 0.5131692299396009,
-   "list": "p03-kinugawa-ttar-salamence-sand",
-   "built": false
-  },
-  {
-   "id": 83,
-   "name": "Mega Blaziken / Kingambit / Primarina / Raichu",
-   "rep": [
-    "Blaziken",
-    "Kingambit",
-    "Primarina",
-    "Raichu",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Blaziken-Mega"
-   ],
-   "predicted": 0.0049480281978309115,
-   "last": 0.006369426751592357,
-   "base": 0.005354289609230034,
-   "fit": 0.4869400973469081,
-   "list": null,
-   "built": false
-  },
-  {
-   "id": 38,
-   "name": "Mega Golisopod / Mega Salamence / Archaludon / Charizard",
-   "rep": [
-    "Archaludon",
     "Charizard",
     "Farigiraf",
-    "Golisopod",
-    "Grimmsnarl",
-    "Politoed"
+    "Garchomp",
+    "Incineroar",
+    "Primarina",
+    "Venusaur"
    ],
    "megas": [
-    "Golisopod-Mega",
-    "Salamence-Mega"
+    "Charizard-Mega-Y",
+    "Baxcalibur-Mega"
    ],
-   "predicted": 0.004484075608325332,
-   "last": 0.012738853503184714,
-   "base": 0.004842867344250833,
-   "fit": 0.5597566259421792,
-   "list": "q10-imstone-golisopod-zard-politoed",
-   "built": false
-  },
-  {
-   "id": 27,
-   "name": "Mega Dragonite / Mega Floette / Basculegion / Delphox",
-   "rep": [
-    "Basculegion",
-    "Delphox",
-    "Dragonite",
-    "Kingambit",
-    "Rillaboom",
-    "Sneasler"
-   ],
-   "megas": [
-    "Dragonite-Mega",
-    "Floette-Mega"
-   ],
-   "predicted": 0.004481472757271989,
-   "last": 0.006369426751592357,
-   "base": 0.004839998180437087,
-   "fit": 0.48292267595977323,
-   "list": null,
+   "predicted": 0.004543058694472158,
+   "last": 0.010309278350515464,
+   "base": 0.004910754631650446,
+   "fit": 0.3577693663919451,
+   "list": "p08-ugarte-zard-sylveon-chomp-tr",
    "built": false
   }
  ],
@@ -2149,63 +2169,63 @@
  "prep": [
   {
    "id": "floette-goodstuff",
-   "expected": 64.26928926400927,
-   "coverage": 0.6120303577688726
+   "expected": 64.33846472889437,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "garchomp-z-floette",
-   "expected": 62.87808560127827,
-   "coverage": 0.6120303577688726
+   "expected": 63.02044402785569,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "froslass-eleki-veil",
-   "expected": 62.10080817756305,
-   "coverage": 0.6120303577688726
+   "expected": 61.791018271182026,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "tyranitar-sand",
-   "expected": 61.20177520832601,
-   "coverage": 0.6120303577688726
+   "expected": 61.00237526086385,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "sun-psyterrain-tailwind",
-   "expected": 60.00041288663092,
-   "coverage": 0.6120303577688726
+   "expected": 59.45448274434628,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "salamence-kingambit-arcanine",
-   "expected": 55.5680125014995,
-   "coverage": 0.6120303577688726
+   "expected": 55.811047490525084,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "zard-aerodactyl-hybrid",
-   "expected": 54.18108983591809,
-   "coverage": 0.6120303577688726
+   "expected": 54.08234481011836,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "garchomp-z-offense",
-   "expected": 53.331924250827875,
-   "coverage": 0.6120303577688726
+   "expected": 53.64619646062254,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "raichu-salamence-offense",
-   "expected": 52.987999135105554,
-   "coverage": 0.6120303577688726
+   "expected": 52.60132558026561,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "gardevoir-trickroom",
-   "expected": 52.56031193641402,
-   "coverage": 0.6120303577688726
+   "expected": 52.24180096336012,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "delphox-floette-balance",
-   "expected": 51.61272161863693,
-   "coverage": 0.6120303577688726
+   "expected": 51.39025019079888,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "raichu-staraptor-tailwind",
-   "expected": 48.83494668031866,
-   "coverage": 0.6120303577688726
+   "expected": 48.59224095605472,
+   "coverage": 0.6033302531323474
   },
   {
    "id": "forge-floette-kingambit",

@@ -3,6 +3,8 @@
 
   python3 scripts/match-model.py TEAM.txt|DIR|site/ladder.json ... [--field meta/tour-field] [--boot 40] [--out results/matches/teams]
   python3 scripts/match-model.py --test          cross-validation by event: what each part of the model adds
+  python3 scripts/match-model.py --unseen ID,ID,...  predicts these events with all the others (put the newest here before
+                                                 using them for anything: nothing in the model was chosen with them)
 
 See scripts/match_model.py for the model. It knows species and held items (so which Mega), not moves or stat points. The
 ± is from refitting on resampled events. "Without its main player" leaves out whoever played teams like it most."""
@@ -16,7 +18,7 @@ ap.add_argument('teams', nargs='*')
 ap.add_argument('--field', default=os.path.join(mm.ROOT, 'meta/tour-field'))
 ap.add_argument('--boot', type=int, default=40)
 ap.add_argument('--out')
-ap.add_argument('--test', action='store_true')
+ap.add_argument('--test', action='store_true'); ap.add_argument('--unseen')
 A = ap.parse_args()
 MODEL = ('skill', 'mon', 'held', 'duo', 'versus')
 R = mm.load()
@@ -34,6 +36,21 @@ if A.test:
         z, y = np.concatenate(z), np.array(y); l = np.logaddexp(0, z) - y * z
         g = '' if ref is None else f'{(ref - l).mean() / ((ref - l).std() / len(l) ** .5):.1f}'
         print(f"| {' + '.join(blocks) or 'coin flip'} | {l.mean():.4f} | {100 * ((z > 0) == (y > 0)).mean() if blocks else 50:.1f}% | {g} |"); ref = l
+    sys.exit()
+
+if A.unseen:
+    ids = set(A.unseen.split(',')); tr, te = [r for r in R if r[0] not in ids], [r for r in R if r[0] in ids]
+    y = np.array([r[4] for r in te]); ref = np.full(len(te), np.log(2))
+    print(f'{len(te)} matches at {len({r[0] for r in te})} events, predicted from {len(tr)} at {len({r[0] for r in tr})} others\n\n| Model | Log loss | Right | Gain on the row above, z |\n|---|---|---|---|\n| coin flip | 0.6931 | 50.0% | |')
+    for blocks in (('skill',), ('skill', 'mon'), ('skill', 'mon', 'versus'), MODEL):
+        m = mm.Model(blocks).fit(tr); z = m.logit(te); l = np.logaddexp(0, z) - y * z
+        print(f"| {' + '.join(blocks)} | {l.mean():.4f} | {100 * ((z > 0) == (y > 0)).mean():.1f}% | {(ref - l).mean() / ((ref - l).std() / len(l) ** .5):.1f} |"); ref = l
+    # the teams alone, both players unknown: does the better team win as often as it says?
+    z = m.logit([(r[0], r[1], (-1, r[2][1]), (-2, r[3][1]), 1.0) for r in te]); p = 1 / (1 + np.exp(-abs(z))); won = (z > 0) == (y > 0)
+    print('\n| Edge of the better team | Matches | Should win | Won |\n|---|---|---|---|')
+    for lo, hi in ((.5, .54), (.54, .575), (.575, .62), (.62, 1)):
+        s = (p >= lo) & (p < hi)
+        if s.sum(): print(f'| {100 * lo:.0f}% to {100 * hi:.0f}% | {s.sum()} | {100 * p[s].mean():.1f}% | {100 * won[s].mean():.1f} ± {100 * (won[s].mean() * (1 - won[s].mean()) / s.sum()) ** .5:.1f}% |')
     sys.exit()
 
 files = [f for t in A.teams for f in (sorted(glob.glob(os.path.join(t, '*.txt'))) if os.path.isdir(t) else [t])]
