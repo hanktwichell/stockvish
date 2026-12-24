@@ -1,0 +1,307 @@
+|t:|1798094568
+|gametype|doubles
+|player|p1|Opponent|1|1680
+|player|p2|Stockvishy|266|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798094577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1798094580
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Swampert|Swampert, L50, F|177/177
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Politoed|Hypnosis|p1a: Archaludon
+|-status|p1a: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798094583
+|detailschange|p2b: Swampert|Swampert-Mega, L50, F
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p2b: Swampert|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|4/100
+|cant|p1a: Archaludon|slp
+|move|p2a: Politoed|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798094584
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Swampert|atk|1
+|turn|3
+|
+|t:|1798094587
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Swampert|Ice Punch|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|cant|p1a: Archaludon|slp
+|move|p2a: Politoed|Hypnosis|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798094590
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|move|p2b: Swampert|Ice Punch|p1b: Sneasler
+|-damage|p1b: Sneasler|65/100
+|-curestatus|p1a: Archaludon|slp|[msg]
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|154/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|71/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|166/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|178/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798094592
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Politoed
+|-damage|p2b: Politoed|88/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|137/197|[from] item: Sitrus Berry
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Archaludon|Aura Sphere|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|none
+|-heal|p1b: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|190/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|-heal|p2b: Politoed|149/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798094596
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|75/197
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1b: Sneasler
+|move|p1a: Archaludon|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Politoed|Hypnosis|p1a: Archaludon|[miss]
+|-miss|p2b: Politoed|p1a: Archaludon
+|
+|upkeep
+|
+|t:|1798094598
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Politoed|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798094601
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|93/100
+|cant|p1b: Salamence|flinch
+|move|p1a: Archaludon|Aura Sphere|p2a: Rillaboom
+|-damage|p2a: Rillaboom|132/207
+|move|p2b: Politoed|Hypnosis|p1a: Archaludon|[miss]
+|-miss|p2b: Politoed|p1a: Archaludon
+|
+|-heal|p2a: Rillaboom|144/207|[from] Grassy Terrain
+|-heal|p2b: Politoed|161/197|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798094604
+|move|p2a: Rillaboom|Protect|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Politoed|[spread] p2b
+|-activate|p2a: Rillaboom|move: Protect
+|-damage|p2b: Politoed|82/197
+|move|p1a: Archaludon|Dragon Pulse|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|
+|-heal|p2a: Rillaboom|156/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798094604
+|switch|p2b: Swampert|Swampert-Mega, L50, F|177/177
+|turn|9
+|
+|t:|1798094606
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Swampert|Ice Punch|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Swampert
+|-damage|p2b: Swampert|92/177
+|move|p2a: Rillaboom|U-turn|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-heal|p2b: Swampert|103/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798094608
+|move|p2a: Rillaboom|Protect|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Swampert|[spread] p2b
+|-activate|p2a: Rillaboom|move: Protect
+|-crit|p2b: Swampert
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|move|p1a: Archaludon|Dragon Pulse|p2a: Rillaboom
+|-activate|p2a: Rillaboom|move: Protect
+|
+|-heal|p2a: Rillaboom|180/207|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798094610
+|move|p2a: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|89/100
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|
+|-heal|p2a: Rillaboom|192/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798094613
+|move|p2a: Rillaboom|Protect|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Rillaboom
+|-activate|p2a: Rillaboom|move: Protect
+|move|p1a: Archaludon|Electro Shot|p2a: Rillaboom|[from] lockedmove
+|-activate|p2a: Rillaboom|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798094615
+|move|p1b: Salamence|Draco Meteor|p1a: Archaludon
+|-damage|p1a: Archaludon|42/100
+|-unboost|p1b: Salamence|spa|2
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1a: Archaludon|Sitrus Berry|[eat]
+|-heal|p1a: Archaludon|67/100|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Aura Sphere|p2a: Rillaboom
+|-damage|p2a: Rillaboom|84/207
+|move|p2a: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|86/100
+|
+|upkeep
+|turn|14
+|
+|t:|1798094618
+|move|p2a: Rillaboom|Protect|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Protect
+|move|p1b: Salamence|Tailwind||[still]
+|-fail|p1b: Salamence
+|move|p1a: Archaludon|Aura Sphere|p2a: Rillaboom
+|-activate|p2a: Rillaboom|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|15
+|
+|t:|1798094620
+|move|p1b: Salamence|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|6/207
+|-unboost|p1b: Salamence|spa|2
+|move|p1a: Archaludon|Dragon Pulse|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2a: Rillaboom|U-turn|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|63/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|upkeep
+|turn|16
+|
+|t:|1798094622
+|move|p2a: Rillaboom|Protect|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Protect
+|move|p1a: Archaludon|Aura Sphere|p2a: Rillaboom
+|-activate|p2a: Rillaboom|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798094624
+|move|p1a: Archaludon|Aura Sphere|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent
