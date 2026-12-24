@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T16:57:25.132Z",
+ "updated": "2026-12-24T16:58:03.982Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733880741",
@@ -76,8 +76,8 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1456,
-   "ratingAfter": null,
-   "oppRating": 1468,
+   "ratingAfter": 1439,
+   "oppRating": 1515,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -125,6 +125,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733880817"
+    },
+    {
+     "result": "loss",
+     "turns": 12,
+     "ourBrought": [
+      "Salamence",
+      "Excadrill",
+      "Gholdengo",
+      "Tyranitar"
+     ],
+     "oppBrought": [
+      "Archaludon",
+      "Grimmsnarl",
+      "Golisopod",
+      "Pelipper"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733881019"
     }
    ]
   },
