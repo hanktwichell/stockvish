@@ -590,7 +590,11 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let i = b.sides[si].active[slot];
                     i == NONE || b.sides[si].mons[i as usize].fainted
                 };
-                if wanted && bench > 0 {
+                // Revival Blessing: this "switch" picks one of our fainted Pokémon to come back, whoever is on the bench
+                if wanted && si == side && v.get("reviving").and_then(|x| x.get(slot)).and_then(|x| x.as_bool()).unwrap_or(false) {
+                    mask |= 1 << slot;
+                    b.sides[si].revival[slot] = true;
+                } else if wanted && bench > 0 {
                     mask |= 1 << slot;
                     bench -= 1;
                 }
