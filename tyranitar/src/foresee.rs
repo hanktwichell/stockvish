@@ -13,7 +13,7 @@ pub type Row = [f32; F + 2];
 pub struct View { pub js: [Vec<(Joint, f32)>; 2], pub a: Vec<f32> }
 pub fn view<J: Judge + ?Sized>(judge: &J, c: &Chart, b: &Battle, s: usize) -> View {
     let mut js: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for k in 0..2 { joints(b, k, 14, &mut js[k]); js[k].sort_by(|x, y| y.1.total_cmp(&x.1)); } js[s].truncate(100);
-    let ahead = |x: &Joint, y: &Joint| { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(c)); if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { judge.value(&g, c) } };
+    let ahead = |x: &Joint, y: &Joint| { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(c)); if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { judge.quick(&g, c) } };
     let o = 1 - s;
     if js[o].len() > 30 {      // the answers worth a look: the best against the likeliest actions, by the value and the rough score
         let few: Vec<Joint> = js[s].iter().take(6).map(|x| x.0).collect(); let mut v: Vec<(f32, (Joint, f32))> = js[o].iter().map(|e| (few.iter().map(|f| if o == 0 { ahead(&e.0, f) } else { 1.0 - ahead(f, &e.0) }).sum::<f32>() / few.len() as f32 + 0.05 * e.1, *e)).collect();

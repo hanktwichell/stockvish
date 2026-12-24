@@ -656,7 +656,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.5",
    "start": "2026-12-23T23:23:02Z",
-   "end": null,
+   "end": "2026-12-24T03:23:57Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -665,7 +665,7 @@
    "team": "one team at a time, 250 games each",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
    "evidence": "About even with v1.4 in simulated games: 336-64 against six returning teams, where v1.4 won 326-74, and 113-87 against Dragonite v1.7, where v1.4 won 109-91.",
-   "notes": "Took over StockvishTyranitar from v1.4 on Dec 23, as the owner asked, and goes on from its memory of opponents.",
+   "notes": "Took over StockvishTyranitar from v1.4 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its round with the tuned Team S ended early, when v1.6 was ready.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -683,6 +683,36 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-24T02:03:34Z",
+      "end": "2026-12-24T03:23:57Z",
+      "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.6",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.6",
+   "start": "2026-12-24T03:23:57Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "71cae49",
+   "player": "v1.5 that keeps searching after turn 40, where earlier versions took their first legal choice",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "As strong as v1.5: with a fixed number of positions it scored the same in 320 simulated games. Only games longer than 40 turns can go differently.",
+   "notes": "Took over StockvishTyranitar from v1.5 on Dec 24, as the owner asked, and goes on with its memory of opponents. It plays like v1.5, so games of both with the same team can be read together.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-24T03:23:57Z",
       "end": null,
       "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
      }
@@ -824,6 +854,11 @@
    "date": "2026-12-24T02:03:34Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each)."
+  },
+  {
+   "date": "2026-12-24T03:23:57Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.6 takes over StockvishTyranitar from v1.5, as the owner asked, and goes on with the same team, for 250 games. v1.5’s round ends early."
   }
  ]
 }

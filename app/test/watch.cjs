@@ -149,6 +149,13 @@ const TURNS = middleOf(s => s?.slots), LINES = middleOf(s => s?.say);
     assert.deepEqual((await mons('right')).sort(), ['Farigiraf: 78%', 'Gholdengo: 31%', 'Whimsicott: fainted']);
     await page.waitForFunction(() => document.querySelectorAll('.watch-side p b').length >= 4, null, { timeout: 20000 });
     assert.match(await page.innerText('#watch-note'), /estimate.*guesses the right side’s sets/);
+    // The match so far: where it turned and why, and chess.com's marks on the plays that could be made out.
+    await page.waitForFunction(() => document.querySelectorAll('.turning > li').length >= 1 && document.querySelectorAll('.watch-plays .grade').length >= 1, null, { timeout: 60000 });
+    const turning = await page.innerText('.turning'), plays = await page.innerText('.watch-plays');
+    if (process.env.UI_DEBUG) console.log(turning, '\n', plays);
+    assert.match(turning, /Turn [12] .*\n?.*The (left|right) side .*: \d+% → \d+%/);
+    assert.match(turning, /Charizard fainted to Gholdengo’s Make It Rain|Whimsicott fainted to Charizard’s Heat Wave/);
+    assert.match(plays, /Whimsicott: Tailwind/);
     if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP });
 
     // Back to turn 1 by moving the video: what was worked out is there at once, and the turns aren't counted twice.

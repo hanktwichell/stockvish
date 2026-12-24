@@ -58,6 +58,8 @@ function play(games: number, lang: number, slips: number, missed: number, closed
     if (battle.requestState === 'teampreview') battle.makeChoices('team 1234', 'team 1234');
     const sheets = order.map(s => (closed ? teams[s].map(x => x.species).join('\n') : exportTeam(teams[s]))) as [string, string];
     let last: WatchAnswer | null = null, at = 0, turn = 0, said: Said[] = [];
+    /** What each Pokémon was told to do this turn: "0 Sneasler": move and who it's aimed at, or a switch. */
+    let orders: Record<string, { move?: string; target?: string; to?: string }> = {};
     for (let k = 0; k < 40 && !battle.ended; k++) {
       const log = battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')); // the owner's exact HP comes twice
       said.push(...smudge(linesOf(log, dex, LANGS[lang], flipped).filter(() => rng() >= missed), rng, slips));
@@ -74,6 +76,16 @@ function play(games: number, lang: number, slips: number, missed: number, closed
         last = watch(factory, { format, script: SCRIPT[lang], teams: sheets, state: last?.state || null, was: last?.teams, met: last?.met, reading, said });
         said = [];
         assert.deepEqual(last.unknown, []);
+        for (const d of (turn > 1 && last.story?.did) || []) {
+          const o = orders[`${d.side} ${d.species}`];
+          if (!o || d.kind === 'cant') continue;
+          tally('plays known', d.kind !== 'unknown');
+          if (d.kind === 'unknown') continue;
+          tally('plays right', d.kind === 'switch' ? d.to === o.to : d.move === o.move);
+          if (o.target && d.move === o.move) { tally('targets known', !!d.target); if (d.target) tally('targets right', d.target.species === o.target); }
+        }
+        const down = last.story?.clauses.filter(c => / fainted/.test(c.text)) || [];
+        for (const c of down) tally('faints explained', / to /.test(c.text));
         // A turn in which nothing on the screen changed still counts, by its messages.
         tally('turns', last.state!.turn === turn);
         if (!last.boards) continue;
@@ -94,6 +106,16 @@ function play(games: number, lang: number, slips: number, missed: number, closed
       }
       const written = battle.log.length, choices = [0, 1].map(s => (battle.sides[s].requestState || (battle.sides[s].activeRequest && !battle.sides[s].activeRequest.wait) ? policyChoice(battle, s, rng) : ''));
       battle.log.length = written; // the policy's damage estimates write there too
+      if (battle.requestState === 'move') {
+        orders = {};
+        battle.sides.forEach((side: any, s: number) => choices[s].split(', ').forEach((c: string, i: number) => {
+          const p = side.active[i], [what, n, ...more] = c.split(' '), seen = (x: any) => dex.species.get(x.set.species).name, aim = Number(more.find(x => /^[-+]?\d$/.test(x)));
+          if (!p || p.fainted) return;
+          const key = `${(s === 1) !== flipped ? 1 : 0} ${seen(p)}`;
+          if (what === 'switch') orders[key] = { to: seen(side.pokemon[Number(n) - 1]) };
+          else if (what === 'move') { const on = aim > 0 ? battle.sides[1 - s].active[aim - 1] : null; orders[key] = { move: side.activeRequest.active[i].moves[Number(n) - 1]?.id || toID(n), ...(on && !on.fainted ? { target: seen(on) } : {}) }; }
+        }));
+      }
       battle.makeChoices(...choices);
     }
   }
@@ -104,11 +126,15 @@ const share = (c: Count, k: string) => (c[k] ? c[k][0] / c[k][1] : 1);
 
 const clean = play(14, 0, 0, 0, false);
 console.log(`Text, English: ${show(clean)}.`);
-for (const k of Object.keys(clean)) assert.equal(clean[k][0], clean[k][1], `${k}, with every message read exactly`);
+// What the screen never tells: a play nobody got to see (it fainted first), whom a move that showed no effect was aimed at.
+const UNTOLD: Record<string, number> = { 'plays known': 0.85, 'targets known': 0.55, 'targets right': 0.98, 'faints explained': 0.85 };
+for (const k of Object.keys(clean)) if (!UNTOLD[k]) assert.equal(clean[k][0], clean[k][1], `${k}, with every message read exactly`);
+for (const [k, floor] of Object.entries(UNTOLD)) assert.ok(share(clean, k) >= floor, `${k}: ${show(clean)}`);
 
 const rough = play(12, 0, 0.02, 0.06, true), silent = play(12, 0, 0, 1, true);
 console.log(`Text, English, misread and some missed, closed sheets: ${show(rough)}.\n  Without the text: ${show(silent)}.`);
 assert.equal(share(rough, 'turns'), 1);
+for (const k of ['plays right', 'targets right']) assert.ok(share(rough, k) > 0.97, `${k}: what's told has to be so`);
 for (const k of ['stat changes', 'items', 'Megas']) assert.ok(share(rough, k) > 0.93, k);
 for (const k of ['stat changes', 'items', 'guessed items', 'guessed moves']) assert.ok(share(rough, k) > share(silent, k), `${k}: the text helps`);
 
@@ -121,4 +147,5 @@ for (let lang = 1; lang < LANGS.length; lang++) {
 }
 console.log(`Text, the other eight languages, some letters misread: ${show(rest)}.`);
 assert.ok(share(rest, 'stat changes') > 0.96);
+for (const k of ['plays right', 'targets right']) assert.ok(share(rest, k) > 0.95, k);
 process.exit(0);
