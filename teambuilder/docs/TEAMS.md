@@ -55,6 +55,17 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 
 **A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A had 1857 ± 24 on v1.7, but that round had an older engine; on v1.7 the new version had 1919 ± 41 before its trial moved to v1.8, which is within the noise. Plain Team A now plays 250 games on v1.8 for the fair comparison. See [FORGE.md](FORGE.md).
 
+**Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
+
+| Basculegion | Speed | Win rate |
+|---|---|---|
+| **Adamant 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe (ours)** | 112 | 65.7 ± 2.0 |
+| Jolly 2 HP / 32 Atk / 32 Spe | 143 | 65.2 ± 2.0 |
+| Adamant 2 HP / 32 Atk / 32 Spe | 130 | 63.3 ± 2.0 |
+| Adamant 32 HP / 32 Atk / 2 SpD | 98 | 61.7 ± 2.0 |
+
+The first three are level within the noise.
+
 **Against people the order is different.** By 18,609 real matches at 146 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (62 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 3%, and the Froslass teams are last (44% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
 
 The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
