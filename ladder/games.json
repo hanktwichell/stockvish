@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:13:14.550Z",
+ "updated": "2026-12-24T00:16:55.430Z",
  "versions": [
   {
    "version": "1.0",
@@ -712,6 +712,43 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733583014",
+   "date": "2026-12-24T00:11:37.000Z",
+   "result": "win",
+   "turns": 3,
+   "version": "tyranitar-1.5",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1830,
+   "ratingAfter": 1839,
+   "oppRating": 1617,
+   "opp": "a0e4527189",
+   "oppBot": null,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Primarina",
+    "Sneasler",
+    "Kingambit",
+    "Charizard",
+    "Farigiraf"
+   ],
+   "oppBrought": [
+    "Primarina",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733583014",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733583014.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733583014.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733582206",
    "date": "2026-12-24T00:09:15.000Z",
