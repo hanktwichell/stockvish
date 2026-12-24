@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:32:23.145Z",
+ "updated": "2026-12-24T09:33:20.138Z",
  "versions": [
   {
    "version": "1.0",
@@ -887,6 +887,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733744158",
+   "date": "2026-12-24T09:29:39.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1769,
+   "ratingAfter": 1749,
+   "oppRating": 1774,
+   "opp": "ff9d85c82a",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Salamence",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Swampert",
+    "Pelipper",
+    "Archaludon",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Swampert",
+    "Pelipper",
+    "Sinistcha",
+    "Archaludon"
+   ],
+   "archetype": "Mega Mawile / Mega Swampert / Archaludon / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733744158",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733744158.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733744158.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2733743928",
    "date": "2026-12-24T09:28:41.000Z",

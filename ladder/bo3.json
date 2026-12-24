@@ -1,7 +1,60 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-24T09:32:23.839Z",
+ "updated": "2026-12-24T09:33:22.148Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733743638",
+   "date": "2026-12-24T09:27:29.000Z",
+   "result": "win",
+   "wins": 1,
+   "losses": 1,
+   "version": "tyranitar-1.7",
+   "arm": "bo3-1",
+   "bot": "Stockvishy",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1117,
+   "ratingAfter": 1137,
+   "oppRating": 1049,
+   "opp": "82964b17b5",
+   "oppBot": null,
+   "oppTeam": [
+    "Hawlucha",
+    "Snorlax",
+    "Excadrill",
+    "Mr. Rime",
+    "Sinistcha",
+    "Indeedee-F"
+   ],
+   "note": "ended early",
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Hawlucha",
+      "Snorlax",
+      "Indeedee-F",
+      "Mr. Rime"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733743640"
+    },
+    {
+     "result": "win",
+     "turns": 0,
+     "ourBrought": [],
+     "oppBrought": [],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2733744697"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2733743282",
    "date": "2026-12-24T09:26:02.000Z",
