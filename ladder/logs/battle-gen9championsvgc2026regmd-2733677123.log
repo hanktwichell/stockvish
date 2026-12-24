@@ -1,0 +1,124 @@
+|t:|1798088360
+|gametype|doubles
+|player|p1|Opponent|1|1919
+|player|p2|StockvishTyranitar|170|1919
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798088369
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798088385
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor|[miss]
+|-miss|p1b: Regidrago|p2b: Staraptor
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|7/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Regidrago|2/100
+|-status|p1b: Regidrago|frz
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798088391
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|2
+|
+|t:|1798088399
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|cant|p1b: Regidrago|frz
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798088414
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2b: Staraptor|Brave Bird|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Staraptor|180/182|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798088422
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798088425
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798088427
+|move|p1b: Basculegion|Protect||[still]
+|-fail|p1b: Basculegion
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2b: Staraptor|116/182|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishTyranitar

@@ -1,0 +1,171 @@
+|t:|1798089686
+|gametype|doubles
+|player|p1|Stockvishy|266|1693
+|player|p2|Opponent|1|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798089695
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|1
+|
+|t:|1798089715
+|move|p1a: Incineroar|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|84/100
+|move|p1b: Dragapult|Shadow Ball|p2b: Ninetales
+|-damage|p2b: Ninetales|32/100
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|cant|p2b: Ninetales|flinch
+|move|p2a: Heatran|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|36/172
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798089728
+|move|p1b: Dragapult|Shadow Ball|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1b: Dragapult|133/165|[from] item: Life Orb
+|move|p1a: Incineroar|Parting Shot|p2a: Heatran
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2a: Heatran|spa|1
+|
+|t:|1798089731
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p2a: Heatran|Flash Cannon|p1b: Dragapult
+|-damage|p1b: Dragapult|63/165
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798089736
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798089749
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798089751
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|turn|4
+|
+|t:|1798089771
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|119/173
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798089777
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798089791
+|switch|p1b: Incineroar|Incineroar, L50, M|36/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|none
+|upkeep
+|
+|t:|1798089792
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|turn|6
+|
+|t:|1798089802
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798089810
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798089812
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|67/100|[from] Recoil
+|
+|win|Opponent

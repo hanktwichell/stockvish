@@ -90,6 +90,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(o.env.VGC_PREVIEW_T1, '0.6/0.8');
   assert.strictEqual(o.env.VGC_TREE_END, '5');
   assert.deepStrictEqual(o.memWeights, {decay: 0.9, same: 4});
+  assert.deepStrictEqual(fromSpec('eng:500:ots:mw=0.9/4/0.35').options.memWeights, {decay: 0.9, same: 4, lost: 0.35});
   assert.strictEqual(o.openings, 1);
   assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
@@ -116,6 +117,31 @@ test('stub engine plays whole games in OTS and CTS with no fallbacks and no sche
     for (const k of ['fallbacks', 'illegal', 'corrected', 'errors', 'rejected', 'crashes', 'timeouts', 'restarts']) {
       assert.strictEqual(st[k], 0, `${spec} ${k}: ${st.lastError} ${JSON.stringify(st)}`);
     }
+  }
+});
+
+test('the memory of earlier games reaches the engine with open and closed sheets', async () => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mem-'));
+  for (const mode of ['ots', 'cts']) {
+    const states = path.join(dir, mode + '.jsonl');
+    const A = fromSpec(`stub:20:${mode}:mem=${path.join(dir, mode + '.json')}:mw=0.9/4:own:op:hb`);
+    A.options.env.STUB_STATES = states;
+    const B = makePlayer('random');
+    const [us, them] = [teams[0].sets, teams[1].sets];
+    for (let g = 0; g < 2; g++) {   // the opponent leads and picks alike in both, as in a best-of-three
+      const foe = {name: 'random', choose: (r, ctx) => r.teamPreview ? 'team 1234' : B.choose(r, ctx)};
+      const ctxs = [];
+      const me = {name: 'A', choose: (r, ctx) => { ctxs[0] = ctx; return A.choose(r, ctx); }};
+      const res = await runBattle({seed: `mem-${mode}${g}`, p1: {name: 'A', team: us, player: me}, p2: {name: 'Foe', team: them, player: foe}});
+      await A.endGame(ctxs[0], res);
+    }
+    await A.close();
+    const previews = fs.readFileSync(states, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(s => s.request === 'teampreview');
+    assert.strictEqual(previews.length, 2, mode);
+    assert.ok(previews.every(s => s.cts === (mode === 'cts')), mode);
+    assert.strictEqual(previews[0].oppPreview, undefined, mode);
+    assert.deepStrictEqual(previews[1].oppPreview.leads.map(l => l.slice(0, 2)), [[0, 1]], mode);
+    assert.strictEqual(previews[1].ownResults.games.length, 1, mode);
   }
 });
 
@@ -168,7 +194,7 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
 const enginePath = defaultEnginePath();
 test('real engine smoke match (skipped unless target/release/engine is built)',
   {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
-    for (const spec of ['engine:50:ots', 'engine-cts:50']) {
+    for (const spec of ['engine:50:ots:slack=20000', 'engine-cts:50:slack=20000']) {   // a busy machine may be slow to answer
       const s = await match(spec, 'random', 2, 'smoke-' + spec);
       const st = s.statsA;
       assert.strictEqual(s.games, 2);

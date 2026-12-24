@@ -63,7 +63,6 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Correct a misread turn in place, without going to the board.
    - Say how a game ended. The last turn has no screen after it, and the win message names a player, not a side.
-   - Mark plays the engine's search didn't look at (see the `review` op under Web build follow-ups).
    - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
@@ -77,7 +76,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
-   - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Closed-sheet follow-ups.**
    - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
    - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).

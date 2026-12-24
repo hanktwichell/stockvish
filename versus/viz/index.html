@@ -103,7 +103,7 @@ const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.bac
 function board(){const b=el('button','b');b.innerHTML='<img class="l" alt="" src="{{SA}}"><div class="bar"><i></i><b></b></div><img class="r" alt="" src="{{SB}}"><div class="nm"><span></span><span></span></div>';
   const o={e:b,i:q(b,'i'),r:q(b,'.bar b'),l:q(b,'.l'),t:q(b,'.r'),n:b.querySelectorAll('.nm span'),p:-1,k:0,s:0,at:0};b.onclick=()=>{if(o.p>=0){const g=P[o.p].games[Math.min(o.k,P[o.p].games.length-1)];location.hash=`g-${g.i}-${g.j}-${g.g}`}};return o}
 function label(o){const[w,l]=rec(o.p,played[o.p]);o.r.textContent=`${w}–${l}`}
-function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`{{A}}: ${T(x.i).name}\nTyranitar: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
+function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`{{A}}: ${T(x.i).name}\n{{B}}: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
 function look(o,v,done){o.v=v;fill(o.i,v);o.l.classList.toggle('out',!!done&&v<.5);o.t.classList.toggle('out',!!done&&v>.5)}
 const free=()=>order.find(p=>played[p]<P[p].games.length&&!boards.some(b=>b.p===p))??-1;
 function step(o){const g=P[o.p].games[o.k];

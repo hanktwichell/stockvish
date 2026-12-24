@@ -1656,6 +1656,9 @@ var module = {exports: {}};
         const all = jointChoices(request, opts);
         return all.length ? all[rand.int(all.length)] : "default";
       }
+      function hiddenRejection(error) {
+        return /trapped|'s [^|]+ is disabled/i.test(error || "");
+      }
       module.exports = {
         NEEDS_TARGET,
         isFainted,
@@ -1668,7 +1671,8 @@ var module = {exports: {}};
         teamPreviewChoices,
         randomChoice,
         combinable,
-        jointOk
+        jointOk,
+        hiddenRejection
       };
     }
   });
@@ -2017,6 +2021,7 @@ var module = {exports: {}};
   }
   async function best(d) {
     const { state, mode } = positionOf(d);
+    if (Array.isArray(d.plays)) state.plays = d.plays;
     await engine();
     const out = JSON.parse(call(E.vgc_best, JSON.stringify(state), d.ms || 1e3, (d.seed || 1) >>> 0, d.top || 10));
     return { op: "best", id: d.id, sheets: mode === "ots" ? "open" : "closed", ...out };

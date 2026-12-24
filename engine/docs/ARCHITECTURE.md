@@ -9,7 +9,7 @@ mechanic.
 ## Goals
 
 1. Propose the best teams for the current regulation and meta.
-2. Best actions with open team sheets (OTS: everything known but stat points and nature).
+2. Best actions with open team sheets (OTS: everything known but stat points).
 3. Best actions with closed team sheets (CTS: sets inferred from usage stats and what has been revealed).
 4. Strength to reach Champion rank in Pokémon Champions with a team the engine built.
    The engine can't drive the Switch game: strength is measured on Showdown's Champions VGC format and the engine

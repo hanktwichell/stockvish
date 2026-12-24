@@ -4,7 +4,7 @@
  * Node that's RustHost (rust-host.ts, a child process); in the web build, a nested Worker
  * (web-src/rust-web.ts). This file has no Node imports, so the web bundle can use it.
  */
-import { positionLog, canonicalChoice, type EnginePosition, type EngineQuestion } from './position-log.ts';
+import { positionLog, canonicalChoice, choicesLike, type EnginePosition, type EngineQuestion } from './position-log.ts';
 import { guessedBoards } from './worlds.ts';
 import type { SetFactory } from '../data/sets.ts';
 import type { Board } from './types.ts';
@@ -60,9 +60,12 @@ export function mergeAnswers(answers: any[]): any {
   };
 }
 
-/** The worker's `best` for this position, every ranked choice labelled through positionLog(). */
-export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: number, top = 200, guesses?: EngineQuestion[]): Promise<RustRanking> {
-  const t0 = Date.now(), ask = (q: EngineQuestion, ms: number) => engine.ask({ op: 'best', log: q.log, request: q.request, ms, sheets: q.sheets, teams: q.teams, top });
+/**
+ * The worker's `best` for this position, every ranked choice labelled through positionLog().
+ * `plays`: choices to rank even if the search would leave them out (choicesLike()); older engine builds ignore it.
+ */
+export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: number, top = 200, guesses?: EngineQuestion[], plays?: string[]): Promise<RustRanking> {
+  const t0 = Date.now(), ask = (q: EngineQuestion, ms: number) => engine.ask({ op: 'best', log: q.log, request: q.request, ms, sheets: q.sheets, teams: q.teams, top, ...(plays?.length ? { plays } : {}) });
   let out: any;
   if (guesses?.length) {
     const answers = [];
@@ -78,7 +81,8 @@ export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: n
   return { best, value: Math.round((out.value ?? 0) * 1000) / 10, sims: out.sims, ms: Date.now() - t0 };
 }
 
-/** rustRanking() for a board. */
-export function rustBoardRanking(engine: RustEngine, board: Board, factory: SetFactory, ms: number, top = 200) {
-  return rustRanking(engine, positionLog(board, factory), ms, top, closedGuesses(board, factory));
+/** rustRanking() for a board; the plays `like` says yes to are ranked in any case. */
+export function rustBoardRanking(engine: RustEngine, board: Board, factory: SetFactory, ms: number, top = 200, like?: (labels: string[]) => boolean) {
+  const pos = positionLog(board, factory);
+  return rustRanking(engine, pos, ms, top, closedGuesses(board, factory), like && choicesLike(pos, like));
 }

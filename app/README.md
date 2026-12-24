@@ -163,7 +163,7 @@ The **Watch** tab plays a Pokémon Champions battle with an eval bar under it: e
 Under the graph the page tells the story of the match, and adds to it turn by turn:
 
 - **Turning points:** the up to three turns that moved the bar most, with what happened in them ("Garchomp used Earthquake: Gholdengo fainted") and how both sides' plays were marked. Click one to go to that moment.
-- **Every play:** what each side did each turn, marked Brilliant to Blunder as in the game review, with what the engine would have played. A play is only marked if the video showed enough of it and the engine looked at it. Marks need Stockvish Dragonite; the turning points don't.
+- **Every play:** what each side did each turn, marked Brilliant to Blunder as in the game review, with what the engine would have played. A play is only marked if the video showed enough of it. One the engine hadn't thought of is marked a little later, once it has had time to look. Marks need Stockvish Dragonite; the turning points don't.
 
 What it reads, in any of the game's languages:
 

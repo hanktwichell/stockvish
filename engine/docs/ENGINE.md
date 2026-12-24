@@ -1538,3 +1538,14 @@ See the log at the end of this file.
   `player.rs`, 140-270 a second), against people's play and against itself. Opponents (`tools/logs/tune_field.py`): 350 people's teams from the public replays and
   the 50 sixes our bots meet most (`teambuilder/meta/ladder-field` on main), half of the games each, the latter previewing as they really do. The whole new team then meets the
   old one in new games against 350 other people's teams, the regulars with spreads drawn anew. About 11 minutes a team.
+- Dec 24, **open sheets and best-of-threes** (the owner wants the bots on the Reg M-D Bo3 ladder). Up to v1.7 two things were lost with open sheets,
+  without an error; both are fixed in the harness and `src/position.rs`, after v1.7 was frozen, and closed-sheet play is unchanged:
+  - *The memory wasn't read* (`mem=`, `mw=`, `op`, `hb`, `own`, the belief `ad` carries over): the lookup sat in the closed-sheet branch.
+  - *The sheet's natures were dropped* (found by Tyranitar's session). Champions' sheets show them; ours were guessed. The client now passes them on, and
+    the engine draws stat points among spreads people use with that nature. By a simulation on the usage lists, how far a guess is from the truth on
+    average: main attacking stat 6.4% before, 3.8% with the nature and any points, 1.9% with that nature's points; speed 6.7%, 3.6%, 1.6%.
+  - *What players change in a set.* 9,164 public sets with games 1 and 2: whoever won game 1 leads the same pair again 49% of the time and brings the
+    same four 60%; whoever lost 24% and 30%. A game they lost should count less when the memory guesses the next one: log loss of the next lead pair over
+    25,374 previews 2.685 with no memory, 2.329 with `mw=0.9/4`, 2.256 with lost games at 0.375 (2.262 at 0.25, 2.262 at 0.5). `mw=D/S/L` does it; use
+    `mw=0.9/4/0.35` in best-of-threes. The bots of the closed ladder haven't been checked for this, so L stays 1 there.
+  - Not measured yet: whether any of it wins more games.

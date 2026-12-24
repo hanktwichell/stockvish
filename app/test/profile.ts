@@ -42,6 +42,6 @@ const seen = (...did: Parameters<typeof markPlay>[1]) => markPlay(ranked, did, R
 assert.deepEqual(seen(move('Sneasler', 'closecombat', 'Kingambit'), { side: 0, species: 'Rillaboom', kind: 'unknown' }), { grade: 'best', cost: 0.1, best: ranked[0].labels, labels: ['Sneasler: Close Combat → Kingambit'] });
 assert.equal(seen(move('Sneasler', 'closecombat'), move('Rillaboom', 'protect')), null, 'one of two very different plays');
 assert.equal(seen({ side: 0, species: 'Sneasler', kind: 'switch', to: 'Basculegion' }, move('Rillaboom', 'protect'))?.grade, 'blunder');
-assert.deepEqual(seen(move('Sneasler', 'fakeout', 'Gholdengo'))?.labels, ['Sneasler: Mega Evolve + Fake Out → Gholdengo'], 'a Mega Evolution nobody read');
+assert.deepEqual([false, true].map(mega => seen({ ...move('Sneasler', 'fakeout', 'Gholdengo'), mega })?.labels), [undefined, ['Sneasler: Mega Evolve + Fake Out → Gholdengo']], 'not Mega Evolving is another play');
 assert.equal(seen(move('Sneasler', 'direclaw')), null, 'not a play the engine looked at');
 console.log('Profile test passed.');

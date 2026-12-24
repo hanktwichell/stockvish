@@ -822,7 +822,7 @@ async function reviewReplay() {
     ${evalGraph(r)}
     <table><tr><th class="num">Turn</th><th>Played</th><th>Engine's best</th><th>Verdict</th><th class="num">Cost</th><th class="num">Position</th><th></th></tr>${rows}</table>
     <p class="muted small">The graph and Position = how good the position was for ${esc(r.player)} at the start of each turn (50 = even), with the engine's best play; click it to load that turn. ${r.engine === 'rust'
-      ? "Cost = win-chance points Stockvish Dragonite's search thinks the play gave up against its best. A play its search didn't explore isn't graded. A Mistake costs 7 points or more, a Blunder 15, and a Miss lets a winning position go to about even; between a Good move and a Mistake there is no mark. Great and Brilliant are best plays that at most 10 and 3 in 100 players would find."
+      ? "Cost = win-chance points Stockvish Dragonite's search thinks the play gave up against its best. A play it leaves out of its own search, like not Mega Evolving, is searched too. A Mistake costs 7 points or more, a Blunder 15, and a Miss lets a winning position go to about even; between a Good move and a Mistake there is no mark. Great and Brilliant are best plays that at most 10 and 3 in 100 players would find."
       : 'Cost = position points the engine thinks the play gave up against its best, looking two turns ahead.'} In a decided position it counts half toward the verdict. Doubles turns are guessing games, so a play the engine's own mix uses is never marked below Good. ${(r.ms / 1000).toFixed(0)}s.</p>
   </div>`;
   const pick = turn => {
@@ -1714,12 +1714,13 @@ async function runPlay() {
   const hidden = $('#play-opp').value === 'engine';
   const out = $('#play-out');
   // Coach: rank this board (before the turn) while the turn is played; the grade comes after.
-  if ($('#play-coach')?.checked && !P.grading) P.grading = rankBoard($('#play-go')).catch(() => null);
+  const mine = P.opts.mine[Number($('#play-mine').value)];
+  if ($('#play-coach')?.checked && !P.grading) P.grading = rankBoard($('#play-go'), l => l.join(' / ') === optLabel(mine)).catch(() => null);
   if (hidden && !P.oppPick) {
     out.innerHTML = '<p class="muted small">The engine is choosing its reply…</p>';
     try { P.oppPick = await engineReply(P); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
   }
-  const mine = P.opts.mine[Number($('#play-mine').value)], opp = P.opts.opp[hidden ? P.oppPick.i : Number($('#play-opp').value)];
+  const opp = P.opts.opp[hidden ? P.oppPick.i : Number($('#play-opp').value)];
   out.innerHTML = '<p class="muted small">Playing…</p>';
   let r;
   try { r = await api('/api/play-turn', { board: engineBoard(), mine: mine.choice, opp: opp.choice, seed: P.seed, switches: P.switches }); } catch (e) { out.innerHTML = `<p class="error small">${esc(e.message)}</p>`; return; }
@@ -1967,7 +1968,7 @@ function labelMatchesAction(label, x) {
   if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo);
   const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
   if (!m || toID(m[3]) !== toID(x.move) || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+  return !m[4] || !x.targetSpecies || x.unsure || samePokemon(m[4], x.targetSpecies);
 }
 const playedBy = (labels, actions) => actions.every(x => labels.some(l => labelMatchesAction(l, x)));
 
@@ -2094,22 +2095,32 @@ function killRust(slot = 0) {
   w?.reject?.(new Error('Stopped'));
 }
 
+/** The choices whose labels fit, for the engine to rank in any case; none if this build of it can't be asked. */
+const playsLike = (pos, fits) => fits && (S.rustOps || []).includes('plays') ? Object.keys(pos.labels).filter(c => fits(pos.labels[c])) : [];
+/** What the player of the loaded replay turn did, as a test for a play's labels. */
+function replayPlay() {
+  const rp = S.board?.fromReplay;
+  return rp && rp.turn === S.board.turn && rp.actions.length ? labels => playedBy(labels, rp.actions) : null;
+}
+
 /** What answered, for the line under a result: the desktop app's replies name the engine; the browser's don't. */
 const rustWhere = r => r.engine === 'native' ? `Rust, native on ${r.threads} thread${r.threads === 1 ? '' : 's'}`
   : r.engine === 'wasm' ? 'Rust, as WebAssembly' : 'Rust, running in this tab as WebAssembly';
 
 /**
  * The engine's best move for a position from /api/engine-position. On closed sheets it answers several guesses at the
- * opponent's sets, each with a share of the time, and the answers are averaged.
+ * opponent's sets, each with a share of the time, and the answers are averaged. The plays whose labels `fits` says yes
+ * to get a value even if its search would leave them out.
  */
-async function askBest(pos, ms, top) {
-  if (!pos.guesses?.length) return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top }, 0);
+async function askBest(pos, ms, top, fits) {
+  const plays = playsLike(pos, fits), also = plays.length ? { plays } : {};
+  if (!pos.guesses?.length) return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top, ...also }, 0);
   const answers = [];
   // All the choices: the average needs every guess's value for each. `share`: this question's part of the whole search.
   const share = 1 / pos.guesses.length;
-  for (const g of pos.guesses) answers.push(await askRust({ op: 'best', id: Date.now(), ...g, ms: ms * share, share, top: 300 }, 0));
+  for (const g of pos.guesses) answers.push(await askRust({ op: 'best', id: Date.now(), ...g, ms: ms * share, share, top: 300, ...also }, 0));
   const r = await api('/api/engine-merge', { answers });
-  return { ...r, values: r.values?.slice(0, top) };
+  return { ...r, values: r.values?.filter(([c], i) => i < top || plays.includes(canonicalChoice(c))) };
 }
 const guessNote = pos => pos.guesses?.length ? `Closed sheets: the average over ${pos.guesses.length} guesses at their sets, from ${guessedFrom()}.` : pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : '';
 
@@ -2268,7 +2279,7 @@ async function rustBestMove() {
     // The opponent's likely plays from the Engine's model of human play, in a second worker meanwhile.
     const opp = (S.rustOps || []).includes('policy')
       ? askRust({ ...msg, op: 'policy', who: 'opp', id: Date.now() + 1, top: 30 }, 1).catch(() => null) : null;
-    const best = await askBest(pos, ms, 30);
+    const best = await askBest(pos, ms, 30, replayPlay());
     oppPolicy = await opp;
     return best;
   });
@@ -2334,14 +2345,14 @@ async function rustBestMove() {
  */
 const puzzleStats = () => { try { return JSON.parse(localStorage.getItem('vgc.puzzles')) || { n: 0, points: 0, engine: 0, player: 0 }; } catch { return { n: 0, points: 0, engine: 0, player: 0 }; } };
 
-/** The engine's ranking of the board's plays (Rust or TS, whichever is picked), best first. */
-async function rankBoard(button) {
+/** The engine's ranking of the board's plays (Rust or TS, whichever is picked), best first; with those `fits` says yes to, whatever they're worth. */
+async function rankBoard(button, fits = null) {
   if (useRust()) {
     const ms = rustMs();
     let pos;
     const r = await withRustProgress($('#move-progress'), button, ms, async () => {
       pos = await api('/api/engine-position', { board: engineBoard() });
-      return askBest(pos, ms, 300);
+      return askBest(pos, ms, 300, fits);
     });
     if (!r) return null;
     const human = await humanChances(pos, 0), mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), 100 * p]));
@@ -2418,7 +2429,7 @@ async function startPuzzle(fromLoaded, daily = false) {
     S.replayTurn = n;
     await applyReplayTurn();
     out.innerHTML = '';
-    const ranking = await rankBoard(button);
+    const ranking = await rankBoard(button, replayPlay());
     if (!ranking) return;
     renderPuzzle(ranking, r, side, n, fromLoaded, daily ? rand : null);
   } catch (e) {
