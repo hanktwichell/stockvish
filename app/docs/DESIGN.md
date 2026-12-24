@@ -163,6 +163,19 @@ The first part of the coach (`src/engine/lead-coach.ts`, `POST /api/lead-coach`)
 - **Win chances are scaled** with `realChance()`. A part's worth is the difference between two scaled win chances, not a slope: the scale bends too much for that.
 - **Limits.** The players in these games look one turn ahead. The scale was fitted to whole picks, not to moves taken away, so read a reason's size as a guide.
 
+## Guided review
+
+The second part of the coach (`src/engine/guided.ts`, `POST /api/jobs/guided-review`). It takes a review's costliest turns and has the player choose before showing anything.
+
+- **A second look.** The worst-looking turns are partly bad plays and partly the engine misjudging. Up to five are searched again for four times as long, and up to three that still give up clear ground become stops. All numbers come from that second look. It is the same engine, so a blind spot it has at any length stays.
+- **More than one right answer.** Every play within the Good limit of the best counts as right. The options are in alphabetical order, so the order gives nothing away.
+- **The smallest fix.** Of the plays as good as the best, the one that changes least of what was played names the kind of slip (`classifyMistake()`) and picks the damage facts.
+- **Your own team.** `withOwnTeam()` uses the pasted team when it has every move and item the game showed. Otherwise the review guesses your sets, and could recommend a move you don't run, so the page says so. The ordinary review uses it too.
+- **Hindsight.** The review knows what the opponent's Pokémon showed later in the game. The page says so.
+- **Your puzzles** (`vgc.myPuzzles`, this browser only) keep each stop with its options and scores, so they need no engine. They come back after 1, 3, 7 and 21 days, and a miss starts again.
+
+On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. In a third look, three times as long again, 14 of the 14 stops were still mistakes and the recommended play was still within the limit in 13.
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.

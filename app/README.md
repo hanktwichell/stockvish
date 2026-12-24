@@ -100,6 +100,7 @@ Each result shows:
        - **Book** is a usual, sound first turn. **Miss** lets a winning position go to about even.
        - Brilliant, Great and Book need Stockvish Dragonite, which knows how people play.
      - Each turn shows the engine's preferred play and an overall accuracy score.
+     - **Guided review** has you play your costliest turns again before it shows what was better and why. They come back later under **Your puzzles**. Paste your team first, so it only suggests moves you run.
      - An **eval graph** plots how good the position was turn by turn, with the brilliant and great moves, misses, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
    - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay. **Daily puzzle** is the same game and turn for everyone that day (UTC). Only your first answer counts, and it keeps a streak.
@@ -199,6 +200,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
+| Guided review | `src/engine/guided.ts` | A review's costliest turns, searched again for longer, as questions with the answer hidden. |
 | Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |

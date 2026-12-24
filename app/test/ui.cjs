@@ -167,6 +167,22 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .replay-compare', { timeout: 240000 });
     console.log(`  replay [${await engineName()}]: ` + (await page.locator('.replay-compare').innerText()));
+    // Guided review: each stop hides the answer until one is chosen; the full review opens at the end.
+    await page.click('#replay-guided');
+    await page.waitForSelector('#review-box .guided', { timeout: 900000 });
+    let stops = 0;
+    while (await page.locator('#review-box [data-stop]').count()) {
+      assert.equal(await page.locator('#review-box .stop-reveal table, #review-box .puzzle-option.right').count(), 0, 'no answer before choosing');
+      await page.locator('#review-box [data-stop]').first().click();
+      assert.ok(await page.locator('#review-box .puzzle-option.right').count() >= 1, 'then the good plays are marked');
+      stops++;
+      await page.click('#review-box [data-next]');
+      await page.waitForFunction(() => !document.querySelector('#review-box .stop-reveal table'));
+    }
+    assert.match(await page.locator('#review-box h3').innerText(), stops ? /better play on \d of \d/ : /No clear mistakes/);
+    await page.click('#guided-full');
+    await page.waitForSelector('#review-box .review table');
+    console.log(`  guided review: ${stops} stop${stops === 1 ? '' : 's'}`);
     await page.click('#replay-review');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();

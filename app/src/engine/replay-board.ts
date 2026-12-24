@@ -30,6 +30,26 @@ export function inferReplaySets(r: ReplayData, f: SetFactory): [PokemonSet[], Po
   }) as [PokemonSet[], PokemonSet[]];
 }
 
+/**
+ * The replay with one side's real team in place of a guess at it, so a review never recommends a move that side doesn't
+ * run. The team has to be the one played: the same Pokémon, with every move and item the game showed. Otherwise (another
+ * version of the team, or somebody else's) the replay comes back as it was.
+ */
+export function withOwnTeam(r: ReplayData, side: 0 | 1, team: PokemonSet[] | null | undefined): ReplayData {
+  if (r.sets[side] || !Array.isArray(team) || !r.turns.length) return r;
+  const last = r.turns[r.turns.length - 1].sides[side].mons;
+  const sets = r.teams[side].map(sp => team.find(s => s?.species && samePokemon(s.species, sp)));
+  if (sets.some(s => !s?.moves?.length)) return r;
+  const fits = r.teams[side].every((sp, i) => {
+    const seen = last.find(m => m.species === sp)?.known, has = sets[i]!.moves.map(toID);
+    return !seen || (seen.moves.every(m => has.includes(toID(m))) && (!seen.item || toID(seen.item) === toID(sets[i]!.item)));
+  });
+  if (!fits) return r;
+  const own = [...r.sets] as ReplayData['sets'];
+  own[side] = sets as PokemonSet[];
+  return { ...r, sets: own };
+}
+
 const hasSpread = (set: PokemonSet) => !!set.evs && Object.values(set.evs).some(v => v > 0);
 
 const baseId = (name: string) => toID(String(name).replace(/-(Mega(-[XYZ])?|Crowned|\*)$/i, ''));

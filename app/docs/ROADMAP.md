@@ -57,6 +57,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
 - **Why this lead:** the preview's lead against each of their likely ones, its weak spot, what does better there, and which parts of it matter ([DESIGN.md](DESIGN.md#why-this-lead)). First part of the coach for tournament players.
+- **Guided review:** your costliest turns, one at a time: choose, then see what was better and why. The turns come back as **Your puzzles** ([DESIGN.md](DESIGN.md#guided-review)).
+- **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
 ## Next up
 

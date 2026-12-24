@@ -15,8 +15,9 @@ import { quickPreview } from './engine/quick-preview.ts';
 import { leadCoach } from './engine/lead-coach.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
-import { inferReplaySets } from './engine/replay-board.ts';
+import { inferReplaySets, withOwnTeam } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
+import { guidedReview } from './engine/guided.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { bestMove } from './engine/search.ts';
@@ -301,7 +302,16 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         const { replay, factory } = await loadReplay(String(body.source || ''));
     const side = body.side === 1 ? 1 : 0;
     const rust = await rustFor(body, replay.formatId);
-    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog, Infinity, rust));
+    const job = startJob('review', prog => reviewGame(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', prog, Infinity, rust));
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/jobs/guided-review') {
+    // The turns to play again before seeing the answer: the review's body, and its `key` as `turns`.
+    const { replay, factory } = await loadReplay(String(body.source || ''));
+    const rust = await rustFor(body, replay.formatId);
+    const turns = (Array.isArray(body.turns) ? body.turns : []).map(Number).filter((t: number) => t >= 1 && t <= replay.turns.length).slice(0, 5);
+    const side = body.side === 1 ? 1 : 0;
+    const job = startJob('guided-review', prog => guidedReview(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', turns, prog, rust));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/player-review') {
