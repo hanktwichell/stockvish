@@ -96,7 +96,7 @@ export function labelMatches(label: string, x: ReplayAction): boolean {
   if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo || '');
   const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
   if (!m || toID(m[3]) !== toID(x.move || '') || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+  return !m[4] || !x.targetSpecies || !!x.unsure || samePokemon(m[4], x.targetSpecies);
 }
 
 /** Rank (0-based) of the played actions among the engine's plays, or -1 if absent. */

@@ -77,11 +77,9 @@ const SURE = 0.8;
 export function markPlay(plays: Play[], did: Did[], limits: Limits, opening = false): Mark | null {
   const seen = did.filter(d => d.kind === 'move' || d.kind === 'switch');
   if (!plays.length || !seen.length) return null;
-  const fits = (p: Play, mega: boolean) => seen.every(d => p.labels.some(l => labelMatches(l, {
-    species: d.species, kind: d.kind, move: d.move, switchTo: d.to, targetSpecies: d.target?.species, mega: mega ? !!d.mega : / Mega Evolve \+ /.test(l),
-  } as Parameters<typeof labelMatches>[1])));
-  let could = plays.filter(p => fits(p, true));
-  if (!could.length) could = plays.filter(p => fits(p, false));
+  const could = plays.filter(p => seen.every(d => p.labels.some(l => labelMatches(l, {
+    species: d.species, kind: d.kind, move: d.move, switchTo: d.to, targetSpecies: d.target?.species, mega: !!d.mega,
+  } as Parameters<typeof labelMatches>[1]))));
   if (!could.length) return null;
   const weight = (p: Play) => (p.human || 0) + 0.05, all = could.reduce((a, p) => a + weight(p), 0), by = new Map<Grade, number>();
   const graded = could.map(p => ({ p, grade: gradePlay(plays, p, limits, opening) }));

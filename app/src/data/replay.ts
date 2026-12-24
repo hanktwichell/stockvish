@@ -46,7 +46,10 @@ export interface ReplayAction {
   move?: string;
   /** For moves: 'p1a'-style target position, if the move named a single target. */
   target?: string;
+  /** Who stood there when it was chosen: a Pokémon that switched in since wasn't aimed at. */
   targetSpecies?: string;
+  /** Drawn in by Follow Me or Rage Powder, or moved on from a Pokémon that had fainted: it may have been aimed at the partner. */
+  unsure?: boolean;
   /** For switches: who came in. */
   switchTo?: string;
   mega?: boolean;
@@ -119,6 +122,8 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
   let current: ReplayTurn | null = null;
   let movedThisTurn = false;
   let afterUpkeep = false;
+  /** Who used Follow Me or Rage Powder this turn. */
+  const drawing = new Set<Mon>();
   let pendingMega: Set<Mon> = new Set(), pendingTera: Set<Mon> = new Set();
 
   const sideOf = (ident: string) => (ident.startsWith('p2') ? 1 : 0) as 0 | 1;
@@ -302,10 +307,13 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
           const s = sideOf(args[0]);
           const tgt = args[2] && /^p[12][ab]/.test(args[2]) ? args[2].slice(0, 3) : undefined;
           const tgtMon = tgt ? monFor(args[2]) : null;
+          const aimed = tgt && current?.sides[sideOf(args[2])].mons.find(m => m.slot === posOf(args[2]));
+          if (id === 'followme' || id === 'ragepowder') drawing.add(mon);
           if (current && !afterUpkeep) {
             if (!current.actions[s].some(a => a.species === mon.species)) {
               current.actions[s].push({
-                species: mon.species, position: posOf(args[0]), kind: 'move', move, target: tgt, targetSpecies: tgtMon?.species,
+                species: mon.species, position: posOf(args[0]), kind: 'move', move, target: tgt, targetSpecies: aimed ? aimed.species : tgtMon?.species,
+                unsure: (!!tgtMon && sideOf(args[2]) !== s && (drawing.has(tgtMon) || current.sides[1 - s].mons.some((m, i) => m.slot !== null && !m.fainted && mons[1 - s][i]?.fainted))) || undefined,
                 mega: pendingMega.has(mon) || undefined, tera: pendingTera.has(mon) || undefined,
               });
               current.events.push(`${label(mon)}: ${pendingMega.has(mon) ? 'Mega + ' : ''}${pendingTera.has(mon) ? 'Tera + ' : ''}${move}${tgtMon && tgtMon !== mon && kw.every(k => !k.startsWith('[spread]')) ? ' → ' + label(tgtMon) : ''}`);
@@ -505,6 +513,7 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
         afterUpkeep = false;
         pendingMega = new Set();
         pendingTera = new Set();
+        drawing.clear();
         break;
       }
       case 'win': winner = args[0] || null; break;
