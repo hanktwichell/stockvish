@@ -3,7 +3,23 @@
 A third engine beside Dragonite and Tyranitar. Its network, training, search, team preview and opponent model are its own; the
 simulator, the reading of Showdown's state and the harness are `engine/`'s.
 
-Results: the final match is still being played (see the end of `docs/LOG.md`).
+## Results
+Stockvish Salamence v1.0, unprepared, in real Showdown: closed sheets, 2 s a move, 8 s of preview, 600 paired games against each on 79
+teams it was never trained or tuned on. Intervals are 95%, over pairs.
+
+| Opponent | Won-lost | Score | Interval |
+|---|---|---|---|
+| Dragonite v1.5 | 393-207 | **65.5%** | 61.9-69.1 |
+| Dragonite v1.6 | 370-230 | **61.7%** | 57.9-65.4 |
+| Dragonite v1.7 | 329-271 | **54.8%** | 51.1-58.5 |
+| Tyranitar v1.2 | 361-239 | **60.2%** | 56.8-63.5 |
+| Tyranitar v1.3 | 366-234 | **61.0%** | 57.5-64.5 |
+| Tyranitar v1.6 | 324-276 | **54.0%** | 50.2-57.8 |
+
+It beat all six, but **the target isn't met**: 65% against each of v1.5, v1.6, v1.2 and v1.3, with the interval above 60%, over 2,000
+games. Only Dragonite v1.5 reaches 65%, and over 600 games. Versions 1.7 and 1.6 played their ladder settings, with their memory of
+earlier games. On our own 15 teams it is level with Dragonite v1.7 (1,115-1,135, `versus/results/salamence1`). The prepared games are
+still being played (`docs/LOG.md`).
 
 ## How it plays
 - **What it sees** (`src/facts.rs`, `src/enc.rs`): up to eight Pokémon, with what each can do to each worked out beforehand: damage,
