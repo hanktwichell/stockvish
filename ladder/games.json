@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:15:30.200Z",
+ "updated": "2026-12-24T15:18:39.346Z",
  "versions": [
   {
    "version": "1.0",
@@ -268,7 +268,7 @@
    "team": "the qualifier's best six team and play style pairs, shuffled together",
    "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
    "evidence": "219-181 against v1.4 in Showdown's simulator (54.8%, 95% range 49.9 to 59.6). Very likely stronger, not proven.",
-   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused on Dec 24, when Salamence took over Stockvishy.",
+   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused for a few hours on Dec 24, while Salamence played on Stockvishy.",
    "combos": [
     {
      "team": "Recommended S (ladder Snow)",
@@ -870,9 +870,9 @@
    "engine": "c25e1e5",
    "player": "the first Salamence: a third engine with its own neural network, search and team preview, trained by playing itself. It keeps no memory of opponents",
    "team": "normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand",
-   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on Stockvishy: one match at a time, both team sheets open (that ladder’s rule)",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "In Showdown’s simulator, 300 games each: 193-107 against Dragonite v1.5, 185-115 against v1.6, 183-117 against Tyranitar v1.2 and 177-123 against v1.3. Level with Dragonite v1.7 after 758 games of an unfinished match (385-373).",
-   "notes": "The owner opened the StockvishSalamence account for it on Dec 24. It plays on Stockvishy from Dec 24, as the owner asked, until StockvishSalamence has its bot rank.",
+   "notes": "The owner opened the StockvishSalamence account for it on Dec 24. It played on Stockvishy on Dec 24, as the owner asked, until StockvishSalamence had its bot rank that day.",
    "aces": {
     "account": "StockvishSalamence",
     "per": 250,
@@ -920,6 +920,206 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2733843490",
+   "date": "2026-12-24T15:16:05.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "salamence-1.0",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1660,
+   "ratingAfter": 1679,
+   "oppRating": 1636,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Sneasler",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Charizard",
+    "Whimsicott",
+    "Farigiraf",
+    "Kingambit",
+    "Tyranitar"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Kingambit",
+    "Charizard",
+    "Regidrago"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733843490",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733843490.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733843490.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733843253",
+   "date": "2026-12-24T15:15:26.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "salamence-1.0",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1679,
+   "ratingAfter": 1698,
+   "oppRating": 1672,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Rillaboom",
+    "Excadrill",
+    "Gholdengo"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Gholdengo",
+    "Milotic",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733843253",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733843253.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733843253.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733842881-jk63rkdj7pdrxl1i0hf661d9cmocigxpw",
+   "date": "2026-12-24T15:14:29.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "salamence-1.0",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1698,
+   "ratingAfter": 1714,
+   "oppRating": 1630,
+   "opp": "c256f68fdf",
+   "oppBot": null,
+   "ourBrought": [
+    "Gholdengo",
+    "Sneasler",
+    "Salamence",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Basculegion",
+    "Rillaboom",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Heatran",
+    "Basculegion",
+    "Incineroar"
+   ],
+   "archetype": "Mega Floette / Mega Garchomp Z / Basculegion / Floette-Eternal",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733842881-jk63rkdj7pdrxl1i0hf661d9cmocigxpw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733842881-jk63rkdj7pdrxl1i0hf661d9cmocigxpw.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733842791",
+   "date": "2026-12-24T15:14:15.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.8",
+   "arm": "ace1",
+   "bot": "Stockvish Bot",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1859,
+   "ratingAfter": 1884,
+   "oppRating": 1939,
+   "opp": "e9eda830e8",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Farigiraf"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Heatran",
+    "Regidrago",
+    "Basculegion",
+    "Ninetales-Alola",
+    "Staraptor"
+   ],
+   "oppBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Basculegion",
+    "Heatran"
+   ],
+   "archetype": "Mega Staraptor / Basculegion / Farigiraf / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733842791",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733842791.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733842791.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733842771",
+   "date": "2026-12-24T15:14:12.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "tyranitar-1.8",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "teamId": null,
+   "rating": 1962,
+   "ratingAfter": 1969,
+   "oppRating": 1693,
+   "opp": "76e26a816d",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Ceruledge",
+    "Ninetales-Alola",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Kingambit",
+    "Sneasler",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733842771",
+   "file": "replays/battle-gen9championsvgc2026regmd-2733842771.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733842771.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2733842476",
    "date": "2026-12-24T15:13:25.000Z",
    "result": "win",
@@ -957,6 +1157,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733842476",
    "file": "replays/battle-gen9championsvgc2026regmd-2733842476.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2733842476.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2733842377-4gkr5s6ehnsl0uhd0yaatlelma580u3pw",
+   "date": "2026-12-24T15:13:09.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "salamence-1.0",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1688,
+   "ratingAfter": 1660,
+   "oppRating": 1544,
+   "opp": "bae418f17a",
+   "oppBot": false,
+   "ourBrought": [
+    "Salamence",
+    "Excadrill",
+    "Tyranitar",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Basculegion-F",
+    "Archaludon",
+    "Golisopod",
+    "Sableye",
+    "Meganium"
+   ],
+   "oppBrought": [
+    "Basculegion-F",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2733842377-4gkr5s6ehnsl0uhd0yaatlelma580u3pw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2733842377-4gkr5s6ehnsl0uhd0yaatlelma580u3pw.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2733841889",

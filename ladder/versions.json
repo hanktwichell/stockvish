@@ -268,7 +268,7 @@
    "team": "the qualifier's best six team and play style pairs, shuffled together",
    "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it)",
    "evidence": "219-181 against v1.4 in Showdown's simulator (54.8%, 95% range 49.9 to 59.6). Very likely stronger, not proven.",
-   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused on Dec 24, when Salamence took over Stockvishy.",
+   "notes": "Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused for a few hours on Dec 24, while Salamence played on Stockvishy.",
    "combos": [
     {
      "team": "Recommended S (ladder Snow)",
@@ -870,9 +870,9 @@
    "engine": "c25e1e5",
    "player": "the first Salamence: a third engine with its own neural network, search and team preview, trained by playing itself. It keeps no memory of opponents",
    "team": "normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand",
-   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on Stockvishy: one match at a time, both team sheets open (that ladder’s rule)",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "In Showdown’s simulator, 300 games each: 193-107 against Dragonite v1.5, 185-115 against v1.6, 183-117 against Tyranitar v1.2 and 177-123 against v1.3. Level with Dragonite v1.7 after 758 games of an unfinished match (385-373).",
-   "notes": "The owner opened the StockvishSalamence account for it on Dec 24. It plays on Stockvishy from Dec 24, as the owner asked, until StockvishSalamence has its bot rank.",
+   "notes": "The owner opened the StockvishSalamence account for it on Dec 24. It played on Stockvishy on Dec 24, as the owner asked, until StockvishSalamence had its bot rank that day.",
    "aces": {
     "account": "StockvishSalamence",
     "per": 250,
@@ -1103,6 +1103,11 @@
    "date": "2026-12-24T11:11:20Z",
    "takes_effect": "now",
    "change": "Salamence v1.0 plays best of three on Stockvishy too, one match at a time next to its normal games, with Mega Tyranitar Sand, as the owner asked."
+  },
+  {
+   "date": "2026-12-24T15:17:16Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence has its bot rank: Salamence v1.0 plays both ladders there. Stockvishy goes on with Dragonite v1.5’s search for the best team and play style."
   }
  ]
 }
