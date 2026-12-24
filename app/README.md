@@ -202,6 +202,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
+| Coach tab | `web/coach.js` | What to do next, the opening book, puzzles and habits. |
 | Guided review | `src/engine/guided.ts` | A review's costliest turns, searched again for longer, as questions with the answer hidden. |
 | Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |

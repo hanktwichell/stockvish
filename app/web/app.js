@@ -118,6 +118,7 @@ async function init() {
     },
   });
   Watch.init();
+  Coach.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -188,6 +189,7 @@ function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTi
 function showTab(name) {
   $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+  if (name === 'coach') Coach.render();
 }
 
 async function loadSpecies() {
@@ -883,6 +885,10 @@ async function guidedReview() {
     $('#guided-full').addEventListener('click', () => showReview(review));
     renderMineLabel();
   };
+  Coach.log({
+    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${ask.side}`, accuracy: review.accuracy, won: review.won,
+    slips: g.stops.map(s => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
+  });
   if (g.stops.length) step(0); else finish();
 }
 

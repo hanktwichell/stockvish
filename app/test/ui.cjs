@@ -182,6 +182,17 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     assert.match(await page.locator('#review-box h3').innerText(), stops ? /better play on \d of \d/ : /No clear mistakes/);
     await page.click('#guided-full');
     await page.waitForSelector('#review-box .review table');
+    // The Coach tab remembers the game, and names a habit only once there are enough cases.
+    await page.click('[data-tab=coach]');
+    assert.match(await page.locator('#coach-progress').innerText(), /^1 game reviewed/);
+    assert.match(await page.locator('#coach-progress').innerText(), /No habit yet/);
+    assert.ok((await page.locator('#coach-go').innerText()).length, 'one thing to do next');
+    const habits = await page.evaluate(() => {
+      const game = (key, n) => ({ key, slips: Array.from({ length: n }, (_, i) => ({ turn: i, cost: 10, themes: ['x'] })) });
+      return [[game('a', 2), game('b', 2), game('c', 1)], [game('a', 4), game('b', 4)], [game('a', 1), game('b', 1), game('c', 1)]].map(l => Coach.habits(l).length);
+    });
+    assert.deepEqual(habits, [1, 0, 0], 'five cases in three games');
+    await page.click('[data-tab=battle]');
     console.log(`  guided review: ${stops} stop${stops === 1 ? '' : 's'}`);
     await page.click('#replay-review');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });

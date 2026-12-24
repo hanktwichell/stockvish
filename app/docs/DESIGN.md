@@ -176,6 +176,14 @@ The second part of the coach (`src/engine/guided.ts`, `POST /api/jobs/guided-rev
 
 On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. In a third look, three times as long again, 14 of the 14 stops were still mistakes and the recommended play was still within the limit in 13.
 
+## The Coach tab
+
+`web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
+
+- **Opening book.** The best-placed recent top-cut teams with full lists, eight at most. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
+- **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
