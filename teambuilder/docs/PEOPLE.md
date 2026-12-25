@@ -95,7 +95,7 @@ Mega Salamence, Kingambit, Basculegion and Sneasler together went from 2 of 1,88
 - Nothing common beats it. Mega Metagross (20-21), Farigiraf (25-27) and Life Orb Regidrago (23-26) come closest. Rillaboom, Primarina and Heatran do worst.
 - Of our own teams, Mega Salamence / Kingambit / Arcanine-Hisui does best against it (58%), and it is at 61.5% against the 48 top-8 lists of Dec 20 to 23. The match-built teams are at 53 to 57% and 56 to 62%, before taking off the 5 to 8 points the search flatters them by. Froslass, Sand and the other Raichu teams are at 45% or less against both.
 - So **Mega Salamence / Kingambit / Arcanine-Hisui is our pick for a tournament now**.
-- The model's best single change to it is Basculegion for Rillaboom (62.1 to between 63.7 and 64.8 against `meta/tour-field`, depending on its item; such swaps have held a bit over half of their gain on unseen events). The model can't separate the items, so four versions wait for a simulator test in `results/candidates/salamence-basculegion/`.
+- The model's best single change to it is Basculegion for Rillaboom (62.1 to between 63.7 and 64.8 against `meta/tour-field`, depending on its item; such swaps have held a bit over half of their gain on unseen events). The model can't separate the items, so we tested four versions in the simulator (`results/candidates/salamence-basculegion/`, `results/engine/salamence-basculegion.md`: 506 full-strength games each against `meta/tour-field`, seed 8821, Dec 25). **None beat the current team**, at 66.1 ± 2.0: Choice Scarf 64.3, Mystic Water 62.4, Assault Vest 61.1 and Choice Band 60.3, all ± 2.0. The model expected a gain of only 2 to 3 points and the two disagree on its direction, so Rillaboom stays.
 
 ## What this cannot tell
 
