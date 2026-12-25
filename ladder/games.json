@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:01:11.658Z",
+ "updated": "2026-12-25T08:01:34.280Z",
  "versions": [
   {
    "version": "1.0",
@@ -976,6 +976,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734171414",
+   "date": "2026-12-25T08:00:35.000Z",
+   "result": "loss",
+   "turns": 3,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1857,
+   "ratingAfter": 1836,
+   "oppRating": 1838,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Raichu",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Charizard",
+    "Whimsicott",
+    "Farigiraf",
+    "Kingambit",
+    "Tyranitar"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Charizard",
+    "Farigiraf"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734171414",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734171414.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734171414.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734171376",
    "date": "2026-12-25T08:00:23.000Z",
