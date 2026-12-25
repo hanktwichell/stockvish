@@ -3,7 +3,7 @@ name = "finder-games"
 version = "0.1.0"
 edition = "2021"
 description = "Tyranitar's battles for the app's Team Finder, as WebAssembly"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [lib]
 crate-type = ["cdylib"]
