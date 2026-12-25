@@ -1,0 +1,168 @@
+|t:|1798176649
+|gametype|doubles
+|player|p1|Stockvishy|266|1723
+|player|p2|Opponent|2|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798176658
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|168/168
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798176661
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|35/168
+|-damage|p2b: Garchomp|90/100|[from] item: Life Orb
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Heatran|Heat Wave|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-resisted|p2b: Garchomp|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Garchomp|66/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798176664
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Whimsicott|Encore|p1b: Staraptor
+|-start|p1b: Staraptor|Encore
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Basculegion
+|-damage|p1a: Basculegion|103/197
+|-damage|p2b: Garchomp|56/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798176668
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Basculegion
+|-damage|p1a: Basculegion|4/197
+|-damage|p2b: Garchomp|46/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798176671
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Basculegion|Flip Turn|p2a: Kingambit
+|-damage|p2a: Kingambit|67/100
+|
+|t:|1798176673
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|189/189|[from] Flip Turn
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|50/100g
+|
+|-sideend|p2: Opponent|move: Tailwind
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798176677
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Charizard
+|-crit|p2b: Charizard
+|-damage|p2b: Charizard|24/100
+|
+|upkeep
+|
+|t:|1798176679
+|switch|p2a: Whimsicott|Whimsicott, L50, F|1/100
+|turn|6
+|
+|t:|1798176683
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p1a: Staraptor|Brave Bird|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1a: Staraptor|188/189|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798176683
+|switch|p2a: Garchomp|Garchomp, L50, M|46/100
+|turn|7
+|
+|t:|1798176686
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p1b: Kingambit|Low Kick|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798176688
+|switch|p1a: Basculegion|Basculegion, L50, M|4/197
+|move|p1b: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|5/100
+|-damage|p1b: Kingambit|182/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|26/207
+|-damage|p2a: Garchomp|0 fnt|[from] item: Life Orb
+|faint|p2a: Garchomp
+|
+|win|Stockvishy
