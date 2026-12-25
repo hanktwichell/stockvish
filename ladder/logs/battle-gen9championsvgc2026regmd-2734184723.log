@@ -1,0 +1,147 @@
+|t:|1798189605
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1906
+|player|p2|Opponent|102|1854
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798189613
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798189615
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|79/100
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|96/207
+|-damage|p1b: Sneasler|40/155
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1b: Sneasler|49/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|108/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798189616
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798189619
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|136/210
+|
+|-heal|p2b: Rillaboom|90/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|149/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798189620
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1798189623
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Indeedee|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|60/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798189625
+|move|p1b: Indeedee|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|66/177
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798189626
+|switch|p2b: Rillaboom|Rillaboom, L50, M|90/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798189628
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Rillaboom|Grassy Glide|p1b: Indeedee
+|-damage|p1b: Indeedee|8/177
+|-damage|p2b: Rillaboom|74/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|66/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Sneasler|72/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|162/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798189629
+|switch|p1b: Kingambit|Kingambit, L50, F|108/207
+|turn|6
+|
+|t:|1798189631
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|107/210
+|-status|p1a: Basculegion|slp
+|cant|p1a: Basculegion|slp
+|move|p1b: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishSalamence
