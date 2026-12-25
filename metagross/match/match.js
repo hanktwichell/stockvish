@@ -6,6 +6,7 @@
 //     A, B            the two checkouts' engine folders (their harness/ plays); A's battle.js referees
 //     A_SPEC, B_SPEC  harness/engine_player.js specs; MEM in them becomes a memory file that starts empty every BLOCK pairs
 //     A_KEY, B_KEY    names in the results     TEAMS  team file     PAIRS  pairs in all     SEED     OUT  results folder
+//     INFO=1          keep every decision's info lines in info.PART.jsonl
 //     BLOCK           pairs a memory lasts (default 50)     UNTIL  unix time after which no new pair starts
 //
 // A pair is two games: teams (i, j) and then (j, i), so each player has each team once, and p1 changes hands too.
@@ -69,6 +70,8 @@ fs.writeFileSync(file, lines.filter(r => done.has(r.pair)).map(r => JSON.stringi
         slow, slowPv, moves: took.map(x => x.length), mean: took.map(x => Math.round(x.reduce((s, y) => s + y, 0) / Math.max(1, x.length))),
         trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (players[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]))])),
         why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${K[z]} turn ${t.turn}: ${t.why}`))});
+      // INFO=1: what each engine said of every decision (its info lines: steps, worlds, sims), for a look at how the search fared
+      if (E.INFO) fs.appendFileSync(path.join(E.OUT, `info.${part}.jsonl`), JSON.stringify({pair, g, ...Object.fromEntries(K.map((k, z) => [k, ((memo[z] && memo[z].thinking) || []).map(t => ({turn: t.turn, preview: t.preview, info: t.info}))]))}) + '\n');
       if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${part}.jsonl`), JSON.stringify({pair, g, p1: K[sides[0]], log: res.log || res.logs || null}) + '\n');
     }
     fs.appendFileSync(file, rows.map(x => JSON.stringify(x) + '\n').join(''));

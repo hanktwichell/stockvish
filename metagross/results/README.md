@@ -16,8 +16,12 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | fast_n11_d18 | n11 | plain | 200 | 55.0% [48.5, 61.5] | none |
 | **full_n15_d18** (2 s, 8 s) | n15 | plain | 400 | **52.5% [47.9, 57.1]** | none; slowest move 2.36 s, preview 8.19 s |
 | belief1 (fast, mirror) | n31 | `belief=1:blind=0.3` against plain Metagross | 1,000 | 52.6% [49.8, 55.4] | none |
+| **full_n44_s11_ots** (2 s, 8 s, open sheets, against Salamence v1.1) | n44 | plain | 400 | **44.8% [40.7, 48.8]** | none |
 
-All against Dragonite v1.8 except the mirror. "Trouble" counts fallbacks, illegal or rejected answers, engine errors, timeouts, crashes and restarts of either side.
+Against Dragonite v1.8 unless the row says otherwise.
+
+Search per move in that last match (32 games replayed with `INFO=1`): Metagross a median 1,824 steps and 26,200 positions judged over 6 worlds;
+Salamence a median 2,944 steps and 62,600 over 4.5 worlds. "Trouble" counts fallbacks, illegal or rejected answers, engine errors, timeouts, crashes and restarts of either side.
 
 Found on the way (both fixed in `src/main.rs` by the lead): the request check misread a move request with one empty slot (99 cases in 34 games,
 none changed a move); team preview ran up to 2.2 s over a 2 s budget.
