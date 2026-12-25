@@ -1752,3 +1752,5 @@ See the log at the end of this file.
   - ladder list 1239 (Raichu Y, Alolan Ninetales, Regidrago), untuned: +1.4 ±4.9 / -2.8 ±5.0 / -0.7 ±3.5
   Against Team A Fake Out the first three are 14 to 15 points ahead (±3.4). That passes the rule set beforehand for a recommendation; the three can't be told apart. The seeds run on to 24. Engine games haven't
   ranked teams as the ladder does, so the ladder has the last word.
+  The search from the new Team S is finished: no new spreads (+0.33 ±1.01), items or moves (+0.37 ±1.16), single swap or pair of swaps (29 raced; the best -0.5 ±1.6) beat it with the fast player.
+  On 10,000 fresh games a team against field B it won 81.1% ±1.4, the next best of ours, Team S with Dragonite's spreads and Team A-Volcarona, 76.2% ±1.5.
