@@ -1,0 +1,159 @@
+|t:|1798195044
+|gametype|doubles
+|player|p1|Opponent|lucas|1719
+|player|p2|Stockvishy|266|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, F|
+|poke|p1|Grapploct, L50, F|
+|poke|p1|Sableye, L50, F|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798195053
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798195062
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Sableye|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|201/207
+|move|p2b: Raichu|Zap Cannon|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|75/100
+|-status|p1a: Sinistcha|par
+|cant|p2a: Kingambit|flinch
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|upkeep
+|turn|2
+|
+|t:|1798195071
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798195080
+|switch|p1a: Mawile|Mawile, L50, F|100/100
+|-ability|p1a: Mawile|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Raichu|atk|1
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Mawile|atk|1
+|-unboost|p1b: Sableye|atk|1
+|move|p2a: Kingambit|Sucker Punch|p1b: Sableye
+|-damage|p1b: Sableye|0 fnt
+|faint|p1b: Sableye
+|-damage|p2a: Kingambit|181/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798195087
+|switch|p1b: Grapploct|Grapploct, L50, F|100/100
+|turn|4
+|
+|t:|1798195107
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|75/100 par
+|move|p2b: Incineroar|Fake Out|p1b: Grapploct
+|-damage|p1b: Grapploct|86/100
+|cant|p1b: Grapploct|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Grapploct
+|-resisted|p1b: Grapploct|1
+|-damage|p1b: Grapploct|2/100
+|-damage|p2a: Kingambit|161/207|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|t:|1798195127
+|move|p1b: Grapploct|Mach Punch|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|179/202
+|-heal|p1a: Sinistcha|82/100 par|[from] drain|[of] p2b: Incineroar
+|move|p2b: Incineroar|Flare Blitz|p1b: Grapploct
+|-damage|p1b: Grapploct|0 fnt
+|faint|p1b: Grapploct
+|-damage|p2b: Incineroar|177/202|[from] Recoil
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798195129
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|167/167
+|switch|p1b: Mawile|Mawile, L50, F|100/100
+|-ability|p1b: Mawile|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|6
+|
+|t:|1798195138
+|detailschange|p1b: Mawile|Mawile-Mega, L50, F
+|-mega|p1b: Mawile|Mawile|Mawilite
+|move|p2a: Raichu|Zap Cannon|p1b: Mawile
+|-damage|p1b: Mawile|50/100g
+|-status|p1b: Mawile|par
+|move|p2b: Incineroar|Flare Blitz|p1b: Mawile
+|-supereffective|p1b: Mawile|1
+|-damage|p1b: Mawile|0 fnt
+|faint|p1b: Mawile
+|-damage|p2b: Incineroar|151/202|[from] Recoil
+|cant|p1a: Sinistcha|par
+|
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|7
+|
+|t:|1798195143
+|move|p2a: Raichu|Zap Cannon|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|57/100 par
+|move|p2b: Incineroar|Flare Blitz|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|20/100y par
+|-enditem|p1a: Sinistcha|Weakness Policy
+|-boost|p1a: Sinistcha|atk|2|[from] item: Weakness Policy
+|-boost|p1a: Sinistcha|spa|2|[from] item: Weakness Policy
+|-damage|p2b: Incineroar|129/202|[from] Recoil
+|cant|p1a: Sinistcha|par
+|
+|upkeep
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
