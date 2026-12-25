@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:12:26.431Z",
+ "updated": "2026-12-25T23:12:55.405Z",
  "versions": [
   {
    "version": "1.0",
@@ -1080,6 +1080,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734436649",
+   "date": "2026-12-25T23:11:34.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "metagross-0.1",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1764,
+   "ratingAfter": 1740,
+   "oppRating": 1664,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Pelipper",
+    "Gardevoir",
+    "Golisopod",
+    "Archaludon",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Golisopod",
+    "Basculegion",
+    "Archaludon"
+   ],
+   "archetype": "Mega Golisopod / Mega Alakazam / Basculegion / Gardevoir",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734436649",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734436649.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734436649.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734436411",
    "date": "2026-12-25T23:10:53.000Z",
