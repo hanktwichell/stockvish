@@ -36,3 +36,6 @@
   against Dragonite's bare people model.
 - **How much what comes later counts** in the value target, trained on the same games, 2,000 games each against the 0.25 network: 0.5 54.4% ±2.0, **0.8 56.9% ±2.0**. Held-out win-chance log
   loss 0.492, 0.483, 0.468; on turn 1 0.719, 0.709, 0.695 (a coin toss: 0.693). 0.8 from here on; the 0.8 network is round 1's.
+- **Round 2** (24,000 games): 57.5% ±4.5 against round 1's. **In Showdown against v1.0, 1 s a move, sets hidden, fresh teams, sides swapped: 96-64 (60.0% [52.3, 67.3])**, 2,648
+  decisions, no fallback, 0.87 s a decision against v1.0's 0.95. People-only network before self-play: 32-40.
+- v1.0 on the ladder: from 1000 to 1714 in its first 61 games (54 won), no missed decision.
