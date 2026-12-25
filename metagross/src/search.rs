@@ -32,9 +32,11 @@ pub struct Params {
     /// Random legal choices added to each root menu (self-play: so that the priors can learn what they leave out).
     pub extra: usize,
     pub depth: usize,
+    /// Team preview: how much the network's first guess of a cell counts beside one search of it.
+    pub pblend: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0 } }
 }
 
 const LEAF: u32 = u32::MAX;

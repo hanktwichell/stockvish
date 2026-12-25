@@ -36,7 +36,7 @@ impl Table {
         let v = self.guesses(self.pworlds)?;
         let me = v[0].1.side;
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
-        let mut p = self.s.p.clone(); p.steps = self.s.psteps; p.mine = 10; p.theirs = 10; p.time = Duration::from_secs(60);
+        let mut p = self.s.p.clone(); p.steps = self.s.psteps; p.mine = self.s.pm; p.theirs = self.s.pm; p.time = Duration::from_secs(60);
         let left = Duration::from_millis(ms.saturating_sub(150)).saturating_sub(t0.elapsed());
         let seed = self.r.next_u64();
         let f = preview::preview(self.s.judge.as_mut(), &w, me, left, &p, 0, seed);
