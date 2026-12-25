@@ -19,7 +19,7 @@ current.
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
 | `tyranitar/` | Stockvish Tyranitar agent | `claude/bold-fermat-k1jrsz` (sync with a plain `git merge origin/main`) |
 | `salamence/` | Stockvish Salamence agent | `claude/determined-brown-qly6k4` |
-| `ditto/` (Random Doubles Battle; v1.1 plays on StockvishDitto since Dec 25) | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
+| `ditto/` (Random Doubles Battle; v1.1 plays on StockvishDitto since Dec 25) | Stockvish Ditto agent | `claude/beautiful-ride-kkdkpy` |
 | `metagross/` (not on `main` yet; v0.1 plays on StockvishMetagross since Dec 25) | Metagross project, reached through pull request 3 | `claude/project-thread-2b542r` |
 | `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `fairplay/` (the fair play check as a service for tournaments and battle sites, in the making) | Stockvish Fair Play agent | `claude/fair-play-product` |
