@@ -1006,6 +1006,22 @@
    "notes": "Not started yet."
   },
   {
+   "version": "metagross-0.1",
+   "kind": "metagross",
+   "label": "Stockvish Metagross v0.1",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishMetagross"
+   ],
+   "engine": "5950260",
+   "player": "A fourth engine for Reg M-D, written from scratch: its own neural network (network n76), search and team preview, trained by playing itself. Still a candidate: it has not taken its final test",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
+   "evidence": "In Showdown matches between our engines with closed sheets: 223-177 against Tyranitar v1.8 with this build, 210-190 against Dragonite v1.8 with an earlier one. With open sheets an earlier build lost 179-221 to Salamence v1.1.",
+   "notes": "Not started yet."
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
