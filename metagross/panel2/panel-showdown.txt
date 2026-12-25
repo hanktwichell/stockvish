@@ -1,0 +1,10 @@
+# The panel in real Pokémon Showdown: NAME GROUP FOLDER SPEC, read by showdown.sh, which fills in $W (versus/setup.sh's
+# folder), $E (this checkout's engine/), $P (this folder), $MS, $PV, $PT (preview capped at 7.5 s), $SHEETS and $TP (the book of real teams).
+# FOLDER is the engine folder whose harness plays the member. Older versions at the settings of their own matches
+# (metagross/match/ref.sh, versus/results/*/run.sh); build them first:
+#   bash versus/setup.sh W v15=059d7bc3 t12=c44e8f9f s10=c25e1e5
+heuristic      heuristic   $E          heuristic$HCTS
+human-like     human-like  $E          eng:$MS:$SHEETS:pv=$PV:path=$P/target/release/hl_engine
+dragonite-v15  older       $W/v15/engine  eng:$MS:$SHEETS:pv=$PV:t1=0.6/0.8:mw=0.9/4:w=$W/v15/engine/data/candidates/vnet_v131.json:h=$W/v15/engine/data/candidates/human_policy_v131.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=$W/v15/engine/target/release/engine:op:hb:tp=$W/v15/engine/data/teams_md.json
+tyranitar-v12  older       $W/t12/engine  eng:$MS:$SHEETS:pv=$PT:ad:tp=$W/v15/engine/data/teams_md.json:path=$W/t12/tyranitar/ladder/target/release/tyranitar-engine
+salamence-v10  older       $W/s10/engine  eng:$MS:$SHEETS:pv=$PV:ad:tp=$TP:path=$W/s10/salamence/target/release/salamence-engine
