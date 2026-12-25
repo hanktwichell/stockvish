@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:30:11.080Z",
+ "updated": "2026-12-25T02:30:38.317Z",
  "versions": [
   {
    "version": "1.0",
@@ -883,8 +883,16 @@
       "team": "Mega Gardevoir + Indeedee Trick Room",
       "style": "its own",
       "start": "2026-12-24T21:41:25Z",
-      "end": null,
+      "end": "2026-12-25T02:30:19Z",
       "why": "28-20 in its games against Dragonite v1.7 so far"
+     },
+     {
+      "arm": "ace4",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+      "style": "its own",
+      "start": "2026-12-25T02:30:19Z",
+      "end": null,
+      "why": "31-23 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -920,6 +928,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734082785",
+   "date": "2026-12-25T02:29:34.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1691,
+   "ratingAfter": 1706,
+   "oppRating": 1611,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Heatran",
+    "Rillaboom",
+    "Primarina"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "archetype": "Mega Delphox / Mega Staraptor / Sneasler / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734082785",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734082785.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734082785.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734082467",
    "date": "2026-12-25T02:28:37.000Z",
