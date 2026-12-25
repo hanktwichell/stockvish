@@ -27,7 +27,7 @@ book.json check fails, stop and report.
 Wait until it has ended by itself (it finishes its running games first; the match can't start before). Then check `/tmp/dry/games.jsonl`:
 
 - Every row has nothing in `trouble` for either side and `"why":[]`, and took about 20 to 45 seconds (`seconds`).
-- `met` is how many games a side remembers of its opponent. Salamence's is always 0. For the others it is 0 at a first meeting. With closed sheets it rises when the
+- `met` is how many games a side remembers of its opponent (Salamence remembers from v1.2 on, before that it is always 0). It is 0 at a first meeting. With closed sheets it rises when the
   opponent's team comes back; with open sheets (rows with `set` and `n`) it is 2 and 3 in a set's second and third game.
 - `nproc` is at least 4, and during the test both engines were running (`salamence-engine`, `tyranitar-engine`; Dragonite's is `/tmp/w/d…/engine/target/release/engine`).
 

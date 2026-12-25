@@ -158,7 +158,7 @@ const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
 const mons = (all, brought) => '<div class="mons">' + all.map(m =>
   `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
 
-const vname = n => { const v = versions.find(v => v.version === n); return v && /^(tyranitar|salamence)$/.test(v.kind) ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
+const vname = n => { const v = versions.find(v => v.version === n); return v && /^(tyranitar|salamence|metagross)$/.test(v.kind) ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
 
 const view = () => games.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
 
@@ -365,7 +365,7 @@ function gameTable() {
     <td class="num">${g.turns}</td>
     <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td>
     <td class="num hide-m">${g.oppRating ?? ''}</td>
-    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => /^(tyranitar|salamence)$/.test(v.kind) && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
+    <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => /^(tyranitar|salamence|metagross)$/.test(v.kind) && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
   </tr>`).join('') || `<tr><td colspan="8">${!games.length && randomView().length ? 'Ditto plays only random doubles. <a href="#random-card">Its games are further down</a>.' : 'No games match these filters. Try clearing one.'}</td></tr>`;
