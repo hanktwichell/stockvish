@@ -1,0 +1,152 @@
+|t:|1798216088
+|gametype|doubles
+|player|p1|Opponent|1|1837
+|player|p2|StockvishTyranitar|170|2083
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798216096
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798216098
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|24/100
+|-damage|p2b: Staraptor|133/182|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Golisopod|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|14/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798216099
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|turn|2
+|
+|t:|1798216102
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|20/100y
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|1/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798216105
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|63/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Pelipper|Hurricane|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|44/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798216106
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|4
+|
+|t:|1798216109
+|switch|p2b: Glimmora|Glimmora, L50, M|14/184
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Pelipper|Weather Ball|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798216110
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p1b: Archaludon|Archaludon, L50, F|20/100y
+|turn|5
+|
+|t:|1798216112
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798216114
+|move|p1a: Golisopod|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|22/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|67/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|8/100
+|-heal|p2b: Ceruledge|117/182|[from] drain|[of] p1a: Golisopod
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishTyranitar

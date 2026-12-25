@@ -1,0 +1,244 @@
+|t:|1798216636
+|gametype|doubles
+|player|p1|Stockvishy|266|1884
+|player|p2|Opponent|102|1810
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798216644
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798216648
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|119/182
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Golisopod|Iron Head|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|79/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798216651
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|56/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Gholdengo|47/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798216654
+|switch|p1b: Archaludon|Archaludon, L50, F|196/196
+|turn|3
+|
+|t:|1798216656
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Farigiraf|Psychic|p2a: Sinistcha
+|-damage|p2a: Sinistcha|66/100
+|move|p1b: Archaludon|Snarl|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Sinistcha|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Sinistcha|41/100
+|-damage|p2b: Gholdengo|23/100
+|-unboost|p2a: Sinistcha|spa|1
+|-unboost|p2b: Gholdengo|spa|1
+|move|p2b: Gholdengo|Shadow Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|99/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2b: Gholdengo|14/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798216659
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Archaludon|Snarl|p2a: Sinistcha|[spread] 
+|-activate|p2a: Sinistcha|move: Protect
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798216666
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1a: Farigiraf|Psychic|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|2
+|-damage|p1a: Farigiraf|197/224
+|-heal|p2a: Sinistcha|49/100|[from] drain|[of] p1a: Farigiraf
+|-damage|p1b: Archaludon|95/196
+|-heal|p2a: Sinistcha|50/100g|[from] drain|[of] p1b: Archaludon
+|-status|p1a: Farigiraf|brn
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|18/100
+|-unboost|p2a: Sinistcha|spa|1
+|
+|-damage|p1a: Farigiraf|183/224 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798216670
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798216677
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|23/196
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Sinistcha|Strength Sap|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|1
+|-heal|p2a: Sinistcha|100/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-damage|p1a: Farigiraf|169/224 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798216684
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1b: Archaludon|Electro Shot|p2a: Sinistcha|[from] lockedmove
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|72/100
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|
+|-damage|p1a: Farigiraf|155/224 brn|[from] brn
+|upkeep
+|
+|t:|1798216684
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798216689
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|68/100
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Farigiraf|133/224 brn
+|-heal|p2a: Sinistcha|78/100|[from] drain|[of] p1a: Farigiraf
+|-damage|p1b: Basculegion|145/195
+|-heal|p2a: Sinistcha|92/100|[from] drain|[of] p1b: Basculegion
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|14/100
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-damage|p1a: Farigiraf|119/224 brn|[from] brn
+|upkeep
+|
+|t:|1798216692
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|9
+|
+|t:|1798216694
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Tyranitar|Knock Off|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|105/224 brn|[from] Sandstorm
+|-damage|p2a: Sinistcha|86/100|[from] Sandstorm
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|161/224 brn|[from] item: Sitrus Berry
+|-damage|p1a: Farigiraf|147/224 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1798216697
+|move|p1a: Farigiraf|Psychic|p2a: Sinistcha
+|-damage|p2a: Sinistcha|54/100
+|-unboost|p2a: Sinistcha|spd|1
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Farigiraf
+|-damage|p1a: Farigiraf|122/224 brn
+|-heal|p2a: Sinistcha|61/100|[from] drain|[of] p1a: Farigiraf
+|move|p2b: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|2/224 brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|0 fnt|[from] Sandstorm
+|-damage|p2a: Sinistcha|56/100|[from] Sandstorm
+|faint|p1a: Farigiraf
+|
+|win|Opponent
