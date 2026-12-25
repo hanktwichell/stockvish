@@ -350,6 +350,15 @@ Under the recommended play, one line per action, built in the browser from the d
 
 - **Browsing.** `GET /api/replays?format=` asks Showdown's replay search for the format's public games, sorted by rating, and returns the top 30. The list is cached for 10 minutes so reopening it is instant and Showdown isn't hammered. Clicking a game loads it like a pasted link.
 
+- **A whole best-of-three from one link** (`src/data/match.ts`, `POST /api/import-match`, `web/match.js`).
+  - Showdown has a replay of each game and none of the match. Each game's log names its match room and says which game it is, so a found game is always checked against its own log, never guessed from who played.
+  - Game 1's number is the match room's plus one (756 of 763 matches; plus two or three in 5 more), so it's asked for directly. The room's own link works the same way.
+  - The other games come from the replay search by format and time. A replay is uploaded as its game ends and the next game starts right after, so there is little to look through: a match takes 2 to 5 requests, and never more than 12 searches.
+  - **No player's name is sent.** A search by name would be shorter, and it would tell Showdown whom you're looking at.
+  - It stops when somebody has won the match, so a 2–0 doesn't go looking for a game 3.
+  - The game in the link opens at once; the others are looked for meanwhile, outside the job queue, so a review isn't held up.
+  - Private games have a password in each link and the search doesn't list them. The page says which game is missing and takes several links together. Several links of single battles between the same two players count as a set too.
+  - Checked on 8 public matches of two regulations, from every one of their games and from the room's link: all games found each time.
 - **The log is replayed, not simulated.**
   - We walk the protocol lines (`|switch|`, `|-damage|`, `|-start|`, `|-sidestart|`...) and keep a light per-Pokémon state.
   - At each `|turn|N` we take a snapshot. Simulating would need the hidden sets and RNG, which we don't have.

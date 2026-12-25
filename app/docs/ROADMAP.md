@@ -64,11 +64,11 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
 - **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and used by the engines for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
+- **A whole best-of-three from one link:** any of its games, or the match room, brings all of them, to switch between and to save to the notes together ([DESIGN.md](DESIGN.md), "Replay import").
 
 ## Next up
 
 0. **Their stat points, next steps.**
-   - Load a whole best-of-three from its Showdown link, not one replay at a time.
    - Give the engine two or three likely spreads instead of one, as the fair play check does, and measure whether its moves get better.
    - Read the hits off a watched match, so the bar learns the points too.
 

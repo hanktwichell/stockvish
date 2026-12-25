@@ -99,7 +99,7 @@ Each result shows:
 
 ### Fair Play
 
-Paste the replay links of a match (or name a player, and it looks up their latest public best-of-three games) and click **Check**. For each player it shows:
+Paste the replay links of a match, or the match room's own link (or name a player, and it looks up their latest public best-of-three games) and click **Check**. For each player it shows:
 
 - **How unusual their play is for a strong person,** next to where strong people and engines end up over as many turns. One match is almost never enough, and it says so.
 - **How well they played:** win chance given up a turn, and how often it was the engine's pick, against tournament players and engines.
@@ -110,6 +110,8 @@ It says how unusual the choices are, never that somebody cheated: don't accuse a
 ### Battle Assistant
 
 0. **Import a replay (optional).** Paste a Showdown replay link or a whole battle log, or press **Browse top-rated games** to pick from the highest-rated public games of the selected regulation. Then choose which player you are and pick a turn.
+   - **A whole best-of-three from one link:** paste the link of any of its games, or of the match room itself. The game opens, and its other games come up beside it with the score, one press each. **Save all 3 games to notes on …** logs the set at once, so the score, their leads and picks and their stat points are all there for what comes next.
+   - Only games with a public replay can be found. If some are private, paste the link of each, one per line. The same goes for a set played as single battles.
    - **Put turn N on the board** fills both teams and the board as they stood at the start of that turn:
      - HP, status, boosts and positions
      - Mega/Tera, items used up and Protect last turn
@@ -144,7 +146,7 @@ It says how unusual the choices are, never that somebody cheated: don't accuse a
    - **Game log:** after a game, **I won** / **I lost** under the board logs both leads and what they brought into those notes. An imported replay can be logged with **Save to notes on …'s team**. The notes then sum up their leads and picks, and team preview counts them in: what they brought before raises its odds in their likely picks, more so if they won, and your picks are ranked against that. A game from the last three hours counts as an earlier one of the same set.
    - **Next game:** once a game is logged, the button beside it (**Game 2 ▸**) goes straight to the preview for the next one. It shows the score, counts what they just did, and marks your own last pick so you can compare it with the new ones. Pressing the other result corrects the game instead of logging it twice. They also list what each Pokémon showed (moves, item, ability). On closed sheets, the likely sets for that team start from it.
    - **Their stat points:** open sheets hide them, but every hit and turn order gives something away, so on open sheets the app works them out over a best-of-three. It shows a range for each stat that the games have said something about, next to what it could have been before.
-     - Showdown games: load the replay and **Save to notes**. That game counts from then on.
+     - Showdown games: load the replay of any game of the match and press **Save all … games to notes** (or **Save to notes** for just one). They count from then on.
      - Games you play elsewhere: under the board, open **Their stat points** and add what you see, such as "their Incineroar's Flare Blitz on your Garchomp, leaving 43%" or "their Garchomp moved before your Kingambit". Adding a hit also sets the HP on the board. If something can't be right with the board as it stands, it says so and leaves it out.
      - Previews, best moves, damage and speeds then use the likely points instead of the usual ones. A tick box turns that off. Everything stays in this browser.
 2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a win chance and the alternatives. In Champions regulations all 90 ways to bring and lead play thousands of quick games against what people tend to bring with the opponent's team. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
@@ -216,6 +218,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Tuned stat points | `scripts/tune-spreads.ts`, `src/data/spreads/` | The stat points that win the most for each set the finder gives out, where they beat the usual ones. About an hour a regulation; needs Rust. |
 | Tuned sets | `src/data/tuned-sets.ts`, `src/data/sets/` | What each common version of a set wins over the most common one. `npx tsx scripts/tune-sets.ts` measures them, about 15 minutes a regulation. |
 | Replay import | `src/data/replay.ts` | Replays a Showdown protocol log into per-turn board snapshots, plus what each side did each turn. |
+| Matches | `src/data/match.ts`, `web/match.js` | Finds the other games of a best-of-three from the link of one, or of the match room. |
 | Sets | `src/data/sets.ts` | Most likely set per species, random sets drawn from the usage distribution, and generated sets for species with no data. Every set is checked by Showdown's validator. |
 | Board → battle | `src/engine/state.ts` | Builds a real Showdown battle matching the board: HP, status, boosts, items, Mega/Tera, field, side conditions, Protect counter, Fake Out eligibility, volatile effects, and the move restrictions they cause. |
 | Damage | `src/engine/calc.ts` | Runs Showdown's damage formula with a fixed roll and no crits, so every modifier applies. |
@@ -241,6 +244,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 `npm test` runs these tests:
 
 - the replay parser
+- finding a match's other games, against a made-up replay site
 - teams read from pictures, on the text of real screenshots in eight languages
 - following a match from what its screen shows, over 24 simulated games
 - correcting a misread turn: 12 simulated games with one thing misread at a time, which have to come out as if it was read right
@@ -256,6 +260,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 
 - open-sheet preview, board, damage panel, Encore and best move
 - replay import, with the engine-vs-played comparison
+- a whole best-of-three from one link (`test/match.cjs`, with a made-up replay site)
 - the Team Finder
 - the thinking-time slider, with answers that update and Stop (`test/think.cjs`)
 - a team from a picture (`test/picture.cjs`, which draws its own team screen)

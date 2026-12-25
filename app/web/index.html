@@ -88,7 +88,7 @@
       <details id="import-card" class="card import">
         <summary><b>Import a replay or battle log</b> <span class="muted small">to fill in the teams and board from any turn of a Showdown game</span></summary>
         <div class="row">
-          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
+          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (any game of a best-of-three brings the others) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
           <button id="replay-load">Load</button>
         </div>
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
@@ -101,6 +101,7 @@
         <div id="player-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="player-box"></div>
         <div id="replay-list"></div>
+        <div id="match-box" aria-live="polite"></div>
         <div id="replay-view"></div>
         <div id="review-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="review-box"></div>
@@ -274,6 +275,7 @@
   <script src="watch.js"></script>
   <script src="meta.js"></script>
   <script src="points.js"></script>
+  <script src="match.js"></script>
   <script src="fair.js"></script>
   <script src="app.js"></script>
 </body>

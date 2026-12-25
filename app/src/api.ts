@@ -13,7 +13,8 @@ import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
-import { battleLines, loadReplaySource, logOf, parseReplay } from './data/replay.ts';
+import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from './data/replay.ts';
+import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
@@ -74,13 +75,27 @@ function startJob(kind: string, fn: (progress: (msg: string, frac: number) => vo
   return job;
 }
 
+/** Logs by source, so the games of a match that were looked at to find it aren't fetched again to load them. */
+const logs = new Map<string, ReturnType<typeof loadReplaySource>>();
+function loadLog(source: string) {
+  const key = source.trim().replace(/^https?:\/\/replay\.pokemonshowdown\.com\//, '');
+  let p = logs.get(key);
+  if (!p) {
+    logs.set(key, p = loadReplaySource(key));
+    p.catch(() => logs.delete(key));
+    if (logs.size > 20) logs.delete(logs.keys().next().value!);
+  }
+  return p;
+}
+
 /** Parsed replays by source text, so loading and reviewing the same game doesn't fetch it twice. */
 const replays = new Map<string, Promise<{ replay: ReturnType<typeof parseReplay>; formatId: string; factory: SetFactory }>>();
 function loadReplay(source: string) {
   const key = source.trim();
   if (!replays.has(key)) {
     const p = (async () => {
-      const src = await loadReplaySource(key);
+      const src = MATCH_LINK.test(key) ? await firstGame(key, loadLog) : await loadLog(key);
+      if (!src) throw new Error(NOT_PUBLIC);
       const replay = parseReplay(src.log, src);
       let format;
       try { format = getFormat(replay.formatId); } catch {
@@ -97,6 +112,14 @@ function loadReplay(source: string) {
     if (replays.size > 20) replays.delete(replays.keys().next().value!);
   }
   return replays.get(key)!;
+}
+
+/** A replay as the page wants it. */
+async function importReplay(source: string) {
+  const { replay, formatId, factory } = await loadReplay(source);
+  const log = logOf(replay), { match, no, of } = gameHead(log);
+  // `log`: what the stat points are read from, without the chat. It stays with the page, for the games of a best-of-three.
+  return { ...replay, formatId, source, pastes: inferReplaySets(replay, factory).map(exportTeam), inferred: [!replay.sets[0], !replay.sets[1]], log: battleLines(log), match: match && { id: match, no, of } };
 }
 
 const replayLists = new Map<string, { at: number; list: unknown[] }>();
@@ -291,11 +314,15 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     replayLists.set(format, { at: Date.now(), list });
     return send(200, list);
   }
-  if (method === 'POST' && p === '/api/import-replay') {
-        const { replay, formatId, factory } = await loadReplay(String(body.source || ''));
-    const pastes = inferReplaySets(replay, factory).map(exportTeam);
-    // `log`: what the stat points are read from, without the chat. It stays with the page, for the games of a best-of-three.
-    return send(200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]], log: battleLines(logOf(replay)) });
+  // Several links are the games of a match: the first is the one to open.
+  if (method === 'POST' && p === '/api/import-replay') return send(200, await importReplay(splitSources(String(body.source || ''))[0]));
+  if (method === 'POST' && p === '/api/import-match') {
+    // All the games of the best-of-three that a link, or several, belong to. Not a job: it waits on Showdown, not on the engines.
+    const { games, ...match } = await findMatch(splitSources(String(body.source || '')), loadLog);
+    return send(200, { ...match, games: await Promise.all(games.map(async g => {
+      // One left before its first turn counts for the score, and there's nothing to load.
+      try { return { ...await importReplay(g.source), no: g.no }; } catch (e) { return { no: g.no, id: g.id, winner: g.winner, players: g.players, error: (e as Error).message }; }
+    })) });
   }
   if (method === 'POST' && p === '/api/jobs/review') {
         const { replay, factory } = await loadReplay(String(body.source || ''));
@@ -332,7 +359,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     if (!sources.length && !user) throw new Error('Paste replay links, or type a Showdown username.');
     if (!sources.length && !measured(format)) throw new Error(`The check was only measured on Champions Reg M-C and M-D, not on ${getFormat(format).name}. Pick one of those at the top.`);
     const job = startJob('fair-play', async prog => {
-      let list = sources;
+      // A match's own link stands for all its games.
+      let list: string[] = [];
+      for (const x of sources) list.push(...(MATCH_LINK.test(x) ? (await findMatch([x], loadLog)).games.map(g => g.source) : [x]));
       if (!list.length) {
         prog('Finding their games', 0);
         const found: any[] = [];
