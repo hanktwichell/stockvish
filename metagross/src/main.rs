@@ -16,7 +16,10 @@ use vgc::rng::Xoshiro;
 use vgc::sim::choice::Choice;
 use vgc::state::*;
 
-struct Table { s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)> }
+struct Table { s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
+    /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
+    /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
+    guess: Vec<(Choice, f32)>, tally: [f64; 4] }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
 impl Table {
@@ -48,14 +51,21 @@ impl Table {
     /// What the other side did on the turn we last chose for: one step for the habits.
     fn oppdid(&mut self, words: &[&str]) {
         let Some((b, me)) = self.prev.take() else { return };
-        if self.s.cap <= 0.0 || words.len() < 2 { return; }
+        if words.len() < 2 { return; }
         let obs = [words[words.len() - 2], words[words.len() - 1]];
         let foe = 1 - me;
         let s = self.s.judge.see(&b, true);
         let (legal, of) = metagross::habit::facts(&b, foe);
         if legal != s.legal[foe] { return; }
         let hit: Vec<bool> = legal.iter().map(|c| { let k = vgc::search::player::slot_keys(&b, foe, c); (0..2).all(|q| obs[q] == "-" || k[q].as_deref() == Some(obs[q])) }).collect();
-        self.habit.learn(&s.prior[foe], &of, &hit);
+        if hit.iter().any(|h| *h) && !hit.iter().all(|h| *h) {
+            let pp: f32 = s.prior[foe].iter().zip(&hit).filter(|x| *x.1).map(|x| x.0).sum();
+            let on = |c: &Choice| legal.iter().position(|x| x == c).map_or(false, |i| hit[i]);
+            let ps: f32 = self.guess.iter().filter(|x| on(&x.0)).map(|x| x.1).sum();
+            let top = self.guess.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map_or(false, |x| on(&x.0));
+            self.tally[0] += 1.0; self.tally[1] += (pp.max(0.02) as f64).ln(); self.tally[2] += (ps.max(0.02) as f64).ln(); self.tally[3] += top as u8 as f64;
+        }
+        if self.s.cap > 0.0 { self.habit.learn(&s.prior[foe], &of, &hit); }
     }
     fn go(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
@@ -87,6 +97,7 @@ impl Table {
         se.blind = alts; se.trust = self.blind;
         if self.s.cap > 0.0 { se.habit = Some(self.habit.clone()); se.cap = self.s.cap; }
         let f = se.run(&w, me, Some(&ok));
+        self.guess = f.theirs.first().cloned().unwrap_or_default();
         let c = take(&f.mix, self.s.floor, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
         l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
@@ -104,7 +115,7 @@ fn main() {
     let fnum = |k: &str| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(0.0, |x| x.parse::<f32>().unwrap());
     let (belief, blind) = (fnum("belief=") > 0.0, fnum("blind="));
     let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
-    let mut t = Table { s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None };
+    let mut t = Table { s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4] };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
@@ -116,7 +127,7 @@ fn main() {
             "vgc" => "id name Stockvish Metagross\nvgcok".to_string(),
             "isready" => "readyok".into(),
             "quit" => break,
-            "oppdid" => { t.oppdid(&words); if log { eprintln!("habit n {} gain {:.3} beta {:.2} trust {:.2}", t.habit.n, t.habit.gain, t.habit.beta, t.habit.trust(t.s.cap)); } continue }
+            "oppdid" => { t.oppdid(&words); if log { let n = t.tally[0].max(1.0); eprintln!("predict n {} prior {:.3} search {:.3} top {:.3} | habit n {} gain {:.3} beta {:.2} trust {:.2}", t.tally[0], t.tally[1] / n, t.tally[2] / n, t.tally[3] / n, t.habit.n, t.habit.gain, t.habit.beta, t.habit.trust(t.s.cap)); } continue }
             "" | "endgame" | "newgame" => continue,
             "position" | "teampreview" => match serde_json::from_str::<Value>(&rest[..rest.rfind('}').map_or(rest.len(), |i| i + 1)]) {
                 Ok(v) => { t.state = v; if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
