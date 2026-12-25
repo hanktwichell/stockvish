@@ -1,0 +1,141 @@
+|t:|1798234571
+|gametype|doubles
+|player|p1|Opponent|266|1942
+|player|p2|Stockvishy|266|2059
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798234579
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|turn|1
+|
+|t:|1798234582
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Golisopod|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|12/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798234584
+|switch|p2a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Golisopod|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|84/100
+|move|p1a: Heatran|Heat Wave|p2a: Pelipper|[spread] p2a,p2b
+|-resisted|p2a: Pelipper|1
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Pelipper|147/166
+|-damage|p2b: Golisopod|62/182
+|-status|p2a: Pelipper|brn
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Pelipper|137/166 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798234586
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|50/100g
+|-heal|p2b: Golisopod|97/182|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|55/166 brn
+|move|p1a: Heatran|Heat Wave|p2a: Pelipper|[spread] 
+|-activate|p2a: Pelipper|move: Wide Guard
+|-activate|p2b: Golisopod|move: Wide Guard
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Pelipper|45/166 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798234588
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|17/100
+|-heal|p2b: Golisopod|131/182|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1a: Heatran|Flash Cannon|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|94/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798234590
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|5
+|
+|t:|1798234594
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Heatran|Heat Wave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798234594
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|94/182
+|turn|6
+|
+|t:|1798234596
+|move|p1a: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Farigiraf|193/224
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent
