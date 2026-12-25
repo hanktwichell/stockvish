@@ -49,6 +49,7 @@ estimates; its own tests show no gain in strength over v1.0.
 
 - **Tyranitar v1.9 beat Dragonite v1.8 1,089-936 (53.8% ± 2.2) with open sheets**, 374-301 in sets (55.4% ± 3.4). Dragonite did 6.9 points worse (± 3.1) than against v1.8. See `results/tyranitar9/RESULTS.md`.
 - **Salamence v1.1 beat Tyranitar v1.9 1,081-944 (53.4% ± 2.4) with open sheets**, 367-308 in sets (54.4% ± 4.0). The older pair, v1.0 and v1.8, gave Salamence 59.4%. See `results/salamence8/RESULTS.md`.
+- **Salamence v1.1 beat Dragonite v1.8 1,130-895 (55.8% ± 2.5) with open sheets**, 393-282 in sets (58.2% ± 3.8), about the same as v1.0's 57.2%. See `results/salamence7/RESULTS.md`.
 
 ## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 with closed team sheets
 
