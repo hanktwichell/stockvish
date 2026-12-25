@@ -75,15 +75,15 @@ Compare the ratings, not the win rates: Team A's account restarted at 1000, so i
 
 The first three are level within the noise.
 
-**Arcanine-Hisui on the Salamence team: a faster spread looks better, not settled yet.** Our tournament pick (`../teams/salamence-kingambit-arcanine.txt`) gives its Focus Sash Arcanine bulk instead of Speed. The first test, 506 full-strength games each against the 50 top-8 lists (`../results/engine/arcanine-sash.md`, seed 8811):
+**Arcanine-Hisui's spread on the Salamence team (32 HP / 32 Atk / 2 Def) stays.** Our tournament pick (`../teams/salamence-kingambit-arcanine.txt`) gives its Focus Sash Arcanine bulk instead of Speed. Two tests at full strength against the 50 top-8 lists (`../results/engine/arcanine-sash.md`, seed 8811, and `arcanine-sash-confirm.md`, seed 8812):
 
-| Arcanine-Hisui | Win rate |
-|---|---|
-| Adamant 2 HP / 32 Atk / 32 Spe | 62.6 ± 2.0 |
-| Jolly 2 HP / 32 Atk / 32 Spe | 62.0 ± 2.0 |
-| Adamant 32 HP / 32 Atk / 2 Def (ours) | 59.5 ± 2.0 |
+| Arcanine-Hisui | First, 506 games | Second, 990 games | Both |
+|---|---|---|---|
+| Adamant 2 HP / 32 Atk / 32 Spe | 62.6 ± 2.0 | 64.0 ± 1.4 | 63.5 ± 1.3 |
+| **Adamant 32 HP / 32 Atk / 2 Def (ours)** | 59.5 ± 2.0 | 64.0 ± 1.4 | 62.5 ± 1.3 |
+| Jolly 2 HP / 32 Atk / 32 Spe | 62.0 ± 2.0 | 62.4 ± 1.4 | 62.3 ± 1.3 |
 
-The gap of about 3 points has an error of about 3, so a fresh seed with 1,000 games each comes next. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon. The team stays as it is until then.
+The first test had the fast spreads about 3 points ahead; the second did not repeat it. All three are level within the noise. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon.
 
 **Against people the order is different.** By 18,609 real matches at 146 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (62 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 3%, and the Froslass teams are last (44% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
 
