@@ -130,3 +130,14 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 - Another session's match on our own 15 teams, 2,250 games against Dragonite v1.7: 1,115-1,135, 49.6% ± 2.7 (`versus/results/salamence1`). Worst against what Dragonite makes of the same team: The Martyrs 26 / 49, A-Volcarona 37 / 55, Team B 40 / 53.
 - The prepared games follow, 150 pairs against each of the first four.
 - During the prepared games against Tyranitar v1.3 the machine stood still for a while (between 17:56 and 18:20 UTC): in four games, in both processes at once, both engines had moves of 3 to 39 s. The games stay in, as both sides were hit; the score is also given without those pairs (32, 35, 36, 37).
+
+## The final match, prepared: result (Dec 24, 21:16 UTC; 150 pairs each)
+| Opponent | Won-lost | Score | 95% interval | Unprepared on the same games |
+|---|---|---|---|---|
+| Dragonite v1.5 | 197-103 | 65.7% | 60.9-70.4 | 193 |
+| Dragonite v1.6 | 183-117 | 61.0% | 55.4-66.6 | 185 |
+| Tyranitar v1.2 | 180-120 | 60.0% | 55.1-64.9 | 183 |
+| Tyranitar v1.3 | 176-124 | 58.7% | 54.1-63.2 | 177 |
+
+- **Preparing gained nothing**: 736 of 1,200 against 738 of the same 1,200 unprepared, -0.2 ± 3.4 points. The target isn't met prepared either.
+- **The last round against Dragonite v1.5 was disturbed by our own work.** While pairs 100 to 126 were played (from 19:46 UTC), the study for v1.1 ran on the same four cores, at the lowest priority but not for free: 24 of those games had a move above 2.65 s on one side or the other, up to 6.7 s, and one preview took 11.5 s. Dragonite's answers slowed more than Salamence's. The games stay in; without those pairs it is 166 of 246 (67.5%), against 159 unprepared in the same games. No conclusion changes.
