@@ -1,0 +1,187 @@
+|t:|1798175944
+|gametype|doubles
+|player|p1|Stockvishy|266|1807
+|player|p2|Opponent|1|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798175952
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798175954
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Garchomp|Dragon Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|87/166
+|move|p2a: Charizard|Heat Wave|p1b: Pelipper|[spread] 
+|-activate|p1a: Archaludon|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Archaludon|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|15/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798175957
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Pelipper|Helping Hand|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Helping Hand|[of] p1b: Pelipper
+|move|p2a: Charizard|Heat Wave|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Archaludon|102/196
+|-damage|p1b: Pelipper|23/166
+|-status|p1b: Pelipper|brn
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Snarl|p2a: Charizard|[spread] p2a,p2b
+|-damage|p2a: Charizard|82/100
+|-damage|p2b: Archaludon|83/100
+|-unboost|p2a: Charizard|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Pelipper|13/166 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798175960
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Charizard|Weather Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|12/196
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Archaludon|Aura Sphere|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Snarl|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Charizard|70/100
+|-damage|p2b: Archaludon|73/100
+|-unboost|p2a: Charizard|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798175962
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798175964
+|move|p2a: Charizard|Weather Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p1b: Basculegion|Flip Turn|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|7/100
+|
+|t:|1798175964
+|switch|p1b: Raichu|Raichu, L50, M|137/137|[from] Flip Turn
+|move|p2b: Archaludon|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|95/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798175965
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798175967
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Raichu|Volt Switch|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p1a: Basculegion|Last Respects|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798175967
+|switch|p2a: Garchomp|Garchomp, L50, F|15/100
+|turn|6
+|
+|t:|1798175969
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Archaludon|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|156/195
+|
+|-weather|none
+|upkeep
+|
+|t:|1798175969
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|7
+|
+|t:|1798175971
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798175974
+|move|p1a: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|22/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|47/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

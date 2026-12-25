@@ -1,0 +1,164 @@
+|t:|1798175885
+|gametype|doubles
+|player|p1|Opponent|102|1824
+|player|p2|StockvishTyranitar|170|1903
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798175893
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798175896
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|84/100
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|4/151
+|-unboost|p1a: Regidrago|spa|2
+|cant|p1b: Sneasler|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|10/100
+|-damage|p1b: Sneasler|33/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798175898
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798175901
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|3
+|
+|t:|1798175903
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|move|p1b: Sneasler|Gunk Shot|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|149/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798175904
+|switch|p1b: Regidrago|Regidrago, L50|10/100
+|-status|p1b: Regidrago|psn
+|turn|4
+|
+|t:|1798175907
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|178/178
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Regidrago|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Regidrago|0 fnt|[from] psn
+|faint|p1b: Regidrago
+|upkeep
+|
+|t:|1798175908
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|-status|p1b: Primarina|psn
+|turn|5
+|
+|t:|1798175911
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p1b: Primarina|Hyper Voice|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ninetales|45/178
+|faint|p2a: Glimmora
+|-damage|p1b: Primarina|90/100 psn|[from] item: Life Orb
+|move|p2b: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|25/100 psn
+|
+|-weather|none
+|-damage|p1b: Primarina|12/100 psn|[from] psn
+|upkeep
+|
+|t:|1798175911
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|turn|6
+|
+|t:|1798175913
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Ninetales|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|move|p1a: Farigiraf|Psyshock|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-damage|p1b: Primarina|1/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798175915
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p1a: Farigiraf|Psyshock|p2a: Ceruledge
+|-damage|p2a: Ceruledge|124/182
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Ceruledge
+|faint|p2b: Ninetales
+|-damage|p1b: Primarina|0 fnt|[from] item: Life Orb
+|faint|p1b: Primarina
+|
+|win|Opponent
