@@ -1,0 +1,124 @@
+|t:|1798207741
+|gametype|doubles
+|player|p1|Opponent|169|1806
+|player|p2|Stockvishy|266|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798207753
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798207760
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Dragapult|Psychic Fangs|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|17/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|63/187|[from] item: Sitrus Berry
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|13/100
+|-status|p1a: Froslass|par
+|move|p2a: Annihilape|Rage Fist|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p1a: Froslass|Blizzard|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Raichu|40/137
+|faint|p2a: Annihilape
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798207762
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798207767
+|move|p2b: Raichu|Zap Cannon|p1b: Annihilape
+|-damage|p1b: Annihilape|49/100
+|-status|p1b: Annihilape|par
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|74/100 par|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|Wood Hammer|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Rillaboom|197/204|[from] Recoil
+|move|p1b: Annihilape|Drain Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-heal|p1b: Annihilape|83/100 par|[from] drain|[of] p2b: Raichu
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Annihilape|89/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207767
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798207772
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|54/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Annihilape|Rage Fist|p2a: Rillaboom
+|-damage|p2a: Rillaboom|135/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|147/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p1b: Annihilape|96/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|player|p2|
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1798207791
+|move|p2b: Kingambit|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|50/100g par
+|-damage|p2b: Kingambit|179/207|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Rillaboom|112/204|[from] Recoil
+|
+|win|Stockvishy
