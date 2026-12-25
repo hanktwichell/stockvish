@@ -1,5 +1,7 @@
 //! Stockvish Metagross: a VGC doubles engine written from scratch on the shared simulator (`engine/`, the `vgc` crate).
+pub mod belief;
 pub mod feat;
+pub mod habit;
 pub mod judge;
 pub mod net;
 pub mod rec;
