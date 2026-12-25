@@ -215,7 +215,18 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 ## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt` *(Raichu back in, Dec 20)*
 
-**Better spreads found (Dec 25), not adopted yet.** The same six Pokémon and moves with the stat spreads Tyranitar uses won 5.5 ± 1.7 points more at full strength against 94 recent top-8 lists (66.0% and 68.1%, against 61.5% and 62.0%). See the end of [FORGE.md](FORGE.md).
+**This is our tournament pick, and for a tournament use `teams/salamence-kingambit-arcanine-spreads.txt` (since Dec 25).** It has the same six Pokémon and moves with the stat spreads our Tyranitar engine uses. They won 5.5 ± 1.7 points more at full strength against 94 recent top-8 lists (66.0% and 68.1%, against 61.5% and 62.0%). See the end of [FORGE.md](FORGE.md). The older file stays as it is, because it is the one the ladder records and the tests below belong to.
+
+| | Older file | Tournament pick |
+|---|---|---|
+| Mega Salamence | 2 HP / 32 SpA / 32 Spe Timid | the same |
+| Annihilape | 2 HP / 32 Atk / 4 Def / 28 SpD Adamant | 32 HP / 2 Def / 32 SpD Careful |
+| Mega Raichu-Y | 2 HP / 32 SpA / 32 Spe Timid | 27 HP / 7 SpD / 32 Spe Timid |
+| Arcanine-Hisui | 32 HP / 32 Atk / 2 Def Adamant | 1 HP / 31 Atk / 3 SpD / 31 Spe Adamant |
+| Kingambit | 32 HP / 32 Atk / 2 SpD Adamant | 32 HP / 31 Atk / 1 SpD / 2 Spe Adamant |
+| Rillaboom | 29 HP / 32 Atk / 5 Def Adamant | 20 HP / 32 Atk / 14 SpD Adamant |
+
+What changes in the numbers below: Raichu's Zap Cannon knocks out bulky Primarina in one hit only 69% of the time (it was 100%), Focus Blast needs three hits on specially bulky Incineroar (it was two), Sneasler's Dire Claw does up to 92% to Rillaboom (it was 83%), and Kingambit's Kowtow Cleave takes out Mega Metagross 69% of the time (it was 81%). Heat Wave and Hyper Voice hurt Rillaboom less. The other knock-outs and survivals listed still hold. The leads were tested with the older spreads.
 
 **Where it comes from:** the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real win rate is inflated by selection.
 
