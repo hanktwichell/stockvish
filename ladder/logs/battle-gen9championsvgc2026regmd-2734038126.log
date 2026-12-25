@@ -1,0 +1,138 @@
+|t:|1798157390
+|gametype|doubles
+|player|p1|Opponent|1|1653
+|player|p2|Stockvishy|266|1758
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798157398
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798157401
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|140/224
+|-damage|p2b: Sneasler|55/155
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798157403
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Farigiraf|Psychic|p1b: Incineroar
+|-immune|p1b: Incineroar
+|move|p1a: Froslass|Blizzard|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|53/224
+|-damage|p2b: Sneasler|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|109/224|[from] item: Sitrus Berry
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798157405
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798157408
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|54/210
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798157410
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798157411
+|switch|p2b: Farigiraf|Farigiraf, L50, F|109/224
+|turn|5
+|
+|t:|1798157413
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|57/100
+|move|p2b: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|61/207
+|-damage|p1b: Incineroar|76/100|[from] Recoil
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798157413
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798157415
+|move|p1a: Basculegion|Liquidation|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Incineroar|66/100|[from] Recoil
+|
+|win|Opponent

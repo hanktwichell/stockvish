@@ -1,0 +1,169 @@
+|t:|1798157698
+|gametype|doubles
+|player|p1|Stockvishy|266|1682
+|player|p2|Opponent|102|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798157706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|167/167
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798157710
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|134/155
+|move|p1a: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|90/100
+|cant|p2a: Regidrago|flinch
+|cant|p1b: Sneasler|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798157713
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Raichu
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798157715
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798157720
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|50/155
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798157720
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798157723
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|41/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798157728
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|move|p1a: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|1/100
+|move|p2a: Primarina|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Kingambit|141/207
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Kingambit|121/207|[from] item: Life Orb
+|
+|-heal|p2a: Primarina|7/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|13/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|133/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798157728
+|switch|p2b: Regidrago|Regidrago, L50|90/100
+|turn|6
+|
+|t:|1798157731
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|34/100
+|-damage|p1b: Kingambit|113/207|[from] item: Life Orb
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|7/207
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2b: Regidrago|40/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|19/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|26/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|19/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798157733
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Primarina|Moonblast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Regidrago|46/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|32/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|38/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|31/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798157736
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Kingambit|11/207|[from] item: Life Orb
+|move|p2a: Primarina|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent
