@@ -49,11 +49,20 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 - **Torkoal is weak on every measure**, and this is the best of eight Torkoal teams. Opponents with these six won 36% against our bots.
 - The best teams of a large test are partly lucky, so expect a little less than these numbers. Spreads are guesses.
 
-## On the real ladder (Dec 23)
+## On the real ladder (Dec 25)
 
-**Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
+**Team A with Fake Out is our best team on the ladder** (next paragraph). In the rotation of six it was Team A itself: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
 
-**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A had 1857 ± 24 on v1.7, but that round had an older engine; on v1.7 the new version had 1919 ± 41 before its trial moved to v1.8, which is within the noise. Plain Team A now plays 250 games on v1.8 for the fair comparison. See [FORGE.md](FORGE.md).
+**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A then played the same number of games on the same engine: 178-73, 1858 ± 26. The Fake Out version is **114 ± 36 points better**, and the lead holds however the games are split:
+
+| Games on Dragonite v1.8 | Team A with Fake Out | Team A |
+|---|---|---|
+| All | 182-68, 1972 ± 25 | 178-73, 1858 ± 26 |
+| Opponents rated 1600 or more | 182-67, 1976 ± 25 | 134-66, 1874 ± 27 |
+| Opponents both teams met | 174-66, 1972 ± 26 | 118-60, 1855 ± 29 |
+| Opposing sixes both teams met | 136-44, 1987 ± 31 | 114-56, 1865 ± 29 |
+
+Compare the ratings, not the win rates: Team A's account restarted at 1000, so its early opponents were weaker. The rounds were also played one after the other, not at the same time. Team A rated 1857 ± 24 on v1.7 too, so the newer engine made no visible difference for it. See [FORGE.md](FORGE.md).
 
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 
