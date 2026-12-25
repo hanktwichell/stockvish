@@ -1,0 +1,155 @@
+|t:|1798158224
+|gametype|doubles
+|player|p1|Opponent|102|1677
+|player|p2|Stockvishy|266|1625
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798158232
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798158236
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|67/226
+|-damage|p2b: Dragonite|62/168
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|123/226|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2a: Farigiraf|Psychic|p1b: Primarina
+|-damage|p1b: Primarina|81/100
+|
+|-heal|p1b: Primarina|87/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798158237
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|2
+|
+|t:|1798158241
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|24/226
+|-damage|p2b: Dragonite|27/168
+|
+|-heal|p1b: Primarina|93/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798158245
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|16/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2a: Farigiraf
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798158247
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798158249
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|1/100
+|move|p1b: Primarina|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sneasler|55/155
+|-damage|p2b: Basculegion|158/210
+|
+|-heal|p1b: Primarina|7/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798158250
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798158253
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|18/155
+|cant|p2a: Sneasler|flinch
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Sneasler|27/155|[from] Grassy Terrain
+|-heal|p2b: Basculegion|171/210|[from] Grassy Terrain
+|-heal|p1b: Primarina|13/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|19/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798158255
+|move|p1b: Primarina|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|117/210
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy
