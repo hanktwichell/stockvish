@@ -226,7 +226,7 @@ Choice Scarf Basculegion closes games with Last Respects.
 | Kingambit | 32 HP / 32 Atk / 2 SpD Adamant | 32 HP / 31 Atk / 1 SpD / 2 Spe Adamant |
 | Rillaboom | 29 HP / 32 Atk / 5 Def Adamant | 20 HP / 32 Atk / 14 SpD Adamant |
 
-What changes in the numbers below: Raichu's Zap Cannon knocks out bulky Primarina in one hit only 69% of the time (it was 100%), Focus Blast needs three hits on specially bulky Incineroar (it was two), Sneasler's Dire Claw does up to 92% to Rillaboom (it was 83%), and Kingambit's Kowtow Cleave takes out Mega Metagross 69% of the time (it was 81%). Heat Wave and Hyper Voice hurt Rillaboom less. The other knock-outs and survivals listed still hold. The leads were tested with the older spreads.
+What changes in the numbers below: Raichu's Zap Cannon knocks out bulky Primarina in one hit only 69% of the time (it was 100%), Focus Blast needs three hits on specially bulky Incineroar (it was two), Sneasler's Dire Claw does up to 92% to Rillaboom (it was 83%), and Kingambit's Kowtow Cleave takes out Mega Metagross 69% of the time (it was 81%). Heat Wave and Hyper Voice hurt Rillaboom less. The other knock-outs and survivals listed still hold. The leads against Regidrago + Charizard were tested again with the new spreads; the others were tested with the older ones.
 
 **Where it comes from:** the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real win rate is inflated by selection.
 
@@ -272,7 +272,7 @@ This simulator had also swapped in **Specs Gholdengo for Mega Raichu-Y** and **D
 **Leads**
 - *Default:* **Rillaboom + Salamence**. Fake Out plus Tailwind on turn 1, then spread Hyper Voice.
 - *Vs Trick Room:* **Raichu + Rillaboom**. Two Fake Outs on the setter, then Focus Blast or Zap Cannon. Kingambit is the back-up.
-- *Vs Regidrago + Charizard, no Indeedee-F:* **Kingambit + Rillaboom** or **Kingambit + Raichu**, with **Salamence + Arcanine in the back**. They won 67% and 68% in the simulator, the default lead 50% (all ± 5 to 7, [`results/leads`](../results/leads/README.md)). Salamence does better coming in later than leading here.
+- *Vs Regidrago + Charizard, no Indeedee-F:* **Kingambit + Rillaboom** or **Kingambit + Raichu**, with **Salamence + Arcanine in the back**. They won 67% and 68% in the simulator, the default lead 50% (all ± 5 to 7, [`results/leads`](../results/leads/README.md)). With the new spreads Kingambit + Rillaboom won 73%, Kingambit + Raichu 65% and the default lead 59%, so **Kingambit + Rillaboom** is the first choice. Salamence does better coming in later than leading here.
 - *Vs Psychic Terrain (Indeedee-F):* **Rillaboom + Salamence** or Salamence + Arcanine. Salamence is Flying, so the terrain doesn't affect it. Your priority moves into grounded foes are blocked. Against the two Indeedee-F lists we tested, the first won 76% and the second 66% (80 games each).
 
 **Watch out for**
