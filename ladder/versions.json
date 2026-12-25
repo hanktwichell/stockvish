@@ -617,8 +617,16 @@
       "team": "Team S (ladder Snow); Dragonite spreads",
       "style": "cautious",
       "start": "2026-12-25T10:48:14Z",
-      "end": null,
+      "end": "2026-12-25T23:51:26Z",
       "why": "the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+      "style": "greedy",
+      "start": "2026-12-25T23:51:26Z",
+      "end": null,
+      "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
      }
     ]
    }
@@ -1357,6 +1365,11 @@
    "date": "2026-12-25T23:31:59Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (Dragonite v1.8 went 182-68 with it and Salamence v1.1 128-122)."
+  },
+  {
+   "date": "2026-12-25T23:51:26Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 5: Mega Floette + Mega Garchomp-Z (Dragapult), greedy, for 250 games (123-74 on the ladder, and the best of v1.5's six away from our most common opponents)."
   }
  ]
 }

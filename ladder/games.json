@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:51:16.824Z",
+ "updated": "2026-12-25T23:51:44.927Z",
  "versions": [
   {
    "version": "1.0",
@@ -617,8 +617,16 @@
       "team": "Team S (ladder Snow); Dragonite spreads",
       "style": "cautious",
       "start": "2026-12-25T10:48:14Z",
-      "end": null,
+      "end": "2026-12-25T23:51:26Z",
       "why": "the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+      "style": "greedy",
+      "start": "2026-12-25T23:51:26Z",
+      "end": null,
+      "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
      }
     ]
    }
@@ -1088,6 +1096,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734449575",
+   "date": "2026-12-25T23:50:11.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "metagross-0.1",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1706,
+   "ratingAfter": 1676,
+   "oppRating": 1555,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Indeedee-F"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Garchomp",
+    "Kingambit",
+    "Floette-Eternal"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734449575",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734449575.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734449575.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734449493",
+   "date": "2026-12-25T23:49:57.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "metagross-0.1",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1692,
+   "ratingAfter": 1706,
+   "oppRating": 1580,
+   "opp": "8af84aa0bf",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Farigiraf",
+    "Basculegion",
+    "Dragonite"
+   ],
+   "oppTeam": [
+    "Pyroar",
+    "Whimsicott",
+    "Indeedee-F",
+    "Kommo-o",
+    "Gardevoir",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Indeedee-F",
+    "Gardevoir",
+    "Basculegion",
+    "Pyroar"
+   ],
+   "archetype": "Mega Gardevoir / Basculegion / Indeedee-F / Kommo-o",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734449493",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734449493.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734449493.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734449401",
    "date": "2026-12-25T23:49:42.000Z",
