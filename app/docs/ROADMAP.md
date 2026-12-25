@@ -30,7 +30,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
 - **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
-- **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
+- **Compare engines:** Salamence, Dragonite and Stockvish's own search side by side on one board.
+- **Stockvish Salamence** as a second engine for Best move, in the browser: one that expects the best reply, where Dragonite plays to people's habits ([DESIGN.md](DESIGN.md#layout-and-ui-conventions), [BENCHMARKS.md](BENCHMARKS.md#salamence-in-the-browser)).
 - **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview learns from: their likely picks lean toward what they did before, most of all after a game they won ([BENCHMARKS.md](BENCHMARKS.md#what-earlier-games-say)).
 - **Next game** of a best-of-three: from a logged game straight to the next preview, with the score and your last pick beside the new ones.
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
