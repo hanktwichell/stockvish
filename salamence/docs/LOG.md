@@ -174,3 +174,50 @@ Aim: the opponent's hidden sets, and what earlier games against the same opponen
 - **Damage estimates**: Weather Ball with a type item or Mega Sol, Toxic Boost (x2), Aura Guard, Glaive Rush, moves that always crit against boosts. Off by more than 8% of HP: 1.14% of hits before, 1.05% after; most of the rest are immunities the check itself leaves out.
 - **Memory** (`past=1`, with `mem=FILE:mw=0.9/4:own:op:bk` in the player's spec): sets seen before; their leads and fours at preview, our own results, their first turns. **Guesses** (`mend=1`): the harness's eight likeliest sets are weighed and extended until they agree with its odds for each item, ability and move.
 - **Rule set before the match**: 600 games each on the memory trial's games (Dragonite v1.7), with and without `learn`. v1.2 goes on if the better one has at least +3 points on v1.1's 339 of 600; `learn` stays unless the arm without it is ahead.
+
+### v1.1's first ladder round, read from the public records (Dec 25, 13:05 UTC)
+
+Team A Fake Out (forge), 250 games each: v1.1 128-122 (51%, performance 1847 ± 45), Dragonite v1.8 182-68 (73%, 1972 ± 49).
+The rounds were on different days against partly different opponents (eight in common), so this is not a paired test.
+
+- **The ladder is a few opponents, met again and again.** v1.1's 250 games were against 14 opponents, one of them 61 times;
+  Dragonite's against 15, one 85 times. At least 149 of v1.1's games and 229 of Dragonite's were against registered bots.
+- **v1.1 gets worse against an opponent it has met often; Dragonite does not.** Meetings 1-15: v1.1 75 of 118 (64%), Dragonite
+  85 of 119 (71%). From the 16th on: v1.1 53 of 132 (40%), Dragonite 97 of 131 (74%). Part of that is who comes back most.
+- **The clearest case is within one opponent:** 61 games, nearly always the same lead (Froslass + Regidrago in 46). By quarters
+  v1.1 won 11/15, 4/15, 3/15, 5/16. After a loss it chose the same lead again 14 times and won 4. It remembers nothing.
+- That opponent explains part of the gap, not all: without it v1.1 is 105 of 189 (56%).
+
+Development matches meet one opponent for 300 games, but with changing teams, so they understate what repetition on one team does.
+
+### v1.2 passes its development match (Dec 25, 13:13 UTC)
+
+600 games each against `dragonite17`, the memory trial's games, 1 s a move and 4 s preview:
+
+| Arm | Won | On v1.1 (339) | On v1.1 with memory (355) |
+|---|---|---|---|
+| v1.2 | 372 (62.0% [58.3, 65.7]) | +5.5 [+0.1, +10.9] | +2.8 [-2.3, +8.0] |
+| v1.2 without `learn` | 363 (60.5% [56.6, 64.4]) | +4.0 [-1.3, +9.3] | +1.3 [-4.0, +6.7] |
+
+The rule asked for 357, so v1.2 goes on; `learn` is not behind (+1.5 [-3.9, +6.9]) and stays. Most of the gain is memory; the rest
+is not shown apart from it.
+
+**Next, before the final match: the ladder's situation.** The same two development teams meet 60 times with one memory (four
+matchups, 240 games each arm, against `dragonite17`, which remembers too). Rule set beforehand: v1.2 goes to the final match unless
+it wins fewer than v1.1 from the 16th meeting on. 180 games an arm are too few to show a gain; the test is for a memory that misleads.
+
+**Result (14:15 UTC): v1.2 153 of 240 (64%), v1.1 112 of 240 (47%); +17.1 [+8.7, +25.5] points on the same games.** By meeting:
+
+| Meeting | v1.2 | v1.1 |
+|---|---|---|
+| 1-16 | 40 of 64 | 31 of 64 |
+| 17-30 | 35 of 56 | 32 of 56 |
+| 31-46 | 37 of 64 | 26 of 64 |
+| 47-60 | 41 of 56 | 23 of 56 |
+
+From the 17th meeting on (whole pairs, so not the 16th): 113 against 81 of 176, +18.2 [+8.4, +28.0]. v1.1 falls off as it did on the
+ladder and v1.2 does not. The intervals treat pairs as independent, which games sharing one memory are not, and there are only four
+matchups (v1.2 is ahead in all four, by 22, 5, 9 and 5 games), so the true uncertainty is larger. The rule is met.
+
+**The final match** started 14:16 UTC: the locked teams, 2 s a move, 8 s preview, 300 pairs each against `dragonite17` and
+`tyranitar16`, the games v1.1 played. v1.2 remembers its opponent through the match, as both of them do and v1.1 did not.
