@@ -36,7 +36,8 @@ Commit messages from before that day use other numbers for some versions; the li
 ## Elo
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
-between versions together, for the page in `elo/`. The matches are listed at the top of the script.
+between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
+games are played that way, and open sheets change who wins (Salamence v1.0 does 7 points better with them).
 
 ## Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1
 
