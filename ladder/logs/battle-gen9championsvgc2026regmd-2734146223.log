@@ -1,0 +1,202 @@
+|t:|1798179145
+|gametype|doubles
+|player|p1|Opponent|169|1827
+|player|p2|StockvishSalamence|1|1778
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798179153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798179156
+|switch|p1b: Metagross|Metagross, L50|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Throat Chop|p2a: Salamence
+|-damage|p2a: Salamence|142/172
+|-start|p2a: Salamence|Throat Chop|[silent]
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798179156
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|2
+|
+|t:|1798179158
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|42/100
+|move|p1b: Metagross|Steel Roller|p2b: Rillaboom
+|-damage|p2b: Rillaboom|11/204
+|-fieldend|move: Grassy Terrain
+|
+|-end|p2a: Salamence|Throat Chop|[silent]
+|upkeep
+|turn|3
+|
+|t:|1798179161
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p1a: Arcanine|Extreme Speed|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|175/202
+|move|p2a: Salamence|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Arcanine|76/100
+|-damage|p1b: Metagross|21/100
+|move|p1b: Metagross|Psychic Fangs|p2a: Salamence
+|-damage|p2a: Salamence|37/172
+|
+|upkeep
+|turn|4
+|
+|t:|1798179163
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Arcanine|Head Smash|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798179165
+|move|p1b: Metagross|Protect||[still]
+|-fail|p1b: Metagross
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798179167
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Metagross|Body Press|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|3/207
+|move|p2b: Arcanine|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|move|p2a: Kingambit|Brick Break|p1a: Indeedee
+|-damage|p1a: Indeedee|17/100
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798179168
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|76/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|11/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798179170
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-heal|p1b: Arcanine|82/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|187/202|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|23/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798179172
+|move|p1b: Arcanine|Extreme Speed|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Arcanine|Head Smash|p1b: Arcanine|[miss]
+|-miss|p2b: Arcanine|p1b: Arcanine
+|
+|-heal|p1b: Arcanine|88/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|199/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798179172
+|switch|p2a: Salamence|Salamence-Mega, L50, M|37/172
+|turn|9
+|
+|t:|1798179174
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Arcanine|Protect||[still]
+|-fail|p2b: Arcanine
+|
+|-heal|p1b: Arcanine|94/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|202/202|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798179176
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|62/100
+|move|p1b: Arcanine|Head Smash|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p2b: Arcanine|Head Smash|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|StockvishSalamence
