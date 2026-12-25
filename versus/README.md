@@ -2,10 +2,12 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
-- [The newest versions with closed team sheets](#the-newest-versions-with-closed-team-sheets), as on the normal ladder: Dragonite v1.8 against Salamence v1.0
+- [Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1](#dragonite-v18-tyranitar-v19-and-salamence-v11), all three pairs, with open sheets (`salamence7`, `tyranitar9`,
+  `salamence8`) and closed ones (`salamence9`, `tyranitar10`, `salamence10`), each in `results/` and with a page of the same name
+- [Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 with closed team sheets](#dragonite-v18-tyranitar-v18-and-salamence-v10-with-closed-team-sheets), as on the normal ladder: Dragonite v1.8 against Salamence v1.0
   (`results/salamence5/`, `salamence5/`), Dragonite v1.8 against Tyranitar v1.8 (`results/tyranitar8/`, `tyranitar8/`), Salamence v1.0 against Tyranitar v1.8
   (`results/salamence6/`, `salamence6/`)
-- [The newest versions in sets of three](#the-newest-versions-in-sets-of-three), open team sheets: Dragonite v1.8 against Salamence v1.0 (`results/salamence3/`, `salamence3/`),
+- [Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 in sets of three](#dragonite-v18-tyranitar-v18-and-salamence-v10-in-sets-of-three), open team sheets: Dragonite v1.8 against Salamence v1.0 (`results/salamence3/`, `salamence3/`),
   Dragonite v1.8 against Tyranitar v1.8 (`results/tyranitar7/`, `tyranitar7/`), Salamence v1.0 against Tyranitar v1.8 (`results/salamence4/`, `salamence4/`)
 - [Salamence v1.0 against Tyranitar v1.7](#salamence-v10-against-tyranitar-v17), under ladder conditions (`results/salamence2/`, `salamence2/`)
 - [Dragonite v1.7 against Salamence v1.0](#dragonite-v17-against-salamence-v10), under ladder conditions (`results/salamence1/`, `salamence1/`)
@@ -34,7 +36,15 @@ Commit messages from before that day use other numbers for some versions; the li
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script.
 
-## The newest versions with closed team sheets
+## Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1
+
+Running since December 25, 2026: the newest version of each engine, Dragonite `47d7aeb9`, Tyranitar `a47ea9f0` and Salamence `58886938`, played exactly like
+the two rounds below. Open sheets: 675 sets of three, 2,025 games a match. Closed sheets: 10 games of every pairing, 2,250 games a match.
+
+Tyranitar v1.9 judges positions with a new network, taught largely by Salamence's. Salamence v1.1 corrects the length of sleep and four damage
+estimates; its own tests show no gain in strength over v1.0.
+
+## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 with closed team sheets
 
 Running since December 24, 2026: every ordered pairing of the 15 teams, 10 games each (2,250 games a match), played like the earlier matches under
 ladder conditions, with the settings each version has on the normal ladder.
@@ -43,7 +53,7 @@ With closed sheets Dragonite v1.8 is meant to play like v1.7, and Tyranitar v1.8
 against Salamence repeat pairs of players already matched below, and their games can be counted together. Dragonite v1.8 against Tyranitar v1.8 is new:
 the closest before it was v1.7 against v1.5.
 
-## The newest versions in sets of three
+## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 in sets of three
 
 Played December 24 and 25, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd98905d`) improve best-of-three play with open team sheets, and with
 hidden teams are meant to play like the versions already matched below. So these matches use the best-of-three ladder's rules: each side sees the other's
