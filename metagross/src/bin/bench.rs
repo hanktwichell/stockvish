@@ -1,12 +1,108 @@
 //! `bench NET TEAMS`: microseconds for the features, the network and one simulated turn, over positions of random games.
-use metagross::feat::Feat;
+//! `bench check NET TEAMS [POSITIONS] [SEED]`: the remembered damage table against the plain one, number for number, on
+//! positions of random games, of random rematches of the same teams, and on the positions real searches look at, in the
+//! order they look at them; and what each costs.
+use metagross::feat::{damage_table, damage_table_plain, memo, places, Feat};
+use metagross::judge::{Judge, NetJudge, Seen};
 use metagross::net::Net;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::random_preview;
 use vgc::sim::Ctx;
 use vgc::state::*;
+/// A judge that keeps every position it is shown.
+struct Keep<'a> { j: NetJudge<'a>, seen: Vec<Battle> }
+impl<'a> Judge for Keep<'a> {
+    fn see(&mut self, b: &Battle, policy: bool) -> Seen { if !b.ended { self.seen.push(*b) } self.j.see(b, policy) }
+    fn count(&self) -> u64 { self.j.count() }
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> { self.seen.extend(ts.iter().filter(|t| !t.ended)); self.j.values(ts) }
+}
+
+fn bits(d: &[[[[f32; 4]; 4]; 4]; 2]) -> [u32; 128] { let mut o = [0u32; 128]; let mut n = 0; for a in d { for b in a { for c in b { for x in c { o[n] = x.to_bits(); n += 1 } } } } o }
+
+/// Old against new on `pos`, in order; returns (differing positions, µs plain, µs remembered).
+fn compare(pos: &[Battle], what: &str) -> usize {
+    memo::clear();
+    let mut bad = 0;
+    for b in pos {
+        let at = places(b);
+        if bits(&damage_table(b, &at)) != bits(&damage_table_plain(b, &at)) { bad += 1; if bad <= 3 { eprintln!("DIFFERENT at turn {}: {:?}\n{:?}", b.turn, damage_table(b, &at), damage_table_plain(b, &at)) } }
+    }
+    let (h, m) = memo::stats();
+    memo::clear();
+    let mut s = 0f32;
+    let t = std::time::Instant::now();
+    for b in pos { let at = places(b); s += damage_table_plain(b, &at)[0][0][0][0] }
+    let tp = t.elapsed().as_secs_f64() * 1e6 / pos.len() as f64;
+    let t = std::time::Instant::now();
+    for b in pos { let at = places(b); s -= damage_table(b, &at)[0][0][0][0] }
+    let tm = t.elapsed().as_secs_f64() * 1e6 / pos.len() as f64;
+    let t = std::time::Instant::now();
+    for b in pos { s += Feat::new(b, 0, false).x[0][0] }
+    let tf = t.elapsed().as_secs_f64() * 1e6 / pos.len() as f64;
+    println!("{what}: {} positions, {bad} differ; pairs remembered {:.1}% of {}; damage table plain {tp:.2} µs, remembered {tm:.2} µs; whole features {tf:.2} µs [{s}]", pos.len(), 100.0 * h as f64 / (h + m).max(1) as f64, h + m);
+    bad
+}
+
+fn check(a: &[String]) {
+    let net = Net::load(&a[2]).unwrap();
+    let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[3]).unwrap()).unwrap();
+    let want: usize = a.get(4).map_or(100_000, |x| x.parse().unwrap());
+    let mut r = Xoshiro::new(a.get(5).map_or(7, |x| x.parse().unwrap()));
+    let (mut games, mut tree) = (vec![], vec![]);
+    let mut keep = Keep { j: NetJudge::new(&net), seen: vec![] };
+    let mut bad = 0;
+    while games.len() < want {
+        let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
+        let mut b = Battle::new([&teams[x].1, &teams[y].1]);
+        let picks = [random_preview(teams[x].1.len(), &mut r), random_preview(teams[y].1.len(), &mut r)];
+        b.team_preview(&mut Ctx::new(&mut r), picks);
+        let mut k = 0;
+        while !b.ended && k < 40 { k += 1;
+            games.push(b);
+            // now and then a real search from here: its positions, in its order
+            if tree.len() < want && r.random(40) == 0 {
+                let p = metagross::search::Params { steps: 200, time: std::time::Duration::from_secs(60), ..Default::default() };
+                metagross::search::Search::new(&mut keep, p, r.next_u64()).run(&[(1.0, b)], 0, None);
+                tree.append(&mut keep.seen);
+                if tree.len() >= want || tree.len() > 200_000 { bad += compare(&tree, "searches"); if tree.len() < want { tree.clear() } }
+            }
+            let ch = [0, 1].map(|s| { let l = b.legal_choices(s, true); l[r.random(l.len() as u32) as usize] });
+            b.choose(&mut Ctx::new(&mut r), ch);
+        }
+    }
+    bad += compare(&games, "random games");
+    // the same two teams and fours again and again: the memory is asked across games with different pasts
+    let mut again = vec![];
+    while again.len() < want {
+        let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
+        let picks = [random_preview(teams[x].1.len(), &mut r), random_preview(teams[y].1.len(), &mut r)];
+        for _ in 0..25 {
+            let mut b = Battle::new([&teams[x].1, &teams[y].1]);
+            b.team_preview(&mut Ctx::new(&mut r), picks);
+            let mut k = 0;
+            while !b.ended && k < 40 { k += 1;
+                again.push(b);
+                let ch = [0, 1].map(|s| { let l = b.legal_choices(s, true); l[r.random(l.len() as u32) as usize] });
+                b.choose(&mut Ctx::new(&mut r), ch);
+            }
+        }
+    }
+    bad += compare(&again, "rematches");
+    // whole features, with options, on a sample
+    let mut fbad = 0;
+    for b in games.iter().step_by(7) {
+        let f = Feat::new(b, 0, true);
+        let at = places(b);
+        let (d, e) = (damage_table(b, &at), damage_table_plain(b, &at));
+        if bits(&d) != bits(&e) || f.at != at { fbad += 1 }
+    }
+    println!("{}", if bad + fbad == 0 { "IDENTICAL" } else { "NOT IDENTICAL" });
+    if bad + fbad > 0 { std::process::exit(1) }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    if a[1] == "check" { return check(&a); }
     let net = Net::load(&a[1]).unwrap();
     let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[2]).unwrap()).unwrap();
     let mut r = Xoshiro::new(5);
@@ -67,6 +163,23 @@ fn main() {
         println!("100 ms a move, exact {exact}: {} steps a move, {} positions judged a move, {:.1} µs each", st / n, (judge.count() - e0) as usize / n, t1.elapsed().as_secs_f64() * 1e6 / (judge.count() - e0) as f64);
     }
     judge.exact(false);
+    // the same searches with the damage memory and without, turn about (the machine's speed wanders; the two see the same weather)
+    let (mut tm, mut tp, mut ev2) = (0f64, 0f64, 0u64);
+    for (q, b) in pos.iter().step_by(15).enumerate() {
+        for z in 0..2 {
+            let plain = (q + z) % 2 == 1;
+            memo::set_off(plain);
+            let p = metagross::search::Params { steps: 300, time: std::time::Duration::from_secs(60), ..Default::default() };
+            let e0 = judge.count();
+            let t1 = std::time::Instant::now();
+            metagross::search::Search::new(judge.as_mut(), p, 3).run(&[(1.0, *b)], 0, None);
+            let dt = t1.elapsed().as_secs_f64() * 1e6;
+            if plain { tp += dt } else { tm += dt; ev2 += judge.count() - e0 }
+        }
+    }
+    memo::set_off(false);
+    let (h, m) = memo::stats();
+    println!("300-step searches, damage memory on / off: {:.1} / {:.1} µs a judged position ({:.1}% of pairs remembered)", tm / ev2 as f64, tp / ev2 as f64, 100.0 * h as f64 / (h + m).max(1) as f64);
 
     println!("search: {st} steps, {ev} positions judged, {:.0} µs a step, {:.1} µs a judged position", tt / st as f64, tt / ev as f64);
     println!("{} positions: features {tf:.1} µs (without options {tf2:.1}), network {tn:.1} µs (value only {tv:.1}), legal+turn {ts:.1} µs  [{s:.1} {n}]", pos.len());
