@@ -1,6 +1,6 @@
 # What beats Salamence @ Salamencite,Kingambit,Basculegion,Sneasler?
 
-Made by `scripts/match-core.py` from 18609 real matches.
+Made by `scripts/match-core.py` from 20003 real matches.
 
 | Days | Teams | With the core |
 |---|---|---|
@@ -8,62 +8,62 @@ Made by `scripts/match-core.py` from 18609 real matches.
 | 2026-12-06 to 2026-12-09 | 1266 | 3 (0.2%) |
 | 2026-12-10 to 2026-12-13 | 1686 | 10 (0.6%) |
 | 2026-12-14 to 2026-12-17 | 1056 | 11 (1.0%) |
-| 2026-12-18 to 2026-12-21 | 1674 | 35 (2.1%) |
-| 2026-12-22 to 2026-12-23 | 520 | 14 (2.7%) |
+| 2026-12-18 to 2026-12-21 | 2086 | 55 (2.6%) |
+| 2026-12-22 to 2026-12-24 | 655 | 16 (2.4%) |
 
-Teams with it won 240 of 408 matches against teams without it (58.8%).
+Teams with it won 336 of 551 matches against teams without it (61.0%).
 
 | Against it (at least 40 matches) | Won | Lost | |
 |---|---|---|---|
-| Metagross (Metagrossite) | 20 | 21 | 49% |
-| Farigiraf (Sitrus Berry) | 25 | 27 | 48% |
-| Regidrago (Life Orb) | 23 | 26 | 47% |
-| Indeedee-F (Rocky Helmet) | 20 | 24 | 45% |
-| Whimsicott (Focus Sash) | 34 | 42 | 45% |
-| Charizard (Charizardite Y) | 33 | 42 | 44% |
-| Froslass (Froslassite) | 18 | 24 | 43% |
-| Floette-Eternal (Floettite) | 23 | 32 | 42% |
-| Sneasler (White Herb) | 37 | 53 | 41% |
-| Staraptor (Staraptite) | 24 | 35 | 41% |
-| Raichu (Raichunite Y) | 37 | 60 | 38% |
-| Sneasler (Grassy Seed) | 16 | 26 | 38% |
+| Metagross (Metagrossite) | 25 | 28 | 47% |
+| Regidrago (Life Orb) | 29 | 34 | 46% |
+| Indeedee-F (Rocky Helmet) | 23 | 28 | 45% |
+| Whimsicott (Focus Sash) | 44 | 54 | 45% |
+| Sneasler (White Herb) | 56 | 71 | 44% |
+| Basculegion (Choice Scarf) | 32 | 42 | 43% |
+| Charizard (Charizardite Y) | 43 | 57 | 43% |
+| Froslass (Froslassite) | 24 | 32 | 43% |
+| Regieleki (Focus Sash) | 18 | 25 | 42% |
+| Farigiraf (Sitrus Berry) | 29 | 41 | 41% |
+| Kingambit (Life Orb) | 19 | 28 | 40% |
+| Sneasler (Psychic Seed) | 18 | 27 | 40% |
 
-By the model, an average list with the core wins 54.4% against the 48 top-8 lists of the events since 2026-12-20, at equal skill.
+By the model, an average list with the core wins 54.9% against the 64 top-8 lists of the events since 2026-12-20, at equal skill.
 
-| Our team | Against the core (44 lists) | Against the recent top 8 |
+| Our team | Against the core (48 lists) | Against the recent top 8 |
 |---|---|---|
-| m02-basculeg-floettee-incinero (match-built) | 55.7 | 62.1 |
-| m01-basculeg-kingambi-raichu (match-built) | 56.7 | 61.7 |
-| Mega Salamence + Kingambit + Arcanine-Hisui | 58.1 | 61.5 |
-| m04-charizar-incinero-metagros (match-built) | 55.6 | 59.8 |
-| m05-basculeg-floettee-incinero (match-built) | 53.5 | 59.7 |
-| m03-charizar-incinero-metagros (match-built) | 55.7 | 59.4 |
-| m06-kingambi-floettee-basculeg (match-built) | 53.1 | 58.7 |
-| m07-raichu-floettee-kingambi (match-built) | 53.0 | 58.4 |
-| Mega Floette Goodstuff (Kingambit) | 50.6 | 57.0 |
-| m08-incinero-basculeg-golisopo (match-built) | 52.1 | 56.4 |
-| Mega Gardevoir + Indeedee Trick Room | 49.8 | 53.0 |
-| Team S (Snow) | 51.0 | 49.7 |
-| Mega Floette + Mega Garchomp-Z | 44.5 | 48.5 |
-| Mega Raichu-Y + Mega Salamence Offense | 40.5 | 48.1 |
-| Team A | 45.3 | 48.0 |
-| Team A-Volcarona | 44.6 | 47.7 |
-| Mega Tyranitar Sand | 40.0 | 45.2 |
-| Mega Raichu-Y + Mega Staraptor Tailwind | 40.3 | 45.1 |
-| Mega Gengar + Incineroar Perish Trap | 42.0 | 44.9 |
-| Mega Froslass + Mega Staraptor | 40.5 | 43.7 |
-| Team B | 33.5 | 39.4 |
-| Mega Froslass + Regieleki Aurora Veil | 34.7 | 39.1 |
+| m01-basculeg-kingambi-raichu (match-built) | 57.6 | 62.7 |
+| m02-basculeg-floettee-incinero (match-built) | 55.2 | 62.3 |
+| m04-charizar-incinero-metagros (match-built) | 56.9 | 61.0 |
+| m03-charizar-incinero-metagros (match-built) | 57.0 | 60.7 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | 56.7 | 60.1 |
+| m05-basculeg-floettee-incinero (match-built) | 52.8 | 59.7 |
+| m06-kingambi-floettee-basculeg (match-built) | 52.8 | 59.0 |
+| m07-raichu-floettee-kingambi (match-built) | 51.6 | 57.7 |
+| Mega Floette Goodstuff (Kingambit) | 49.4 | 57.0 |
+| m08-incinero-basculeg-golisopo (match-built) | 51.7 | 56.5 |
+| Mega Gardevoir + Indeedee Trick Room | 50.2 | 52.6 |
+| Team S (Snow) | 50.7 | 49.8 |
+| Mega Floette + Mega Garchomp-Z | 43.8 | 48.3 |
+| Team A | 45.0 | 47.8 |
+| Mega Raichu-Y + Mega Salamence Offense | 40.4 | 47.4 |
+| Team A-Volcarona | 43.0 | 47.2 |
+| Mega Tyranitar Sand | 38.3 | 44.3 |
+| Mega Raichu-Y + Mega Staraptor Tailwind | 38.8 | 44.0 |
+| Mega Gengar + Incineroar Perish Trap | 40.2 | 43.1 |
+| Mega Froslass + Mega Staraptor | 39.0 | 42.6 |
+| Team B | 33.4 | 39.3 |
+| Mega Froslass + Regieleki Aurora Veil | 34.2 | 38.5 |
 
 | Real teams (6 or more matches) best against the core | Against the core | Against the recent top 8 | Matches |
 |---|---|---|---|
-| Archaludon (Assault Vest), Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Golisopod (Golisopite), Politoed (Choice Specs), Venusaur (Focus Sash) | 58.4 | 56.5 | 12 |
-| Charizard (Charizardite Y), Garchomp (Choice Scarf), Metagross (Metagrossite), Sneasler (White Herb), Toxapex (Leftovers), Venusaur (Focus Sash) | 57.0 | 58.2 | 7 |
-| Annihilape (Sitrus Berry), Heatran (Shuca Berry), Metagross (Metagrossite), Ninetales-Alola (Light Clay), Raichu (Raichunite Y), Rillaboom (Assault Vest) | 56.0 | 59.9 | 12 |
-| Arcanine-Hisui (Focus Sash), Kingambit (Black Glasses), Raichu (Raichunite Y), Rillaboom (Assault Vest), Salamence (Salamencite), Sneasler (White Herb) | 55.4 | 58.7 | 8 |
-| Archaludon (Leftovers), Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Garchomp (Haban Berry), Golisopod (Golisopite), Pelipper (Focus Sash) | 55.3 | 53.6 | 8 |
-| Annihilape (Choice Scarf), Archaludon (Assault Vest), Grimmsnarl (Light Clay), Metagross (Metagrossite), Pelipper (Sitrus Berry), Venusaur (Venusaurite) | 55.3 | 56.0 | 6 |
-| Archaludon (Assault Vest), Dragapult (Focus Sash), Golisopod (Golisopite), Pelipper (Damp Rock), Regidrago (Choice Scarf), Sinistcha (Sitrus Berry) | 55.1 | 52.4 | 6 |
-| Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Kingambit (Black Glasses), Raichu (Raichunite Y), Regidrago (Choice Scarf), Venusaur (Focus Sash) | 54.9 | 54.3 | 7 |
-| Gengar (Gengarite), Hippowdon (Leftovers), Incineroar (Chople Berry), Kingambit (Life Orb), Rillaboom (Occa Berry), Sneasler (Grassy Seed) | 54.9 | 58.2 | 28 |
-| Basculegion (Focus Sash), Delphox (Delphoxite), Garchomp (Choice Scarf), Kingambit (Life Orb), Salamence (Salamencite), Sneasler (White Herb) | 54.8 | 58.0 | 9 |
+| Archaludon (Assault Vest), Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Golisopod (Golisopite), Politoed (Choice Specs), Venusaur (Focus Sash) | 58.1 | 56.4 | 12 |
+| Charizard (Charizardite Y), Garchomp (Choice Scarf), Metagross (Metagrossite), Sneasler (White Herb), Toxapex (Leftovers), Venusaur (Focus Sash) | 57.5 | 58.0 | 7 |
+| Basculegion (Focus Sash), Kingambit (Life Orb), Raichu (Raichunite Y), Rillaboom (Assault Vest), Salamence (Salamencite), Sneasler (Grassy Seed) | 55.9 | 60.4 | 10 |
+| Gengar (Gengarite), Hippowdon (Leftovers), Incineroar (Chople Berry), Kingambit (Life Orb), Rillaboom (Occa Berry), Sneasler (Grassy Seed) | 55.8 | 59.7 | 28 |
+| Basculegion (Assault Vest), Froslass (Froslassite), Garchomp (Choice Scarf), Kingambit (Life Orb), Salamence (Salamencite), Sneasler (White Herb) | 55.7 | 58.4 | 7 |
+| Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Kingambit (Black Glasses), Raichu (Raichunite Y), Regidrago (Choice Scarf), Venusaur (Focus Sash) | 55.0 | 54.2 | 7 |
+| Annihilape (Sitrus Berry), Heatran (Shuca Berry), Metagross (Metagrossite), Ninetales-Alola (Light Clay), Raichu (Raichunite Y), Rillaboom (Assault Vest) | 55.0 | 58.6 | 12 |
+| Basculegion (Life Orb), Charizard (Charizardite Y), Kingambit (Occa Berry), Regieleki (Focus Sash), Salamence (Salamencite), Sneasler (White Herb) | 54.8 | 57.5 | 8 |
+| Archaludon (Leftovers), Charizard (Charizardite Y), Farigiraf (Sitrus Berry), Garchomp (Haban Berry), Golisopod (Golisopite), Pelipper (Focus Sash) | 54.0 | 52.5 | 8 |
+| Archaludon (Assault Vest), Charizard (Charizardite Y), Grimmsnarl (Light Clay), Metagross (Metagrossite), Pelipper (Sitrus Berry), Venusaur (Focus Sash) | 53.8 | 54.3 | 33 |
