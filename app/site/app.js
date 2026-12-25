@@ -293,6 +293,7 @@ async function parseMine() {
   try {
     const r = await api('/api/parse-team', { format: S.format, paste });
     S.my = r;
+    Points.learn();
     teamStrip($('#my-team'), r.summaries, r.problems);
     renderKeepRow();
     if ($('#speed-wrap').open) loadSpeedTiers();
@@ -302,15 +303,17 @@ async function parseMine() {
 }
 
 async function parseOpp() {
+  if (S.sheets !== 'open') Points.learn();
   Picture.note('opp');
   try {
     if (S.sheets === 'open') {
       const paste = $('#opp-paste').value.trim();
-      if (!paste) { S.opp.team = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
+      if (!paste) { S.opp.team = S.opp.sheet = []; S.opp.summaries = []; teamStrip($('#opp-team'), []); return; }
       const r = await api('/api/parse-team', { format: S.format, paste });
-      S.opp.team = r.team; S.opp.summaries = r.summaries;
+      S.opp.team = S.opp.sheet = r.team; S.opp.summaries = r.summaries;
       teamStrip($('#opp-team'), r.summaries);
       renderOppNotes();
+      await Points.learn();
       if ($('#speed-wrap').open) loadSpeedTiers();
     } else {
       const species = S.opp.species.filter(Boolean);
@@ -425,10 +428,11 @@ function addOppGame(key, game, replaces) {
 function deleteOppGame(i) {
   const key = S.oppNotesKey, all = allOppNotes();
   if (!all[key]?.games) return;
-  all[key].games.splice(i, 1);
+  const [gone] = all[key].games.splice(i, 1);
   if (!all[key].games.length && !all[key].text?.trim()) delete all[key];
   localStorage.setItem('vgc.oppNotes', JSON.stringify(all));
   renderOppNotes();
+  Points.forget(key, gone?.at);
 }
 /** Their leads by how often they used them, and how often each Pokémon came, over the logged games. */
 function oppTendencies(games) {
@@ -525,7 +529,7 @@ function historyForPreview() {
   const set = !score.n ? '' : score.over ? '<b>New set.</b> ' : `<b>Game ${score.n + 1}</b>${score.w + score.l ? `, ${scoreText(score)}` : ''}. `;
   return {
     lead, seen, last: mineLast,
-    html: `<p class="notice small">${set}From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b>${games.length > 1 ? ` in ${usual.n} of ${games.length}` : ''}.` : ''}${t.brought.length ? ` ${games.length > 1 ? 'Usually brought' : 'Brought'}: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}${habit}</p>`,
+    html: `<p class="notice small">${set}From your notes: ${games.length} game${games.length > 1 ? 's' : ''} against this team.${usual ? ` They led <b>${usual.lead.map(esc).join(' + ')}</b>${games.length > 1 ? ` in ${usual.n} of ${games.length}` : ''}.` : ''}${t.brought.length ? ` ${games.length > 1 ? 'Usually brought' : 'Brought'}: ${t.brought.filter(([, n]) => n * 2 >= games.length).map(([sp]) => esc(sp)).join(', ')}.` : ''}${habit}${Points.line()}</p>`,
   };
 }
 const actives = mons => [0, 1].map(slot => mons.find(m => m.slot === slot && !m.fainted)?.species).filter(Boolean);
@@ -542,6 +546,7 @@ function recordBoardGame(result) {
     myLead: leads.mine, myBrought: b.mine.mons.filter(m => m.brought).map(m => m.species),
     theirSets: revealed(b.opp.mons),
   }, S.logged?.key === key ? S.logged.at : undefined);
+  Points.logged(key, at, S.logged?.key === key ? S.logged.at : undefined);
   S.logged = { key, at };
   afterLog($('#record-status'), key, at);
 }
@@ -549,6 +554,7 @@ function recordBoardGame(result) {
 function freshBoard() {
   S.boardHistory = [];
   S.logged = null;
+  Points.fresh(S.nextGame);
   S.nextGame = null;
   $('#record-status').textContent = '';
 }
@@ -565,6 +571,7 @@ function recordReplayGame() {
     theirLead: lead(opp), theirBrought: brought(opp), myLead: lead(me), myBrought: brought(me),
     theirSets: revealed(last.sides[opp].mons),
   });
+  Points.keep(key, at, { log: r.log, side: me });
   $('#replay-note').textContent = 'Saved to notes ✓';
   $('#replay-note').disabled = true;
   afterLog($('#replay-logged'), key, at, loadReplayTeams);
@@ -1571,6 +1578,7 @@ function renderBoard() {
   </div>`;
   bindBoard();
   refreshReport();
+  Points.render();
 }
 
 function bindBoard() {

@@ -140,6 +140,7 @@
             </div>
             <div id="opp-read" class="read-note small" role="status"></div>
             <div id="opp-team" class="team-strip"></div>
+            <div id="opp-points" class="opp-points"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)"></textarea>
               <div id="opp-history"></div>
@@ -172,6 +173,7 @@
         </div>
         <div id="board"></div>
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
+        <details id="points-wrap" class="report hidden"><summary>Their stat points <span id="points-status" class="muted small"></span></summary><div id="points-body"></div></details>
         <div class="row board-actions">
           <button id="best-move" class="primary" title="The engine's best play for this board (shortcut: B)">Find best move</button>
           <button id="compare-engines" class="hidden" title="Ask every engine about this board, side by side">Compare engines</button>
@@ -271,6 +273,7 @@
   <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
   <script src="meta.js"></script>
+  <script src="points.js"></script>
   <script src="fair.js"></script>
   <script src="app.js"></script>
 </body>

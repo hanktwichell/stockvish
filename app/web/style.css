@@ -567,3 +567,15 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
   .fair-turns td[data-is]::before { content: attr(data-is); display: block; font-size: 12px; color: var(--muted); }
 }
 #tab-fair label[for] { display: block; margin: 8px 0 4px; }
+
+/* What a best-of-three gives away about the opponent's stat points */
+.opp-points h4 { font-size: 15px; margin: 10px 0 4px; }
+.points-table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.points-table td, .points-table th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.points-table th { font-weight: 500; font-size: 13px; color: var(--muted); }
+.pt { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pt .muted { white-space: nowrap; }
+.pt-mon { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sight-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; }
+.sight-row > b { min-width: 7.5em; }
+.sights { margin: 6px 0; padding-left: 18px; }
