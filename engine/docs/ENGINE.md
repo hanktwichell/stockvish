@@ -1616,6 +1616,16 @@ See the log at the end of this file.
   - What changes most in the ten: Mega Raichu-Y gives up nearly all its Sp. Atk points for bulk (four teams), Mega Floette most of them, Incineroar its speed; Sneasler and
     Milotic run just a few speed points; Regieleki in The Martyrs turns special. Three teams passed the fast check but not both together (Garchomp-Z, Floette Kingambit,
     Raichu-Y Salamence Basculegion): keep both steps.
+- Dec 25: the owner said yes to playing the ten on the ladder in place of the originals; the integrator has been asked. Results against people to follow here.
+  - Team S so far (14:15 UTC, StockvishDragonite, v1.8, cautious): **52-22, performance 2124 ± 88** against opponents of 1969 on average, rating 2113. With its original spreads right before: 154-96, 1926 ± 45, opponents 1840.
+    To be judged at 250 games.
+- Dec 25, **items and moves tuned by games** (`spreadtune what=sets`, from the tuned spreads where recommended; 460,000 games a team, then 12,000 new ones each against other people's teams and the regulars, fast players):
+  A-Volcarona **+8.4 ± 1.2**, B **+3.2 ± 0.9**, A **+1.5 ± 1.2**; S +0.4 ± 1.2, Raichu-Y Salamence 0.0 ± 0.8, Gardevoir -0.7 ± 1.2, Floette Goodstuff -0.8 ± 1.0, Froslass Veil -1.7 ± 1.2 keep theirs. So the teams people brought
+  hold good sets already, and those this engine built in its first week didn't.
+  The other ten: The Martyrs **+7.9 ± 1.4**, Raichu-Y Salamence Basculegion **+2.6 ± 1.1**, Froslass Staraptor **+2.3 ± 1.3**, Team A Fake Out +1.6 ± 1.2, Floette Kingambit +1.3 ± 1.1, Floette Garchomp-Z +1.3 ± 1.0,
+  Salamence Kingambit +1.2 ± 1.1; Raichu-Y Staraptor +0.5 ± 1.0, Tyranitar Sand -0.6 ± 0.8 and Perish Gengar -0.7 ± 1.7 keep theirs. Against people's teams alone, which the tuning never saw, five clearly gain:
+  A-Volcarona +6.3, The Martyrs +5.8, A +2.9, B +2.8, Raichu-Y Salamence Basculegion +1.8. The Martyrs: Whimsicott Protect for Memento, Kingambit Low Kick for Iron Head, Basculegion Mystic Water.
+  Next, running: the ten that gained, old sets against new, the real search on both sides, 600 games a version and team. After the first 100 each (all ten together +0.7 ± 4.0) nothing can be said yet.
 - Dec 24, **v1.7 and Salamence v1.0 are level** (Versus, 2,250 games, ladder conditions): 1,135-1,115, 50.4% ± 2.7, no fallbacks (`versus/results/salamence1/`). Same strength, different
   play. With the same team Salamence got more from Raichu-Y Staraptor (61% to our 40%), Perish Gengar (51 to 31), Salamence Kingambit (59 to 45), Raichu-Y Salamence (45 to 31) and
   Froslass Veil (41 to 29); we got more from The Martyrs (49 to 26), A-Volcarona (55 to 37), Team A (65 to 49), B (53 to 40) and Gardevoir (66 to 55). Each share is good to ±8.
@@ -1653,6 +1663,32 @@ See the log at the end of this file.
     opponent is worth little now. The next gain has to come from elsewhere: the preview, the teams and their spreads, or judging positions.
   - 1.9-candidate is therefore v1.8 plus the Revival Blessing fix, which changes nothing for our ladder teams: no reason to freeze a new version yet.
 - Dec 25, **sleep length** (1.9-candidate; pointed out by Salamence's session). Champions sleep lasts two turns one time in three, else three, and the game tells neither player which. `position.rs` always assumed three, so every guess at the hidden information had a Pokémon asleep for one turn stay asleep the next. Each drawn guess now draws the length, for both sides (`a_sleep_length_is_drawn`); Rest's stays three, and the likeliest guess is as before. Not measured in play: sleep is rare on the ladder, and the drawn guesses are used only where the search runs over several (closed sheets).
+- Dec 25, **Salamence's network in Dragonite's search: dropped.** v1.8's settings with Salamence's self-play network as the win chance (`tools/experiments/salamence_value.patch`) against v1.8's own network, closed sheets, 1 s a
+  move, our 11 teams: 94-106 and 90-110, **184-216 of 400 (46.0% ± 4.9)**. So Salamence's edge with open sheets isn't its judgement of positions alone: the networks it was trained with choose what to search, and Dragonite's
+  search fits its own network (three times faster, taught what two turns of play-on show).
+  The two networks averaged (their log-odds, 57 us a look instead of 19): 99-101 and 96-104, **195-205 (48.8% ± 4.9)**, closed sheets: dropped too.
+- Dec 25, **both engines' searches together** (each half the time, their mixes averaged, the likeliest move played; open sheets, 1 s): **103-97** against v1.8 alone (51.5% ± 6.9). The two named the same move first 36% of the time,
+  and the pair played Dragonite's 67% of the time, whose mixes are the sharper. No gain to see; next, which part of Salamence's play earns its edge with open sheets: the team preview or the moves.
+  - **The moves.** Dragonite's preview with Salamence's moves against v1.8: 130-70 and 117-83, **247-153 (61.8% ± 4.8)**. Salamence's preview with Dragonite's moves: 112-88 and 97-103, 209-191 (52.3% ± 4.9). (Open sheets, 1 s a move.)
+  - Both by Salamence: 130-70 (65.0% ± 6.6). Its moves with closed sheets: 107-93 (53.5% ± 6.9).
+  - **Against people's own replies the same moves are worse.** 1,064 turns of people's open-sheet games no model was fitted on, 1 s a move, each choice played on 128 times from what the other side really did, by two judges
+    (Dragonite's model of people on both sides; Salamence's bare policy on both sides), points of win chance a move against v1.8's choice: Salamence **-1.94 ± 0.81** and **-1.49 ± 0.96**; its search expecting a person for 90% at
+    the root -1.22 ± 0.67 and +0.21 ± 0.83; for 60% -1.11 ± 0.65 and +0.02 ± 0.90. They agree with v1.8 on a quarter to a third of the turns. This is the ladder's order of the three models, and why an engine match can't pick a ladder version alone.
+  - So the next design to test is Salamence's growing tree over the policy's choices, with Dragonite's preview and its model of how people play (`human_policy_v16`, memory included) as the opponent the tree expects.
+  - **That design (`dragonite/`, the 2.0 candidate) is level with v1.8 on our own ladder turns.** 1,511 turns with hidden sheets, 1 s a move, judged as above (first judge / second): expecting a person for 90% at the root
+    -0.28 ± 0.48 / -0.30 ± 0.60 points a move; for 60% +0.11 ± 0.51 / +0.14 ± 0.65; best play only +0.04 ± 0.59 / -0.13 ± 0.73. A gain worth a new version isn't there, so no Dragonite 2.0 from it as it stands.
+    Both searches' win chances for each choice averaged, the best played: -0.52 ± 0.60, -0.35 ± 0.61 and -0.52 ± 0.58 with 0.3, 0.5 and 0.7 on the tree (mean of the two judges; twice v1.8's time). Dropped, and with it the 2.0
+    candidate for now; people's turns weren't tried after that.
+  - **Where that leaves the search.** More time, more guesses, a better model of people, a better value network's training, a growing tree and the average of two searches: none of them gives a measurable gain on the ladder's
+    turns. What did give one lately is the team itself (its spreads, +3.5 points). So the next work is there: `spreadtune what=sets` tunes items and moves in the same way, by games, all six members at once.
+- Dec 25, **engine matches aren't the ladder.** Best-of-three sets on Showdown (open sheets, `ladder/bo3.json` as of 09:30 UTC): Dragonite v1.8 **257-135** (65.6% ± 4.7; opponents 1445 on average), Tyranitar v1.8 189-117 (61.8% ± 5.4; 1460),
+  Salamence v1.0 224-155 (59.1% ± 4.9; 1413). So against the ladder's players the order is the reverse of the engine matches', where Salamence beats Dragonite 57-43: Dragonite plays to people's habits, which another engine doesn't have.
+  A change that only wins against engines with nothing hidden isn't yet a better ladder player: judge it on people's replies too (`offeval`).
+- Dec 25, **v1.8 against the newest of the other two** (Versus, no fallbacks). Open sheets: Tyranitar v1.9 936-1,089 (46.2% ± 2.2; v1.8 of it 53.1%), Salamence v1.1 895-1,130 (44.2% ± 2.5; v1.0 42.8%).
+  Closed: Tyranitar v1.9 1,061-1,189 (47.2% ± 2.3; v1.8 52.7%), Salamence v1.1 1,172-1,078 (52.1% ± 2.8). Versus's Elo: 1840 ± 19, second to Tyranitar v1.9 (1852 ± 22), within the errors. Our memory of an
+  opponent shows no clear gain in any of the four. So Tyranitar v1.9 is now ahead of v1.8 in engine matches, open and closed; on the ladder see `ladder/games.json`.
+- Dec 25, **v1.8 with closed sheets** (Versus, 2,250 games each, 15 teams, no fallbacks): against Salamence v1.0 **1,195-1,055** (53.1% ± 2.8), against Tyranitar v1.8 **1,186-1,064** (52.7% ± 2.1).
+  With open sheets the same pair of Dragonite and Salamence came to 42.8% ± 2.3 (next entry): seeing the sheets is worth some 10 points more to Salamence than to us. Largest gap by team: Perish Trap, 34-116 closed.
 - Dec 25, **v1.8 in sets of three, open sheets** (the Versus project, 2,025 games each, no fallback on either side): against **Salamence v1.0 867-1,158** (42.8% ± 2.3; 40.0% ± 3.4 of the sets),
   against **Tyranitar v1.8 1,076-949** (53.1% ± 2.1; 55.3% ± 3.8). With closed sheets v1.7 was level with Salamence on the same pairings (50.4%): 7.6 points worse here (± 3.3), though version
   and memory differ too; a closed-sheet match of v1.8 will tell them apart. So with nothing hidden Salamence's own network and growing tree search judge positions better than this engine's

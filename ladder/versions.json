@@ -990,6 +990,52 @@
    }
   },
   {
+   "version": "salamence-1.2",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.2",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "9752890",
+   "player": "v1.1 that remembers its opponents: what they brought and led, how its own plans did against them and how they opened. Its team preview learns from its own searches, and its guesses at hidden sets agree with the item, ability and move odds. Same neural network",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: one team",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.2 won 719 and v1.1 won 660: 4.9 points better (95%: 1.3 to 8.5).",
+   "notes": "Not started yet."
+  },
+  {
+   "version": "metagross-0.1",
+   "kind": "metagross",
+   "label": "Stockvish Metagross v0.1",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishMetagross"
+   ],
+   "engine": "5950260",
+   "player": "A fourth engine for Reg M-D, written from scratch: its own neural network (network n76), search and team preview, trained by playing itself. Still a candidate: it has not taken its final test",
+   "team": "one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
+   "evidence": "In Showdown matches between our engines with closed sheets: 223-177 against Tyranitar v1.8 with this build, 210-190 against Dragonite v1.8 with an earlier one. With open sheets an earlier build lost 179-221 to Salamence v1.1.",
+   "notes": "Not started yet.",
+   "aces": {
+    "account": "StockvishMetagross",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-25T19:59:52Z",
+      "end": null,
+      "why": "Dragonite v1.8, Tyranitar v1.9 and Salamence have all played 250-game rounds with this team, so it shows how the four engines compare"
+     }
+    ]
+   }
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
@@ -1274,6 +1320,11 @@
    "date": "2026-12-25T13:04:43Z",
    "takes_effect": "now",
    "change": "StockvishSalamence, round 2: Recommended S (ladder Snow), its own, for 250 games (27-21 in its games against Dragonite v1.7 so far)."
+  },
+  {
+   "date": "2026-12-25T19:59:52Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (Dragonite v1.8, Tyranitar v1.9 and Salamence have all played 250-game rounds with this team, so it shows how the four engines compare)."
   }
  ]
 }

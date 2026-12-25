@@ -48,5 +48,27 @@
 - v1.0 on the ladder at 04:05 UTC Dec 25: 78 won of 91, 1733. Against those under 1300 16 of 16, 1300 to 1500 41 of 47, 1500 to 1700 21 of 28.
 - The program as built for v1.1 (the networks in `data/`, nothing set from outside), another 30 games the same way: 21-9 against v1.0, 444 decisions, no fallback, slowest 2.07 s, 103 MB of memory
   a process at most. The harness's tests with it: 18 of 18.
-- To take from Salamence 1.1 with the next training: its damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry on Water and Friend Guard (`src/facts.rs` still has them wrong; the network learned with
-  them so).
+
+## Dec 25: towards v1.2
+- **Damage estimates** (`src/facts.rs`), checked against the simulator by `bin/dmgcheck` on this format's own teams (6,000 random games, 1.2 million hits), as this pool has far more moves and abilities than Reg M-D.
+  Salamence 1.1's four (Final Gambit, Supreme Overlord, Freeze-Dry on Water, Friend Guard), and new ones: Toxic Boost doubles (Champions), Farfetch'd's and Sirfetch'd's Leek
+  (always a critical hit with Leaf Blade, Slash and the like, half the time with the rest), Weather Ball with an item for the weather's type and under Mega Sol, Aura Wheel's type when Hangry, Aura Guard, Punk Rock's
+  user hit by sound, a target after its own Glaive Rush, Marvel Scale, Flare Boost, Defeatist, critical hits past stat changes, and the level term rounded down (up to 4% too much). Mean error 0.0205 to **0.0126** of the target's
+  HP. Most of what is left is the check's own doing (it never rolls a critical hit, Protean before its change, Analytic counted as last).
+- **People's network trained again** with these numbers: held-out log loss 1.511 against 1.509 for the old one on the same new numbers: the old one stays.
+- **v1.1's network on people's games it never saw** (372 ladder games): win chance log loss 0.576, as good as the network trained on people's games (0.576), though it learned from self-play alone; on turn 1 0.683
+  (a coin toss: 0.693). Dealt teams say little about who wins. Late in games it is too sure: 93% said, 83% won; 8% said, 14% won.
+- **Does thinking longer still help?** Round 4's network against itself, sets open: 0.4 s a turn against 0.1 s 61.3% ±3.6 (600 games), 1.6 s against 0.4 s 56.0% ±6.1 (200). Yes, unlike in Reg M-D, where Salamence
+  gained nothing past half a second: there is more to look at with six a side. With hidden sets the 2 s are shared by up to eight guesses.
+- **A larger network** (`big:128:3:4`, 659,000 parameters, 1.6 times the time a turn), from scratch on rounds 1 to 4, 5,000 steps in 53 minutes. Held-out win chance log loss 0.433, 0.430, 0.412, 0.428 on rounds 1 to 4 (the
+  smaller one's last: 0.441, 0.437, 0.417, 0.435), policy alike. Against round 4's at 0.25 s a turn each: 51.0% ±3.2 (800 games): no better yet at equal time. The next rounds are played with it, as self-play goes by
+  search steps, not by time, and it has room to learn more; it is checked against v1.1's network at equal time after each.
+- v1.0's ladder record when v1.1 took over (07:34 UTC): 119-21, last rating 1827, highest 1862.
+- Dec 25, **the owner's goal: 2700 on random battles' ladder.** What stands in the way besides strength (the integrator's count from Showdown's public lists, 09:12 UTC): first place on this ladder is 1828 and Ditto, at about
+  1860, already above it; its opponents average 1471, the best 1702. Holding 2700 against a pool of 1700 takes about 99.7% wins by the Elo formula. Ditto won 85% so far (131-23), so the aim in practice is as strong as possible:
+  win rate at equal time against the version before, and fewer of the losses to people. Four of the 12 losses saved from v1.0 were read turn by turn: close games, no mistake in common.
+- **Rounds 5 and 6 with the larger network** (24,000 games each), against round 4's, sets open, 0.25 s a turn each: 54.0% ±4.6 and 51.5% ±4.2 (400 games each). Together a small lead that does not show; more
+  self-play alone adds next to nothing now. Round 7 was stopped for the settings below.
+- **Where the time goes** (one thread, 0.25 s a turn): with round 4's network about half on the network and its facts, a quarter on the simulator, a tenth on the menus, the rest on solving; with the larger one the
+  network takes 70%. Both are already written for the processor, so the next gain is sought in what the search looks at: menu sizes, share of exploring steps, samples of a turn's chance. These came from Salamence
+  and were not tuned for six a side.

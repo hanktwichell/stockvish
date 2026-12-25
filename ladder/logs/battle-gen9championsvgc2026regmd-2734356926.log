@@ -1,0 +1,151 @@
+|t:|1798226784
+|gametype|doubles
+|player|p1|Opponent|101|1789
+|player|p2|StockvishTyranitar|170|2086
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798226792
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798226796
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Power Gem|p1b: Farigiraf
+|-damage|p1b: Farigiraf|49/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798226798
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|2
+|
+|t:|1798226802
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1b: Farigiraf|Psychic Noise|p2b: Ninetales
+|-damage|p2b: Ninetales|129/178
+|-start|p2b: Ninetales|move: Heal Block
+|move|p1a: Kangaskhan|Double-Edge|p2b: Ninetales
+|-damage|p2b: Ninetales|65/178
+|-damage|p2b: Ninetales|50/178
+|-hitcount|p2b: Ninetales|2
+|-damage|p1a: Kangaskhan|87/100|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|19/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798226807
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|56/184
+|-start|p2a: Glimmora|move: Heal Block
+|move|p1a: Kangaskhan|Double-Edge|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2b: Ninetales|move: Heal Block
+|upkeep
+|
+|t:|1798226807
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1798226811
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Torkoal|Eruption|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2a: Glimmora|move: Heal Block
+|upkeep
+|
+|t:|1798226811
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|50/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|5
+|
+|t:|1798226815
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Torkoal|Eruption|p2b: Ninetales|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1a: Sylveon|Hyper Voice|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798226817
+|move|p2b: Ninetales|Blizzard|p1b: Torkoal|[spread] p1a,p1b
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Sylveon|69/100
+|-damage|p1b: Torkoal|72/100
+|move|p1a: Sylveon|Yawn|p1b: Torkoal
+|-start|p1b: Torkoal|move: Yawn|[of] p1a: Sylveon
+|move|p1b: Torkoal|Eruption|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
