@@ -1700,3 +1700,47 @@ See the log at the end of this file.
   pass took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 against the build before, no timeout in 4,168 decisions.
   - Players of this format aren't the players of Reg M-D: v1.6's human model scores 1.759 a choice on 372 held-out games (its guesses too sure of themselves), adapted on 1,600 other games 1.603;
     the exact joint choice named first 21.3% of the time instead of 18.1%.
+- Dec 25, **the team's members, tuned by games** (`spreadtune what=members`; running). Changes to Dragonite's search have stopped paying, changes to
+  its teams have not, and so far only spreads, items and moves were tuned. Now every common set of people's teams (141 sets of the species on at
+  least 1% of field A's teams) is tried in every place, about 540 teams one Pokémon away: 256 quick games each, then 320, 960 and 3,200
+  in Dragonite's style (`lite`) for the best 120, 40 and 12, all on the same opponents and dice, then 6,000 new games for the best three. The best is
+  taken if it is ahead by a point and by more than its error, and the next round starts from the new team. The evolution runs of Dec 19 gave a team 192
+  to 240 games, too few to see a gain of a few points. First Team S and the five best teams with tuned items and moves, then a check on field B's
+  teams and with the real search.
+- Dec 25, the tuned items and moves with the real search, 400 of 600 games a version and team: the ten together +3.6 +-2.0 points.
+- Dec 25, **more hands on Dragonite** (the owner: "mega swarm"). Nothing in the search has paid since v1.8, teams have, so other machines now share the team work
+  (`tools/swarm/`): all 8,981 ladder teams ranked for a better base than Team S (successive halving, `rank.py`), and the members of the six best teams tuned
+  side by side. Here: an audit of the engine and the harness part by part, each finding checked by a second reader; the 57 losses of Team S with tuned spreads read
+  turn by turn; what the ladder's regulars do and what we don't use of it. A change is kept only if it beats v1.8 in a test whose rule is set beforehand.
+- Dec 25, the same test at its end, 600 games a version and team: the ten teams together **+2.7 ±1.6 points** with their tuned items and moves. The Martyrs +8.8 ±5.0 (42.5 to 51.3)
+  and Mega Floette Goodstuff (Kingambit) +8.0 ±5.1 (45.0 to 53.0) are ahead by themselves; the other eight between -4.2 and +5.5, each within its error.
+- Dec 25, **what the audit found: the harness told the engine wrong things** (candidate for v1.9; none of it is in v1.8). The value network, the search and the look-ahead came out as well
+  calibrated as before; what cost ladder games were plain bugs in what the engine is told of the battle and of the opponent.
+  - *An item an opponent only got from our Trick was remembered as theirs.* One regular's Choice Scarf Indeedee was stored with the Sitrus Berry we had swapped onto it, and later games
+    never saw it hold a Scarf. v1.8 is 0-18 with Team S against that opponent; on the same six Tyranitar and Salamence with Team S are 13-7. How much of that is this bug isn't known. The memory now
+    keeps the first item a Pokémon was seen with (`firstItem`), and `node harness/opp_memory.js fix-items MEMORY.json GAMES...` corrects a file from the game files (11 entries of all 17,671 ladder games).
+  - *A switch in the middle of a turn ended the turn* (U-turn, Parting Shot, Eject Button): the moves still to come weren't played. Now they are: our partner's as chosen, the opponent's as the human
+    model says, drawn over at least 24 guesses (`rest_of_turn`). On 48 such switches the error against the value of the next position fell from 17.6 to 12.7 points (root mean square).
+  - *Counters that weren't passed on*: Ally Switch in a row, turns frozen, hits taken (Rage Fist), a flinch, an item swapped onto a Pokémon that had moved (no Choice lock from it), and weather, terrain and
+    screens that may last 8 turns: three turns more in the guesses where the setter holds the item.
+  - *An item remembered from earlier games was taken as certain.* It is now a strong guess (0.98) that the battle can still refute.
+- Dec 25, **what a game says of an opponent's stat points is kept for the next one** (`ev` in the memory; on with `mem=` and closed sheets). Damage and turn orders rule sets out during a game; so far that was
+  forgotten at its end. Now the 32 likeliest sets of each Pokémon are stored with their log likelihoods (at most 40 apart), and the next game with the same six starts from them, at 0.9 a game. On 349 games of regulars:
+  the turn order of turns 1 and 2 called right 78.7% before, **91.8%** with it; of all turns 84.4% and 90.6%; the damage's log likelihood 0.16 ±0.04 (their hits) and 0.23 ±0.03 (ours) better a hit.
+  `opp_memory.js build … --teams=FILE,DIR` makes it from past game files (it needs the teams we played, by the files' `teamName`).
+- Dec 25, **an opponent knocked out before it moved had chosen something too** (`h=MODEL+unseen`; stays off). The human model is fitted to choices a log shows. A Protect always shows, an attack of a Pokémon
+  that falls first doesn't, so threatened Pokémon seemed to protect too often. Eight weights fitted to such turns give the chance that a choice stays unseen, and the model's chances are corrected by it: log loss
+  on held-out games 0.010 ±0.002 and 0.014 ±0.002 better. `offeval --unseen 1` counts those turns, with the choice drawn from the model; without it the test would lean the same way as the model did.
+  Our moves are no better for it: -0.1 ±0.4 points a move on 7 of 19 parts of the closed ladder turns (2,600 positions), stopped there.
+- Dec 25, **the memory's weights with two ages** (`mw=D/S[/L]@O`): the last 60 games fade by D as before, older ones count O of that. Back two by lead from the last 300 games. On 808 previews +0.5 (-0.3 to +1.4)
+  points with the opponent's likely picks sharpened by 2, +0.6 (-0.2 to +1.5) by 3: not proven, a second run with other dice decides. `by=NAME` reads one memory shared by several of our models, but the
+  habits an opponent shows against NAME first.
+- Dec 25, **where Dragonite expects to win and doesn't: a list that finds bugs.** For each of the 87 regulars' teams met 12 times or more by v1.5-v1.8, games won against the win chance the engine gave itself on turn 1
+  (66% on average, 60% won). If only luck were at work the differences would spread by 1; they spread by 1.7. At the bottom: 46-62 where it expected 69% (Salamence 19-6 there), and the Choice Scarf Indeedee
+  above, 36-41 at 73%. Replayed with the corrected memory, turn 1 of the 17 lost games of v1.8 with Staraptor in the lead stands at 48%, not 68%, and in 16 of them the move changes.
+  The others are mostly regulars with sets few people play, found again and forgotten in every game: a Timid Armarouge at full speed (1% of our guesses), a Pelipper with Damp Rock and full speed (3%), a Primarina
+  with Assault Vest (0%). What is now carried from game to game finds each of them.
+- Dec 25, **one memory for all our bots is worth having** (`mem=FILE` shared, `by=dragonite:mw=0.9/8`; in v1.9 if it passes). v1.8 started with an empty memory and met regulars our other bots had played hundreds of times. On its
+  925 ladder games, how well the memory foretold the opponent's preview (log loss of the pair that leads / of all four): none 2.69 / 4.46, its own games as now 1.45 / 2.30, all bots' games with `mw=0.9/8`
+  **1.24 / 2.00** (-0.21 ±0.06 and -0.30 ±0.09). The gain is largest against those it hadn't met itself (-0.73, -1.46) and stays after six games of its own (-0.17, -0.19). With the old weights `0.9/4` sharing helps less (-0.09 ±0.06).
+  What an opponent did counts from every bot's games; our own results and turn 1s only from Dragonite's. Several processes can now write one file (`OppMemory.alone`: a lock, tested with four at once).

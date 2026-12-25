@@ -17,11 +17,11 @@ pub fn net(path: &str) -> &'static Net {
     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
 }
 
-pub struct Dit { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub policy: bool, pub people: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+pub struct Dit { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub policy: bool, pub people: Option<(&'static Net, Store)>, pub belief: Belief, pub crew: Vec<Crew>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
 impl Dit {
     pub fn new(spec: &str, seed: u64) -> Dit {
         let mut it = spec.split(':'); it.next();
-        let mut s = Dit { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, policy: false, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
+        let mut s = Dit { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, policy: false, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), crew: vec![], seen: vec![], r: Xoshiro::new(seed), last: None };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
@@ -30,7 +30,7 @@ impl Dit {
                 "ms" => s.p.time = Duration::from_millis(f() as u64),
                 "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) }
                 "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize,
+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "threads" => s.p.threads = f() as usize,
                 "floor" => s.floor = f(), "policy" => s.policy = true, "people" => s.people = Some((net(v), Store::new())),
                 "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(),
                 "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "oracle" => s.p.oracle = true,
@@ -51,6 +51,7 @@ impl Player for Dit {
         let mut p = self.p.clone(); p.types = self.belief.types();
         let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
+        z.crew = Some(&mut self.crew);
         let f = z.run(&[(1.0, *b)], side, None);
         self.last = Some(f.value); self.seen = f.types;
         take(&f.mix, self.floor, &mut self.r)

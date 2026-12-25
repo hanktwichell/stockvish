@@ -1,0 +1,224 @@
+|t:|1798239630
+|gametype|doubles
+|player|p1|Opponent|170|1828
+|player|p2|StockvishMetagross|265|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798239651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798239679
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|172/189
+|cant|p2b: Staraptor|flinch
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Staraptor|100/189
+|
+|upkeep
+|turn|2
+|
+|t:|1798239704
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|38/100
+|move|p1a: Rillaboom|High Horsepower|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|8/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-heal|p2a: Glimmora|18/160|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|43/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798239718
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|2/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p1b: Heatran|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Staraptor|48/189
+|faint|p2a: Glimmora
+|
+|-heal|p1b: Heatran|8/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798239719
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798239727
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|49/207
+|-damage|p2b: Staraptor|3/189
+|
+|-heal|p2a: Kingambit|61/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|14/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798239732
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|1/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|-heal|p2a: Kingambit|73/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|20/100y|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798239732
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|switch|p1a: Rillaboom|Rillaboom, L50, M|43/100
+|-status|p1a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798239735
+|move|p2b: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/100 psn
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2a: Kingambit|85/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100 psn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|30/100 psn|[from] psn
+|upkeep
+|
+|t:|1798239735
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|-status|p1b: Raichu|psn
+|turn|7
+|
+|t:|1798239737
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-damage|p1b: Raichu|88/100 psn|[from] psn
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798239739
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|
+|-heal|p1b: Raichu|94/100 psn|[from] Grassy Terrain
+|-damage|p1b: Raichu|82/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798239740
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-heal|p1b: Raichu|88/100 psn|[from] Grassy Terrain
+|-damage|p1b: Raichu|76/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798239742
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|43/137
+|
+|-heal|p1b: Raichu|82/100 psn|[from] Grassy Terrain
+|-heal|p2b: Raichu|51/137|[from] Grassy Terrain
+|-damage|p1b: Raichu|70/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798239744
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-damage|p1b: Raichu|58/100 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798239747
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent
