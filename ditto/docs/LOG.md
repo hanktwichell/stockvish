@@ -32,3 +32,7 @@
 - That network with its search, before any self-play, 1 s a move in Showdown: 32-40 against v1.0. Self-play rounds follow.
 - **Value target**: round 1 was made with this search counting 0.75 and all that comes later 0.25, Salamence's setting read the wrong way round (its own: 0.2 to 0.25
   and 0.75 to 0.8). The records now keep the searched value itself, so `train.py --td` sets the target; 0.25, 0.5 and 0.8 are compared on round 1's games, by matches.
+- **Round 1** (20,000 games from the people-only network, 24 steps a searched turn), 48 steps a turn, both sides' sets open: 61.5% ±4.4 against the network it started from; 95.9% ±1.4
+  against Dragonite's bare people model.
+- **How much what comes later counts** in the value target, trained on the same games, 2,000 games each against the 0.25 network: 0.5 54.4% ±2.0, **0.8 56.9% ±2.0**. Held-out win-chance log
+  loss 0.492, 0.483, 0.468; on turn 1 0.719, 0.709, 0.695 (a coin toss: 0.693). 0.8 from here on; the 0.8 network is round 1's.
