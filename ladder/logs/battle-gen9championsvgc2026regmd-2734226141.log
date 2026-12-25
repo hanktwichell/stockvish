@@ -1,0 +1,176 @@
+|t:|1798201243
+|gametype|doubles
+|player|p1|Opponent|102|1870
+|player|p2|StockvishTyranitar|170|2009
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798201251
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|162/162
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798201253
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Basculegion|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798201256
+|switch|p2a: Annihilape|Annihilape, L50, F|217/217
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798201258
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Annihilape|Rage Fist|p1b: Heatran
+|-damage|p1b: Heatran|81/100
+|
+|upkeep
+|
+|t:|1798201258
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798201261
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|75/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|45/195
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|cant|p1b: Heatran|flinch
+|
+|-heal|p1a: Sneasler|91/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/195|[from] Grassy Terrain
+|-heal|p1b: Heatran|81/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798201263
+|move|p2b: Rillaboom|Grassy Glide|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|74/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Drain Punch|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|6/100
+|move|p1b: Heatran|Heat Wave|p2a: Annihilape
+|-damage|p2a: Annihilape|147/217
+|
+|-heal|p1a: Sneasler|97/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|160/217|[from] Grassy Terrain
+|-heal|p1b: Heatran|12/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798201265
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|130/217
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|63/100
+|-heal|p2a: Annihilape|156/217|[from] drain|[of] p1a: Sneasler
+|move|p1b: Heatran|Heat Wave|p2a: Annihilape
+|-damage|p2a: Annihilape|78/217
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|132/217|[from] item: Sitrus Berry
+|
+|-heal|p1a: Sneasler|69/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|145/217|[from] Grassy Terrain
+|-heal|p1b: Heatran|18/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798201267
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|118/217
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|32/100
+|-heal|p2a: Annihilape|147/217|[from] drain|[of] p1a: Sneasler
+|move|p1b: Heatran|Flash Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|80/217
+|-unboost|p2a: Annihilape|spd|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|
+|-heal|p1a: Sneasler|38/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|93/217|[from] Grassy Terrain
+|-heal|p1b: Heatran|24/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798201269
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|66/217
+|-status|p2a: Annihilape|psn
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Annihilape|96/217 psn|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|move|p1b: Heatran|Flash Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|2/217 psn
+|
+|-heal|p2a: Annihilape|15/217 psn|[from] Grassy Terrain
+|-heal|p1b: Heatran|30/100|[from] Grassy Terrain
+|-damage|p2a: Annihilape|0 fnt|[from] psn
+|faint|p2a: Annihilape
+|
+|win|Opponent
