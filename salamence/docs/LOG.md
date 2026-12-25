@@ -255,3 +255,39 @@ From the public logs of both Team A Fake Out rounds, 250 games each:
   was dropped. People may punish Protect differently from an engine; this says nothing about that.
 
 v1.2's own ladder rounds, with Team S snow and Team A Fake Out, are the next evidence.
+
+## Version 1.3: opponents who don't play perfectly (Dec 25)
+
+**The question.** v1.2's search expects the opponent's best play. How well does that say what ladder opponents do? The 500 games of the two
+Team A Fake Out rounds (v1.1's and Dragonite v1.8's), hidden sets filled in from the whole game (`engine/tools/logs/fill_closed.js`), 5,729
+choices of single Pokémon (`bin/foe`; mean log chance, 0 is perfect, 3% of a blind guess mixed in):
+
+| Expecting | All | Bots | People |
+|---|---|---|---|
+| best play, as v1.2 | -1.99 | -1.99 | -1.92 |
+| a person (`h0`, from games between people) | -1.43 | -1.47 | -1.35 |
+| our own policy | -1.36 | -1.38 | -1.31 |
+| best blend of these and the engine type (fitted here) | -1.28 | -1.30 | -1.21 |
+| **the ladder network below** | **-1.20** | -1.22 | -1.23 |
+| a blind guess | -2.21 | -2.22 | -2.20 |
+
+**What it would have been worth** (`bin/gain`): in each position where both of the opponent's choices are known, the choice of a search that leans on
+the models against the plain search's, both against what the opponent really did, 16 outcomes each judged by a small search. Added up over
+a game: leaning 0.3/0.3/0.3 on person, engine and own policy **+5.2 ± 3.0** points of win chance; half as much +4.4 ± 2.7; the plain search
+again with other random numbers -0.1 ± 2.6. In v1.1's games +10.2 ± 4.5, in Dragonite's +0.2 ± 3.8. It is judged by our own network, so it is a
+reason to try, not a result.
+
+**The ladder network.** 17,446 ladder games against 435 opponents (public logs, names scrambled; none are our engines). Trained on what the opponents
+chose, 147,857 choices of 14,178 games. Left out: one opponent in eight ("new"), the two rounds above and all games from 08:00 on Dec 25
+("late"), and opponents with a team of `teams/final.txt`. From `salamence.bin`'s weights; log loss a turn:
+
+| Trained on | Late | New |
+|---|---|---|
+| nothing (v1.2's policy) | 2.156 | 2.230 |
+| ladder, 200 steps | 1.978 | 2.031 |
+| ladder, 1,200 / 3,000 steps | 1.956 / 2.107 | 2.083 / 2.286 (it overfits) |
+| ladder and Reg M-D games between people, 350 steps | 1.925 | 1.983 |
+| **ladder and people's M-D and M-B games, 800 steps (`l5`)** | **1.896** | **1.976** |
+| people first, then the ladder | 1.955 | 1.999 |
+
+`l5` was picked on "late", which the 500 games are part of, among six.
