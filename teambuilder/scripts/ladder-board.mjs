@@ -50,6 +50,29 @@ function hardest(games) {
 	}).filter(o => o.w + o.l >= 5 && o.short >= 1.5).sort((a, b) => b.short - a.short).slice(0, 3).map(({ short, ...o }) => o);
 }
 
+// Which of the opponents' Pokemon a team does better or worse against than our other teams do, in points of win rate, for
+// the ratings at the time and beyond how good the team is in general. All engine versions from 1.4 on. Pulled toward zero
+// for luck (SPREAD: how much these differences really vary) and shown from LEAST points: differences that size held in
+// each team's later games (docs/TEAMS.md).
+const SPREAD = 0.08, LEAST = 0.05, formes = m => m.replace(/^(Tatsugiri)-.*/, '$1');
+const modern = raw.games.filter(g => !/^(1\.[0-3]|pilots)$/.test(ver(g)) && g.rating && g.oppRating && g.oppTeam?.length === 6);
+const over = gs => gs.reduce((a, g) => a + (g.result === 'win') - expect(g.oppRating, g.rating), 0) / gs.length;
+const withMon = new Map(), allOver = over(modern);
+for (const g of modern) for (const m of new Set(g.oppTeam.map(formes))) { if (!withMon.has(m)) withMon.set(m, []); withMon.get(m).push(g); }
+function foes(team) {
+	const own = modern.filter(g => g.team === team);
+	if (own.length < 100) return null;
+	const base = over(own), out = [];
+	for (const [mon, gs] of withMon) {
+		const a = gs.filter(g => g.team === team), b = gs.filter(g => g.team !== team);
+		if (a.length < 20 || b.length < 50) continue;
+		const v = 0.24 / a.length + 0.24 / b.length, d = ((over(a) - base) - (over(b) - allOver)) * SPREAD ** 2 / (SPREAD ** 2 + v), w = a.filter(g => g.result === 'win').length;
+		if (Math.abs(d) >= LEAST) out.push({ mon, w, l: a.length - w, pts: Math.round(100 * d) });
+	}
+	out.sort((x, y) => x.pts - y.pts);
+	return { games: own.length, weak: out.filter(o => o.pts < 0).slice(0, 4), good: out.filter(o => o.pts > 0).reverse().slice(0, 4) };
+}
+
 const members = sets => sets.map(s => { const m = Dex.megaFor(s.species, s.item), sp = m ?? Dex.species(s.species); return { species: s.species, mega: m?.name ?? null, item: s.item, ability: s.ability, nature: s.nature, types: sp?.types ?? [], moves: s.moves }; });
 const byTeam = by(played, g => g.team);
 const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
@@ -60,7 +83,7 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 	return {
 		team: shown(team), pilot, now: now.length >= MIN ? perf(now) : null, before: before.length >= MIN ? perf(before) : null,
 		members: members(sets),
-		hardest: hardest(byTeam.get(team)), paste: exportTeam(sets),
+		hardest: hardest(byTeam.get(team)), foes: foes(team), paste: exportTeam(sets),
 	};
 }).filter(r => r.now || r.before)
 	.sort((a, b) => !!b.now - !!a.now || (b.now ?? b.before).rating - (a.now ?? a.before).rating);
@@ -87,7 +110,7 @@ const trials = TRIALS.map(t => {
 	return {
 		team: t.name, version: t.version, styles: !!t.styles, plan: t.plan ?? null, ended: t.ended ?? null, w: gs.filter(g => g.result === 'win').length, l: gs.filter(g => g.result !== 'win').length, now: gs.length >= ENOUGH ? perf(gs) : null,
 		sim: s && { wr: s.wr, se: s.sd, base: simOf('team-a').wr },
-		members: members(parseTeam(pastes[t.team])), paste: exportTeam(parseTeam(pastes[t.team])),
+		foes: foes(t.team), members: members(parseTeam(pastes[t.team])), paste: exportTeam(parseTeam(pastes[t.team])),
 	};
 }).filter(t => t.w + t.l);
 for (const t of trials) console.log(`trial ${t.team} v${t.version}: ${t.now ? `${t.now.rating} ± ${t.now.se} ${t.now.w}-${t.now.l}` : `${t.w}-${t.l}, simulator ${t.sim?.wr}`}`);

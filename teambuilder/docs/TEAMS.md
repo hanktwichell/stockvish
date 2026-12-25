@@ -85,6 +85,16 @@ The first three are level within the noise.
 
 The first test had the fast spreads about 3 points ahead; the second did not repeat it. All three are level within the noise. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon.
 
+**What beats each team (Dec 25).** Every team on the web page now lists the opposing Pokémon it does worst and best against on the ladder, compared with our other teams. For our three main teams:
+
+| Team | Look out for | Good against |
+|---|---|---|
+| Team A with Fake Out (456 games) | Incineroar 31-16 | Basculegion 136-55 |
+| Mega Raichu-Y + Mega Salamence + Basculegion (242) | Floette 15-17, Garchomp 24-26, Charizard 37-35 | Sinistcha 24-3, Milotic 25-3, Excadrill 22-2 |
+| Mega Salamence / Kingambit / Arcanine-Hisui (587) | Regidrago 59-96, Charizard 60-75, Incineroar 24-29 | Froslass 70-27, Latios 22-6 |
+
+Team A with Fake Out is the most even: no Pokémon costs it more than about 6 points. Such differences are real when they are large. We compared the first and second half of each team's games (`scripts/weak-check.py`): matchups that looked 11 points worse than usual were 13 worse in the later games, and those that looked 6 worse were 5 worse. Below 5 points little of it held for the weak matchups, so the page leaves those out.
+
 **Against people the order is different.** By 20,003 real matches at 150 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (61 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 2%, and the Froslass teams are last (43% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
 
 The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
