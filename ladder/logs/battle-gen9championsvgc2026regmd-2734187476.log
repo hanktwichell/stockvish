@@ -1,0 +1,164 @@
+|t:|1798190412
+|gametype|doubles
+|player|p1|Opponent|169|1997
+|player|p2|StockvishTyranitar|170|2058
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798190420
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|217/217
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798190423
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Sneasler|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|189/207
+|move|p1b: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|91/217
+|-unboost|p1b: Regidrago|spa|2
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|145/217|[from] item: Sitrus Berry
+|move|p2b: Annihilape|Drain Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|61/100
+|-heal|p2b: Annihilape|198/217|[from] drain|[of] p1b: Regidrago
+|
+|upkeep
+|turn|2
+|
+|t:|1798190425
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Primarina|atk|1
+|move|p1a: Sneasler|Coaching|p1b: Primarina
+|-boost|p1b: Primarina|atk|1
+|-boost|p1b: Primarina|def|1
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798190428
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Coaching|p1b: Primarina
+|-boost|p1b: Primarina|atk|1
+|-boost|p1b: Primarina|def|1
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p1b: Primarina|64/100
+|move|p2b: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2b: Annihilape|199/217|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|move|p1b: Primarina|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|55/217
+|
+|-heal|p1b: Primarina|70/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798190428
+|switch|p1a: Regidrago|Regidrago, L50|61/100
+|turn|4
+|
+|t:|1798190431
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p1b: Primarina|Moonblast|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1b: Primarina|76/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798190433
+|switch|p2b: Kingambit|Kingambit, L50, M|189/207
+|turn|5
+|
+|t:|1798190435
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Kingambit|169/207|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|13/100
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|137/172
+|-damage|p2b: Kingambit|90/207
+|
+|-heal|p1b: Primarina|19/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798190436
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|6
+|
+|t:|1798190438
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina|[spread] 
+|-activate|p1a: Golisopod|move: Protect
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1b: Primarina|25/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798190440
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Primarina|Protect||[still]
+|-fail|p1b: Primarina
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina|[spread] p1a,p1b
+|-damage|p1a: Golisopod|64/100
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Arcanine|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishTyranitar

@@ -1,0 +1,154 @@
+|t:|1798190418
+|gametype|doubles
+|player|p1|Opponent|102|1888
+|player|p2|StockvishDragonite|170|1919
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798190427
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p2b: Kingambit
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798190430
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Kingambit|113/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|79/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798190431
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|2
+|
+|t:|1798190433
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gardevoir|Hyper Voice|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Raichu|25/137
+|move|p2a: Raichu|Zap Cannon|p1a: Gardevoir
+|-damage|p1a: Gardevoir|24/100
+|-status|p1a: Gardevoir|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798190436
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|move|p1b: Talonflame|Flare Blitz|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Talonflame|94/100|[from] Recoil
+|move|p1a: Gardevoir|Hyper Voice|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|88/160
+|
+|upkeep
+|
+|t:|1798190438
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1798190440
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Glimmora|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798190440
+|switch|p2b: Kingambit|Kingambit, L50, F|79/207
+|turn|5
+|
+|t:|1798190443
+|move|p2b: Kingambit|Sucker Punch|p1b: Talonflame
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Talonflame|21/100
+|move|p1b: Talonflame|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Talonflame|4/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|0 fnt
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1a: Gardevoir
+|faint|p1b: Talonflame
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798190444
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798190446
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798190448
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|73/100
+|move|p1a: Basculegion|Last Respects|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent
