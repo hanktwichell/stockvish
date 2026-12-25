@@ -65,7 +65,7 @@ Building with the events up to Dec 12 and rating with the later ones gives 43, 5
 
 The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
 
-Run again with the six new events ([`search-dec24.txt`](../results/matches/search-dec24.txt)), 8 of 12 starting teams end at the same two sixes as before: Mega Salamence, Basculegion, Incineroar, Kingambit and Sneasler with Mega Floette (6) or Mega Raichu Y (2). So the eight teams stay as they are. People are arriving at much the same core: Salamence, Kingambit, Basculegion and Sneasler were together on the winning team at three of the six bigger tournaments of Dec 20 to 23.
+Run again with the six new events ([`search-dec24.txt`](../results/matches/search-dec24.txt)), 8 of 12 starting teams end at the same two sixes as before: Mega Salamence, Basculegion, Incineroar, Kingambit and Sneasler with Mega Floette (6) or Mega Raichu Y (2). With the four events of Dec 25 ([`search-dec25.txt`](../results/matches/search-dec25.txt)) it is 8 of 12 again: with Mega Floette 5 times and with Mega Raichu Y 3 times. So the eight teams stay as they are. People are arriving at much the same core: Salamence, Kingambit, Basculegion and Sneasler were together on the winning team at three of the six bigger tournaments of Dec 20 to 23.
 
 ## Moves and natures
 
