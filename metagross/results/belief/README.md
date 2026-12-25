@@ -88,3 +88,82 @@ python3 score.py DUMP.jsonl --half 1 --rows A.tsv                       # the ha
 python3 score.py DUMP.jsonl --half 1 --sets SETS.jsonl --rows B.tsv     # belief.rs
 python3 compare.py A.tsv B.tsv
 ```
+
+---
+
+# What play reveals: natures and stat points now sharpen during a game (Dec 25, 2026, evening)
+
+Before this change the belief's chance on the true nature and stat points stood still through a game (nature 0.62 at team
+preview and 0.63 on turn 4 and later), while the harness's own guesses improved (0.62 to 0.66): the harness reads damage
+rolls and move order from the battle log, and the belief took over only its item chances.
+
+A state holds no events, so `belief.rs` cannot read damage or move order itself. Two routes were built and measured:
+
+1. **From the state as it is** (`harness_points=1`, now the default): the natures and points of the harness's eight listed
+   sets, which already carry what it read from damage and move order, pull the belief's own points and natures for a
+   Pokémon that has been seen. Needs nothing changed outside `belief.rs`.
+2. **Likelihoods from the harness** (`tools/belief/evidence.js`, `ev_points=1`): the harness's inference is made to keep, per
+   hypothesis, what play alone has said, and hands it over per item, per ability and per nature with points, its own prior
+   taken out. Cleaner, but it needs the harness to pass an `evidence` field on, which it does not today (`engine/harness/state.js`
+   copies only `sets` and the three chance tables). `dump.js` adds the field for measuring.
+
+## Measured
+
+600 new games (same players and teams, seed 20261226; 8,492 decisions). Knobs were set on the old games' first half of the
+teams; the numbers are from the new games' other half, used once: 12,406 Pokémon, 50 teams. Mean chance on the truth:
+
+| | harness | belief before | **belief now (route 1)** | route 2 |
+|---|---|---|---|---|
+| item | 0.671 | 0.692 | 0.694 | 0.692 |
+| ability | 0.916 | 0.913 | 0.916 | 0.916 |
+| nature | 0.638 | 0.626 | **0.660** | 0.649 |
+| stat points exact | 0.467 | 0.522 | **0.562** | 0.559 |
+| speed stat exact | 0.633 | 0.652 | **0.682** | 0.676 |
+| set (item, ability, moves) | 0.368 | 0.382 | 0.382 | 0.382 |
+| set with nature and points | 0.192 | 0.244 | **0.259** | 0.259 |
+| the likeliest set is the true one | **0.454** | 0.412 | 0.403 | 0.409 |
+| log loss of the set | 3.426 | 3.162 | 3.170 | 3.172 |
+
+Turn 4 and later: nature 0.637 -> 0.695, points 0.530 -> 0.606, speed 0.666 -> 0.721, set with nature and points 0.291 -> 0.322.
+
+| against the belief before | difference | 95% interval | verdict |
+|---|---|---|---|
+| chance on the true set (item, ability, moves) | -0.000 | [-0.003, +0.002] | unchanged |
+| chance on the true set with nature and points | +0.015 | [+0.010, +0.021] | better |
+| log loss of the set | +0.008 | [-0.004, +0.021] | not shown to differ |
+
+Against the harness the belief now stands at +0.014 [+0.002, +0.026] on the set and +0.067 [+0.048, +0.088] on the set with
+nature and points. Tables: `play_before.txt`, `play_default.txt`, `play_evidence.txt`, `play_harness.txt`.
+
+## What it says
+
+- The gain is all in natures, stat points and speed. Item, ability and moves do not move: what play says about items was
+  already in the belief through the harness's item chances, and neither route found more.
+- Route 2 is no better than route 1 (+0.015 both), so nothing outside this folder needs changing. `evidence.js` stays as a
+  tool; `ev_points` is off by default.
+- Tried on the tuning half without gain: pulling abilities towards the harness's ability chances (`harness_abilities`), the pull
+  at half or double strength, a smaller floor (`points_eps`).
+- **Expect little from this in matches.** The lead's ceiling test (LOG, 08:10) found that knowing items, abilities and moves
+  is worth about 15 points and knowing stat points and natures nothing visible. This change improves only the second kind.
+  The part that would matter, the set's item and moves, is where the belief did not improve. Whether worlds with better
+  speeds win games is for a mirror to say.
+- Not possible from this file alone: reading what the opponent's *choices* say about its set (a state has no history of
+  choices). That needs the engine to hand the belief its own record of the game.
+
+## Limits
+
+- Same kind of games as above: heuristic players, 6.1 turns. Engine games are longer, and the later turns are where this
+  helps most (turn 4 and later).
+- The development teams' second half was used once before, on other games, for the first table of this file.
+- A belief takes 4.8 ms to build (about as before).
+
+## Again
+
+```bash
+node harness/battle.js ... --seed 20261226 --logs GAMES2          # as above
+node ../metagross/tools/belief/dump.js GAMES2 DUMP2.jsonl --book BOOK.json [--part I/N]
+./target/release/sets DUMP2.jsonl BOOK.json OLD.jsonl harness_points=0,ev_abilities=0
+./target/release/sets DUMP2.jsonl BOOK.json NEW.jsonl
+./target/release/sets DUMP2.jsonl BOOK.json EV.jsonl harness_points=0,ev_points=1
+python3 score.py DUMP2.jsonl --half 1 --sets NEW.jsonl --rows NEW.tsv ; python3 compare.py OLD.tsv NEW.tsv
+```

@@ -32,7 +32,7 @@ fn main() -> Result<(), String> {
             let h: Vec<Value> = m.harness.iter().filter(|_| lean > 0.0).map(|h| json!([lean * h.w, h.item, h.ability, h.nature, h.moves, h.sp])).collect();
             let mut points = serde_json::Map::new();
             for g in m.guesses.iter().take(top) {
-                points.entry(format!("{}|{}", g.item, g.nature)).or_insert_with(|| json!(belief::spreads(&m.species, &g.item, &g.nature, &p).iter().map(|x| json!([x.0, (x.1 * 1e5).round() / 1e5])).collect::<Vec<_>>()));
+                points.entry(format!("{}|{}", g.item, g.nature)).or_insert_with(|| json!(m.spreads(&g.item, &g.nature, &p).0.iter().map(|x| json!([x.0, (x.1 * 1e5).round() / 1e5])).collect::<Vec<_>>()));
             }
             json!({"g": g, "h": h, "p": points})
         }).collect();
