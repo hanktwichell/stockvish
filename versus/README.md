@@ -45,13 +45,15 @@ the closest before it was v1.7 against v1.5.
 
 ## The newest versions in sets of three
 
-Running since December 24, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd98905d`) improve best-of-three play with open team sheets, and with
+Played December 24 and 25, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd98905d`) improve best-of-three play with open team sheets, and with
 hidden teams are meant to play like the versions already matched below. So these matches use the best-of-three ladder's rules: each side sees the other's
 items, moves and natures, and remembers the earlier games of the set (Salamence remembers nothing).
 
 - Every ordered pairing of the 15 teams, 3 sets each: 675 sets, 2,025 games. All three games of a set are played, whatever the score.
 - Both players have a new name each set, so nothing is remembered from one set to the next.
 - `ladder/match.js` with `SETS=3`; the settings are in each match's `run.sh`.
+- **Salamence v1.0 beat Tyranitar v1.8 1,203-822 (59.4% ± 2.3), 422-253 in sets (62.5% ± 3.6)**; see `results/salamence4/RESULTS.md`.
+- **Salamence v1.0 beat Dragonite v1.8 1,158-867 (57.2% ± 2.3), 405-270 in sets (60.0% ± 3.4)**; see `results/salamence3/RESULTS.md`.
 - **Dragonite v1.8 beat Tyranitar v1.8 1,076-949 (53.1% ± 2.1), 373-302 in sets (55.3% ± 3.8)**; see `results/tyranitar7/RESULTS.md`.
 
 ## Salamence v1.0 against Tyranitar v1.7
