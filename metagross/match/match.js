@@ -12,7 +12,7 @@
 // Stopped, it carries on with the next unfinished pair.
 const fs = require('fs'), path = require('path');
 const E = process.env, [part, parts] = process.argv.slice(2).map(Number), at = (d, f) => require(path.join(path.resolve(d), 'harness', f));
-const {runBattle} = at(E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/teams'), {rng, hashSeed} = at(E.A, 'lib/stats');
+const {runBattle} = at(E.REF || E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/teams'), {rng, hashSeed} = at(E.A, 'lib/stats');
 const K = [E.A_KEY, E.B_KEY], teams = loadTeams(E.TEAMS), PAIRS = +E.PAIRS, SEED = E.SEED || '1', BLOCK = +(E.BLOCK || 50);
 fs.mkdirSync(path.join(E.OUT, 'mem'), {recursive: true});
 // Ceiling tests: MG_CHEAT tells player A what it couldn't know, read off the referee's battle. "sp": their stat points and natures;
