@@ -19,6 +19,7 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | **full_n44_s11_ots** (2 s, 8 s, open sheets, against Salamence v1.1) | n44 | plain | 400 | **44.8% [40.7, 48.8]** | none |
 | worlds1 (fast, open-sheet mirror) | n64 | `worlds=1:pworlds=1` against plain (six guesses) | 1,000 | 48.5% [45.8, 51.2] | none |
 | **full_n76_t18_cts** (2 s, 8 s, closed sheets, against Tyranitar v1.8; faster network code of 72846b081) | n76 | `belief=1:blind=0.3` | 400 | **55.8% [51.0, 60.5]** | none |
+| **full_n93_s11_ots** (2 s, 8 s, open sheets, against Salamence v1.1; build 72846b081) | n93 | plain | 400 | **43.2% [38.8, 47.7]**; to n44 on the same pairs -1.5 [-7.4, +4.4] | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
