@@ -178,6 +178,36 @@ fn main() {
         }
     }
     memo::set_off(false);
+    // the choices of a new node from the tokens the batch kept, against a pass of its own: how far the priors are apart, and the same searches both ways
+    {
+        let mut j = NetJudge::new(&net);
+        let (mut worst, mut mean, mut cnt) = (0f32, 0f64, 0usize);
+        for c in pos.chunks(25).step_by(4) {
+            let mut kept = vec![];
+            j.values_kept(c, &mut kept);
+            if kept.len() != c.len() * j.keeps() || j.keeps() == 0 { break; }
+            for (q, b) in c.iter().enumerate() {
+                if b.ended { continue; }
+                let (x, y) = (j.see_kept(b, &kept[q * j.keeps()..(q + 1) * j.keeps()]), j.see(b, true));
+                assert!(x.legal == y.legal);
+                for s in 0..2 { for (u, v) in x.prior[s].iter().zip(&y.prior[s]) { worst = worst.max((u - v).abs()); mean += (u - v).abs() as f64; cnt += 1 } }
+            }
+        }
+        let (mut tk, mut tn, mut ek, mut en) = (0f64, 0f64, 0u64, 0u64);
+        for (q, b) in pos.iter().step_by(15).enumerate() {
+            for z in 0..2 {
+                let keep = (q + z) % 2 == 0;
+                let mut j = NetJudge::new(&net);
+                j.keep = keep;
+                let p = metagross::search::Params { steps: 300, time: std::time::Duration::from_secs(60), ..Default::default() };
+                let t1 = std::time::Instant::now();
+                metagross::search::Search::new(&mut j, p, 3).run(&[(1.0, *b)], 0, None);
+                let dt = t1.elapsed().as_secs_f64() * 1e6;
+                if keep { tk += dt; ek += j.count() } else { tn += dt; en += j.count() }
+            }
+        }
+        println!("choices of new nodes from kept tokens: priors differ from a pass of their own by {worst:.4} at most, {:.5} on average; 300-step searches kept / not: {:.0} / {:.0} µs a step ({:.1} / {:.1} µs a judged position)", mean / cnt.max(1) as f64, tk / (300.0 * (pos.len() as f64 / 15.0).ceil()), tn / (300.0 * (pos.len() as f64 / 15.0).ceil()), tk / ek as f64, tn / en as f64);
+    }
     let (h, m) = memo::stats();
     println!("300-step searches, damage memory on / off: {:.1} / {:.1} µs a judged position ({:.1}% of pairs remembered)", tm / ev2 as f64, tp / ev2 as f64, 100.0 * h as f64 / (h + m).max(1) as f64);
 

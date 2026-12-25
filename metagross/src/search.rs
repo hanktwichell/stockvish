@@ -42,8 +42,11 @@ impl Default for Params {
 }
 
 const LEAF: u32 = u32::MAX;
+/// No numbers kept for a sample.
+const NONE_KEPT: u32 = u32::MAX;
+/// `h`: where the judge's kept numbers of the sample's position are (`Search::kept`), for growing it without judging it again.
 #[derive(Copy, Clone)]
-struct Samp { v: f32, node: u32, seed: u64, n: u32 }
+struct Samp { v: f32, node: u32, seed: u64, n: u32, h: u32 }
 struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], m: Vec<f32>, cells: Vec<Vec<Samp>>, vis: Vec<u32>, reg: [Vec<f32>; 2], mix: [Vec<f32>; 2], v: f32 }
 
 fn strategy(reg: &[f32], out: &mut [f32]) {
@@ -107,7 +110,7 @@ pub struct Found {
 }
 
 pub struct Search<'a> {
-    pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>,
+    pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>, kept: Vec<f32>,
     /// For closed sheets. For each world, the same position as the other side may imagine it: its own sets as in the world, ours
     /// drawn again from what it can know. From these comes a guess at how a side that cannot see our sets will play (the average
     /// of its strategies in the imagined games), and our strategy answers a mixture: `trust` of that guess, the rest an opponent
@@ -119,10 +122,15 @@ pub struct Search<'a> {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0 } }
+    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0 } }
 
     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
-    fn worth(&mut self, t: &Battle) -> f32 { if t.ended { terminal(t) } else { self.judge.see(t, false).value } }
+    /// Judges positions and keeps the judge's numbers of each; returns the values and where the first one's numbers are.
+    fn judged(&mut self, ts: &[Battle]) -> (Vec<f32>, u32) {
+        let (k, base) = (self.judge.keeps(), self.kept.len());
+        let v = self.judge.values_kept(ts, &mut self.kept);
+        (v, if k > 0 && self.kept.len() == base + ts.len() * k && (base / k + ts.len()) < NONE_KEPT as usize { (base / k) as u32 } else { NONE_KEPT })
+    }
 
     /// A position with given menus: every cell played once (the same dice for all, so that cells differ by the choices) and solved.
     fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize) -> Node {
@@ -132,15 +140,16 @@ impl<'a> Search<'a> {
         let mut cells = Vec::with_capacity(n * k);
         let mut ts = Vec::with_capacity(n * k);
         for i in 0..n { for j in 0..k { ts.push(self.play(&b, [a[0][i], a[1][j]], seed)) } }
-        for v in self.judge.values(&ts) { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); }
+        let (vs, h0) = self.judged(&ts);
+        for (q, v) in vs.into_iter().enumerate() { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0, h: if h0 == NONE_KEPT { h0 } else { h0 + q as u32 } }]); }
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
         let v = solve(&m, n, k, &mut reg, &mut mix, iters);
         Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v }
     }
-    fn expand(&mut self, b: Battle) -> u32 {
-        let s = self.judge.see(&b, true);
+    fn expand(&mut self, b: Battle, h: u32) -> u32 {
+        let s = if h == NONE_KEPT { self.judge.see(&b, true) } else { let k = self.judge.keeps(); self.judge.see_kept(&b, &self.kept[h as usize * k..(h as usize + 1) * k]) };
         let k = self.p.inner;
         let (a0, p0) = cut(&s.legal[0], &s.prior[0], k, 0, &mut self.r);
         let (a1, p1) = cut(&s.legal[1], &s.prior[1], k, 0, &mut self.r);
@@ -162,15 +171,15 @@ impl<'a> Search<'a> {
         if cell.len() < want {
             let seed = self.r.next_u64();
             let t = self.play(b, c, seed);
-            let v = self.worth(&t);
-            cell.push(Samp { v, node: LEAF, seed, n: 0 });
+            let (v, h) = if t.ended { (terminal(&t), NONE_KEPT) } else { let (v, h) = self.judged(std::slice::from_ref(&t)); (v[0], h) };
+            cell.push(Samp { v, node: LEAF, seed, n: 0, h });
         }
         let i = (0..cell.len()).min_by_key(|&i| cell[i].n).unwrap();
         cell[i].n += 1;
         let mut deep = 0;
         if cell[i].node == LEAF {
             let t = self.play(b, c, cell[i].seed);
-            if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+            if !t.ended && depth < self.p.depth { let n = self.expand(t, cell[i].h); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
         } else {
             deep = 1 + self.grow(cell[i].node, depth + 1);
             cell[i].v = self.nodes[cell[i].node as usize].v;
@@ -305,6 +314,7 @@ impl<'a> Search<'a> {
         let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
             value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count() };
         self.nodes.clear();
+        self.kept.clear();
         out
     }
 }
