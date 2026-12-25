@@ -1,0 +1,163 @@
+|t:|1798200531
+|gametype|doubles
+|player|p1|Stockvishy|266|1876
+|player|p2|Opponent|102|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798200539
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798200541
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|134/224
+|-status|p1a: Farigiraf|psn
+|move|p1b: Golisopod|Leech Life|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|86/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-damage|p1a: Farigiraf|106/224 psn|[from] psn
+|upkeep
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|162/224 psn|[from] item: Sitrus Berry
+|turn|2
+|
+|t:|1798200543
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Pelipper|146/166
+|-damage|p1b: Golisopod|62/182
+|-status|p1b: Golisopod|brn
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Golisopod|51/182 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798200546
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|47/100
+|move|p1a: Pelipper|Weather Ball|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|70/166
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Golisopod|40/182 brn|[from] brn
+|upkeep
+|
+|t:|1798200546
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798200549
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p1b: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Golisopod|29/182 brn|[from] brn
+|upkeep
+|
+|t:|1798200549
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798200552
+|move|p1b: Golisopod|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|40/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Froslass|Blizzard|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1a: Pelipper
+|faint|p1b: Golisopod
+|move|p2b: Regidrago|Dragon Energy|p1: Pelipper|[notarget]
+|-fail|p2b: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798200554
+|switch|p1a: Farigiraf|Farigiraf, L50, M|162/224 psn
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|turn|6
+|
+|t:|1798200556
+|move|p1a: Farigiraf|Helping Hand|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Garchomp|Rock Slide|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Regidrago|64/100
+|faint|p2a: Froslass
+|move|p2b: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-enditem|p1b: Garchomp|Haban Berry|[eat]
+|-enditem|p1b: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Farigiraf|74/224 psn
+|-damage|p1b: Garchomp|89/185
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|46/224 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798200558
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Garchomp|Dragon Claw|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|Stockvishy

@@ -2,14 +2,14 @@
 
 Stockvish plays the Pokémon Showdown ladder with these accounts: **Stockvish 1.0** and **Stockvishy** and **Stockvish Bot** and **StockvishTyranitar** and **StockvishSalamence** and **StockvishDragonite**: [Gen 9 Champions] VGC 2026 Reg M-D, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Our accounts take turns searching, so they don't meet each other; 12 games in which they did, on December 23, are left out. Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 9254-7175** in 16429 games (all accounts).
+**Record: 9260-7181** in 16441 games (all accounts).
 
 - Stockvish 1.0: **44-32** in 76 games · ladder rating 1104
-- Stockvishy: **6754-5782** in 12536 games · ladder rating 1858
+- Stockvishy: **6758-5783** in 12541 games · ladder rating 1912
 - Stockvish Bot: **729-306** in 1035 games · ladder rating 1917
-- StockvishTyranitar: **772-422** in 1194 games · ladder rating 2020
-- StockvishSalamence: **612-467** in 1079 games · ladder rating 1800
-- StockvishDragonite: **343-166** in 509 games · ladder rating 2133
+- StockvishTyranitar: **773-423** in 1196 games · ladder rating 2012
+- StockvishSalamence: **613-470** in 1083 games · ladder rating 1767
+- StockvishDragonite: **343-167** in 510 games · ladder rating 2108
 
 ## Version history
 
@@ -18,20 +18,20 @@ Stockvish is the engine. It has three models, and all play here: Dragonite, whic
 | Version | Played (UTC) | Accounts | Engine | Record | What it was |
 |---|---|---|---|---|---|
 | **Pilot campaign** | 2026-12-20 19:46 – now | Stockvishy | `f34204f` | **198-369** in 567 games · ladder rating 1143<br>greedy: 101-166<br>lookahead: 23-34<br>aggressive: 20-45<br>cautious: 11-40<br>minimax: 21-42<br>erratic: 22-42 | The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair; rotation of all 11 of our teams (teams/showdown-teams.txt); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
-| **Stockvish Salamence v1.1** | 2026-12-25 08:01 – now | StockvishSalamence | `5888693` | **97-88** in 185 games · ladder rating 1800 | v1.0 with the right sleep length (Champions draws 2, 3 or 3 turns; v1.0 always counted 3) and corrected damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry and Friend Guard. Same neural network and settings; normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). Took over both ladders from v1.0 on Dec 25, between two rounds, as the owner asked. Like v1.0, it keeps no memory of opponents. |
+| **Stockvish Salamence v1.1** | 2026-12-25 08:01 – now | StockvishSalamence | `5888693` | **98-91** in 189 games · ladder rating 1767 | v1.0 with the right sleep length (Champions draws 2, 3 or 3 turns; v1.0 always counted 3) and corrected damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry and Friend Guard. Same neural network and settings; normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). Took over both ladders from v1.0 on Dec 25, between two rounds, as the owner asked. Like v1.0, it keeps no memory of opponents. |
 | **Stockvish Salamence v1.0** | 2026-12-24 09:12 – 08:01 | StockvishSalamence, Stockvishy | `c25e1e5` | **577-423** in 1000 games · ladder rating 1881 | the first Salamence: a third engine with its own neural network, search and team preview, trained by playing itself. It keeps no memory of opponents; normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). The owner opened the StockvishSalamence account for it on Dec 24. It played on Stockvishy on Dec 24, as the owner asked, until StockvishSalamence had its bot rank that day. |
 | **Stockvish Tyranitar v1.9** | 2026-12-25 07:59 – now | StockvishTyranitar | `a47ea9f` | – | v1.8 with a larger network that judges positions, taught largely by Salamence’s; fixes for Protect, Supreme Overlord and Revival Blessing; and predictions of the opponent’s moves learned again from more games; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Best of three from Dec 25, as the owner asked, with v1.8’s memory of opponents; the normal ladder follows when v1.8’s round is over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83). |
-| **Stockvish Tyranitar v1.8** | 2026-12-24 11:00 – now | StockvishTyranitar, Stockvishy | `dd98905` | **474-261** in 735 games · ladder rating 2020 | v1.7 with a better Team S: Milotic in Glimmora’s place, and new spreads; normal ladder: one team at a time, 250 games each; best of three: Team S with Milotic; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over both ladders from v1.7 on Dec 24, as the owner asked, with its memory of opponents. It plays every other team as v1.7 does, so games of both with the same team can be read together. Best of three went to v1.9 on Dec 25. |
+| **Stockvish Tyranitar v1.8** | 2026-12-24 11:00 – now | StockvishTyranitar, Stockvishy | `dd98905` | **475-262** in 737 games · ladder rating 2012 | v1.7 with a better Team S: Milotic in Glimmora’s place, and new spreads; normal ladder: one team at a time, 250 games each; best of three: Team S with Milotic; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over both ladders from v1.7 on Dec 24, as the owner asked, with its memory of opponents. It plays every other team as v1.7 does, so games of both with the same team can be read together. Best of three went to v1.9 on Dec 25. |
 | **Stockvish Tyranitar v1.7** | 2026-12-24 06:24 – 11:00 | StockvishTyranitar, Stockvishy | `9347bdc` | **12-2** in 14 games · ladder rating 2006 | v1.6 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on Stockvishy: one match at a time, both team sheets open (that ladder’s rule). On the normal ladder from v1.6 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.6, so games of both with the same team can be read together. Its last round ended early, when Tyranitar v1.8 took over on Dec 24. |
 | **Stockvish Tyranitar v1.6** | 2026-12-24 03:23 – 09:30 | StockvishTyranitar | `71cae49` | **36-19** in 55 games · ladder rating 1994 | v1.5 that keeps searching after turn 40, where earlier versions took their first legal choice; one team at a time, 250 games each; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Took over StockvishTyranitar from v1.5 on Dec 24, as the owner asked, and goes on with its memory of opponents. It plays like v1.5, so games of both with the same team can be read together. Its last round ended early, when Tyranitar v1.7 took over the normal ladder on Dec 24. |
 | **Stockvish Tyranitar v1.5** | 2026-12-23 23:23 – 03:23 | StockvishTyranitar | `fcac245` | **36-13** in 49 games · ladder rating 1908 | v1.4 that also remembers what the opponent did on turn 1 before and how our own openings did, with its model of Dragonite learned again from v1.5 and v1.6; one team at a time, 250 games each; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Took over StockvishTyranitar from v1.4 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its round with the tuned Team S ended early, when v1.6 was ready. |
 | **Stockvish Tyranitar v1.4** | 2026-12-23 19:58 – 23:23 | StockvishTyranitar | `2f1f262` | **61-30** in 91 games · ladder rating 1831 | v1.3 with a memory of earlier games against the same player and team: the sets they showed, whom they led and brought, and how our own leads did; one team at a time, 250 games each; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Took over StockvishTyranitar from v1.3 on Dec 23, as the owner asked. Its memory starts with what opponents showed in all our earlier ladder games. Its round with Team S ended early, when v1.5 was ready. |
 | **Stockvish Tyranitar v1.3** | not started | StockvishTyranitar | `f5af550` | **153-97** in 250 games · ladder rating 1653 | v1.2 with a third pair of prediction networks, learned from public games of ordinary players, beside those for the ladder's regulars and for Dragonite; one team at a time, 250 games each; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Starts when StockvishTyranitar has Showdown's bot rank. |
 | **Stockvish Tyranitar v1.2** | 2026-12-23 06:33 – now | Stockvishy | `c44e8f9` | **73-37** in 110 games · ladder rating 1771 | Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents; Team A, Team S and Garchomp-Z Floette with their original spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Its first games on the ladder: 10 games on its own to check that it works, then a run with Dragonite v1.5, the two playing the same three teams in one shuffle. |
-| **Stockvish Dragonite v1.8** | 2026-12-24 08:12 – now | Stockvish Bot, Stockvishy, StockvishDragonite | `47d7aeb` | **540-244** in 784 games · ladder rating 2133 | v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet; normal ladder: one team at a time, 250 games each; best of three: Team A, greedy; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Best of three, on Stockvish Bot: one match at a time, both team sheets open (that ladder’s rule). On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together. |
+| **Stockvish Dragonite v1.8** | 2026-12-24 08:12 – now | Stockvish Bot, Stockvishy, StockvishDragonite | `47d7aeb` | **540-245** in 785 games · ladder rating 2108 | v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet; normal ladder: one team at a time, 250 games each; best of three: Team A, greedy; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Best of three, on Stockvish Bot: one match at a time, both team sheets open (that ladder’s rule). On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together. |
 | **Stockvish Dragonite v1.7** | 2026-12-23 19:00 – 09:30 | Stockvish Bot, StockvishDragonite | `6a9105e` | **236-105** in 341 games · ladder rating 1926 | v1.6 with a second look at the opponent's reply: once every pair of moves has been tried, another network corrects its guess of what they will do from what the search has seen, and it expects a second Protect in a row; one team and play style at a time, 250 games each; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Took over Stockvish Bot from v1.6 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its last round ended early, when Dragonite v1.8 took over the normal ladder on Dec 24. |
 | **Stockvish Dragonite v1.6** | 2026-12-23 11:28 – 19:00 | Stockvish Bot | `14e7b1f` | **169-81** in 250 games · ladder rating 1726 | v1.5 with corrected Speed and damage inputs, new networks for the opponent's habits and for judging positions, the best six choices of each move and each preview played out further, openings learned from its own results against a regular, and good moves on a Mega Evolution turn no longer thrown out; one team and play style at a time, 250 games each; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Took over Stockvish Bot from v1.5 on Dec 23, as the owner asked. v1.5 goes on with the team search on Stockvishy. |
-| **Stockvish Dragonite v1.5 (the best six)** | 2026-12-22 19:59 – now | Stockvishy, StockvishDragonite, Stockvish Bot | `059d7bc` | **2741-2023** in 4764 games · ladder rating 1858<br>arm greedy: 889-638<br>arm lookahead: 302-228<br>arm minimax: 203-190<br>arm aggressive: 219-184<br>arm cautious: 535-383<br>arm erratic: 392-321 | v1.4 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models; the qualifier's best six team and play style pairs, shuffled together; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused for a few hours on Dec 24, while Salamence played on Stockvishy. |
+| **Stockvish Dragonite v1.5 (the best six)** | 2026-12-22 19:59 – now | Stockvishy, StockvishDragonite, Stockvish Bot | `059d7bc` | **2745-2024** in 4769 games · ladder rating 1912<br>arm greedy: 889-638<br>arm lookahead: 302-228<br>arm minimax: 203-190<br>arm aggressive: 219-184<br>arm cautious: 539-384<br>arm erratic: 392-321 | v1.4 with an 8 s team preview that plays out turn 1, memory of how regular opponents open and play turn 2, sets guessed from whole real teams, and a fix for moves sealed by Imprison; the same models; the qualifier's best six team and play style pairs, shuffled together; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Started after the qualifier, as the owner asked on Dec 22. The qualifier's best six by performance rating, 200 games each, dealt in rounds of all six in random order, with no early stop. Its search for the best team and play style was paused for a few hours on Dec 24, while Salamence played on Stockvishy. |
 | **Stockvish Dragonite v1.4 (qualifier)** | 2026-12-22 08:32 – 19:59 | Stockvishy | `d26eae8` | **922-778** in 1700 games · ladder rating 1532<br>arm greedy: 739-650<br>arm lookahead: 0-0<br>arm minimax: 56-44<br>arm aggressive: 0-0<br>arm cautious: 59-37<br>arm erratic: 59-41 | v1.3 with its position bugs fixed (last move and Encore, guessed Choice locks, Unburden, Supreme Overlord, entry hazards) and refit models; 16 team and play style pairs, shuffled together; Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. The qualifier (the owner, Dec 22): v1.3's five best pairs by performance rating, plus the ten circuit teams v1.3 had not played and Mega Floette Goodstuff with Life Orb Kingambit in place of Mega Garchomp-Z (added by the owner), each on greedy. 100 games each, dealt in rounds of all 16 in random order, with no early stop. The best six go on. After it, a 100-game trial (the owner, Dec 22) of Mega Froslass + Mega Staraptor, the list that won MetaVGC Arena 6, on greedy; it isn't one of the 16. |
 | **Stockvish Dragonite v1.3** | 2026-12-21 07:12 – 08:32 | Stockvishy | `b91ef07` | **2172-2016** in 4188 games · ladder rating 1514<br>arm greedy: 359-334<br>arm lookahead: 341-354<br>arm minimax: 360-340<br>arm aggressive: 387-313<br>arm cautious: 363-337<br>arm erratic: 362-338 | v1.2's six engine-backed play styles with the v1.3 models and an endgame search: the value net vnet_v13, a human model refit with our ladder opponents' choices (human_policy_v13f), and once 5 or fewer Pokémon are left in total, a lookahead to the battle's end (te=5). Memory of opponents carries over from v1.2 (kept local); every team: Mega Floette Goodstuff first, then Mega Floette + Mega Garchomp-Z (Dragapult), then the rest of the 11-team rotation in order, then the Mega Gengar / Incineroar Perish trap (teamfiles order in the ladder notes); Reg M-D only, one team × style combo at a time, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Frozen at b91ef07 (the ladder client carries v1.2's search watchdog and --team-block patches). The owner, 07:11 UTC Dec 21: v1.2 stops, v1.3 starts now; 200 games of every team × style combo, starting with Mega Floette Goodstuff; the two-Mega Garchomp-Z Floette team joins the circuit. A combo that loses 101 games before 200 is marked unviable and dropped. Stopped after The Martyrs (the owner, Dec 22): the qualifier on v1.4 replaces the rest of its circuit. |
 | **Stockvish Dragonite v1.2** | 2026-12-20 21:31 – 07:12 | Stockvishy, Stockvish 1.0 | `f732bc5` | **549-415** in 964 games · ladder rating 1403<br>arm greedy: 285-259<br>arm lookahead: 149-103<br>arm minimax: 34-12<br>arm aggressive: 35-9<br>arm cautious: 23-13<br>arm erratic: 23-19 | The six play styles backed by the engine: each runs the 2 s search (team preview 2.4 s) with the Reg M-D value network and human policy, an adaptive prior (ad) and a memory of opponents met before (sets, picks and leads by name; kept local), and picks from the search's result in its style's character. greedy is the 1.1 candidate plus memory and the adaptive prior; rotation of all 11 of our teams (teams/showdown-teams.txt), one team × style pair dealt per game from a shuffled deck; Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious. Plays in one deck with the pilot campaign (the owner doubled it): 11 teams × 12 styles, the teambuilder's six and these six, dealt evenly, about 167 games per team × style pair each, about 22,000 games in all. From Dec 21 (the owner): one team × style combo at a time, 10 games at once, 250 games per combo, then the next combo; a combo that loses 126 games before 250 is marked unviable and dropped. Stopped at 07:12 UTC Dec 21 (the owner: go to v1.3 now; v1.2 may come back later). Its slate got to Team S greedy (250, 130-120), Team S lookahead (214 of 250) and the added Mega Gengar / Incineroar Perish trap greedy (unviable, 123-126). |
@@ -16473,6 +16473,18 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 16427 | 2026-12-25 12:07 | salamence-1.1 ace1 | StockvishSalamence | Loss | 6 | 1819 → 1800 | 1843 | Basculegion, Dragonite, Kingambit, Sneasler | Regidrago, Froslass, Sneasler, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223162) · [file](replays/battle-gen9championsvgc2026regmd-2734223162.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223162.log) |
 | 16428 | 2026-12-25 12:07 | 1.5 greedy | Stockvishy | **Win** | 7 | 1838 → 1858 | 1856 | Sneasler, Indeedee-F, Charizard, Regidrago | Dragapult, Kingambit, Farigiraf, Camerupt | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223232) · [file](replays/battle-gen9championsvgc2026regmd-2734223232.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223232.log) |
 | 16429 | 2026-12-25 12:07 | tyranitar-1.8 ace3 | StockvishTyranitar | **Win** | 8 | 1999 → 2020 | 2008 | Annihilape, Arcanine-Hisui, Rillaboom | Kingambit, Rillaboom, Basculegion, Salamence | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223328) · [file](replays/battle-gen9championsvgc2026regmd-2734223328.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223328.log) |
+| 16430 | 2026-12-25 12:07 | 1.5 cautious | Stockvishy | **Win** | 6 | 1858 → 1876 | 1820 | Kingambit, Sneasler, Basculegion, Dragonite | Froslass, Dragapult, Heatran, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223339) · [file](replays/battle-gen9championsvgc2026regmd-2734223339.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223339.log) |
+| 16431 | 2026-12-25 12:08 | 1.5 cautious | Stockvishy | **Win** | 7 | 1876 → 1893 | 1827 | Farigiraf, Golisopod, Pelipper, Garchomp | Regidrago, Sneasler, Heatran, Froslass | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223554) · [file](replays/battle-gen9championsvgc2026regmd-2734223554.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223554.log) |
+| 16432 | 2026-12-25 12:09 | salamence-1.1 ace1 | StockvishSalamence | Loss | 11 | 1800 → 1782 | 1823 | Kingambit, Farigiraf, Basculegion, Sneasler | Sneasler, Froslass, Archaludon, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223677) · [file](replays/battle-gen9championsvgc2026regmd-2734223677.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223677.log) |
+| 16433 | 2026-12-25 12:09 | 1.5 cautious | Stockvishy | Loss | 9 | 1893 → 1879 | 1999 | Annihilape, Raichu, Kingambit, Rillaboom | Sneasler, Salamence, Basculegion, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223693) · [file](replays/battle-gen9championsvgc2026regmd-2734223693.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223693.log) |
+| 16434 | 2026-12-25 12:10 | tyranitar-1.8 ace3 | StockvishTyranitar | **Win** | 3 | 2020 → 2032 | 1860 | Salamence, Annihilape | Whimsicott, Glimmora, Garchomp, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223837) · [file](replays/battle-gen9championsvgc2026regmd-2734223837.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223837.log) |
+| 16435 | 2026-12-25 12:10 | 1.5 cautious | Stockvishy | **Win** | 7 | 1879 → 1893 | 1793 | Arcanine-Hisui, Kingambit, Annihilape, Salamence | Regidrago, Heatran, Sneasler, Froslass | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223887) · [file](replays/battle-gen9championsvgc2026regmd-2734223887.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223887.log) |
+| 16436 | 2026-12-25 12:10 | salamence-1.1 ace1 | StockvishSalamence | **Win** | 10 | 1766 → 1788 | 1804 | Kingambit, Farigiraf, Basculegion | Heatran, Annihilape, Rillaboom, Froslass | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223922) · [file](replays/battle-gen9championsvgc2026regmd-2734223922.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223922.log) |
+| 16437 | 2026-12-25 12:10 | tyranitar-1.8 ace3 | StockvishTyranitar | Loss | 9 | 2032 → 2012 | 2025 | Salamence, Arcanine-Hisui, Kingambit, Annihilape | Whimsicott, Charizard, Regidrago, Farigiraf | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223973) · [file](replays/battle-gen9championsvgc2026regmd-2734223973.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223973.log) |
+| 16438 | 2026-12-25 12:10 | salamence-1.1 ace1 | StockvishSalamence | Loss | 8 | 1782 → 1766 | 1853 | Dragonite, Sneasler, Basculegion, Kingambit | Politoed, Golisopod, Archaludon, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223986) · [file](replays/battle-gen9championsvgc2026regmd-2734223986.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223986.log) |
+| 16439 | 2026-12-25 12:10 | 1.5 cautious | Stockvishy | **Win** | 10 | 1893 → 1912 | 1853 | Raichu, Salamence, Kingambit, Basculegion | Pelipper, Basculegion-F, Garchomp, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734223998) · [file](replays/battle-gen9championsvgc2026regmd-2734223998.html) · [log](logs/battle-gen9championsvgc2026regmd-2734223998.log) |
+| 16440 | 2026-12-25 12:11 | 1.8 ace4 | StockvishDragonite | Loss | 7 | 2133 → 2108 | 2045 | Ceruledge, Staraptor, Glimmora, Kingambit | Sneasler, Indeedee, Arcanine-Hisui, Salamence | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734224114) · [file](replays/battle-gen9championsvgc2026regmd-2734224114.html) · [log](logs/battle-gen9championsvgc2026regmd-2734224114.log) |
+| 16441 | 2026-12-25 12:11 | salamence-1.1 ace1 | StockvishSalamence | Loss | 9 | 1788 → 1767 | 1772 | Farigiraf, Sneasler, Kingambit, Basculegion | Regidrago, Froslass, Kingambit, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734224127) · [file](replays/battle-gen9championsvgc2026regmd-2734224127.html) · [log](logs/battle-gen9championsvgc2026regmd-2734224127.log) |
 
 ## Opponents' teams
 
@@ -162733,6 +162745,114 @@ Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
 - Basculegion (fainted): Protect, Last Respects
 - Salamence (fainted): @ Salamencite · Intimidate · → Salamence-Mega · Protect, Hyper Voice
 
+### 16430. Win in 6 turns (2026-12-25)
+
+Team preview: Heatran, Rillaboom, Primarina, Froslass, Sneasler, Dragapult
+
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil
+- Dragapult (fainted)
+- Heatran (fainted): Heat Wave, Earth Power
+- Primarina (fainted): Protect, Moonblast
+
+### 16431. Win in 7 turns (2026-12-25)
+
+Team preview: Regidrago, Kingambit, Sneasler, Basculegion, Froslass, Heatran
+
+- Regidrago (fainted): Dragon Energy
+- Sneasler (fainted): Dire Claw, Protect
+- Heatran (fainted): Heat Wave
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Protect, Blizzard
+
+### 16432. Loss in 11 turns (2026-12-25)
+
+Team preview: Sneasler, Archaludon, Basculegion, Salamence, Froslass, Kingambit
+
+- Sneasler (fainted): Close Combat
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+- Archaludon: Stamina · Dragon Pulse, Electro Shot, Aura Sphere
+- Basculegion (fainted): Protect, Wave Crash
+
+### 16433. Loss in 9 turns (2026-12-25)
+
+Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
+
+- Sneasler (fainted): Fake Out, Close Combat
+- Salamence: @ Salamencite · Intimidate · → Salamence-Mega · Tailwind, Hyper Voice, Protect
+- Basculegion (fainted): Wave Crash, Protect
+- Kingambit: @ Chople Berry · Kowtow Cleave, Low Kick, Protect
+
+### 16434. Win in 3 turns (2026-12-25)
+
+Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
+
+- Whimsicott (fainted)
+- Glimmora (fainted): Spiky Shield, Earth Power
+- Garchomp (fainted): Dragon Claw
+- Kingambit (fainted)
+
+### 16435. Win in 7 turns (2026-12-25)
+
+Team preview: Regidrago, Kingambit, Sneasler, Basculegion, Froslass, Heatran
+
+- Regidrago (fainted): Dragon Energy
+- Heatran (fainted): Heat Wave, Earth Power
+- Sneasler (fainted): @ White Herb · Fake Out, Dire Claw
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Blizzard
+
+### 16436. Win in 10 turns (2026-12-25)
+
+Team preview: Heatran, Rillaboom, Primarina, Froslass, Annihilape, Dragapult
+
+- Heatran (fainted): Flash Cannon, Protect, Heat Wave
+- Annihilape (fainted): @ Sitrus Berry · Bulk Up, Rage Fist, Protect, Drain Punch
+- Rillaboom (fainted): Wood Hammer, High Horsepower
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+
+### 16437. Loss in 9 turns (2026-12-25)
+
+Team preview: Regidrago, Charizard, Whimsicott, Farigiraf, Kingambit, Tyranitar
+
+- Whimsicott (fainted): @ Focus Sash · Tailwind
+- Charizard: @ Charizardite Y · → Charizard-Mega-Y · Scorching Sands, Weather Ball
+- Regidrago: Protect, Dragon Energy, Earth Power, Draco Meteor
+- Farigiraf: @ Sitrus Berry · Trick Room, Helping Hand, Thunderbolt
+
+### 16438. Loss in 8 turns (2026-12-25)
+
+Team preview: Politoed, Golisopod, Archaludon, Annihilape, Rillaboom, Dragapult
+
+- Politoed: Ice Beam
+- Golisopod: @ Golisopite · → Golisopod-Mega · Iron Head, Sucker Punch, Leech Life
+- Archaludon: Stamina · Electro Shot, Flash Cannon
+- Rillaboom: Grassy Glide
+
+### 16439. Win in 10 turns (2026-12-25)
+
+Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchomp
+
+- Pelipper (fainted): Tailwind
+- Basculegion-F (fainted): @ Focus Sash · Ice Beam, Muddy Water
+- Garchomp (fainted): Stomping Tantrum
+- Archaludon (fainted): @ Sitrus Berry · Stamina · Electro Shot, Dragon Pulse, Aura Sphere, Protect
+
+### 16440. Loss in 7 turns (2026-12-25)
+
+Team preview: Salamence, Arcanine-Hisui, Indeedee, Milotic, Metagross, Sneasler
+
+- Sneasler (fainted): @ Psychic Seed · Rock Slide, Throat Chop, Close Combat, Protect
+- Indeedee: Expanding Force, Imprison
+- Arcanine-Hisui (fainted): @ Focus Sash · Flare Blitz
+- Salamence: @ Salamencite · Intimidate · → Salamence-Mega · Hyper Voice
+
+### 16441. Loss in 9 turns (2026-12-25)
+
+Team preview: Regidrago, Kingambit, Sneasler, Basculegion, Froslass, Heatran
+
+- Regidrago: Dragon Energy
+- Froslass (fainted): @ Froslassite · → Froslass-Mega · Aurora Veil, Blizzard
+- Kingambit (fainted): @ Chople Berry · Kowtow Cleave, Iron Head, Sucker Punch
+- Sneasler: Fake Out, Dire Claw
+
 ## Stockvish Bot: Stockvish Dragonite v1.5 (the best six)'s picks
 
 One team and play style at a time, 250 games each, then the next pick.
@@ -162767,7 +162887,7 @@ One team and play style at a time, 250 games each, then the next pick.
 | 1 | Team A Fake Out (forge) | greedy | 182-68 | a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams |
 | 2 | Team A (run5 built-02) | greedy | 177-73 | 149-50 on the ladder, our best record |
 | 3 | Recommended S (ladder Snow) | cautious | 154-96 | 125-71 on the ladder, second best |
-| 4 | Team S (ladder Snow); Dragonite spreads | cautious | 25-7 | the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games |
+| 4 | Team S (ladder Snow); Dragonite spreads | cautious | 25-8 | the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games |
 
 ## StockvishTyranitar: Stockvish Tyranitar v1.3's picks
 
@@ -162818,7 +162938,7 @@ One team and play style at a time, 250 games each, then the next pick.
 |---|---|---|---|---|
 | 1 | Team S with Milotic; Tyranitar spreads | mixed | 154-96 | In place of Glimmora, Milotic won 2.8 ± 2.6 points more than tuned Team S: 503 to 470 of 700 Showdown games against Dragonite v1.7, and 2.0 ± 3.1 points in 800 simulated ladder games each |
 | 2 | Team S (ladder Snow); Tyranitar spreads | mixed | 167-83 | Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each |
-| 3 | Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads | mixed | 152-81 | with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games |
+| 3 | Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads | mixed | 153-82 | with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games |
 
 ## StockvishSalamence: Stockvish Salamence v1.0's picks
 
@@ -162837,99 +162957,99 @@ One team and play style at a time, 250 games each, then the next pick.
 
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
-| 1 | Team A Fake Out (forge) | its own | 96-88 | Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams |
+| 1 | Team A Fake Out (forge) | its own | 97-91 | Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams |
 
 ## Best team and play style: Stockvish Dragonite v1.5
 
-All 19 teams in all 6 play styles, shuffled together: 3121 games so far, round 1 of 4, to 30 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
+All 19 teams in all 6 play styles, shuffled together: 3126 games so far, round 1 of 4, to 30 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
 
 | # | Team | Style | Rating | Record | Still in |
 |---|---|---|---|---|---|
-| 1 | Charizard sun: Mega Charizard-Y + Mega Metagross | cautious | 1808 ±41 | 16-8 | yes |
-| 2 | Charizard sun: Mega Charizard-Y + Mega Metagross | lookahead | 1803 ±41 | 16-7 | yes |
-| 3 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1790 ±31 | 50-28 | yes |
-| 4 | Team A (run5 built-02) | cautious | 1774 ±31 | 53-31 | yes |
-| 5 | Charizard sun: Mega Charizard-Y + Mega Metagross | greedy | 1774 ±41 | 12-9 | yes |
-| 6 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1773 ±31 | 48-27 | yes |
-| 7 | Charizard sun: Mega Charizard-Y + Mega Metagross | aggressive | 1773 ±45 | 6-1 | no |
-| 8 | Team A (run5 built-02) | lookahead | 1769 ±37 | 21-9 | yes |
-| 9 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1767 ±36 | 20-10 | yes |
-| 10 | Team A-Volcarona (run6 built-04) | cautious | 1761 ±38 | 18-12 | yes |
-| 11 | Charizard sun: Mega Charizard-Y + Mega Metagross | erratic | 1761 ±41 | 11-13 | yes |
+| 1 | Charizard sun: Mega Charizard-Y + Mega Metagross | cautious | 1809 ±41 | 16-8 | yes |
+| 2 | Charizard sun: Mega Charizard-Y + Mega Metagross | lookahead | 1802 ±41 | 16-7 | yes |
+| 3 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | cautious | 1794 ±30 | 51-28 | yes |
+| 4 | Team A (run5 built-02) | cautious | 1778 ±31 | 54-31 | yes |
+| 5 | Mega Salamence + Kingambit + Arcanine-Hisui | cautious | 1775 ±31 | 49-28 | yes |
+| 6 | Charizard sun: Mega Charizard-Y + Mega Metagross | greedy | 1774 ±41 | 12-9 | yes |
+| 7 | Charizard sun: Mega Charizard-Y + Mega Metagross | aggressive | 1772 ±45 | 6-1 | no |
+| 8 | Team A (run5 built-02) | lookahead | 1770 ±37 | 21-9 | yes |
+| 9 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | lookahead | 1768 ±36 | 20-10 | yes |
+| 10 | Team A-Volcarona (run6 built-04) | cautious | 1763 ±38 | 18-12 | yes |
+| 11 | Charizard sun: Mega Charizard-Y + Mega Metagross | erratic | 1760 ±41 | 11-13 | yes |
 | 12 | Charizard sun: Mega Charizard-Y + Mega Metagross | minimax | 1757 ±45 | 7-3 | no |
 | 13 | Team A-Volcarona (run6 built-04) | lookahead | 1757 ±38 | 19-11 | yes |
-| 14 | Recommended S (ladder Snow) | cautious | 1749 ±37 | 17-13 | yes |
+| 14 | Recommended S (ladder Snow) | cautious | 1750 ±37 | 17-13 | yes |
 | 15 | Team A-Volcarona (run6 built-04) | greedy | 1749 ±37 | 20-10 | yes |
 | 16 | Team A-Volcarona (run6 built-04) | erratic | 1748 ±38 | 21-9 | yes |
 | 17 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | greedy | 1741 ±30 | 46-36 | yes |
-| 18 | Team A (run5 built-02) | erratic | 1735 ±37 | 17-13 | yes |
-| 19 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1734 ±37 | 18-7 | no |
-| 20 | Mega Floette Goodstuff (Kingambit) | cautious | 1733 ±37 | 22-8 | yes |
-| 21 | Recommended S (ladder Snow) | lookahead | 1733 ±38 | 17-13 | yes |
-| 22 | Team A (run5 built-02) | aggressive | 1732 ±38 | 14-9 | no |
-| 23 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1730 ±36 | 20-10 | yes |
-| 24 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1730 ±37 | 18-12 | no |
+| 18 | Team A (run5 built-02) | erratic | 1736 ±37 | 17-13 | yes |
+| 19 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | minimax | 1735 ±37 | 18-7 | no |
+| 20 | Mega Floette Goodstuff (Kingambit) | cautious | 1735 ±37 | 22-8 | yes |
+| 21 | Team A (run5 built-02) | aggressive | 1733 ±38 | 14-9 | no |
+| 22 | Recommended S (ladder Snow) | lookahead | 1732 ±38 | 17-13 | yes |
+| 23 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | aggressive | 1731 ±37 | 18-12 | no |
+| 24 | Mega Salamence + Kingambit + Arcanine-Hisui | erratic | 1731 ±36 | 20-10 | yes |
 | 25 | Team A-Volcarona (run6 built-04) | aggressive | 1730 ±39 | 15-10 | no |
-| 26 | Team A (run5 built-02) | minimax | 1728 ±39 | 14-6 | no |
-| 27 | Recommended S (ladder Snow) | erratic | 1727 ±38 | 21-9 | yes |
-| 28 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1727 ±36 | 15-15 | yes |
-| 29 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1727 ±36 | 15-15 | yes |
-| 30 | Torkoal sun: Mega Delphox + Mega Staraptor | cautious | 1726 ±41 | 12-12 | yes |
+| 26 | Team A (run5 built-02) | minimax | 1729 ±39 | 14-6 | no |
+| 27 | Torkoal sun: Mega Delphox + Mega Staraptor | cautious | 1728 ±41 | 12-12 | yes |
+| 28 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | erratic | 1727 ±36 | 15-15 | yes |
+| 29 | Mega Salamence + Kingambit + Arcanine-Hisui | lookahead | 1727 ±36 | 15-15 | yes |
+| 30 | Recommended S (ladder Snow) | erratic | 1727 ±38 | 21-9 | yes |
 | 31 | Team A (run5 built-02) | greedy | 1726 ±37 | 15-15 | yes |
-| 32 | Torkoal sun: Mega Delphox + Mega Staraptor | lookahead | 1721 ±41 | 12-13 | yes |
+| 32 | Torkoal sun: Mega Delphox + Mega Staraptor | lookahead | 1720 ±41 | 12-13 | yes |
 | 33 | Team A-Volcarona (run6 built-04) | minimax | 1720 ±40 | 12-9 | no |
 | 34 | Recommended S (ladder Snow) | greedy | 1719 ±37 | 18-12 | yes |
-| 35 | Team B (run3 built-02) | lookahead | 1718 ±38 | 14-14 | yes |
-| 36 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1718 ±37 | 17-9 | no |
+| 35 | Mega Salamence + Kingambit + Arcanine-Hisui | aggressive | 1719 ±37 | 17-9 | no |
+| 36 | Team B (run3 built-02) | lookahead | 1718 ±38 | 14-14 | yes |
 | 37 | Team B (run3 built-02) | erratic | 1715 ±38 | 21-9 | yes |
-| 38 | Mega Floette Goodstuff (Kingambit) | lookahead | 1714 ±37 | 19-11 | yes |
+| 38 | Team B (run3 built-02) | cautious | 1715 ±38 | 16-14 | yes |
 | 39 | Mega Salamence + Kingambit + Arcanine-Hisui | greedy | 1714 ±30 | 37-38 | yes |
-| 40 | Team B (run3 built-02) | cautious | 1714 ±38 | 16-14 | yes |
-| 41 | Torkoal sun: Mega Delphox + Mega Staraptor | greedy | 1711 ±43 | 11-6 | yes |
+| 40 | Mega Floette Goodstuff (Kingambit) | lookahead | 1714 ±37 | 19-11 | yes |
+| 41 | Torkoal sun: Mega Delphox + Mega Staraptor | greedy | 1710 ±43 | 11-6 | yes |
 | 42 | Team B (run3 built-02) | aggressive | 1710 ±38 | 18-9 | no |
 | 43 | Mega Tyranitar Sand | lookahead | 1707 ±38 | 19-11 | yes |
-| 44 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1704 ±37 | 18-12 | yes |
-| 45 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | cautious | 1704 ±43 | 9-9 | yes |
+| 44 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | cautious | 1705 ±43 | 9-9 | yes |
+| 45 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1704 ±37 | 18-12 | yes |
 | 46 | Recommended S (ladder Snow) | aggressive | 1703 ±40 | 10-10 | no |
 | 47 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1703 ±37 | 21-9 | yes |
 | 48 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | lookahead | 1700 ±43 | 10-10 | yes |
-| 49 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1698 ±38 | 20-10 | no |
-| 50 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1698 ±37 | 18-12 | yes |
+| 49 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | cautious | 1699 ±37 | 18-12 | yes |
+| 50 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1698 ±38 | 20-10 | no |
 | 51 | Recommended S (ladder Snow) | minimax | 1697 ±38 | 15-12 | no |
 | 52 | Torkoal sun: Mega Delphox + Mega Staraptor | aggressive | 1696 ±46 | 4-2 | no |
-| 53 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1695 ±37 | 15-14 | no |
-| 54 | Mega Tyranitar Sand | cautious | 1694 ±38 | 15-15 | yes |
+| 53 | Mega Tyranitar Sand | cautious | 1696 ±38 | 15-15 | yes |
+| 54 | Mega Salamence + Kingambit + Arcanine-Hisui | minimax | 1695 ±36 | 15-14 | no |
 | 55 | Mega Floette Goodstuff (Kingambit) | minimax | 1692 ±38 | 20-9 | no |
 | 56 | Team B (run3 built-02) | greedy | 1691 ±37 | 15-15 | yes |
-| 57 | Torkoal sun: Mega Delphox + Mega Staraptor | erratic | 1689 ±43 | 6-11 | yes |
-| 58 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1687 ±37 | 15-15 | yes |
-| 59 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | erratic | 1686 ±43 | 11-9 | yes |
-| 60 | Mega Tyranitar Sand | greedy | 1686 ±37 | 19-11 | yes |
-| 61 | Team B (run3 built-02) | minimax | 1685 ±39 | 13-10 | no |
-| 62 | Torkoal sun: Mega Delphox + Mega Staraptor | minimax | 1684 ±45 | 5-4 | no |
-| 63 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1684 ±37 | 17-13 | yes |
-| 64 | Mega Floette Goodstuff (Kingambit) | greedy | 1682 ±37 | 14-16 | yes |
-| 65 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | cautious | 1682 ±42 | 11-10 | yes |
-| 66 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1681 ±37 | 13-17 | yes |
-| 67 | Mega Gardevoir + Indeedee Trick Room | cautious | 1680 ±41 | 8-9 | no |
-| 68 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1679 ±37 | 12-18 | yes |
-| 69 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1679 ±37 | 17-13 | yes |
-| 70 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1678 ±37 | 17-13 | yes |
+| 57 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | cautious | 1690 ±42 | 12-10 | yes |
+| 58 | Torkoal sun: Mega Delphox + Mega Staraptor | erratic | 1689 ±43 | 6-11 | yes |
+| 59 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1688 ±37 | 15-15 | yes |
+| 60 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | erratic | 1686 ±43 | 11-9 | yes |
+| 61 | Mega Tyranitar Sand | greedy | 1686 ±37 | 19-11 | yes |
+| 62 | Team B (run3 built-02) | minimax | 1685 ±39 | 13-10 | no |
+| 63 | Torkoal sun: Mega Delphox + Mega Staraptor | minimax | 1684 ±45 | 5-4 | no |
+| 64 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1684 ±37 | 17-13 | yes |
+| 65 | Mega Floette Goodstuff (Kingambit) | greedy | 1682 ±37 | 14-16 | yes |
+| 66 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1682 ±37 | 13-17 | yes |
+| 67 | Mega Gardevoir + Indeedee Trick Room | cautious | 1681 ±41 | 8-9 | no |
+| 68 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1679 ±37 | 17-13 | yes |
+| 69 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1679 ±37 | 12-18 | yes |
+| 70 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1679 ±37 | 17-13 | yes |
 | 71 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1676 ±37 | 17-13 | yes |
-| 72 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1674 ±37 | 18-12 | yes |
-| 73 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | aggressive | 1674 ±46 | 4-2 | no |
-| 74 | Mega Froslass + Regieleki Aurora Veil | cautious | 1669 ±37 | 15-15 | yes |
-| 75 | Mega Floette Goodstuff (Kingambit) | aggressive | 1668 ±39 | 8-13 | no |
-| 76 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1667 ±37 | 16-14 | yes |
-| 77 | Mega Tyranitar Sand | aggressive | 1667 ±40 | 9-9 | no |
-| 78 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | lookahead | 1667 ±43 | 7-12 | yes |
+| 72 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | aggressive | 1674 ±46 | 4-2 | no |
+| 73 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1674 ±37 | 18-12 | yes |
+| 74 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | lookahead | 1670 ±43 | 7-12 | yes |
+| 75 | Mega Froslass + Regieleki Aurora Veil | cautious | 1670 ±37 | 15-15 | yes |
+| 76 | Mega Floette Goodstuff (Kingambit) | aggressive | 1668 ±39 | 8-13 | no |
+| 77 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1667 ±37 | 16-14 | yes |
+| 78 | Mega Tyranitar Sand | aggressive | 1667 ±40 | 9-9 | no |
 | 79 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1667 ±39 | 13-12 | no |
 | 80 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1666 ±39 | 18-12 | no |
 | 81 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1665 ±37 | 14-16 | yes |
 | 82 | Mega Gardevoir + Indeedee Trick Room | erratic | 1664 ±41 | 10-7 | no |
 | 83 | Mega Floette Goodstuff (Kingambit) | erratic | 1663 ±37 | 11-19 | yes |
 | 84 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | greedy | 1662 ±42 | 7-14 | yes |
-| 85 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1659 ±37 | 16-14 | yes |
+| 85 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1658 ±37 | 16-14 | yes |
 | 86 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1658 ±38 | 14-14 | no |
 | 87 | Mega Tyranitar Sand | erratic | 1657 ±37 | 12-18 | yes |
 | 88 | Mega Tyranitar Sand | minimax | 1657 ±39 | 12-10 | no |
@@ -162937,24 +163057,24 @@ All 19 teams in all 6 play styles, shuffled together: 3121 games so far, round 1
 | 90 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1655 ±37 | 14-16 | yes |
 | 91 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1654 ±38 | 13-11 | no |
 | 92 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1653 ±37 | 14-16 | yes |
-| 93 | Mega Froslass + Regieleki Aurora Veil | greedy | 1652 ±37 | 15-15 | yes |
-| 94 | Mega Froslass + Regieleki Aurora Veil | erratic | 1652 ±37 | 16-14 | yes |
-| 95 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1652 ±38 | 15-11 | no |
-| 96 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1651 ±38 | 13-17 | no |
-| 97 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1651 ±38 | 12-13 | no |
-| 98 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | minimax | 1650 ±46 | 2-5 | no |
-| 99 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | greedy | 1649 ±42 | 9-12 | yes |
-| 100 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1649 ±38 | 14-12 | no |
-| 101 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | erratic | 1645 ±43 | 6-11 | yes |
-| 102 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | minimax | 1640 ±46 | 5-3 | no |
+| 93 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | greedy | 1653 ±42 | 9-12 | yes |
+| 94 | Mega Froslass + Regieleki Aurora Veil | greedy | 1652 ±37 | 15-15 | yes |
+| 95 | Mega Froslass + Regieleki Aurora Veil | erratic | 1652 ±37 | 16-14 | yes |
+| 96 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1652 ±38 | 15-11 | no |
+| 97 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1651 ±38 | 13-17 | no |
+| 98 | Mega Floette + Mega Garchomp-Z (Dragapult) | minimax | 1650 ±38 | 12-13 | no |
+| 99 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | minimax | 1650 ±46 | 2-5 | no |
+| 100 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | aggressive | 1648 ±38 | 14-12 | no |
+| 101 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | erratic | 1648 ±43 | 6-11 | yes |
+| 102 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | minimax | 1644 ±46 | 5-3 | no |
 | 103 | Mega Raichu-Y + Mega Salamence Offense | minimax | 1640 ±39 | 9-13 | no |
 | 104 | Mega Gardevoir + Indeedee Trick Room | greedy | 1638 ±39 | 8-18 | no |
 | 105 | Mega Gardevoir + Indeedee Trick Room | minimax | 1636 ±41 | 8-11 | no |
-| 106 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | aggressive | 1631 ±46 | 0-6 | no |
+| 106 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | aggressive | 1635 ±46 | 0-6 | no |
 | 107 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | minimax | 1625 ±40 | 8-12 | no |
 | 108 | Mega Gengar + Incineroar Perish Trap (Taoka) | lookahead | 1616 ±39 | 12-13 | no |
 | 109 | Mega Froslass + Regieleki Aurora Veil | minimax | 1611 ±37 | 9-21 | no |
-| 110 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1608 ±39 | 9-16 | no |
+| 110 | Mega Gengar + Incineroar Perish Trap (Taoka) | cautious | 1610 ±39 | 9-16 | no |
 | 111 | Mega Gengar + Incineroar Perish Trap (Taoka) | greedy | 1605 ±39 | 11-10 | no |
 | 112 | Mega Gengar + Incineroar Perish Trap (Taoka) | aggressive | 1589 ±40 | 9-14 | no |
 | 113 | Mega Gengar + Incineroar Perish Trap (Taoka) | erratic | 1586 ±38 | 11-19 | no |
@@ -163055,7 +163175,7 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | The Martyrs | v1.3 | 40-53 (unviable) | 48-52 | 50-50 | 57-43 | 49-51 | 50-50 | 294-299 |
 | Team A (run5 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team A (run5 built-02) | **v1.4** | 59-41 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 60-41 |
-| Team A (run5 built-02) | **v1.5** | 164-65 | 21-9 | 14-6 | 14-9 | 53-31 | 17-13 | 438-182 |
+| Team A (run5 built-02) | **v1.5** | 164-65 | 21-9 | 14-6 | 14-9 | 54-31 | 17-13 | 439-182 |
 | Team B (run3 built-02) | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Team B (run3 built-02) | **v1.4** | 46-54 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 47-55 |
 | Team B (run3 built-02) | **v1.5** | 15-15 | 14-14 | 13-10 | 18-9 | 16-14 | 21-9 | 97-71 |
@@ -163076,7 +163196,7 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | **v1.5** | 14-16 | 13-17 | 8-12 | 14-12 | 17-13 | 16-14 | 82-84 |
 | Mega Salamence + Kingambit + Arcanine-Hisui | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Mega Salamence + Kingambit + Arcanine-Hisui | **v1.4** | 49-50 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 49-51 |
-| Mega Salamence + Kingambit + Arcanine-Hisui | **v1.5** | 37-38 | 15-15 | 15-14 | 17-9 | 48-27 | 20-10 | 152-113 |
+| Mega Salamence + Kingambit + Arcanine-Hisui | **v1.5** | 37-38 | 15-15 | 15-14 | 17-9 | 49-28 | 20-10 | 153-114 |
 | Mega Tyranitar Sand | v1.3 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 |
 | Mega Tyranitar Sand | **v1.4** | 55-45 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 56-45 |
 | Mega Tyranitar Sand | **v1.5** | 22-16 | 19-11 | 12-10 | 9-9 | 15-15 | 12-18 | 89-79 |
@@ -163084,7 +163204,7 @@ The engine-backed play styles on the ladder with each of our teams: 4188 games s
 | Mega Gengar + Incineroar Perish Trap (Taoka) | **v1.4** | 47-47 | 0-0 | 0-0 | 0-0 | 0-0 | 0-0 | 49-47 |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | **v1.5** | 11-10 | 12-13 | 6-17 | 9-14 | 9-16 | 11-19 | 58-89 |
 | **All** | **v1.4** | 739-650 | 0-0 | 56-44 | 0-0 | 59-37 | 59-41 | **922-778** |
-| **All** | **v1.5** | 889-638 | 302-228 | 203-190 | 219-184 | 535-383 | 392-321 | **2741-2023** |
+| **All** | **v1.5** | 889-638 | 302-228 | 203-190 | 219-184 | 539-384 | 392-321 | **2745-2024** |
 | **All** | v1.3 | 359-334 | 341-354 | 360-340 | 387-313 | 363-337 | 362-338 | **2172-2016** |
 
 ## Pilot campaign
@@ -163115,11 +163235,11 @@ The engine's games with each team (the pilot campaign has its own table above).
 |---|---|---|
 | Recommended S (ladder Snow) | 2172-1587 | 58% |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | 963-784 | 55% |
-| Team A (run5 built-02) | 1071-480 | 69% |
+| Team A (run5 built-02) | 1072-480 | 69% |
 | Mega Floette Goodstuff | 639-600 | 52% |
 | Mega Gardevoir + Indeedee Trick Room | 406-336 | 55% |
-| Mega Salamence + Kingambit + Arcanine-Hisui | 367-285 | 56% |
-| Team A Fake Out (forge) | 399-236 | 63% |
+| Mega Salamence + Kingambit + Arcanine-Hisui | 368-286 | 56% |
+| Team A Fake Out (forge) | 400-239 | 63% |
 | The Martyrs | 294-299 | 50% |
 | Mega Tyranitar Sand | 325-236 | 58% |
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 289-250 | 54% |
@@ -163129,16 +163249,16 @@ The engine's games with each team (the pilot campaign has its own table above).
 | Mega Raichu-Y + Mega Salamence Offense | 163-152 | 52% |
 | Team B (run3 built-02) | 166-145 | 53% |
 | Mega Froslass + Regieleki Aurora Veil | 151-159 | 49% |
-| Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | 167-108 | 61% |
+| Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | 168-108 | 61% |
 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | 144-128 | 53% |
 | Mega Floette Goodstuff (Kingambit) | 142-128 | 53% |
 | Team S with Milotic; Tyranitar spreads | 154-96 | 62% |
-| Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads | 153-82 | 65% |
+| Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads | 154-83 | 65% |
 | Charizard sun: Mega Charizard-Y + Mega Metagross | 68-41 | 62% |
 | Torkoal sun: Mega Delphox + Mega Staraptor | 50-48 | 51% |
-| Dual weather: Mega Charizard-Y + Pelipper + Archaludon | 38-54 | 41% |
+| Dual weather: Mega Charizard-Y + Pelipper + Archaludon | 39-54 | 42% |
 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | 43-49 | 47% |
-| Team S (ladder Snow); Dragonite spreads | 25-7 | 78% |
+| Team S (ladder Snow); Dragonite spreads | 25-8 | 76% |
 | Charizard-Y + Kingambit Psychic Terrain Tailwind | 12-5 | 71% |
 | Mega Gardevoir + Indeedee Trick Room; Tyranitar spreads | 6-3 | 67% |
 | Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads | 4-4 | 50% |
