@@ -22,6 +22,7 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | **full_n93_s11_ots** (2 s, 8 s, open sheets, against Salamence v1.1; build 72846b081) | n93 | plain | 400 | **43.2% [38.8, 47.7]**; to n44 on the same pairs -1.5 [-7.4, +4.4] | none |
 | **full_n114_s11_cts** (2 s, 8 s, closed sheets, against Salamence v1.1) | n114 | `belief=1:blind=0.3` | 400 | **53.0% [48.6, 57.4]** | none |
 | partial_n112_d18_cts (2 s, 8 s, closed; stopped, another machine played it) | n112 | `belief=1:blind=0.3` | 48 | 56.2% [45.5, 67.0] | none |
+| **full_n114_d18_ots** (2 s, 8 s, open sheets, against Dragonite v1.8) | n114 | plain | 400 | **52.2% [47.9, 56.6]** | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
