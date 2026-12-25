@@ -1,0 +1,205 @@
+|t:|1798198955
+|gametype|doubles
+|player|p1|Opponent|102|1883
+|player|p2|Stockvishy|266|1897
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798198963
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|196/196
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|turn|1
+|
+|t:|1798198965
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Archaludon|Snarl|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-damage|p1a: Heatran|89/100
+|-unboost|p1a: Heatran|spa|1
+|move|p2b: Golisopod|Leech Life|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|77/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798198968
+|switch|p2a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Froslass|Blizzard|p2b: Golisopod|[spread] p2a,p2b
+|-crit|p2a: Pelipper
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Pelipper|60/166
+|-damage|p2b: Golisopod|151/182
+|move|p1a: Heatran|Earth Power|p2a: Pelipper
+|-immune|p2a: Pelipper
+|move|p2b: Golisopod|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798198969
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798198971
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|196/196
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|130/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|53/100
+|-heal|p2b: Golisopod|182/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798198973
+|switch|p1b: Heatran|Heatran, L50, M|77/100
+|move|p2b: Golisopod|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|54/100
+|move|p1a: Regidrago|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|4/196
+|-unboost|p1a: Regidrago|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798198973
+|switch|p1a: Kingambit|Kingambit, L50, F|53/100
+|turn|5
+|
+|t:|1798198976
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798198978
+|switch|p2a: Pelipper|Pelipper, L50, F|60/166
+|turn|6
+|
+|t:|1798198980
+|move|p2a: Pelipper|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Pelipper
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Pelipper|1
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Pelipper|40/166
+|-damage|p2b: Golisopod|62/182
+|-status|p2b: Golisopod|brn
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|18/100
+|-heal|p2b: Golisopod|98/182 brn|[from] drain|[of] p1a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|87/182 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798198982
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|76/182 brn|[from] brn
+|upkeep
+|
+|t:|1798198982
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798198985
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Basculegion|173/195
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798198987
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Heatran|Earth Power|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|65/195
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1798198989
+|move|p2a: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|33/100
+|move|p1b: Heatran|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

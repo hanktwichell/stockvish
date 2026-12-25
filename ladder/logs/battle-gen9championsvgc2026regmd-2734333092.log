@@ -1,0 +1,204 @@
+|t:|1798222665
+|gametype|doubles
+|player|p1|Opponent|169|1869
+|player|p2|StockvishTyranitar|170|1983
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798222673
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Sinistcha|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798222675
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Archaludon
+|-damage|p1a: Archaludon|79/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|112/178
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798222677
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Ninetales|Blizzard|p1a: Archaludon|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Sinistcha
+|-damage|p1a: Archaludon|53/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-damage|p2b: Ceruledge|90/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|135/182|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798222679
+|move|p2a: Ninetales|Blizzard|p1a: Archaludon|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Archaludon
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|21/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-damage|p2b: Ceruledge|14/182
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-heal|p2b: Ceruledge|33/182|[from] drain|[of] p1b: Sinistcha
+|-damage|p2b: Ceruledge|3/182|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798222679
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798222681
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|86/100
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|28/100
+|-damage|p1b: Golisopod|71/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798222684
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|182/182
+|turn|5
+|
+|t:|1798222686
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Archaludon
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798222687
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|turn|6
+|
+|t:|1798222689
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|34/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Pelipper|[spread] 
+|-activate|p1a: Pelipper|move: Protect
+|-miss|p2a: Ninetales|p1b: Golisopod
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798222691
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Pelipper|Hurricane|p1: Golisopod|[notarget]
+|-fail|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798222693
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798222695
+|move|p2b: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|36/100
+|-damage|p2b: Staraptor|147/182|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|StockvishTyranitar

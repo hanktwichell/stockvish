@@ -1,0 +1,245 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734214393",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T11:28:08.000Z",
+ "version": "1.5",
+ "arm": "erratic",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734214393",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+  "ratingBefore": 1856,
+  "ratingAfter": 1882,
+  "preview": [
+   "Archaludon",
+   "Charizard",
+   "Farigiraf",
+   "Garchomp",
+   "Golisopod",
+   "Pelipper"
+  ],
+  "brought": [
+   "Garchomp",
+   "Golisopod",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Garchomp",
+   "Golisopod"
+  ],
+  "revealed": [
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": "Haban Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Sucker Punch",
+     "Iron Head"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1973,
+  "preview": [
+   "Gardevoir",
+   "Basculegion",
+   "Regidrago",
+   "Indeedee-F",
+   "Pikachu",
+   "Talonflame"
+  ],
+  "brought": [
+   "Regidrago",
+   "Talonflame",
+   "Gardevoir",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regidrago",
+   "Talonflame"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Talonflame",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Tough Claws",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=erratic:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4536",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.685",
+    "oppbring {\"mons\":[{\"name\":\"Gardevoir\",\"lead\":0.486,\"bring\":0.907},{\"name\":\"Basculegion\",\"lead\":0.168,\"bring\":0.774},{\"name\":\"Regidrago\",\"lead\":0.442,\"bring\":0.778},{\"name\":\"Indeedee-F\",\"lead\":0.353,\"bring\":0.652},{\"name\":\"Pikachu\",\"lead\":0.224,\"bring\":0.429},{\"name\":\"Talonflame\",\"lead\":0.326,\"bring\":0.460}],\"leads\":[{\"lead\":[\"Gardevoir\",\"Talonflame\"],\"p\":0.138},{\"lead\":[\"Gardevoir\",\"Regidrago\"],\"p\":0.126},{\"lead\":[\"Gardevoir\",\"Indeedee-F\"],\"p\":0.120},{\"lead\":[\"Regidrago\",\"Indeedee-F\"],\"p\":0.109},{\"lead\":[\"Regidrago\",\"Talonflame\"],\"p\":0.095}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4536",
+     "p": 0.973
+    },
+    {
+     "choice": "team 4615",
+     "p": 0.027
+    }
+   ],
+   "memory": 109
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2, move 2 1 mega",
+   "engine": true,
+   "info": [
+    "sims 62247 rows 61 cols 62 dets 4 value 0.702 time 2051 human 0.853"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 2 1 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.944",
+    "sims 100605 rows 61 cols 41 dets 4 value 0.964 time 2013 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 4 2",
+     "p": 0.88
+    },
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.119
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 66581 rows 61 cols 36 dets 4 value 0.981 time 2017 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 2 2",
+     "p": 0.589
+    },
+    {
+     "choice": "move 2, move 2 1",
+     "p": 0.411
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.973",
+    "sims 112992 rows 34 cols 6 dets 4 value 0.993 time 2001 human 0.876"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

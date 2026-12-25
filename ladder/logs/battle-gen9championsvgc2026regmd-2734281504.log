@@ -1,0 +1,165 @@
+|t:|1798213437
+|gametype|doubles
+|player|p1|Stockvishy|266|1709
+|player|p2|Opponent|169|1839
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798213446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798213449
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|126/172
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Dondozo|59/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-heal|p2a: Dondozo|65/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|71/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798213450
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|2
+|
+|t:|1798213453
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1a: Salamence|Draco Meteor|p2a: Dondozo
+|-damage|p2a: Dondozo|36/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Dondozo|Order Up|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Annihilape|Drain Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|22/100
+|
+|-heal|p2a: Dondozo|29/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|35/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798213455
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|3
+|
+|t:|1798213457
+|move|p2a: Dondozo|Wave Crash|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Dondozo|7/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|-damage|p1a: Rillaboom|198/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798213458
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1798213460
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|170/204
+|-damage|p2a: Rillaboom|90/100|[from] item: Life Orb
+|move|p2b: Tatsugiri|Muddy Water|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|126/204
+|cant|p1a: Rillaboom|flinch
+|
+|-heal|p2a: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|138/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798213462
+|move|p2a: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|89/202
+|-damage|p2a: Rillaboom|87/100|[from] item: Life Orb
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1a: Rillaboom
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Arcanine|101/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798213464
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Arcanine|Head Smash|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798213466
+|move|p2b: Tatsugiri|Muddy Water|p1b: Arcanine|[miss]
+|-miss|p2b: Tatsugiri|p1b: Arcanine
+|move|p1b: Arcanine|Head Smash|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|Stockvishy

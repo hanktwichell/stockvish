@@ -1,0 +1,168 @@
+|t:|1798213207
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2127
+|player|p2|Opponent|266|1966
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798213215
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|159/159
+|switch|p1b: Raichu|Raichu, L50, M|165/165
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798213220
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|60/165
+|move|p2a: Delphox|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|43/207
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798213222
+|switch|p1b: Glimmora|Glimmora, L50, M|159/159
+|turn|2
+|
+|t:|1798213228
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|20/100y
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/207
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798213231
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Delphox|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/159
+|move|p1b: Glimmora|Sludge Bomb|p2a: Delphox
+|-damage|p2a: Delphox|50/100g
+|
+|upkeep
+|turn|4
+|
+|t:|1798213233
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-crit|p2a: Delphox
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|upkeep
+|
+|t:|1798213234
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|1/207
+|-status|p2a: Basculegion|psn
+|turn|5
+|
+|t:|1798213236
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-damage|p2a: Basculegion|87/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798213238
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|54/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|98/178|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798213238
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|7
+|
+|t:|1798213241
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Sneasler|Gunk Shot|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|22/178
+|-status|p1b: Ceruledge|psn
+|
+|-damage|p1b: Ceruledge|0 fnt|[from] psn
+|faint|p1b: Ceruledge
+|upkeep
+|turn|8
+|
+|t:|1798213243
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|win|Opponent

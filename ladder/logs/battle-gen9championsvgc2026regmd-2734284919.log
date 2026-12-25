@@ -1,0 +1,122 @@
+|t:|1798214094
+|gametype|doubles
+|player|p1|Stockvishy|266|1839
+|player|p2|Opponent|169|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798214102
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798214105
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Sneasler|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|90/100
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p2a: Arcanine|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798214107
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798214110
+|move|p1a: Farigiraf|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|48/100
+|move|p1b: Basculegion|Last Respects|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|move|p2a: Arcanine|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|146/210
+|
+|upkeep
+|
+|t:|1798214111
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|turn|3
+|
+|t:|1798214113
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|117/210
+|move|p1b: Basculegion|Liquidation|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798214113
+|switch|p2a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|4
+|
+|t:|1798214115
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|153/207
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|23/100
+|
+|-heal|p2b: Milotic|29/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798214118
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Kingambit|Low Kick|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Basculegion|Liquidation|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|35/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798214120
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Stockvishy

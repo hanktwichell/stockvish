@@ -1,0 +1,232 @@
+|t:|1798202793
+|gametype|doubles
+|player|p1|Opponent|102|1699
+|player|p2|Stockvishy|266|1810
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|teampreview|4
+|
+|t:|1798202802
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798202810
+|switch|p2a: Golisopod|Golisopod, L50, M|182/182
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p1b: Excadrill|Rock Slide|p2a: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Golisopod|124/182
+|-damage|p2b: Garchomp|163/185
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Golisopod|113/182|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798202819
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Excadrill|Iron Head|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Golisopod|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-damage|p2a: Golisopod|64/182
+|move|p2a: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|18/100
+|-heal|p2a: Golisopod|143/182|[from] drain|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798202826
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Tyranitar|Knock Off|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Tyranitar|5/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-enditem|p2b: Garchomp|Haban Berry|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Garchomp
+|move|p2a: Golisopod|Leech Life|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798202828
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|4
+|
+|t:|1798202836
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Tyranitar|30/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Tyranitar|Rock Slide|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Golisopod|91/182
+|-damage|p2b: Archaludon|166/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|cant|p2a: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|178/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798202842
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Sinistcha|Strength Sap|p2a: Golisopod
+|-unboost|p2a: Golisopod|atk|1
+|move|p2a: Golisopod|Leech Life|p1b: Sinistcha
+|-damage|p1b: Sinistcha|66/100
+|-heal|p2a: Golisopod|120/182|[from] drain|[of] p1b: Sinistcha
+|-damage|p2a: Golisopod|90/182|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|190/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798202851
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p1a: Tyranitar|Knock Off|p2a: Golisopod
+|-damage|p2a: Golisopod|21/182
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|move|p2a: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2a: Golisopod|51/182|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798202852
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|7
+|
+|t:|1798202860
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|move|p2a: Golisopod|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|65/100
+|move|p1a: Excadrill|High Horsepower|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p2b: Archaludon|Dragon Pulse|p1b: Milotic
+|-damage|p1b: Milotic|50/100g
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798202860
+|switch|p2a: Pelipper|Pelipper, L50, F|166/166
+|turn|8
+|
+|t:|1798202870
+|move|p1a: Excadrill|Rock Slide|p2b: Archaludon|[spread] p2a,p2b
+|-supereffective|p2a: Pelipper|1
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Pelipper|88/166
+|-damage|p2b: Archaludon|188/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2a: Pelipper|Weather Ball|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|none
+|-heal|p2b: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798202871
+|switch|p1a: Sinistcha|Sinistcha, L50|66/100
+|turn|9
+|
+|t:|1798202874
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|10
+|
+|t:|1798202878
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Archaludon|Dragon Pulse|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798202881
+|move|p1a: Sinistcha|Protect||[still]
+|-fail|p1a: Sinistcha
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p2b: Archaludon|Dragon Pulse|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|win|Stockvishy

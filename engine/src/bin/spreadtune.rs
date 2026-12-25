@@ -19,6 +19,10 @@
 //! estimate is of what it picked because it looked good.
 //!
 //! `leads=FILE`, as in teameval: how field teams really preview; those teams are met in proportion to their games and make up `share` of all.
+//! `what=sets`: items and moves instead of spreads. The candidates of a member are its set with another item people give the species (one no
+//! teammate has) or with one move changed for another they use (`min=0.04`: by at least this share), then its best changes put together.
+//! Its spread stays, there are no features, and a worth may differ from the original's by `rest=0.02` (one standard deviation).
+//!
 //! `lock`: members (0-5) to leave alone. `sure=X` (default 0): how many standard errors a member's best must be ahead by to be taken. `log`: the
 //! games, a line each, with every candidate. `new=FILE`: no search, only the check, for the first team of FILE.
 use std::collections::HashMap;
@@ -39,12 +43,21 @@ const F: usize = 8;
 /// spread's own remainder.
 const PRIOR: [f64; F] = [0.17, 0.11, 0.21, 0.14, 0.14, 0.21, 0.14, 0.14];
 const REST: f64 = 0.006;
+static REST_SD: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
 
 #[derive(Clone)]
 struct Arm {
     sp: [u8; 6],
     nat: usize,
     f: [f64; F],
+    item: ItemId,
+    moves: Vec<MoveId>,
+}
+
+impl Arm {
+    fn put(&self, s: &mut PokemonSet) {
+        (s.sp, s.nature, s.item, s.moves) = (self.sp, self.nat, self.item, self.moves.clone());
+    }
 }
 
 /// One Pokémon of the field facing the member, tabled by the member's stat values.
@@ -60,6 +73,8 @@ struct Threat {
 struct Member {
     base: SpeciesId,
     forme: SpeciesId,
+    item: ItemId,
+    moves: Vec<MoveId>,
     att: usize,
     natures: Vec<usize>,
     threats: Vec<Threat>,
@@ -158,7 +173,7 @@ fn member(team: &[PokemonSet], mi: usize, field: &[(String, Vec<PokemonSet>)], p
         let our_spe = table(SPE, &|c| c.speed(us) as f32).iter().map(|&x| x as u32).collect();
         threats.push(Threat { hp: b.m(them).hp as f32, dout, dphys, dspec, their_spe: b.speed(them), our_spe });
     }
-    Member { base: me.species, forme, att, natures, threats, arms: vec![], locked: false }
+    Member { base: me.species, forme, item: me.item, moves: me.moves.clone(), att, natures, threats, arms: vec![], locked: false }
 }
 
 impl Member {
@@ -189,7 +204,18 @@ impl Member {
             return false;
         }
         let f = self.features(&sp, nat);
-        self.arms.push(Arm { sp, nat, f });
+        self.arms.push(Arm { sp, nat, f, item: self.item, moves: self.moves.clone() });
+        true
+    }
+
+    /// The original with another item and moves (`what=sets`).
+    fn add_set(&mut self, item: ItemId, moves: Vec<MoveId>) -> bool {
+        let same = |a: &Arm| a.item == item && moves.iter().all(|m| a.moves.contains(m));
+        if self.arms.iter().any(same) || self.arms.len() >= 250 {
+            return false;
+        }
+        let (sp, nat) = (self.arms[0].sp, self.arms[0].nat);
+        self.arms.push(Arm { sp, nat, f: [0.0; F], item, moves });
         true
     }
 
@@ -214,7 +240,7 @@ impl Member {
                 }
             }
         }
-        out.into_iter().map(|(sp, nat)| Arm { sp, nat, f: self.features(&sp, nat) }).collect()
+        out.into_iter().map(|(sp, nat)| Arm { sp, nat, f: self.features(&sp, nat), item: self.item, moves: self.moves.clone() }).collect()
     }
 }
 
@@ -332,7 +358,7 @@ fn fit(ms: &[Member], games: &[Game], weights: &[f64]) -> Post {
         for b in 0..na {
             p[(nf + a) * n + nf + b] = g[a * na + b];
         }
-        p[(nf + a) * n + nf + a] += 1.0 / REST.powi(2);
+        p[(nf + a) * n + nf + a] += 1.0 / REST_SD.get().unwrap_or(&REST).powi(2);
     }
     cholesky(&mut p, n);
     let mut post = Post { n, mean: r, l: p, at };
@@ -449,6 +475,24 @@ fn show(m: &Member, sp: &[u8; 6], nat: usize) -> String {
     format!("{} {}", dex().natures[nat].name, parts.join(" / "))
 }
 
+/// What an arm changes, in words.
+fn show_arm(m: &Member, a: usize, sets: bool) -> String {
+    let x = &m.arms[a];
+    if !sets {
+        return show(m, &x.sp, x.nat);
+    }
+    let d = dex();
+    let names = |v: Vec<&MoveId>| v.iter().map(|&&i| d.mv(i).name.clone()).collect::<Vec<_>>().join(", ");
+    let mut o = if a == 0 || x.item != m.item { format!("@ {} ", d.item(x.item).name) } else { String::new() };
+    let (new, old): (Vec<_>, Vec<_>) = (x.moves.iter().filter(|i| !m.moves.contains(i)).collect(), m.moves.iter().filter(|i| !x.moves.contains(i)).collect());
+    if a == 0 {
+        o += &names(x.moves.iter().collect());
+    } else if !new.is_empty() {
+        o += &format!("{} for {}", names(new), names(old));
+    }
+    o
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let kv: HashMap<String, String> = args[1..].iter().filter_map(|a| a.split_once('=').map(|(k, v)| (k.to_string(), v.to_string()))).collect();
@@ -482,11 +526,40 @@ fn main() {
     let mut rng = Xoshiro::new(seed0 ^ 0x7EA);
     println!("{name}: {} opponents", field.len());
 
+    let sets = get("what", "spreads") == "sets";
+    let min: f64 = get("min", "0.04").parse().unwrap();
+    if sets {
+        let _ = REST_SD.set(get("rest", "0.02").parse().unwrap());
+    }
     let mut ms: Vec<Member> = (0..team.len()).map(|i| member(team, i, &field, &|r| su.draw(r), 200, &mut rng)).collect();
     for (i, m) in ms.iter_mut().enumerate() {
         m.locked = locked.contains(&i);
         m.add(team[i].sp, team[i].nature);
         if m.locked {
+            continue;
+        }
+        if sets {
+            m.arms[0].f = [0.0; F];
+            let Some(u) = vgc::usage::usage().get_or_base(&d.sp(m.base).name) else { continue };
+            let stone = |x: ItemId| d.item(x).mega_stone.first().is_some();
+            for (x, _) in u.items.iter().filter(|x| x.1 >= min) {
+                if let Some(x) = d.item_id(x) {
+                    if !stone(m.item) && !stone(x) && team.iter().all(|t| t.item != x) {
+                        m.add_set(x, m.moves.clone());
+                    }
+                }
+            }
+            for (x, _) in u.moves.iter().filter(|x| x.1 >= min) {
+                let Some(x) = d.move_id(x) else { continue };
+                if m.moves.contains(&x) {
+                    continue;
+                }
+                for k in 0..m.moves.len() {
+                    let mut v = m.moves.clone();
+                    v[k] = x;
+                    m.add_set(m.item, v);
+                }
+            }
             continue;
         }
         // what people run, and the usual shapes with each nature
@@ -506,7 +579,7 @@ fn main() {
             }
         }
     }
-    let grids: Vec<Vec<Arm>> = ms.iter().map(|m| if m.locked { vec![] } else { m.grid() }).collect();
+    let grids: Vec<Vec<Arm>> = ms.iter().map(|m| if m.locked || sets { vec![] } else { m.grid() }).collect();
 
     let mut log: Vec<Game> = vec![];
     let mut nblock = 0usize;
@@ -521,6 +594,26 @@ fn main() {
         if round > 0 {
             for m in 0..ms.len() {
                 if ms[m].locked {
+                    continue;
+                }
+                if sets {
+                    // two good candidates put together: the item of one, and both their new moves where they fit
+                    let order = |w: &[f64]| (1..ms[m].arms.len()).max_by(|&x, &y| w[post.at[m] + x].total_cmp(&w[post.at[m] + y]));
+                    let mut mix = vec![];
+                    for _ in 0..12 {
+                        let (Some(x), Some(y)) = (order(&post.draw(&mut rng)), order(&post.draw(&mut rng))) else { continue };
+                        let (a, b, o) = (&ms[m].arms[x], &ms[m].arms[y], &ms[m].arms[0]);
+                        let mut v = a.moves.clone();
+                        for k in 0..v.len() {
+                            if v[k] == o.moves[k] && b.moves[k] != o.moves[k] && !v.contains(&b.moves[k]) {
+                                v[k] = b.moves[k];
+                            }
+                        }
+                        mix.push((if a.item != o.item { a.item } else { b.item }, v));
+                    }
+                    for (i, v) in mix {
+                        ms[m].add_set(i, v);
+                    }
                     continue;
                 }
                 let (mut added, mut tries) = (0, 0);
@@ -569,8 +662,10 @@ fn main() {
                         let mut arms = [0u8; 6];
                         for m in 0..ms.len() {
                             let a = if r.random(8) == 0 { r.random(ms[m].arms.len() as u32) as u8 } else { bests[r.random(400) as usize][m] };
-                            arms[m] = a;
-                            (t[m].sp, t[m].nature) = (ms[m].arms[a as usize].sp, ms[m].arms[a as usize].nat);
+                            // two of them can't hold the same item
+                            let i = ms[m].arms[a as usize].item;
+                            arms[m] = if t[..m].iter().any(|x| x.item == i) { 0 } else { a };
+                            ms[m].arms[arms[m] as usize].put(&mut t[m]);
                         }
                         out.push(Game { block: id as u32, y: su.play(&t, o, picks, seed), arms, came, stage: stage as u8 });
                     }
@@ -605,15 +700,15 @@ fn main() {
             (mu, (x.iter().map(|v| (v - mu).powi(2)).sum::<f64>() / x.len() as f64).sqrt())
         };
         let n = log.iter().filter(|g| g.came >> m & 1 == 1).count();
-        println!("\n{} (brought in {:.0}% of games; now {})", d.sp(ms[m].base).name, 100.0 * n as f64 / log.len() as f64, show(&ms[m], &ms[m].arms[0].sp, ms[m].arms[0].nat));
+        println!("\n{} (brought in {:.0}% of games; now {})", d.sp(ms[m].base).name, 100.0 * n as f64 / log.len() as f64, show_arm(&ms[m], 0, sets));
         for &a in order.iter().take(4) {
             let (mu, sd) = diff(a);
             let plays = log.iter().filter(|g| g.came >> m & 1 == 1 && g.arms[m] as usize == a).count();
-            println!("  {:+.2} ±{:.2} points when brought  {}  ({plays} games)", 100.0 * mu, 196.0 * sd, show(&ms[m], &ms[m].arms[a].sp, ms[m].arms[a].nat));
+            println!("  {:+.2} ±{:.2} points when brought  {}  ({plays} games)", 100.0 * mu, 196.0 * sd, show_arm(&ms[m], a, sets));
         }
         let (mu, sd) = diff(order[0]);
-        if order[0] != 0 && mu > sure * sd {
-            (new[m].sp, new[m].nature) = (ms[m].arms[order[0]].sp, ms[m].arms[order[0]].nat);
+        if order[0] != 0 && mu > sure * sd && !new.iter().enumerate().any(|(k, x)| k != m && x.item == ms[m].arms[order[0]].item) {
+            ms[m].arms[order[0]].put(&mut new[m]);
             println!("  taken");
         }
     }
@@ -622,7 +717,7 @@ fn main() {
         let mut o = String::new();
         for (m, x) in ms.iter().enumerate() {
             for (a, arm) in x.arms.iter().enumerate() {
-                o += &format!("arm {m} {a} {}\t{}\n", show(x, &arm.sp, arm.nat), arm.f.map(|v| format!("{v:.4}")).join(" "));
+                o += &format!("arm {m} {a} {}\t{}\n", show_arm(x, a, sets), arm.f.map(|v| format!("{v:.4}")).join(" "));
             }
         }
         for g in &log {
@@ -673,6 +768,6 @@ fn main() {
         }
     }
     if let Some(f) = kv.get("out") {
-        std::fs::write(f, format!("=== [gen9championsvgc2026regmd] {name}; Dragonite spreads ===\n\n{}\n", to_paste(&new))).unwrap();
+        std::fs::write(f, format!("=== [gen9championsvgc2026regmd] {name}; {} ===\n\n{}\n", if sets { "Dragonite sets" } else { "Dragonite spreads" }, to_paste(&new))).unwrap();
     }
 }

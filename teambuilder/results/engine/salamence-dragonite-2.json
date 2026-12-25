@@ -1,0 +1,73 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 900,
+ "seed": 9103,
+ "weights": "meta/tour-field-2/weights.json",
+ "against": [
+  "tour-field-2"
+ ],
+ "candidates": [
+  "p-dragonite-spreads"
+ ],
+ "seconds": 1348,
+ "engineStdout": [
+  ""
+ ],
+ "rows": [
+  {
+   "id": "p-dragonite-spreads",
+   "wr": 64.7,
+   "sd": 1.5,
+   "games": 904,
+   "bySet": {
+    "tour-field-2": 64.7
+   },
+   "per": {
+    "d01-incinero-mimikyu-raichu": "50/72",
+    "d02-farigira-heatran-primarin": "18/60",
+    "d03-dragapul-floettee-incinero": "38/54",
+    "d04-floettee-gholdeng-incinero": "41/54",
+    "d05-excadril-latios-primarin": "26/36",
+    "d06-basculeg-floettee-incinero": "17/32",
+    "d07-archalud-floettee-incinero": "31/32",
+    "d08-floettee-gengar-incinero": "26/32",
+    "d09-basculeg-charizar-floettee": "22/32",
+    "d10-charizar-froslass-garchomp": "21/32",
+    "d11-basculeg-froslass-kingambi": "25/30",
+    "d12-basculeg-floettee-heatran": "14/30",
+    "d13-archalud-basculeg-golisopo": "24/30",
+    "d14-heatran-kingambi-primarin": "13/26",
+    "d15-gholdeng-politoed-raichu": "17/26",
+    "d16-kingambi-primarin-raichu": "18/26",
+    "d17-delphox-incinero-kingambi": "14/26",
+    "d18-basculeg-kingambi-regielek": "22/24",
+    "d19-basculeg-froslass-heatran": "12/24",
+    "d20-archalud-charizar-grimmsna": "18/22",
+    "d21-gengar-hippowdo-incinero": "18/20",
+    "d22-basculeg-heatran-raichu": "2/20",
+    "d23-dondozo-gengar-incinero": "13/18",
+    "d24-basculeg-dragapul-froslass": "3/18",
+    "d25-charizar-farigira-glimmora": "6/14",
+    "d26-basculeg-heatran-ninetale": "9/14",
+    "d27-garchomp-goodrahi-heatran": "9/12",
+    "d28-excadril-milotic-salamenc": "10/10",
+    "d29-dragapul-gardevoi-heatran": "7/10",
+    "d30-archalud-gholdeng-pelipper": "3/8",
+    "d31-basculeg-charizar-dragapul": "6/6",
+    "d32-charizar-farigira-garchomp": "3/6",
+    "d33-archalud-basculeg-garchomp": "3/6",
+    "d34-dragonit-farigira-golisopo": "5/6",
+    "d35-basculeg-charizar-garchomp": "3/6",
+    "d36-basculeg-dragonit-kingambi": "3/6",
+    "d37-armaroug-froslass-glimmora": "2/4",
+    "d38-gardevoi-hawlucha-incinero": "4/4",
+    "d39-dondozo-dragapul-glimmora": "1/4",
+    "d40-delphox-maushold-rotomhea": "2/4",
+    "d41-archalud-dondozo-grimmsna": "1/2",
+    "d42-audino-farigira-gyarados": "2/2",
+    "d43-altaria-azumaril-mrmime": "1/2",
+    "d44-latios-ninetale-pyroar": "2/2"
+   }
+  }
+ ]
+}

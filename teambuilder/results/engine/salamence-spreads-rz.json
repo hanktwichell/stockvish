@@ -1,0 +1,59 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 270,
+ "seed": 9102,
+ "against": [
+  "regidrago-charizard"
+ ],
+ "candidates": [
+  "g-tyranitar-spreads",
+  "h-improver-tyranitar-spreads"
+ ],
+ "seconds": 805,
+ "engineStdout": [
+  "0.596 ±0.059  h-improver-tyranitar-spreads  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.537 ±0.059  g-tyranitar-spreads  Salamence / Annihilape / Raichu / Arcanine-Hisui / Kingambit / Rillaboom"
+ ],
+ "rows": [
+  {
+   "id": "h-improver-tyranitar-spreads",
+   "wr": 59.6,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 59.6
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "24/44",
+    "d05-basculeg-charizar-incinero": "15/18",
+    "d06-charizar-kecleon-regidrag": "28/34",
+    "f03-charizar-garchomp-kingambi": "11/28",
+    "f10-charizar-farigira-incinero": "16/28",
+    "f13-charizar-indeedee-metagros": "10/34",
+    "f40-charizar-gengar-kingambi": "24/26",
+    "f42-basculeg-charizar-farigira": "12/28",
+    "f44-charizar-metagros-regidrag": "21/30"
+   }
+  },
+  {
+   "id": "g-tyranitar-spreads",
+   "wr": 53.7,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 53.7
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "22/44",
+    "d05-basculeg-charizar-incinero": "6/18",
+    "d06-charizar-kecleon-regidrag": "24/34",
+    "f03-charizar-garchomp-kingambi": "10/28",
+    "f10-charizar-farigira-incinero": "19/28",
+    "f13-charizar-indeedee-metagros": "10/34",
+    "f40-charizar-gengar-kingambi": "20/26",
+    "f42-basculeg-charizar-farigira": "13/28",
+    "f44-charizar-metagros-regidrag": "21/30"
+   }
+  }
+ ]
+}

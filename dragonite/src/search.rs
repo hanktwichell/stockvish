@@ -1,0 +1,346 @@
+//! The search. Both sides choose at once, so every node is a matrix game over the two sides' likeliest joint choices
+//! (the policy's menu), solved by regret matching. A cell holds samples of the turn's chance; a sample's value is the
+//! network's until the tree grows below it, then its own game's. Growth goes where the current strategies go, with a
+//! share for each side's alternatives, and the values are carried back up after each step.
+//!
+//! At the root the opponent's hidden sets are several weighted worlds: one strategy of ours across all of them, one
+//! of theirs in each.
+//!
+//! The tree is Stockvish Salamence's (`salamence/src/search.rs` at v1.1). What is changed here: the opponent it expects at the
+//! root is, for the share the caller gives, a person as Dragonite's model of people sees them, memory of this opponent included.
+use salamence::net::*;
+use std::time::{Duration, Instant};
+use vgc::rng::{Rng, Xoshiro};
+use vgc::sim::choice::Choice;
+use vgc::sim::Ctx;
+use vgc::state::*;
+
+#[derive(Clone, Debug)]
+pub struct Params {
+    /// Menus: ours and theirs at the root, both inside the tree.
+    pub mine: usize,
+    pub theirs: usize,
+    pub inner: usize,
+    pub time: Duration,
+    /// Stop after this many growth steps (0: only the clock).
+    pub steps: usize,
+    /// Share of growth steps that look at one side's alternatives.
+    pub explore: f32,
+    /// Chance samples of a cell visited n times: `widen`·√n.
+    pub widen: f32,
+    /// Regret-matching rounds of a new node, a revisited one, and the root.
+    pub iters: [usize; 3],
+    /// Random legal choices added to each root menu (self-play, so that the policy can learn what it leaves out).
+    pub extra: usize,
+    /// Samples of every root cell before the tree grows.
+    pub base: usize,
+    pub depth: usize,
+    /// The weights of the opponent's types (people: `vgc::search::human`): like a person; like an engine that expects people;
+    /// like a strong player who is not exact (our own policy). The rest is best play. All zero: best play from both.
+    pub types: [f32; 3],
+    /// How sharply the engine type picks what it thinks best (win chance).
+    pub temp: f32,
+    /// How much the engine type also keeps to what our policy finds likely (a power of it).
+    pub sway: f32,
+}
+impl Default for Params {
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, types: [0.0; 3], temp: 0.05, sway: 0.5 } }
+}
+
+const LEAF: u32 = u32::MAX;
+#[derive(Copy, Clone)]
+struct Sample { v: f32, node: u32, seed: u64, n: u32 }
+
+pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
+impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
+
+struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32> }
+
+/// Regret matching (the "plus" kind, later rounds weighing more) on a game side 0 wants high; warm-started from the
+/// regrets in `g`. Returns the value under the average strategies, which it leaves in `g.mix`.
+pub fn solve(g: &mut Game, iters: usize) -> f32 {
+    let [n, k] = g.n;
+    if n == 1 && k == 1 { return g.m[0]; }
+    let mut x = vec![0f32; n]; let mut y = vec![0f32; k];
+    let mut sx = vec![0f32; n]; let mut sy = vec![0f32; k];
+    let mut ux = vec![0f32; n]; let mut uy = vec![0f32; k];
+    for t in 0..iters {
+        from_regrets(&g.reg[0], &mut x);
+        uy.fill(0.0);
+        for i in 0..n { if x[i] > 0.0 { let w = x[i]; for (u, m) in uy.iter_mut().zip(&g.m[i * k..(i + 1) * k]) { *u += w * m } } }
+        // the column side answers, then the row side answers it
+        from_regrets(&g.reg[1], &mut y);
+        let v: f32 = uy.iter().zip(&y).map(|(a, b)| a * b).sum();
+        for j in 0..k { g.reg[1][j] = (g.reg[1][j] + v - uy[j]).max(0.0) }
+        from_regrets(&g.reg[1], &mut y);
+        for i in 0..n { ux[i] = g.m[i * k..(i + 1) * k].iter().zip(&y).map(|(a, b)| a * b).sum() }
+        let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
+        for i in 0..n { g.reg[0][i] = (g.reg[0][i] + ux[i] - v).max(0.0) }
+        let w = (t + 1) as f32;
+        for i in 0..n { sx[i] += w * x[i] } for j in 0..k { sy[j] += w * y[j] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { g.mix[0][i] = sx[i] / tot } for j in 0..k { g.mix[1][j] = sy[j] / tot }
+    let mut v = 0.0;
+    for i in 0..n { let r: f32 = g.m[i * k..(i + 1) * k].iter().zip(&g.mix[1]).map(|(a, b)| a * b).sum(); v += r * g.mix[0][i] }
+    v
+}
+#[inline]
+fn from_regrets(r: &[f32], x: &mut [f32]) { let t: f32 = r.iter().sum(); if t > 1e-12 { for (a, b) in x.iter_mut().zip(r) { *a = b / t } } else { let u = 1.0 / x.len() as f32; x.fill(u) } }
+
+/// Several games (worlds with weights) in which side `me` must play one mix. Leaves the mixes in the games and
+/// returns the value for side 0.
+fn solve_worlds(w: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, lean: f32, model: &[Vec<f32>]) -> f32 {
+    let n = reg.len();
+    let mut x = vec![0f32; n]; let mut sx = vec![0f32; n]; let mut u = vec![0f32; n];
+    let sign = if me == 0 { 1.0 } else { -1.0 };
+    let mut ys: Vec<Vec<f32>> = w.iter().map(|z| vec![0.0; z.1.g.n[1 - me]]).collect();
+    let mut sy = ys.clone(); let mut so = ys.clone();
+    // each game with our choices as rows
+    let ms: Vec<Vec<f32>> = w.iter().map(|z| { let g = &z.1.g; let k = g.n[1 - me]; if me == 0 { g.m.clone() } else { let mut t = vec![0.0; n * k]; for i in 0..n { for j in 0..k { t[i * k + j] = g.m[j * n + i] } } t } }).collect();
+    for t in 0..iters {
+        from_regrets(reg, &mut x);
+        u.fill(0.0);
+        for (q, z) in w.iter_mut().enumerate() {
+            let k = z.1.g.n[1 - me]; let m = &ms[q]; let y = &mut ys[q];
+            let mut uy = vec![0f32; k];
+            for i in 0..n { if x[i] > 0.0 { let c = x[i]; for (a, b) in uy.iter_mut().zip(&m[i * k..(i + 1) * k]) { *a += c * b } } }
+            let r = &mut z.1.g.reg[1 - me];
+            from_regrets(r, y);
+            let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
+            for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
+            from_regrets(r, y);
+            for j in 0..k { so[q][j] += (t + 1) as f32 * y[j] }
+            if lean > 0.0 { for (a, b) in y.iter_mut().zip(&model[q]) { *a = (1.0 - lean) * *a + lean * b } }
+            for i in 0..n { u[i] += z.0 * m[i * k..(i + 1) * k].iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>() }
+            for j in 0..k { sy[q][j] += (t + 1) as f32 * y[j] }
+        }
+        let v: f32 = u.iter().zip(&x).map(|(a, b)| a * b).sum();
+        for i in 0..n { reg[i] = (reg[i] + sign * (u[i] - v)).max(0.0); sx[i] += (t + 1) as f32 * x[i] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { mix[i] = sx[i] / tot }
+    let mut v = 0.0;
+    for (q, z) in w.iter_mut().enumerate() {
+        let k = z.1.g.n[1 - me];
+        for j in 0..k { z.1.g.mix[1 - me][j] = sy[q][j] / tot }
+        z.1.best = so[q].iter().map(|x| x / tot).collect();
+        z.1.g.mix[me].copy_from_slice(mix);
+        for i in 0..n { v += z.0 * mix[i] * ms[q][i * k..(i + 1) * k].iter().zip(&z.1.g.mix[1 - me]).map(|(a, b)| a * b).sum::<f32>() }
+    }
+    v
+}
+
+fn norm(x: &mut [f32]) { let t: f32 = x.iter().sum(); for v in x.iter_mut() { *v /= t.max(1e-9) } }
+fn draw(p: &[f32], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 * p.iter().sum::<f32>(); for (i, x) in p.iter().enumerate() { u -= x; if u < 0.0 { return i; } } p.len() - 1 }
+
+pub struct Search<'a> {
+    pub net: &'a Net,
+    pub st: &'a mut Store,
+    pub p: Params,
+    pub r: Xoshiro,
+    nodes: Vec<Node>,
+    pub sims: u64,
+}
+
+pub struct Found {
+    /// Our mix over our choices, and per world the opponent's.
+    pub mix: Vec<(Choice, f32)>,
+    pub theirs: Vec<Vec<(Choice, f32)>>,
+    /// Win chance of the searching side.
+    pub value: f32,
+    /// Win chance of each of our choices against the opponent's mixes.
+    pub each: Vec<f32>,
+    pub sims: u64,
+    pub steps: usize,
+    pub depth: f32,
+    /// Per world, each of the opponent's choices with its chance under every type: person, engine, strong, best play.
+    pub types: Vec<Vec<(Choice, [f32; 4])>>,
+    /// The first world's game as it stood at the end: win chance of the searching side, our choices by theirs.
+    pub game: Vec<f32>,
+}
+
+impl<'a> Search<'a> {
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0 } }
+
+    fn leaf(&mut self, b: &Battle) -> f32 {
+        if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+        self.net.value(b, self.st)
+    }
+    fn sample(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> (Battle, f32) {
+        let mut t = *b;
+        let mut g = Xoshiro::new(seed);
+        t.choose(&mut Ctx::new(&mut g), c);
+        self.sims += 1;
+        let v = self.leaf(&t);
+        (t, v)
+    }
+    fn menus(&mut self, b: &Battle, k: [usize; 2], extra: usize) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
+        let z = self.net.see(b, self.st);
+        let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
+        for s in 0..2 {
+            let ch = b.legal_choices(s, false);
+            let p = self.net.policy(b, &z, self.st, s, &ch);
+            let mut ix: Vec<usize> = (0..ch.len()).collect();
+            if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
+            let mut rest = ix.split_off(k[s].min(ch.len()));
+            for _ in 0..extra { if rest.is_empty() { break; } let j = self.r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
+            a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
+        }
+        (a, pr)
+    }
+    fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], base: usize) -> Node {
+        let n = [a[0].len(), a[1].len()];
+        let mut g = Game::new(n);
+        let seeds: Vec<u64> = (0..base).map(|_| self.r.next_u64()).collect();
+        let mut cells: Vec<Vec<Sample>> = Vec::with_capacity(n[0] * n[1]);
+        // the network looks at a row's outcomes together
+        let mut out: Vec<Battle> = Vec::with_capacity(n[1] * base);
+        for i in 0..n[0] {
+            out.clear();
+            for j in 0..n[1] { for &seed in &seeds { let mut t = b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), [a[0][i], a[1][j]]); out.push(t); } }
+            self.sims += out.len() as u64;
+            let v = self.net.values(&out.iter().collect::<Vec<_>>(), self.st);
+            for j in 0..n[1] { cells.push(seeds.iter().zip(&v[j * base..]).map(|(&seed, &v)| Sample { v, node: LEAF, seed, n: 0 }).collect()) }
+        }
+        for (m, l) in g.m.iter_mut().zip(&cells) { *m = l.iter().map(|x: &Sample| x.v).sum::<f32>() / base as f32 }
+        // start from the policy, so that ties and noise fall its way
+        for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
+        let visits = vec![0; n[0] * n[1]];
+        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![] }
+    }
+    fn expand(&mut self, b: Battle) -> u32 {
+        let k = self.p.inner;
+        let (a, pr) = self.menus(&b, [k, k], 0);
+        let mut n = self.fill(b, a, pr, 1);
+        n.v = solve(&mut n.g, self.p.iters[0]);
+        self.nodes.push(n);
+        self.nodes.len() as u32 - 1
+    }
+    /// Which cell of a node to look at next.
+    fn pick(&mut self, mix: &[Vec<f32>; 2], prior: &[Vec<f32>; 2]) -> (usize, usize) {
+        let u = self.r.next_f64() as f32;
+        let e = self.p.explore;
+        let (o0, o1) = (u < e / 2.0, u >= e / 2.0 && u < e);
+        let mut go = |s: usize, off: bool| if off { if self.r.random(2) == 0 { draw(&prior[s], &mut self.r) } else { self.r.random(mix[s].len() as u32) as usize } } else { draw(&mix[s], &mut self.r) };
+        (go(0, o0), go(1, o1))
+    }
+    /// One growth step in a cell; returns its new mean and how deep it went.
+    fn grow_cell(&mut self, b: &Battle, c: [Choice; 2], cell: &mut Vec<Sample>, visits: &mut u32, depth: usize) -> (f32, usize) {
+        *visits += 1;
+        let want = ((self.p.widen * (*visits as f32).sqrt()).ceil() as usize).max(1);
+        let mut deep = 0;
+        if cell.len() < want {
+            let seed = self.r.next_u64();
+            let (_, v) = self.sample(b, c, seed);
+            cell.push(Sample { v, node: LEAF, seed, n: 0 });
+        }
+        {
+            let i = (0..cell.len()).min_by_key(|&i| cell[i].n).unwrap();
+            cell[i].n += 1;
+            if cell[i].node == LEAF {
+                let mut t = *b; let mut g = Xoshiro::new(cell[i].seed);
+                t.choose(&mut Ctx::new(&mut g), c);
+                if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+            } else { deep = 1 + self.grow(cell[i].node, depth + 1); cell[i].v = self.nodes[cell[i].node as usize].v; }
+        }
+        (cell.iter().map(|s| s.v).sum::<f32>() / cell.len() as f32, deep)
+    }
+    fn grow(&mut self, n: u32, depth: usize) -> usize {
+        let n = n as usize;
+        let (mix, prior) = (self.nodes[n].g.mix.clone(), self.nodes[n].prior.clone());
+        let (i, j) = self.pick(&mix, &prior);
+        let k = self.nodes[n].g.n[1]; let q = i * k + j;
+        let b = self.nodes[n].b; let c = [self.nodes[n].a[0][i], self.nodes[n].a[1][j]];
+        let mut cell = std::mem::take(&mut self.nodes[n].cells[q]); let mut vis = self.nodes[n].visits[q];
+        let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth);
+        let it = self.p.iters[1];
+        let nd = &mut self.nodes[n];
+        nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v;
+        for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
+        nd.v = solve(&mut nd.g, it);
+        d
+    }
+
+    /// Searches for `me` over weighted worlds (its own side alike in all). `allowed`: which of our choices may be played.
+    pub fn run(&mut self, worlds: &[(f32, Battle)], me: usize, allowed: Option<&dyn Fn(&Choice) -> bool>) -> Found {
+        let t0 = Instant::now();
+        let tot: f32 = worlds.iter().map(|w| w.0).sum();
+        // our menu: the policy's average over the worlds
+        let ok = |c: &Choice| allowed.map_or(true, |f| f(c));
+        let mut mine: Vec<Choice> = worlds[0].1.legal_choices(me, false).into_iter().filter(|c| ok(c)).collect();
+        if mine.is_empty() { mine = worlds[0].1.legal_choices(me, false) }
+        if worlds.len() > 1 { let ls: Vec<Vec<Choice>> = worlds[1..].iter().map(|w| w.1.legal_choices(me, false)).collect(); let all: Vec<Choice> = mine.iter().filter(|c| ls.iter().all(|l| l.contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
+        let mut pm = vec![0f32; mine.len()];
+        let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut strong: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
+        let hum = vgc::search::human::model(); let ty = if hum.is_some() { self.p.types } else { [0.0; 3] }; let lean = ty[0] + ty[1] + ty[2]; let known = hum.is_some();
+        for (w, b) in worlds {
+            let z = self.net.see(b, self.st);
+            for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
+            let ch = b.legal_choices(1 - me, false);
+            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
+            if let Some(h) = hum {
+                let q = h.joint_probs(b, 1 - me, &ch);
+                for (x, y) in ours.iter_mut().zip(h.joint_probs(b, me, &mine)) { *x += w / tot * y }
+                let own = p.clone();
+                for (a, b) in p.iter_mut().zip(&q) { *a = 0.5 * *a + 0.5 * b }
+                let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
+                let on = |q: &[f32]| { let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m); m };
+                person.push(on(&q)); strong.push(on(&own)); opp.push((c, r)); continue;
+            }
+            opp.push(self.cut(ch, p, self.p.theirs));
+        }
+        let all = mine.clone();
+        let (mine, pm) = self.cut(mine, pm, self.p.mine);
+        let mut ours: Vec<f32> = mine.iter().map(|c| ours[all.iter().position(|x| x == c).unwrap()]).collect(); if known { norm(&mut ours) }
+        let mut w: Vec<(f32, Node)> = vec![];
+        for (z, (p, b)) in worlds.iter().enumerate() {
+            let (o, po) = std::mem::take(&mut opp[z]);
+            let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
+            let n = self.fill(*b, a, pr, self.p.base);
+            w.push((p / tot, n));
+        }
+        let n = mine.len();
+        let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect(); let mut mix = vec![1.0 / n as f32; n];
+        let (temp, sway) = (self.p.temp, self.p.sway);
+        // the engine type, as the values stand: near its best answer to a person in our place
+        let engine = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { w.iter().zip(&strong).map(|((_, nd), s)| { let k = nd.g.n[1 - me]; let mut q: Vec<f32> = (0..k).map(|j| (0..n).map(|i| ours[i] * if me == 0 { 1.0 - nd.g.m[i * k + j] } else { nd.g.m[j * n + i] }).sum::<f32>() / temp + sway * s[j].max(1e-4).ln()).collect(); softmax(&mut q); q }).collect() };
+        let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } let e = engine(w); (0..w.len()).map(|q| (0..e[q].len()).map(|j| (ty[0] * person[q][j] + ty[1] * e[q][j] + ty[2] * strong[q][j]) / lean).collect()).collect() };
+        let mut model = blend(&w);
+        let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
+        let (mut steps, mut deep) = (0usize, 0usize);
+        let alone = n == 1 && self.p.steps == 0;
+        let ws: Vec<f32> = w.iter().map(|x| x.0).collect();
+        while !alone && (self.p.steps == 0 || steps < self.p.steps) {
+            if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
+            steps += 1;
+            let z = draw(&ws, &mut self.r);
+            let (i, j) = { let (m, p) = (w[z].1.g.mix.clone(), w[z].1.prior.clone()); self.pick(&m, &p) };
+            let nd = &mut w[z].1;
+            let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b;
+            let mut cell = std::mem::take(&mut nd.cells[q]); let mut vis = nd.visits[q];
+            let (x, d) = self.grow_cell(&b, c, &mut cell, &mut vis, 0);
+            deep += d;
+            nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
+            if steps % 16 == 0 {
+                for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
+                model = blend(&w);
+                v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] / 2, lean, &model);
+            }
+        }
+        if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
+        let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
+        let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
+        let game = { let g = &w[0].1.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() };
+        let out = Found { game, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
+        self.nodes.clear();
+        out
+    }
+    fn cut(&mut self, ch: Vec<Choice>, p: Vec<f32>, k: usize) -> (Vec<Choice>, Vec<f32>) {
+        let mut ix: Vec<usize> = (0..ch.len()).collect();
+        ix.sort_by(|&x, &y| p[y].total_cmp(&p[x]));
+        let mut rest = ix.split_off(k.min(ch.len()));
+        for _ in 0..self.p.extra { if rest.is_empty() { break; } let j = self.r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
+        (ix.iter().map(|&i| ch[i]).collect(), ix.iter().map(|&i| p[i]).collect())
+    }
+}

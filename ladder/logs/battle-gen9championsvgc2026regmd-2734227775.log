@@ -1,0 +1,145 @@
+|t:|1798201697
+|gametype|doubles
+|player|p1|Opponent|1|1679
+|player|p2|StockvishSalamence|1|1791
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798201704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798201708
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|move|p2a: Basculegion|Liquidation|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|13/100
+|move|p1a: Camerupt|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|57/210
+|
+|-heal|p2a: Basculegion|70/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|18/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798201711
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Psychic Terrain
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|56/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798201713
+|move|p2b: Indeedee|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798201714
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|168/168
+|switch|p1a: Camerupt|Camerupt-Mega, L50, M|100/100
+|turn|4
+|
+|t:|1798201716
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Camerupt|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Indeedee|Psychic|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|
+|upkeep
+|
+|t:|1798201716
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798201719
+|move|p2a: Dragonite|Dragon Pulse|p1a: Camerupt
+|-damage|p1a: Camerupt|50/100g
+|move|p2b: Indeedee|Psychic|p1a: Camerupt
+|-damage|p1a: Camerupt|12/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|130/168
+|move|p1a: Camerupt|Ancient Power|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|40/168
+|
+|upkeep
+|turn|6
+|
+|t:|1798201721
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Camerupt|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|40/100
+|move|p2b: Indeedee|Psychic|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798201723
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|7
+|
+|t:|1798201725
+|move|p2b: Indeedee|Psychic|p1a: Camerupt
+|-damage|p1a: Camerupt|0 fnt
+|faint|p1a: Camerupt
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence

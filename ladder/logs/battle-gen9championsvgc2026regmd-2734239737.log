@@ -1,0 +1,203 @@
+|t:|1798204688
+|gametype|doubles
+|player|p1|Opponent|266|1707
+|player|p2|Stockvishy|266|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798204696
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Raichu|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798204699
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Raichu|Volt Switch|p2b: Torkoal
+|-damage|p2b: Torkoal|120/177
+|
+|t:|1798204700
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100|[from] Volt Switch
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2a: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Torkoal|Eruption|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Basculegion|89/100
+|-damage|p1b: Pelipper|89/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798204702
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Pelipper|Hurricane|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|169/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798204705
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|149/207|[from] item: Life Orb
+|move|p2a: Staraptor|Brave Bird|p1b: Pelipper
+|-damage|p1b: Pelipper|40/100
+|-damage|p2a: Staraptor|162/189|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|6/189
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798204705
+|switch|p1a: Raichu|Raichu-Mega-X, L50, F|100/100
+|turn|4
+|
+|t:|1798204708
+|switch|p2a: Torkoal|Torkoal, L50, M|120/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Fake Out|p2a: Torkoal
+|-damage|p2a: Torkoal|104/177
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798204711
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|move|p1a: Raichu|Volt Switch|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|74/155
+|
+|t:|1798204712
+|switch|p1a: Pelipper|Pelipper, L50, F|40/100|[from] Volt Switch
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Kingambit
+|-damage|p2b: Kingambit|5/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Electric Terrain
+|upkeep
+|
+|t:|1798204714
+|switch|p1a: Raichu|Raichu-Mega-X, L50, F|100/100
+|switch|p2b: Torkoal|Torkoal, L50, M|104/177
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1a: Raichu
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|6
+|
+|t:|1798204716
+|move|p2a: Sneasler|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|95/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|42/155
+|cant|p1b: Archaludon|flinch
+|move|p2b: Torkoal|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|9/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798204718
+|move|p2b: Torkoal|Protect|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|move|p1b: Archaludon|Dragon Pulse|p2b: Torkoal
+|-activate|p2b: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798204720
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|30/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Torkoal
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798204721
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|6/189
+|turn|9
+|
+|t:|1798204723
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|
+|win|Stockvishy

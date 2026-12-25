@@ -1,41 +1,41 @@
 {
- "updated": 1798141765,
+ "updated": 1798220621,
  "ref": "d15",
  "engines": [
   {
+   "key": "t19",
+   "name": "Tyranitar v1.9",
+   "elo": 1852,
+   "pm": 22,
+   "ladder": 121,
+   "matches": 4500,
+   "only": 2081,
+   "onlypm": 70
+  },
+  {
    "key": "d18",
    "name": "Dragonite v1.8",
-   "elo": 1847,
-   "pm": 104,
-   "ladder": 235,
-   "matches": 0,
-   "only": 1970,
-   "onlypm": 51
+   "elo": 1840,
+   "pm": 19,
+   "ladder": 878,
+   "matches": 9000,
+   "only": 1948,
+   "onlypm": 26
   },
   {
-   "key": "t18",
-   "name": "Tyranitar v1.8",
-   "elo": 1819,
-   "pm": 131,
-   "ladder": 245,
-   "matches": 0,
-   "only": 1852,
-   "onlypm": 46
-  },
-  {
-   "key": "s10",
-   "name": "Salamence v1.0",
-   "elo": 1816,
-   "pm": 17,
-   "ladder": 410,
-   "matches": 6900,
-   "only": 1745,
-   "onlypm": 37
+   "key": "s11",
+   "name": "Salamence v1.1",
+   "elo": 1827,
+   "pm": 22,
+   "ladder": 388,
+   "matches": 4500,
+   "only": 1886,
+   "onlypm": 36
   },
   {
    "key": "d17",
    "name": "Dragonite v1.7",
-   "elo": 1815,
+   "elo": 1827,
    "pm": 18,
    "ladder": 341,
    "matches": 7750,
@@ -43,9 +43,29 @@
    "onlypm": 41
   },
   {
+   "key": "s10",
+   "name": "Salamence v1.0",
+   "elo": 1825,
+   "pm": 16,
+   "ladder": 1000,
+   "matches": 11400,
+   "only": 1747,
+   "onlypm": 23
+  },
+  {
+   "key": "t18",
+   "name": "Tyranitar v1.8",
+   "elo": 1821,
+   "pm": 19,
+   "ladder": 752,
+   "matches": 4500,
+   "only": 1914,
+   "onlypm": 27
+  },
+  {
    "key": "t15",
    "name": "Tyranitar v1.5",
-   "elo": 1806,
+   "elo": 1818,
    "pm": 22,
    "ladder": 49,
    "matches": 2450
@@ -53,7 +73,7 @@
   {
    "key": "t14",
    "name": "Tyranitar v1.4",
-   "elo": 1790,
+   "elo": 1803,
    "pm": 18,
    "ladder": 91,
    "matches": 4900
@@ -61,7 +81,7 @@
   {
    "key": "t17",
    "name": "Tyranitar v1.7",
-   "elo": 1787,
+   "elo": 1797,
    "pm": 22,
    "ladder": 14,
    "matches": 2250
@@ -69,7 +89,7 @@
   {
    "key": "t11",
    "name": "Tyranitar v1.1",
-   "elo": 1779,
+   "elo": 1795,
    "pm": 15,
    "ladder": 0,
    "matches": 2250
@@ -77,7 +97,7 @@
   {
    "key": "d16",
    "name": "Dragonite v1.6",
-   "elo": 1762,
+   "elo": 1774,
    "pm": 17,
    "ladder": 250,
    "matches": 6300,
@@ -87,7 +107,7 @@
   {
    "key": "t12",
    "name": "Tyranitar v1.2",
-   "elo": 1756,
+   "elo": 1770,
    "pm": 26,
    "ladder": 110,
    "matches": 800,
@@ -97,7 +117,7 @@
   {
    "key": "t13",
    "name": "Tyranitar v1.3",
-   "elo": 1729,
+   "elo": 1742,
    "pm": 19,
    "ladder": 250,
    "matches": 3050,
@@ -107,17 +127,27 @@
   {
    "key": "d15",
    "name": "Dragonite v1.5",
-   "elo": 1710,
-   "pm": 12,
-   "ladder": 3701,
+   "elo": 1726,
+   "pm": 10,
+   "ladder": 5191,
    "matches": 6700,
-   "only": 1710,
-   "onlypm": 12
+   "only": 1726,
+   "onlypm": 10
+  },
+  {
+   "key": "d11",
+   "name": "Dragonite v1.1",
+   "elo": 1716,
+   "pm": 50,
+   "ladder": 175,
+   "matches": 140,
+   "only": 1554,
+   "onlypm": 55
   },
   {
    "key": "d14",
    "name": "Dragonite v1.4",
-   "elo": 1690,
+   "elo": 1706,
    "pm": 11,
    "ladder": 1700,
    "matches": 5500,
@@ -125,19 +155,9 @@
    "onlypm": 17
   },
   {
-   "key": "d11",
-   "name": "Dragonite v1.1",
-   "elo": 1688,
-   "pm": 51,
-   "ladder": 175,
-   "matches": 140,
-   "only": 1554,
-   "onlypm": 55
-  },
-  {
    "key": "d13",
    "name": "Dragonite v1.3",
-   "elo": 1657,
+   "elo": 1670,
    "pm": 18,
    "ladder": 4188,
    "matches": 800,
@@ -145,9 +165,19 @@
    "onlypm": 11
   },
   {
+   "key": "d10",
+   "name": "Dragonite v1.0",
+   "elo": 1660,
+   "pm": 49,
+   "ladder": 207,
+   "matches": 140,
+   "only": 1536,
+   "onlypm": 51
+  },
+  {
    "key": "d12",
    "name": "Dragonite v1.2",
-   "elo": 1641,
+   "elo": 1654,
    "pm": 28,
    "ladder": 964,
    "matches": 200,
@@ -155,19 +185,9 @@
    "onlypm": 24
   },
   {
-   "key": "d10",
-   "name": "Dragonite v1.0",
-   "elo": 1632,
-   "pm": 50,
-   "ladder": 207,
-   "matches": 140,
-   "only": 1536,
-   "onlypm": 51
-  },
-  {
    "key": "t10",
    "name": "Tyranitar v1.0",
-   "elo": 1567,
+   "elo": 1584,
    "pm": 19,
    "ladder": 0,
    "matches": 2250
