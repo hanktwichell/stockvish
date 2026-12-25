@@ -560,7 +560,13 @@ function freshBoard() {
 }
 /** Log an imported replay's game against the opponent's team (from the chosen player's side). */
 function recordReplayGame() {
-  const r = S.replay, me = S.replaySide, opp = 1 - me;
+  const { key, at } = saveReplayGame(S.replay, S.replaySide);
+  $('#replay-note').textContent = 'Saved to notes ✓';
+  $('#replay-note').disabled = true;
+  afterLog($('#replay-logged'), key, at, loadReplayTeams);
+}
+function saveReplayGame(r, me) {
+  const opp = 1 - me;
   const first = r.turns[0], last = r.turns[r.turns.length - 1];
   const lead = side => first.sides[side].mons.filter(m => m.slot !== null).sort((a, b) => a.slot - b.slot).map(m => m.species);
   const brought = side => last.sides[side].mons.filter(m => m.brought).map(m => m.species);
@@ -572,9 +578,7 @@ function recordReplayGame() {
     theirSets: revealed(last.sides[opp].mons),
   });
   Points.keep(key, at, { log: r.log, side: me });
-  $('#replay-note').textContent = 'Saved to notes ✓';
-  $('#replay-note').disabled = true;
-  afterLog($('#replay-logged'), key, at, loadReplayTeams);
+  return { key, at };
 }
 
 /* ---------------- replay import ---------------- */
@@ -668,6 +672,7 @@ async function loadReplay() {
   const source = $('#replay-source').value.trim();
   if (!source) return;
   view.innerHTML = '<p class="muted">Loading…</p>';
+  Match.forget();
   try {
     S.replay = await api('/api/import-replay', { source });
   } catch (e) {
@@ -681,6 +686,7 @@ async function loadReplay() {
   S.replaySide = overlap(1) > overlap(0) ? 1 : 0;
   S.replayTurn = 1;
   renderReplay();
+  Match.look(source);
 }
 
 function renderReplay() {
@@ -712,7 +718,7 @@ function renderReplay() {
       <div><details><summary><b>What was played on turn ${k}</b> <span class="muted">(spoiler: compare with the engine)</span></summary>
         <p><b>${name(me)}</b><br>${played(t.actions[me])}</p><p><b>${name(1 - me)}</b><br>${played(t.actions[1 - me])}</p></details></div>
     </div>`;
-  $$('input[name=replay-side]').forEach(x => x.addEventListener('change', () => { S.replaySide = Number(x.value); renderReplay(); }));
+  $$('input[name=replay-side]').forEach(x => x.addEventListener('change', () => { S.replaySide = Number(x.value); renderReplay(); Match.render(); }));
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
@@ -821,7 +827,7 @@ async function reviewReplay() {
   box.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
+    r = await runJob('/api/jobs/review', { source: S.replay.source, side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
   } catch { return; }
   S.review = r;
   const rows = r.turns.map(t => t.grade ? `<tr>
@@ -2517,6 +2523,7 @@ async function startPuzzle(fromLoaded, daily = false) {
       }
       const pick = list[Math.floor(rand() * list.length)];
       $('#replay-source').value = `https://replay.pokemonshowdown.com/${pick.id}`;
+      Match.forget();
       S.replay = await api('/api/import-replay', { source: $('#replay-source').value });
       // No spoilers: the replay view (with what was played) stays closed for a random game.
       $('#replay-view').innerHTML = `<p class="muted small">Puzzle game loaded: ${esc(S.replay.players.join(' vs '))}. <button class="small" id="replay-show">Show the replay controls</button></p>`;
