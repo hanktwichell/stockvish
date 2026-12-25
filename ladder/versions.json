@@ -914,6 +914,22 @@
    }
   },
   {
+   "version": "salamence-1.1",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.1",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "5888693",
+   "player": "v1.0 with the right sleep length (Champions draws 2, 3 or 3 turns; v1.0 always counted 3) and corrected damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry and Friend Guard. Same neural network and settings",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On the same 1,200 simulator games against four older engines, v1.1 won 660 and v1.0 won 653: no worse, not shown to be stronger.",
+   "notes": "Not started yet."
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
