@@ -193,7 +193,7 @@ async function runMatch({makeA, makeB, nameA = 'A', nameB = 'B', games = 100, te
 function mergeStats(into, add) {
   if (!add) return into;
   const out = {...(into || {})};
-  for (const [k, v] of Object.entries(add)) out[k] = typeof v === 'number' ? (out[k] || 0) + v : v;
+  for (const [k, v] of Object.entries(add)) out[k] = k === 'slowest' ? Math.max(out[k] || 0, v) : typeof v === 'number' ? (out[k] || 0) + v : v;
   return out;
 }
 
@@ -204,7 +204,7 @@ function statsLine(name, st) {
     .map(k => `${st[k]} ${k}`);
   const perDecision = st.ms / Math.max(1, st.engine + st.fallbacks) / 1000;
   return `${name}: ${st.decisions} decisions, ${st.engine} from the engine, ${st.fallbacks} fallbacks` +
-    (bad.length ? ` (${bad.join(', ')})` : '') + `, ${perDecision.toFixed(2)} s/decision` +
+    (bad.length ? ` (${bad.join(', ')})` : '') + `, ${perDecision.toFixed(2)} s/decision` + (st.slowest ? `, slowest ${(st.slowest / 1000).toFixed(2)} s` : '') +
     (st.lastError ? `\n  last error: ${st.lastError}` : '');
 }
 

@@ -32,3 +32,21 @@
 - That network with its search, before any self-play, 1 s a move in Showdown: 32-40 against v1.0. Self-play rounds follow.
 - **Value target**: round 1 was made with this search counting 0.75 and all that comes later 0.25, Salamence's setting read the wrong way round (its own: 0.2 to 0.25
   and 0.75 to 0.8). The records now keep the searched value itself, so `train.py --td` sets the target; 0.25, 0.5 and 0.8 are compared on round 1's games, by matches.
+- **Round 1** (20,000 games from the people-only network, 24 steps a searched turn), 48 steps a turn, both sides' sets open: 61.5% ±4.4 against the network it started from; 95.9% ±1.4
+  against Dragonite's bare people model.
+- **How much what comes later counts** in the value target, trained on the same games, 2,000 games each against the 0.25 network: 0.5 54.4% ±2.0, **0.8 56.9% ±2.0**. Held-out win-chance log
+  loss 0.492, 0.483, 0.468; on turn 1 0.719, 0.709, 0.695 (a coin toss: 0.693). 0.8 from here on; the 0.8 network is round 1's.
+- **Round 2** (24,000 games): 57.5% ±4.5 against round 1's. **In Showdown against v1.0, 1 s a move, sets hidden, fresh teams, sides swapped: 96-64 (60.0% [52.3, 67.3])**, 2,648
+  decisions, no fallback, 0.87 s a decision against v1.0's 0.95. People-only network before self-play: 32-40.
+- v1.0 on the ladder: from 1000 to 1714 in its first 61 games (54 won), no missed decision.
+- **Sleep in the guesses**: equal guesses are merged, and the comparison left out how long a sleep still lasts, so the length drawn since 2f5ff905d was lost once every set was known.
+  Kept apart now: with a Pokémon one turn asleep and all sets known, two guesses instead of one (win chance 0.960, was 0.997).
+- **Round 3** (24,000 games): 54.0% ±4.5 against round 2's; 96.5% ±1.9 against the people model. **Round 4** (24,000): 51.5% ±4.8 against round 3's, 97.0% ±1.6 against the people
+  model. The rounds add less each time: 61.5, 57.5, 54.0, 51.5.
+- **v1.1**, round 4's network, chosen before the match: in Showdown against v1.0, **2 s a move, three games at once, 200 fresh games, sides swapped, sets hidden: 119-81 (59.5% [52.6, 66.1])**.
+  3,216 decisions, no fallback, 1.75 s a decision (v1.0: 1.91), slowest 2.02 s (2.08).
+- v1.0 on the ladder at 04:05 UTC Dec 25: 78 won of 91, 1733. Against those under 1300 16 of 16, 1300 to 1500 41 of 47, 1500 to 1700 21 of 28.
+- The program as built for v1.1 (the networks in `data/`, nothing set from outside), another 30 games the same way: 21-9 against v1.0, 444 decisions, no fallback, slowest 2.07 s, 103 MB of memory
+  a process at most. The harness's tests with it: 18 of 18.
+- To take from Salamence 1.1 with the next training: its damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry on Water and Friend Guard (`src/facts.rs` still has them wrong; the network learned with
+  them so).
