@@ -14,7 +14,7 @@ for g in G:
     if g['result'] not in('win','loss') or not g.get('oppRating'): continue
     x=(g['oppRating'],g['result']=='win')
     if g['version']=='1.5': ref[block(g)].append(x)
-    elif g['version'] in('1.8','tyranitar-1.8','tyranitar-1.9','salamence-1.0','salamence-1.1'): R[(g['version'],g['team'],str(g['arm']))][block(g)].append(x)
+    elif g['version'] in('1.8','tyranitar-1.8','tyranitar-1.9','salamence-1.0','salamence-1.1','salamence-1.2','metagross-0.1'): R[(g['version'],g['team'],str(g['arm']))][block(g)].append(x)
 base={b:fit(v) for b,v in ref.items() if len(v)>=50 and 0<sum(x[1] for x in v)<len(v)}
 for r,bl in R.items():
     n=sum(map(len,bl.values()))
