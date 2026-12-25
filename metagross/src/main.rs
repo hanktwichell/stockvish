@@ -6,8 +6,13 @@
 //! $MG_NET: the network (default `nets/metagross.bin` beside this crate). $MG_SET: `key=value:...` as in `player.rs`,
 //! and `worlds=` / `pworlds=` (guesses at the hidden sets in a move and at the preview), `belief=1` (the guesses come weighted from
 //! `belief.rs` instead of the position reader), `blind=T` (closed sheets: answer with weight T an opponent who cannot see our
-//! sets, `search.rs`), `habit=CAP` (learn this opponent's habits from the harness's `oppdid` lines). $MG_SEED fixes the dice.
-use metagross::{player::Mg, preview, search::*};
+//! sets, `search.rs`), `habit=CAP` (learn this opponent's habits from the harness's `oppdid` lines), and for open sheets `back=1` (which two
+//! they kept in the back is guessed from what our preview expected of them and the leads they showed, `setmem.rs`) and `set=S`
+//! (a best of three: the earlier games against this player with this team, counted by the harness's `mem=` memory, tell the
+//! preview and the guess of the back what they did before; S scales how much that is trusted, 0: not at all). $MG_SEED fixes the dice.
+use metagross::{player::Mg, preview, search::*, setmem::*};
+use std::collections::HashMap;
+use vgc::sim::choice::TeamChoice;
 use serde_json::Value;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
@@ -16,7 +21,12 @@ use vgc::rng::Xoshiro;
 use vgc::sim::choice::Choice;
 use vgc::state::*;
 
-struct Table { s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
+/// What we hold of one opponent's team between the preview and the end of a set: the earlier games, what the latest preview
+/// expected of them, and the running game's leads and the back we have seen (places in their six).
+#[derive(Default)]
+struct Met { mem: SetMem, pred: Vec<(TeamChoice, f32)>, leads: Option<[u8; 2]>, seen: Vec<u8>, live: bool }
+
+struct Table { set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
     /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
     /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
     guess: Vec<(Choice, f32)>, tally: [f64; 4] }
@@ -24,10 +34,45 @@ fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().posit
 
 impl Table {
     /// Full positions for what the state leaves open, with weights; those asking for another kind of choice than the first are dropped.
-    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
+    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> { let st = self.state.clone(); self.guesses_of(&st, n) }
+    /// Their six as the state lists them, and a key that tells this team from others.
+    fn theirs(&self) -> Option<(usize, u64)> {
+        let me = self.state.get("side")?.as_u64()? as usize;
+        let l = self.state.get("sides")?.get(1 - me)?.get("pokemon")?.as_array()?;
+        if l.len() != 6 { return None; }
+        let mut h: u64 = 0xcbf29ce484222325;
+        for p in l { for k in ["species", "item", "ability", "moves"] { let t = if k == "species" { p.get("baseSpecies").or(p.get(k)) } else { p.get(k) }; for b in t.map_or(String::new(), |x| x.to_string()).bytes() { h = (h ^ b as u64).wrapping_mul(0x100000001b3) } } }
+        Some((1 - me, h))
+    }
+    /// Open sheets, during a game: a world for each way to fill their unseen places, weighed by what the preview expected of
+    /// them (and, in a set, by what they did before). None when there is nothing to guess or nothing known to guess from.
+    fn back_worlds(&mut self) -> Option<Vec<(f32, Position)>> {
+        if (!self.back && self.set <= 0.0) || self.state.get("cts").and_then(|x| x.as_bool()).unwrap_or(true) { return None; }
+        let (foe, key) = self.theirs()?;
+        let l = self.state["sides"][foe]["pokemon"].as_array()?;
+        let shown: Vec<u8> = (0..6u8).filter(|&i| { let p = &l[i as usize]; p["revealed"].as_bool().unwrap_or(false) || !p["active"].is_null() || p["fainted"].as_bool().unwrap_or(false) }).collect();
+        let m = self.met.entry(key).or_default();
+        if !m.live { m.live = true; m.leads = None; m.seen.clear(); }
+        if m.leads.is_none() { if shown.len() == 2 { m.leads = Some([shown[0], shown[1]]) } else { return None; } }
+        let leads = m.leads?;
+        m.seen = shown.iter().copied().filter(|i| !leads.contains(i)).collect();
+        if m.seen.len() >= 2 || !self.back { return None; }
+        let ways = backs(&m.pred, leads, &m.seen, 6, self.flat);
+        let mut out = vec![];
+        for (own, p) in ways {
+            if p < 0.02 { continue; }
+            let mut st = self.state.clone();
+            st["sides"][foe]["backs"] = serde_json::json!([[own, 1.0]]);
+            let v = self.guesses_of(&st, 1).ok()?;
+            out.push((p * v[0].0, v.into_iter().next()?.1));
+        }
+        let k = out.first()?.1.battle.request;
+        Some(out.into_iter().filter(|p| p.1.battle.request == k).collect())
+    }
+    fn guesses_of(&mut self, state: &Value, n: usize) -> Result<Vec<(f32, Position)>, String> {
         let seed = self.r.next_u64();
-        if self.belief { if let Ok(v) = metagross::belief::worlds(&self.state, n.max(1), seed) { if !v.is_empty() { let k = v[0].1.battle.request; return Ok(v.into_iter().filter(|p| p.1.battle.request == k).collect()); } } }
-        let v = determinizations(&self.state, n.max(1), seed)?;
+        if self.belief { if let Ok(v) = metagross::belief::worlds(state, n.max(1), seed) { if !v.is_empty() { let k = v[0].1.battle.request; return Ok(v.into_iter().filter(|p| p.1.battle.request == k).collect()); } } }
+        let v = determinizations(state, n.max(1), seed)?;
         let k = v[0].battle.request;
         Ok(v.into_iter().filter(|p| p.battle.request == k).map(|p| (1.0, p)).collect())
     }
@@ -39,12 +84,39 @@ impl Table {
         let mut p = self.s.p.clone(); p.steps = self.s.psteps; p.mine = self.s.pm; p.theirs = self.s.pm; p.time = Duration::from_secs(60);
         let left = Duration::from_millis(ms.saturating_sub(150)).saturating_sub(t0.elapsed());
         let seed = self.r.next_u64();
-        let f = preview::preview(self.s.judge.as_mut(), &w, me, left, &p, 0, seed);
+        // a set: what this player did in the earlier games with this team (the harness's memory counts them; none: a stranger)
+        let mut lean = None;
+        let key = if self.back || self.set > 0.0 { self.theirs() } else { None };
+        if let Some((_, key)) = key {
+            if self.met.len() > 256 { self.met.clear() }
+            let n = self.state.get("oppPreview").and_then(|x| x.get("n")).and_then(|x| x.as_f64()).unwrap_or(0.0).round() as usize;
+            let m = self.met.entry(key).or_default();
+            if let Some(l) = m.leads.take() { if m.live { m.mem.games.push(Past { leads: [l[0].min(l[1]), l[0].max(l[1])], back: std::mem::take(&mut m.seen) }) } }
+            m.live = false;
+            if n == 0 || self.set <= 0.0 { m.mem.games.clear() }
+            else if m.mem.games.len() != n {
+                // we did not follow those games ourselves: what the harness kept of them (leads; the back only where it is certain)
+                m.mem.games.clear();
+                let o = &self.state["oppPreview"];
+                let br: Vec<f64> = o["brought"].as_array().map(|x| x.iter().map(|y| y.as_f64().unwrap_or(0.0)).collect()).unwrap_or_default();
+                for g in o["leads"].as_array().into_iter().flatten() {
+                    let (a, b, c) = (g[0].as_u64().unwrap_or(9) as u8, g[1].as_u64().unwrap_or(9) as u8, g[2].as_f64().unwrap_or(0.0).round() as usize);
+                    if a > 5 || b > 5 || a == b { continue; }
+                    let back: Vec<u8> = (0..6u8).filter(|i| *i != a && *i != b && br.get(*i as usize).map_or(false, |x| *x >= n as f64)).take(2).collect();
+                    for _ in 0..c.min(4) { m.mem.games.push(Past { leads: [a.min(b), a.max(b)], back: back.clone() }) }
+                }
+            }
+            if std::env::var("MG_LOG").is_ok() { eprintln!("met {key:x} n {n} games {:?}", m.mem.games.iter().map(|g| (g.leads, g.back.clone())).collect::<Vec<_>>()) }
+            if self.set > 0.0 { lean = m.mem.repeat(&preview::options(6)).map(|(q, s)| (q, (s * self.set).min(0.95))) }
+        }
+        let f = preview::preview_with(self.s.judge.as_mut(), &w, me, left, &p, 0, seed, lean.as_ref().map(|l| (&l.0[..], l.1)));
+        if let Some((_, key)) = key { if let Some(m) = self.met.get_mut(&key) { m.pred = f.theirs.clone() } }
+        let known = lean.as_ref().map_or(String::new(), |l| format!(" set {} lean {:.2}", key.and_then(|k| self.met.get(&k.1)).map_or(0, |m| m.mem.games.len()), l.1));
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect();
         l.sort_by(|a, b| b.1.total_cmp(&a.1));
         let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
-        Ok(format!("info worlds {} searches {} value {:.3}\nbestmove {}\npolicy [{}]", w.len(), f.searched, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+        Ok(format!("info worlds {} searches {} value {:.3}{known}\nbestmove {}\npolicy [{}]", w.len(), f.searched, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
@@ -69,7 +141,7 @@ impl Table {
     }
     fn go(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
-        let v = self.guesses(self.worlds)?;
+        let v = match self.back_worlds() { Some(v) if !v.is_empty() => v, _ => self.guesses(self.worlds)? };
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
@@ -114,8 +186,10 @@ fn main() {
     let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 3));
     let fnum = |k: &str| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(0.0, |x| x.parse::<f32>().unwrap());
     let (belief, blind) = (fnum("belief=") > 0.0, fnum("blind="));
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
-    let mut t = Table { s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4] };
+    let (sm, back) = (fnum("set="), fnum("back=") > 0.0);
+    let flat = set.split(':').find_map(|x| x.strip_prefix("flat=")).map_or(0.15, |x| x.parse::<f32>().unwrap());
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let mut t = Table { set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4] };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
