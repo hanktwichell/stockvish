@@ -209,6 +209,8 @@ Choice Scarf Basculegion closes games with Last Respects.
 
 ## 2. Mega Salamence / Kingambit / Arcanine-Hisui — `teams/salamence-kingambit-arcanine.txt` *(Raichu back in, Dec 20)*
 
+**Better spreads found (Dec 25), not adopted yet.** The same six Pokémon and moves with the stat spreads Tyranitar uses won 5.5 ± 1.7 points more at full strength against 94 recent top-8 lists (66.0% and 68.1%, against 61.5% and 62.0%). See the end of [FORGE.md](FORGE.md).
+
 **Where it comes from:** the highest-win-rate Reg M-D list on Pikalytics (52-17, 75.4% over 10 players). The sample is small, so its real win rate is inflated by selection.
 
 **What we changed, and what we put back.** The build here keeps four changes from the source list:
