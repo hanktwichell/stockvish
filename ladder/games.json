@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:16:40.767Z",
+ "updated": "2026-12-25T00:18:00.911Z",
  "versions": [
   {
    "version": "1.0",
@@ -920,6 +920,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734040213",
+   "date": "2026-12-25T00:16:12.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+   "teamId": null,
+   "rating": 1658,
+   "ratingAfter": 1680,
+   "oppRating": 1695,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Regidrago",
+    "Rillaboom",
+    "Raichu",
+    "Staraptor",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Raichu",
+    "Heatran",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734040213",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734040213.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734040213.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734039945",
    "date": "2026-12-25T00:15:22.000Z",
