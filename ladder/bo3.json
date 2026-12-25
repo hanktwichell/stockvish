@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T03:02:37.417Z",
+ "updated": "2026-12-25T03:03:22.798Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734092156",
@@ -79,6 +79,69 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734092476"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734092093",
+   "date": "2026-12-25T02:59:07.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1559,
+   "ratingAfter": null,
+   "oppRating": 1472,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Golisopod",
+    "Registeel",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Basculegion",
+      "Sneasler",
+      "Dragonite",
+      "Indeedee-F"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Basculegion",
+      "Golisopod",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734092094"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Sneasler",
+      "Registeel",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734092466"
     }
    ]
   },
