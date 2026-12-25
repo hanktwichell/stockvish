@@ -315,6 +315,9 @@ v1.6 had found that better judgement didn't win more; that network was slower an
 So it is clearly stronger than the old build head to head and against Salamence, and no gain is shown against Dragonite, which the old build beat too. Salamence is still about even or a little ahead;
 it ran on a machine without the instructions it is fastest with, which flatters us.
 
+**Open sheets**, with the settings for best of three, single games: 56.8% ± 3.1 against v1.8 (568-432, 0.5 s a move), but 43.3% ± 4.4 against Salamence v1.0 (480 games, 0.7 s), which is clearly ahead there.
+Without our predictions it was 40.6% ± 4.4.
+
 Also in v1.9: Protect and Supreme Overlord fixed; Revival Blessing brings back whoever leaves us best off; `ladder.net`, `dragonite.net` and `people.net` learned again from more games;
 the unseen Pokémon behind the leads are guessed from the pick predictions (the likeliest pair is right 49% of the time, 17% at random; no gain in play, 49.0% ± 3.1).
 
