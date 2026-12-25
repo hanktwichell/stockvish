@@ -1,0 +1,209 @@
+|t:|1798179961
+|gametype|doubles
+|player|p1|Opponent|169|1875
+|player|p2|StockvishDragonite|170|1921
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798179969
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798179972
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798179974
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798179976
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|76/100
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|49/189
+|-boost|p2a: Staraptor|spa|1
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798179976
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798179978
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|124/150
+|move|p1b: Tyranitar|Knock Off|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|24/189
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2b: Staraptor|13/189|[from] Sandstorm
+|-damage|p2a: Ceruledge|115/150|[from] Sandstorm
+|upkeep
+|
+|t:|1798179979
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|4
+|
+|t:|1798179981
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Whimsicott|Encore|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ceruledge|106/150|[from] Sandstorm
+|-damage|p1b: Farigiraf|93/100|[from] Sandstorm
+|-damage|p2b: Staraptor|2/189|[from] Sandstorm
+|-damage|p1a: Whimsicott|88/100|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798179983
+|move|p1a: Whimsicott|Encore|p2a: Ceruledge
+|-start|p2a: Ceruledge|Encore
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|48/150
+|-start|p2a: Ceruledge|move: Heal Block
+|move|p2b: Staraptor|Brave Bird|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|87/100|[from] Sandstorm
+|-damage|p2a: Ceruledge|39/150|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798179984
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|81/100|[from] Sandstorm
+|-damage|p2a: Ceruledge|30/150|[from] Sandstorm
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|67/150|[from] item: Sitrus Berry
+|turn|7
+|
+|t:|1798179985
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|none
+|-end|p2a: Ceruledge|Encore
+|upkeep
+|turn|8
+|
+|t:|1798179987
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|13/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798179990
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|turn|10
+|
+|t:|1798179992
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent
