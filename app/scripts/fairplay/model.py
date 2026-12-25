@@ -104,7 +104,7 @@ def spread(excess, var, n):
     phi * var (luck, more than the model expects) + (tau * n)^2 (their style and skill, which more games don't average out)."""
     best = None
     for phi in np.linspace(.6, 3, 49):
-        for tau in np.linspace(0, .3, 61):
+        for tau in np.concatenate([np.linspace(0, .3, 61), np.linspace(.32, 1, 35)]):
             v = phi * var + (tau * n) ** 2
             l = -.5 * (np.log(v) + excess ** 2 / v).sum()
             if best is None or l > best[0]: best = (l, phi, tau)
