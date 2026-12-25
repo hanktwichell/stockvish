@@ -83,3 +83,8 @@ Hardware: 4 Xeon vCPUs at 2.1 GHz with AMX, 16 GB, no GPU. "In the simulator": `
 - Matches session: beliefs against plain, ours against ours, closed sheets, fast, n31: **53.0% [48.8, 57.2] after 234 pairs**, going on to 500. Salamence v1.1 against Dragonite v1.8 at full time, closed, dev teams, stopped at 87 pairs: 60.9% [53.9, 68.0].
 - 14:05: **n43 against Salamence, 100 steps each: 51.5% ± 3.3 (600)**; no search 43.0% ± 2.7 (1,000). Sequence at equal steps: n13 47.5 (200), n27 46.8 (400), n31 48.8 (600), n43 51.5 (600). Farms run as bounded commands (`ROUNDS=8`) since farm C met the two-hour cap at 13:50.
 - 14:10, matches session: **beliefs (belief=1:blind=0.3) against plain, ours against ours, n31, fast, closed, 500 pairs: 52.6% [49.8, 55.4].** Clean in 1,000 games. About 2.6 points, just short of shown; far from the 15 the ceiling test says full knowledge is worth. Not settled further now: the Salamence match has the machine.
+
+## Dec 25, 15:55 UTC: first full-time match against Salamence
+- **Real Showdown, open sheets, 2 s a move, n44 against Salamence v1.1, 200 pairs, dev teams: 179-221, 44.8% [40.7, 48.8].** Clean. (First 98 pairs 41.8%, last 102 47.5%.) The simulator with n43 says 47.8% ± 3.4 with previews and 46.2% ± 3.6 on the same fours at 100 ms each, 51.5% ± 3.3 at 100 steps each: no real disagreement, we are 3 to 5 points behind at equal time.
+- Per move at 2 s (32 replayed games): ours median 1,824 steps over 6 worlds, 25,000 positions judged; Salamence median 2,944 steps over 4.5 worlds, 63,000 judged. It gets 1.6 times our steps and 2.4 times our evaluations.
+- Queued: open-sheet mirror, worlds=1 against six (n64, fast, 500 pairs).
