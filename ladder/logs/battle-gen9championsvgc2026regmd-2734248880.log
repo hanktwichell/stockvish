@@ -1,0 +1,177 @@
+|t:|1798206763
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1925
+|player|p2|Opponent|169|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798206773
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Annihilape|Annihilape, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798206780
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798206786
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798206786
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|3
+|
+|t:|1798206791
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|74/100
+|move|p1a: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|18/100
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|43/100|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|151/189|[from] Recoil
+|move|p2b: Annihilape|Drain Punch|p1a: Staraptor
+|-damage|p1a: Staraptor|10/189
+|-heal|p2b: Annihilape|77/100|[from] drain|[of] p1a: Staraptor
+|
+|-heal|p2b: Annihilape|83/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798206794
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Annihilape|Rage Fist|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|119/207
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p2b: Annihilape|89/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|131/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798206797
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|28/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p2b: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Annihilape|34/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|143/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798206797
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1798206801
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Annihilape|Drain Punch|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2a: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|43/207
+|-damage|p1b: Ceruledge|4/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|41/150|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|upkeep
+|
+|t:|1798206802
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798206806
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p1b: Ceruledge|50/150|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798206810
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge|[miss]
+|-miss|p2b: Rillaboom|p1b: Ceruledge
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent
