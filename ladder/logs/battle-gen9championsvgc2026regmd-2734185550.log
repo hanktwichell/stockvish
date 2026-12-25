@@ -1,0 +1,262 @@
+|t:|1798189848
+|gametype|doubles
+|player|p1|Opponent|169|1908
+|player|p2|StockvishDragonite|170|1956
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798189856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798189859
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|119/189
+|-status|p2b: Staraptor|par
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|13/100
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|63/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|67/189 par
+|
+|upkeep
+|turn|2
+|
+|t:|1798189862
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|21/189 par
+|move|p2a: Glimmora|Sludge Bomb|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|
+|t:|1798189863
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798189865
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Earthquake|p2b: Staraptor|[spread] p2a
+|-immune|p2b: Staraptor
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|73/100
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|55/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1a: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798189869
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798189871
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|5
+|
+|t:|1798189873
+|move|p2b: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-boost|p1a: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798189873
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1798189875
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|38/100
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|44/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798189878
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|11/100
+|move|p1a: Dondozo|Order Up|p2b: Ninetales
+|-immune|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|18/100|[from] item: Leftovers
+|-end|p1a: Dondozo|Encore
+|upkeep
+|turn|8
+|
+|t:|1798189881
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|24/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798189883
+|move|p1a: Dondozo|Protect||[still]
+|-fail|p1a: Dondozo
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|none
+|upkeep
+|
+|t:|1798189884
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|63/100
+|turn|10
+|
+|t:|1798189886
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|11
+|
+|t:|1798189888
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|46/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Ninetales|Freeze-Dry|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|2
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|turn|12
+|
+|t:|1798189890
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|32/100
+|move|p2a: Ninetales|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p1a: Golisopod|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|upkeep
+|turn|13
+|
+|t:|1798189892
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|15/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|14
+|
+|t:|1798189893
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|1/100
+|move|p1a: Golisopod|Leech Life|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|2
+|-damage|p2b: Ceruledge|117/150
+|-heal|p1a: Golisopod|11/100|[from] drain|[of] p2b: Ceruledge
+|
+|upkeep
+|turn|15
+|
+|t:|1798189895
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishDragonite
