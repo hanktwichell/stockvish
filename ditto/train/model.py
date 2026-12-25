@@ -18,10 +18,11 @@ class Tables:
             ('opt', np.dtype([('f', 'i1', (T.NO,)), ('m', '<u2'), ('t', 'u1')]), (2, 2, T.MAXO)),
             ('mix', np.dtype([('i', 'u1', (2,)), ('p', '<u2')]), (2, T.MAXT)),
             ('nopt', 'u1', (2, 2)), ('known', 'u1', (2, 2)), ('alive', 'u1', (2, T.N)),
-            ('value', '<f4'), ('outcome', '<f4'), ('weight', '<f4'), ('group', '<u4'), ('turn', 'u1'), ('switch', 'u1')])
+            ('value', '<f4'), ('outcome', '<f4'), ('weight', '<f4'), ('group', '<u4'), ('turn', 'u1'), ('switch', 'u1'),
+            ('raw', '<f4'), ('step', '<u2')])
         # a record for the win chance alone has neither options nor mixes (files ending in .v)
         self.bare = np.dtype([d for d in self.dtype.descr if d[0] not in ('opt', 'mix')])
-        self.dtype, self.bare = (np.dtype(d.descr + [('pad', 'u1', (size - d.itemsize,))]) for d, size in ((self.dtype, T.SIZE), (self.bare, T.HEAD)))
+        self.dtype, self.bare = (np.dtype(d.descr + ([('pad', 'u1', (size - d.itemsize,))] if size > d.itemsize else [])) for d, size in ((self.dtype, T.SIZE), (self.bare, T.HEAD)))
 
     def open(self, path):
         return np.memmap(path, dtype=self.bare if path.endswith('.v') else self.dtype, mode='r')

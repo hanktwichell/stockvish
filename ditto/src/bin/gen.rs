@@ -55,12 +55,12 @@ fn main() {
             if !b.ended { continue; }
             let y = match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
             let mut buf = [vec![], vec![]]; let mut z = y; let mut e = [0f64; 8]; e[0] = 1.0; e[1] = b.turn as f64;
-            for (q, m, v, deep) in hist.iter().rev() {
+            for (k, (q, m, v, deep)) in hist.iter().enumerate().rev() {
                 // the target: this position's searched value and the later ones of its game, each step counting `td` as much, then the result
                 z = (1.0 - td) * v + td * z;
                 let at = ditto::enc::places(q); let mut alive = [255u8; 2 * N];
                 for s in 0..2 { for i in 0..N { if at[s][i] != EMPTY { alive[s * N + i] = b.sides[s].mons[at[s][i] as usize].alive() as u8 } } }
-                rec::write(q, &rec::Target { mix: if *deep { [Some(&m[0]), Some(&m[1])] } else { [None, None] }, single: [[None; 2]; 2], value: z, outcome: y, group: (seed as u32).wrapping_mul(97_003).wrapping_add(g as u32), turn: q.turn.min(255) as u8, weight: 1.0, alive }, &mut buf[!*deep as usize]).unwrap();
+                rec::write(q, &rec::Target { mix: if *deep { [Some(&m[0]), Some(&m[1])] } else { [None, None] }, single: [[None; 2]; 2], value: z, raw: *v, step: k as u16, outcome: y, group: (seed as u32).wrapping_mul(97_003).wrapping_add(g as u32), turn: q.turn.min(255) as u8, weight: 1.0, alive }, &mut buf[!*deep as usize]).unwrap();
                 e[2] += 1.0; e[3] += ((v - y) as f64).powi(2); if q.turn <= 1 { e[4] += 1.0; e[5] += ((v - y) as f64).powi(2) }
             }
             { let mut o = out.lock().unwrap(); for k in 0..2 { o[k].write_all(&buf[k]).unwrap() } }

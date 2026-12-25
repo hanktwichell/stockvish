@@ -59,7 +59,7 @@ fn record(log: &[(Battle, [Choice; 2])], who: usize, won: f32, group: u32, f: &m
     for (b, c) in log {
         if b.legal_choices(who, false).len() < 2 { continue; }
         let m = [(c[who], 1.0f32)]; let mut mix: [Option<&[(Choice, f32)]>; 2] = [None, None]; mix[who] = Some(&m);
-        crate::rec::write(b, &crate::rec::Target { mix, single: [[None; 2]; 2], value: won, outcome: won, group, turn: b.turn.min(255) as u8, weight: 1.0, alive: [255; 2 * crate::enc::N] }, &mut f[0]).unwrap();
+        crate::rec::write(b, &crate::rec::Target { mix, single: [[None; 2]; 2], value: won, raw: won, step: 0, outcome: won, group, turn: b.turn.min(255) as u8, weight: 1.0, alive: [255; 2 * crate::enc::N] }, &mut f[0]).unwrap();
         f[1].write_all(raw(&Seen { b: *b, who: who as u32, c: c[who], group })).unwrap();
     }
 }

@@ -23,7 +23,7 @@ fn main() {
         } }
         let g = v["g"].as_str().unwrap_or("").bytes().fold(2166136261u32, |h, c| (h ^ c as u32).wrapping_mul(16777619));
         let y = 1.0 - win as f32;
-        let t = rec::Target { mix: [None, None], single, value: y, outcome: y, group: g, turn: v["turn"].as_u64().unwrap_or(0).min(255) as u8, weight: 1.0, alive: [255; 2 * ditto::enc::N] };
+        let t = rec::Target { mix: [None, None], single, value: y, raw: y, step: 0, outcome: y, group: g, turn: v["turn"].as_u64().unwrap_or(0).min(255) as u8, weight: 1.0, alive: [255; 2 * ditto::enc::N] };
         if rec::write(&b, &t, &mut w).unwrap() { n += 1 } else { bad += 1 }
     }
     w.flush().unwrap();

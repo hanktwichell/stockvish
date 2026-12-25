@@ -21,6 +21,9 @@ pub struct Target<'a> {
     /// The known option of each slot when only single slots are known.
     pub single: [[Option<SlotChoice>; 2]; 2],
     pub value: f32,
+    /// The searched value itself and the position's place in its game, so that training can set another target (`--td`).
+    pub raw: f32,
+    pub step: u16,
     pub outcome: f32,
     pub group: u32,
     pub turn: u8,
@@ -71,6 +74,7 @@ pub fn write(b: &Battle, t: &Target, w: &mut impl Write) -> std::io::Result<bool
     o.extend(t.alive);
     o.extend(t.value.to_le_bytes()); o.extend(t.outcome.to_le_bytes()); o.extend(t.weight.to_le_bytes()); o.extend(t.group.to_le_bytes());
     o.push(t.turn); o.push((b.request == RequestKind::Switch) as u8);
+    o.extend(t.raw.to_le_bytes()); o.extend(t.step.to_le_bytes());
     // bits: slots whose switches clash or megas clash are worked out in training from the options themselves
     let size = if bare { HEAD } else { SIZE };
     while o.len() < size { o.push(0) }
