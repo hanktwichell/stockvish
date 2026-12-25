@@ -451,8 +451,8 @@ fn with_unseen(v: &Value, r: &mut Option<&mut Xoshiro>) -> Option<Value> {
     Some(whole)
 }
 
-/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Our own side is never
-/// sampled.
+/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Of our own side only the
+/// length of a sleep is drawn: the game doesn't tell us either.
 pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Position, String> {
     let d = dex();
     let whole = with_unseen(v, &mut r);
@@ -588,8 +588,12 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
             m.own_sleep = m.status == Status::Slp && m.moves[..m.nmoves as usize].iter().any(|&x| d.mv(x).name == "Rest");
             let st_turns = n(p, "statusTurns").max(0) as u8;
             m.status_turns = match m.status {
-                // Champions sleep lasts 2 or 3 turns: what's left after `st_turns` turns asleep
-                Status::Slp => 3u8.saturating_sub(st_turns).max(1),
+                // Champions sleep lasts 2 turns (one time in three) or 3: what's left after `st_turns` turns asleep. The
+                // length is hidden from both players, so it is drawn for either side; Rest's is always 3.
+                Status::Slp => {
+                    let short = !m.own_sleep && st_turns < 2 && r.as_deref_mut().is_some_and(|r| r.next_f64() < 1.0 / 3.0);
+                    (3 - short as u8).saturating_sub(st_turns).max(1)
+                }
                 Status::Frz => 3u8.saturating_sub(st_turns).max(1),
                 Status::Tox => st_turns,
                 _ => 0,
@@ -708,5 +712,27 @@ mod tests {
                 assert!(u.spreads.iter().filter_map(|x| parse_spread(&x.0)).any(|(n, sp)| d.nature_index(&n) == Some(set.nature as usize) && sp == set.sp));
             }
         }
+    }
+
+    /// A sleep's hidden length is drawn in each guess: two turns one time in three; the likeliest guess says three.
+    #[test]
+    fn a_sleep_length_is_drawn() {
+        let of = |turns: u8, moves: &[&str]| {
+            let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": turns, "moves": moves});
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Incineroar", "slp"), mon("Garchomp", "")]}, {"pokemon": [mon("Sneasler", "slp"), mon("Kingambit", "")]}]});
+            let ps = determinizations(&v, 3001, 5).unwrap();
+            [0, 1].map(|t| {
+                let left = |p: &Position| p.battle.sides[t].mons.iter().find(|m| m.status == Status::Slp).unwrap().status_turns;
+                (left(&ps[0]), ps[1..].iter().filter(|p| left(p) == left(&ps[0])).count() as f64 / 3000.0)
+            })
+        };
+        for (turns, likely, share) in [(0, 3, 2.0 / 3.0), (1, 2, 2.0 / 3.0), (2, 1, 1.0)] {
+            for (l, f) in of(turns, &["Protect"]) {
+                assert_eq!(l, likely);
+                assert!((f - share).abs() < 0.04, "after {turns} turns asleep: {f}");
+            }
+        }
+        assert_eq!(of(1, &["Rest"]), [(2, 1.0); 2]);
     }
 }
