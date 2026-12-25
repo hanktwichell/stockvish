@@ -4,10 +4,12 @@ Stockvish itself is under the [GNU AGPL, version 3](LICENSE). These parts come f
 
 | What | Where | Licence |
 |---|---|---|
-| [Pokémon Showdown](https://github.com/smogon/pokemon-showdown): data about species, moves, items and formats, and its battle simulator | Data: `engine/data/`, `teambuilder/data/`, `tyranitar/data/`. Simulator: the built browser app in `app/site/`. Unpacking of teams: `engine/web/src/sd_shim.js` | MIT, below |
+| [Pokémon Showdown](https://github.com/smogon/pokemon-showdown): data about species, moves, items and formats, and its battle simulator | Data: `engine/data/`, `teambuilder/data/`, `tyranitar/data/`, and inside `review/`. Simulator: the built browser app in `app/site/`. Unpacking of teams: `engine/web/src/sd_shim.js` | MIT, below |
 | [poke-env](https://github.com/hsahovic/poke-env): two simple reference players, ported | `engine/src/search/baselines.rs` | MIT, the same terms. Copyright (c) 2019 hsahovic |
 | [Smogon's damage calculator](https://github.com/smogon/damage-calc): a few patched lines | `engine/harness/lib/calc.js` | MIT, the same terms. Copyright (c) 2013-2025 Honko and other contributors |
 | ts-chacha20, by Mykola Bubelich | The built browser app | MIT, the same terms. Copyright (c) 2017 Mykola Bubelich |
+| Rust packages itoa, serde, serde_json and zmij, and Rust's standard library | The compiled programs `app/site/games.wasm`, `app/site/engine/vgc.wasm`, `review/vgc.wasm` | MIT, the same terms (zmij: MIT only; the others also Apache 2.0) |
+| Rust package memchr | The same programs | MIT, the same terms. Copyright (c) 2015 Andrew Gallant |
 | Besley and Source Sans 3 (fonts) | `app/web/fonts/`, `app/site/fonts/` | SIL Open Font License, next to the fonts |
 | Tesseract.js (reads text in pictures) | `app/web/ocr/`, `app/site/ocr/` | Apache 2.0, next to the files |
 
