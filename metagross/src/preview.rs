@@ -21,6 +21,21 @@ pub struct Picked { pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random plans a side (self-play). `p`: the search of a cell.
 pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64) -> Picked {
+    preview_with(judge, worlds, me, time, p, subset, seed, None)
+}
+
+/// The n×k game `m` (side 0's value) when the other side plays `q` with chance `share` whatever we do and answers us with the rest.
+fn leaned(m: &[f32], n: usize, k: usize, me: usize, q: &[f32], share: f32) -> Vec<f32> {
+    let mut out = vec![0f32; n * k];
+    if me == 0 { for i in 0..n { let r = &m[i * k..(i + 1) * k]; let f: f32 = r.iter().zip(q).map(|(a, b)| a * b).sum(); for j in 0..k { out[i * k + j] = (1.0 - share) * r[j] + share * f } } }
+    else { for j in 0..k { let f: f32 = (0..n).map(|i| m[i * k + j] * q[i]).sum(); for i in 0..n { out[i * k + j] = (1.0 - share) * m[i * k + j] + share * f } } }
+    out
+}
+
+/// `preview` against an opponent of whom something is known (`setmem.rs`): `lean` is a guess at its plan (over its
+/// `options`, in their order) and the share of it that plays so whatever we do; the rest answers us as well as it can.
+/// `theirs` of the result is then what we expect to meet: the mixture of the two.
+pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, lean: Option<(&[f32], f32)>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -38,7 +53,15 @@ pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time:
     for x in m.iter_mut() { *x /= used }
     let mut reg = [vec![0f32; n], vec![0f32; k]];
     let mut mix = [vec![0f32; n], vec![0f32; k]];
-    let mut v = solve(&m, n, k, &mut reg, &mut mix, 400);
+    let lean = lean.filter(|l| subset == 0 && l.1 > 0.0 && l.0.len() == if me == 0 { k } else { n });
+    // solved against the mixture; the other side's strategy then holds what we expect to meet
+    let go = |m: &[f32], reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize| -> f32 {
+        match lean {
+            Some((q, s)) => { let v = solve(&leaned(m, n, k, me, q, s), n, k, reg, mix, iters); for (x, y) in mix[1 - me].iter_mut().zip(q) { *x = (1.0 - s) * *x + s * y } v }
+            None => solve(m, n, k, reg, mix, iters),
+        }
+    };
+    let mut v = go(&m, &mut reg, &mut mix, 400);
     let raw = m.clone();
     let (mut sum, mut done) = (vec![0f32; n * k], vec![0u32; n * k]);
     let mut searched = 0;
@@ -57,9 +80,9 @@ pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time:
         sum[bq] += f.value; done[bq] += 1; searched += 1;
         // a search counts as much as the first guess
         m[bq] = (sum[bq] + p.pblend * raw[bq]) / (done[bq] as f32 + p.pblend);
-        if searched % (if p.steps == 0 { 32 } else { 4 }) == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = solve(&m, n, k, &mut reg, &mut mix, 150); }
+        if searched % (if p.steps == 0 { 32 } else { 4 }) == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = go(&m, &mut reg, &mut mix, 150); }
     }
-    if searched > 0 { v = solve(&m, n, k, &mut reg, &mut mix, 400) }
+    if searched > 0 { v = go(&m, &mut reg, &mut mix, 400) }
     let list = |s: usize| a[s].iter().copied().zip(mix[s].iter().copied()).collect::<Vec<_>>();
     Picked { mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, searched }
 }
