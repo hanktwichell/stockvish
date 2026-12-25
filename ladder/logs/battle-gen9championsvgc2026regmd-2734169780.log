@@ -1,0 +1,144 @@
+|t:|1798185165
+|gametype|doubles
+|player|p1|Opponent|102|1581
+|player|p2|Stockvishy|266|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798185173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798185177
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Heatran|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Heatran|ability: Flash Fire
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798185180
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1a: Heatran|Power Gem|p2a: Charizard
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798185182
+|switch|p2a: Garchomp|Garchomp, L50, M|185/185
+|turn|3
+|
+|t:|1798185187
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1a: Heatran|Heat Wave|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|51/185
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798185187
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798185190
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Golisopod|Iron Head|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798185194
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1b: Kingambit|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p2b: Golisopod|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|49/100
+|move|p1a: Froslass|Blizzard|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|132/182
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798185196
+|move|p1a: Froslass|Blizzard|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|85/182
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|9/182
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|54/100
+|-heal|p2b: Golisopod|44/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798185199
+|move|p1b: Kingambit|Sucker Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|Opponent

@@ -1,0 +1,160 @@
+|t:|1798181396
+|gametype|doubles
+|player|p1|Opponent|169|1842
+|player|p2|StockvishTyranitar|170|1985
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798181404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798181407
+|switch|p1b: Metagross|Metagross, L50|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|32/100
+|
+|-heal|p1b: Metagross|38/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798181409
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Sneasler|31/100
+|-damage|p1b: Metagross|19/100
+|move|p1a: Sneasler|Throat Chop|p2a: Salamence
+|-damage|p2a: Salamence|140/172
+|-start|p2a: Salamence|Throat Chop|[silent]
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Metagross|Steel Roller|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798181411
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|171/171
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|3
+|
+|t:|1798181414
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798181417
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Arcanine|Head Smash|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|move|p1a: Arcanine|Head Smash|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/171
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798181420
+|switch|p2a: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Indeedee|Expanding Force|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|119/195
+|
+|-heal|p2a: Rillaboom|131/195|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181420
+|switch|p1a: Metagross|Metagross-Mega, L50|19/100
+|turn|6
+|
+|t:|1798181422
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Indeedee|Expanding Force|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/195
+|move|p2a: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2a: Rillaboom|34/195|[from] Recoil
+|
+|-heal|p1a: Metagross|24/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|46/195|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798181424
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|1/171
+|move|p2b: Kingambit|Sucker Punch|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

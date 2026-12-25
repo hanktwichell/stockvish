@@ -1,0 +1,141 @@
+|t:|1798181720
+|gametype|doubles
+|player|p1|Stockvishy|266|1816
+|player|p2|Opponent|102|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798181728
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798181731
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|147/226
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|69/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798181733
+|move|p1a: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|21/100
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|68/155
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Sneasler|83/100
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798181734
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798181737
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Farigiraf|Thunderbolt|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|91/100
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|33/226
+|-damage|p1b: Sneasler|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|89/226|[from] item: Sitrus Berry
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Farigiraf|103/226|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181739
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798181742
+|move|p1b: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/100
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|24/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Rillaboom|7/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit
+|-damage|p1b: Kingambit|71/207
+|
+|-heal|p1b: Kingambit|83/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|13/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181742
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798181745
+|switch|p2b: Sneasler|Sneasler, L50, M|83/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|96/210
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p1a: Basculegion|109/210|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798181746
+|switch|p2b: Rillaboom|Rillaboom, L50, F|13/100
+|turn|6
+|
+|t:|1798181749
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

@@ -3,7 +3,7 @@ use tyranitar::battle as tb;
 use tyranitar::dex as td;
 use vgc::dex::{dex, Status};
 use vgc::sim::choice::SlotChoice;
-use vgc::state::{self as vs, Pos, ProtectKind};
+use vgc::state::{self as vs, Pos, ProtectKind, RequestKind};
 
 fn at(b: &vs::Battle, src: Option<(u8, u8)>) -> Option<u8> {
     let (s, i) = src?;
@@ -51,7 +51,8 @@ pub fn position(b: &vs::Battle, base: &[Vec<tb::Mon>; 2], seed: u64) -> tb::Batt
             y.types = [ty(m.types[0]), ty(m.types[1])];
             y.ab = if u.ability_suppressed { td::Ab::None } else { td::Ab::from_id(&d.abilities[m.ability as usize].id) };
             y.acts = m.move_actions; y.fresh = m.active_turns == 0;
-            if u.stall_active && u.stall_counter > 1 { y.stall = u.stall_counter; y.stall_turn = g.turn.saturating_sub(1); }
+            // Protect used the turn before (once a turn has ended the referee keeps only the count), or this turn if somebody is to be replaced
+            if u.stall_counter > 1 { y.stall = u.stall_counter; y.stall_turn = if b.request == RequestKind::Move { g.turn.saturating_sub(1) } else { g.turn }; }
             if u.ally_switch > 0 { y.aswitch = (u.ally_switch_counter.min(243) as u8, g.turn.saturating_sub(1)); }
             if u.protect != ProtectKind::None { y.protect = td::Fx::Protect; }
             if let Some(l) = u.choice_lock { y.lock = slot(l); }
@@ -69,7 +70,7 @@ pub fn position(b: &vs::Battle, base: &[Vec<tb::Mon>; 2], seed: u64) -> tb::Batt
             y.hits_taken = m.times_attacked; y.last = m.last_move.map_or(tb::NONE, slot); y.failed = m.move_last_turn_failed;
             y.flash = u.flash_fire; y.unburden = m.item_lost && m.item == vgc::dex::NO_ITEM; y.glaive = u.glaive_rush > 0; y.charge = u.charge;
             y.slow = u.slow_start; y.protean = u.protean_used; y.curse = u.curse; y.salt = u.salt_cure;
-            y.commanding = u.commanding; y.commanded = u.commanded.is_some();
+            y.fallen = u.fallen; y.commanding = u.commanding; y.commanded = u.commanded.is_some();
         }
     }
     g
@@ -126,4 +127,19 @@ pub fn back(b: &vs::Battle, g: &tb::Battle, side: usize, c: &vgc::sim::choice::C
             if opts.len() == 1 || matches!(want, SlotChoice::Move { slot: s, mega: m, .. } if s == slot && m == mega) { if action(side, k, a, &opts) == Some(want) && (target < 4) && (slot >= 4 || g.usable(p) >> slot & 1 == 1 || opts.len() == 1) { found = Some(a); if g.up(target) { break 'f; } } } } } }
         out[k] = found?; }
     Some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    /// Between turns the state holds only a count of Protects in a row; without it the search takes the next one for certain
+    #[test]
+    fn a_protect_is_remembered() {
+        let mon = |n: &str, at: Option<u8>, v: &[&str]| serde_json::json!({"species": n, "baseSpecies": n, "ability": "", "item": "", "moves": ["protect", "rockslide"], "nature": "jolly", "hpPercent": 100, "active": at, "revealed": true, "brought": 1, "volatiles": v});
+        let side = |v: &[&str]| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [mon("garchomp", Some(0), v), mon("tyranitar", Some(1), &[]), mon("excadrill", None, &[]), mon("kingambit", None, &[])]});
+        let state = |r: &str| serde_json::json!({"request": r, "side": 0, "turn": 5, "field": {}, "sides": [side(&["protect_count:1", "lastmove:protect"]), side(&["protect_count:2"])]});
+        for (request, turn) in [("move", 4), ("switch", 5)] {
+            let (g, _) = super::read(&vgc::position::from_json(&state(request)).unwrap(), 1);
+            assert_eq!([0, 1, 2, 3].map(|p| (g.m(p).v.stall, g.m(p).v.stall_turn)), [(3, turn), (1, 0), (9, turn), (1, 0)]);
+        }
+    }
 }

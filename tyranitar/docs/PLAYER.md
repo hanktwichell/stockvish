@@ -27,9 +27,8 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 
 - **Search** (`src/search.rs`). A tree of matrix games. Each new position gets the game between both sides' likely actions, one turn
   ahead with middle rolls; walks down the tree roll real dice, add a position, and solve the games again on the way back.
-- **Values** (`src/net.rs`, `data/value.net`). A small network trained on self-play. A larger one (`src/value.rs`, `tools/train.py`)
-  judges held-out positions better (loss 0.375 against 0.388) and is four times slower: 52.0% ± 2.0 with the same number of positions,
-  45.0% ± 2.4 with the same time, so it isn't used.
+- **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v19-a-better-judge). The small one
+  (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see, and it picks which moves are looked at inside the tree.
 - **Predictions** (`src/foresee.rs`). Three small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
   opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
@@ -266,7 +265,7 @@ on 15,866 real games after self-play, has a log loss of 0.402 and 0.467 there, t
 | 977 turns against Dragonite v1.7, a turn | -0.1 ± 0.6 | -0.2 ± 0.5 |
 | self-play at 0.1 s, 1,200 games | | 48.9% ± 2.6 |
 
-`TYR_JUDGE=FILE` plays with such a network; none is included.
+`TYR_JUDGE=FILE` plays with such a network. v1.9 has one built in after all, see [below](#v19-a-better-judge).
 
 ## v1.7: best-of-three, open sheets
 
@@ -287,6 +286,45 @@ So it is no worse, and probably a little better; the test can't tell which of th
 which may flatter the natures somewhat.
 
 Ladder checks with open sheets and the tuned teams: 3,377 decisions, no illegal move and no fallback; slowest move 2.04 s, slowest preview 7.7 s, largest process 96 MB.
+
+## v1.9: a better judge
+
+Salamence v1.0 beat v1.7 1,219-1,031. Swapping the two engines' previews and play showed neither half alone to blame, and Salamence's network tells who wins recorded games much better than ours did.
+So `data/judge.net` learned from it, starting from the large network of v1.6: 3 million positions of quick games by Salamence's policy, the target nine parts Salamence's own win chance and one part the result.
+**Its judgement is therefore largely Salamence's, not Tyranitar's own discovery.** Log loss on who won, each scaled to fit:
+
+| | 800 games against Salamence | 1,006 ladder games | 1,230 of people's |
+|---|---|---|---|
+| `value.net` (v1.8) | 0.450 | 0.414 | 0.494 |
+| Dragonite's (v1.6) | 0.424 | 0.413 | 0.475 |
+| **`judge.net`** | **0.406** | **0.405** | **0.459** |
+| Salamence's | 0.398 | 0.404 | 0.451 |
+
+It takes two and a half times as long a position. Letting the small network narrow the moves inside the tree gives most of that back: 1,120 positions in 200 ms against 1,220 (about half before).
+v1.6 had found that better judgement didn't win more; that network was slower and its judgement less of a step up.
+
+"Old build" is v1.8 with the fixes and predictions listed below and the small network (in the first row also with the guesses at the back). Hidden sets, no memory unless said:
+
+| | v1.9 | old build on the same games | difference |
+|---|---|---|---|
+| the old build itself, 1,600 games, 0.5 s, 100 tournament teams | **56.2% ± 2.4** | | |
+| Dragonite v1.7, 1,000 games, 0.5 s, 100 tournament teams | **57.0% ± 3.1** | 55.5% | +1.5 ± 4.1 |
+| Dragonite v1.7, 660 games, 2 s, our 15 teams, both remember | 52.4% ± 3.8 | 52.4% | 0.0 ± 5.3 |
+| Salamence v1.0, 480 games, 0.7 s, 100 tournament teams | 48.3% ± 4.5 | 42.1% | +6.2 ± 5.9 |
+
+So it is clearly stronger than the old build head to head and against Salamence, and no gain is shown against Dragonite, which the old build beat too. Salamence is still about even or a little ahead;
+it ran on a machine without the instructions it is fastest with, which flatters us.
+
+**Open sheets**, with the settings for best of three, single games: 56.8% ± 3.1 against v1.8 (568-432, 0.5 s a move), but 43.3% ± 4.4 against Salamence v1.0 (480 games, 0.7 s), which is clearly ahead there.
+Without our predictions it was 40.6% ± 4.4.
+
+Also in v1.9: Protect and Supreme Overlord fixed; Revival Blessing brings back whoever leaves us best off; `ladder.net`, `dragonite.net` and `people.net` learned again from more games;
+the unseen Pokémon behind the leads are guessed from the pick predictions (the likeliest pair is right 49% of the time, 17% at random; no gain in play, 49.0% ± 3.1).
+
+**Tried and left out.** Predictions of Salamence's moves: right first 36% of the time against 32%, worth +0.02 ± 0.38 points a turn. The network's value after a short search as a teacher: no better at
+telling who wins. The small network taught the same way: 49.5% ± 4.9. No predictions at all, always the likeliest move: no gain.
+
+Ladder checks, closed and open sheets, ten games at once: 3,579 decisions, no illegal move and no fallback; slowest move 2.4 s, slowest preview 7.9 s, largest process 55 MB.
 
 ## Predicting people
 

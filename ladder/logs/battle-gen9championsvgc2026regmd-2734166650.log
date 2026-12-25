@@ -1,0 +1,184 @@
+|t:|1798184285
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1829
+|player|p2|Opponent|169|1951
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798184293
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798184295
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|182/204
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Heatran|80/100
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Flamethrower|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|8/204
+|-status|p1b: Rillaboom|brn
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p2b: Heatran|86/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|20/204 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|8/204 brn|[from] brn
+|upkeep
+|
+|t:|1798184296
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798184298
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|55/100
+|move|p2b: Heatran|Flamethrower|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Golisopod|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|72/172
+|
+|-heal|p2b: Heatran|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184299
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798184301
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|112/187
+|move|p2a: Golisopod|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|-heal|p2b: Heatran|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184302
+|switch|p1a: Salamence|Salamence-Mega, L50, F|72/172
+|turn|4
+|
+|t:|1798184304
+|move|p2a: Golisopod|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|119/202
+|move|p1a: Salamence|Hyper Voice|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Golisopod|65/100
+|-damage|p2b: Heatran|50/100g
+|move|p1b: Arcanine|Head Smash|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1b: Arcanine|131/202|[from] Grassy Terrain
+|-heal|p2a: Golisopod|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184305
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|turn|5
+|
+|t:|1798184307
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p2b: Dondozo|Wave Crash|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2b: Dondozo|81/100|[from] Recoil
+|
+|-heal|p2b: Dondozo|87/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|93/100|[from] item: Leftovers
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798184309
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|99/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798184311
+|move|p1a: Salamence|Draco Meteor|p2b: Dondozo
+|-damage|p2b: Dondozo|33/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Dondozo|Order Up|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|4/172
+|
+|-heal|p2b: Dondozo|39/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798184313
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|45/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798184315
+|move|p1a: Salamence|Hyper Voice|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|win|StockvishSalamence

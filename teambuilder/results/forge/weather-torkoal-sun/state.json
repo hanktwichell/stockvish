@@ -1,0 +1,394 @@
+{
+ "name": "weather-torkoal-sun",
+ "started": "2026-12-25T01:52:43.176Z",
+ "seed": "51f0979123",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "51f0979123",
+   "singles": 20,
+   "confirm": {
+    "incumbent": {
+     "id": "51f0979123",
+     "w": 217,
+     "n": 480,
+     "p": 0.45208333333333334,
+     "se": 0.022716733601739654
+    },
+    "finalists": [
+     {
+      "id": "5e81dec723",
+      "label": "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+      "w": 255,
+      "n": 480,
+      "p": 0.53125,
+      "se": 0.027635886341500302,
+      "diff": 0.08708333333333333,
+      "fast": {
+       "n": 480,
+       "diff": 0.07916666666666666,
+       "se": 0.0296961577232784
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.095,
+       "se": 0.04661659652951365
+      },
+      "guardRate": 0.58
+     },
+     {
+      "id": "f803eff6db",
+      "label": "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Delphox → Rillaboom @ Assault Vest",
+      "w": 247,
+      "n": 480,
+      "p": 0.5145833333333333,
+      "se": 0.027473223274759494,
+      "diff": 0.06875,
+      "fast": {
+       "n": 480,
+       "diff": 0.0625,
+       "se": 0.02984763768509325
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.075,
+       "se": 0.04613274881294793
+      },
+      "guardRate": 0.56
+     },
+     {
+      "id": "dea345b75a",
+      "label": "Sneasler: Poison Touch → Unburden",
+      "w": 220,
+      "n": 480,
+      "p": 0.4583333333333333,
+      "se": 0.027441374368784903,
+      "diff": -0.001875,
+      "fast": {
+       "n": 480,
+       "diff": 0.00625,
+       "se": 0.02989388656000458
+      },
+      "guard": {
+       "n": 200,
+       "diff": -0.01,
+       "se": 0.046026857978019725
+      },
+      "guardRate": 0.475
+     }
+    ]
+   },
+   "adopted": "5e81dec723"
+  }
+ ],
+ "chain": [
+  {
+   "id": "51f0979123",
+   "label": "seed",
+   "changes": []
+  },
+  {
+   "id": "5e81dec723",
+   "label": "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+   "changes": [
+    "Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect",
+    "Torkoal: Eruption → Heat Wave",
+    "Delphox → Rillaboom @ Assault Vest"
+   ],
+   "round": 1,
+   "confirm": {
+    "diff": 0.08708333333333333,
+    "se": 0.027635886341500302,
+    "p": 0.53125,
+    "n": 480
+   }
+  }
+ ],
+ "searchGames": 8888,
+ "heldOut": {
+  "5e81dec723": {
+   "ok": true,
+   "mean": {
+    "diff": 0.01958333333333333,
+    "se": 0.027596021281411486
+   }
+  }
+ },
+ "best": "5e81dec723",
+ "finalGames": 2320,
+ "finals": {
+  "fit": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 400,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 980006,
+   "rows": [
+    {
+     "id": "51f0979123",
+     "label": "seed",
+     "w": 193,
+     "n": 400,
+     "p": 0.4825,
+     "se": 0.024984682807672385,
+     "bySet": {
+      "ladder-field": {
+       "w": 193,
+       "n": 400,
+       "p": 0.4825,
+       "se": 0.024984682807672385
+      }
+     },
+     "vsFinal": {
+      "n": 400,
+      "diff": -0.0225,
+      "se": 0.03195959869683422
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5e81dec723",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+     "w": 202,
+     "n": 400,
+     "p": 0.505,
+     "se": 0.02499874996874844,
+     "bySet": {
+      "ladder-field": {
+       "w": 202,
+       "n": 400,
+       "p": 0.505,
+       "se": 0.02499874996874844
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 400,
+      "diff": 0.0225,
+      "se": 0.03195959869683422
+     }
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 980007,
+   "rows": [
+    {
+     "id": "51f0979123",
+     "label": "seed",
+     "w": 100,
+     "n": 200,
+     "p": 0.5,
+     "se": 0.035355339059327376,
+     "bySet": {
+      "ladder-field": {
+       "w": 100,
+       "n": 200,
+       "p": 0.5,
+       "se": 0.035355339059327376
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.005,
+      "se": 0.04551598997455947
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5e81dec723",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+     "w": 101,
+     "n": 200,
+     "p": 0.505,
+     "se": 0.03535357124817803,
+     "bySet": {
+      "ladder-field": {
+       "w": 101,
+       "n": 200,
+       "p": 0.505,
+       "se": 0.03535357124817803
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.005,
+      "se": 0.04551598997455947
+     }
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 980008,
+   "rows": [
+    {
+     "id": "51f0979123",
+     "label": "seed",
+     "w": 110,
+     "n": 200,
+     "p": 0.55,
+     "se": 0.03517811819867572,
+     "bySet": {
+      "holdout-dec": {
+       "w": 110,
+       "n": 200,
+       "p": 0.55,
+       "se": 0.03517811819867572
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.01,
+      "se": 0.04413702458321378
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5e81dec723",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+     "w": 112,
+     "n": 200,
+     "p": 0.56,
+     "se": 0.035099857549568486,
+     "bySet": {
+      "holdout-dec": {
+       "w": 112,
+       "n": 200,
+       "p": 0.56,
+       "se": 0.035099857549568486
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.01,
+      "se": 0.04413702458321378
+     }
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 980009,
+   "rows": [
+    {
+     "id": "51f0979123",
+     "label": "seed",
+     "w": 103,
+     "n": 200,
+     "p": 0.515,
+     "se": 0.03533942557541082,
+     "bySet": {
+      "holdout-official": {
+       "w": 103,
+       "n": 200,
+       "p": 0.515,
+       "se": 0.03533942557541082
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.03,
+      "se": 0.046861686386722085
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5e81dec723",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+     "w": 109,
+     "n": 200,
+     "p": 0.545,
+     "se": 0.035211858797853886,
+     "bySet": {
+      "holdout-official": {
+       "w": 109,
+       "n": 200,
+       "p": 0.545,
+       "se": 0.035211858797853886
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.03,
+      "se": 0.046861686386722085
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 160,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 980010,
+   "rows": [
+    {
+     "id": "51f0979123",
+     "label": "seed",
+     "w": 81,
+     "n": 160,
+     "p": 0.50625,
+     "se": 0.03952538246968649,
+     "bySet": {
+      "holdout-official": {
+       "w": 81,
+       "n": 160,
+       "p": 0.50625,
+       "se": 0.03952538246968649
+      }
+     },
+     "vsFinal": {
+      "n": 160,
+      "diff": -0.01875,
+      "se": 0.05205544087807083
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5e81dec723",
+     "label": "forge r1: Sneasler set: White Herb, Close Combat / Dire Claw / Fake Out / Protect + Torkoal: Eruption → Heat Wave + Delphox → Rillaboom @ Assault Vest",
+     "w": 84,
+     "n": 160,
+     "p": 0.525,
+     "se": 0.03947902924338439,
+     "bySet": {
+      "holdout-official": {
+       "w": 84,
+       "n": 160,
+       "p": 0.525,
+       "se": 0.03947902924338439
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 160,
+      "diff": 0.01875,
+      "se": 0.05205544087807083
+     }
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-25T03:24:16.734Z",
+ "gamesUsed": 8888,
+ "finalGamesUsed": 2320
+}
