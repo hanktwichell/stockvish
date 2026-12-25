@@ -101,3 +101,5 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
 - **1.2's first Showdown matches** (sets hidden, 0.5 s a move, 800 games each on the same teams, against the human-like player): 1.2 744-56 (93.0% ±1.8), v1.1 742-58 (92.8% ±1.8); game by game **+0.25 ±2.5**.
   Both within noise of each other: the arena's +3.2 with sets open does not show here. The rule asked only for a higher score, which two games more would meet and which proves nothing, so it is made stricter: 1,600
   more games each (seed 7003), and 1.2 ships only if the difference over all 2,400 is clearly above zero (its 95% interval).
+- **1.2 against v1.1 in Showdown**, 2 s a move, three games at once, sets hidden, 200 games: **83-117 (41.5% ±6.8)**, a clear loss, larger than the arena's 46.0%. 2 fallbacks in 3,322 decisions (v1.1: none; cause not looked
+  at), slowest move 2.02 s. So far this candidate has a proven cost against engines and no proven gain against the human-like player; the 1,600 further games each decide.
