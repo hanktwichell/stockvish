@@ -3,11 +3,6 @@
 For the owner of the repository. The image goes to GitHub's own registry, as `ghcr.io/hanktwichell/stockvish-fairplay`. It costs nothing for a
 public image, and your GitHub account is enough.
 
-## Before the first time
-
-**Choose a licence for the project.** The repository has none, so strictly speaking nobody else may use it, image or not. On GitHub: **Add file →
-Create new file**, name it `LICENSE`, and **Choose a license template** appears.
-
 ## Publish
 
 1. On GitHub, open the repository's **Actions** tab and pick **Publish the Fair Play image** on the left.
@@ -31,4 +26,4 @@ Organisers update with `docker pull ghcr.io/hanktwichell/stockvish-fairplay`, `d
 
 ## What is in it
 
-Node, Showdown's simulator, the detector with its engine, this service and the demo's made-up players. No keys and no player data. It runs as an ordinary user.
+Node, Showdown's simulator, the detector with its engine, this service and the demo's made-up players. No keys and no player data. The project's licence is AGPL version 3 (`LICENSE`). It runs as an ordinary user.
