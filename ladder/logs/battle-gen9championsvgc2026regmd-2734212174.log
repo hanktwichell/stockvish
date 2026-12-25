@@ -1,0 +1,187 @@
+|t:|1798197460
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2094
+|player|p2|Opponent|169|1976
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798197468
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|159/159
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|1
+|
+|t:|1798197471
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|79/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798197474
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|116/159
+|move|p1a: Glimmora|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Heatran|Heat Wave|p1a: Glimmora|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-miss|p2b: Heatran|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798197474
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798197477
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Sneasler|Fake Out|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1a: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|move|p2b: Heatran|Flash Cannon|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798197479
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|192/192
+|turn|4
+|
+|t:|1798197482
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798197482
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798197485
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Heatran
+|-damage|p2b: Heatran|78/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Heatran
+|
+|upkeep
+|turn|6
+|
+|t:|1798197487
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798197489
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|5/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798197491
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|turn|9
+|
+|t:|1798197493
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798197496
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Staraptor|189/192|[from] Recoil
+|
+|win|StockvishDragonite
