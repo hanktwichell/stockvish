@@ -1,5 +1,5 @@
 //! Self-play with search: `gen NET TEAMS OUT.rec GAMES THREADS SEED [key=value ...]`. Positions searched quickly teach the win
-//! chance alone and go to OUT.rec.v, without their options. td: how much each later searched value counts in the target.
+//! chance alone and go to OUT.rec.v, without their options. td: the share of what comes later (searches, then the result) in the target; `train.py --td` sets another.
 //! Keys: steps, mine, theirs, inner, extra, widen, explore, eps (share of random moves), other=NET2 with oshare (share of
 //! games in which one side plays NET2's bare policy, for variety), full (share of decisions searched in full; the rest get fsteps steps on menus of fmine and teach the value alone). Every decision is searched once with open sheets; both sides' mixes and the value are the targets.
 use ditto::{enc::{EMPTY, N}, net::*, player, rec, search::*};
@@ -21,7 +21,7 @@ fn main() {
     let (eps, oshare) = (get("eps", 0.04), get("oshare", 0.2));
     let file = |f: &str| std::io::BufWriter::with_capacity(1 << 22, std::fs::File::create(f).unwrap());
     let out = Mutex::new([file(&a[3]), file(&format!("{}.v", a[3]))]);
-    let td = get("td", 0.25);
+    let td = get("td", 0.75);
     let next = AtomicUsize::new(0); let t0 = Instant::now(); let sum = Mutex::new([0f64; 8]);
     std::thread::scope(|s| for th in 0..threads { let (out, next, sum, teams, p, q, others) = (&out, &next, &sum, &teams, &p, &q, &others); s.spawn(move || {
         let mut st = Store::new(); let mut so: Vec<Store> = others.iter().map(|_| Store::new()).collect(); let _ = th;

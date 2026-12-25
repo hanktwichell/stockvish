@@ -30,3 +30,5 @@
 - Trained on people alone (7,330 ladder games, 900 steps; the win chance a tenth of the loss, or it learns the games by heart): held-out choices log loss
   **1.507**, first guess right **45.5%** (the adapted Dragonite model: 1.530, 43.4%).
 - That network with its search, before any self-play, 1 s a move in Showdown: 32-40 against v1.0. Self-play rounds follow.
+- **Value target**: round 1 was made with this search counting 0.75 and all that comes later 0.25, Salamence's setting read the wrong way round (its own: 0.2 to 0.25
+  and 0.75 to 0.8). The records now keep the searched value itself, so `train.py --td` sets the target; 0.25, 0.5 and 0.8 are compared on round 1's games, by matches.
