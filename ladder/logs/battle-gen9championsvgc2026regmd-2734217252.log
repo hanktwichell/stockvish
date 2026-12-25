@@ -1,0 +1,152 @@
+|t:|1798198882
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1979
+|player|p2|Opponent|169|2010
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798198890
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|217/217
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Arcanine|atk|1
+|turn|1
+|
+|t:|1798198894
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Arcanine|Head Smash|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798198897
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Annihilape|move: Protect
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|129/171
+|move|p1b: Arcanine|Head Smash|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|12/100
+|move|p2a: Basculegion|Wave Crash|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798198899
+|move|p1b: Arcanine|Extreme Speed|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|21/217
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|75/217|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Rage Fist|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798198900
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798198903
+|move|p2a: Kingambit|Sucker Punch|p1a: Annihilape
+|-damage|p1a: Annihilape|21/217
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|23/100
+|
+|upkeep
+|
+|t:|1798198905
+|switch|p1a: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798198907
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|24/100
+|move|p2a: Kingambit|Low Kick|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2b: Sneasler|29/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798198907
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|6
+|
+|t:|1798198909
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|74/195
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|9/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Rillaboom|68/195|[from] Recoil
+|
+|win|StockvishTyranitar
