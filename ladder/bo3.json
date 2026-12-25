@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T05:26:55.681Z",
+ "updated": "2026-12-25T05:31:23.249Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734133961",
+   "date": "2026-12-25T05:25:02.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "salamence-1.0",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1456,
+   "ratingAfter": 1475,
+   "oppRating": 1434,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Golisopod",
+    "Sneasler",
+    "Kingambit",
+    "Registeel",
+    "Salamence",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Gholdengo",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Golisopod",
+      "Registeel",
+      "Salamence"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734133962"
+    },
+    {
+     "result": "win",
+     "turns": 11,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Rillaboom",
+      "Gholdengo"
+     ],
+     "oppBrought": [
+      "Golisopod",
+      "Registeel",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734134164"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734133331",
    "date": "2026-12-25T05:22:37.000Z",
