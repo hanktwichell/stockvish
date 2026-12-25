@@ -47,7 +47,7 @@ impl Table {
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
-        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| p.next().map_or(false, |x| (l.len() == 1 && l[0] == "pass") || l.iter().any(|y| y == x))) };
+        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim).peekable(); opts.iter().all(|l| if l.len() == 1 && l[0] == "pass" { if p.peek() == Some(&"pass") { p.next(); } true } else { p.next().map_or(false, |x| l.iter().any(|y| y == x)) }) };
         let legal = b.legal_choices(me, true);
         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
         // what we would choose from and what Showdown offers disagree: say so, and choose among ours

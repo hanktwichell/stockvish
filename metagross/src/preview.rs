@@ -26,10 +26,16 @@ pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time:
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
     let a = [sub(worlds[0].1.sides[0].n as usize), sub(worlds[0].1.sides[1].n as usize)];
     let (n, k) = (a[0].len(), a[1].len());
-    let tot: f32 = worlds.iter().map(|w| w.0).sum();
     let mut m = vec![0f32; n * k];
     let s0 = r.next_u64();
-    for (w, b) in worlds { for i in 0..n { for j in 0..k { let t = start(b, [a[0][i], a[1][j]], s0); m[i * k + j] += w / tot * if t.ended { terminal(&t) } else { judge.see(&t, false).value } } } }
+    // every world costs a full table of first guesses: with little time, fewer worlds
+    let mut used = 0.0;
+    for (wi, (w, b)) in worlds.iter().enumerate() {
+        if wi > 0 && time > Duration::ZERO && t0.elapsed().mul_f32((wi + 1) as f32 / wi as f32) > time / 2 { break; }
+        for i in 0..n { for j in 0..k { let t = start(b, [a[0][i], a[1][j]], s0); m[i * k + j] += w * if t.ended { terminal(&t) } else { judge.see(&t, false).value } } }
+        used += w;
+    }
+    for x in m.iter_mut() { *x /= used }
     let mut reg = [vec![0f32; n], vec![0f32; k]];
     let mut mix = [vec![0f32; n], vec![0f32; k]];
     let mut v = solve(&m, n, k, &mut reg, &mut mix, 400);
