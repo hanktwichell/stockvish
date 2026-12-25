@@ -1,0 +1,165 @@
+|t:|1798187715
+|gametype|doubles
+|player|p1|Stockvishy|266|1879
+|player|p2|Opponent|2|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798187723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798187729
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Farigiraf|110/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|166/224|[from] item: Sitrus Berry
+|move|p2b: Regidrago|Dragon Energy|p1b: Golisopod|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Farigiraf|10/224
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798187735
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798187741
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|88/166
+|move|p1b: Pelipper|Weather Ball|p2a: Garchomp
+|-damage|p2a: Garchomp|41/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798187746
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|182/182
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|124/182
+|move|p1a: Farigiraf|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|18/100
+|move|p2a: Garchomp|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Golisopod|101/182
+|faint|p1a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798187748
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798187754
+|switch|p1a: Pelipper|Pelipper, L50, M|88/166
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|49/100
+|-heal|p1b: Golisopod|154/182|[from] drain|[of] p2b: Kingambit
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Pelipper
+|-immune|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798187760
+|move|p2a: Garchomp|Dragon Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|7/166
+|move|p1a: Pelipper|Hurricane|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Golisopod|182/182|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798187761
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Regidrago|Regidrago, L50|90/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|7
+|
+|t:|1798187766
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|46/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|37/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798187772
+|move|p1b: Golisopod|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|47/100
+|move|p2a: Charizard|Weather Ball|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|Opponent
