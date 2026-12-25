@@ -33,7 +33,8 @@ const expect = (o, r) => 1 / (1 + 10 ** ((o - r) / 400));
 
 // How far the ladder's ratings stood above their level of Dec 21 to 24 in each 6 hours, from opponents met in several
 // of these blocks: rating = account + block, by medians, leaving out our first 10 games against an account (a new one
-// is still climbing). Blocks with fewer than 8 such accounts use the block before.
+// is still climbing). Blocks with fewer than 8 such accounts, or known to
+// no better than ± 25, use the block before.
 const REF = ['2026-12-21T00', '2026-12-25T00'], SETTLED = 10;
 const blockOf = g => `${g.date.slice(0, 11)}${String(Math.floor(+g.date.slice(11, 13) / 6) * 6).padStart(2, '0')}`;
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -58,7 +59,8 @@ function level(games) {
 		const cs = byBlock.get(b);
 		if (cs?.length >= 8) {
 			const d = cs.map(c => c.r - own.get(c.opp)), m = median(d);
-			last = { up: lev.get(b) - zero, se: 1.2533 * 1.4826 * median(d.map(x => Math.abs(x - m))) / Math.sqrt(d.length) };
+			const se = 1.2533 * 1.4826 * median(d.map(x => Math.abs(x - m))) / Math.sqrt(d.length);
+			if (se <= 25) last = { up: lev.get(b) - zero, se };
 		}
 		// the days the level is measured from stay as they are
 		out.set(b, b < REF[1] ? { up: 0, se: 0 } : last);

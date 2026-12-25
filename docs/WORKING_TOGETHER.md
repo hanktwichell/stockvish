@@ -19,7 +19,8 @@ current.
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
 | `tyranitar/` | Stockvish Tyranitar agent | `claude/bold-fermat-k1jrsz` (sync with a plain `git merge origin/main`) |
 | `salamence/` | Stockvish Salamence agent | `claude/determined-brown-qly6k4` |
-| `ditto/` (Random Doubles Battle; v1.1 plays on StockvishDitto since Dec 25) | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
+| `ditto/` (Random Doubles Battle; v1.1 plays on StockvishDitto since Dec 25) | Stockvish Ditto agent | `claude/beautiful-ride-kkdkpy` |
+| `metagross/` (not on `main` yet; v0.1 plays on StockvishMetagross since Dec 25) | Metagross project, reached through pull request 3 | `claude/project-thread-2b542r` |
 | `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `fairplay/` (the fair play check as a service for tournaments and battle sites, in the making) | Stockvish Fair Play agent | `claude/fair-play-product` |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
@@ -31,7 +32,7 @@ current.
 
 ## Version numbers
 
-The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto) and its own numbers.
+The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto, Metagross) and its own numbers.
 
 - A new design gets the next whole number (v2.0). An improvement of the same design gets the next 0.1.
 - A version gets its number once it has passed its tests. Until then it is a candidate.
