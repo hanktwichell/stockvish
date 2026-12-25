@@ -1,7 +1,132 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T21:01:59.257Z",
+ "updated": "2026-12-25T21:03:49.420Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734391167",
+   "date": "2026-12-25T21:02:59.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "metagross-0.1",
+   "arm": "bo3-1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "rating": 1225,
+   "ratingAfter": null,
+   "oppRating": 1154,
+   "opp": "9f053b306e",
+   "oppBot": null,
+   "oppTeam": [
+    "Raichu",
+    "Staraptor",
+    "Farigiraf",
+    "Kingambit",
+    "Sylveon",
+    "Arcanine-Hisui"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Ninetales-Alola",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Arcanine-Hisui",
+      "Kingambit",
+      "Sylveon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734391168"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734390353",
+   "date": "2026-12-25T21:00:40.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "tyranitar-1.9",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1700,
+   "ratingAfter": 1711,
+   "oppRating": 1522,
+   "opp": "d727de38cc",
+   "oppBot": null,
+   "oppTeam": [
+    "Kingambit",
+    "Froslass",
+    "Sneasler",
+    "Volcarona",
+    "Salamence",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Froslass",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734390354"
+    },
+    {
+     "result": "loss",
+     "turns": 6,
+     "ourBrought": [
+      "Glimmora",
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Froslass",
+      "Sneasler",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "win",
+     "turns": 11,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Froslass",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734390728"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734389669",
    "date": "2026-12-25T20:58:45.000Z",
@@ -94,8 +219,8 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1608,
-   "ratingAfter": null,
-   "oppRating": 1567,
+   "ratingAfter": 1625,
+   "oppRating": 1556,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -142,6 +267,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734390049"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Gholdengo",
+      "Sneasler",
+      "Rillaboom",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Incineroar",
+      "Kingambit",
+      "Froslass",
+      "Sneasler"
+     ],
+     "openSheets": true,
+     "replay": null
     }
    ]
   },
@@ -408,7 +551,7 @@
    "bot": "StockvishMetagross",
    "team": "Recommended S (ladder Snow)",
    "rating": 1210,
-   "ratingAfter": null,
+   "ratingAfter": 1225,
    "oppRating": 1058,
    "opp": "9c84731d58",
    "oppBot": null,
@@ -435,6 +578,24 @@
       "Quaquaval",
       "Rillaboom",
       "Regidrago"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Glimmora",
+      "Kingambit",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Talonflame",
+      "Rillaboom",
+      "Quaquaval",
+      "Metagross"
      ],
      "openSheets": true,
      "replay": null
