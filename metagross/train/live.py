@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--share', default='/mnt/project-files/metagross'); ap.add_argument('--data', default=os.path.join(root, 'data'))
 ap.add_argument('--layers', type=int, default=3); ap.add_argument('--d', type=int, default=64)
 ap.add_argument('--tag', default='', help='a second trainer beside the main one: nets, state and log get this suffix, and the farms do not see its networks')
+ap.add_argument('--cycles', type=int, default=0, help='stop after this many cycles (0: never); with 1, one bounded command makes one network')
 ap.add_argument('--arena', default='target/release/arena'); ap.add_argument('--panel', default='panel/target/release/panel')
 a = ap.parse_args()
 T = '-' + a.tag if a.tag else ''; NETS = 'nets' + T; STATE = 'state' + T; N = 'n' if not a.tag else a.tag
@@ -78,8 +79,9 @@ say(f'live training starts from n{k}')
 for j in (k, k - 1, 0):   # opponents of the first arenas
     f = os.path.join(a.data, f'{N}{j}.bin')
     if j >= 0 and not os.path.exists(f) and os.path.exists(os.path.join(a.share, NETS, f'{N}{j}.bin')): shutil.copy(os.path.join(a.share, NETS, f'{N}{j}.bin'), f)
-seen = set()
-while True:
+seen = set(); done = 0
+while not a.cycles or done < a.cycles:
+    done += 1
     c = cfg()
     while True:
         files = sync(c['pool'])
