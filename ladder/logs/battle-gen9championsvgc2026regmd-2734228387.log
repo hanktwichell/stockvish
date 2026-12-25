@@ -1,0 +1,177 @@
+|t:|1798201861
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1850
+|player|p2|Opponent|169|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798201872
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798201880
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|73/100
+|move|p2a: Froslass|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|152/224
+|-damage|p1b: Sneasler|65/155
+|cant|p2b: Sneasler|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798201888
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Farigiraf|Psychic|p2b: Primarina
+|-damage|p2b: Primarina|67/100
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|74/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798201895
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|43/100
+|move|p1a: Farigiraf|Psychic|p2b: Primarina
+|-damage|p2b: Primarina|22/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Farigiraf|166/224|[from] Grassy Terrain
+|-heal|p2b: Primarina|28/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|35/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798201902
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|72/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|41/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|47/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798201902
+|switch|p1a: Sneasler|Sneasler, L50, F|65/155
+|turn|5
+|
+|t:|1798201907
+|move|p1a: Sneasler|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|36/100
+|move|p1b: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|45/100
+|cant|p2b: Primarina|flinch
+|cant|p2a: Rillaboom|flinch
+|
+|-weather|none
+|-heal|p2b: Primarina|42/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|49/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|51/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|74/155|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798201913
+|switch|p2a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|83/155|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798201913
+|switch|p2a: Sneasler|Sneasler, L50, F|73/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|51/100
+|turn|7
+|
+|t:|1798201916
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|79/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|92/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798201919
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|32/155
+|move|p1a: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Basculegion|Liquidation|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishSalamence
