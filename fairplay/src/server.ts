@@ -164,7 +164,8 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
     }
     const acc = /^\/api\/v1\/accounts\/([^/]{1,60})$/.exec(p);
     if (acc) {
-      if (k.scope !== 'read') throw new Refuse(403, 'This key may only send battles.');
+      if (k.scope === 'send') throw new Refuse(403, 'This key may only send battles.');
+      if (method === 'DELETE' && k.scope !== 'delete') throw new Refuse(403, 'This key may not delete players.');
       const id = toId(decodeURIComponent(acc[1])), a = db.get('SELECT * FROM accounts WHERE id=?', id);
       if (method === 'DELETE') { try { service.remove(id, `API key ${k.name}`); } catch { throw new Refuse(404, 'No such account.'); } return [200, {}]; }
       if (method === 'GET') {

@@ -41,7 +41,7 @@ Names are what tells accounts apart (letters and digits only, as on Showdown). I
 
 ## Results and deletion
 
-These need a key that may read.
+Reading needs a key that may read results, deleting one that may also delete players.
 
 `GET /api/v1/accounts/ann` →
 
@@ -53,7 +53,7 @@ These need a key that may read.
 `corrected_score` is the one to use: it allows for the account having been checked again and again. A usual strong player is
 at 0; from 2.33 a person should look. 404 means not checked, which isn't the same as nothing unusual.
 
-`DELETE /api/v1/accounts/ann` deletes a player, for example when they close their account with you.
+`DELETE /api/v1/accounts/ann` deletes a player for good, for example when they close their account with you.
 
 ## Webhooks
 

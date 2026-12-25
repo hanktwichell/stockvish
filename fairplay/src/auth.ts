@@ -61,8 +61,9 @@ export class Auth {
 
   key(name: string, scope: string, by: string): string {
     const t = `sfp_${token()}`;
-    this.db.run('INSERT INTO keys (name,hash,scope,created) VALUES (?,?,?,?)', line(name, 60) || 'Key', hash(t), scope === 'read' ? 'read' : 'send', Date.now());
-    this.db.audit(by, `Made an API key: ${line(name, 60)} (${scope === 'read' ? 'send and read' : 'send only'})`); return t;
+    const may = scope === 'read' || scope === 'delete' ? scope : 'send';
+    this.db.run('INSERT INTO keys (name,hash,scope,created) VALUES (?,?,?,?)', line(name, 60) || 'Key', hash(t), may, Date.now());
+    this.db.audit(by, `Made an API key: ${line(name, 60)} (${{ send: 'send only', read: 'send and read', delete: 'send, read and delete players' }[may]})`); return t;
   }
   byKey(header: string | undefined) {
     const t = /^Bearer (sfp_[\w-]{20,60})$/.exec(header || '')?.[1], k = t && this.db.get('SELECT * FROM keys WHERE hash=?', hash(t));
