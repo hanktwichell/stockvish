@@ -1,0 +1,209 @@
+|t:|1798179642
+|gametype|doubles
+|player|p1|Opponent|2|1839
+|player|p2|StockvishSalamence|1|1746
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798179649
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798179655
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|68/100
+|-status|p1a: Archaludon|par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|74/100 par|[from] Grassy Terrain
+|-heal|p1a: Archaludon|80/100 par|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798179661
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Leech Life|p2a: Annihilape
+|-resisted|p2a: Annihilape|2
+|-damage|p2a: Annihilape|150/187
+|cant|p1a: Archaludon|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|161/187|[from] Grassy Terrain
+|-heal|p1a: Archaludon|86/100 par|[from] Grassy Terrain
+|-heal|p1a: Archaludon|92/100 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798179667
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Arcanine
+|-damage|p2b: Arcanine|80/202
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|172/187|[from] Grassy Terrain
+|-heal|p2b: Arcanine|92/202|[from] Grassy Terrain
+|-heal|p1a: Archaludon|98/100 par|[from] Grassy Terrain
+|-heal|p1a: Archaludon|100/100 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798179672
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|15/202
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Arcanine|Head Smash|p1b: Golisopod|[miss]
+|-miss|p2b: Arcanine|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Annihilape
+|-damage|p2a: Annihilape|45/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|91/187|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|102/187|[from] Grassy Terrain
+|-heal|p2b: Arcanine|27/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798179678
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Annihilape|113/187|[from] Grassy Terrain
+|-heal|p2b: Arcanine|39/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798179684
+|move|p2b: Arcanine|Protect||[still]
+|-fail|p2b: Arcanine
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Annihilape|Drain Punch|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|44/100 par
+|-heal|p2a: Annihilape|168/187|[from] drain|[of] p1a: Archaludon
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|50/100g par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798179685
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|7
+|
+|t:|1798179690
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|cant|p1a: Archaludon|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|56/100 par|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798179696
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|40/100
+|-status|p1b: Golisopod|par
+|move|p1a: Archaludon|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|none
+|-heal|p1a: Archaludon|62/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798179698
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798179704
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|96/100 par|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|win|Opponent

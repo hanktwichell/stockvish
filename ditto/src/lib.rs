@@ -1,6 +1,6 @@
 //! Stockvish Ditto: a player for Showdown's Random Doubles (`gen9championsrandomdoublesbattle`): dealt teams, six a side,
-//! levels, no team preview, the foes unknown until they come out. The simulator, the reading of a battle and the search
-//! are `engine/`'s; Ditto's settings and data are here.
+//! levels, no team preview, the foes unknown until they come out. The simulator and the reading of a battle are `engine/`'s;
+//! the networks, the search and the training are here (v1.0 used the library's search, with the settings below).
 use std::path::{Path, PathBuf};
 
 pub mod arena;
@@ -16,9 +16,9 @@ pub mod table;
 /// The model's name, the one place it is written. Its versions are counted apart from the other models'.
 pub const NAME: &str = "Stockvish Ditto";
 /// The version that plays, with "-candidate" until it has passed its tests (docs/WORKING_TOGETHER.md). Not the crate's version.
-pub const VERSION: &str = "1.1-candidate";
+pub const VERSION: &str = "1.1";
 
-/// Its settings, as the variables the engine's library reads. One set from outside wins, so a test can change one at a time;
+/// v1.0's settings, for `DITTO_NET=`, as the variables the engine's library reads. One set from outside wins, so a test can change one at a time;
 /// set to nothing it is off. A value ending in `.json` is a file in `data/`.
 pub const SETTINGS: &[(&str, &str)] = &[
     ("VGC_EVAL_WEIGHTS", "value.json"), // who is winning

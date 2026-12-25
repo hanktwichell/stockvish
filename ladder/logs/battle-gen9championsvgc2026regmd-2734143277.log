@@ -1,0 +1,138 @@
+|t:|1798178448
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1880
+|player|p2|Opponent|169|1763
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798178456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798178458
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/171
+|move|p1a: Salamence|Hyper Voice|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-resisted|p2b: Kingambit|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Kingambit|85/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798178459
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798178461
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Arcanine|Extreme Speed||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p1b: Arcanine
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|114/207
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798178463
+|switch|p1b: Annihilape|Annihilape, L50, M|217/217
+|turn|3
+|
+|t:|1798178465
+|move|p2a: Farigiraf|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Annihilape|6/217
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|60/217|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2b: Regidrago
+|-damage|p2b: Regidrago|62/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798178467
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|59/207
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p2a: Farigiraf|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798178470
+|switch|p1a: Salamence|Salamence-Mega, L50, M|172/172
+|turn|5
+|
+|t:|1798178472
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Farigiraf|60/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1798178474
+|move|p2a: Farigiraf|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Regidrago|Dragon Energy|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Opponent

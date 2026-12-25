@@ -341,7 +341,7 @@ function enginePlayer(o = {}) {
   const players = require('./players');
   const fb = o.fallback === 'random' ? players.randomPlayer() : players.heuristicPlayer();
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
-    crashes: 0, restarts: 0, ms: 0, lastError: '', lastInfo: ''};
+    crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
   let eng = null;
   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
@@ -426,6 +426,7 @@ function enginePlayer(o = {}) {
     const t0 = Date.now();
     const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
     stats.ms += Date.now() - t0;
+    stats.slowest = Math.max(stats.slowest, Date.now() - t0);
     const r = parseResponse(lines);
     if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];

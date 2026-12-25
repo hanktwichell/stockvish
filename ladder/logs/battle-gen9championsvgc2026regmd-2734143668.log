@@ -1,0 +1,172 @@
+|t:|1798178543
+|gametype|doubles
+|player|p1|Opponent|102|1908
+|player|p2|StockvishSalamence|1|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798178551
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798178554
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-status|p1a: Basculegion|par
+|move|p1b: Sylveon|Hyper Voice|p2a: Raichu|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-damage|p2a: Raichu|37/137
+|
+|upkeep
+|turn|2
+|
+|t:|1798178556
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|179/204
+|
+|-heal|p2a: Raichu|45/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|191/204|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798178559
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Rillaboom|Fake Out|p1b: Sylveon
+|-damage|p1b: Sylveon|83/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|167/207
+|cant|p1b: Sylveon|flinch
+|
+|-heal|p2b: Rillaboom|203/204|[from] Grassy Terrain
+|-heal|p1b: Sylveon|89/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|179/207|[from] Grassy Terrain
+|-heal|p1a: Basculegion|12/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798178561
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|195/204|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Sylveon|95/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798178562
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|turn|5
+|
+|t:|1798178565
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|5/100
+|-damage|p2b: Rillaboom|150/204|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|98/207
+|-damage|p2b: Rillaboom|74/204
+|
+|-heal|p2b: Rillaboom|86/204|[from] Grassy Terrain
+|-heal|p1b: Sylveon|11/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|110/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798178567
+|move|p2a: Kingambit|Sucker Punch|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|-damage|p2a: Kingambit|90/207|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Rillaboom|79/204|[from] Recoil
+|
+|-heal|p2b: Rillaboom|91/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|102/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798178568
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1798178571
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|43/100
+|-damage|p2b: Rillaboom|62/204|[from] Recoil
+|
+|-end|p2b: Rillaboom|Encore
+|upkeep
+|
+|t:|1798178571
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|8
+|
+|t:|1798178573
+|move|p2a: Arcanine|Extreme Speed|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishSalamence
