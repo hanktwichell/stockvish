@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:18:00.911Z",
+ "updated": "2026-12-25T00:18:44.826Z",
  "versions": [
   {
    "version": "1.0",
@@ -920,6 +920,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734040393",
+   "date": "2026-12-25T00:16:44.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.8",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1888,
+   "ratingAfter": 1857,
+   "oppRating": 1682,
+   "opp": "91ce701a2d",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Garchomp",
+    "Basculegion-F",
+    "Sneasler",
+    "Golisopod",
+    "Archaludon",
+    "Pelipper"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Pelipper",
+    "Golisopod",
+    "Archaludon"
+   ],
+   "archetype": "Mega Golisopod / Archaludon / Farigiraf / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734040393",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734040393.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734040393.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734040213",
    "date": "2026-12-25T00:16:12.000Z",
