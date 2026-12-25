@@ -1,6 +1,6 @@
 //! Metagross as a player inside the simulator (both sides' sets open), for self-play checks and quick matches:
 //! `mg:NET:key=value:...`. NET is a network file, or `rules` for the rules of thumb that start the first round.
-//! Keys: ms, steps, mine, theirs, inner, explore, widen, depth, floor (1: always the likeliest choice), pv (preview ms),
+//! Keys: ms, steps, mine, theirs, inner, explore, widen, depth, floor (default 0.15: drawn from the strategy's choices of at least that share; 1: always the likeliest, which an opponent with a copy of us can read), pv (preview ms),
 //! pfloor, psteps (steps of a preview cell's search), policy (no search: the priors alone).
 use crate::judge::*;
 use crate::net::Net;
@@ -30,7 +30,7 @@ pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32,
 impl Mg {
     pub fn new(spec: &str, seed: u64) -> Mg {
         let mut it = spec.split(':'); it.next();
-        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 1.0, pfloor: 1.0, pv: 0, psteps: 24, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
+        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 0.15, pfloor: 0.15, pv: 0, psteps: 24, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
