@@ -1,0 +1,174 @@
+|t:|1798160052
+|gametype|doubles
+|player|p1|Opponent|102|1662
+|player|p2|StockvishDragonite|170|1872
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798160060
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798160063
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|110/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798160065
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|3/100
+|-damage|p2b: Kingambit|76/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|36/168
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798160067
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|3
+|
+|t:|1798160070
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798160072
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Sneasler|115/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798160073
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798160075
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|23/100
+|-damage|p2b: Sneasler|100/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1b: Salamence|[spread] 
+|-activate|p1b: Salamence|move: Protect
+|-miss|p2a: Dragonite|p1a: Primarina
+|move|p1a: Primarina|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|11/168
+|-damage|p2b: Sneasler|33/155
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798160078
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Primarina
+|-damage|p2b: Sneasler|18/155|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798160081
+|move|p1b: Salamence|Double-Edge|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1b: Salamence|97/100|[from] Recoil
+|move|p2b: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|62/100
+|-damage|p2b: Sneasler|3/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798160081
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798160083
+|move|p1b: Salamence|Double-Edge|p2a: Basculegion
+|-damage|p2a: Basculegion|20/210
+|-damage|p1b: Salamence|25/100|[from] Recoil
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2b: Sneasler
+|
+|win|StockvishDragonite
