@@ -1,0 +1,136 @@
+|t:|1798205727
+|gametype|doubles
+|player|p1|Opponent|170|1817
+|player|p2|StockvishDragonite|170|2090
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798205736
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-ability|p1a: Gardevoir|Toxic Debris|Trace|[from] ability: Trace|[of] p2a: Glimmora
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798205743
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|102/159
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|53/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798205753
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|9/100
+|-status|p1b: Indeedee|psn
+|move|p1a: Gardevoir|Expanding Force|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Staraptor
+|
+|-damage|p1b: Indeedee|0 fnt|[from] psn
+|faint|p1b: Indeedee
+|upkeep
+|
+|t:|1798205756
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798205759
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-damage|p2b: Kingambit|101/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p1b: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|13/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798205765
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798205769
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|27/100
+|-status|p1a: Regidrago|frz
+|cant|p1a: Regidrago|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798205771
+|move|p1b: Basculegion|Protect||[still]
+|-fail|p1b: Basculegion
+|cant|p1a: Regidrago|frz
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Basculegion|78/100
+|faint|p1a: Regidrago
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishDragonite

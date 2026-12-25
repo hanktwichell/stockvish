@@ -1,0 +1,157 @@
+|t:|1798205852
+|gametype|doubles
+|player|p1|Stockvishy|266|1842
+|player|p2|Opponent|169|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798205864
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, M|100/100
+|turn|1
+|
+|t:|1798205871
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Dragapult|Phantom Force||[still]
+|-prepare|p2b: Dragapult|Phantom Force
+|move|p1a: Charizard|Heat Wave|p2b: Dragapult|[spread] 
+|-miss|p1a: Charizard|p2b: Dragapult
+|-start|p2a: Heatran|ability: Flash Fire
+|move|p2a: Heatran|Heat Wave|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|86/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798205873
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2b: Dragapult|Phantom Force|p1a: Indeedee|[from] lockedmove
+|-immune|p1a: Indeedee
+|move|p1b: Whimsicott|Moonblast|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|4/100
+|move|p2a: Heatran|Flash Cannon|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798205878
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Dragapult|Phantom Force||[still]
+|-prepare|p2b: Dragapult|Phantom Force
+|move|p1a: Indeedee|Psychic|p2b: Dragapult|[miss]
+|-miss|p1a: Indeedee|p2b: Dragapult
+|move|p2a: Heatran|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Indeedee|26/177
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798205881
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798205884
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Dragapult|Phantom Force|p1b: Sneasler|[from] lockedmove
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Indeedee|Psychic|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798205884
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|86/155
+|turn|5
+|
+|t:|1798205887
+|move|p1b: Charizard|Heat Wave|p2b: Dragapult|[spread] p2b
+|-immune|p2a: Heatran|[from] ability: Flash Fire
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1a: Indeedee|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|82/100
+|move|p2a: Heatran|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Charizard|9/155
+|faint|p1a: Indeedee
+|
+|-weather|none
+|upkeep
+|
+|t:|1798205887
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|6
+|
+|t:|1798205891
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798205894
+|move|p1b: Charizard|Heat Wave|p2b: Primarina|[spread] p2b
+|-immune|p2a: Heatran|[from] ability: Flash Fire
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|78/100
+|move|p2a: Heatran|Heat Wave|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|Opponent
