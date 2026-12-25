@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings, fixSwapped} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -99,7 +99,7 @@ test('a memory built from game files can take the beliefs of an earlier one', ()
 });
 
 test('later turns: what each Pokémon chose, turn 2 by the leads, and no replacements or Choice repeats', () => {
-  const log = LOG.concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
+  const log = LOG.filter(l => !/mega/i.test(l)).concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
     '|turn|3', '|move|p2a: Bird|Protect|p2a: Bird', '|switch|p1b: Chomp|Garchomp, L50, M|100/100', '|upkeep', '|turn|4',
     '|move|p2b: Pika|Nuzzle|p1a: Rilla', '|move|p2a: Bird|Brave Bird|p1a: Rilla']);
   const m = new OppMemory(null);
@@ -116,6 +116,40 @@ test('later turns: what each Pokémon chose, turn 2 by the leads, and no replace
   assert.deepEqual(habits(e, 2, ['pikachu', 'talonflame'], []).t2, []);
   assert.deepEqual(habits(e, 3, ['indeedeef', 'talonflame'], []).t2, []);
   assert.equal(habits({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}, 2, [], []), null);
+});
+
+test('an item we swapped onto them is not taken for theirs', () => {
+  const swap = (a, b) => ['|move|p1b: Sneasler|Trick|p2b: Indeedee', '|-activate|p1b: Sneasler|move: Trick|[of] p2b: Indeedee',
+    `|-item|p2b: Indeedee|${a}|[from] move: Trick`, `|-item|p1b: Sneasler|${b}|[from] move: Trick`];
+  const log = LOG.slice(0, LOG.indexOf('|turn|1') + 1);
+  const item = lines => factsFromLog(log.concat(lines), 'p2').sets.indeedeef.item;
+  assert.equal(item([]), null);
+  assert.equal(item(swap('Sitrus Berry', 'Choice Scarf')), 'choicescarf');
+  // swapped back, eaten, knocked off: still the one it came with
+  assert.equal(item([...swap('Sitrus Berry', 'Choice Scarf'), ...swap('Choice Scarf', 'Sitrus Berry')]), 'choicescarf');
+  assert.equal(item([...swap('Sitrus Berry', 'Choice Scarf'), '|-enditem|p2b: Indeedee|Sitrus Berry|[eat]']), 'choicescarf');
+  assert.equal(item(['|-enditem|p2b: Indeedee|Focus Sash', ...swap('Sitrus Berry', 'Choice Scarf').slice(0, 3)]), 'focussash');
+  // it had nothing to give back: we don't know what it came with
+  assert.equal(item(swap('Sitrus Berry', '').slice(0, 3)), null);
+  assert.equal(item(['|-item|p2b: Indeedee|Air Balloon', '|-enditem|p2b: Indeedee|Air Balloon']), 'airballoon');
+  assert.equal(item(['|-enditem|p2b: Indeedee|Leftovers|[from] move: Knock Off|[of] p1b: Sneasler']), 'leftovers');
+  assert.equal(item(['|-item|p2b: Indeedee|Leftovers|[from] ability: Frisk|[of] p1a: Rilla']), 'leftovers');
+});
+
+test('a memory with such an item in it is corrected from the games', () => {
+  const log = LOG.slice(0, LOG.indexOf('|turn|1') + 1);
+  const swap = ['|move|p1b: Sneasler|Trick|p2b: Indeedee', '|-activate|p1b: Sneasler|move: Trick|[of] p2b: Indeedee',
+    '|-item|p2b: Indeedee|Sitrus Berry|[from] move: Trick', '|-item|p1b: Sneasler|Choice Scarf|[from] move: Trick'];
+  const m = new OppMemory(null);
+  for (const [name, item] of [['one', 'sitrusberry'], ['two', 'sitrusberry'], ['three', 'leftovers']]) {
+    m.record(name, {...factsFromLog(log, 'p2'), sets: {indeedeef: {item, moves: []}}}, null, true);
+  }
+  const game = (opponent, lines) => ({opponent, side: 'p1', log: log.concat(lines)});
+  const games = [game('one', swap), game('two', swap.slice(0, 3)), game('three', swap), game('four', swap)];
+  assert.deepEqual(fixSwapped(m, games).map(x => [x.species, x.was, x.now]),
+    [['indeedeef', 'sitrusberry', 'choicescarf'], ['indeedeef', 'sitrusberry', null]]);
+  assert.deepEqual(['one', 'two', 'three'].map(n => m.lookup(n, factsFromLog(log, 'p2').preview).sets.indeedeef.item), ['choicescarf', null, 'leftovers']);
+  assert.deepEqual(fixSwapped(m, games), []);
 });
 
 test('the back follows the leads they show, and what they have shown since', () => {
