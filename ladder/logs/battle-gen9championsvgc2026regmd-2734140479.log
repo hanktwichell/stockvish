@@ -1,0 +1,144 @@
+|t:|1798177791
+|gametype|doubles
+|player|p1|Opponent|102|1814
+|player|p2|StockvishTyranitar|170|1909
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798177798
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Floette|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798177801
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|
+|-heal|p1a: Kingambit|87/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798177803
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Rillaboom|130/195|[from] Recoil
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2b: Rillaboom|142/195|[from] Grassy Terrain
+|-heal|p1a: Kingambit|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177804
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798177807
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-damage|p1b: Floette|42/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|105/207
+|-damage|p2b: Rillaboom|67/195
+|move|p2a: Kingambit|Brick Break|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Kingambit|85/207|[from] item: Life Orb
+|
+|-heal|p1b: Floette|48/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|79/195|[from] Grassy Terrain
+|-heal|p2a: Kingambit|97/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177808
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798177811
+|move|p1a: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/195
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Kingambit|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|14/100
+|-damage|p2a: Kingambit|77/207|[from] item: Life Orb
+|move|p1b: Floette|Draining Kiss|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Floette|52/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-heal|p1b: Floette|58/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|60/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177813
+|switch|p2a: Salamence|Salamence-Mega, L50, F|172/172
+|turn|5
+|
+|t:|1798177815
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-damage|p1b: Floette|9/100
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-heal|p2b: Rillaboom|72/195|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798177818
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishTyranitar
