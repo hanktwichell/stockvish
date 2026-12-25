@@ -244,3 +244,20 @@ test('several bots can write to one memory at once', async () => {
   assert.equal(e.n, 160);
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['mem.json']);
 });
+
+test('building onto a memory adds only the games it lacks', () => {
+  const {execFileSync} = require('child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mem-')), file = path.join(dir, 'mem.json');
+  const poke = (s, l) => l.map(x => `|poke|${s}|${x}, L50|`);
+  const log = ['|player|p1|Us|1', '|player|p2|Foe|2', ...poke('p1', ['Rillaboom', 'Incineroar', 'Kingambit', 'Sneasler', 'Milotic', 'Garchomp']),
+    ...poke('p2', ['Pelipper', 'Archaludon', 'Golisopod', 'Sinistcha', 'Heatran', 'Salamence']), '|teampreview|4', '|start',
+    '|switch|p1a: Rillaboom|Rillaboom, L50|100/100', '|switch|p1b: Sneasler|Sneasler, L50|100/100',
+    '|switch|p2a: Pelipper|Pelipper, L50|100/100', '|switch|p2b: Archaludon|Archaludon, L50|100/100', '|turn|1', '|win|Us'];
+  const game = i => { const f = path.join(dir, `g${i}.json`); fs.writeFileSync(f, JSON.stringify({room: `battle-gen9championsvgc2026regmd-${i}`, side: 'p1', opponent: 'Foe', result: 'win', version: '1.8', log})); return f; };
+  const run = (...f) => execFileSync(process.execPath, [require.resolve('../opp_memory'), 'build', file, ...f], {stdio: 'pipe'});
+  const n = () => Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))[0].n;
+  run(game(1), game(2));
+  assert.equal(n(), 2);
+  run(game(2), game(3));
+  assert.equal(n(), 3);
+});
