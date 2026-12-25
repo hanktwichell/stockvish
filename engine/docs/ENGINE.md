@@ -1740,3 +1740,7 @@ See the log at the end of this file.
   above, 36-41 at 73%. Replayed with the corrected memory, turn 1 of the 17 lost games of v1.8 with Staraptor in the lead stands at 48%, not 68%, and in 16 of them the move changes.
   The others are mostly regulars with sets few people play, found again and forgotten in every game: a Timid Armarouge at full speed (1% of our guesses), a Pelipper with Damp Rock and full speed (3%), a Primarina
   with Assault Vest (0%). What is now carried from game to game finds each of them.
+- Dec 25, **one memory for all our bots is worth having** (`mem=FILE` shared, `by=dragonite:mw=0.9/8`; in v1.9 if it passes). v1.8 started with an empty memory and met regulars our other bots had played hundreds of times. On its
+  925 ladder games, how well the memory foretold the opponent's preview (log loss of the pair that leads / of all four): none 2.69 / 4.46, its own games as now 1.45 / 2.30, all bots' games with `mw=0.9/8`
+  **1.24 / 2.00** (-0.21 ±0.06 and -0.30 ±0.09). The gain is largest against those it hadn't met itself (-0.73, -1.46) and stays after six games of its own (-0.17, -0.19). With the old weights `0.9/4` sharing helps less (-0.09 ±0.06).
+  What an opponent did counts from every bot's games; our own results and turn 1s only from Dragonite's. Several processes can now write one file (`OppMemory.alone`: a lock, tested with four at once).

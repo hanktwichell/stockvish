@@ -304,10 +304,26 @@ class OppMemory {
 
   save() {
     if (!this.file) return;
-    const tmp = this.file + '.tmp';
+    const tmp = `${this.file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(this.data));
     fs.renameSync(tmp, this.file);
     this.mtime = fs.statSync(this.file).mtimeMs;
+  }
+
+  /** Runs f with the file to itself: several bots can share a memory. A lock left behind by a bot that died is taken over. */
+  alone(f) {
+    if (!this.file) return f();
+    const lock = this.file + '.lock';
+    for (let i = 0; ; i++) {
+      try { fs.mkdirSync(lock); break; } catch (e) {
+        if (e.code !== 'EEXIST') throw e;
+        let age = 0;
+        try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch { continue; }
+        if (age > 15000) { try { fs.rmdirSync(lock); } catch { /* another was faster */ } continue; }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 + i % 7);
+      }
+    }
+    try { return f(); } finally { try { fs.rmdirSync(lock); } catch { /* taken over */ } }
   }
 
   lookup(name, preview) {
@@ -316,9 +332,12 @@ class OppMemory {
   }
 
   /** Adds one game: facts from factsFromLog, ours {leads, brought, preview}, won (bool), by: the engine that played. */
-  record(name, facts, ours, won, belief, by) {
+  record(...game) {
+    this.alone(() => { this.mtime = 0; this.reload(); this.add(...game); this.save(); });
+  }
+
+  add(name, facts, ours, won, belief, by) {
     if (!facts || !facts.preview.length) return;
-    this.reload();
     const k = keyOf(name, facts.preview);
     const e = this.data[k] ||= {n: 0, w: 0, sets: {}, brought: {}, leads: {}, ours: []};
     e.n++;
@@ -353,7 +372,6 @@ class OppMemory {
       e.ours.push(o);
     }
     if (typeof belief === 'number') e.belief = belief;   // the adaptive prior's belief at the game's end
-    this.save();
   }
 }
 
@@ -425,10 +443,6 @@ function main() {
     process.exit(2);
   }
   const mem = new OppMemory(out);
-  // `mem.save` after every game would write the whole file each time
-  const save = mem.save;
-  mem.save = () => {};
-  mem.reload = () => {};
   const teams = new Map();
   if (pastes) for (const p of pastes.slice(8).split(',')) for (const t of require('./lib/teams').loadTeams(p)) teams.set(t.name, t.sets);
   const {Inference} = pastes ? require('./infer') : {};
@@ -456,14 +470,14 @@ function main() {
       facts.evidence = inf.evidence();
       read++;
     }
-    mem.record(g.opponent || '', facts, mine, g.result === 'win', undefined, engineOf(g.version));
+    mem.add(g.opponent || '', facts, mine, g.result === 'win', undefined, engineOf(g.version));
     n++;
   }
   if (old) {
     const was = JSON.parse(fs.readFileSync(old.slice(9), 'utf8'));
     for (const [k, e] of Object.entries(mem.data)) if (was[k] && typeof was[k].belief === 'number') e.belief = was[k].belief;
   }
-  save.call(mem);
+  mem.save();
   console.error(`${n} games${pastes ? ` (${read} read for what they say of sets)` : ''}, ${Object.keys(mem.data).length} opponents with their teams`);
 }
 

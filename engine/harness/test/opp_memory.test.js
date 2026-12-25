@@ -232,3 +232,15 @@ test('a memory several engines share: their games of the opponent, our own resul
   assert.deepEqual(ownResults(e, us).map(g => g[2]), [0, 1, 0]);
   assert.deepEqual(ownResults(e, us, 'dragonite').map(g => g[2]), [0, 0]);
 });
+
+test('several bots can write to one memory at once', async () => {
+  const {spawn} = require('child_process');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mem-')), 'mem.json');
+  const code = `const {OppMemory} = require(${JSON.stringify(require.resolve('../opp_memory'))}); const m = new OppMemory(${JSON.stringify(file)});
+    for (let i = 0; i < 40; i++) m.record('foe', {preview: ['a', 'b', 'c', 'd', 'e', 'f'], brought: ['a', 'b'], leads: ['a', 'b'], sets: {}}, null, false, undefined, 'x');`;
+  const ends = await Promise.all([0, 1, 2, 3].map(() => new Promise(done => spawn(process.execPath, ['-e', code], {stdio: 'inherit'}).on('exit', done))));
+  assert.deepEqual(ends, [0, 0, 0, 0]);
+  const [e] = Object.values(JSON.parse(fs.readFileSync(file, 'utf8')));
+  assert.equal(e.n, 160);
+  assert.deepEqual(fs.readdirSync(path.dirname(file)), ['mem.json']);
+});
