@@ -114,7 +114,7 @@ function step(o){const g=P[o.p].games[o.k];
   if(o.s===g.e.length){o.s++;look(o,g.w===1?1:g.w===0?0:.5,g.w>=0);played[o.p]++;label(o);o.at=clock+1000;return}
   o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
 function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
-  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to Dragonite`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
+  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?(n?`${(100*w/(w+l)).toFixed(1)}% to Dragonite`:'No games yet'):`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
   $('what').textContent=ended?'Bars show the share of games Dragonite won with each pair of teams. Select one to watch its games.':`Orange is Dragonite's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
 function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
 function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
