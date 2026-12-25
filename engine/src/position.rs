@@ -4,7 +4,7 @@
 
 use crate::dex::*;
 use crate::state::*;
-use crate::team::{calc_stats, PokemonSet};
+use crate::team::{calc_stats_at, PokemonSet};
 use crate::usage::{parse_spread, usage};
 use crate::rng::Xoshiro;
 use serde_json::Value;
@@ -192,7 +192,9 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
             }
         }
     }
-    Ok(PokemonSet { species, item, ability, moves, nature, sp, level: 50, gender: ' ' })
+    // levels differ in the random formats only
+    let level = p.get("level").and_then(|x| x.as_u64()).unwrap_or(50).clamp(1, 100) as u8;
+    Ok(PokemonSet { species, item, ability, moves, nature, sp, level, gender: ' ' })
 }
 
 /// Which entries of a side's list make up its team in this battle (4 after team preview).
@@ -365,6 +367,50 @@ fn apply_volatile(m: &mut Mon, v: &str) {
     }
 }
 
+/// A transformed Pokémon (Ditto): the species it copied, with that Pokémon's stats but its own HP, and its moves at 5 PP.
+/// `t`: {species, baseSpecies, side, moves + pp (our own active one) | ppUsed}.
+fn apply_transform(m: &mut Mon, t: &Value, ability: &str, built: &[Side; 2]) {
+    let d = dex();
+    let Some(cid) = d.species_id(s(t, "species")) else { return };
+    let base = d.species_id(s(t, "baseSpecies"));
+    let side = &built[n(t, "side").clamp(0, 1) as usize];
+    let copied = side.mons[..side.n as usize].iter().find(|x| x.species == cid || Some(x.species) == base);
+    let sp = d.sp(cid);
+    m.transformed = Some(PreTransform { species: m.species, moves: m.moves, pp: m.pp, nmoves: m.nmoves, weight_hg: m.weight_hg });
+    m.species = cid;
+    m.types = sp.types;
+    m.weight_hg = sp.weight_hg;
+    let (points, nature, level) = copied.map_or((m.sp, m.nature, m.level), |c| (c.sp, c.nature, c.level));
+    let st = calc_stats_at(sp, &points, &d.natures[nature as usize], level);
+    m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+    let shown: Vec<MoveId> = t.get("moves").and_then(|x| x.as_array()).into_iter().flatten().filter_map(|x| d.move_id(x.as_str()?)).take(4).collect();
+    let moves = match copied {
+        _ if !shown.is_empty() => shown,
+        Some(c) => c.moves[..c.nmoves as usize].to_vec(),
+        None => m.moves[..m.nmoves as usize].to_vec(),
+    };
+    m.nmoves = moves.len() as u8;
+    for i in 0..4 {
+        (m.moves[i], m.pp[i]) = moves.get(i).map_or((0, 0), |&id| (id, max_pp(d.mv(id)).min(5)));
+    }
+    if let Some(pp) = t.get("pp").and_then(|x| x.as_array()) {
+        for (i, x) in pp.iter().enumerate().take(moves.len()) {
+            m.pp[i] = x.as_u64().unwrap_or(5).min(5) as u8;
+        }
+    }
+    for (mv, used) in t.get("ppUsed").and_then(|x| x.as_object()).into_iter().flatten() {
+        if let Some(i) = d.move_id(mv).and_then(|id| m.move_slot(id)) {
+            m.pp[i] = m.pp[i].saturating_sub(used.as_u64().unwrap_or(0).min(5) as u8);
+        }
+    }
+    // the ability on show is the copied one, or the Imposter that did it
+    let theirs = if sp.is_mega { sp.abilities.first().copied() } else { copied.map(|c| c.ability) };
+    let shown = d.ability_id(ability).filter(|_| ability != "imposter");
+    if let Some(a) = shown.or(theirs) {
+        m.ability = a;
+    }
+}
+
 /// A commanded Dondozo's Tatsugiri is the commanding Pokémon beside it (Order Up reads its forme).
 fn link_commander(b: &mut Battle) {
     for s in 0..2 {
@@ -393,10 +439,26 @@ pub fn determinizations(v: &Value, count: usize, seed: u64) -> Result<Vec<Positi
     Ok(out)
 }
 
-/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Our own side is never
-/// sampled.
+/// Where the opponent's Pokémon aren't known until they appear (no team preview), its side has `unseen`: guesses at the
+/// rest of its team, each a list of whole Pokémon. One guess (the first, or drawn by `r`) joins those seen.
+fn with_unseen(v: &Value, r: &mut Option<&mut Xoshiro>) -> Option<Value> {
+    let foe = 1 - n(v, "side").clamp(0, 1) as usize;
+    let guesses = v.get("sides")?.get(foe)?.get("unseen")?.as_array().filter(|g| !g.is_empty())?;
+    let i = r.as_deref_mut().map_or(0, |r| ((r.next_f64() * guesses.len() as f64) as usize).min(guesses.len() - 1));
+    let rest = guesses[i].as_array()?.clone();
+    let mut whole = v.clone();
+    whole["sides"][foe]["pokemon"].as_array_mut()?.extend(rest);
+    Some(whole)
+}
+
+/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Of our own side only the
+/// length of a sleep is drawn: the game doesn't tell us either.
 pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Position, String> {
     let d = dex();
+    let whole = with_unseen(v, &mut r);
+    let v = whole.as_ref().unwrap_or(v);
+    // Pokémon a side plays: four after team preview; the random formats play all six
+    let size = v.get("teamSize").and_then(|x| x.as_u64()).unwrap_or(4).clamp(1, 6) as usize;
     let request = s(v, "request");
     let side = n(v, "side").clamp(0, 1) as usize;
     let sides = v.get("sides").and_then(|x| x.as_array()).ok_or("no sides")?;
@@ -408,7 +470,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     for si in 0..2 {
         let list = sides[si].get("pokemon").and_then(|x| x.as_array()).ok_or("no pokemon")?;
         // our own list after team preview is exactly the brought team; the opponent's may hold all six
-        let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { 4 }) } else { 4 };
+        let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { size }) } else { size };
         let theirs = si != side;
         let chosen = pick_entries(list, request, picked, sides[si].get("backs").filter(|_| theirs), if theirs { r.as_deref_mut() } else { None });
         for &i in &chosen {
@@ -421,6 +483,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     }
     let mut b = Battle::new([&sets[0], &sets[1]]);
     b.turn = n(v, "turn").max(0) as u16;
+    b.sleep_clause = size > 4;
     let f = v.get("field").cloned().unwrap_or(Value::Null);
     b.field.weather = Weather::parse(s(&f, "weather"));
     b.field.weather_turns = if b.field.weather == Weather::None { 0 } else { n(&f, "weatherTurns").clamp(1, 8) as u8 };
@@ -428,6 +491,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     b.field.terrain_turns = if b.field.terrain == Terrain::None { 0 } else { n(&f, "terrainTurns").clamp(1, 8) as u8 };
     b.field.trick_room = n(&f, "trickRoom").clamp(0, 5) as u8;
     b.field.gravity = n(&f, "gravity").clamp(0, 5) as u8;
+    // the teams as they were built, for a transformed Pokémon's copied stats and moves
+    let built = b.sides;
     for si in 0..2 {
         let sv = &sides[si];
         let list = sv.get("pokemon").and_then(|x| x.as_array()).unwrap();
@@ -463,7 +528,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let sp = d.sp(cid);
                     m.species = cid;
                     m.types = sp.types;
-                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
                     // Intimidate on switch-in, then Mega Salamence's Aerilate)
@@ -483,7 +548,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let sp = d.sp(cid);
                     m.species = cid;
                     m.types = sp.types;
-                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
                     m.weight_hg = sp.weight_hg;
                     if sp.forme == "Hero" {
@@ -491,6 +556,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                         m.base_species = cid;
                     }
                 }
+            }
+            if let Some(t) = p.get("transform") {
+                apply_transform(m, t, s(p, "ability"), &built);
             }
             if side_ref.mega_used {
                 m.can_mega = None;
@@ -517,10 +585,15 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                 "tox" => Status::Tox,
                 _ => Status::None,
             };
+            m.own_sleep = m.status == Status::Slp && m.moves[..m.nmoves as usize].iter().any(|&x| d.mv(x).name == "Rest");
             let st_turns = n(p, "statusTurns").max(0) as u8;
             m.status_turns = match m.status {
-                // Champions sleep lasts 2 or 3 turns: what's left after `st_turns` turns asleep
-                Status::Slp => 3u8.saturating_sub(st_turns).max(1),
+                // Champions sleep lasts 2 turns (one time in three) or 3: what's left after `st_turns` turns asleep. The
+                // length is hidden from both players, so it is drawn for either side; Rest's is always 3.
+                Status::Slp => {
+                    let short = !m.own_sleep && st_turns < 2 && r.as_deref_mut().is_some_and(|r| r.next_f64() < 1.0 / 3.0);
+                    (3 - short as u8).saturating_sub(st_turns).max(1)
+                }
                 Status::Frz => 3u8.saturating_sub(st_turns).max(1),
                 Status::Tox => st_turns,
                 _ => 0,
@@ -530,8 +603,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     m.boosts[i] = o.get(*k).and_then(|x| x.as_i64()).unwrap_or(0).clamp(-6, 6) as i8;
                 }
             }
-            // PP
-            if let Some(pp) = p.get("pp").and_then(|x| x.as_array()) {
+            // PP (a transformed Pokémon's copied moves have theirs already)
+            if m.transformed.is_some() {
+            } else if let Some(pp) = p.get("pp").and_then(|x| x.as_array()) {
                 for (i, x) in pp.iter().enumerate().take(m.nmoves as usize) {
                     m.pp[i] = x.as_u64().unwrap_or(m.pp[i] as u64).min(64) as u8;
                 }
@@ -638,5 +712,27 @@ mod tests {
                 assert!(u.spreads.iter().filter_map(|x| parse_spread(&x.0)).any(|(n, sp)| d.nature_index(&n) == Some(set.nature as usize) && sp == set.sp));
             }
         }
+    }
+
+    /// A sleep's hidden length is drawn in each guess: two turns one time in three; the likeliest guess says three.
+    #[test]
+    fn a_sleep_length_is_drawn() {
+        let of = |turns: u8, moves: &[&str]| {
+            let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": turns, "moves": moves});
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Incineroar", "slp"), mon("Garchomp", "")]}, {"pokemon": [mon("Sneasler", "slp"), mon("Kingambit", "")]}]});
+            let ps = determinizations(&v, 3001, 5).unwrap();
+            [0, 1].map(|t| {
+                let left = |p: &Position| p.battle.sides[t].mons.iter().find(|m| m.status == Status::Slp).unwrap().status_turns;
+                (left(&ps[0]), ps[1..].iter().filter(|p| left(p) == left(&ps[0])).count() as f64 / 3000.0)
+            })
+        };
+        for (turns, likely, share) in [(0, 3, 2.0 / 3.0), (1, 2, 2.0 / 3.0), (2, 1, 1.0)] {
+            for (l, f) in of(turns, &["Protect"]) {
+                assert_eq!(l, likely);
+                assert!((f - share).abs() < 0.04, "after {turns} turns asleep: {f}");
+            }
+        }
+        assert_eq!(of(1, &["Rest"]), [(2, 1.0); 2]);
     }
 }

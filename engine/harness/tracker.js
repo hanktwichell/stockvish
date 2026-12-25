@@ -106,6 +106,7 @@ class Mon {
     this.slot = null;
     this.item = null;            // null unknown, '' none, else item id
     this.itemKnown = false;
+    this.firstItem = '';         // the item it came with, if the log tells (not one from a Trick or Thief)
     this.lostItem = null;        // last item it had before losing it
     this.itemLostActive = false; // lost it during the current stint on the field (Unburden)
     this.ability = null;         // current ability if known
@@ -583,7 +584,8 @@ class Tracker {
     if (action) {
       m.moveActions++;
       m.lastMove = move;
-      if (!locked && !from) m.ppUsed[move] = (m.ppUsed[move] || 0) + 1;
+      const pp = m.volatiles.transform ? m.volatiles.transform.ppUsed : m.ppUsed;
+      if (!locked && !from) pp[move] = (pp[move] || 0) + 1;
       const item = this.itemOf(m);
       if (item && CHOICE_ITEMS.has(item) && !m.choiceLock) m.choiceLock = move;
     }
@@ -792,6 +794,7 @@ class Tracker {
     if (!m) return;
     const item = toID(args[1]);
     // Frisk / Trick / Thief: the mon now holds `item`
+    if (!m.itemKnown && /ability: Frisk/i.test(String(kw.from))) m.firstItem = item;
     m.item = item;
     m.itemKnown = true;
     if (kw.from) {
@@ -804,6 +807,7 @@ class Tracker {
     const m = this.mon(args[0]);
     if (!m) return;
     const item = toID(args[1]);
+    if (!m.itemKnown) m.firstItem = item;
     m.lostItem = item;
     m.item = '';
     m.itemKnown = true;
@@ -894,13 +898,16 @@ class Tracker {
   on__transform(args) {
     const m = this.mon(args[0]);
     const t = this.mon(args[1]);
-    if (m && t) m.volatiles.transform = {species: t.species};
+    if (!m || !t) return;
+    // it has the other's species, stats (not HP), moves (5 PP each) and stat changes until it leaves
+    m.volatiles.transform = {species: t.species, side: t.side, baseSpecies: t.baseSpecies, ppUsed: {}};
+    m.boosts = {...t.boosts};
   }
 
   // --- reveals ----------------------------------------------------------------------------------------------
 
   revealMove(m, move, used) {
-    if (!move || move === 'struggle' || move === 'recharge') return;
+    if (!move || move === 'struggle' || move === 'recharge' || m.volatiles.transform) return;   // (a copied move isn't its own)
     if (!m.moves.includes(move)) {
       m.moves.push(move);
       this.events.push({type: 'reveal', what: 'move', turn: this.turn, side: m.side, mon: m.name, value: move});
@@ -919,6 +926,7 @@ class Tracker {
     if (m.item !== item) {
       this.events.push({type: 'reveal', what: 'item', turn: this.turn, side: m.side, mon: m.name, value: item});
     }
+    if (!m.itemKnown) m.firstItem = item;
     m.item = item;
     m.itemKnown = true;
   }

@@ -1547,7 +1547,7 @@ fn features_with(b: &Battle, p: Pos, opts: &[SlotChoice], how: Dmg, mu: Option<&
 
     let foes_on = |i: usize, mu: &super::matchup::Matchup| -> f32 {
         let foe = &b.sides[1 - side];
-        (0..(foe.n as usize).min(4)).filter(|&j| foe.mons[j].active && foe.mons[j].alive() && i < 4).map(|j| mu.hit[1 - side][j][i]).sum()
+        (0..foe.n as usize).filter(|&j| foe.mons[j].active && foe.mons[j].alive()).map(|j| mu.hit[1 - side][j][i]).sum()
     };
 
     // damage of each (move slot, target location) once

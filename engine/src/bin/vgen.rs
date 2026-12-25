@@ -4,12 +4,13 @@
 //! encoded features. With EPS, each side plays a random legal choice that often. TEAMS: a team file, or several
 //! separated by commas. With `VGEN_VALUES=1`, also `OUT.v`: per row, side 0's expected result by the players' own
 //! searches at that position (the mean of both sides' where both searched; NaN where neither did).
+//! With `WHOLE_TEAMS=1` there is no team preview and all six play (rows of `XROW6`).
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::vnet::{encode_full, row_bytes, Enc, XROW};
+use vgc::search::vnet::{encode_full, encode_full6, row_bytes, Enc, XROW, XROW6};
 use vgc::sim::Ctx;
 use vgc::state::*;
 use vgc::team::parse_team_file;
@@ -34,6 +35,9 @@ fn main() {
         eprintln!("skipped {} teams of fewer than 4 Pokémon", before - teams.len());
     }
     let values = std::env::var("VGEN_VALUES").is_ok();
+    // the random formats: no team preview, all six play, rows of XROW6
+    let whole = std::env::var("WHOLE_TEAMS").is_ok();
+    let width = if whole { XROW6 } else { XROW };
     let w = Mutex::new((
         std::io::BufWriter::new(std::fs::File::create(&out).unwrap()),
         values.then(|| std::io::BufWriter::new(std::fs::File::create(format!("{out}.v")).unwrap())),
@@ -56,22 +60,28 @@ fn main() {
                 }
                 let mut b = Battle::new([&teams[ta].1, &teams[tb].1]);
                 let mut rng = Xoshiro::new(r.next_u64());
-                let picks = [p[0].team_preview(&b, 0), p[1].team_preview(&b, 1)];
-                {
+                if whole {
+                    b.start_whole(&mut Ctx::new(&mut rng));
+                } else {
+                    let picks = [p[0].team_preview(&b, 0), p[1].team_preview(&b, 1)];
                     let mut cx = Ctx::new(&mut rng);
                     b.team_preview(&mut cx, picks);
                 }
                 let mut rows: Vec<f32> = vec![];
                 let mut vals: Vec<f32> = vec![];
                 let mut steps = 0;
-                let mut x = [0f32; XROW];
+                let mut x = [0f32; XROW6];
                 while !b.ended && steps < 300 {
                     steps += 1;
                     if b.request == RequestKind::Move {
-                        encode_full(&b, Enc::V2, &mut x);
+                        if whole {
+                            encode_full6(&b, Enc::V2, &mut x);
+                        } else {
+                            encode_full(&b, Enc::V2, &mut x);
+                        }
                         rows.push(0.0);
                         rows.push(b.turn as f32);
-                        rows.extend_from_slice(&x);
+                        rows.extend_from_slice(&x[..width]);
                     }
                     let mut ch = [p[0].choose(&b, 0), p[1].choose(&b, 1)];
                     if b.request == RequestKind::Move {
@@ -105,11 +115,11 @@ fn main() {
                     Some(_) => 0.0,
                     None => 0.5,
                 };
-                for row in rows.chunks_mut(XROW + 2) {
+                for row in rows.chunks_mut(width + 2) {
                     row[0] = res;
                 }
                 let bytes: Vec<u8> = row_bytes(&rows, out.ends_with(".f16"));
-                positions.fetch_add(rows.len() / (XROW + 2), Ordering::Relaxed);
+                positions.fetch_add(rows.len() / (width + 2), Ordering::Relaxed);
                 let mut g = w.lock().unwrap();
                 g.0.write_all(&bytes).unwrap();
                 if let Some(f) = g.1.as_mut() {
@@ -119,5 +129,5 @@ fn main() {
             });
         }
     });
-    eprintln!("{games} games, {} positions of {} floats", positions.load(Ordering::Relaxed), XROW + 2);
+    eprintln!("{games} games, {} positions of {} floats", positions.load(Ordering::Relaxed), width + 2);
 }

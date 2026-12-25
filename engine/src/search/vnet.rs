@@ -39,6 +39,22 @@ pub const MON_IDS: usize = 7;
 pub const IDS: usize = 8 * MON_IDS;
 /// A position in a data file.
 pub const XROW: usize = ROW + IDS;
+/// The random formats play all six: each side's fifth and sixth Pokémon (side 0's two, then side 1's) come after
+/// everything else, so a position of four a side is written as it always was. Networks add up a side's Pokémon, so the
+/// same weights read both.
+pub const MORE: usize = 4;
+/// A position of six a side in a data file: `XROW`, then the last Pokémon's features, then their IDs.
+pub const XROW6: usize = XROW + MORE * (MF + MON_IDS);
+
+/// Where the features of side `s`'s Pokémon `i` start, `more` being where the fifth and sixth's do.
+#[inline(always)]
+fn mon_at(s: usize, i: usize, size: usize, more: usize) -> usize {
+    if i < 4 {
+        (s * 4 + i) * size
+    } else {
+        more + (s * 2 + i - 4) * size
+    }
+}
 
 fn stage_mult(b: i8) -> f32 {
     if b >= 0 {
@@ -48,7 +64,7 @@ fn stage_mult(b: i8) -> f32 {
     }
 }
 
-/// Rough damage fraction (of the target's current HP, capped at 1) of `a`'s best attack on `t`: level 50 formula,
+/// Rough damage fraction (of the target's current HP, capped at 1) of `a`'s best attack on `t`: the level's formula,
 /// mid roll, STAB, type chart (no abilities), boosts, burn, spread moves at 0.75.
 pub fn rough_hit(a: &Mon, t: &Mon) -> f32 {
     let d = dex();
@@ -83,7 +99,7 @@ pub fn rough_hit(a: &Mon, t: &Mon) -> f32 {
         };
         let stab = if a.has_type(mv.typ) { 1.5 } else { 1.0 };
         let spread = if mv.target.is_spread() { 0.75 } else { 1.0 };
-        let mut dmg = (22.0 * bp * atk / def.max(1.0) / 50.0 + 2.0) * stab * eff * spread * 0.925;
+        let mut dmg = ((2 * a.level as u32 / 5 + 2) as f32 * bp * atk / def.max(1.0) / 50.0 + 2.0) * stab * eff * spread * 0.925;
         if a.status == Status::Brn && mv.category == Category::Physical {
             dmg *= 0.5;
         }
@@ -148,7 +164,7 @@ fn mon_features(b: &Battle, s: usize, i: usize, mu: &Matchup, enc: Enc, out: &mu
     let mut taken_all = 0f32;
     let mut taken_act = 0f32;
     let mut threats = 0f32;
-    for j in 0..on.min(4) {
+    for j in 0..on {
         let f = &b.sides[o].mons[j];
         if !f.alive() {
             continue;
@@ -214,7 +230,7 @@ fn mon_features(b: &Battle, s: usize, i: usize, mu: &Matchup, enc: Enc, out: &mu
     // V2: who falls first against the foes on the field, and what the end of the turn brings
     let (mut first, mut loses, mut taken, mut taken_first, mut weakest, mut prio) = (0f32, 0f32, 0f32, 0f32, 1f32, 0f32);
     let mut foes = 0;
-    for j in 0..on.min(4) {
+    for j in 0..on {
         let f = &b.sides[o].mons[j];
         if !f.alive() || !f.active {
             continue;
@@ -295,13 +311,13 @@ fn side_global(b: &Battle, s: usize, lin: &[f32; LIN_N], out: &mut [f32]) {
 fn rough(b: &Battle) -> Matchup {
     let mut mu = Matchup::default();
     for s in 0..2 {
-        for i in 0..(b.sides[s].n as usize).min(4) {
+        for i in 0..b.sides[s].n as usize {
             let m = &b.sides[s].mons[i];
             if !m.alive() {
                 continue;
             }
             mu.speed[s][i] = eff_speed(b, s, m);
-            for j in 0..(b.sides[1 - s].n as usize).min(4) {
+            for j in 0..b.sides[1 - s].n as usize {
                 let f = &b.sides[1 - s].mons[j];
                 if f.alive() {
                     mu.hit[s][i][j] = rough_hit(m, f);
@@ -317,12 +333,12 @@ fn rough(b: &Battle) -> Matchup {
 fn matchup_features(b: &Battle, mu: &Matchup, s: usize, lin: &mut [f32; LIN_N]) {
     let o = 1 - s;
     lin[14..18].fill(0.0);
-    for i in 0..(b.sides[s].n as usize).min(4) {
+    for i in 0..b.sides[s].n as usize {
         let m = &b.sides[s].mons[i];
         if !m.alive() || !m.active {
             continue;
         }
-        for j in 0..(b.sides[o].n as usize).min(4) {
+        for j in 0..b.sides[o].n as usize {
             let f = &b.sides[o].mons[j];
             if !f.alive() || !f.active {
                 continue;
@@ -339,7 +355,13 @@ fn matchup_features(b: &Battle, mu: &Matchup, s: usize, lin: &mut [f32; LIN_N]) 
 
 /// The position as a network of that encoding reads it (`ROW` floats, see `ROW`).
 pub fn encode(b: &Battle, enc: Enc, out: &mut [f32]) {
+    encode_with(b, enc, out, &mut []);
+}
+
+/// `encode`, and the fifth and sixth Pokémon in `more` (`MORE * MF` floats; empty: left out).
+fn encode_with(b: &Battle, enc: Enc, out: &mut [f32], more: &mut [f32]) {
     out[..ROW].fill(0.0);
+    more.fill(0.0);
     let mu = match enc {
         Enc::V1 => rough(b),
         Enc::V2 => super::matchup::estimate(b),
@@ -348,6 +370,10 @@ pub fn encode(b: &Battle, enc: Enc, out: &mut [f32]) {
         for i in 0..(b.sides[s].n as usize).min(4) {
             let at = (s * 4 + i) * MF;
             mon_features(b, s, i, &mu, enc, &mut out[at..at + MF]);
+        }
+        for i in 4..if more.is_empty() { 4 } else { b.sides[s].n as usize } {
+            let at = mon_at(s, i, MF, 0);
+            mon_features(b, s, i, &mu, enc, &mut more[at..at + MF]);
         }
     }
     let (mut la, mut lc) = side_pair(b);
@@ -384,14 +410,22 @@ pub fn encode(b: &Battle, enc: Enc, out: &mut [f32]) {
 
 /// The Pokémon's IDs (`IDS`), for networks with embeddings.
 pub fn encode_ids(b: &Battle, out: &mut [u16; IDS]) {
+    let mut all = [0u16; IDS + MORE * MON_IDS];
+    encode_ids6(b, &mut all);
+    out.copy_from_slice(&all[..IDS]);
+}
+
+/// The same with the fifth and sixth Pokémon's after them.
+fn encode_ids6(b: &Battle, out: &mut [u16; IDS + MORE * MON_IDS]) {
     out.fill(0);
     for s in 0..2 {
-        for i in 0..(b.sides[s].n as usize).min(4) {
+        for i in 0..b.sides[s].n as usize {
             let m = &b.sides[s].mons[i];
             if !m.alive() {
                 continue;
             }
-            let o = &mut out[(s * 4 + i) * MON_IDS..(s * 4 + i + 1) * MON_IDS];
+            let at = mon_at(s, i, MON_IDS, IDS);
+            let o = &mut out[at..at + MON_IDS];
             o[0] = m.species + 1;
             o[1] = if m.item == NO_ITEM { 0 } else { m.item + 1 };
             o[2] = if m.ability == NO_ABILITY { 0 } else { m.ability + 1 };
@@ -408,6 +442,18 @@ pub fn encode_full(b: &Battle, enc: Enc, out: &mut [f32]) {
     let mut ids = [0u16; IDS];
     encode_ids(b, &mut ids);
     for (o, x) in out[ROW..XROW].iter_mut().zip(ids) {
+        *o = x as f32;
+    }
+}
+
+/// A position of up to six a side for a data file (`XROW6` floats).
+pub fn encode_full6(b: &Battle, enc: Enc, out: &mut [f32]) {
+    let (head, more) = out[..XROW6].split_at_mut(XROW);
+    let (more, more_ids) = more.split_at_mut(MORE * MF);
+    encode_with(b, enc, head, more);
+    let mut ids = [0u16; IDS + MORE * MON_IDS];
+    encode_ids6(b, &mut ids);
+    for (o, x) in head[ROW..].iter_mut().chain(more_ids).zip(ids) {
         *o = x as f32;
     }
 }
@@ -613,17 +659,20 @@ impl VNet {
 
     /// Per side: [sum of the encoded Pokémon, sum of the encoded active ones], 2 H1 each.
     #[inline(always)]
-    fn sides(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> [[f32; 2 * H1]; 2] {
+    fn sides(&self, x: &[f32], ids: Option<&[u16]>) -> [[f32; 2 * H1]; 2] {
         let mut out = [[0f32; 2 * H1]; 2];
+        // six a side: the fifth and sixth follow the row (and, among the IDs, the others')
+        let n = if x.len() >= ROW + MORE * MF { 6 } else { 4 };
         for s in 0..2 {
-            for i in 0..4 {
-                let at = (s * 4 + i) * MF;
+            for i in 0..n {
+                let at = mon_at(s, i, MF, ROW);
                 if x[at] == 0.0 {
                     continue; // fainted or absent: encodes as nothing
                 }
                 let mut hid = self.b1c;
                 if let (Some(t), Some(ids)) = (&self.ids, ids) {
-                    for (n, &id) in ids[(s * 4 + i) * MON_IDS..(s * 4 + i + 1) * MON_IDS].iter().enumerate() {
+                    let of = mon_at(s, i, MON_IDS, IDS);
+                        for (n, &id) in ids[of..of + MON_IDS].iter().enumerate() {
                         if let Some(row) = t[n.min(3)].get(id as usize).filter(|_| id > 0) {
                             for k in 0..H1 {
                                 hid[k] += row[k];
@@ -676,7 +725,7 @@ impl VNet {
     }
 
     /// Win probability for side 0 of an encoded position.
-    pub fn value_encoded(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+    pub fn value_encoded(&self, x: &[f32], ids: Option<&[u16]>) -> f32 {
         #[cfg(target_arch = "x86_64")]
         if std::arch::is_x86_feature_detected!("avx2") {
             // the same sums, eight at a time instead of four
@@ -687,12 +736,12 @@ impl VNet {
 
     #[cfg(target_arch = "x86_64")]
     #[target_feature(enable = "avx2")]
-    unsafe fn value_avx2(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+    unsafe fn value_avx2(&self, x: &[f32], ids: Option<&[u16]>) -> f32 {
         self.value_in(x, ids)
     }
 
     #[inline(always)]
-    fn value_in(&self, x: &[f32], ids: Option<&[u16; IDS]>) -> f32 {
+    fn value_in(&self, x: &[f32], ids: Option<&[u16]>) -> f32 {
         let [a, c] = self.sides(x, ids);
         let ga = &x[8 * MF..8 * MF + SG];
         let gc = &x[8 * MF + SG..8 * MF + 2 * SG];
@@ -702,6 +751,14 @@ impl VNet {
     }
 
     pub fn value(&self, b: &Battle) -> f32 {
+        if b.sides.iter().any(|s| s.n > 4) {
+            let mut x = [0f32; ROW + MORE * MF];
+            let (row, more) = x.split_at_mut(ROW);
+            encode_with(b, self.enc, row, more);
+            let mut ids = [0u16; IDS + MORE * MON_IDS];
+            encode_ids6(b, &mut ids);
+            return self.value_encoded(&x, Some(&ids[..]));
+        }
         let mut x = [0f32; ROW];
         encode(b, self.enc, &mut x);
         if self.ids.is_none() {
@@ -709,6 +766,6 @@ impl VNet {
         }
         let mut ids = [0u16; IDS];
         encode_ids(b, &mut ids);
-        self.value_encoded(&x, Some(&ids))
+        self.value_encoded(&x, Some(&ids[..]))
     }
 }

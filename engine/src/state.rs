@@ -125,6 +125,8 @@ pub struct Volatiles {
     pub choice_lock: Option<MoveId>,
     pub throat_chop: u8,
     pub yawn: u8,
+    /// The Yawn came from its own side (Sleep Clause Mod lets that sleep through).
+    pub yawn_own: bool,
     pub perish: u8,
     /// Two-turn move being charged (move, target loc).
     pub charging: Option<(MoveId, i8)>,
@@ -279,6 +281,7 @@ impl Default for Volatiles {
             choice_lock: None,
             throat_chop: 0,
             yawn: 0,
+            yawn_own: false,
             perish: 0,
             charging: None,
             recharge: false,
@@ -387,6 +390,8 @@ pub struct Mon {
     pub status: Status,
     /// Sleep: turns left (Showdown's statusState.time); Toxic: stage; Freeze: turns left.
     pub status_turns: u8,
+    /// Asleep by its own side's doing (Rest): Sleep Clause Mod doesn't count it.
+    pub own_sleep: bool,
     pub boosts: Boosts,
     pub item: ItemId,
     /// Item the Pokémon started with / last held (for Unburden, Recycle, Knock Off logic).
@@ -481,6 +486,7 @@ impl Mon {
             maxhp: stats[HP],
             status: Status::None,
             status_turns: 0,
+            own_sleep: false,
             boosts: [0; 7],
             item: set.item,
             last_item: NO_ITEM,
@@ -757,6 +763,8 @@ pub struct Battle {
     pub mid_turn: bool,
     pub winner: Option<u8>,
     pub ended: bool,
+    /// Sleep Clause Mod (the random formats): no second Pokémon of a side is put to sleep by the other side.
+    pub sleep_clause: bool,
     /// The battle's last move used (Showdown's battle.lastMove, read by Copycat).
     pub last_move: Option<MoveId>,
     /// Transient: the move most recently started by useMove during the current action.
@@ -775,6 +783,8 @@ pub struct Battle {
     pub last_breaker: Option<Pos>,
     /// a runSwitch is next in Showdown's queue (the Update between a switch and its switch-in effects)
     pub run_switch_next: bool,
+    /// Those switch-ins (a bit per position, side * 2 + slot): their Unnerve doesn't work yet.
+    pub not_started: u8,
     /// A move another move called (Copycat) is running: its two-turn charge keeps this turn's target.
     pub called_move: bool,
     /// The result of a move Copycat or Sleep Talk called: Showdown's useMove keeps the called move's

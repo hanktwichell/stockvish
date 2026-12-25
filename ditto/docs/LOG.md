@@ -1,0 +1,34 @@
+# Ditto's log
+
+## Dec 24: from Dragonite's random mode to a program of its own
+- **Simulator** (engine/): 18,000 of 18,000 random-choice games end as on Showdown (Dec 15's sets), 6,000 of 6,001 on Dec 24's, the one fixed
+  (a flinch stays on a Pokémon that has already moved, so an Instruct then fails).
+- **First version** (commit 37fb2d568, Dragonite v1.8's networks), 1 s a move: 60 of 64 against the heuristic player. The search's first pass
+  took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 (58.3% [49.4, 66.8]) against the build before.
+- **Names**: the log writes trims, flower colours and creams (Furfrou-Dandy, Florges-Blue, Alcremie-Salted-Cream) the engine doesn't
+  know: one game in ten fell back to the simple player. They are mapped to the generator's entry now, on both sides, and a test
+  sends all 329 names through the engine.
+- **People here aren't Reg M-D's.** On 372 held-out ladder games (13,467 choices), v1.6's human model scores 1.759 a choice and names the
+  exact joint choice first 18.1% of the time; the same model adapted on 1,592 other games 1.603 and 21.3%. With 7,330 games
+  and a looser hold to the old weights (`--l2 0.00005`): **1.530** (the best single guess right 43.4% of the time, from 37.5%). More games still help; looser than that
+  adds nothing.
+- **Who is winning**, on 21,548 turns of people's games: Dragonite's network 0.5716 (68.1% called), the linear one 0.6248, one trained from scratch
+  on six-a-side self-play 0.5696 (68.5%).
+
+## Dec 24-25: v1.0
+- **Settings**, on 1,600 of people's turns as one player knew them, 1 s, each setting's choice judged by 128 games played out by the people model
+  (`offeval`), points of win chance a turn: adapted people model +0.44 [0.06, 0.82] over Dragonite's; the further turns raced (`mr`) worth 1.3 more than none; Dragonite's
+  second look at replies, one shared first pass, eight guesses instead of four, the six-a-side value network: nothing that shows (+0.40 to +0.62
+  against the same baseline). What people did themselves: -3.7 [-4.3, -3.0].
+- **Against the heuristic player** in Showdown, 2 s a move, five games at once on four cores: **142-8** (94.7% [89.8, 97.3]), 1,978 decisions, no fallback,
+  1.97 s a decision, 22 MB a game.
+- **Against the first version** (37fb2d568's settings and networks), 1 s a move: **83-67** (55.3% [47.3, 63.1]), 2,437 decisions, no fallback.
+
+## Dec 24-25: a network of its own (for v1.1)
+- Salamence's recipe made for six a side (`src/{facts,enc,big,net,rec,search}.rs`, `train/`): fourteen tokens, 249,000 parameters, both policies and
+  the win chance in one pass; damage estimates by level. Rust against PyTorch on 975 positions: win-chance logits within 0.007, choices within 0.0013.
+- Trained on people alone (7,330 ladder games, 900 steps; the win chance a tenth of the loss, or it learns the games by heart): held-out choices log loss
+  **1.507**, first guess right **45.5%** (the adapted Dragonite model: 1.530, 43.4%).
+- That network with its search, before any self-play, 1 s a move in Showdown: 32-40 against v1.0. Self-play rounds follow.
+- **Value target**: round 1 was made with this search counting 0.75 and all that comes later 0.25, Salamence's setting read the wrong way round (its own: 0.2 to 0.25
+  and 0.75 to 0.8). The records now keep the searched value itself, so `train.py --td` sets the target; 0.25, 0.5 and 0.8 are compared on round 1's games, by matches.
