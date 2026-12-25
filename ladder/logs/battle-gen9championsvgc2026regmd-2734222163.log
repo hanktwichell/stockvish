@@ -1,0 +1,111 @@
+|t:|1798200165
+|gametype|doubles
+|player|p1|Opponent|169|1957
+|player|p2|Stockvishy|266|1917
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798200173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798200176
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2b: Raichu
+|-damage|p2a: Kingambit|107/207
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798200178
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798200180
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Incineroar|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Incineroar
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|17/207
+|-damage|p2b: Incineroar|73/202
+|
+|upkeep
+|turn|3
+|
+|t:|1798200182
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2b: Incineroar
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Incineroar
+|move|p1a: Farigiraf|Psychic Noise|p2: Kingambit|[notarget]
+|-fail|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798200184
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798200186
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798200188
+|move|p2a: Sneasler|Gunk Shot|p1b: Regidrago
+|-damage|p1b: Regidrago|32/100
+|-status|p1b: Regidrago|psn
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler
+|-damage|p2a: Sneasler|59/155
+|move|p1a: Farigiraf|Thunderbolt|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
