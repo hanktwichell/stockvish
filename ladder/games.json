@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:06:53.697Z",
+ "updated": "2026-12-25T18:08:00.896Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734329301",
+   "date": "2026-12-25T18:06:49.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1976,
+   "ratingAfter": 1948,
+   "oppRating": 1836,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Raichu",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Raichu",
+    "Rillaboom",
+    "Salamence",
+    "Primarina",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Primarina",
+    "Basculegion",
+    "Heatran"
+   ],
+   "archetype": "Mega Floette / Mega Salamence / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734329301",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734329301.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734329301.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734329193",
+   "date": "2026-12-25T18:06:32.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1939,
+   "ratingAfter": 1948,
+   "oppRating": 1730,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Milotic",
+    "Staraptor",
+    "Excadrill",
+    "Sinistcha"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734329193",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734329193.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734329193.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734328928",
    "date": "2026-12-25T18:05:46.000Z",
