@@ -1,0 +1,199 @@
+|t:|1798173432
+|gametype|doubles
+|player|p1|Opponent|169|1878
+|player|p2|StockvishSalamence|1|1798
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798173440
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798173443
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|72/204
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Golisopod|61/100
+|faint|p1a: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1b: Golisopod
+|-damage|p1b: Golisopod|35/100
+|move|p1b: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|57/100|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Golisopod|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173444
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|turn|2
+|
+|t:|1798173446
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|70/100
+|move|p1a: Dondozo|Wave Crash|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1a: Dondozo|43/100|[from] Recoil
+|
+|-heal|p1a: Dondozo|49/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798173446
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798173448
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|61/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798173450
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|38/100
+|move|p1a: Dondozo|Earthquake|p2a: Salamence|[spread] p2b
+|-immune|p2a: Salamence
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p2b: Arcanine|Head Smash|p1a: Dondozo|[miss]
+|-miss|p2b: Arcanine|p1a: Dondozo
+|
+|-heal|p1a: Dondozo|44/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|51/100|[from] item: Leftovers
+|-heal|p2b: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798173453
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|21/100
+|move|p1a: Dondozo|Order Up|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-heal|p1a: Dondozo|27/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|33/100|[from] item: Leftovers
+|-heal|p2b: Arcanine|25/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798173455
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|40/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798173457
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|7/100
+|move|p1a: Dondozo|Order Up|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|14/172
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|13/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798173460
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|19/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798173462
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Arcanine|Head Smash|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798173463
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|63/100
+|turn|10
+|
+|t:|1798173466
+|move|p1a: Golisopod|Sucker Punch|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Arcanine|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishSalamence
