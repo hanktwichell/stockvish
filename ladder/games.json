@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:14:22.559Z",
+ "updated": "2026-12-25T13:15:06.601Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,166 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734238719",
+   "date": "2026-12-25T13:14:07.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+   "teamId": null,
+   "rating": 1814,
+   "ratingAfter": 1800,
+   "oppRating": 1914,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Farigiraf",
+    "Golisopod",
+    "Basculegion",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Froslass",
+    "Heatran",
+    "Kingambit"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734238719",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734238719.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734238719.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734238658",
+   "date": "2026-12-25T13:13:52.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+   "teamId": null,
+   "rating": 1827,
+   "ratingAfter": 1814,
+   "oppRating": 1962,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Torkoal",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Tatsugiri",
+    "Dondozo",
+    "Sneasler",
+    "Kingambit",
+    "Rillaboom"
+   ],
+   "oppBrought": [
+    "Dondozo",
+    "Froslass",
+    "Rillaboom",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Tatsugiri-Droopy / Mega Froslass / Dondozo / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734238658",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734238658.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734238658.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734238575",
+   "date": "2026-12-25T13:13:32.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2094,
+   "ratingAfter": 2105,
+   "oppRating": 1954,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Staraptor",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Kingambit",
+    "Heatran",
+    "Basculegion"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734238575",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734238575.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734238575.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734238545",
+   "date": "2026-12-25T13:13:25.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1816,
+   "ratingAfter": 1833,
+   "oppRating": 1758,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Raichu",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Basculegion",
+    "Pelipper",
+    "Golisopod",
+    "Archaludon"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734238545",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734238545.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734238545.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734238502",
    "date": "2026-12-25T13:13:14.000Z",
