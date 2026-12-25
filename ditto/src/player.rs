@@ -33,7 +33,7 @@ impl Dit {
                 "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "threads" => s.p.threads = f() as usize,
                 "floor" => s.floor = f(), "policy" => s.policy = true, "people" => s.people = Some((net(v), Store::new())),
                 "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(),
-                "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "oracle" => s.p.oracle = true,
+                "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "edge" => s.p.edge = f(), "keep" => s.p.keep = f(), "fade" => s.p.fade = f(), "tree" => s.p.tree = f() > 0.0, "habit" => s.p.habit = f(), "oracle" => s.p.oracle = true,
                 _ => panic!("unknown setting {kv}"),
             }
         }
@@ -63,6 +63,10 @@ impl Player for Dit {
     fn last_value(&self) -> Option<f32> { self.last }
 }
 
+thread_local! {
+    /// What this thread's last choice was drawn from, when its player says (the arena's `$LUCK`).
+    pub static DRAWN: std::cell::RefCell<Vec<(Choice, f32)>> = const { std::cell::RefCell::new(vec![]) };
+}
 /// Someone who plays like the ladder's people: `hum:PEOPLE:net=NET[:beta=B]`. Draws a choice from what people find likely, tilted to what looks good a turn
 /// ahead (`beta`, in log-odds a twentieth of win chance). `lab.py`'s fit to real replies: 0.94 of the policy's logarithm and 0.32.
 pub struct Hum { people: &'static Net, net: &'static Net, st: Store, sp: Store, beta: f32, r: Xoshiro }
@@ -93,7 +97,7 @@ impl Player for Hum {
             let mut s: Vec<f32> = m.iter().enumerate().map(|(i, x)| 0.94 * x.1.max(1e-6).ln() + self.beta * v[i * LOOK..(i + 1) * LOOK].iter().sum::<f32>() / LOOK as f32 / 0.05).collect();
             softmax(&mut s); for (x, y) in m.iter_mut().zip(s) { x.1 = y }
         }
-        take(&m, 0.0, &mut self.r)
+        let c = take(&m, 0.0, &mut self.r); DRAWN.set(m); c
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice { let mut t = [0u8; 4]; for i in 0..4.min(b.sides[side].n as usize) { t[i] = i as u8 } TeamChoice(t) }
     fn rng(&mut self) -> &mut Xoshiro { &mut self.r }

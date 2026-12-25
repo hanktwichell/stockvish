@@ -1,4 +1,5 @@
 //! Logged human games to training records: `node engine/tools/logs/ingest_random.js GAMES /dev/stdout | human OUT.rec`.
+//! The sides' ratings, in tens, stand where a self-play record says who is standing at the end (`alive`: 100 is 1000, 255 not known).
 //! Positions where no act is known teach the win chance alone and go to OUT.rec.v. What each Pokémon did is the policy's target where it can be told; who won is the value's.
 use ditto::rec;
 use std::io::{BufRead, Write};
@@ -23,7 +24,9 @@ fn main() {
         } }
         let g = v["g"].as_str().unwrap_or("").bytes().fold(2166136261u32, |h, c| (h ^ c as u32).wrapping_mul(16777619));
         let y = 1.0 - win as f32;
-        let t = rec::Target { mix: [None, None], single, value: y, raw: y, step: 0, outcome: y, group: g, turn: v["turn"].as_u64().unwrap_or(0).min(255) as u8, weight: 1.0, alive: [255; 2 * ditto::enc::N] };
+        let mut alive = [255u8; 2 * ditto::enc::N];
+        for s in 0..2 { if let Some(r) = v["rating"][s].as_f64() { alive[s * ditto::enc::N..(s + 1) * ditto::enc::N].fill((r / 10.0).round().clamp(90.0, 250.0) as u8) } }
+        let t = rec::Target { mix: [None, None], single, value: y, raw: y, step: 0, outcome: y, group: g, turn: v["turn"].as_u64().unwrap_or(0).min(255) as u8, weight: 1.0, alive };
         let bare = single.iter().flatten().all(|c| c.is_none());
         if rec::write(&b, &t, &mut w[bare as usize]).unwrap() { n += 1 } else { bad += 1 }
     }
