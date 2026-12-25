@@ -1,0 +1,161 @@
+|t:|1798185468
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1776
+|player|p2|Opponent|169|1913
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798185475
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798185479
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|90/100
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Arcanine|Flare Blitz|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|9/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|15/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798185482
+|move|p2a: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|95/202
+|-damage|p2a: Rillaboom|87/100|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Arcanine|107/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798185482
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|turn|3
+|
+|t:|1798185484
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798185486
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798185490
+|move|p1a: Raichu|Zap Cannon|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|41/100
+|-status|p2b: Dondozo|par
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|2/100 par
+|-damage|p1b: Rillaboom|175/204|[from] Recoil
+|move|p2b: Dondozo|Order Up|p1b: Rillaboom
+|-damage|p1b: Rillaboom|76/204
+|-boost|p2b: Dondozo|atk|1
+|
+|-weather|none
+|-heal|p1b: Rillaboom|88/204|[from] Grassy Terrain
+|-heal|p2b: Dondozo|8/100 par|[from] Grassy Terrain
+|-heal|p2b: Dondozo|14/100 par|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798185493
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|107/202
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|20/100y par|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798185495
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Arcanine|Head Smash|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|26/100 par|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798185498
+|move|p1a: Raichu|Zap Cannon|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1b: Arcanine|Head Smash|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|win|StockvishSalamence

@@ -29,3 +29,15 @@ fn six(k: usize) -> Vec<Mon> { parse_teams(include_str!("../teams/ours.txt"), "o
     let lead = |a: u8, b: u8| ps.iter().zip(&q).filter(|(p, _)| p[..2] == [a, b]).map(|x| x.1).sum::<f32>(); assert!(lead(0, 1) > 0.4 && lead(2, 3) > lead(4, 5)); let w = past.worth(&ps); let at = |a: u8, b: u8| w[ps.iter().position(|p| p[..2] == [a, b]).unwrap()];
     assert!(at(0, 1) > 0.0 && at(2, 3) < 0.0 && at(4, 5) == 0.0); let mut z = vec![0.8 / 90.0; 90]; Past::default().recall(&mut z, &ps); assert!(z.iter().all(|x| *x == 0.8 / 90.0)); assert!(Past::default().worth(&ps).iter().all(|x| *x == 0.0));
 }
+/// Who may be in the back follows from what was expected at preview and whom they have shown
+#[test]
+fn the_back_follows_from_the_leads() {
+    use tyranitar::bring::backs;
+    let all = [([0, 1, 2, 3], 0.4), ([1, 0, 2, 4], 0.2), ([0, 1, 4, 5], 0.0), ([0, 2, 1, 3], 0.4)];
+    let get = |v: &[(Vec<u8>, f32)], b: &[u8]| v.iter().find(|x| x.0 == b).map_or(0.0, |x| x.1);
+    let v = backs(&all, Some([1, 0]), &[0, 1], 0.1); assert_eq!(v.len(), 3); assert!((v.iter().map(|x| x.1).sum::<f32>() - 1.0).abs() < 1e-5);
+    assert!((get(&v, &[2, 3]) - (0.9 * 2.0 / 3.0 + 0.1 / 3.0)).abs() < 1e-5); assert!((get(&v, &[4, 5]) - 0.1 / 3.0).abs() < 1e-5);   // unexpected, not impossible
+    // a third one seen; the leads forgotten, so the plan that led otherwise counts too
+    let v = backs(&all, None, &[0, 1, 2], 0.0); assert_eq!(v.len(), 2); assert!((get(&v, &[3]) - 0.8).abs() < 1e-5 && (get(&v, &[4]) - 0.2).abs() < 1e-5);
+    assert!(backs(&all, Some([4, 5]), &[4, 5], 0.1).is_empty());
+}
