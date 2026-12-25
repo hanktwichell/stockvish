@@ -1,0 +1,186 @@
+|t:|1798202022
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2108
+|player|p2|Opponent|169|2053
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798202031
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|159/159
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|1
+|
+|t:|1798202033
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|81/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Dondozo|Wave Crash|p1b: Staraptor
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Dondozo|53/100|[from] Recoil
+|move|p1a: Glimmora|Sludge Bomb|p2a: Dondozo
+|-damage|p2a: Dondozo|25/100
+|
+|-heal|p2a: Dondozo|31/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798202035
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1798202038
+|move|p1b: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1a: Glimmora|Sludge Bomb|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|41/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202039
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798202041
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Golisopod|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|83/100
+|move|p1a: Glimmora|Power Gem|p2a: Golisopod
+|-damage|p2a: Golisopod|38/100
+|move|p2a: Golisopod|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202042
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|4
+|
+|t:|1798202044
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|9/100
+|move|p2b: Tatsugiri|Hydro Pump|p1a: Glimmora|[miss]
+|-miss|p2b: Tatsugiri|p1a: Glimmora
+|move|p1a: Glimmora|Earth Power|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202045
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|38/100
+|turn|5
+|
+|t:|1798202047
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798202049
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Golisopod|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|16/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|60/178|[from] item: Sitrus Berry
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798202051
+|move|p1a: Glimmora|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/159
+|
+|upkeep
+|turn|8
+|
+|t:|1798202053
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Heatran|Flash Cannon|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798202057
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|41/100
+|move|p2a: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent
