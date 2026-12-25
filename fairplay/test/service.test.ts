@@ -80,6 +80,7 @@ const { secret } = (await call('/api/admin/webhooks', { cookie: admin.cookie, bo
 assert.equal((await call('/api/admin/webhooks', { cookie: admin.cookie, body: { url: 'file:///etc/passwd' } })).status, 400);
 const send = (await call('/api/admin/keys', { cookie: admin.cookie, body: { name: 'server', scope: 'send' } })).v.key, read = (await call('/api/admin/keys', { cookie: admin.cookie, body: { name: 'app', scope: 'read' } })).v.key;
 const key = (k: string) => ({ authorization: `Bearer ${k}` });
+const del = (await call('/api/admin/keys', { cookie: admin.cookie, body: { name: 'closer', scope: 'delete' } })).v.key;
 evidence.set('gus', 9);
 const sent = await call('/api/v1/battles', { headers: key(send), body: { id: '1', log: log('Gus', 'Hal'), last: true } }); assert.equal(sent.status, 202); assert.equal(sent.v.state, 'queued');
 assert.equal((await call('/api/v1/battles', { headers: key(send), body: { log: 5 } })).status, 400);
@@ -88,6 +89,8 @@ assert.equal(db.get("SELECT status FROM accounts WHERE id='hal'")!.status, '');
 assert.equal((await call('/api/v1/accounts/gus', { headers: key(send) })).status, 403); assert.equal((await call('/api/v1/accounts/Gus', { headers: key(read) })).v.status, 'new'); assert.match((await call('/api/v1/accounts/nobody', { headers: key(read) })).v.error, /Not checked/);
 await until(() => Number(db.get('SELECT COUNT(*) AS n FROM deliveries WHERE tries=1')!.n) === 1, 'the first delivery fails'); db.run('UPDATE deliveries SET next=0'); await hooks.pump();
 assert.equal(got.length, 1); const [, t, v1] = /^t=(\d+),v1=(\w+)$/.exec(got[0].sig)!; assert.equal(v1, createHmac('sha256', secret).update(`${t}.${got[0].body}`).digest('hex')); assert.ok(!/cheat|caught/i.test(got[0].body));
+
+for (const [k, want] of [[send, 403], [read, 403], [del, 200]] as const) assert.equal((await call('/api/v1/accounts/hal2', { headers: key(k), method: 'DELETE' })).status, want === 200 ? 404 : want, 'only a key made for it deletes');
 
 /* Cases */
 const status = (s: string, text = '') => call('/api/accounts/gus/status', { cookie: rae.cookie, body: { status: s, text } });
