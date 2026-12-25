@@ -176,7 +176,9 @@ async function main() {
       const file = readdirSync(dir).find(f => /^licen[cs]e/i.test(f));
       if (!file) throw new Error(`build-web: ${d} has no licence file`);
       return `\n== ${path.basename(d)} ==\n\n${readFileSync(path.join(dir, file), 'utf8').trim()}\n`;
-    }).join(''));
+    }).join('')
+    // The Rust programs' packages; the list is by hand (cargo tree --target wasm32-unknown-unknown -e normal).
+    + `\n${readFileSync(path.join(WEB_SRC, 'licences-rust.txt'), 'utf8')}`);
 
   // The browser build has its own ps.ts, so a change to the simulator can miss it: this one did, at half the speed.
   if (!listFiles(OUT).some(f => f.endsWith('.js') && readFileSync(path.join(OUT, f), 'utf8').includes('slowFindEventHandlers'))) throw new Error('build-web: the faster event lookup (src/ps-fast.ts) is missing');
