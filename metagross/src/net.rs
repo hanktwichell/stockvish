@@ -7,9 +7,13 @@ use crate::feat::*;
 use std::collections::HashMap;
 use std::io::Read;
 
+/// The width. Built with `--features big` it is the wider network (128 wide, 8 heads), which reads only files trained at that width.
+#[cfg(not(feature = "big"))]
 pub const D: usize = 64;
-pub const HEADS: usize = 4;
-pub const FF: usize = 128;
+#[cfg(feature = "big")]
+pub const D: usize = 128;
+pub const HEADS: usize = D / 16;
+pub const FF: usize = 2 * D;
 pub const PH: usize = 128;
 pub const VH: usize = 64;
 pub const AUX: usize = 3;

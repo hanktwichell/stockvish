@@ -4,7 +4,7 @@
 Runs for ever, in cycles. A cycle: unpack the farms' newest game files (SHARE/data/*/*.rec.gz) into DATA/pool until the newest POOL
 are there, and drop older ones; train STEPS steps from the last network at a constant rate; save DATA/nK.pt and .bin; publish the
 .bin to SHARE/nets and name it in SHARE/nets/latest, which the farms read; play it against the one before (and, every REF cycles,
-against fixed opponents) and append everything to runs/live.log. Settings are read again every cycle from DATA/live.json, so they
+against fixed opponents) and append everything to runs/live.log. Settings are read again every cycle from SHARE/live.json (then DATA/live.json), so they
 can be changed while it runs: {"steps":1500,"pool":120,"lr":0.001,"lam":0.6,"batch":1024,"ref":4,"min_new":8}.
 Stopped and started again it carries on from the highest nK it finds (the optimiser's state is in DATA/live.opt)."""
 import argparse, glob, gzip, json, os, re, shutil, subprocess, sys, time
@@ -16,15 +16,22 @@ from model import Net, REC, batch, losses, tables
 ap = argparse.ArgumentParser()
 ap.add_argument('--share', default='/mnt/project-files/metagross'); ap.add_argument('--data', default=os.path.join(root, 'data'))
 ap.add_argument('--layers', type=int, default=3); ap.add_argument('--d', type=int, default=64)
+ap.add_argument('--tag', default='', help='a second trainer beside the main one: nets, state and log get this suffix, and the farms do not see its networks')
+ap.add_argument('--arena', default='target/release/arena'); ap.add_argument('--panel', default='panel/target/release/panel')
 a = ap.parse_args()
-pool = os.path.join(a.data, 'pool'); os.makedirs(pool, exist_ok=True); os.makedirs(os.path.join(a.share, 'nets'), exist_ok=True)
-log = open(os.path.join(root, 'runs', 'live.log'), 'a')
+T = '-' + a.tag if a.tag else ''; NETS = 'nets' + T; STATE = 'state' + T; N = 'n' if not a.tag else a.tag
+pool = os.path.join(a.data, 'pool'); os.makedirs(pool, exist_ok=True); os.makedirs(os.path.join(root, 'runs'), exist_ok=True); os.makedirs(os.path.join(a.share, NETS), exist_ok=True)
+log = open(os.path.join(root, 'runs', f'live{T}.log'), 'a')
 def say(s):
     log.write(time.strftime('%H:%M ', time.gmtime()) + s + '\n'); log.flush()
+    try:
+        with open(os.path.join(a.share, f'live{T}.log'), 'a') as f: f.write(time.strftime('%H:%M ', time.gmtime()) + s + '\n')
+    except Exception: pass
 def cfg():
     c = {'steps': 1500, 'pool': 120, 'lr': 1e-3, 'lam': 0.6, 'batch': 1024, 'ref': 4, 'min_new': 8}
-    try: c.update(json.load(open(os.path.join(a.data, 'live.json'))))
-    except Exception: pass
+    for d in (a.share, a.data):
+        try: c.update(json.load(open(os.path.join(d, 'live.json'))))
+        except Exception: pass
     return c
 def sync(n):
     """The newest n farm files, unpacked; returns their local paths, newest first."""
@@ -48,22 +55,29 @@ def sync(n):
                 continue
         out.append(o)
     return out
-def arena(x, y, pairs, seed, prog='target/release/arena'):
+def arena(x, y, pairs, seed, prog):
     try:
         r = subprocess.run([os.path.join(root, prog), x, y, str(pairs), '4', str(seed), os.path.join(root, 'teams/dev.txt'), 'same'], capture_output=True, text=True, cwd=root, timeout=1800)
         return (r.stdout.strip().splitlines() or ['no result: ' + r.stderr[-200:]])[-1]
     except Exception as e: return f'arena failed: {e}'
 
 torch.manual_seed(1); rng = np.random.default_rng(int(time.time())); torch.set_num_threads(4)
-net = Net(tables(os.path.join(here, 'tables.bin')), d=a.d, layers=a.layers)
-have = sorted(int(m.group(1)) for f in glob.glob(os.path.join(a.data, 'n*.pt')) if (m := re.fullmatch(r'n(\d+)\.pt', os.path.basename(f))))
-k = have[-1]
-net.load_state_dict(torch.load(os.path.join(a.data, f'n{k}.pt')))
+net = Net(tables(os.path.join(here, 'tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
+st = os.path.join(a.share, STATE)
+for f in glob.glob(os.path.join(st, N + '*.pt')) + glob.glob(os.path.join(st, f'live{T}.opt')):   # a fresh machine takes the shared state
+    if not os.path.exists(os.path.join(a.data, os.path.basename(f))): shutil.copy(f, a.data)
+have = sorted(int(m.group(1)) for f in glob.glob(os.path.join(a.data, N + '*.pt')) if (m := re.fullmatch(N + r'(\d+)\.pt', os.path.basename(f))))
+k = have[-1] if have else 0
+if have: net.load_state_dict(torch.load(os.path.join(a.data, f'{N}{k}.pt')))
+else: torch.save(net.state_dict(), os.path.join(a.data, f'{N}0.pt')); net.save(os.path.join(a.data, f'{N}0.bin'))
 opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4)
-if os.path.exists(os.path.join(a.data, 'live.opt')):
-    try: opt.load_state_dict(torch.load(os.path.join(a.data, 'live.opt')))
+if os.path.exists(os.path.join(a.data, f'live{T}.opt')):
+    try: opt.load_state_dict(torch.load(os.path.join(a.data, f'live{T}.opt')))
     except Exception as e: say(f'optimiser state not loaded: {e}')
 say(f'live training starts from n{k}')
+for j in (k - 1, 0):   # opponents of the first arena
+    f = os.path.join(a.data, f'{N}{j}.bin')
+    if j >= 0 and not os.path.exists(f) and os.path.exists(os.path.join(a.share, NETS, f'{N}{j}.bin')): shutil.copy(os.path.join(a.share, NETS, f'{N}{j}.bin'), f)
 seen = set()
 while True:
     c = cfg()
@@ -85,14 +99,18 @@ while True:
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         run += [lv.mean().item(), la.mean().item(), lp.item()]
     run /= c['steps']; k += 1
-    torch.save(net.state_dict(), os.path.join(a.data, f'n{k}.pt')); net.save(os.path.join(a.data, f'n{k}.bin')); torch.save(opt.state_dict(), os.path.join(a.data, 'live.opt'))
-    shutil.copy(os.path.join(a.data, f'n{k}.bin'), os.path.join(a.share, 'nets', f'.n{k}.tmp')); os.replace(os.path.join(a.share, 'nets', f'.n{k}.tmp'), os.path.join(a.share, 'nets', f'n{k}.bin'))
-    with open(os.path.join(a.share, 'nets', 'latest'), 'w') as f: f.write(f'n{k}\n')
+    torch.save(net.state_dict(), os.path.join(a.data, f'{N}{k}.pt')); net.save(os.path.join(a.data, f'{N}{k}.bin')); torch.save(opt.state_dict(), os.path.join(a.data, f'live{T}.opt'))
+    shutil.copy(os.path.join(a.data, f'{N}{k}.bin'), os.path.join(a.share, NETS, f'.{N}{k}.tmp')); os.replace(os.path.join(a.share, NETS, f'.{N}{k}.tmp'), os.path.join(a.share, NETS, f'{N}{k}.bin'))
+    with open(os.path.join(a.share, NETS, 'latest'), 'w') as f: f.write(f'{N}{k}\n')
+    # the trainer's whole state, so that another machine can carry on: the newest .pt and the optimiser
+    st = os.path.join(a.share, STATE); os.makedirs(st, exist_ok=True)
+    for f in glob.glob(os.path.join(st, N + '*.pt')): os.remove(f)
+    shutil.copy(os.path.join(a.data, f'{N}{k}.pt'), st); shutil.copy(os.path.join(a.data, f'live{T}.opt'), st)
     made = sorted({re.match(r'.*-(n\d+)-', os.path.basename(f)).group(1) for f in files}, key=lambda s: int(s[1:]))
-    say(f'n{k}: {c["steps"]} steps in {time.time() - t0:.0f} s on {len(maps)} files ({int(sizes.sum())} positions, {new} files new, from {made[0]}..{made[-1]}), lr {c["lr"]}: value {run[0]:.4f} guesses {run[1]:.4f} choices {run[2]:.4f}')
+    say(f'{N}{k}: {c["steps"]} steps in {time.time() - t0:.0f} s on {len(maps)} files ({int(sizes.sum())} positions, {new} files new, from {made[0]}..{made[-1]}), lr {c["lr"]}: value {run[0]:.4f} guesses {run[1]:.4f} choices {run[2]:.4f}')
     del maps
     S = 'steps=16:floor=0'
-    say('  ' + arena(f'mg:data/n{k}.bin:{S}', f'mg:data/n{k - 1}.bin:{S}', 100, k))
+    say('  ' + arena(f'mg:data/{N}{k}.bin:{S}', f'mg:data/{N}{k - 1}.bin:{S}', 100, k, a.arena))
     if k % c['ref'] == 0:
-        say('  ' + arena(f'mg:data/n{k}.bin:{S}', f'mg:data/n0.bin:{S}', 100, k))
-        say('  ' + arena(f'mg:data/n{k}.bin:ms=150:floor=0', 'sal:../salamence/nets/salamence.bin:ms=150', 60, k, 'panel/target/release/panel'))
+        if not a.tag: say('  ' + arena(f'mg:data/{N}{k}.bin:{S}', f'mg:data/{N}0.bin:{S}', 100, k, a.arena))
+        say('  ' + arena(f'mg:data/{N}{k}.bin:ms=150:floor=0', 'sal:../salamence/nets/salamence.bin:ms=150', 60, k, a.panel))
