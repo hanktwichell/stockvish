@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T16:22:41.991Z",
+ "updated": "2026-12-25T16:24:28.643Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734293900",
+   "date": "2026-12-25T16:22:42.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1576,
+   "ratingAfter": 1548,
+   "oppRating": 1436,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Kingambit",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Pelipper",
+      "Basculegion-F",
+      "Archaludon",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734293901"
+    },
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Kingambit",
+      "Dragonite",
+      "Farigiraf",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Pelipper",
+      "Basculegion-F",
+      "Archaludon",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734294059"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734293289",
    "date": "2026-12-25T16:20:52.000Z",
