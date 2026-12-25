@@ -8,7 +8,7 @@ const {WebSocketServer} = require('ws');
 const {SD_DIR, FORMAT, Teams} = require('../lib/sd');
 const {BattleStream, getPlayerStreams} = require(path.join(SD_DIR, 'dist', 'sim'));
 const {LadderClient, liveGuard, isLocal} = require('../ladder');
-const {randomChoice} = require('../lib/choices');
+const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {loadTeams} = require('../lib/teams');
 const {rng} = require('../lib/stats');
 const P = require('../players');
@@ -369,18 +369,19 @@ test('random format: no team, no preview, the engine\'s state from what the requ
     try {
       const states = [];
       const {StateBuilder} = require('../state');
-      const heur = P.makePlayer('heuristic');
+      // random choices: a player that loses Pokemon, so that switches are asked for
+      const r = rng(7);
       let switches = 0;
       const player = {name: 'spy', choose(req, ctx) {
         if (req.forceSwitch) switches++;
         ctx.memo.spy ||= new StateBuilder(ctx, 'cts');
         states.push(ctx.memo.spy.build(req));
-        return heur.choose(req, ctx);
+        return randomChoice(req, r);
       }};
       const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
       const res = await c.run();
       assert.strictEqual(res.length, 2);
-      assert.deepStrictEqual(res.flatMap(r => r.errors), []);
+      assert.deepStrictEqual(res.flatMap(r => r.errors).filter(e => !hiddenRejection(e)), []);
       assert.ok(srv.received.some(m => m.endsWith('/utm null')));
       assert.ok(states.length > 5);
       // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
