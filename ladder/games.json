@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:53:23.325Z",
+ "updated": "2026-12-25T20:54:05.951Z",
  "versions": [
   {
    "version": "1.0",
@@ -1066,6 +1066,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734387611",
+   "date": "2026-12-25T20:52:47.000Z",
+   "result": "win",
+   "turns": 13,
+   "version": "1.8",
+   "arm": "ace4",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 2093,
+   "ratingAfter": 2105,
+   "oppRating": 1944,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Heatran",
+    "Regidrago"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734387611",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734387611.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734387611.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734387595",
+   "date": "2026-12-25T20:52:44.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "metagross-0.1",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1793,
+   "ratingAfter": 1764,
+   "oppRating": 1617,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Basculegion-F",
+    "Pelipper",
+    "Archaludon"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734387595",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734387595.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734387595.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734387161",
    "date": "2026-12-25T20:51:32.000Z",
