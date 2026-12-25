@@ -1,0 +1,16 @@
+# The panel in the simulator: NAME GROUP SPEC, read by bin/panel (run from metagross/). Measuring only: nothing is trained on these games.
+# Heuristic players of the shared simulator (engine/src/search/baselines.rs, player.rs).
+heuristic      heuristic   sh
+greedy         heuristic   greedy
+max-power      heuristic   mbp
+# Human-like players: ours, trained on what people chose in public Reg M-D replays (human.sh), drawing and at its likeliest;
+# and the shared simulator's model of ladder players (engine/data/human_policy.json), drawing and at its likeliest.
+human-like     human-like  hl:panel2/nets/human.bin
+human-like-max human-like  hl:panel2/nets/human.bin:max
+ladder-model   human-like  human
+ladder-max     human-like  human:max
+# Older versions. Dragonite's search with the networks of Dragonite v1.4/v1.5 and of v1.3, a tenth of a second a move;
+# Metagross's own start, the rules of thumb its first round learned from.
+dragonite-v14  older       search:100:hp=0.9:p=300:max:ad:te=5:m=../engine/data/candidates/vnet_v14.json:hm=../engine/data/candidates/human_policy_v14.json
+dragonite-v13  older       search:100:hp=0.9:p=300:max:ad:m=../engine/data/candidates/vnet_v13.json:hm=../engine/data/candidates/human_policy_v13.json
+metagross-rules older      mg:rules:steps=16
