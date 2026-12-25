@@ -1,0 +1,121 @@
+|t:|1798171971
+|gametype|doubles
+|player|p1|Stockvishy|266|1725
+|player|p2|Opponent|169|1912
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, F|
+|teampreview|4
+|
+|t:|1798171979
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798171981
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Raichu|Zap Cannon|p2b: Gardevoir
+|-damage|p2b: Gardevoir|27/100
+|-status|p2b: Gardevoir|par
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Blizzard|p2b: Gardevoir|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|21/100
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798171983
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798171986
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|4/150
+|-status|p1a: Ninetales|psn
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Indeedee|67/100
+|-damage|p2b: Sneasler|66/100
+|-status|p2a: Indeedee|frz
+|move|p1b: Ceruledge|Bitter Blade|p2a: Indeedee
+|-crit|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Ninetales|0 fnt|[from] psn
+|faint|p1a: Ninetales
+|upkeep
+|
+|t:|1798171986
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|21/100
+|turn|3
+|
+|t:|1798171988
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2a: Regidrago|Draco Meteor|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|111/207
+|-unboost|p2a: Regidrago|spa|2
+|move|p1b: Kingambit|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798171991
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|
+|win|Stockvishy
