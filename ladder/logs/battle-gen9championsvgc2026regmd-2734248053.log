@@ -1,0 +1,154 @@
+|t:|1798206583
+|gametype|doubles
+|player|p1|Stockvishy|266|1814
+|player|p2|Opponent|170|1783
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798206592
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|160/160
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798206600
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|85/100
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2a: Regidrago|flinch
+|move|p1a: Delphox|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|63/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798206604
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|move|p2a: Regidrago|Draco Meteor|p1a: Delphox
+|-damage|p1a: Delphox|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Delphox
+|-damage|p2a: Regidrago|53/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798206606
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798206608
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|11/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Regidrago|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|113/226
+|-unboost|p2a: Regidrago|spa|2
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|169/226|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|43/100|[from] item: Life Orb
+|move|p2b: Charizard|Weather Ball|p1b: Farigiraf
+|-damage|p1b: Farigiraf|4/226
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798206610
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2b: Charizard|Heat Wave|p1a: Kingambit|[spread] p1b
+|-miss|p2b: Charizard|p1a: Kingambit
+|-damage|p1b: Sneasler|23/155
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798206616
+|switch|p2a: Whimsicott|Whimsicott, L50, F|1/100
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Sneasler|Poison Jab|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798206619
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|6
+|
+|t:|1798206623
+|switch|p2b: Regidrago|Regidrago, L50|43/100
+|move|p1b: Sneasler|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Regidrago
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Kingambit|147/207|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798206625
+|switch|p1b: Farigiraf|Farigiraf, L50, M|4/226
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|11/100
+|turn|7
+|
+|t:|1798206629
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1a: Kingambit|127/207|[from] item: Life Orb
+|
+|win|Stockvishy

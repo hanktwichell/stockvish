@@ -1,0 +1,170 @@
+|t:|1798206622
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2032
+|player|p2|Opponent|266|1972
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798206630
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|165/165
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798206633
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|113/207
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Kingambit|Iron Head|p2b: Regidrago
+|-damage|p2b: Regidrago|43/100
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798206635
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|2
+|
+|t:|1798206638
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p1a: Raichu|Focus Blast|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|77/100
+|
+|-heal|p2a: Primarina|83/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798206638
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798206641
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Primarina|Hyper Voice|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|62/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|106/178|[from] item: Sitrus Berry
+|
+|-heal|p1b: Ceruledge|117/178|[from] Grassy Terrain
+|-heal|p2a: Primarina|89/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|95/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798206641
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1798206643
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Golisopod
+|-damage|p2b: Golisopod|85/100
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Raichu|Zap Cannon|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p1b: Ceruledge|128/178|[from] Grassy Terrain
+|-heal|p2a: Primarina|100/100|[from] Grassy Terrain
+|-heal|p2b: Golisopod|91/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798206645
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Primarina
+|-damage|p2a: Primarina|76/100
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Raichu|Zap Cannon|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|-heal|p1b: Ceruledge|139/178|[from] Grassy Terrain
+|-heal|p2b: Golisopod|97/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798206648
+|move|p2b: Golisopod|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Raichu|Zap Cannon|p2b: Golisopod
+|-damage|p2b: Golisopod|50/100g
+|-status|p2b: Golisopod|par
+|
+|-heal|p2b: Golisopod|56/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798206648
+|switch|p1b: Glimmora|Glimmora, L50, M|159/159
+|turn|7
+|
+|t:|1798206650
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Golisopod|Leech Life|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p2b: Golisopod|62/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798206652
+|move|p1a: Raichu|Zap Cannon|p2b: Golisopod
+|-damage|p2b: Golisopod|17/100 par
+|move|p1b: Glimmora|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|StockvishDragonite
