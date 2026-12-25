@@ -1,0 +1,201 @@
+|t:|1798174583
+|gametype|doubles
+|player|p1|Opponent|102|1683
+|player|p2|StockvishSalamence|1|1836
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798174590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798174593
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Raichu|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Annihilape|78/187
+|-damage|p2b: Raichu|0 fnt
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|124/187|[from] item: Sitrus Berry
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|37/100
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798174593
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|2
+|
+|t:|1798174596
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Annihilape|144/187
+|-damage|p2b: Salamence|68/172
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1798174597
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798174599
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798174602
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|44/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|84/187
+|-damage|p1a: Rillaboom|28/100|[from] Recoil
+|move|p2a: Annihilape|Drain Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2a: Annihilape|114/187|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Annihilape|125/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798174603
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798174606
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Annihilape|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p2a: Annihilape|136/187|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798174609
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1a: Heatran
+|faint|p1a: Heatran
+|move|p1b: Staraptor|Brave Bird|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|89/187
+|-damage|p1b: Staraptor|83/100|[from] Recoil
+|
+|-heal|p2a: Annihilape|100/187|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798174611
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Annihilape|111/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798174613
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798174615
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798174617
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|StockvishSalamence
