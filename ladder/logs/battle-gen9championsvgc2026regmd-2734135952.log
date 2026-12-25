@@ -1,0 +1,157 @@
+|t:|1798176755
+|gametype|doubles
+|player|p1|Opponent|1|1755
+|player|p2|StockvishDragonite|170|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798176763
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798176766
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|33/100
+|-damage|p2b: Staraptor|147/189|[from] Recoil
+|move|p1a: Milotic|Hypnosis|p2b: Staraptor
+|-status|p2b: Staraptor|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|2
+|
+|t:|1798176769
+|cant|p2b: Staraptor|slp
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798176771
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1798176774
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Milotic|Ice Beam|p2b: Glimmora
+|-damage|p2b: Glimmora|71/160
+|move|p2b: Glimmora|Sludge Bomb|p1a: Milotic
+|-damage|p1a: Milotic|70/100
+|-status|p1a: Milotic|psn
+|
+|-damage|p1a: Milotic|57/100 psn|[from] psn
+|upkeep
+|
+|t:|1798176775
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1798176777
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Milotic|Muddy Water|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-damage|p1a: Milotic|45/100 psn|[from] psn
+|upkeep
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|70/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798176777
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|5
+|
+|t:|1798176780
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Raichu|Fake Out|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Milotic|Muddy Water|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Kingambit|116/207
+|-damage|p2b: Raichu|26/137
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-damage|p1a: Milotic|57/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798176782
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Milotic|Muddy Water|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-damage|p1a: Milotic|45/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798176784
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Raichu|Focus Blast|p1a: Raichu|[miss]
+|-miss|p2b: Raichu|p1a: Raichu
+|move|p1b: Arcanine|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent
