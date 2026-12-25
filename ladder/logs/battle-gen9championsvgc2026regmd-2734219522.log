@@ -1,0 +1,182 @@
+|t:|1798199469
+|gametype|doubles
+|player|p1|Opponent|169|1975
+|player|p2|Stockvishy|266|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798199477
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798199481
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Heat Wave|p1a: Heatran|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-damage|p1b: Golisopod|64/100
+|move|p2a: Indeedee|Psychic|p1b: Golisopod
+|-damage|p1b: Golisopod|16/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798199481
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798199485
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p1a: Heatran|Flamethrower|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|122/210
+|
+|upkeep
+|turn|3
+|
+|t:|1798199488
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|90/168
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|72/100
+|move|p2a: Basculegion|Liquidation|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|62/100
+|
+|-heal|p1b: Dondozo|68/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798199490
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Indeedee|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Indeedee|73/177
+|
+|-heal|p1b: Dondozo|74/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798199493
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Dondozo|Order Up|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-heal|p1b: Dondozo|81/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798199495
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798199497
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|87/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798199499
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|37/100
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p1b: Dondozo|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798199500
+|switch|p2b: Basculegion|Basculegion, L50, M|122/210
+|turn|8
+|
+|t:|1798199502
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|50/100g|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798199504
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p1b: Dondozo|56/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798199506
+|move|p1b: Dondozo|Earthquake|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Basculegion
+|
+|win|Opponent
