@@ -1,0 +1,201 @@
+|t:|1798240942
+|gametype|doubles
+|player|p1|Opponent|266|2109
+|player|p2|StockvishTyranitar|170|2097
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798240950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798240965
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|38/100
+|move|p1b: Basculegion|Wave Crash|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Basculegion|25/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|2
+|
+|t:|1798240981
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|85/100
+|move|p2a: Glimmora|Earth Power|p1a: Salamence
+|-immune|p1a: Salamence
+|
+|upkeep
+|turn|3
+|
+|t:|1798240996
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Flash Cannon|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|141/182
+|-unboost|p2a: Ceruledge|spd|1
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|27/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798241011
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|165/207
+|move|p1b: Heatran|Flash Cannon|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798241025
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Glimmora|Power Gem|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|70/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798241040
+|switch|p2a: Ceruledge|Ceruledge, L50, M|141/182
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Heatran|Flash Cannon|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798241054
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Glimmora|Power Gem|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798241069
+|switch|p1a: Salamence|Salamence-Mega, L50, F|100/100
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2b: Glimmora|Power Gem|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2a: Ceruledge|Bitter Blade|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|79/100
+|-heal|p2a: Ceruledge|159/182|[from] drain|[of] p1a: Salamence
+|
+|upkeep
+|
+|t:|1798241070
+|switch|p1b: Basculegion|Basculegion, L50, M|25/100
+|turn|9
+|
+|t:|1798241086
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|51/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|96/182|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Glimmora|Power Gem|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798241086
+|switch|p1b: Sneasler|Sneasler, L50, M|70/100
+|turn|10
+|
+|t:|1798241102
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ceruledge|23/182
+|-damage|p2b: Glimmora|141/184
+|move|p2b: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|turn|11
+|
+|t:|1798241116
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishTyranitar
