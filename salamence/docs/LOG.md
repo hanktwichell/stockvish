@@ -291,3 +291,21 @@ chose, 147,857 choices of 14,178 games. Left out: one opponent in eight ("new"),
 | people first, then the ladder | 1.955 | 1.999 |
 
 `l5` was picked on "late", which the 500 games are part of, among six.
+
+**Worth on the 500 games with `l5`**: leaning 0.9 **+8.3 ± 3.3** points a game, 0.7 +6.8 ± 2.8, 0.5 +6.6 ± 2.6, the control -0.1 ± 2.6; at 0.5 +9.4 ± 4.2
+in v1.1's games and +3.9 ± 3.0 in Dragonite's.
+
+**In the simulator** (open sheets, 24 steps, same teams and seeds, 1,200 games each; the belief moves within a game with what they do):
+
+| | Against a player on `h0` (games between people), 24 steps | Against Dragonite v1.5's search, 50 ms |
+|---|---|---|
+| as v1.2 | 64.2 ± 2.4 | 54.6 ± 2.3 |
+| **`ph=0.6`, at most 0.5** | **70.2 ± 2.5** | **57.7 ± 2.5** |
+| `ph=0.8`, at most 0.8 | 68.3 ± 2.3 | 56.1 ± 2.4 |
+
+The candidate is the middle one, `people=ladder:ph=0.6:pe=0:ps=0:cap=0.5`. What was seen on turn 1 of earlier games now works together with it.
+
+**Rule for the development match, set beforehand**: 600 games against `dragonite17`, v1.2's development games (372 won). The change is made for opponents who
+don't play perfectly, and an engine is not one, so here it only has to do no harm: v1.3 goes to the final match with at least 357 wins (2.5 points under v1.2's score).
+The final match on the locked teams then decides against both engines, again beside v1.2's same games: v1.3 is released if it isn't shown to be worse (the
+difference's interval reaches 0 or above, and at most 2.5 points under).
