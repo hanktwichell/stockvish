@@ -15,10 +15,15 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | ab_n6_habit | n6 | `habit=0.5` | 200 | 51.0% [44.8, 57.2]; to plain -4.0 [-13.3, +5.3] | none |
 | fast_n11_d18 | n11 | plain | 200 | 55.0% [48.5, 61.5] | none |
 | **full_n15_d18** (2 s, 8 s) | n15 | plain | 400 | **52.5% [47.9, 57.1]** | none; slowest move 2.36 s, preview 8.19 s |
+| belief1 (fast, mirror) | n31 | `belief=1:blind=0.3` against plain Metagross | 1,000 | 52.6% [49.8, 55.4] | none |
 
-All against Dragonite v1.8. "Trouble" counts fallbacks, illegal or rejected answers, engine errors, timeouts, crashes and restarts of either side.
+All against Dragonite v1.8 except the mirror. "Trouble" counts fallbacks, illegal or rejected answers, engine errors, timeouts, crashes and restarts of either side.
 
 Found on the way (both fixed in `src/main.rs` by the lead): the request check misread a move request with one empty slot (99 cases in 34 games,
 none changed a move); team preview ran up to 2.2 s over a 2 s budget.
 
-`ref/`: Salamence v1.1 against Dragonite v1.8 and Tyranitar v1.8 on the same teams, the numbers Metagross has to beat (in progress).
+`ref/`: Salamence v1.1 against Dragonite v1.8 and Tyranitar v1.8 on the same teams, the numbers Metagross has to beat.
+
+| Reference | Games | Score of Salamence | Trouble |
+|---|---|---|---|
+| s11_d18_cts: closed sheets, full time, against Dragonite v1.8 (stopped early: enough to know) | 174 | 60.9% [53.9, 68.0] | none |
