@@ -1658,6 +1658,11 @@ See the log at the end of this file.
   move, our 11 teams: 94-106 and 90-110, **184-216 of 400 (46.0% ± 4.9)**. So Salamence's edge with open sheets isn't its judgement of positions alone: the networks it was trained with choose what to search, and Dragonite's
   search fits its own network (three times faster, taught what two turns of play-on show).
   The two networks averaged (their log-odds, 57 us a look instead of 19): 99-101 and 96-104, **195-205 (48.8% ± 4.9)**, closed sheets: dropped too.
+- Dec 25, **both engines' searches together** (each half the time, their mixes averaged, the likeliest move played; open sheets, 1 s): **103-97** against v1.8 alone (51.5% ± 6.9). The two named the same move first 36% of the time,
+  and the pair played Dragonite's 67% of the time, whose mixes are the sharper. No gain to see; next, which part of Salamence's play earns its edge with open sheets: the team preview or the moves.
+- Dec 25, **engine matches aren't the ladder.** Best-of-three sets on Showdown (open sheets, `ladder/bo3.json` as of 09:30 UTC): Dragonite v1.8 **257-135** (65.6% ± 4.7; opponents 1445 on average), Tyranitar v1.8 189-117 (61.8% ± 5.4; 1460),
+  Salamence v1.0 224-155 (59.1% ± 4.9; 1413). So against the ladder's players the order is the reverse of the engine matches', where Salamence beats Dragonite 57-43: Dragonite plays to people's habits, which another engine doesn't have.
+  A change that only wins against engines with nothing hidden isn't yet a better ladder player: judge it on people's replies too (`offeval`).
 - Dec 25, **v1.8 with closed sheets** (Versus, 2,250 games each, 15 teams, no fallbacks): against Salamence v1.0 **1,195-1,055** (53.1% ± 2.8), against Tyranitar v1.8 **1,186-1,064** (52.7% ± 2.1).
   With open sheets the same pair of Dragonite and Salamence came to 42.8% ± 2.3 (next entry): seeing the sheets is worth some 10 points more to Salamence than to us. Largest gap by team: Perish Trap, 34-116 closed.
 - Dec 25, **v1.8 in sets of three, open sheets** (the Versus project, 2,025 games each, no fallback on either side): against **Salamence v1.0 867-1,158** (42.8% ± 2.3; 40.0% ± 3.4 of the sets),
