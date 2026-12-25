@@ -167,3 +167,22 @@ node ../metagross/tools/belief/dump.js GAMES2 DUMP2.jsonl --book BOOK.json [--pa
 ./target/release/sets DUMP2.jsonl BOOK.json EV.jsonl harness_points=0,ev_points=1
 python3 score.py DUMP2.jsonl --half 1 --sets NEW.jsonl --rows NEW.tsv ; python3 compare.py OLD.tsv NEW.tsv
 ```
+
+---
+
+# Reading sets from the opponent's choices (Dec 25, 2026, 21:00 UTC; stopped early, not adopted)
+
+`belief::Record` (`choices=T`, off by default): after each turn the record takes what each of their Pokémon did, asks the
+network how likely every candidate move was against the one chosen in that position, and `Belief::read` weighs each set by
+the chance that it would have chosen so. A repeated move counts for a Choice item. `tools/belief/dump.js` now writes the
+harness's `oppdid` per turn and `sets --net NET` replays the record as the engine would.
+
+Measured only on the tuning half of the first 600 games (rule-of-thumb players, 9,776 choices read, network
+`nets/metagross.bin`): **no change.** Chance on the true set (item, ability, moves) at `choices=1`: -0.0001 [-0.0012, +0.0011];
+at `choices=0.5`: +0.0002 [-0.0005, +0.0008]; set log loss -0.003 [-0.010, +0.003]. Unseen moves 0.733 both.
+
+Not done, because the session was closed: the same measurement on Metagross's own games, whose choices the network should
+predict far better than a rule-of-thumb player's (300 mirror games at 150 ms were played for it, not yet dumped); a
+held-out run; the wiring into `src/main.rs` (keep a `Record` per game, call `belief::observe` in the `oppdid` handler with the
+position of the last `go`, and `belief::worlds_after` in `guesses`); a match. Until that is done `choices` stays 0 and the
+engine's answers are unchanged.

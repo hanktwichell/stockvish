@@ -14,6 +14,7 @@ const {buildState, makeTracker} = require(path.join(H, 'state'));
 const {Inference} = require(path.join(H, 'infer'));
 const {teamBook} = require(path.join(H, 'team_prior'));
 const {install, evidenceFor} = require('./evidence');
+const {oppDid} = require(path.join(H, 'engine_player'));
 install(require(path.join(H, 'infer')));
 
 const args = process.argv.slice(2);
@@ -41,10 +42,12 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().filt
       moves: s.moves.map(toID), brought: brought.includes(i)}));
     const tracker = makeTracker(side, {team, oppSheet: [], mode: 'cts'});
     const inf = new Inference({side, team, book});
-    let fed = 0, last = null;
+    let fed = 0, last = null, final = null;
+    const rows = [];
     try {
       replay(game.inputLog, (battle, s, request, logs) => {
         const lines = logs.get(side);
+        final = lines;
         for (; fed < lines.length; fed++) { tracker.feed(lines[fed]); inf.feed(lines[fed]); }
         if (s !== side) return;
         const key = request.teamPreview ? 'preview' : `t${tracker.turn}`;
@@ -54,9 +57,16 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().filt
         if (!st) return;
         const ev = evidenceFor(inf);
         if (ev) st.sides[1 - st.side].pokemon.forEach((p, i) => { if (ev[i]) p.evidence = ev[i]; });
-        out.write(JSON.stringify({game: f, side, turn: tracker.turn, state: st, truth}) + '\n');
+        rows.push({game: f, side, turn: tracker.turn, state: st, truth});
         n++;
       });
+      // what the other side did on the turn of each move request, as the harness tells an engine afterwards (`oppdid`)
+      const lines = final || [];
+      for (const r of rows) {
+        const did = r.state.request === 'move' ? oppDid(lines, foe, r.turn) : null;
+        if (did) r.oppdid = did;
+        out.write(JSON.stringify(r) + '\n');
+      }
     } catch (e) { console.error(f, side, String(e).slice(0, 200)); }
   }
 }
