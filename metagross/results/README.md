@@ -1,0 +1,24 @@
+# Metagross: matches in real Showdown
+
+Played by `match/mg.sh` on 4 Xeon vCPUs with AMX, two games at once, nothing else running. Development teams (`teams/dev.txt`), closed sheets,
+each side through its own harness at its release settings. Intervals are 95%, worked out over pairs. `mg/NAME/` holds each match's settings
+(`match.json`) and games. "Fast" is 0.5 s a move and 2 s of preview: Dragonite is below its release strength there, so it is a trend line.
+
+| Match | Network | Settings | Games | Score of Metagross | Trouble |
+|---|---|---|---|---|---|
+| fast_n0_d18 | n0 | plain | 200 | 34.0% [27.3, 40.7] | none |
+| fast_n2_d18 | n2 | plain | 200 | 48.5% [41.8, 55.2] | none |
+| fast_n4_d18 | n4 | plain | 200 | 55.0% [48.8, 61.2] | none |
+| ab_n6_plain | n6 | plain | 200 | 55.0% [48.4, 61.6] | none |
+| ab_n6_belief | n6 | `belief=1` | 200 | 52.0% [45.8, 58.2]; to plain -3.0 [-11.7, +5.7] | none |
+| ab_n6_blind | n6 | `belief=1:blind=0.3` | 200 | 52.5% [46.7, 58.3]; to plain -2.5 [-11.6, +6.6] | none |
+| ab_n6_habit | n6 | `habit=0.5` | 200 | 51.0% [44.8, 57.2]; to plain -4.0 [-13.3, +5.3] | none |
+| fast_n11_d18 | n11 | plain | 200 | 55.0% [48.5, 61.5] | none |
+| **full_n15_d18** (2 s, 8 s) | n15 | plain | 400 | **52.5% [47.9, 57.1]** | none; slowest move 2.36 s, preview 8.19 s |
+
+All against Dragonite v1.8. "Trouble" counts fallbacks, illegal or rejected answers, engine errors, timeouts, crashes and restarts of either side.
+
+Found on the way (both fixed in `src/main.rs` by the lead): the request check misread a move request with one empty slot (99 cases in 34 games,
+none changed a move); team preview ran up to 2.2 s over a 2 s budget.
+
+`ref/`: Salamence v1.1 against Dragonite v1.8 and Tyranitar v1.8 on the same teams, the numbers Metagross has to beat (in progress).
