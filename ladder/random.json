@@ -1,7 +1,39 @@
 {
  "about": "Random doubles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2026-12-25T01:56:49.021Z",
+ "updated": "2026-12-25T01:58:19.069Z",
  "games": [
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2734071436",
+   "date": "2026-12-25T01:54:31Z",
+   "result": "win",
+   "turns": 12,
+   "version": "ditto-1.0",
+   "bot": "Stockvish Bot",
+   "rating": 1506,
+   "ratingAfter": 1535,
+   "oppRating": 1664,
+   "opp": "807366fce1",
+   "oppBot": null,
+   "ourTeam": [
+    "Hydreigon",
+    "Heracross",
+    "Golurk",
+    "Toucannon",
+    "Regice",
+    "Avalugg-Hisui"
+   ],
+   "oppTeam": [
+    "Gogoat",
+    "Toxapex",
+    "Primarina",
+    "Ninetales-Alola",
+    "Passimian",
+    "Raichu"
+   ],
+   "decisions": 16,
+   "missed": 0,
+   "replay": null
+  },
   {
    "room": "battle-gen9championsrandomdoublesbattle-2734070513",
    "date": "2026-12-25T01:51:40Z",
@@ -30,6 +62,38 @@
     "Banette"
    ],
    "decisions": 11,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2734070334",
+   "date": "2026-12-25T01:51:09Z",
+   "result": "loss",
+   "turns": 15,
+   "version": "ditto-1.0",
+   "bot": "Stockvish Bot",
+   "rating": 1535,
+   "ratingAfter": 1515,
+   "oppRating": 1543,
+   "opp": "b4a7340593",
+   "oppBot": null,
+   "ourTeam": [
+    "Chimecho",
+    "Chandelure",
+    "Scovillain",
+    "Glalie",
+    "Spiritomb",
+    "Steelix"
+   ],
+   "oppTeam": [
+    "Aurorus",
+    "Sneasler",
+    "Kecleon",
+    "Meowstic",
+    "Kommo-o",
+    "Seviper"
+   ],
+   "decisions": 19,
    "missed": 0,
    "replay": null
   },
