@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:26:58.885Z",
+ "updated": "2026-12-25T19:27:35.359Z",
  "versions": [
   {
    "version": "1.0",
@@ -990,6 +990,22 @@
    }
   },
   {
+   "version": "salamence-1.2",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.2",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "9752890",
+   "player": "v1.1 that remembers its opponents: what they brought and led, how its own plans did against them and how they opened. Its team preview learns from its own searches, and its guesses at hidden sets agree with the item, ability and move odds. Same neural network",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: one team",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.2 won 719 and v1.1 won 660: 4.9 points better (95%: 1.3 to 8.5).",
+   "notes": "Not started yet."
+  },
+  {
    "version": "pilots",
    "kind": "pilots",
    "label": "Pilot campaign",
@@ -1020,6 +1036,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734356926",
+   "date": "2026-12-25T19:26:24.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2086,
+   "ratingAfter": 2052,
+   "oppRating": 1789,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Glimmora",
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734356926",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734356926.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734356926.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734355769",
    "date": "2026-12-25T19:23:06.000Z",
