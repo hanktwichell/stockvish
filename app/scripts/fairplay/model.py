@@ -2,8 +2,9 @@
 
 Both models say how likely each legal play is in a position (a conditional logit over the same facts about each play):
 what the engine thinks it gives up, whether it's the engine's pick, how likely a person is to play it, and what kind of
-play it is. One is fitted to people, one to engines. A decision's evidence is log2(engine model / human model) for the
-play that was made; the human model also says how large that should be, and how much it should vary, for a person.
+play it is. One is fitted to people, one to engines. A decision's evidence is how much likelier the play is from somebody
+who has an engine's help on some turns; the human model also says how large that should be, and how much it should vary,
+for a person.
 """
 import glob, json
 import numpy as np
@@ -20,6 +21,7 @@ def load(pattern='cache/fairplay/out/*.jsonl'):
         for line in open(f):
             if not line.endswith('\n'): continue  # being written
             x = json.loads(line)
+            if '/external-' in f: x['g'] += '#outside'  # the same game can be in our own bots' set too
             if x.get('end'):
                 if not x.get('error'): games[x['g']] = x
             else: rows.append(x)
@@ -52,6 +54,8 @@ class Data:
         self.of = np.repeat(np.arange(len(rows)), n)
         self.y = np.zeros(len(self.X), bool)
         for r, s in zip(rows, self.start): self.y[s + np.array(r['y'])] = True
+        lost = self.X[:, 1] / 10; h = np.exp(self.X[:, 0]) - EPS
+        self.stake = self.sum(h * lost)  # what people typically give up here, as a share of the game
         self.whole = np.array([r['w'] == 1 for r in rows])
 
     def sum(self, a): return np.add.reduceat(a, self.start, axis=0)
@@ -87,25 +91,33 @@ def fit(d, ridge=1.0, weight=None, steps=60):
     return w
 
 
+HELP = .25   # how often somebody with an engine at hand asks it, for all we know
+STAKE = None  # what people give up on an average turn; study.py sets it
 CAP = 3.0  # bits: no turn counts for more than 8 to 1, whatever the models say (a rebuilt position can be wrong)
 
 
 def evidence(d, human, engine, cap=CAP):
-    """A decision's evidence in bits, and its mean and variance if a person (as modelled) had played."""
+    """A decision's evidence in bits, and its mean and variance if a person (as modelled) had played. Only for decisions
+    with one play that fits. Someone who asks on some turns plays like a person on the rest, so a human play says little
+    against help, and an engine's play much for it. Turns on which people go wrong count more: that's where help pays."""
     lh, le = d.logp(human), d.logp(engine)
-    bits = np.clip((d.played(le) - d.played(lh)) / np.log(2), -cap, cap)
     each = np.clip((le - lh) / np.log(2), -cap, cap); p = np.exp(lh)
-    mean = d.sum(p * each); var = d.sum(p * each ** 2) - mean ** 2
+    weight = np.clip(np.sqrt(np.maximum(d.stake, 0) / STAKE), .4, 1.6)
+    each = weight[d.of] * np.log2(1 - HELP + HELP * 2 ** each)
+    bits = d.sum(each * d.y); mean = d.sum(p * each); var = d.sum(p * each ** 2) - mean ** 2
     return bits, mean, var
 
 
 def spread(excess, var, n):
     """How people differ from the human model: (phi, tau). Somebody's summed excess evidence over n decisions varies by
-    phi * var (luck, more than the model expects) + (tau * n)^2 (their style and skill, which more games don't average out)."""
-    best = None
-    for phi in np.linspace(.6, 3, 49):
-        for tau in np.linspace(0, .3, 61):
+    phi * var (luck, more than the model expects) + (tau * n)^2 (their style and skill, which more games don't average out).
+    Few people have many games here, so tau is hardly known. Too small a tau would flag honest people with a long record:
+    take the largest that fits nearly as well as the best (one standard error up)."""
+    found = []
+    for tau in np.concatenate([np.arange(0, .06, .002), np.arange(.06, .3, .01), np.arange(.3, 1, .05)]):
+        for phi in np.linspace(.6, 3, 49):
             v = phi * var + (tau * n) ** 2
-            l = -.5 * (np.log(v) + excess ** 2 / v).sum()
-            if best is None or l > best[0]: best = (l, phi, tau)
-    return best[1:]
+            found.append((-.5 * (np.log(v) + excess ** 2 / v).sum(), tau, phi))
+    top = max(found)[0]; tau = max(t for l, t, _ in found if l > top - .5)
+    _, phi = max((l, p) for l, t, p in found if t == tau)
+    return phi, tau
