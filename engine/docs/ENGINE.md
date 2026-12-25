@@ -1607,6 +1607,11 @@ See the log at the end of this file.
   keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
 - Dec 24, **the same spreads with the real search: +3.5 ±1.2 points over 16 teams; ten teams are recommended** (`data/teams_dragonite_spreads.txt`, all legal in Showdown's validator).
 - Dec 25: the owner said yes to playing the ten on the ladder in place of the originals; the integrator has been asked. Results against people to follow here.
+  - Team S so far (14:15 UTC, StockvishDragonite, v1.8, cautious): **52-22, performance 2124 ± 88** against opponents of 1969 on average, rating 2113. With its original spreads right before: 154-96, 1926 ± 45, opponents 1840.
+    To be judged at 250 games.
+- Dec 25, **items and moves tuned by games** (`spreadtune what=sets`, from the tuned spreads where recommended; 460,000 games a team, then 12,000 new ones each against other people's teams and the regulars, fast players):
+  A-Volcarona **+8.4 ± 1.2**, B **+3.2 ± 0.9**, A **+1.5 ± 1.2**; S +0.4 ± 1.2, Raichu-Y Salamence 0.0 ± 0.8, Gardevoir -0.7 ± 1.2, Floette Goodstuff -0.8 ± 1.0, Froslass Veil -1.7 ± 1.2 keep theirs. So the teams people brought
+  hold good sets already, and those this engine built in its first week didn't. Ten more to come; then those that gained play base against tuned with the real search on both sides.
   Original against tuned, same opponents and dice, 600 games a version and team, v1.7's search at 50 ms a move; the opponents are the fast players of the first check, so this says
   nothing yet about strong opponents or people on the ladder. A single team's result is only good to ±4 to ±5 points, so both checks are read together (the rematch regressed on
   the fast check, correlation 0.72, with room for a team of its own). Rematch, then the combined estimate:
