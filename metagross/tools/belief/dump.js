@@ -2,7 +2,9 @@
 'use strict';
 // For logged local games (engine/harness/battle.js --logs DIR): one line per decision of each side with the closed-sheet
 // state the engine would get (the harness's own set guesses of infer.js inside it) and the truth about the other side.
-//   SHOWDOWN_DIR=... node dump.js GAMES_DIR OUT.jsonl [--book BOOK.json] [--every]
+//   SHOWDOWN_DIR=... node dump.js GAMES_DIR OUT.jsonl [--book BOOK.json] [--every] [--part I/N]
+// Every entry of the other side also carries `evidence` (evidence.js): what play has shown, as likelihood ratios.
+// --part I/N: only every Nth game, starting at the Ith (to run N at once; join the outputs in order of I).
 // Without --every: the team preview and the first request of each turn only. Lines hold our own simulated games, no people.
 const fs = require('fs'), path = require('path');
 const H = path.join(__dirname, '..', '..', '..', 'engine', 'harness');
@@ -11,17 +13,21 @@ const {Teams, toID} = require(path.join(H, 'lib', 'sd'));
 const {buildState, makeTracker} = require(path.join(H, 'state'));
 const {Inference} = require(path.join(H, 'infer'));
 const {teamBook} = require(path.join(H, 'team_prior'));
+const {install, evidenceFor} = require('./evidence');
+install(require(path.join(H, 'infer')));
 
 const args = process.argv.slice(2);
 const [dir, outFile] = args;
 const bookAt = args.indexOf('--book');
 const book = bookAt > 0 ? teamBook(args[bookAt + 1]) : null;
 const every = args.includes('--every');
+const partAt = args.indexOf('--part');
+const [partI, partN] = partAt > 0 ? args[partAt + 1].split('/').map(Number) : [0, 1];
 if (!outFile) { console.error('usage: node dump.js GAMES_DIR OUT.jsonl [--book BOOK.json] [--every]'); process.exit(2); }
 
 const out = fs.createWriteStream(outFile);
 let n = 0;
-for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().filter((_, i) => i % partN === partI)) {
   const game = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const {players, choices} = parseInputLog(game.inputLog);
   for (const side of ['p1', 'p2']) {
@@ -46,6 +52,8 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
         last = key;
         const st = buildState({request, tracker, side, mode: 'cts', team, oppSheet: [], inference: inf.forState(tracker)});
         if (!st) return;
+        const ev = evidenceFor(inf);
+        if (ev) st.sides[1 - st.side].pokemon.forEach((p, i) => { if (ev[i]) p.evidence = ev[i]; });
         out.write(JSON.stringify({game: f, side, turn: tracker.turn, state: st, truth}) + '\n');
         n++;
       });

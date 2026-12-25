@@ -20,8 +20,15 @@
 //! unlikely, and no two Pokémon of a team hold the same item. If what was revealed fits no set at all, the likeliest sets
 //! are bent to fit it, so the belief never goes empty.
 //!
-//! Not in here yet: evidence from damage rolls, from who moved first, and from items that failed to trigger. `Belief::weigh`
-//! is the door for it: it multiplies each set's weight by any likelihood the caller computes.
+//! **What play shows.** A state holds no events, so damage rolls, who moved first and items that failed to trigger cannot be
+//! read from it here. The harness's inference reads them from the battle log, and they reach this module in two ways:
+//!  - `evidence` on an entry (`tools/belief/evidence.js`, when the harness is run with it): likelihood ratios per item, per
+//!    ability and per nature with stat points, the harness's prior taken out. They multiply this module's own prior:
+//!    the points of a set are reweighed, and a set's weight follows how well its nature's points fit (`ev_points`,
+//!    `ev_abilities`, `ev_items`).
+//!  - without it, the harness's guesses that every closed-sheet state carries: its item chances (`harness_items`), its
+//!    ability chances (`harness_abilities`) and the natures and points of its listed sets (`harness_points`).
+//! `Belief::weigh` stays for any other likelihood a caller computes.
 //!
 //! Use: `belief::worlds(&state, n, seed)` in place of `vgc::position::determinizations`: positions with weights, the book
 //! named by `$MG_BOOK`. `belief::mirror` gives the same worlds as the other side sees them, our own sets drawn again from
@@ -75,11 +82,25 @@ pub struct Params {
     /// its evidence about items: each set's weight is multiplied by (harness's chance of its item / ours) to this power.
     /// 0 leaves them alone, 1 takes the harness's item chances over whole.
     pub harness_items: f64,
+    /// The same pull towards the harness's ability chances (`abilityProbs`): an ability that would have announced itself.
+    pub harness_abilities: f64,
+    /// Without `evidence`: how far the stat points and nature of a set are pulled towards those of the harness's listed
+    /// sets (its eight likeliest after damage and move order): a set's points count times (the listed sets' share with
+    /// that nature and those points + `points_eps`) to this power. 0 leaves them alone.
+    pub harness_points: f64,
+    pub points_eps: f64,
+    /// With `evidence` on an entry: the powers its likelihood ratios are raised to, for the nature and stat points, the
+    /// ability and the item (1 takes them as they are, 0 ignores them), and the least a ratio can be (play that the
+    /// harness could not explain should not rule a set out for good).
+    pub ev_points: f64,
+    pub ev_abilities: f64,
+    pub ev_items: f64,
+    pub ev_floor: f64,
 }
 
 impl Default for Params {
     fn default() -> Params {
-        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.2, mega_spreads: 0.0, keep: 400, sharpen: 2.0, harness: 0.0, harness_items: 1.0 }
+        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.2, mega_spreads: 0.0, keep: 400, sharpen: 2.0, harness: 0.0, harness_items: 1.0, harness_abilities: 0.0, harness_points: 1.0, points_eps: 0.08, ev_points: 0.0, ev_abilities: 1.0, ev_items: 0.0, ev_floor: 1e-4 }
     }
 }
 
@@ -108,6 +129,13 @@ impl Params {
                 "sharpen" => p.sharpen = x,
                 "harness" => p.harness = x,
                 "harness_items" => p.harness_items = x,
+                "harness_abilities" => p.harness_abilities = x,
+                "harness_points" => p.harness_points = x,
+                "points_eps" => p.points_eps = x,
+                "ev_points" => p.ev_points = x,
+                "ev_abilities" => p.ev_abilities = x,
+                "ev_items" => p.ev_items = x,
+                "ev_floor" => p.ev_floor = x,
                 _ => {}
             }
         }
@@ -509,6 +537,57 @@ pub struct Mon {
     pub guesses: Vec<Guess>,
     /// The harness's own guesses at this entry, when the state has them: whole sets, weights summing to 1.
     pub harness: Vec<FullSet>,
+    /// What play has shown of the nature and stat points: likelihoods by (nature, points), already raised to their
+    /// power, and what a nature and points outside the table get when no listed points of that nature are near
+    /// (`None`: the nearest listed points of the nature answer, then the table's middle value).
+    pub points: Vec<(String, [u8; 6], f64)>,
+    pub points_else: Option<f64>,
+}
+
+/// The middle value of a table of likelihoods: what an entry the table does not list is given.
+fn middle(values: impl Iterator<Item = f64>) -> f64 {
+    let mut v: Vec<f64> = values.collect();
+    v.sort_by(|a, b| a.total_cmp(b));
+    if v.is_empty() { 1.0 } else { v[v.len() / 2] }
+}
+
+impl Mon {
+    /// The likelihood of what play showed for this nature and these points (1 when play has shown nothing).
+    pub fn fit(&self, nature: &str, sp: &[u8; 6]) -> f64 {
+        if self.points.is_empty() {
+            return 1.0;
+        }
+        if let Some(x) = self.points.iter().find(|x| x.0 == nature && x.1 == *sp) {
+            return x.2;
+        }
+        if let Some(e) = self.points_else {
+            return e;
+        }
+        let far = |x: &&(String, [u8; 6], f64)| x.1.iter().zip(sp).map(|(a, b)| (*a as i32 - *b as i32).abs()).sum::<i32>();
+        match self.points.iter().filter(|x| x.0 == nature).min_by_key(far) {
+            Some(x) => x.2,
+            None => middle(self.points.iter().map(|x| x.2)),
+        }
+    }
+
+    /// The stat points of a set with this item and nature, after what play showed: chances summing to 1, and how well
+    /// the nature's usual points fit what was seen (the factor its sets' weights take).
+    pub fn spreads(&self, item: &str, nature: &str, p: &Params) -> (Vec<([u8; 6], f64)>, f64) {
+        let mut out = spreads(&self.species, item, nature, p);
+        if self.points.is_empty() {
+            return (out, 1.0);
+        }
+        let fits: Vec<f64> = out.iter().map(|x| self.fit(nature, &x.0)).collect();
+        let tot: f64 = out.iter().zip(&fits).map(|(x, f)| x.1 * f).sum();
+        if !(tot > 0.0) {
+            return (out, 0.0);
+        }
+        for (x, f) in out.iter_mut().zip(&fits) {
+            x.1 *= f / tot;
+        }
+        out.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        (out, tot)
+    }
 }
 
 /// One whole guess at the other side: which entries they brought, and a set for every entry.
@@ -608,24 +687,7 @@ impl Belief {
                 merge(&mut guesses);
             }
             guesses.truncate(p.keep.max(1));
-            if let Some(theirs) = e.get("itemProbs").and_then(|x| x.as_object()).filter(|_| p.harness_items > 0.0 && item.is_none()) {
-                unit(&mut guesses);
-                let mut ours: HashMap<&str, f64> = HashMap::new();
-                for g in &guesses {
-                    *ours.entry(g.item.as_str()).or_default() += g.w;
-                }
-                let pull: HashMap<String, f64> = ours.iter().map(|(i, w)| (i.to_string(), ((theirs.get(*i).and_then(|x| x.as_f64()).unwrap_or(0.0) + 0.02) / (w + 0.02)).powf(p.harness_items))).collect();
-                for g in guesses.iter_mut() {
-                    g.w *= pull[&g.item];
-                }
-                guesses.sort_by(|a, b| b.w.total_cmp(&a.w));
-            }
-            let top = guesses.first().map_or(1.0, |g| g.w);
-            for g in guesses.iter_mut() {
-                g.w = (g.w / top).powf(p.sharpen);
-            }
-            unit(&mut guesses);
-            let brought = e.get("brought").and_then(|x| x.as_f64()).unwrap_or(if revealed { 1.0 } else { 0.5 });
+            // what play has shown (see the head of this file): first the harness's whole sets, then the tables
             let mut harness: Vec<FullSet> = vec![];
             for h in e.get("sets").and_then(|x| x.as_array()).into_iter().flatten() {
                 let moves: Vec<String> = h.get("moves").and_then(|x| x.as_array()).into_iter().flatten().filter_map(|m| m.as_str()).map(to_id).collect();
@@ -643,7 +705,90 @@ impl Belief {
             for h in harness.iter_mut() {
                 h.w /= tot;
             }
-            mons.push(Mon { species, revealed, brought, item, ability, seen, guesses, harness });
+            let ev = e.get("evidence");
+            let table = |k: &str, power: f64| -> Option<(HashMap<String, f64>, f64)> {
+                let t = ev?.get(k)?.as_object().filter(|_| power > 0.0)?;
+                let m: HashMap<String, f64> = t.iter().filter_map(|(k, v)| Some((to_id(k), v.as_f64()?.max(p.ev_floor).powf(power)))).collect();
+                let mid = middle(m.values().copied());
+                Some((m, mid)).filter(|x| !x.0.is_empty())
+            };
+            let mut me = Mon { species: species.clone(), revealed, brought: 0.0, item: item.clone(), ability: ability.clone(), seen: seen.clone(), guesses: vec![], harness: vec![], points: vec![], points_else: None };
+            if let Some(list) = ev.and_then(|x| x.get("spread")).and_then(|x| x.as_array()).filter(|_| p.ev_points > 0.0) {
+                for x in list {
+                    let sp: Vec<u8> = x.get(1).and_then(|s| s.as_array()).into_iter().flatten().map(|v| v.as_u64().unwrap_or(0).min(32) as u8).collect();
+                    if let (Some(n), Ok(sp), Some(l)) = (x.get(0).and_then(|n| n.as_str()), <[u8; 6]>::try_from(sp), x.get(2).and_then(|l| l.as_f64())) {
+                        me.points.push((to_id(n), sp, l.max(p.ev_floor).powf(p.ev_points)));
+                    }
+                }
+            } else if p.harness_points > 0.0 && !harness.is_empty() && revealed && text(state, "request") != "teampreview" {
+                for h in &harness {
+                    match me.points.iter_mut().find(|x| x.0 == h.nature && x.1 == h.sp) {
+                        Some(x) => x.2 += h.w,
+                        None => me.points.push((h.nature.clone(), h.sp, h.w)),
+                    }
+                }
+                for x in me.points.iter_mut() {
+                    x.2 = (x.2 + p.points_eps).powf(p.harness_points);
+                }
+                me.points_else = Some(p.points_eps.powf(p.harness_points));
+            }
+            if !me.points.is_empty() {
+                let mut memo: HashMap<(bool, &str), f64> = HashMap::new();
+                let stone = |i: &str| d.item_id(i).is_some_and(|i| d.species_id(&species).is_some_and(|s| d.sp(s).megas.iter().any(|m| m.0 == i)));
+                let fit: Vec<f64> = guesses.iter().map(|g| *memo.entry((stone(&g.item), g.nature.as_str())).or_insert_with(|| me.spreads(&g.item, &g.nature, p).1)).collect();
+                if guesses.iter().zip(&fit).map(|(g, f)| g.w * f).sum::<f64>() > 0.0 {
+                    for (g, f) in guesses.iter_mut().zip(&fit) {
+                        g.w *= f;
+                    }
+                }
+            }
+            for (k, power, of) in [("ability", p.ev_abilities, 0), ("item", p.ev_items, 1)] {
+                if (of == 0 && ability.is_some()) || (of == 1 && item.is_some()) {
+                    continue;
+                }
+                if let Some((m, mid)) = table(k, power) {
+                    let l = |g: &Guess| *m.get(if of == 0 { &g.ability } else { &g.item }).unwrap_or(&mid);
+                    if guesses.iter().map(|g| g.w * l(g)).sum::<f64>() > 0.0 {
+                        for g in guesses.iter_mut() {
+                            g.w *= l(g);
+                        }
+                    }
+                }
+            }
+            guesses.retain(|g| g.w > 0.0);
+            guesses.sort_by(|a, b| b.w.total_cmp(&a.w));
+            let ev_items = p.ev_items > 0.0 && ev.and_then(|x| x.get("item")).is_some();
+            if let Some(theirs) = e.get("abilityProbs").and_then(|x| x.as_object()).filter(|_| p.harness_abilities > 0.0 && ability.is_none()) {
+                unit(&mut guesses);
+                let mut ours: HashMap<&str, f64> = HashMap::new();
+                for g in &guesses {
+                    *ours.entry(g.ability.as_str()).or_default() += g.w;
+                }
+                let pull: HashMap<String, f64> = ours.iter().map(|(i, w)| (i.to_string(), ((theirs.get(*i).and_then(|x| x.as_f64()).unwrap_or(0.0) + 0.02) / (w + 0.02)).powf(p.harness_abilities))).collect();
+                for g in guesses.iter_mut() {
+                    g.w *= pull[&g.ability];
+                }
+                guesses.sort_by(|a, b| b.w.total_cmp(&a.w));
+            }
+            if let Some(theirs) = e.get("itemProbs").filter(|_| !ev_items).and_then(|x| x.as_object()).filter(|_| p.harness_items > 0.0 && item.is_none()) {
+                unit(&mut guesses);
+                let mut ours: HashMap<&str, f64> = HashMap::new();
+                for g in &guesses {
+                    *ours.entry(g.item.as_str()).or_default() += g.w;
+                }
+                let pull: HashMap<String, f64> = ours.iter().map(|(i, w)| (i.to_string(), ((theirs.get(*i).and_then(|x| x.as_f64()).unwrap_or(0.0) + 0.02) / (w + 0.02)).powf(p.harness_items))).collect();
+                for g in guesses.iter_mut() {
+                    g.w *= pull[&g.item];
+                }
+                guesses.sort_by(|a, b| b.w.total_cmp(&a.w));
+            }
+            let top = guesses.first().map_or(1.0, |g| g.w);
+            for g in guesses.iter_mut() {
+                g.w = (g.w / top).powf(p.sharpen);
+            }
+            unit(&mut guesses);
+            let brought = e.get("brought").and_then(|x| x.as_f64()).unwrap_or(if revealed { 1.0 } else { 0.5 });
+            mons.push(Mon { brought, guesses, harness, ..me });
         }
         // Item Clause, the part that is certain: an item seen on one of them is on no other
         let held: Vec<(usize, String)> = mons.iter().enumerate().filter_map(|(i, m)| m.item.clone().filter(|x| !x.is_empty()).map(|x| (i, x))).collect();
@@ -709,7 +854,7 @@ impl Belief {
         let lean = self.lean(i);
         let mut out: Vec<FullSet> = m.harness.iter().filter(|_| lean > 0.0).map(|h| FullSet { w: h.w * lean, ..h.clone() }).collect();
         for g in &m.guesses {
-            for (sp, w) in spreads(&m.species, &g.item, &g.nature, &self.p) {
+            for (sp, w) in m.spreads(&g.item, &g.nature, &self.p).0 {
                 out.push(FullSet { w: (1.0 - lean) * g.w * w, item: g.item.clone(), ability: g.ability.clone(), nature: g.nature.clone(), moves: g.moves.clone(), sp });
             }
         }
@@ -751,7 +896,7 @@ impl Belief {
                 let free: Vec<(&Guess, f64)> = m.guesses.iter().filter(|g| m.item.is_some() || !taken.contains(&g.item)).map(|g| (g, g.w)).collect();
                 let all: Vec<(&Guess, f64)> = m.guesses.iter().map(|g| (g, g.w)).collect();
                 pick(&free, r).or_else(|| pick(&all, r)).map(|g| {
-                    let sp = pick(&spreads(&m.species, &g.item, &g.nature, &self.p), r).copied().unwrap_or([0; 6]);
+                    let sp = pick(&m.spreads(&g.item, &g.nature, &self.p).0, r).copied().unwrap_or([0; 6]);
                     FullSet { w: 1.0, item: g.item.clone(), ability: g.ability.clone(), nature: g.nature.clone(), moves: g.moves.clone(), sp }
                 })
             };
@@ -1202,6 +1347,49 @@ mod tests {
         let mut r = Xoshiro::new(2);
         let hits = (0..2000).filter(|_| half.sample(&mut r).sets[0].as_ref().unwrap().sp == [32, 0, 20, 0, 14, 0]).count();
         assert!((hits as f64 / 2000.0 - 0.5).abs() < 0.05, "{hits}");
+    }
+
+    #[test]
+    fn the_harness_sets_pull_nature_and_points() {
+        // the harness, having seen damage and move order, lists only a Jolly Garchomp with these points
+        let mut v = six();
+        v[3]["revealed"] = json!(true);
+        v[3]["sets"] = json!([{"w": 1.0, "item": "choicescarf", "ability": "roughskin", "nature": "Jolly", "moves": ["earthquake", "rockslide", "dragonclaw", "stompingtantrum"], "sp": {"hp": 2, "atk": 32, "def": 0, "spa": 0, "spd": 0, "spe": 32}}]);
+        let st = state(v);
+        let jolly = |b: &Belief| b.sets(3, usize::MAX).iter().filter(|s| s.nature == "jolly" && s.sp == [2, 32, 0, 0, 0, 32]).map(|s| s.w).sum::<f64>();
+        let (off, on) = (Belief::new(&st, &book(), &Params::parse("harness_points=0")).unwrap(), Belief::new(&st, &book(), &Params::default()).unwrap());
+        assert!(jolly(&on) > jolly(&off) && jolly(&on) > 0.5, "{} -> {}", jolly(&off), jolly(&on));
+        assert!((sum(&on, 3) - 1.0).abs() < 1e-9 && (on.sets(3, usize::MAX).iter().map(|s| s.w).sum::<f64>() - 1.0).abs() < 1e-6);
+        // the item's chance is not what the pull is about: no other set is ruled out
+        assert_eq!(on.mons[3].guesses.len(), off.mons[3].guesses.len());
+        // at team preview the listed sets are only the harness's prior: left alone
+        let mut pre = st.clone();
+        pre["request"] = json!("teampreview");
+        assert!(Belief::new(&pre, &book(), &Params::default()).unwrap().mons[3].points.is_empty());
+        let mut r = Xoshiro::new(4);
+        let hits = (0..1000).filter(|_| on.sample(&mut r).sets[3].as_ref().unwrap().sp == [2, 32, 0, 0, 0, 32]).count();
+        assert!((hits as f64 / 1000.0 - on.sets(3, usize::MAX).iter().filter(|s| s.sp == [2, 32, 0, 0, 0, 32]).map(|s| s.w).sum::<f64>()).abs() < 0.06, "{hits}");
+    }
+
+    #[test]
+    fn evidence_tables_reweigh() {
+        // play says: not Intimidate (it never announced itself), and Careful with these points fits ten times better
+        let mut v = six();
+        v[0]["evidence"] = json!({"ability": {"intimidate": 0.001, "blaze": 1.0}, "spread": [["careful", [32, 0, 2, 0, 32, 0], 1.0], ["adamant", [32, 32, 2, 0, 0, 0], 0.1]]});
+        let st = state(v.clone());
+        v[0].as_object_mut().unwrap().remove("evidence");
+        let plain = Belief::new(&state(v), &book(), &Params::parse("ev_points=1")).unwrap();
+        let b = Belief::new(&st, &book(), &Params::parse("ev_points=1")).unwrap();
+        assert!(b.ability(0, "intimidate") < plain.ability(0, "intimidate") && (sum(&b, 0) - 1.0).abs() < 1e-9);
+        let careful = |b: &Belief| b.mons[0].guesses.iter().filter(|g| g.nature == "careful").map(|g| g.w).sum::<f64>();
+        assert!(careful(&b) > careful(&plain), "{} -> {}", careful(&plain), careful(&b));
+        assert_eq!(b.mons[0].fit("careful", &[32, 0, 2, 0, 32, 0]), 1.0);
+        // points the table does not list take the nearest listed of their nature; a nature it does not know the middle value
+        assert_eq!(b.mons[0].fit("adamant", &[30, 32, 4, 0, 0, 0]), 0.1);
+        assert_eq!(b.mons[0].fit("jolly", &[2, 32, 0, 0, 0, 32]), 1.0);
+        // switched off, the tables change nothing
+        let off = Belief::new(&st, &book(), &Params::parse("ev_points=0,ev_abilities=0,harness_points=0")).unwrap();
+        assert!((careful(&off) - careful(&Belief::new(&state(six()), &book(), &Params::parse("harness_points=0")).unwrap())).abs() < 1e-12);
     }
 
     #[test]
