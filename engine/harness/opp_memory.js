@@ -9,7 +9,7 @@
 //   belief   the adaptive prior's belief at the end of the last game (how much they play like the logged humans)
 //   ours     our leads, the four we brought, our six and the result, per game (`ownResults`); both sides' leads (ol, tl) and
 //            what ours chose on turn 1 (a), for `ownOpenings`
-//   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six}, for `weighted`; and for
+//   recent   the last RECENT games, oldest first: {l: lead pair, b: brought, us: our six, r: room}, for `weighted`; and for
 //            `openings` tl and ol: their leads and ours, t1: what each of their leads did on turn 1
 //            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
@@ -21,7 +21,9 @@
 //                                                            and with --teams=FILE|DIR[,...], the teams we played by the
 //                                                            game files' teamName, what the damage and turn orders of
 //                                                            the last 30 games with each said of their sets (a second for
-//                                                            every four games)
+//                                                            every four games). If OUT.json exists, the games it doesn't
+//                                                            have yet are added, so a bot also learns from the others'
+//                                                            games: run it on their new files now and then
 //   node harness/opp_memory.js fix-items MEM.json GAME.json|DIR... [--dry]   corrects items taken for the opponent's own
 //                                                            that it only got in the game (Trick), prints each change
 const fs = require('fs');
@@ -30,6 +32,8 @@ const {Tracker} = require('./tracker');
 const {toID} = require('./lib/sd');
 
 const baseId = s => toID(String(s || '').replace(/-Mega(-[XYZ])?$/i, '').replace(/-\*$/, ''));
+
+const roomId = room => String(room).replace(/^battle-/, '').split('-')[1] || String(room);
 
 function keyOf(name, preview) {
   return `${toID(name)}|${[...preview].map(baseId).sort().join(',')}`;
@@ -304,10 +308,26 @@ class OppMemory {
 
   save() {
     if (!this.file) return;
-    const tmp = this.file + '.tmp';
+    const tmp = `${this.file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(this.data));
     fs.renameSync(tmp, this.file);
     this.mtime = fs.statSync(this.file).mtimeMs;
+  }
+
+  /** Runs f with the file to itself: several bots can share a memory. A lock left behind by a bot that died is taken over. */
+  alone(f) {
+    if (!this.file) return f();
+    const lock = this.file + '.lock';
+    for (let i = 0; ; i++) {
+      try { fs.mkdirSync(lock); break; } catch (e) {
+        if (e.code !== 'EEXIST') throw e;
+        let age = 0;
+        try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch { continue; }
+        if (age > 15000) { try { fs.rmdirSync(lock); } catch { /* another was faster */ } continue; }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 + i % 7);
+      }
+    }
+    try { return f(); } finally { try { fs.rmdirSync(lock); } catch { /* taken over */ } }
   }
 
   lookup(name, preview) {
@@ -315,17 +335,26 @@ class OppMemory {
     return this.data[keyOf(name, preview)] || null;
   }
 
-  /** Adds one game: facts from factsFromLog, ours {leads, brought, preview}, won (bool), by: the engine that played. */
-  record(name, facts, ours, won, belief, by) {
-    if (!facts || !facts.preview.length) return;
-    this.reload();
+  /** Adds one game: facts from factsFromLog, ours {leads, brought, preview}, won (bool), by: the engine that played, room: its room. */
+  record(...game) {
+    this.alone(() => { this.mtime = 0; this.reload(); this.add(...game); this.save(); });
+  }
+
+  /** Whether a game is in it already, by its room. */
+  has(name, facts, room) {
+    const e = facts && this.data[keyOf(name, facts.preview)];
+    return !!(room && e && (e.recent || []).some(g => g.r === roomId(room)));
+  }
+
+  add(name, facts, ours, won, belief, by, room) {
+    if (!facts || !facts.preview.length || this.has(name, facts, room)) return;
     const k = keyOf(name, facts.preview);
     const e = this.data[k] ||= {n: 0, w: 0, sets: {}, brought: {}, leads: {}, ours: []};
     e.n++;
     if (won) e.w++;
     for (const id of facts.brought) e.brought[id] = (e.brought[id] || 0) + 1;
     const pair = facts.leads.length === 2 ? [...facts.leads].sort().join('+') : '';
-    const g = {l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : ''};
+    const g = {l: pair, b: [...facts.brought], us: ours && ours.preview ? sixKey(ours.preview) : '', ...(room ? {r: roomId(room)} : {})};
     if (facts.opening && facts.opening.length && facts.dexLeads.length === 2 && ours && ours.dexLeads && ours.dexLeads.length === 2) {
       Object.assign(g, {tl: facts.dexLeads, ol: ours.dexLeads, t1: facts.opening, t2: facts.turn2});
     }
@@ -353,7 +382,6 @@ class OppMemory {
       e.ours.push(o);
     }
     if (typeof belief === 'number') e.belief = belief;   // the adaptive prior's belief at the game's end
-    this.save();
   }
 }
 
@@ -425,10 +453,6 @@ function main() {
     process.exit(2);
   }
   const mem = new OppMemory(out);
-  // `mem.save` after every game would write the whole file each time
-  const save = mem.save;
-  mem.save = () => {};
-  mem.reload = () => {};
   const teams = new Map();
   if (pastes) for (const p of pastes.slice(8).split(',')) for (const t of require('./lib/teams').loadTeams(p)) teams.set(t.name, t.sets);
   const {Inference} = pastes ? require('./infer') : {};
@@ -441,6 +465,7 @@ function main() {
     }
   }
   let n = 0, read = 0;
+  const games = [];
   for (const f of files) {
     const g = JSON.parse(fs.readFileSync(f, 'utf8'));
     if (!g.log || !g.side) continue;
@@ -448,6 +473,7 @@ function main() {
     const lines = Array.isArray(g.log) ? g.log : String(g.log).split('\n');
     const facts = factsFromLog(lines, foe);
     const mine = factsFromLog(lines, g.side);
+    if (mem.has(g.opponent || '', facts, g.room)) { if (pastes) later.set(pairing(g), later.get(pairing(g)) - 1); continue; }
     const k = pastes && pairing(g), team = teams.get(g.teamName);
     if (pastes) later.set(k, later.get(k) - 1);
     if (team && facts && later.get(k) < 30 && (later.get(k) > 0 || mem.data[k])) {   // (a team met once: not worth it)
@@ -456,14 +482,25 @@ function main() {
       facts.evidence = inf.evidence();
       read++;
     }
-    mem.record(g.opponent || '', facts, mine, g.result === 'win', undefined, engineOf(g.version));
+    const game = [g.opponent || '', facts, mine, g.result === 'win', undefined, engineOf(g.version), g.room];
+    mem.add(...game);
+    games.push(game);
     n++;
   }
-  if (old) {
+  // a bot may have written to the file meanwhile
+  mem.alone(() => {
+    if (fs.existsSync(out)) {
+      mem.mtime = 0;
+      mem.reload();
+      for (const game of games) mem.add(...game);
+    }
+    if (old) beliefs();
+    mem.save();
+  });
+  function beliefs() {
     const was = JSON.parse(fs.readFileSync(old.slice(9), 'utf8'));
     for (const [k, e] of Object.entries(mem.data)) if (was[k] && typeof was[k].belief === 'number') e.belief = was[k].belief;
   }
-  save.call(mem);
   console.error(`${n} games${pastes ? ` (${read} read for what they say of sets)` : ''}, ${Object.keys(mem.data).length} opponents with their teams`);
 }
 

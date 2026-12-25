@@ -1728,9 +1728,19 @@ See the log at the end of this file.
   forgotten at its end. Now the 32 likeliest sets of each Pokémon are stored with their log likelihoods (at most 40 apart), and the next game with the same six starts from them, at 0.9 a game. On 349 games of regulars:
   the turn order of turns 1 and 2 called right 78.7% before, **91.8%** with it; of all turns 84.4% and 90.6%; the damage's log likelihood 0.16 ±0.04 (their hits) and 0.23 ±0.03 (ours) better a hit.
   `opp_memory.js build … --teams=FILE,DIR` makes it from past game files (it needs the teams we played, by the files' `teamName`).
-- Dec 25, **an opponent knocked out before it moved had chosen something too** (`h=MODEL+unseen`; being tested). The human model is fitted to choices a log shows. A Protect always shows, an attack of a Pokémon
+- Dec 25, **an opponent knocked out before it moved had chosen something too** (`h=MODEL+unseen`; stays off). The human model is fitted to choices a log shows. A Protect always shows, an attack of a Pokémon
   that falls first doesn't, so threatened Pokémon seemed to protect too often. Eight weights fitted to such turns give the chance that a choice stays unseen, and the model's chances are corrected by it: log loss
   on held-out games 0.010 ±0.002 and 0.014 ±0.002 better. `offeval --unseen 1` counts those turns, with the choice drawn from the model; without it the test would lean the same way as the model did.
+  Our moves are no better for it: -0.1 ±0.4 points a move on 7 of 19 parts of the closed ladder turns (2,600 positions), stopped there.
 - Dec 25, **the memory's weights with two ages** (`mw=D/S[/L]@O`): the last 60 games fade by D as before, older ones count O of that. Back two by lead from the last 300 games. On 808 previews +0.5 (-0.3 to +1.4)
   points with the opponent's likely picks sharpened by 2, +0.6 (-0.2 to +1.5) by 3: not proven, a second run with other dice decides. `by=NAME` reads one memory shared by several of our models, but the
   habits an opponent shows against NAME first.
+- Dec 25, **where Dragonite expects to win and doesn't: a list that finds bugs.** For each of the 87 regulars' teams met 12 times or more by v1.5-v1.8, games won against the win chance the engine gave itself on turn 1
+  (66% on average, 60% won). If only luck were at work the differences would spread by 1; they spread by 1.7. At the bottom: 46-62 where it expected 69% (Salamence 19-6 there), and the Choice Scarf Indeedee
+  above, 36-41 at 73%. Replayed with the corrected memory, turn 1 of the 17 lost games of v1.8 with Staraptor in the lead stands at 48%, not 68%, and in 16 of them the move changes.
+  The others are mostly regulars with sets few people play, found again and forgotten in every game: a Timid Armarouge at full speed (1% of our guesses), a Pelipper with Damp Rock and full speed (3%), a Primarina
+  with Assault Vest (0%). What is now carried from game to game finds each of them.
+- Dec 25, **one memory for all our bots is worth having** (`mem=FILE` shared, `by=dragonite:mw=0.9/8`; in v1.9 if it passes). v1.8 started with an empty memory and met regulars our other bots had played hundreds of times. On its
+  925 ladder games, how well the memory foretold the opponent's preview (log loss of the pair that leads / of all four): none 2.69 / 4.46, its own games as now 1.45 / 2.30, all bots' games with `mw=0.9/8`
+  **1.24 / 2.00** (-0.21 ±0.06 and -0.30 ±0.09). The gain is largest against those it hadn't met itself (-0.73, -1.46) and stays after six games of its own (-0.17, -0.19). With the old weights `0.9/4` sharing helps less (-0.09 ±0.06).
+  What an opponent did counts from every bot's games; our own results and turn 1s only from Dragonite's. Several processes can now write one file (`OppMemory.alone`: a lock, tested with four at once).

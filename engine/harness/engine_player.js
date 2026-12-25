@@ -563,7 +563,7 @@ function enginePlayer(o = {}) {
         for (; ctx.memo.infFed < lines.length; ctx.memo.infFed++) inf.feed(lines[ctx.memo.infFed]);
         facts.evidence = inf.evidence();
       }
-      mem.record(opp.name, facts, mine, won, typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null, o.by);
+      mem.record(opp.name, facts, mine, won, typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null, o.by, ctx.room || (result && result.room));
     } catch (e) { stats.lastError = 'memory: ' + e.message; }
   }
 
