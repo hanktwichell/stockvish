@@ -1666,6 +1666,9 @@ See the log at the end of this file.
     (Dragonite's model of people on both sides; Salamence's bare policy on both sides), points of win chance a move against v1.8's choice: Salamence **-1.94 ± 0.81** and **-1.49 ± 0.96**; its search expecting a person for 90% at
     the root -1.22 ± 0.67 and +0.21 ± 0.83; for 60% -1.11 ± 0.65 and +0.02 ± 0.90. They agree with v1.8 on a quarter to a third of the turns. This is the ladder's order of the three models, and why an engine match can't pick a ladder version alone.
   - So the next design to test is Salamence's growing tree over the policy's choices, with Dragonite's preview and its model of how people play (`human_policy_v16`, memory included) as the opponent the tree expects.
+  - **That design (`dragonite/`, the 2.0 candidate) is level with v1.8 on our own ladder turns.** 1,511 turns with hidden sheets, 1 s a move, judged as above (first judge / second): expecting a person for 90% at the root
+    -0.28 ± 0.48 / -0.30 ± 0.60 points a move; for 60% +0.11 ± 0.51 / +0.14 ± 0.65; best play only +0.04 ± 0.59 / -0.13 ± 0.73. A gain worth a new version isn't there, so no Dragonite 2.0 from it as it stands.
+    Next: both searches' win chances for each choice averaged (weights 0.3, 0.5, 0.7 on the tree), on the same ladder turns and on people's open-sheet turns.
 - Dec 25, **engine matches aren't the ladder.** Best-of-three sets on Showdown (open sheets, `ladder/bo3.json` as of 09:30 UTC): Dragonite v1.8 **257-135** (65.6% ± 4.7; opponents 1445 on average), Tyranitar v1.8 189-117 (61.8% ± 5.4; 1460),
   Salamence v1.0 224-155 (59.1% ± 4.9; 1413). So against the ladder's players the order is the reverse of the engine matches', where Salamence beats Dragonite 57-43: Dragonite plays to people's habits, which another engine doesn't have.
   A change that only wins against engines with nothing hidden isn't yet a better ladder player: judge it on people's replies too (`offeval`).
