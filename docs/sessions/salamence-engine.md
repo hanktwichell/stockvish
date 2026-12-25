@@ -1,8 +1,8 @@
 # Session notes: building Stockvish Salamence
 
-State at 17:00 UTC, December 24, 2026. The unprepared matches are finished; **the prepared ones are still being played**.
-The engine is **Stockvish Salamence v1.0**. The integrator merged it on `main` (`a23de0de`) and it plays on the ladder. The newest
-documents and match results are on `claude/determined-brown-qly6k4`, in `salamence/`.
+State at 05:30 UTC, December 25, 2026. All matches are finished. **Stockvish Salamence v1.0** is on `main` (`a23de0de`) and plays on the
+ladder. **v1.1** is built and tested, **level with v1.0**, and waits for the integrator. The newest documents and match results are on
+`claude/determined-brown-qly6k4`, in `salamence/`.
 
 ## Goal
 Build a third engine for Champions VGC 2026 Reg M-D, beside Dragonite and Tyranitar, that beats Dragonite v1.5 and v1.6 and Tyranitar
@@ -13,9 +13,9 @@ games on teams never trained or tuned on. Two scores each: *unprepared* (nothing
 *prepared*. If the target is out of reach, say so with numbers; don't change it.
 
 ## Where it stands
-Training is over and the build is frozen: `salamence/nets/salamence.bin`, sha256 `718ef566…`, first pushed in commit `aa261111`.
+Training is over. Both versions use the same network: `salamence/nets/salamence.bin`, sha256 `718ef566…`, first pushed in commit `aa261111`.
 
-Unprepared, on the 79 locked teams (`salamence/teams/final.txt`), 600 paired games against each:
+v1.0, unprepared, on the 79 locked teams (`salamence/teams/final.txt`), 600 paired games against each:
 
 | Opponent | Won-lost | Score | 95% interval | Meets 65%, interval above 60%? |
 |---|---|---|---|---|
@@ -30,6 +30,29 @@ Unprepared, on the 79 locked teams (`salamence/teams/final.txt`), 600 paired gam
 that: both older Tyranitars' intervals lie below 65%. Its slowest move took 2.46 s.
 
 On our own 15 teams another session found it level with Dragonite v1.7: 1,115-1,135 over 2,250 games (`versus/results/salamence1`).
+
+**Prepared** (leaning on a network fitted to the opponent), 300 games each: 65.7% [60.9, 70.4] and 61.0% [55.4, 66.6] against Dragonite
+v1.5 and v1.6, 60.0% [55.1, 64.9] and 58.7% [54.1, 63.2] against Tyranitar v1.2 and v1.3. That is 736 wins, against 738 unprepared in
+the same 1,200 games: preparing gained nothing, and the target isn't met that way either.
+
+**v1.1**, on the same games as v1.0:
+
+| Opponent | v1.1 | Score | 95% interval | v1.0 | Difference |
+|---|---|---|---|---|---|
+| Dragonite v1.7 | 331-269 | 55.2% | 51.4-59.0 | 329 wins | +0.3 [-4.8, +5.5] |
+| Tyranitar v1.6 | 329-271 | 54.8% | 51.0-58.6 | 324 wins | +0.8 [-4.3, +5.9] |
+
+Together 660 wins against 653, +0.6 ± 3.6 points: no gain that shows. It wasn't played against the four older versions.
+
+From the Versus session, on our own 15 teams: v1.0 beat Tyranitar v1.7 1,219-1,031 with closed sheets. With **open** sheets, in sets of
+three, it took 57.2% ± 2.3 of its games against Dragonite v1.8 and 59.4% ± 2.3 against Tyranitar v1.8.
+
+## What v1.1 changes
+- Sleep lasts two turns one time in three, else three. Before, it was always taken to last three.
+- Damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry and Friend Guard. Estimates more than 8% of the target's HP off fell
+  from 0.86% to 0.39% of hits, checked against the simulator.
+- From `main`: the fixes for Figy Berry and Revival Blessing.
+- Memory of opponents can be turned on, and is off (see "What didn't work").
 
 ## What was built (all in `salamence/`)
 - **Features** (`src/facts.rs`, `src/enc.rs`): damage, knock-out chances and move order worked out before the network sees them.
@@ -66,6 +89,12 @@ The simulator, the harness and the tournament data are the repository's own. No 
 ## What didn't work
 - **More time.** 2 s against 0.5 s: 50.9% ± 4.2 (340 games). The brief wanted this shown before self-play was scaled up; it was
   measured only afterwards, and it failed. The evaluation is the limit, not the search.
+- **Memory of the opponent.** 59.2% with, 56.5% without, 600 games each against Dragonite v1.7: +2.7 [-2.4, +7.8]. The rule set
+  beforehand asked for +3, so it's off.
+- **Preparing for one opponent,** see above.
+- **Correcting known mistakes** made the engine more right, not measurably stronger: what they touch is rare.
+- **Running a study beside a timed match.** It slowed 24 of the last prepared games against Dragonite v1.5. No conclusion changes
+  (`docs/LOG.md`), but nothing heavy should run next to timed games.
 - **Bigger or averaged networks.** 128 wide with more data: 47.7% ± 4.9. Two averaged: 48.2% ± 4.2. Averaging up to four rounds
   barely moved the held-out loss (0.3703 at best, against 0.3709). A 256-wide one was five times slower and no better.
 - **Lower held-out loss didn't mean stronger play.** Round 9 had the best losses and scored 47.4% ± 3.6 against round 8.
@@ -77,15 +106,16 @@ The simulator, the harness and the tournament data are the repository's own. No 
 Worth keeping in mind: knowing the opponent's real move was worth 79.0% ± 5.1 in a ceiling test. Prediction is the largest gain seen.
 
 ## Open issues
-- The prepared games are unfinished: 300 each against the first four opponents, about ±6 points.
-- The prepared models were fitted to Dragonite v1.5 and Tyranitar v1.2 only; the match uses them against v1.6 and v1.3 as well. In
-  the simulator the gains were small: Dragonite 62.0 to 64.6%, Tyranitar 51.8 to 55.4%, both inside the noise.
-- **Two faults in code all the engines share**, about three of Salamence's 37,300 decisions; the harness then plays its fallback:
-  - Figy Berry: "unknown item figyberry" (`engine/src/position.rs`). Tyranitar v1.2 had it too.
-  - Revival Blessing: the engine isn't told that the switch is a revival, so Showdown refuses its choice. Dragonite v1.6 had it too.
+- **The target isn't met**, by either version.
+- **Guessing hidden sets** costs the most, as far as we can tell: with open sheets v1.0 does 5 to 8 points better.
+- Under the opponent's Trick Room its win chance falls by 3.5 ± 0.9 points a turn. The cause is unknown.
+- With two Pokémon left on each side its win chances are too extreme. What that costs isn't known.
+- The Rust code has one unit test. The rest is checked by tools (`bin/dmgcheck`, `bin/netcheck`) and by matches.
+- **Build v1.1 from the commit titled "Salamence 1.1"**, not from `main`. The shared code has had its own sleep fix since (`2f5ff905d`);
+  the commit after v1.1 lets the two live together.
 - It plays some teams clearly worse than Dragonite v1.7 does (150 games each): The Martyrs 26% against 49%, A-Volcarona 37 against 55,
   Team B 40 against 53.
-- It keeps no memory of opponents, and always plays its likeliest choice, so a regular opponent could learn it.
+- It keeps no memory of opponents unless told to, and always plays its likeliest choice, so a regular opponent could learn it.
 - The stage 2 gate (log loss 1.342 on held-out ladder decisions) wasn't shown to be met. The human-game network got 1.425 on another
   sample of games, where Dragonite v1.5's human model got 1.640.
 - Without AMX the network is several times slower. Strength on such a machine hasn't been tested.
@@ -94,8 +124,9 @@ Worth keeping in mind: knowing the opponent's real move was worth 79.0% ± 5.1 i
   two fitted networks and the match results are on the branch.
 
 ## Next steps
-1. Let the prepared games finish (about 22:00 UTC on December 24), then add them to the README, `docs/LOG.md`, `docs/HANDOFF.md` and here.
-2. The owner chooses how to go on, as the target stays what it is: give Salamence a memory of opponents and fix the two faults (no
-   cost, but a new version to test), pay for a GPU and a larger network (gain unproven), or accept the result.
-3. Whoever keeps the shared engine code should fix Figy Berry and Revival Blessing, as they reach every engine.
-4. A match against Tyranitar v1.7 on our own 15 teams is being finished by another session (`versus/results/salamence2`).
+1. The integrator merges v1.1, and the owner decides whether it replaces v1.0 on the ladder. The reason would be the corrections, not
+   strength.
+2. If there is a next version, work on the guesses of hidden sets first, then on the Trick Room question. More self-play of the same
+   kind isn't worth it: rounds 7 to 9 gained nothing.
+3. The owner may choose to try memory on the ladder. That file would hold players' names, so it must stay out of the repository.
+4. The target stays as it is. A GPU and a larger network are the other way to go on; that costs money and the gain is unproven.
