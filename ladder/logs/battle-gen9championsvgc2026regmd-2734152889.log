@@ -1,0 +1,177 @@
+|t:|1798180705
+|gametype|doubles
+|player|p1|Stockvishy|266|1815
+|player|p2|Opponent|169|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798180713
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798180716
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Metagross|Stomping Tantrum|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798180719
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Metagross|Stomping Tantrum|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|33/100
+|move|p2a: Arcanine|Flare Blitz|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|9/155
+|move|p2b: Metagross|Psychic Fangs|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|120/177
+|-damage|p2b: Metagross|17/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|upkeep
+|turn|3
+|
+|t:|1798180722
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Arcanine
+|-damage|p2a: Arcanine|26/100
+|move|p2a: Arcanine|Head Smash|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798180724
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|-damage|p1b: Indeedee|59/177
+|faint|p1a: Metagross
+|move|p2a: Arcanine|Flare Blitz|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Arcanine|9/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798180726
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798180728
+|move|p1b: Sneasler|Rock Tomb|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|63/100
+|-unboost|p2b: Salamence|spe|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Salamence|0 fnt
+|faint|p2a: Arcanine
+|faint|p2b: Salamence
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798180729
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|17/100
+|turn|6
+|
+|t:|1798180731
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p2b: Milotic|Icy Wind|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798180734
+|move|p2a: Metagross|Protect||[still]
+|-fail|p2a: Metagross
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Milotic|50/100y
+|faint|p2a: Metagross
+|-damage|p1a: Regidrago|223/277|[from] item: Life Orb
+|move|p2b: Milotic|Icy Wind|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|139/277
+|-unboost|p1a: Regidrago|spe|1
+|
+|-heal|p2b: Milotic|55/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798180736
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|61/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798180738
+|move|p2b: Milotic|Ice Beam|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|17/277
+|move|p1a: Regidrago|Draco Meteor|p2b: Milotic
+|-damage|p2b: Milotic|3/100
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|
+|win|Opponent
