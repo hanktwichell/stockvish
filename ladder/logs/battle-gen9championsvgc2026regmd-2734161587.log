@@ -1,0 +1,133 @@
+|t:|1798182919
+|gametype|doubles
+|player|p1|Opponent|1|1621
+|player|p2|StockvishDragonite|170|1894
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798182927
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798182930
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2b: Raichu|Zap Cannon|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|5/100
+|-status|p1b: Heatran|par
+|move|p1a: Froslass|Blizzard|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|118/150
+|-damage|p2b: Raichu|38/137
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798182933
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1798182935
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Froslass|Shadow Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|cant|p1b: Heatran|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798182936
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798182938
+|move|p2b: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|10/100
+|-status|p1a: Primarina|psn
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-heal|p2a: Ceruledge|128/150|[from] drain|[of] p1a: Primarina
+|faint|p1a: Primarina
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|121/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798182938
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798182940
+|move|p1a: Sneasler|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|108/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2b: Glimmora|flinch
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|move|p1b: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798182941
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|5
+|
+|t:|1798182943
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Glimmora|Power Gem|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishDragonite
