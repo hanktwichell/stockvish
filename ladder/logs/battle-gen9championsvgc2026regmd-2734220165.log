@@ -1,0 +1,149 @@
+|t:|1798199634
+|gametype|doubles
+|player|p1|Opponent|169|1932
+|player|p2|Stockvishy|266|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798199642
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798199645
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Sneasler|Close Combat|p2a: Metagross
+|-damage|p2a: Metagross|28/155
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Metagross|Iron Head|p1a: Indeedee
+|-damage|p1a: Indeedee|41/100
+|-damage|p2a: Metagross|3/155|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Indeedee|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798199645
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|turn|2
+|
+|t:|1798199649
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Metagross|Iron Head|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p2b: Indeedee|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|23/100
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798199650
+|switch|p1b: Rhyperior|Rhyperior, L50, F|100/100
+|turn|3
+|
+|t:|1798199652
+|move|p1b: Rhyperior|Protect|p1b: Rhyperior
+|-singleturn|p1b: Rhyperior|Protect
+|move|p1a: Indeedee|Psychic|p2a: Metagross
+|-resisted|p2a: Metagross|2
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|move|p2b: Indeedee|Psychic|p1b: Rhyperior
+|-activate|p1b: Rhyperior|move: Protect
+|
+|upkeep
+|
+|t:|1798199654
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|4
+|
+|t:|1798199656
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Rhyperior|Ice Punch|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798199659
+|move|p1a: Indeedee|Helping Hand|p1b: Rhyperior
+|-singleturn|p1b: Rhyperior|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Rhyperior|Rock Slide|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Regidrago|66/277
+|-damage|p2b: Indeedee|64/177
+|-damage|p1b: Rhyperior|90/100|[from] item: Life Orb
+|move|p2a: Regidrago|Draco Meteor|p1b: Rhyperior
+|-damage|p1b: Rhyperior|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Rhyperior
+|-damage|p2a: Regidrago|39/277|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798199661
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Indeedee|Psychic|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Indeedee|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|10/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798199663
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2a: Regidrago|12/277|[from] item: Life Orb
+|
+|win|Stockvishy
