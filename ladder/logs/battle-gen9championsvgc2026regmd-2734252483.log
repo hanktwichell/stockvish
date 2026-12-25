@@ -1,0 +1,154 @@
+|t:|1798207567
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|2108
+|player|p2|Opponent|102|1965
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798207575
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p1b: Raichu|Raichu, L50, M|151/151
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798207577
+|switch|p1a: Ceruledge|Ceruledge, L50, M|182/182
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|35/100
+|-status|p2a: Heatran|par
+|move|p2a: Heatran|Heat Wave|p1b: Raichu|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-damage|p1b: Raichu|60/151
+|-damage|p2a: Heatran|26/100 par|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798207579
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Raichu|Zap Cannon|p1a: Ceruledge
+|-damage|p1a: Ceruledge|77/182
+|-status|p1a: Ceruledge|par
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|122/182 par|[from] item: Sitrus Berry
+|move|p1a: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-heal|p1a: Ceruledge|182/182 par|[from] drain|[of] p2b: Raichu
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798207579
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798207582
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|178/178
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-immune|p1b: Ninetales
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798207586
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|75/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] p1a
+|-immune|p1b: Ninetales
+|-damage|p1a: Ceruledge|79/182 par
+|move|p1b: Ninetales|Blizzard|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Primarina|1
+|-crit|p2b: Primarina
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Primarina|72/100
+|faint|p2a: Regidrago
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|78/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798207588
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Primarina
+|-damage|p2b: Primarina|56/100
+|move|p1b: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|24/100
+|move|p2b: Primarina|Hyper Voice|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|-damage|p1b: Ninetales|69/178
+|faint|p1a: Ceruledge
+|
+|-weather|none
+|-heal|p2b: Primarina|30/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798207589
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|turn|6
+|
+|t:|1798207592
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|60/151
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|36/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798207594
+|move|p1b: Raichu|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|28/100
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|StockvishTyranitar
