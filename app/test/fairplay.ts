@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory } from '../src/data/sets.ts';
 import { parseReplay } from '../src/data/replay.ts';
-import { checkFairPlay, clear, evidenceOf, fairStudy, measured, scoreOf, tail } from '../src/engine/fairplay.ts';
+import { checkFairPlay, clear, evidenceOf, facts, fairStudy, measured, scoreOf, stakes, tail } from '../src/engine/fairplay.ts';
 import { MatchGuesses, type Decision } from '../src/engine/decisions.ts';
 import type { RustEngine } from '../src/engine/rust-search.ts';
 
@@ -15,10 +15,13 @@ const d: Decision = {
 // From scripts/fairplay/model.py: evidence() on the same decision with these weights.
 const weights = { people: [0.7, -0.3, -0.8, -0.6, -0.6, 0.9, 0.7, 0.6, -0.5, -0.1], engines: [0.4, -0.7, -0.4, -1, 0.4, 0.3, 0.4, 0.8, 0.4, 0.1] };
 const near = (a: number, b: number, what: string) => assert.ok(Math.abs(a - b) < 1e-4, `${what}: ${a}, expected ${b}`);
-const PYTHON = { bits: [0.86666, -1.34604, -2.4733], mean: -0.46314, variance: 1.43722 };
+const PYTHON = { bits: [0.24512, -0.21536, -0.30037], mean: -0.02117, variance: 0.05495 };
 for (const [i, want] of PYTHON.bits.entries()) near(evidenceOf({ ...d, played: [i] }, weights).bits, want, `evidence of play ${i}`);
 near(evidenceOf(d, weights).mean, PYTHON.mean, 'mean'); near(evidenceOf(d, weights).variance, PYTHON.variance, 'variance');
 assert.ok(PYTHON.mean < 0, "a person's own plays speak against an engine on average");
+// Help on some turns: a human play says little against it. And a turn where people go wrong counts for more.
+assert.ok(PYTHON.bits.every(b => b > 1.6 * Math.log2(0.75))); const easy = { ...d, plays: d.plays.map((p, i) => ({ ...p, human: i ? 0 : 1 })) };
+assert.ok(stakes(facts(easy)) < stakes(facts(d)) && stakes(facts(d)) <= 1.6);
 
 // Several plays that fit the log, or a Pokémon that never acted: not judged.
 assert.deepEqual([[[0], true], [[0, 2], true], [[0], false]].map(([played, whole]) => clear({ played, whole } as Decision)), [true, false, false]);

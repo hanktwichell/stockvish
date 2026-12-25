@@ -91,7 +91,7 @@ if skill: print('\nTournament players with 25+ open turns: %d; mean %.2f given u
 
 # ---- 2. the two models, held out ----
 def sub(sel): return M.Data([rows[i] for i in np.flatnonzero(sel)])
-human_all = M.fit(sub(people))
+human_all = M.fit(sub(people)); M.STAKE = round(float(d.stake[people].mean()), 4)
 keys = [match(r)[0] for r in rows]; part = np.array([int(k.split('-')[-1]) % 5 if k.startswith('sim') else -1 for k in keys])
 def engines_without(name=None, fold_=None):
     """The engine model. Our engines, people following Stockvish through whole simulated matches, and the bots we didn't
@@ -159,7 +159,7 @@ print('  highest:', np.round(np.sort(zp)[::-1][:8], 2))
 
 rng = np.random.default_rng(2)
 def caught(t, n, level=2.33): return 100 * float((z(t[rng.integers(0, len(t), (20000, n))].sum(1)) > level).mean())
-COUNTS = (1, 2, 3, 5, 8, 12, 20); tables = {k: table(by_match, k) for k in ENGINES + ['otherbot']}; helped = []
+COUNTS = (1, 2, 3, 5, 8, 12, 20); tables = {k: table(by_match, k) for k in ENGINES + ['otherbot']}
 print(f"\n{'Noticed at 2.33, by matches':34}{'matches':>8}{'excess a turn':>15}" + ''.join(f'{n:>6}' for n in COUNTS))
 def power(name, t):
     if len(t) < 4: return None
@@ -171,22 +171,34 @@ for k in ('follower', 'half follower', 'simulated person'): power(k, table(by_ma
 for b in outside: power(f'outside bot {letter[b]}', of_bot(b))
 
 # ---- 4. a person who follows an engine's advice on some of the turns ----
-advice = {}; follow = table(by_match, 'follower')
-helped.append({'name': 'Follows Stockvish every turn', 'by': [[n, round(caught(follow, n))] for n in COUNTS]})
-for f in glob.glob('cache/fairplay/advice-1000-*.jsonl'):
+# When they ask goes by what the advice itself says (its own look, its own seed), never by the judge's values.
+follow = table(by_match, 'follower'); level = {'Follows Stockvish every turn': follow}
+advice = {}
+for f in sorted(glob.glob('cache/fairplay/advice-1500-*.jsonl')):
     for l in open(f):
-        if l.strip(): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x['y']
-told = np.array([advice.get((r['g'], r['t'], r['s']), -1) for r in rows]); has = T & (told >= 0)
+        if l.strip() and l.endswith('\n'): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x
+has = T & np.array([(r['g'], r['t'], r['s']) in advice for r in rows]); told = np.full(len(rows), -1); slip = np.zeros(len(rows)); hard = slip.copy(); close = slip.copy(); gain = slip.copy()
+filled = lambda v: np.where(np.array(v) >= 0, v, min([x for x in v if x >= 0], default=0)) / 100
+for i in np.flatnonzero(has):
+    r = rows[i]; x = advice[r['g'], r['t'], r['s']]; told[i] = x['y']; v = filled(x['v']); j = filled(r['v']); h = np.array(r['h'], float); y = r['y'][0]
+    slip[i] = v.max() - v[y]; hard[i] = (h * (v.max() - v)).sum() / max(h.sum(), 1); close[i] = abs(v.max() - 50); gain[i] = j[told[i]] - j[y]
 if has.sum() > 500:
-    dd = sub(has); y = dd.y.copy(); dd.y[:] = False; dd.y[dd.start + told[has]] = True; dd.rows = None
+    dd = sub(has); dd.y[:] = False; dd.y[dd.start + told[has]] = True
     ab = np.zeros(len(rows)); idx = np.flatnonzero(has); fo = fold[has]
-    for k in range(5):
-        hw = M.fit(sub(people & (fold != k))); b, _, _ = M.evidence(dd, hw, engine_all); ab[idx[fo == k]] = b[fo == k]
-    same = np.mean([told[i] == rows[i]['y'][0] for i in idx]); print(f'\nThe advice is what the player did anyway in {100 * same:.0f}% of {len(idx)} turns; it is the judge\'s first choice in {100 * np.mean([rows[i]["v"][told[i]] == max(rows[i]["v"]) for i in idx]):.0f}%')
-    for share, name in ((1, 'follows it every turn'), (.5, 'follows it on half the turns'), (.25, 'follows it on a quarter')):
-        use = has & (rng.random(len(rows)) < share)
-        t = table(add(match_keys, has, b=np.where(use, ab, bits)), 'tournament'); by = power(name, t)
-        if share < 1: helped.append({'name': {.5: '... on half the turns', .25: '... on a quarter'}[share], 'by': by})
+    for k in range(5): ab[idx[fo == k]] = M.evidence(dd, M.fit(sub(people & (fold != k))), engine_all)[0][fo == k]
+    sat = np.array([f"{r['g']} {r['s']}" for r in rows]); own = told == np.array([r['y'][0] for r in rows]); seats = len(set(sat[idx]))
+    def biggest(n):
+        m = np.zeros(len(rows), bool)
+        for g in set(sat[idx]): ii = idx[sat[idx] == g]; m[ii[np.argsort(-slip[ii])][:n]] = True
+        return m & (slip > 0)
+    chance = rng.random(len(rows)); q = lambda share: has & (hard >= np.quantile(hard[idx], 1 - share))
+    print(f"\nThe advice is what the player did anyway in {100 * own[idx].mean():.0f}% of {len(idx)} turns ({seats} times a player in a game); it is the judge's first choice in {100 * np.mean([rows[i]['v'][told[i]] == max(rows[i]['v']) for i in idx]):.0f}%")
+    print(f"{'who asks when':34}{'follows':>8}{'changes':>9}{'points gained a game':>22}" + ''.join(f'{n:>6}' for n in COUNTS))
+    for name, use in (('no help', has & False), ('every turn', has), ('half the turns, any', has & (chance < .5)), ('a quarter of the turns, any', has & (chance < .25)), ('the hardest half', q(.5)), ('the hardest quarter', q(.25)), ('the hardest tenth', q(.1)), ('while the game is close (35-65%)', has & (close <= 15)),
+                      *[(f'only to stop slips of {k}+ points', has & (slip >= k)) for k in (5, 10, 15, 25)], ('the biggest slip of each game', biggest(1)), ('the two biggest of each game', biggest(2))):
+        t = level[name] = table(add(match_keys, has, b=np.where(use, ab, bits)), 'tournament')
+        print(f'  {name:32}{100 * use[idx].mean():7.0f}%{100 * (use & ~own)[idx].mean():8.0f}%{gain[use].sum() / seats:22.1f}' + ''.join(f'{caught(t, n):5.0f}%' for n in COUNTS))
+helped = [{'name': n, 'by': [[k, round(caught(level[w], k))] for k in COUNTS]} for w, n in (('Follows Stockvish every turn',) * 2, ('half the turns, any', '... on half the turns'), ('the hardest quarter', '... on the hardest quarter'), ('only to stop slips of 15+ points', '... only to stop big slips')) if w in level]
 
 fa = float((zp > 2.33).mean()); right = lambda c: 100 * .01 * c / (.01 * c + .99 * max(fa, .01))
 print('\nIf 1 player in 100 has help, a flag at 2.33 is right this often:')
@@ -206,6 +218,7 @@ if '--write' in sys.argv:
         'made': datetime.date.today().isoformat(), 'formats': ['gen9championsvgc2026regmc', 'gen9championsvgc2026regmd'], 'features': M.FEATURES,
         'weights': {'people': [round(float(w), 4) for w in human_all], 'engines': [round(float(w), 4) for w in engine_all]},
         'people': {'phi': round(float(phi), 3), 'tau': round(float(tau), 4), 'count': len(hp), 'highest': [round(float(x), 2) for x in np.sort(zp)[::-1][:max(20, len(zp) // 10)]]},
+        'help': M.HELP, 'stake': M.STAKE,
         'variance': round(float(hp[:, 1].sum() / hp[:, 2].sum()), 4),
         'engines': like(te), 'followers': like(follow),
         'caught': [[round(n * te[:, 2].mean(), 1), round(float(np.mean([caught(tables[k], n) for k in ENGINES])), 1)] for n in NS],

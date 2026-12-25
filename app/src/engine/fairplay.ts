@@ -4,9 +4,10 @@
  * After Ken Regan's method for chess. Playing well isn't evidence by itself: some positions play themselves, and good
  * people find good moves. So there are two models of how likely each legal play is in a position, one fitted to
  * tournament and top ladder players, one to engines, other people's bots and simulated people who follow Stockvish
- * (scripts/fairplay, fairplay-model.json). A decision's evidence is how much likelier the play is for the engine, in
- * bits. The human model also says how much evidence a person would give by chance in the very same positions, which
- * turns the sum into "how unusual is this for a person".
+ * (scripts/fairplay, fairplay-model.json). A decision's evidence is how much likelier the play is from
+ * somebody who asks an engine on some turns, in bits, and turns on which people often go wrong count more. The human
+ * model also says how much evidence a person would give by chance in the very same positions, which turns the sum into
+ * "how unusual is this for a person".
  *
  * It says how unusual, never that somebody cheated. How often it's wrong is in docs/BENCHMARKS.md, "Fair play".
  */
@@ -19,6 +20,8 @@ import model from './fairplay-model.json' with { type: 'json' };
 const EPS = 3e-4;
 /** No turn counts for more than 8 to 1, whatever the models say: a rebuilt position can be wrong. */
 const CAP = 3;
+/** Somebody with an engine at hand asks it on this share of the turns, for all we know; `stake` is what people give up on an average turn (scripts/fairplay/model.py). */
+const { help: HELP, stake: STAKE } = model;
 const capped = (bits: number) => Math.max(-CAP, Math.min(CAP, bits));
 const PROTECTS = /: (Mega Evolve \+ )?(Protect|Detect|Spiky Shield|King's Shield|Baneful Bunker|Silk Trap|Burning Bulwark)\b/;
 const odds = (p: number) => { const x = Math.min(0.98, Math.max(0.02, p)); return Math.log(x / (1 - x)); };
@@ -48,14 +51,24 @@ function chances(x: number[][], w: number[]): number[] {
 /** What the page shows about the study: everything in the model file but the plays' weights. */
 export const fairStudy = (({ weights: _, ...rest }) => rest)(model);
 
+/**
+ * How much a turn counts: more where people typically give up more, by the engine's values. That's where help pays.
+ * It goes by the position alone, not by what was played.
+ */
+export function stakes(x: number[][]): number {
+  const usual = x.reduce((t, f) => t + (Math.exp(f[0]) - EPS) * f[1] / 10, 0);
+  return Math.max(0.4, Math.min(1.6, Math.sqrt(Math.max(usual, 0) / STAKE)));
+}
+
 export interface Evidence { bits: number; mean: number; variance: number }
 /**
- * A decision's evidence for an engine in bits, and what a strong person would give there: the mean and the variance.
+ * A decision's evidence for an engine's help in bits, and what a strong person would give there: the mean and the variance.
  * Only for a decision whose one play is known (clear()): the chances of several plays added up would count against the player.
+ * Somebody who asks on some turns plays like a person on the others. So a human play says little against help, and an engine's play much for it.
  */
 export function evidenceOf(d: Decision, weights: { people: number[]; engines: number[] } = model.weights): Evidence {
   const x = facts(d), person = chances(x, weights.people), engine = chances(x, weights.engines), did = d.played[0];
-  const each = person.map((p, i) => capped(Math.log2(Math.max(engine[i], 1e-300) / Math.max(p, 1e-300)))), mean = person.reduce((t, p, i) => t + p * each[i], 0);
+  const weight = stakes(x), each = person.map((p, i) => weight * Math.log2(1 - HELP + HELP * 2 ** capped(Math.log2(Math.max(engine[i], 1e-300) / Math.max(p, 1e-300))))), mean = person.reduce((t, p, i) => t + p * each[i], 0);
   return { bits: each[did], mean, variance: person.reduce((t, p, i) => t + p * each[i] ** 2, 0) - mean ** 2 };
 }
 

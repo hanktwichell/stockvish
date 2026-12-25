@@ -71,7 +71,8 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Closed sheets: the guessed sets make honest people look engine-like too often.
    - Show what a match gave away about stat points in the Battle Assistant's best-of-three mode: `spread-evidence.ts` already works it out.
    - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
-   - Somebody who asks an engine only on the big decisions: `advice.ts` now saves the advised values, so the turns can be picked by those and not by the judge's own. It needs a new run.
+   - Somebody who only lets an engine stop their worst blunders (1 turn in 12) rarely shows, even after 20 matches. More matches a player, or a judge closer to the truth, might help.
+   - A curve for the score with the longer upper tail it really has, so that "1 in N" fits high scores too.
    - Scarlet/Violet would need a stronger judge: the built-in search hardly tells people from engines.
    - Learn from more games: a season of tournament logs would tell the best players from the rest more surely.
 
