@@ -1,0 +1,302 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734217252",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T11:41:22.000Z",
+ "version": "tyranitar-1.8",
+ "arm": "ace3",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734217252",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p1",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
+  "ratingBefore": 1955,
+  "ratingAfter": 1978,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Annihilape",
+   "Arcanine-Hisui",
+   "Rillaboom",
+   "Salamence"
+  ],
+  "leads": [
+   "Annihilape",
+   "Arcanine-Hisui"
+  ],
+  "revealed": [
+   {
+    "species": "Annihilape",
+    "moves": [
+     "Bulk Up",
+     "Protect",
+     "Rage Fist"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Head Smash",
+     "Extreme Speed",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 2010,
+  "preview": [
+   "Salamence",
+   "Rillaboom",
+   "Kingambit",
+   "Basculegion",
+   "Heatran",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Salamence",
+   "Basculegion",
+   "Sneasler"
+  ],
+  "leads": [
+   "Kingambit",
+   "Salamence"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch",
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Protect",
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.8/tyranitar-engine",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2416",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.674 met 34 results 16"
+   ],
+   "policy": [
+    {
+     "choice": "team 2416",
+     "p": 1
+    }
+   ],
+   "memory": 204
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 372849 nodes 2149 worlds 8 depth 2.8 value 0.805 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.813",
+    "sims 285680 nodes 1628 worlds 8 depth 2.8 value 0.697 trust 0.81 ladder 0.55"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.867",
+    "sims 372600 nodes 2206 worlds 8 depth 2.8 value 0.969 trust 0.87 ladder 0.56"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.867",
+    "sims 221643 nodes 1511 worlds 8 depth 2.6 value 0.990 trust 0.87 ladder 0.52"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.796",
+    "sims 604119 nodes 10461 worlds 8 depth 3.0 value 0.999 trust 0.80 ladder 0.25"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3 1, move 1 mega",
+   "engine": true,
+   "info": [
+    "belief 0.881",
+    "sims 197763 nodes 10626 worlds 8 depth 2.5 value 0.998 trust 0.88 ladder 0.47"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

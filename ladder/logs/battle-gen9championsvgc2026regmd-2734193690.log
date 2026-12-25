@@ -1,0 +1,144 @@
+|t:|1798192212
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1838
+|player|p2|Opponent|169|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798192219
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798192222
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798192225
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-damage|p1a: Dragonite|134/168
+|-status|p1a: Dragonite|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|26/100
+|move|p2b: Basculegion|Last Respects|p1a: Dragonite
+|-damage|p1a: Dragonite|78/168 psn
+|
+|-damage|p1a: Dragonite|57/168 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798192227
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|176/210
+|move|p2a: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|40/100
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|65/100|[from] item: Sitrus Berry
+|
+|-damage|p1a: Dragonite|36/168 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798192229
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798192230
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798192233
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Basculegion|39/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798192233
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798192235
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Heat Wave|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/207
+|
+|upkeep
+|
+|t:|1798192236
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|7
+|
+|t:|1798192239
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,126 @@
+|t:|1798188122
+|gametype|doubles
+|player|p1|Opponent|2|1920
+|player|p2|StockvishTyranitar|170|2088
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798188130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798188136
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Rock Tomb|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|190/207
+|-unboost|p2a: Kingambit|spe|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|120/207
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798188142
+|move|p2b: Arcanine|Extreme Speed|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|13/100
+|-damage|p2a: Kingambit|100/207|[from] item: Life Orb
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798188144
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798188149
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Arcanine|Extreme Speed|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798188150
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798188156
+|move|p2a: Salamence|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|51/100
+|-unboost|p2a: Salamence|spa|2
+|move|p1a: Garchomp|Dragon Claw|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|40/172
+|move|p2b: Arcanine|Flare Blitz|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|19/100
+|-damage|p2b: Arcanine|150/171|[from] ability: Rough Skin|[of] p1a: Garchomp
+|
+|upkeep
+|turn|5
+|
+|t:|1798188162
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Arcanine|Flare Blitz|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Arcanine|129/171|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|win|StockvishTyranitar

@@ -1,0 +1,129 @@
+|t:|1798212324
+|gametype|doubles
+|player|p1|Stockvishy|266|1713
+|player|p2|Opponent|102|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798212332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|player|p2|
+|player|p2|Opponent|102|
+|
+|t:|1798212364
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|21/207
+|move|p1b: Dragonite|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|91/100
+|-damage|p2b: Excadrill|18/100
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Dragonite|116/168
+|faint|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|106/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798212367
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|2
+|
+|t:|1798212386
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Indeedee|Psychic|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Indeedee|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Indeedee|122/177
+|-damage|p1b: Dragonite|14/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|4/168|[from] Sandstorm
+|-damage|p1a: Indeedee|111/177|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798212405
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|move|p1a: Indeedee|Helping Hand|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Dragonite|Heat Wave|p2b: Staraptor|[spread] p2a
+|-miss|p1b: Dragonite|p2b: Staraptor
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|80/100
+|move|p2a: Tyranitar|Knock Off|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Tyranitar|63/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Rocky Helmet|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Indeedee
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|0 fnt|[from] Sandstorm
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|faint|p1b: Dragonite
+|upkeep
+|
+|t:|1798212408
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798212422
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Tyranitar|88/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p1a: Basculegion|Liquidation|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|13/100
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|0 fnt|[from] Sandstorm
+|-damage|p2b: Sinistcha|94/100|[from] Sandstorm
+|faint|p1a: Basculegion
+|
+|win|Opponent

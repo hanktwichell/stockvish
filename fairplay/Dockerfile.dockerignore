@@ -1,9 +1,18 @@
-**/node_modules
-**/.git
-**/target
-**/data
-**/scratch
-**/cache
-!app/src/data
-engine
-teambuilder
+# Nothing goes to the build but what the Dockerfile names: no data folder, keys or other projects by accident.
+*
+!LICENSE
+!app/package.json
+!app/package-lock.json
+!app/scripts/build-showdown.mjs
+!app/scripts/rust-host.cjs
+!app/src
+!app/site/engine
+!app/web/brand.css
+!app/web/fonts
+!app/web/img
+!fairplay/package.json
+!fairplay/README.md
+!fairplay/src
+!fairplay/web
+!fairplay/demo
+!fairplay/showdown

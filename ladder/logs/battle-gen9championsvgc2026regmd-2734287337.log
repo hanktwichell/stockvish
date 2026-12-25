@@ -1,0 +1,208 @@
+|t:|1798214551
+|gametype|doubles
+|player|p1|Opponent|266|2066
+|player|p2|StockvishTyranitar|170|2081
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798214558
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798214562
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|80/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798214564
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1a: Basculegion|Liquidation|p2b: Staraptor
+|-damage|p2b: Staraptor|94/182
+|
+|upkeep
+|
+|t:|1798214566
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798214568
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798214571
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|-status|p1b: Sylveon|tox
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-damage|p1b: Sylveon|83/100 tox
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|167/207
+|-damage|p2b: Ceruledge|110/182
+|
+|-damage|p1b: Sylveon|77/100 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798214573
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Ceruledge|43/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|88/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|40/100 tox
+|-heal|p2b: Ceruledge|121/182|[from] drain|[of] p1b: Sylveon
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|83/182
+|
+|-damage|p1b: Sylveon|28/100 tox|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798214575
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Sylveon|Yawn|p2a: Kingambit
+|-start|p2a: Kingambit|move: Yawn|[of] p1b: Sylveon
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|31/100
+|
+|-damage|p1b: Sylveon|10/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798214577
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Sylveon|Quick Attack|p2a: Kingambit
+|-damage|p2a: Kingambit|146/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-damage|p1b: Sylveon|0 fnt|[from] psn
+|faint|p1b: Sylveon
+|-end|p2a: Kingambit|move: Yawn|[silent]
+|-status|p2a: Kingambit|slp
+|upkeep
+|
+|t:|1798214577
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|turn|8
+|
+|t:|1798214579
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798214580
+|switch|p2a: Staraptor|Staraptor, L50, M|94/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|9
+|
+|t:|1798214584
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|64/100
+|move|p1a: Salamence|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|11/182
+|faint|p2a: Staraptor
+|move|p1b: Sneasler|Gunk Shot|p2b: Ceruledge|[miss]
+|-miss|p1b: Sneasler|p2b: Ceruledge
+|
+|upkeep
+|turn|10
+|
+|t:|1798214586
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Salamence
+|-damage|p1a: Salamence|18/100
+|move|p1a: Salamence|Hyper Voice|p2b: Ceruledge
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

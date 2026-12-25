@@ -1,0 +1,168 @@
+|t:|1798206236
+|gametype|doubles
+|player|p1|Opponent|169|1899
+|player|p2|Stockvishy|266|1870
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798206244
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798206246
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798206249
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|move|p1a: Sneasler|Dire Claw|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798206251
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798206253
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Annihilape
+|-damage|p2a: Annihilape|133/187
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|144/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798206255
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798206258
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|78/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|51/187
+|-damage|p2b: Rillaboom|99/204
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|97/187|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Drain Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|10/100
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1b: Regidrago
+|
+|-heal|p1b: Regidrago|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798206258
+|switch|p2b: Kingambit|Kingambit, L50, F|187/207
+|turn|5
+|
+|t:|1798206261
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1b: Heatran
+|-damage|p1b: Heatran|10/100
+|
+|-heal|p1b: Heatran|16/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798206264
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Annihilape|Rage Fist|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798206264
+|switch|p1b: Regidrago|Regidrago, L50|16/100
+|turn|7
+|
+|t:|1798206266
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|160/187
+|-status|p2a: Annihilape|slp
+|move|p1b: Regidrago|Draco Meteor|p2a: Annihilape
+|-damage|p2a: Annihilape|3/187 slp
+|-unboost|p1b: Regidrago|spa|2
+|cant|p2a: Annihilape|slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798206268
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent

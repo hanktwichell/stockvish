@@ -56,3 +56,8 @@ team ratings (`teambuilder/site/index.html`), `/app/` is the full app running in
 The three projects were built on separate branches and merged here with their full history:
 `engine/` from `claude/cool-planck-6y2thk` (which includes `claude/agent2-showdown-harness`), `app/` from
 `claude/nice-fermi-jbh448`, `teambuilder/` from `claude/bold-rubin-02so0h`. `git log --follow` works across the move.
+
+## Licence
+
+[GNU AGPL, version 3](LICENSE). Anyone may use, change and share Stockvish. If you change it and let others use your version, over a network
+too, give them its source. Work by others, such as Pokémon Showdown's data and the fonts, keeps its own licence: [THIRD-PARTY.md](THIRD-PARTY.md).

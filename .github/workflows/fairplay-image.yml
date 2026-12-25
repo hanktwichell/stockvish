@@ -1,0 +1,48 @@
+# Tests and publishes the Fair Play image. GitHub only runs it from .github/workflows/, which the integrator owns:
+# copy it there. It never runs by itself: somebody presses Actions > Publish the Fair Play image > Run workflow.
+# How to, step by step: fairplay/docs/PUBLISHING.md
+name: Publish the Fair Play image
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: fairplay-image
+
+jobs:
+  try:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -f fairplay/Dockerfile -t fairplay-test .
+      - run: bash fairplay/test/image.sh fairplay-test
+
+  publish:
+    needs: try
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/hanktwichell/stockvish-fairplay
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: The version must be new
+        run: |
+          version=$(node -p "require('./fairplay/package.json').version")
+          if docker manifest inspect "$IMAGE:$version" >/dev/null 2>&1; then echo "::error::$version is published already. Raise the version in fairplay/package.json first."; exit 1; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: |
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 -f fairplay/Dockerfile -t "$IMAGE:$VERSION" -t "$IMAGE:latest" \
+            --label "org.opencontainers.image.version=$VERSION" --label "org.opencontainers.image.revision=$GITHUB_SHA" --push .
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
+          echo "Published \`$IMAGE:$VERSION\` for PCs and ARM. The first time, make it public: fairplay/docs/PUBLISHING.md" >> "$GITHUB_STEP_SUMMARY"

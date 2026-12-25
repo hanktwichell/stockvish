@@ -13,7 +13,7 @@ The App agent fits the model again from time to time. The service reads it from 
 2. **False alarms among ordinary players.** The study has only strong ones. A server's whole population, checked and compared by rating, would show whether beginners score higher or lower.
 3. **Two people for a closing decision,** as an option.
 4. **One person, several accounts.** Only by the organiser's own list. Never by address or device.
-5. **A ready Docker image and an npm package,** so that nobody needs Git. Publishing is the owner's decision.
+5. **A ready Docker image,** so that nobody needs Git: prepared, the owner publishes it ([PUBLISHING.md](PUBLISHING.md)). Then the set-up guide starts with it.
 6. **Prettier positions** with the app's board, once it can show a private log.
 7. **Tournament sites' own exports,** once we know which matter.
 

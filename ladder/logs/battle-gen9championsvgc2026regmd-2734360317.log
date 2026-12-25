@@ -1,0 +1,142 @@
+|t:|1798227380
+|gametype|doubles
+|player|p1|Stockvishy|266|2097
+|player|p2|Opponent|2|2079
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798227389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|160/160
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798227392
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Delphox|Heat Wave|p1a: Delphox|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|133/160
+|move|p1a: Delphox|Nasty Plot|p1a: Delphox
+|-boost|p1a: Delphox|spa|2
+|move|p2b: Sylveon|Yawn|p1a: Delphox
+|-start|p1a: Delphox|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|turn|2
+|
+|t:|1798227394
+|move|p1b: Farigiraf|Helping Hand|p1a: Delphox
+|-singleturn|p1a: Delphox|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Delphox|Encore|p1a: Delphox
+|-start|p1a: Delphox|Encore
+|move|p1a: Delphox|Nasty Plot|p1a: Delphox
+|-boost|p1a: Delphox|spa|2
+|move|p2b: Sylveon|Hyper Voice|p1a: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Delphox|1
+|-crit|p1b: Farigiraf
+|-damage|p1a: Delphox|100/160
+|-damage|p1b: Farigiraf|85/226
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|141/226|[from] item: Sitrus Berry
+|
+|-end|p1a: Delphox|move: Yawn|[silent]
+|-status|p1a: Delphox|slp
+|upkeep
+|turn|3
+|
+|t:|1798227398
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Delphox|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|43/207
+|-damage|p1b: Farigiraf|65/226
+|-status|p1b: Farigiraf|brn
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798227400
+|switch|p1b: Delphox|Delphox-Mega, L50, M|100/160 slp
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798227402
+|move|p1a: Sneasler|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|80/100
+|-status|p2a: Delphox|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|cant|p1b: Delphox|slp
+|cant|p2a: Delphox|flinch
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Sneasler|61/155
+|-damage|p1b: Delphox|67/160 slp
+|
+|-damage|p2a: Delphox|68/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798227405
+|cant|p1b: Delphox|slp
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Delphox|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|37/160 slp
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|4/160 slp
+|
+|-damage|p2a: Delphox|56/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798227407
+|move|p2a: Delphox|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-curestatus|p1b: Delphox|slp|[msg]
+|move|p1b: Delphox|Heat Wave|p2b: Sylveon|[spread] p2a,p2b
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|37/100 psn
+|-damage|p2b: Sylveon|66/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Delphox
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|win|Opponent

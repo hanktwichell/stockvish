@@ -13,6 +13,7 @@ path = "src/sets.rs"
 
 [dependencies]
 vgc = { path = "../../../engine" }
+metagross = { path = "../.." }
 serde_json = "1"
 
 [profile.release]

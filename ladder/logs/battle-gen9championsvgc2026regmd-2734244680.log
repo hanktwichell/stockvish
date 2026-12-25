@@ -1,0 +1,144 @@
+|t:|1798205837
+|gametype|doubles
+|player|p1|Stockvishy|266|1842
+|player|p2|Opponent|266|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798205845
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798205848
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|95/100
+|move|p1a: Dragonite|Dragon Pulse|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|cant|p2a: Golisopod|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798205851
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Primarina
+|-immune|p2b: Primarina
+|move|p2a: Golisopod|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798205854
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|53/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Dragonite|Heat Wave|p2b: Primarina|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1798205854
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798205856
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|4/100
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Primarina|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|53/155
+|
+|-heal|p2b: Primarina|10/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798205857
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798205859
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|21/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Rillaboom|50/100y
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-heal|p1b: Sneasler|30/155|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|56/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798205862
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|11/100
+|
+|-heal|p2a: Rillaboom|18/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798205864
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798205866
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

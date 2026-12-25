@@ -1,0 +1,189 @@
+|t:|1798198917
+|gametype|doubles
+|player|p1|Opponent|169|1987
+|player|p2|Stockvishy|266|1897
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798198925
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798198928
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Dire Claw|p1a: Golisopod
+|-damage|p1a: Golisopod|40/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798198928
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798198931
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Indeedee|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|54/100
+|move|p1a: Regidrago|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|18/177
+|-unboost|p1a: Regidrago|spa|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798198933
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Farigiraf|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1a: Regidrago|Draco Meteor|p2a: Sneasler
+|-damage|p2a: Sneasler|85/155
+|-unboost|p1a: Regidrago|spa|2
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|51/100
+|
+|upkeep
+|
+|t:|1798198936
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|turn|4
+|
+|t:|1798198938
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Farigiraf|Thunderbolt|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|87/155
+|-status|p2b: Charizard|par
+|cant|p2b: Charizard|par
+|move|p2a: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|6/100
+|-status|p1b: Farigiraf|slp
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|31/100 slp|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798198940
+|move|p1a: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|15/155
+|move|p2b: Charizard|Weather Ball|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798198941
+|switch|p1b: Golisopod|Golisopod, L50, F|40/100
+|switch|p1a: Regidrago|Regidrago, L50|54/100
+|turn|6
+|
+|t:|1798198943
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Regidrago|Ancient Power|p2b: Charizard
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798198945
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|7
+|
+|t:|1798198948
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Regidrago|Ancient Power|p2a: Regidrago
+|-damage|p2a: Regidrago|222/277
+|move|p2a: Regidrago|Draco Meteor|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798198950
+|move|p1b: Golisopod|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|106/277
+|move|p1a: Regidrago|Ancient Power|p2a: Regidrago
+|-damage|p2a: Regidrago|51/277
+|move|p2a: Regidrago|Draco Meteor|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Golisopod
+|-damage|p2a: Regidrago|24/277|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798198952
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Regidrago|Ancient Power|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798198954
+|move|p1a: Regidrago|Ancient Power|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent
