@@ -2,7 +2,7 @@
 //! follows the battle, `vgc::position` turns its state into full positions with the hidden sets drawn from what is known,
 //! and `search` plays one mix of ours across all of them.
 //!
-//! $DITTO_NET, $DITTO_PEOPLE: the network, and the one that says how people play ("" for none); $DITTO_SET:
+//! The network, and the one that says how people play ("" for none), are `main.rs`'s to name; $DITTO_SET:
 //! `key=value:...` as in `player.rs`, and `worlds=N`.
 use crate::player::Dit;
 use crate::search::*;
