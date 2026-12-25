@@ -1,0 +1,178 @@
+|t:|1798192842
+|gametype|doubles
+|player|p1|Stockvishy|266|1816
+|player|p2|Opponent|102|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798192850
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798192858
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Gholdengo
+|-damage|p2b: Gholdengo|65/100
+|
+|t:|1798192860
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207|[from] Flip Turn
+|move|p2b: Gholdengo|Shadow Ball|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|169/207
+|-damage|p2b: Gholdengo|55/100|[from] item: Life Orb
+|move|p2a: Milotic|Ice Beam|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798192869
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Milotic
+|-damage|p2a: Milotic|60/100
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Milotic|Ice Beam|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|35/189
+|
+|upkeep
+|turn|3
+|
+|t:|1798192880
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798192889
+|move|p1b: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|58/100
+|-damage|p1b: Staraptor|9/189|[from] Recoil
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|17/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798192891
+|switch|p2b: Gholdengo|Gholdengo, L50|55/100
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|turn|5
+|
+|t:|1798192899
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-boost|p1b: Staraptor|atk|1
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|32/100
+|-damage|p1a: Basculegion|155/197|[from] Recoil
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798192913
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|135/197|[from] Recoil
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798192914
+|switch|p2a: Gholdengo|Gholdengo, L50|55/100
+|turn|7
+|
+|t:|1798192917
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798192920
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798192924
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1a: Basculegion|Wave Crash|p2a: Gholdengo
+|-damage|p2a: Gholdengo|6/100
+|-damage|p1a: Basculegion|105/197|[from] Recoil
+|move|p1b: Staraptor|Brave Bird|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Staraptor|5/189|[from] Recoil
+|
+|win|Stockvishy
