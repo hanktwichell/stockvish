@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T04:40:44.014Z",
+ "updated": "2026-12-25T04:41:12.316Z",
  "versions": [
   {
    "version": "1.0",
@@ -928,6 +928,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734121692",
+   "date": "2026-12-25T04:40:12.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.8",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1884,
+   "ratingAfter": 1903,
+   "oppRating": 1859,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Glimmora",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Arcanine-Hisui",
+    "Indeedee",
+    "Milotic",
+    "Metagross",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Indeedee",
+    "Arcanine-Hisui",
+    "Metagross"
+   ],
+   "archetype": "Mega Metagross / Mega Salamence / Arcanine-Hisui / Sneasler",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734121692",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734121692.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734121692.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734121572",
+   "date": "2026-12-25T04:39:47.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "salamence-1.0",
+   "arm": "ace4",
+   "bot": "StockvishSalamence",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1833,
+   "ratingAfter": 1846,
+   "oppRating": 1710,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Arcanine-Hisui",
+    "Kingambit",
+    "Annihilape",
+    "Salamence"
+   ],
+   "oppTeam": [
+    "Dragapult",
+    "Kingambit",
+    "Camerupt",
+    "Rillaboom",
+    "Farigiraf",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Dragapult",
+    "Kingambit",
+    "Farigiraf",
+    "Camerupt"
+   ],
+   "archetype": "Mega Camerupt / Farigiraf / Incineroar / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734121572",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734121572.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734121572.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734121554",
    "date": "2026-12-25T04:39:44.000Z",
