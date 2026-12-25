@@ -1,0 +1,173 @@
+|t:|1797973209
+|gametype|doubles
+|player|p1|Opponent|266|1673
+|player|p2|Stockvishy|266|1748
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797973217
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gengar|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797973219
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Gengar|Icy Wind|p1b: Salamence|[spread] p1a
+|-activate|p1b: Salamence|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|68/100
+|-unboost|p1a: Rillaboom|spe|1
+|
+|-heal|p1a: Rillaboom|74/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797973221
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|70/100
+|move|p2b: Gengar|Icy Wind|p1a: Rillaboom|[spread] p1a
+|-miss|p2b: Gengar|p1b: Salamence
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|25/100
+|-unboost|p1a: Rillaboom|spe|1
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Rillaboom|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-heal|p1a: Rillaboom|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797973223
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1797973226
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Salamence|Draco Meteor|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|5/275
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|66/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Sneasler|63/100
+|-damage|p1b: Salamence|65/100
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-heal|p1a: Sneasler|69/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797973227
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|4
+|
+|t:|1797973229
+|move|p1a: Sneasler|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|152/172
+|move|p1b: Salamence|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|97/187
+|-damage|p2b: Incineroar|112/172
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|32/100
+|cant|p2b: Incineroar|flinch
+|
+|-heal|p1a: Sneasler|75/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|108/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|122/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797973231
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|28/187
+|-damage|p2b: Incineroar|82/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|125/172|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Incineroar
+|move|p2a: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|8/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|-heal|p1a: Sneasler|80/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|39/187|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797973233
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797973235
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

@@ -1,0 +1,156 @@
+|t:|1798138731
+|gametype|doubles
+|player|p1|Opponent|169|1816
+|player|p2|StockvishTyranitar|170|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798138741
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798138744
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|50/167
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|165/200
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Milotic|Hypnosis|p1a: Froslass
+|-status|p1a: Froslass|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|177/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138746
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1798138751
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Order Up|p2a: Milotic
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|52/200
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|64/100
+|move|p2a: Milotic|Hypnosis|p1b: Dondozo|[miss]
+|-miss|p2a: Milotic|p1b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|70/100|[from] item: Leftovers
+|-heal|p2a: Milotic|64/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798138754
+|switch|p2a: Kingambit|Kingambit, L50, F|203/203
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|9/203
+|-damage|p2b: Ninetales|57/152
+|move|p2b: Ninetales|Encore|p1b: Dondozo
+|-start|p1b: Dondozo|Encore
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798138756
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|83/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798138758
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Dondozo|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Ninetales
+|
+|-weather|none
+|-heal|p1b: Dondozo|89/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138760
+|switch|p2a: Milotic|Milotic, L50, M|64/200
+|turn|6
+|
+|t:|1798138762
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p1b: Dondozo|95/100|[from] item: Leftovers
+|-heal|p2a: Milotic|76/200|[from] item: Leftovers
+|-end|p1b: Dondozo|Encore
+|upkeep
+|turn|7
+|
+|t:|1798138764
+|move|p2a: Milotic|Protect||[still]
+|-fail|p2a: Milotic
+|move|p1b: Dondozo|Order Up|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

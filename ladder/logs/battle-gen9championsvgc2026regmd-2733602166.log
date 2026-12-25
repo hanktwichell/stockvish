@@ -1,0 +1,147 @@
+|t:|1798074510
+|gametype|doubles
+|player|p1|Stockvishy|266|1682
+|player|p2|Opponent|169|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798074518
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Good as Gold|Trace|[from] ability: Trace|[of] p2b: Gholdengo
+|turn|1
+|
+|t:|1798074521
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|105/154
+|move|p2b: Gholdengo|Make It Rain|p1a: Gardevoir|[spread] 
+|-activate|p1a: Gardevoir|move: Protect
+|-miss|p2b: Gholdengo|p1b: Indeedee
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798074525
+|switch|p1a: Gengar|Gengar, L50, M|135/135
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-damage|p1a: Gengar|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Gengar
+|
+|upkeep
+|
+|t:|1798074527
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, M|171/171
+|turn|3
+|
+|t:|1798074530
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|move|p1a: Gardevoir|Expanding Force|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Gholdengo|54/100
+|move|p2b: Gholdengo|Make It Rain|p1a: Gardevoir|[spread] p1a,p1b
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|51/171
+|-damage|p1b: Regidrago|197/275
+|-unboost|p2b: Gholdengo|spa|2
+|move|p2a: Whimsicott|Moonblast|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798074530
+|switch|p1a: Indeedee|Indeedee-F, L50, F|105/154
+|turn|4
+|
+|t:|1798074534
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1a: Indeedee|[spread] p1b
+|-activate|p1a: Indeedee|move: Protect
+|-damage|p1b: Regidrago|140/275
+|-unboost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|5
+|
+|t:|1798074537
+|move|p1a: Indeedee|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2a: Whimsicott|[spread] p2b
+|-immune|p2a: Whimsicott
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|7/100
+|-damage|p1b: Regidrago|113/275|[from] item: Life Orb
+|move|p2b: Gholdengo|Make It Rain|p1b: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Indeedee|78/154
+|-damage|p1b: Regidrago|71/275
+|move|p2a: Whimsicott|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798074540
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798074544
+|move|p2a: Whimsicott|Moonblast|p1a: Indeedee
+|-damage|p1a: Indeedee|35/154
+|move|p2b: Regidrago|Dragon Energy|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|win|Opponent

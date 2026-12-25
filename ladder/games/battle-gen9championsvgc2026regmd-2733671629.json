@@ -1,0 +1,255 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733671629",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T04:40:25.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733671629",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Salamence Offense",
+  "ratingBefore": 1526,
+  "ratingAfter": 1549,
+  "preview": [
+   "Raichu",
+   "Sneasler",
+   "Salamence",
+   "Primarina",
+   "Rillaboom",
+   "Heatran"
+  ],
+  "brought": [
+   "Salamence",
+   "Primarina",
+   "Heatran",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Salamence",
+   "Primarina"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Calm Mind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Flash Cannon"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1585,
+  "preview": [
+   "Mawile",
+   "Grapploct",
+   "Sableye",
+   "Sinistcha-Masterpiece",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "brought": [
+   "Sinistcha-Masterpiece",
+   "Sableye",
+   "Grapploct"
+  ],
+  "leads": [
+   "Sinistcha-Masterpiece",
+   "Sableye"
+  ],
+  "revealed": [
+   {
+    "species": "Sinistcha-Masterpiece",
+    "moves": [
+     "Trick Room",
+     "Matcha Gotcha"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sableye",
+    "moves": [
+     "Fake Out",
+     "Light Screen",
+     "Encore"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Grapploct",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3456",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.915",
+    "oppbring {\"mons\":[{\"name\":\"Mawile\",\"lead\":0.216,\"bring\":0.793},{\"name\":\"Grapploct\",\"lead\":0.365,\"bring\":0.651},{\"name\":\"Sableye\",\"lead\":0.446,\"bring\":0.586},{\"name\":\"Sinistcha-Masterpiece\",\"lead\":0.222,\"bring\":0.632},{\"name\":\"Dondozo\",\"lead\":0.386,\"bring\":0.690},{\"name\":\"Tatsugiri\",\"lead\":0.365,\"bring\":0.648}],\"leads\":[{\"lead\":[\"Sableye\",\"Dondozo\"],\"p\":0.140},{\"lead\":[\"Sableye\",\"Tatsugiri\"],\"p\":0.114},{\"lead\":[\"Grapploct\",\"Sableye\"],\"p\":0.098},{\"lead\":[\"Grapploct\",\"Tatsugiri\"],\"p\":0.092},{\"lead\":[\"Grapploct\",\"Dondozo\"],\"p\":0.088}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3456",
+     "p": 0.999
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 3",
+   "engine": true,
+   "info": [
+    "sims 45008 rows 47 cols 54 dets 4 value 0.910 time 2058 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.467
+    },
+    {
+     "choice": "move 4 mega, move 3",
+     "p": 0.386
+    },
+    {
+     "choice": "move 3 mega, move 2 1",
+     "p": 0.139
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.981",
+    "sims 40698 rows 54 cols 40 dets 4 value 0.918 time 2109 human 0.883"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.55
+    },
+    {
+     "choice": "move 2 1, move 3",
+     "p": 0.407
+    },
+    {
+     "choice": "move 4, move 3",
+     "p": 0.042
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 42375 rows 54 cols 47 dets 4 value 0.945 time 2049 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.433
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.336
+    },
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.144
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.072
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 1.000",
+    "sims 38822 rows 22 cols 40 dets 4 value 0.906 time 2054 human 0.900"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+|t:|1798021886
+|gametype|doubles
+|player|p1|Stockvishy|266|1777
+|player|p2|Opponent|169|1844
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798021894
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798021898
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Froslass|Blizzard|p2a: Primarina|[spread] p2b
+|-activate|p2a: Primarina|move: Protect
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|80/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798021900
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|turn|2
+|
+|t:|1798021903
+|move|p2b: Golisopod|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|135/198
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-supereffective|p2b: Golisopod|2
+|-damage|p2a: Primarina|81/100
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Primarina|Hyper Voice|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Heatran|1
+|-damage|p1a: Froslass|104/147
+|-damage|p1b: Heatran|54/198
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|113/147|[from] Grassy Terrain
+|-heal|p1b: Heatran|66/198|[from] Grassy Terrain
+|-heal|p2a: Primarina|87/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|93/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798021903
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798021906
+|switch|p1b: Primarina|Primarina, L50, M|187/187
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Primarina|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|168/187
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Primarina|99/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|100/100|[from] item: Leftovers
+|-heal|p1b: Primarina|179/187|[from] Grassy Terrain
+|-heal|p1b: Primarina|187/187|[from] item: Leftovers
+|-heal|p1a: Froslass|122/147|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798021908
+|move|p2a: Primarina|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|57/147
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Farigiraf|Thunderbolt|p1a: Froslass
+|-damage|p1a: Froslass|30/147
+|move|p1a: Froslass|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|62/100
+|-unboost|p2a: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Primarina|68/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|74/100|[from] item: Leftovers
+|-heal|p1a: Froslass|39/147|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798021911
+|switch|p1a: Heatran|Heatran, L50, M|66/198
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Primarina|[spread] p2b
+|-activate|p2a: Primarina|move: Protect
+|-damage|p2b: Farigiraf|60/100
+|move|p2b: Farigiraf|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|47/198
+|
+|-weather|none
+|-heal|p2a: Primarina|80/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|86/100|[from] item: Leftovers
+|-heal|p2b: Farigiraf|66/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|59/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798021913
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Primarina|Haze|p2a: Primarina
+|-clearallboost
+|move|p1b: Primarina|Moonblast|p2a: Primarina
+|-damage|p2a: Primarina|42/100
+|move|p2b: Farigiraf|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|138/187
+|-status|p1b: Primarina|par
+|
+|-heal|p1b: Primarina|149/187 par|[from] item: Leftovers
+|-heal|p2a: Primarina|48/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798021915
+|cant|p1b: Primarina|par
+|move|p2a: Primarina|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Heatran|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Primarina|121/187 par
+|faint|p1a: Heatran
+|move|p2b: Farigiraf|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|55/187 par
+|
+|-heal|p1b: Primarina|66/187 par|[from] item: Leftovers
+|-heal|p2a: Primarina|54/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798021915
+|switch|p1a: Froslass|Froslass-Mega, L50, F|39/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|8
+|
+|t:|1798021917
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2b: Farigiraf|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|21/187 par
+|move|p2a: Primarina|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Primarina|60/100|[from] item: Leftovers
+|-heal|p1b: Primarina|32/187 par|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798021920
+|cant|p1b: Primarina|par
+|move|p2b: Farigiraf|Psychic|p1b: Primarina
+|-damage|p1b: Primarina|10/187 par
+|move|p2a: Primarina|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Opponent

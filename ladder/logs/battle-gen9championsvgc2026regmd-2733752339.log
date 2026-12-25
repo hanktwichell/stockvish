@@ -1,0 +1,138 @@
+|t:|1798106662
+|gametype|doubles
+|player|p1|Opponent|102|1636
+|player|p2|Stockvishy|266|1738
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798106670
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798106709
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2a: Floette
+|-damage|p2a: Floette|23/173
+|-damage|p1b: Basculegion|75/100|[from] Recoil
+|move|p1a: Pelipper|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Incineroar|Parting Shot|p1a: Pelipper
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1a: Pelipper|spa|1
+|
+|t:|1798106711
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798106713
+|switch|p2a: Garchomp|Garchomp, L50, F|183/183
+|turn|2
+|
+|t:|1798106740
+|move|p1b: Basculegion|Wave Crash|p2a: Garchomp
+|-damage|p2a: Garchomp|30/183
+|-damage|p1b: Basculegion|62/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1b: Basculegion|37/100|[from] Recoil
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Pelipper|Weather Ball|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798106742
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|3
+|
+|t:|1798106765
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|81/100
+|cant|p1a: Pelipper|flinch
+|move|p1b: Archaludon|Dragon Pulse|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798106787
+|move|p2b: Dragapult|Draco Meteor|p1b: Archaludon
+|-damage|p1b: Archaludon|38/100
+|-unboost|p2b: Dragapult|spa|2
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2b: Dragapult|133/165|[from] item: Life Orb
+|move|p1a: Pelipper|Weather Ball|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|8/172
+|move|p2a: Incineroar|Throat Chop|p1a: Pelipper
+|-damage|p1a: Pelipper|28/100
+|-start|p1a: Pelipper|Throat Chop|[silent]
+|move|p1b: Archaludon|Dragon Pulse|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|44/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798106793
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Incineroar|Throat Chop|p1b: Archaludon
+|-damage|p1b: Archaludon|22/100
+|-start|p1b: Archaludon|Throat Chop|[silent]
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

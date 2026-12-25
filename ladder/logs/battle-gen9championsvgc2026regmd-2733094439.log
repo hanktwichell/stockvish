@@ -1,0 +1,104 @@
+|t:|1797983955
+|gametype|doubles
+|player|p1|Opponent|1|1718
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797983964
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p2b: Raichu
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797983975
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Raichu|Zap Cannon|p1a: Gardevoir
+|-damage|p1a: Gardevoir|26/100
+|-status|p1a: Gardevoir|par
+|move|p2a: Ninetales|Blizzard|p1b: Talonflame|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|0 fnt
+|-damage|p1b: Talonflame|40/100
+|faint|p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797983978
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|2
+|
+|t:|1797983982
+|move|p2b: Raichu|Zap Cannon|p1b: Talonflame
+|-supereffective|p1b: Talonflame|1
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|move|p2a: Ninetales|Blizzard|p1a: Indeedee
+|-damage|p1a: Indeedee|51/100
+|move|p1a: Indeedee|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|53/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797983985
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1797983988
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Indeedee|[spread] p1b
+|-activate|p1a: Indeedee|move: Protect
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|21/100
+|move|p1b: Regidrago|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|81/150
+|-damage|p1b: Regidrago|11/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797983993
+|move|p1a: Indeedee|Protect||[still]
+|-fail|p1a: Indeedee
+|move|p2b: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2a: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

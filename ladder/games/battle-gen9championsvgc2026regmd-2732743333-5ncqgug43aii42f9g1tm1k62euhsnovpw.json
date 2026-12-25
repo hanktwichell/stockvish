@@ -1,0 +1,275 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732743333-5ncqgug43aii42f9g1tm1k62euhsnovpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T07:54:32.000Z",
+ "version": "1.3",
+ "arm": "erratic",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1499,
+  "ratingAfter": 1510,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Regieleki",
+   "Froslass",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regieleki",
+   "Froslass"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Protect",
+     "Explosion"
+    ],
+    "item": "Normal Gem",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1328,
+  "preview": [
+   "Sceptile",
+   "Jolteon",
+   "Indeedee-F",
+   "Pelipper",
+   "Swampert",
+   "Sneasler"
+  ],
+  "brought": [
+   "Sceptile",
+   "Jolteon",
+   "Indeedee-F",
+   "Sneasler"
+  ],
+  "leads": [
+   "Sceptile",
+   "Jolteon"
+  ],
+  "revealed": [
+   {
+    "species": "Sceptile",
+    "moves": [
+     "Energy Ball"
+    ],
+    "item": "Sceptilite",
+    "ability": null,
+    "mega": "Sceptile-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Jolteon",
+    "moves": [
+     "Shadow Ball",
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Swords Dance"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=mem-v1.3.json:style=erratic:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1356",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.915",
+    "oppbring {\"mons\":[{\"name\":\"Sceptile\",\"lead\":0.159,\"bring\":0.323},{\"name\":\"Jolteon\",\"lead\":0.394,\"bring\":0.655},{\"name\":\"Indeedee-F\",\"lead\":0.314,\"bring\":0.722},{\"name\":\"Pelipper\",\"lead\":0.380,\"bring\":0.867},{\"name\":\"Swampert\",\"lead\":0.299,\"bring\":0.662},{\"name\":\"Sneasler\",\"lead\":0.454,\"bring\":0.770}],\"leads\":[{\"lead\":[\"Jolteon\",\"Sneasler\"],\"p\":0.172},{\"lead\":[\"Pelipper\",\"Swampert\"],\"p\":0.167},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.099},{\"lead\":[\"Jolteon\",\"Indeedee-F\"],\"p\":0.091},{\"lead\":[\"Pelipper\",\"Sneasler\"],\"p\":0.087}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1356",
+     "p": 0.71
+    },
+    {
+     "choice": "team 1435",
+     "p": 0.268
+    },
+    {
+     "choice": "team 1235",
+     "p": 0.01
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 2 mega",
+   "engine": true,
+   "info": [
+    "sims 65503 rows 47 cols 61 dets 4 value 0.848 time 2018 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1 mega",
+     "p": 0.555
+    },
+    {
+     "choice": "move 4, move 2 mega",
+     "p": 0.436
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 144693 rows 2 cols 2 dets 4 value 0.879 time 2014 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 110188 rows 39 cols 34 dets 4 value 0.917 time 2004 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.461
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.317
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.191
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.028
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 183917 rows 16 cols 4 dets 4 value 0.997 time 2001 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

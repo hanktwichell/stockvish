@@ -1,0 +1,170 @@
+|t:|1798082522
+|gametype|doubles
+|player|p1|Stockvishy|266|1725
+|player|p2|Opponent|265|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798082533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Sneasler|Sneasler, L50, F|157/157
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798082556
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Make It Rain|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|82/137
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798082556
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798082574
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Tyranitar
+|-damage|p2b: Tyranitar|57/100
+|-status|p2b: Tyranitar|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|148/157|[from] Sandstorm
+|-damage|p1a: Raichu|74/137|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798082589
+|switch|p2b: Gholdengo|Gholdengo, L50|90/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|66/137|[from] Sandstorm
+|upkeep
+|
+|t:|1798082591
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|player|p1|
+|
+|t:|1798082609
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|30/100
+|-status|p2b: Gholdengo|par
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|58/137|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2a: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|66/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|35/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798082633
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|58/137|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1a: Raichu|66/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798082633
+|switch|p2a: Tyranitar|Tyranitar, L50, M|57/100 par
+|turn|6
+|
+|t:|1798082638
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|none
+|-heal|p1a: Raichu|74/137|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|63/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798082643
+|move|p2a: Tyranitar|Protect||[still]
+|-fail|p2a: Tyranitar
+|move|p1a: Raichu|Focus Blast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|win|Stockvishy

@@ -1,0 +1,190 @@
+|t:|1798131196
+|gametype|doubles
+|player|p1|Stockvishy|266|1664
+|player|p2|Opponent|169|1814
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798131205
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|196/196
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798131208
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Sneasler|Fake Out|p1b: Pelipper
+|-damage|p1b: Pelipper|146/166
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Golisopod
+|-damage|p2b: Golisopod|47/100
+|cant|p1b: Pelipper|flinch
+|move|p2b: Golisopod|Leech Life|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|92/166
+|-heal|p2b: Golisopod|64/100|[from] drain|[of] p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798131212
+|move|p1b: Pelipper|Helping Hand|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Helping Hand|[of] p1b: Pelipper
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|62/196
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798131214
+|move|p2b: Golisopod|Sucker Punch|p1b: Pelipper
+|-damage|p1b: Pelipper|26/166
+|move|p2a: Sneasler|Dire Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798131216
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798131219
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|move|p1b: Raichu|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|94/100
+|cant|p2b: Dondozo|flinch
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|43/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Dondozo|49/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798131221
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Raichu|Volt Tackle|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798131223
+|move|p1b: Raichu|Volt Switch|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|26/100
+|
+|t:|1798131224
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195|[from] Volt Switch
+|move|p2b: Dondozo|Earthquake|p1a: Archaludon|[spread] p1a,p1b
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Basculegion|77/195
+|faint|p1a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Dondozo|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131225
+|switch|p1a: Raichu|Raichu-Mega-X, L50, F|137/137
+|turn|7
+|
+|t:|1798131227
+|move|p1b: Basculegion|Last Respects|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1a: Raichu|Volt Tackle|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|-damage|p1a: Raichu|79/137|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798131227
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798131229
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Raichu|Feint|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Feint
+|-damage|p2a: Sneasler|82/100
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

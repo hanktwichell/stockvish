@@ -1,0 +1,90 @@
+|t:|1798103925
+|gametype|doubles
+|player|p1|Opponent|1|1067
+|player|p2|StockvishSalamence|266|1084
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Aurorus, L50, F, shiny|
+|poke|p1|Aerodactyl, L50, F, shiny|
+|poke|p1|Tyrantrum, L50, M, shiny|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Heatran, L50, M, shiny|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798103961
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Aurorus|Aurorus, L50, F, shiny|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M, shiny|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Aurorus
+|turn|1
+|
+|t:|1798103966
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Quick Guard|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Quick Guard
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Aurorus|Blizzard|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|111/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|123/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103976
+|switch|p1b: Heatran|Heatran, L50, M, shiny|100/100
+|turn|2
+|
+|t:|1798103991
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M, shiny
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2b: Rillaboom|Wood Hammer|p1a: Aurorus
+|-supereffective|p1a: Aurorus|1
+|-enditem|p1a: Aurorus|Focus Sash
+|-damage|p1a: Aurorus|1/100
+|-damage|p2b: Rillaboom|47/207|[from] Recoil
+|move|p1a: Aurorus|Aurora Veil|p1a: Aurorus
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|59/207|[from] Grassy Terrain
+|-heal|p1a: Aurorus|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103996
+|switch|p1b: Tyrantrum|Tyrantrum, L50, M, shiny|100/100
+|turn|3
+|player|p1|
+|-message|Opponent lost due to inactivity.
+|
+|win|StockvishSalamence

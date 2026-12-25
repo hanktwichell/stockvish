@@ -1,0 +1,256 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733376651",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T15:41:42.000Z",
+ "version": "tyranitar-1.3",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733376651",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1289,
+  "ratingAfter": 1311,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu",
+   "Kingambit"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1243,
+  "preview": [
+   "Gliscor",
+   "Meganium",
+   "Tyranitar",
+   "Farigiraf",
+   "Slowking",
+   "Raichu"
+  ],
+  "brought": [
+   "Gliscor",
+   "Tyranitar",
+   "Slowking",
+   "Raichu"
+  ],
+  "leads": [
+   "Gliscor",
+   "Tyranitar"
+  ],
+  "revealed": [
+   {
+    "species": "Gliscor",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Slowking",
+    "moves": [
+     "Scald"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:tp:path=tyranitar-v1.3/tyranitar-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1345",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.660"
+   ],
+   "policy": [
+    {
+     "choice": "team 1345",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 2 mega",
+   "engine": true,
+   "info": [
+    "sims 273914 nodes 1542 worlds 8 depth 2.7 value 0.919 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.855",
+    "sims 374092 nodes 2184 worlds 8 depth 2.7 value 0.863 trust 0.85 ladder 0.44"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.903",
+    "sims 313958 nodes 2574 worlds 8 depth 2.8 value 0.969 trust 0.90 ladder 0.56"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.913",
+    "sims 265999 nodes 4019 worlds 8 depth 2.7 value 0.963 trust 0.91 ladder 0.58"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.884",
+    "sims 402416 nodes 8820 worlds 8 depth 3.1 value 1.000 trust 0.88 ladder 0.55"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.5
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.5
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

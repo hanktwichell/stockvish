@@ -13,7 +13,7 @@ import type { SetFactory } from '../data/sets.ts';
 import type { Board, MonBoard, SideBoard } from './types.ts';
 import { createBattle } from './state.ts';
 import { buildWorlds, validateBoard } from './worlds.ts';
-import { jointActions, describeAction, forcedSwitchChoices } from './choices.ts';
+import { jointActions, describeAction, forcedSwitchChoices, isReviving } from './choices.ts';
 import { policyChoice } from './policy.ts';
 import { makeRng } from '../data/sets.ts';
 
@@ -31,6 +31,8 @@ export interface PlayedTurn {
    */
   pending?: {
     stage: number; mine?: TurnOption[]; opp?: TurnOption[]; endOfTurn: boolean;
+    /** Sides whose pick is a fainted teammate for Revival Blessing to bring back, not a switch. */
+    revive?: { mine?: boolean; opp?: boolean };
     /** The heuristic player's pick for each side that must choose (the least threatened, most threatening replacement). */
     suggested: { mine?: string; opp?: string };
   };
@@ -88,11 +90,12 @@ export function playTurn(board: Board, factory: SetFactory, mine: string, opp: s
     const side = battle.sides[i];
     return forcedSwitchChoices(battle, i).map(c => ({
       choice: c,
-      labels: c.split(', ').map((x, slot) => x.startsWith('switch ') ? `${side.active[slot]?.species.name || 'slot ' + (slot + 1)} → ${side.pokemon[Number(x.slice(7)) - 1].species.name}` : '').filter(Boolean),
+      labels: c.split(', ').map((x, slot) => x.startsWith('switch ') ? `${side.active[slot]?.species.name || 'slot ' + (slot + 1)} ${isReviving(side, slot) ? 'revives' : '→'} ${side.pokemon[Number(x.slice(7)) - 1].species.name}` : '').filter(Boolean),
     }));
   };
   const suggest = (i: number) => (needs()[i] ? policyChoice(battle, i, makeRng(seed * 7 + stage)) : undefined);
-  const pending = needs().some(Boolean) ? { stage, mine: choicesFor(0), opp: choicesFor(1), endOfTurn: endOfTurn(), suggested: { mine: suggest(0), opp: suggest(1) } } : null;
+  const revives = (i: number) => needs()[i] && battle.sides[i].activeRequest.forceSwitch.some((f: boolean, slot: number) => f && isReviving(battle.sides[i], slot));
+  const pending = needs().some(Boolean) ? { stage, mine: choicesFor(0), opp: choicesFor(1), endOfTurn: endOfTurn(), ...(revives(0) || revives(1) ? { revive: { mine: revives(0), opp: revives(1) } } : {}), suggested: { mine: suggest(0), opp: suggest(1) } } : null;
   const reveals = revealsIn(battle.log);
 
   const out: Board = JSON.parse(JSON.stringify(board));
@@ -165,6 +168,7 @@ function readMon(battle: PSBattle, p: PSPokemon, orig: MonBoard, slot: 0 | 1 | n
     protectedLastTurn: !!v.stall,
     notFirstTurn: p.isActive && p.activeMoveActions > 0,
   };
+  if (p.moveSlots.some((x: any) => x.id === 'revivalblessing' && x.pp <= 0)) m.revivalUsed = true;
   if (slot !== null || p.fainted || p.previouslySwitchedIn) m.brought = true;
   for (const k of ['encore', 'substituteHp', 'perishCount', 'taunted', 'disabled', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging', 'charging', 'confused', 'lockedMove'] as const) delete m[k];
   if (p.isActive && !p.fainted) {
@@ -221,7 +225,8 @@ function describeLog(battle: PSBattle, log: string[]): string[] {
       case 'move': out.push(`${who(a[1])} used ${a[2]}${a[3] && !/^\[/.test(a[3]) && a[3] !== a[1] ? ` → ${who(a[3]).replace(/^(Your|Their)/, x => x.toLowerCase())}` : ''}${a.some(x => x.startsWith('[spread]')) ? ' (spread)' : ''}`); break;
       case 'switch': case 'drag': out.push(`${who(a[1])} came in`); break;
       case '-damage': out.push(`  ${who(a[1])} → ${pct(a[2])}${from(a)}`); break;
-      case '-heal': out.push(`  ${who(a[1])} healed to ${pct(a[2])}${from(a)}`); break;
+      case '-heal': if (a.includes('[from] move: Revival Blessing')) { out.push(`  ${who(a[1])} was revived with ${pct(a[2])}`); break; }
+        out.push(`  ${who(a[1])} healed to ${pct(a[2])}${from(a)}`); break;
       case 'faint': out.push(`  ${who(a[1])} fainted`); break;
       case '-crit': out.push(`  critical hit on ${who(a[1])}`); break;
       case '-supereffective': out.push(`  super effective on ${low(who(a[1]))}`); break;

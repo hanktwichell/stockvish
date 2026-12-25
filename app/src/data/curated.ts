@@ -6,11 +6,20 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadLists } from './usage.ts';
+import type { Lists } from './lists.ts';
+import { rateResults, type Results, type Standing } from './results.ts';
 
 export interface CuratedTeam { id: string; name: string; blurb: string; rank: number | null; species: string[]; paste: string }
-export interface EventTeam { place: number | null; player: string; record: string; pokemon: string[]; megaForms: string[] }
+export interface EventTeam {
+  place: number | null; player: string; record: string; pokemon: string[]; megaForms: string[];
+  /** Their exact list (with usual stat points), where the event published it (scripts/fetch-lists.ts). */
+  paste?: string;
+}
 export interface EventTop { name: string; date: string; kind: string; players: number | null; source: string; teams: EventTeam[] }
-export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[] }
+/** Real teams with their whole lists to test against (scripts/build-meta.ts): the field forecast for the next major, or the top cuts of a past regulation's majors. */
+export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: { event: string; date: string; place: number | null; species: string[]; paste: string }[] }
+export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null; field?: Field | null }
 
 export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../teambuilder');
@@ -64,25 +73,41 @@ function readTeams(regulation: string): CuratedTeam[] {
   return out.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.name.localeCompare(b.name));
 }
 
-function readEvents(regulation: string): EventTop[] {
+/** Each Pokémon as its Mega forme if it Mega Evolved (no two of a team are the same Pokémon). */
+const withMegas = (pokemon: string[], megaForms: string[]): string[] => {
+  const base = (s: string) => s.replace(/-Mega.*$/, '').split('-')[0];
+  return pokemon.map(n => megaForms.find(f => base(f) === base(n)) || n);
+};
+
+/** "M-D" → "M-C" */
+const regulationBefore = (r: string): string | null => (/^M-[B-Z]$/.test(r) ? `M-${String.fromCharCode(r.charCodeAt(2) - 1)}` : null);
+
+function readEvents(regulation: string, lists: Lists | null = null): { events: EventTop[]; results: Results | null } {
   const dir = path.join(TEAMBUILDER_DIR, 'meta/events');
-  if (!existsSync(dir)) return [];
-  const events: EventTop[] = [];
+  if (!existsSync(dir)) return { events: [], results: null };
+  const events: EventTop[] = [], standings: Standing[] = [];
   for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
     let e: any;
     try { e = JSON.parse(readFileSync(path.join(dir, f), 'utf8')); } catch { continue; }
     if (e.regulation !== regulation || !Array.isArray(e.teams)) continue;
+    // Only the online events list every player; the others' top cuts all did well, which says nothing about the six.
+    if (e.kind === 'online') for (const t of e.teams) {
+      const [wins, losses] = String(t.record || '').split('-').map(Number);
+      if (Array.isArray(t.pokemon) && t.pokemon.length === 6 && wins + losses > 0) standings.push({ event: f, species: withMegas(t.pokemon, t.megaForms || []), wins, losses });
+    }
     const teams: EventTeam[] = e.teams.filter((t: any) => t.place && Array.isArray(t.pokemon) && t.pokemon.length >= 4)
       .sort((a: any, b: any) => a.place - b.place).slice(0, TOP)
-      .map((t: any) => ({ place: t.place, player: String(t.player || ''), record: String(t.record || ''), pokemon: t.pokemon, megaForms: t.megaForms || [] }));
+      .map((t: any) => ({ ...(lists?.top[f.slice(0, -5)]?.[t.place] ? { paste: lists.top[f.slice(0, -5)][t.place] } : {}), place: t.place, player: String(t.player || ''), record: String(t.record || ''), pokemon: t.pokemon, megaForms: t.megaForms || [] }));
     if (teams.length) events.push({ name: String(e.name).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim(), date: String(e.date), kind: String(e.kind || ''), players: e.players ?? null, source: String(e.source || ''), teams });
   }
-  return events.sort((a, b) => b.date.localeCompare(a.date) || (b.players ?? 0) - (a.players ?? 0)).slice(0, EVENTS);
+  const before = regulationBefore(regulation);
+  return { events: events.sort((a, b) => b.date.localeCompare(a.date) || (b.players ?? 0) - (a.players ?? 0)).slice(0, EVENTS), results: rateResults(standings, before ? readEvents(before).results : null) };
 }
 
 export async function loadCurated(formatId: string): Promise<Curated | null> {
   const regulation = regulationOf(formatId);
   if (!regulation) return null;
-  const teams = readTeams(regulation), events = readEvents(regulation);
-  return teams.length || events.length ? { regulation, teams, events } : null;
+  const teams = readTeams(regulation), { events, results } = readEvents(regulation, loadLists(formatId));
+  const f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'field', `${formatId}.json`), field: Field | null = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+  return teams.length || events.length || results || field ? { regulation, teams, events, results, field } : null;
 }

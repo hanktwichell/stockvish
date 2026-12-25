@@ -1,0 +1,106 @@
+|t:|1797926670
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1423
+|player|p2|Stockvishy|266|1429
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797926696
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Trixie|Whimsicott, L50, F, shiny|100/100
+|switch|p1b: Harambe|Rillaboom, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Harambe
+|turn|1
+|
+|t:|1797926701
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Trixie|Tailwind|p1a: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regieleki|Electroweb|p1b: Harambe|[spread] p1a,p1b
+|-resisted|p1a: Trixie|1
+|-resisted|p1b: Harambe|1
+|-damage|p1a: Trixie|86/100
+|-damage|p1b: Harambe|91/100
+|-unboost|p1a: Trixie|spe|1
+|-unboost|p1b: Harambe|spe|1
+|move|p2b: Froslass|Blizzard|p1b: Harambe|[spread] p1a,p1b
+|-supereffective|p1a: Trixie|1
+|-supereffective|p1b: Harambe|1
+|-damage|p1a: Trixie|0 fnt
+|-damage|p1b: Harambe|1/100
+|faint|p1a: Trixie
+|move|p1b: Harambe|Wood Hammer|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Harambe|0 fnt|[from] Recoil
+|faint|p1b: Harambe
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926716
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|switch|p1a: Burpy|Charizard, L50, M, shiny|100/100
+|switch|p1b: Longclaw|Sneasler, L50, M, shiny|100/100
+|turn|2
+|
+|t:|1797926724
+|detailschange|p1a: Burpy|Charizard-Mega-Y, L50, M, shiny
+|-mega|p1a: Burpy|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Burpy
+|move|p1b: Longclaw|Rock Slide|p2a: Regieleki|[spread] p2a,p2b
+|-crit|p2b: Basculegion
+|-damage|p2a: Regieleki|67/157
+|-damage|p2b: Basculegion|128/227
+|-damage|p1b: Longclaw|90/100|[from] item: Life Orb
+|move|p1a: Burpy|Heat Wave|p2b: Basculegion|[spread] 
+|-miss|p1a: Burpy|p2a: Regieleki
+|-miss|p1a: Burpy|p2b: Basculegion
+|move|p2a: Regieleki|Explosion|p1a: Burpy|[spread] p1a,p1b
+|-immune|p2b: Basculegion
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Burpy|24/100
+|-damage|p1b: Longclaw|0 fnt
+|faint|p2a: Regieleki
+|faint|p1b: Longclaw
+|cant|p2b: Basculegion|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Basculegion|142/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926726
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|turn|3
+|
+|t:|1797926735
+|move|p2b: Basculegion|Aqua Jet|p1a: Burpy
+|-supereffective|p1a: Burpy|1
+|-damage|p1a: Burpy|0 fnt
+|faint|p1a: Burpy
+|-damage|p2b: Basculegion|120/227|[from] item: Life Orb
+|
+|win|Stockvishy

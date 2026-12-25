@@ -1,16 +1,16 @@
 // Does the finder's view of a matchup predict real results? Every ladder game (../ladder/games.json) with
-// the finder's estimates for its two teams: finder-vs-ladder.ts <out> <games per matchup>. Read with finder-vs-ladder.py.
+// the finder's estimates for its two teams: finder-vs-ladder.ts <out> <games per matchup> [file for the matchups' pastes]. Read with finder-vs-ladder.py.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadUsage } from '../src/data/usage.ts';
-import { SetFactory, importTeam, makeRng } from '../src/data/sets.ts';
+import { SetFactory, exportTeam, importTeam, makeRng } from '../src/data/sets.ts';
 import { matchupTable, heuristicMatrix, type PickOption } from '../src/engine/preview.ts';
 import { solveZeroSum } from '../src/engine/nash.ts';
 import { getPool } from '../src/engine/pool.ts';
 import { toID, type PokemonSet } from '../src/ps.ts';
 import type { GameItem } from '../src/engine/sim.ts';
 
-const [out, kArg] = process.argv.slice(2), K = Number(kArg || 2), F = 'gen9championsvgc2026regmd';
+const [out, kArg, dump] = process.argv.slice(2), K = Number(kArg || 2), F = 'gen9championsvgc2026regmd';
 const root = path.join(import.meta.dirname, '../..');
 const games = JSON.parse(fs.readFileSync(path.join(root, 'ladder/games.json'), 'utf8')).games
   .filter((g: any) => g.oppTeam.length === 6 && g.oppRating && g.rating && /^(win|loss)$/.test(g.result));
@@ -80,7 +80,9 @@ if (items.length) {
   const res = await getPool().run({ type: 'games', key: 'finder' }, items);
   res.forEach((v, i) => { owner[i].sim += (Number.isNaN(v) ? 0.5 : v) / K; });
 }
-for (const r of rows) { const x = matchups.get(r.key)!; r.heur = x.heur; r.fit = x.fit; r.sim = K ? x.sim : null; delete r.key; }
+const keys = [...matchups.keys()];
+for (const r of rows) { const x = matchups.get(r.key)!; r.heur = x.heur; r.fit = x.fit; r.sim = K ? x.sim : null; r.m = keys.indexOf(r.key); delete r.key; }
+if (dump) fs.writeFileSync(dump, JSON.stringify([...matchups.values()].map(x => ({ a: exportTeam(x.mine), b: exportTeam(x.theirs) }))));
 fs.writeFileSync(out, JSON.stringify(rows));
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 process.exit(0);

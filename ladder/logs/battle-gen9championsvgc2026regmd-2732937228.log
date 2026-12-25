@@ -1,0 +1,228 @@
+|t:|1797961350
+|gametype|doubles
+|player|p1|Opponent|266|1844
+|player|p2|Stockvishy|266|1725
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797961353
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|1
+|
+|t:|1797961356
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797961358
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|81/168
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|43/100
+|
+|-heal|p1b: Dondozo|49/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797961361
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797961363
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|27/100
+|move|p1b: Dondozo|Order Up|p2a: Farigiraf
+|-damage|p2a: Farigiraf|114/226
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|1/100
+|
+|-heal|p1b: Dondozo|6/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797961365
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|12/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797961367
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2a: Basculegion|Last Respects|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|50/100g
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797961368
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|7
+|
+|t:|1797961371
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Tatsugiri|[spread] p1b
+|-activate|p1a: Tatsugiri|move: Protect
+|-damage|p1b: Golisopod|67/100
+|move|p2a: Basculegion|Last Respects|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|151/210
+|-heal|p1b: Golisopod|85/100|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1797961373
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2a: Basculegion|Aqua Jet|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|74/100
+|move|p1a: Tatsugiri|Dragon Pulse|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|98/210
+|-heal|p1b: Golisopod|90/100|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|
+|t:|1797961375
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|9
+|
+|t:|1797961377
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|78/100
+|move|p2b: Sneasler|Dire Claw|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|44/210
+|-heal|p1b: Golisopod|95/100|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1797961381
+|move|p2b: Sneasler|Dire Claw|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|move|p2a: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|38/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1797961382
+|switch|p1b: Cobalion|Cobalion, L50|100/100
+|
+|upkeep
+|
+|t:|1797961382
+|switch|p1a: Golisopod|Golisopod, L50, M|38/100
+|turn|11
+|
+|t:|1797961385
+|move|p1b: Cobalion|Protect|p1b: Cobalion
+|-singleturn|p1b: Cobalion|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Cobalion
+|-activate|p1b: Cobalion|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|turn|12
+|
+|t:|1797961387
+|switch|p2a: Farigiraf|Farigiraf, L50, F|114/226
+|move|p1b: Cobalion|Protect|p1b: Cobalion
+|-singleturn|p1b: Cobalion|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Cobalion
+|-activate|p1b: Cobalion|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1797961389
+|move|p2b: Sneasler|Close Combat|p1b: Cobalion
+|-supereffective|p1b: Cobalion|1
+|-damage|p1b: Cobalion|24/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Cobalion|Iron Defense|p1b: Cobalion
+|-boost|p1b: Cobalion|def|2
+|move|p2a: Farigiraf|Psychic|p1b: Cobalion
+|-damage|p1b: Cobalion|0 fnt
+|faint|p1b: Cobalion
+|
+|win|Stockvishy

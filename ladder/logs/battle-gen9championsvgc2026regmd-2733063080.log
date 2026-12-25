@@ -1,0 +1,174 @@
+|t:|1797978983
+|gametype|doubles
+|player|p1|Opponent|169|1641
+|player|p2|Stockvishy|266|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797978992
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797978994
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|33/100
+|move|p1a: Charizard|Weather Ball|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797978996
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1797978999
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Staraptor|123/189
+|-damage|p2b: Ceruledge|111/150
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Weather Ball|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797979001
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|48/100
+|-damage|p2a: Staraptor|92/189|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Charizard
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|110/150
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797979001
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1797979003
+|move|p2b: Ceruledge|Bitter Blade|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Regidrago
+|faint|p1b: Regidrago
+|move|p1a: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|125/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797979004
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1797979006
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797979008
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797979010
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797979012
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1797979014
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy

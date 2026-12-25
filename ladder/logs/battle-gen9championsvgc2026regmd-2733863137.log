@@ -1,0 +1,141 @@
+|t:|1798128573
+|gametype|doubles
+|player|p1|Opponent|1|1634
+|player|p2|Stockvishy|266|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798128582
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798128584
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Froslass|Blizzard|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Indeedee|87/177
+|move|p1a: Basculegion|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Basculegion|69/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798128586
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798128589
+|move|p1b: Froslass|Blizzard|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Basculegion|155/210
+|-damage|p2b: Dragonite|24/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798128590
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798128592
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|89/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|cant|p1b: Archaludon|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798128595
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|7/100
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Archaludon|Dragon Pulse|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798128595
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798128597
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|49/100
+|-status|p1a: Sneasler|par
+|-damage|p2a: Sneasler|110/155|[from] item: Life Orb
+|move|p1b: Archaludon|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|40/155
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Sneasler
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Opponent

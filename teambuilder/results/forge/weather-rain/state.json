@@ -1,0 +1,393 @@
+{
+ "name": "weather-rain",
+ "started": "2026-12-24T13:38:22.840Z",
+ "seed": "b5d77829b5",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "b5d77829b5",
+   "singles": 19,
+   "confirm": {
+    "incumbent": {
+     "id": "b5d77829b5",
+     "w": 259,
+     "n": 480,
+     "p": 0.5395833333333333,
+     "se": 0.022750144675465902
+    },
+    "finalists": [
+     {
+      "id": "77cdb63b81",
+      "label": "Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+      "w": 286,
+      "n": 480,
+      "p": 0.5958333333333333,
+      "se": 0.026553283197279398,
+      "diff": 0.050625,
+      "fast": {
+       "n": 480,
+       "diff": 0.05625,
+       "se": 0.02820887775581221
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.045,
+       "se": 0.044995184297625945
+      },
+      "guardRate": 0.605
+     },
+     {
+      "id": "40c4a05411",
+      "label": "Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Basculegion set: Choice Scarf, Aqua Jet / Flip Turn / Last Respects / Wave Crash",
+      "w": 286,
+      "n": 480,
+      "p": 0.5958333333333333,
+      "se": 0.02671287745288949,
+      "diff": 0.030625,
+      "fast": {
+       "n": 480,
+       "diff": 0.05625,
+       "se": 0.028598508850186256
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.005,
+       "se": 0.0451268941851551
+      },
+      "guardRate": 0.565
+     },
+     {
+      "id": "afec58ed92",
+      "label": "Basculegion: Flip Turn → Protect + Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11",
+      "w": 272,
+      "n": 480,
+      "p": 0.5666666666666667,
+      "se": 0.026684705479460905,
+      "diff": 0.0010416666666666664,
+      "fast": {
+       "n": 480,
+       "diff": 0.027083333333333334,
+       "se": 0.028399707539817746
+      },
+      "guard": {
+       "n": 200,
+       "diff": -0.025,
+       "se": 0.04518573489227659
+      },
+      "guardRate": 0.535
+     }
+    ]
+   },
+   "adopted": "77cdb63b81"
+  }
+ ],
+ "chain": [
+  {
+   "id": "b5d77829b5",
+   "label": "seed",
+   "changes": []
+  },
+  {
+   "id": "77cdb63b81",
+   "label": "Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+   "changes": [
+    "Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11",
+    "Raichu: Feint → Protect"
+   ],
+   "round": 1,
+   "confirm": {
+    "diff": 0.050625,
+    "se": 0.026553283197279398,
+    "p": 0.5958333333333333,
+    "n": 480
+   }
+  }
+ ],
+ "searchGames": 8960,
+ "heldOut": {
+  "77cdb63b81": {
+   "ok": true,
+   "mean": {
+    "diff": 0.01,
+    "se": 0.026413452427707203
+   }
+  }
+ },
+ "best": "77cdb63b81",
+ "finalGames": 2320,
+ "finals": {
+  "fit": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 400,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 920006,
+   "rows": [
+    {
+     "id": "b5d77829b5",
+     "label": "seed",
+     "w": 224,
+     "n": 400,
+     "p": 0.56,
+     "se": 0.02481934729198171,
+     "bySet": {
+      "ladder-field": {
+       "w": 224,
+       "n": 400,
+       "p": 0.56,
+       "se": 0.02481934729198171
+      }
+     },
+     "vsFinal": {
+      "n": 400,
+      "diff": -0.0375,
+      "se": 0.031768952094816866
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "77cdb63b81",
+     "label": "forge r1: Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+     "w": 239,
+     "n": 400,
+     "p": 0.5975,
+     "se": 0.024520081056146614,
+     "bySet": {
+      "ladder-field": {
+       "w": 239,
+       "n": 400,
+       "p": 0.5975,
+       "se": 0.024520081056146614
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 400,
+      "diff": 0.0375,
+      "se": 0.031768952094816866
+     }
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 920007,
+   "rows": [
+    {
+     "id": "b5d77829b5",
+     "label": "seed",
+     "w": 120,
+     "n": 200,
+     "p": 0.6,
+     "se": 0.034641016151377546,
+     "bySet": {
+      "ladder-field": {
+       "w": 120,
+       "n": 200,
+       "p": 0.6,
+       "se": 0.034641016151377546
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": 0.035,
+      "se": 0.04562993271999055
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "77cdb63b81",
+     "label": "forge r1: Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+     "w": 113,
+     "n": 200,
+     "p": 0.565,
+     "se": 0.03505531343462785,
+     "bySet": {
+      "ladder-field": {
+       "w": 113,
+       "n": 200,
+       "p": 0.565,
+       "se": 0.03505531343462785
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.035,
+      "se": 0.04562993271999055
+     }
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 920008,
+   "rows": [
+    {
+     "id": "b5d77829b5",
+     "label": "seed",
+     "w": 109,
+     "n": 200,
+     "p": 0.545,
+     "se": 0.035211858797853886,
+     "bySet": {
+      "holdout-dec": {
+       "w": 109,
+       "n": 200,
+       "p": 0.545,
+       "se": 0.035211858797853886
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.02,
+      "se": 0.04232153426582475
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "77cdb63b81",
+     "label": "forge r1: Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+     "w": 113,
+     "n": 200,
+     "p": 0.565,
+     "se": 0.03505531343462785,
+     "bySet": {
+      "holdout-dec": {
+       "w": 113,
+       "n": 200,
+       "p": 0.565,
+       "se": 0.03505531343462785
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.02,
+      "se": 0.04232153426582475
+     }
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 920009,
+   "rows": [
+    {
+     "id": "b5d77829b5",
+     "label": "seed",
+     "w": 104,
+     "n": 200,
+     "p": 0.52,
+     "se": 0.03532704346531139,
+     "bySet": {
+      "holdout-official": {
+       "w": 104,
+       "n": 200,
+       "p": 0.52,
+       "se": 0.03532704346531139
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": 0.015,
+      "se": 0.045290034218048725
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "77cdb63b81",
+     "label": "forge r1: Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+     "w": 101,
+     "n": 200,
+     "p": 0.505,
+     "se": 0.03535357124817803,
+     "bySet": {
+      "holdout-official": {
+       "w": 101,
+       "n": 200,
+       "p": 0.505,
+       "se": 0.03535357124817803
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.015,
+      "se": 0.045290034218048725
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 160,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 920010,
+   "rows": [
+    {
+     "id": "b5d77829b5",
+     "label": "seed",
+     "w": 73,
+     "n": 160,
+     "p": 0.45625,
+     "se": 0.03937686007511264,
+     "bySet": {
+      "holdout-official": {
+       "w": 73,
+       "n": 160,
+       "p": 0.45625,
+       "se": 0.03937686007511264
+      }
+     },
+     "vsFinal": {
+      "n": 160,
+      "diff": -0.025,
+      "se": 0.04936329365299037
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "77cdb63b81",
+     "label": "forge r1: Pelipper: Bold:31/0/0/0/25/10 → Modest:31/0/1/5/18/11 + Raichu: Feint → Protect",
+     "w": 77,
+     "n": 160,
+     "p": 0.48125,
+     "se": 0.03950066751809392,
+     "bySet": {
+      "holdout-official": {
+       "w": 77,
+       "n": 160,
+       "p": 0.48125,
+       "se": 0.03950066751809392
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 160,
+      "diff": 0.025,
+      "se": 0.04936329365299037
+     }
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-24T13:57:11.828Z",
+ "gamesUsed": 8960,
+ "finalGamesUsed": 2320
+}

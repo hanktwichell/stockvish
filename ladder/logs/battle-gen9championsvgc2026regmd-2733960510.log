@@ -1,0 +1,171 @@
+|t:|1798144062
+|gametype|doubles
+|player|p1|Stockvishy|266|1713
+|player|p2|Opponent|169|1734
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798144071
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798144073
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-damage|p1a: Dragonite|132/168
+|-status|p1a: Dragonite|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|58/100
+|-status|p2b: Basculegion|slp
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion|[spread] 
+|-miss|p1a: Dragonite|p2a: Sneasler
+|-miss|p1a: Dragonite|p2b: Basculegion
+|
+|-heal|p1b: Sneasler|149/155|[from] Grassy Terrain
+|-heal|p2b: Basculegion|64/100 slp|[from] Grassy Terrain
+|-damage|p1a: Dragonite|111/168 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798144076
+|cant|p2b: Basculegion|slp
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-damage|p1a: Dragonite|44/168 psn
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|19/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|134/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|6/100 slp
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|31/100 slp|[from] item: Sitrus Berry
+|
+|-heal|p2a: Sneasler|24/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|143/155|[from] Grassy Terrain
+|-heal|p2b: Basculegion|37/100 slp|[from] Grassy Terrain
+|-damage|p1a: Dragonite|23/168 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798144078
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|2/100
+|-damage|p2b: Basculegion|4/100 slp
+|-damage|p1b: Sneasler|128/155|[from] item: Life Orb
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|
+|-heal|p2a: Sneasler|8/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798144080
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1798144083
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p2a: Sneasler|14/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798144085
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Basculegion|123/210
+|-damage|p1b: Rillaboom|19/207
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|41/100
+|
+|-heal|p1a: Basculegion|136/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|31/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798144085
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798144088
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|83/100
+|move|p2b: Salamence|Draco Meteor|p1b: Rillaboom|[miss]
+|-miss|p2b: Salamence|p1b: Rillaboom
+|
+|-heal|p2a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|43/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798144090
+|move|p1b: Rillaboom|Grassy Glide|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|34/100
+|move|p2b: Salamence|Hyper Voice|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

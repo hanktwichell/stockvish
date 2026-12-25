@@ -1,0 +1,208 @@
+|t:|1797951627
+|gametype|doubles
+|player|p1|Opponent|emmet|1383
+|player|p2|Stockvishy|266|1482
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797951645
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797951650
+|move|p1b: Garchomp|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|112/202
+|-damage|p2b: Rillaboom|164/204
+|move|p2a: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|49/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|5/100
+|-damage|p2b: Rillaboom|112/204|[from] Recoil
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|55/204
+|
+|-heal|p2a: Arcanine|124/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|67/204|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|11/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797951657
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|move|p1b: Garchomp|Rock Slide|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|167/187
+|-damage|p2b: Rillaboom|25/204
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Annihilape|178/187|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|17/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951659
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1797951662
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Garchomp|Rock Slide|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Annihilape|163/187
+|-damage|p2b: Salamence|132/172
+|cant|p2b: Salamence|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|174/187|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|23/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797951667
+|move|p1b: Garchomp|Rock Slide|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Annihilape|164/187
+|-damage|p2b: Salamence|90/172
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Garchomp|56/100
+|faint|p1a: Farigiraf
+|cant|p2a: Annihilape|flinch
+|
+|-heal|p1b: Garchomp|62/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|175/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951673
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1797951680
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Annihilape|Rage Fist|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p2a: Annihilape|186/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797951682
+|switch|p1a: Garchomp|Garchomp, L50, M|62/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|124/202
+|turn|6
+|
+|t:|1797951691
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|75/100
+|move|p2a: Annihilape|Rage Fist|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Annihilape|163/187|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|upkeep
+|turn|7
+|
+|t:|1797951696
+|move|p1b: Heatran|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Rage Fist|p1b: Heatran
+|-end|p1b: Heatran|Substitute
+|
+|upkeep
+|turn|8
+|
+|t:|1797951699
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|50/100g
+|move|p2a: Annihilape|Drain Punch|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|-heal|p2a: Annihilape|185/187|[from] drain|[of] p1b: Heatran
+|
+|upkeep
+|turn|9
+|
+|t:|1797951704
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797951707
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|25/100
+|move|p2a: Annihilape|Drain Punch|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1b: Heatran
+|
+|upkeep
+|turn|11
+|
+|t:|1797951712
+|move|p1b: Heatran|Heat Wave|p2a: Annihilape
+|-damage|p2a: Annihilape|112/187
+|move|p2a: Annihilape|Drain Punch|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-heal|p2a: Annihilape|134/187|[from] drain|[of] p1b: Heatran
+|faint|p1b: Heatran
+|
+|win|Stockvishy

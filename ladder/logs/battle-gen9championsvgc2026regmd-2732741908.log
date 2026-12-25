@@ -1,0 +1,168 @@
+|t:|1797925716
+|gametype|doubles
+|player|p1|Opponent|1|1577
+|player|p2|Stockvishy|266|1541
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797925718
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797925721
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|15/227
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|8/100
+|-damage|p2b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925723
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797925725
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regieleki|Explosion|p1a: Kingambit|[spread] p2b,p1a
+|-activate|p1b: Sneasler|move: Protect
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p2b: Kingambit|1
+|-resisted|p1a: Kingambit|1
+|-damage|p2b: Kingambit|151/207
+|-damage|p1a: Kingambit|72/100
+|faint|p2a: Regieleki
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925726
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|turn|3
+|
+|t:|1797925728
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|64/100
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|108/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797925730
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|21/100
+|move|p2a: Whimsicott|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|51/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925730
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1797925732
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|none
+|upkeep
+|
+|t:|1797925732
+|switch|p1b: Froslass|Froslass-Mega, L50, F|8/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|6
+|
+|t:|1797925735
+|move|p2b: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797925738
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|49/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|52/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797925740
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen1|[silent]
+|
+|win|Opponent

@@ -1,0 +1,131 @@
+|t:|1797943366
+|gametype|doubles
+|player|p1|Opponent|2|1669
+|player|p2|Stockvishy|266|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797943369
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797943374
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|5/100
+|move|p1a: Whimsicott|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|103/177
+|move|p1b: Basculegion|Wave Crash|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1a: Whimsicott|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943384
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1797943389
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Whimsicott|[spread] 
+|-activate|p1a: Whimsicott|move: Protect
+|-miss|p2a: Sneasler|p1b: Charizard
+|move|p1b: Charizard|Weather Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Rillaboom|Wood Hammer|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|78/100
+|-damage|p2b: Rillaboom|194/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|206/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943389
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|turn|3
+|
+|t:|1797943391
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Excadrill|Rock Slide|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Whimsicott|64/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2b: Rillaboom|177/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797943393
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797943397
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|77/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|90/187
+|-damage|p2b: Rillaboom|67/207
+|-damage|p1a: Regidrago|67/100|[from] item: Life Orb
+|move|p1b: Charizard|Heat Wave|p2a: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Excadrill|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Excadrill|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Excadrill
+|faint|p2b: Rillaboom
+|
+|win|Opponent

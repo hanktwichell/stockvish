@@ -1,0 +1,160 @@
+|t:|1798035278
+|gametype|doubles
+|player|p1|Opponent|266|1670
+|player|p2|Stockvishy|266|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798035341
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798035370
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|148/168
+|move|p2b: Dragonite|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|52/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798035400
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Charizard|Weather Ball|p2a: Farigiraf
+|-damage|p2a: Farigiraf|85/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|141/224|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|41/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798035430
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Basculegion|Last Respects|p2b: Dragonite
+|-damage|p2b: Dragonite|70/168
+|move|p2b: Dragonite|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Sneasler|38/100
+|-damage|p1b: Basculegion|17/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798035455
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798035484
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798035510
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798035537
+|switch|p2b: Farigiraf|Farigiraf, L50, M|141/224
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|52/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Basculegion|Liquidation|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Farigiraf
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798035539
+|switch|p1a: Sneasler|Sneasler, L50, F|38/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|70/168
+|turn|7
+|
+|t:|1798035569
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

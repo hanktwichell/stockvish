@@ -2,7 +2,7 @@
  * Browser build of src/engine/pool.ts: the same chunked pool over Web Workers. Each worker loads
  * its own copy of the simulator (tens of MB), so the pool is smaller than on the desktop.
  */
-type Task = { type: 'pairs' | 'rollouts' | 'games' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
+type Task = { type: 'pairs' | 'rollouts' | 'games' | 'matches' | 'picks' | 'lookahead'; key: string; json?: string; extraTurns?: number; k?: number };
 interface Job { msg: any; resolve: (v: number[]) => void; reject: (e: Error) => void }
 
 /** One worker per spare core, fewer on low-memory devices (each holds a copy of the simulator). */
@@ -71,7 +71,7 @@ export class SimPool {
 
   async run<T>(task: Task, items: T[], onProgress?: (done: number, total: number) => void): Promise<number[]> {
     if (!items.length) return [];
-    const chunk = Math.max(1, Math.min(task.type === 'pairs' ? 24 : task.type === 'lookahead' ? 2 : 4, Math.ceil(items.length / (this.size * 3))));
+    const chunk = Math.max(1, Math.min(task.type === 'pairs' ? 24 : task.type === 'lookahead' ? 2 : task.type === 'matches' ? 64 : 4, Math.ceil(items.length / (this.size * (task.type === 'matches' ? 8 : 3)))));
     const chunks: T[][] = [];
     for (let i = 0; i < items.length; i += chunk) chunks.push(items.slice(i, i + chunk));
     let done = 0;

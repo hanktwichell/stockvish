@@ -1,0 +1,214 @@
+|t:|1797961907
+|gametype|doubles
+|player|p1|Stockvishy|266|1732
+|player|p2|Opponent|266|1826
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797961911
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Cobalion|Cobalion, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Cobalion|Grassy Seed
+|-boost|p2b: Cobalion|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797961915
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Garchomp|Earth Power|p2b: Cobalion
+|-supereffective|p2b: Cobalion|1
+|-damage|p2b: Cobalion|18/100
+|move|p2b: Cobalion|Iron Defense|p2b: Cobalion
+|-boost|p2b: Cobalion|def|2
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2b: Cobalion|24/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797961917
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1b: Garchomp|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|74/100
+|move|p2a: Dondozo|Order Up|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-boost|p2a: Dondozo|atk|1
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|11/100
+|-damage|p1a: Rillaboom|156/204|[from] Recoil
+|
+|-heal|p2a: Dondozo|17/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|23/100|[from] item: Leftovers
+|-heal|p1a: Rillaboom|168/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961920
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797961922
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|29/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|36/100|[from] item: Leftovers
+|-heal|p1a: Rillaboom|180/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797961926
+|move|p2a: Dondozo|Protect||[still]
+|-fail|p2a: Dondozo
+|move|p1a: Rillaboom|Grassy Glide|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|7/100
+|move|p1b: Sneasler|Dire Claw|p2a: Dondozo
+|-crit|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|-heal|p1a: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961926
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|5
+|
+|t:|1797961928
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p2a: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|117/172
+|
+|-heal|p1a: Incineroar|127/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797961931
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1a: Incineroar|Fake Out|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|84/100
+|move|p1b: Sneasler|Dire Claw|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|36/100
+|cant|p2b: Tatsugiri|flinch
+|move|p2a: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|72/172
+|
+|upkeep
+|turn|7
+|
+|t:|1797961933
+|switch|p2b: Cobalion|Cobalion, L50|24/100
+|move|p1b: Sneasler|Dire Claw|p2b: Cobalion
+|-immune|p2b: Cobalion
+|move|p1a: Incineroar|Flare Blitz|p2a: Golisopod
+|-damage|p2a: Golisopod|52/100
+|-damage|p1a: Incineroar|46/172|[from] Recoil
+|move|p2a: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-heal|p2a: Golisopod|66/100|[from] drain|[of] p1a: Incineroar
+|faint|p1a: Incineroar
+|
+|upkeep
+|
+|t:|1797961933
+|switch|p1a: Rillaboom|Rillaboom, L50, F|192/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1797961936
+|move|p2b: Cobalion|Protect|p2b: Cobalion
+|-singleturn|p2b: Cobalion|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Cobalion
+|-activate|p2b: Cobalion|move: Protect
+|
+|-heal|p2b: Cobalion|30/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2a: Golisopod|72/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797961938
+|move|p1b: Sneasler|Close Combat|p2b: Cobalion
+|-supereffective|p2b: Cobalion|1
+|-damage|p2b: Cobalion|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Cobalion
+|move|p1a: Rillaboom|Wood Hammer|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Rillaboom|164/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|176/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797961939
+|switch|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|36/100
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|turn|10
+|
+|t:|1797961941
+|move|p1b: Sneasler|Close Combat|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Tatsugiri
+|
+|win|Stockvishy

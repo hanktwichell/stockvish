@@ -1,0 +1,296 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733852941",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T15:41:40.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733852941",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1742,
+  "ratingAfter": 1723,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Sneasler",
+   "Indeedee-F",
+   "Charizard",
+   "Regidrago"
+  ],
+  "leads": [
+   "Sneasler",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Protect"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1759,
+  "preview": [
+   "Regidrago",
+   "Golisopod",
+   "Farigiraf",
+   "Primarina",
+   "Sneasler",
+   "Torkoal"
+  ],
+  "brought": [
+   "Regidrago",
+   "Farigiraf",
+   "Golisopod"
+  ],
+  "leads": [
+   "Regidrago",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Psychic",
+     "Thunderbolt"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Leech Life",
+     "Sucker Punch"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2536",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.627",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.510,\"bring\":0.759},{\"name\":\"Golisopod\",\"lead\":0.374,\"bring\":0.743},{\"name\":\"Farigiraf\",\"lead\":0.538,\"bring\":0.761},{\"name\":\"Primarina\",\"lead\":0.135,\"bring\":0.721},{\"name\":\"Sneasler\",\"lead\":0.361,\"bring\":0.535},{\"name\":\"Torkoal\",\"lead\":0.082,\"bring\":0.480}],\"leads\":[{\"lead\":[\"Regidrago\",\"Farigiraf\"],\"p\":0.212},{\"lead\":[\"Golisopod\",\"Farigiraf\"],\"p\":0.135},{\"lead\":[\"Regidrago\",\"Golisopod\"],\"p\":0.131},{\"lead\":[\"Farigiraf\",\"Sneasler\"],\"p\":0.129},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.104}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2536",
+     "p": 0.976
+    },
+    {
+     "choice": "team 2534",
+     "p": 0.024
+    }
+   ],
+   "memory": 252
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 46765 rows 61 cols 70 dets 4 value 0.508 time 2087 human 0.831"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.935
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.047
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.013
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.980",
+    "sims 45151 rows 61 cols 62 dets 4 value 0.253 time 2099 human 0.882"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.736
+    },
+    {
+     "choice": "switch 4, switch 3",
+     "p": 0.263
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 mega",
+   "engine": true,
+   "info": [
+    "belief 0.995",
+    "sims 58388 rows 54 cols 62 dets 4 value 0.536 time 2073 human 0.896"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 53414 rows 2 cols 1 dets 4 value 0.054 time 2001 human 0.896"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.995",
+    "sims 39186 rows 48 cols 62 dets 4 value 0.166 time 2060 human 0.896"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.995",
+    "sims 80411 rows 30 cols 62 dets 4 value 0.002 time 2009 human 0.896"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.817
+    },
+    {
+     "choice": "move 2 1, move 2",
+     "p": 0.161
+    },
+    {
+     "choice": "move 3, move 2",
+     "p": 0.022
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+|t:|1798028893
+|gametype|doubles
+|player|p1|Stockvishy|266|1722
+|player|p2|Opponent|169|1595
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Blaziken, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798028919
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|199/199
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Blaziken|Blaziken, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Blaziken|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798028930
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Blaziken|Blaziken-Mega, L50, F
+|-mega|p2a: Blaziken|Blaziken|Blazikenite
+|move|p2a: Blaziken|Detect|p2a: Blaziken
+|-singleturn|p2a: Blaziken|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Blaziken
+|-activate|p2a: Blaziken|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|10/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|35/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|133/199|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|41/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|145/199|[from] Grassy Terrain
+|-ability|p2a: Blaziken|Speed Boost|boost
+|-boost|p2a: Blaziken|spe|1
+|upkeep
+|turn|2
+|
+|t:|1798028941
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|67/199
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|43/100
+|
+|-heal|p2a: Kingambit|49/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|47/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|79/199|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798028952
+|switch|p2b: Blaziken|Blaziken-Mega, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798028954
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|189/189
+|turn|4
+|
+|t:|1798028965
+|switch|p1a: Heatran|Heatran, L50, F|168/168
+|move|p1b: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|45/100
+|cant|p2a: Primarina|flinch
+|move|p2b: Blaziken|Flare Blitz|p1a: Heatran
+|-start|p1a: Heatran|ability: Flash Fire
+|
+|-heal|p2a: Primarina|51/100|[from] Grassy Terrain
+|-ability|p2b: Blaziken|Speed Boost|boost
+|-boost|p2b: Blaziken|spe|1
+|upkeep
+|turn|5
+|
+|t:|1798028976
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|189/189
+|move|p1b: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p2b: Blaziken|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Blaziken|def|1
+|-unboost|p2b: Blaziken|spd|1
+|faint|p1b: Kingambit
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|-ability|p2b: Blaziken|Speed Boost|boost
+|-boost|p2b: Blaziken|spe|1
+|upkeep
+|
+|t:|1798028976
+|switch|p2a: Farigiraf|Farigiraf, L50, F|47/100
+|switch|p1b: Heatran|Heatran, L50, F|168/168
+|turn|6
+|
+|t:|1798028987
+|move|p2b: Blaziken|Detect|p2b: Blaziken
+|-singleturn|p2b: Blaziken|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Farigiraf
+|move|p1b: Heatran|Earth Power|p2b: Blaziken
+|-activate|p2b: Blaziken|move: Protect
+|
+|-ability|p2b: Blaziken|Speed Boost|boost
+|-boost|p2b: Blaziken|spe|1
+|upkeep
+|turn|7
+|
+|t:|1798028998
+|move|p2b: Blaziken|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Blaziken|def|1
+|-unboost|p2b: Blaziken|spd|1
+|faint|p1b: Heatran
+|move|p1a: Staraptor|Close Combat|p2b: Blaziken
+|-damage|p2b: Blaziken|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Blaziken
+|
+|win|Stockvishy

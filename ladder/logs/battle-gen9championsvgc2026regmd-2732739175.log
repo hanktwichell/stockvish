@@ -1,0 +1,153 @@
+|t:|1797925036
+|gametype|doubles
+|player|p1|Opponent|102|1592
+|player|p2|Stockvishy|266|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797925039
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797925041
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|1/100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|50/100g
+|-damage|p2b: Basculegion|193/227|[from] Recoil
+|-damage|p2b: Basculegion|171/227|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925043
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1797925046
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|move|p2a: Froslass|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Kingambit|35/100
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Low Kick|p2b: Staraptor
+|-damage|p2b: Staraptor|152/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925046
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1797925048
+|move|p2a: Froslass|Destiny Bond|p2a: Froslass
+|-singlemove|p2a: Froslass|Destiny Bond
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Heatran|Heat Wave|p2a: Froslass|[spread] p2a
+|-miss|p1a: Heatran|p2b: Staraptor
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-activate|p2a: Froslass|move: Destiny Bond
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925049
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1797925051
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|195/207
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|72/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797925053
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|49/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|111/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|7/100
+|
+|-weather|none
+|-heal|p1a: Rillaboom|13/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|123/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1797925055
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

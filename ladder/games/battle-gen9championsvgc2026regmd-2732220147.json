@@ -11,7 +11,7 @@
  "us": {
   "name": "Stockvishy",
   "side": "p2",
-  "team": "Mega Gengar + Incineroar Perish Trap (Taoka)",
+  "team": "Recommended S (ladder Snow)",
   "ratingBefore": 1599,
   "ratingAfter": 1570,
   "preview": [
@@ -151,7 +151,7 @@
   ]
  },
  "engine": {
-  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-v1.2.json:pick=max:style=greedy",
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_md_weather.json:h=data/candidates/human_policy_md.json:ad:mem=mem-v1.2.json:pick=max:style=greedy",
   "decisions": 3,
   "rejected": 0
  },

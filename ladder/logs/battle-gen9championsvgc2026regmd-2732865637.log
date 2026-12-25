@@ -1,0 +1,230 @@
+|t:|1797951270
+|gametype|doubles
+|player|p1|Opponent|emmet|1375
+|player|p2|Stockvishy|266|1600
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797951297
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797951307
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Garchomp|Rock Slide|p2a: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Arcanine|110/202
+|-damage|p2b: Annihilape|165/187
+|cant|p2a: Arcanine|flinch
+|
+|-heal|p2b: Annihilape|176/187|[from] Grassy Terrain
+|-heal|p2a: Arcanine|122/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797951312
+|move|p1b: Garchomp|Rock Slide|p2a: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Arcanine|32/202
+|-damage|p2b: Annihilape|155/187
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|64/100
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Farigiraf
+|cant|p2a: Arcanine|flinch
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|83/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|129/187|[from] item: Sitrus Berry
+|
+|-heal|p2a: Arcanine|44/202|[from] Grassy Terrain
+|-heal|p2b: Annihilape|140/187|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|70/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797951319
+|move|p1b: Garchomp|Rock Slide|p2a: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Annihilape|119/187
+|faint|p2a: Arcanine
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|36/100
+|-heal|p2b: Annihilape|158/187|[from] drain|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|60/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|42/187
+|
+|-heal|p2b: Annihilape|53/187|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951321
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|4
+|
+|t:|1797951328
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Garchomp|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|132/172
+|-damage|p2b: Annihilape|37/187
+|move|p2a: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|32/100
+|-damage|p1b: Garchomp|52/100
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2b: Annihilape|74/187|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|-heal|p1b: Garchomp|58/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|85/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951335
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1797951339
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Garchomp|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|92/172
+|-damage|p2b: Annihilape|70/187
+|move|p1a: Raichu|Zap Cannon|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-heal|p1b: Garchomp|64/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797951339
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1797951350
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Salamence|Draco Meteor|p1b: Garchomp|[miss]
+|-miss|p2a: Salamence|p1b: Garchomp
+|move|p1b: Garchomp|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|52/172
+|-damage|p2b: Rillaboom|176/204
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|32/100
+|
+|-heal|p1b: Garchomp|70/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|188/204|[from] Grassy Terrain
+|-heal|p1a: Heatran|38/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797951355
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Salamence|Draco Meteor|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Garchomp
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Rillaboom|200/204|[from] Grassy Terrain
+|-heal|p1a: Heatran|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951357
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|100/100
+|turn|8
+|
+|t:|1797951362
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|185/204
+|move|p2a: Salamence|Draco Meteor|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|28/100
+|-unboost|p2a: Salamence|spa|2
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|4/100
+|
+|-heal|p2b: Rillaboom|197/204|[from] Grassy Terrain
+|-heal|p1a: Heatran|9/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1797951371
+|move|p1b: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|27/204
+|move|p2b: Rillaboom|Wood Hammer|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-activate|p1a: Heatran|move: Substitute|[damage]
+|-damage|p2b: Rillaboom|16/204|[from] Recoil
+|
+|-heal|p1a: Heatran|15/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/204|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797951376
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|4/100
+|move|p1b: Raichu|Focus Blast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

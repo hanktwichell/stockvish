@@ -1,0 +1,220 @@
+|t:|1797965287
+|gametype|doubles
+|player|p1|Opponent|265|1661
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797965296
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797965310
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|94/100
+|cant|p1a: Excadrill|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797965329
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Excadrill|High Horsepower|p2b: Ninetales
+|-damage|p2b: Ninetales|21/150
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-crit|p1b: Tyranitar
+|-damage|p1b: Tyranitar|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|12/150|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797965343
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|49/207
+|move|p2b: Ninetales|Freeze-Dry|p1a: Excadrill
+|-damage|p1a: Excadrill|54/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|3/150|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797965358
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|129/137
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|121/137|[from] Sandstorm
+|-damage|p1b: Milotic|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797965360
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|5
+|
+|t:|1797965375
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Milotic|Icy Wind|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|140/160
+|-unboost|p2a: Glimmora|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|113/137|[from] Sandstorm
+|-damage|p1b: Milotic|82/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797965376
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|6
+|
+|t:|1797965394
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1797965395
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|1/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|7
+|
+|t:|1797965407
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|3/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797965407
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|113/137
+|turn|8
+|
+|t:|1797965419
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Raichu|Fake Out|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Milotic|Icy Wind|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|119/160
+|-damage|p2b: Raichu|90/137
+|-unboost|p2a: Glimmora|spe|1
+|-unboost|p2b: Raichu|spe|1
+|move|p2a: Glimmora|Power Gem|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1797965429
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1797965442
+|move|p1a: Tyranitar|Rock Slide|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Glimmora|64/160
+|-damage|p2b: Raichu|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Raichu
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

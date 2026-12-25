@@ -1,0 +1,191 @@
+|t:|1798076939
+|gametype|doubles
+|player|p1|Opponent|170|1451
+|player|p2|Stockvishy|266|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798076948
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798076956
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|68/168
+|-damage|p2b: Milotic|90/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|140/202|[from] item: Sitrus Berry
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Psychic|p2b: Milotic
+|-damage|p2b: Milotic|92/202
+|
+|upkeep
+|
+|t:|1798076957
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798076963
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|move|p1a: Charizard|Heat Wave|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|17/168
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798076969
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Farigiraf|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|111/210
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798076971
+|switch|p2a: Milotic|Milotic, L50, F|92/202
+|turn|4
+|
+|t:|1798076976
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798076980
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|36/210
+|move|p2a: Milotic|Scald|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|70/100
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798076981
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798076985
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Milotic|Icy Wind|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|95/100
+|-damage|p1b: Farigiraf|45/100
+|-unboost|p1a: Basculegion|spe|1
+|-unboost|p1b: Farigiraf|spe|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|70/100|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798076985
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798076987
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|1/210
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|63/100
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|20/100y
+|-unboost|p1b: Farigiraf|def|1
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|turn|8
+|
+|t:|1798076989
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798076992
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

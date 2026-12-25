@@ -1,9 +1,17 @@
 pub mod battle;
 pub mod bring;
+pub mod change;
 pub mod dex;
 pub mod explain;
+pub mod memory;
 pub mod meta;
+pub mod net;
 pub mod opt;
 pub mod pilot;
+pub mod player;
 pub mod rng;
+pub mod search;
 pub mod team;
+pub mod value;
+pub mod foresee;
+pub mod picks;

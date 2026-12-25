@@ -1,0 +1,146 @@
+|t:|1798045212
+|gametype|doubles
+|player|p1|Stockvishy|266|1695
+|player|p2|Opponent|102|1697
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798045220
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798045222
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|51/173
+|-status|p1a: Floette|slp
+|cant|p1a: Floette|slp
+|move|p1b: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|29/100
+|-damage|p1b: Incineroar|131/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798045225
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Froslass|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Kingambit|171/207
+|-damage|p1b: Incineroar|94/172
+|-status|p1a: Kingambit|frz
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798045227
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1798045229
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|cant|p1a: Kingambit|frz
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|135/207 frz
+|-damage|p1b: Sneasler|109/187
+|move|p1b: Sneasler|Dire Claw|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|15/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798045232
+|cant|p1a: Kingambit|frz
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|98/207 frz
+|-damage|p1b: Sneasler|28/187
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798045233
+|switch|p1b: Floette|Floette-Mega, L50, F|51/173 slp
+|-ability|p1b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798045235
+|-curestatus|p1a: Kingambit|frz|[msg]
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Floette|6/173 slp
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|cant|p1b: Floette|slp
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798045237
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1b
+|-miss|p2a: Froslass|p1a: Kingambit
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent

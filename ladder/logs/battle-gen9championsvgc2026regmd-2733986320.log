@@ -1,0 +1,141 @@
+|t:|1798148356
+|gametype|doubles
+|player|p1|Opponent|102|1746
+|player|p2|Stockvish Bot|266|2035
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798148364
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|1
+|
+|t:|1798148367
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|18/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798148369
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|2
+|
+|t:|1798148371
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Kingambit
+|-immune|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798148373
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Sneasler|73/155
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798148375
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Froslass
+|-damage|p1a: Froslass|1/100
+|move|p1a: Froslass|Blizzard|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|166/210
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798148376
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|5
+|
+|t:|1798148378
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Froslass|Blizzard|p2a: Farigiraf|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|121/210
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798148379
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798148381
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Rillaboom|80/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

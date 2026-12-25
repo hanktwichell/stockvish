@@ -1,0 +1,183 @@
+|t:|1797933952
+|gametype|doubles
+|player|p1|Opponent|102|1682
+|player|p2|Stockvishy|266|1789
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797933956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|1
+|
+|t:|1797933961
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|34/100
+|-status|p1b: Kingambit|par
+|move|p2b: Heatran|Heat Wave|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1797933961
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1797933963
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Basculegion|Wave Crash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1b: Basculegion|76/100|[from] Recoil
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Heatran|Flash Cannon|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|31/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797933965
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|turn|3
+|
+|t:|1797933968
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1b: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|139/207
+|-damage|p1b: Basculegion|65/100|[from] Recoil
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|71/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|151/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797933970
+|switch|p1b: Froslass|Froslass-Mega, L50, F|31/100
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|109/207
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Primarina|Moonblast|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797933971
+|switch|p1b: Basculegion|Basculegion, L50, M|71/100
+|turn|5
+|
+|t:|1797933973
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|3/100
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Rillaboom|Wood Hammer|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797933973
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|6
+|
+|t:|1797933975
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-damage|p2b: Heatran|48/198
+|move|p1a: Rillaboom|Wood Hammer|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|-damage|p1a: Rillaboom|70/100|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Rillaboom|29/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|none
+|-heal|p1a: Rillaboom|35/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|60/198|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1797933978
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran|[miss]
+|-miss|p1a: Rillaboom|p2b: Heatran
+|move|p2b: Heatran|Flash Cannon|p1a: Rillaboom
+|-damage|p1a: Rillaboom|1/100
+|
+|-heal|p1a: Rillaboom|7/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|72/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797933980
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1797933982
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|Opponent

@@ -198,7 +198,391 @@ Open questions for the next round:
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
 
+## Thinking time
+
+What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 12 positions from Reg M-C replays (open sheets, one thread, turns 1 to 5) again and again with different seeds.
+
+| Way | Win chance varies by | Same play twice | Value given up |
+|---|---|---|---|
+| One search of 0.5 s | ±2.7 points | 60% | 0.78 |
+| One search of 1.5 s | ±2.6 | 67% | 0.71 |
+| One search of 4 s | ±2.8 | 66% | 0.55 |
+| One search of 10 s | ±2.7 | 72% | 0.66 |
+| One search of 30 s | ±3.2 | 83% | 0.30 |
+| Two of 2 s, averaged | ±2.0 | 72% | 0.56 |
+| **Five of 2 s, averaged** | **±1.2** | 72% | 0.49 |
+
+"Varies by" is the standard deviation of the shown win chance between repeats. "Value given up" is how far the recommended play is below the best one, by the mean of the 10 s and 30 s searches (which flatters those two rows).
+
+- **A longer search doesn't make the win chance steadier. Averaging short ones does.** So Best move averages looks of 2 s, which also lets it show an answer from the start.
+- The engine does a fixed amount of work before it looks at the clock, 0.5 to 1.4 s here, so the 0.5 s row really took about 0.7 s.
+- The recommended play changes little with time: even the shortest search gives up less than a point. With 12 positions the differences in the last two columns are within chance, except perhaps from the shortest to the longest.
+- In real play the Engine project found no gain from more time either (6 s against 2 s: -0.5 ±0.8 points a move).
+
+## The meta forecast, blind
+
+Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).
+
+| Average over 16 majors | Forecast | Three weeks online | Last major | Last three | Best possible |
+|---|---|---|---|---|---|
+| Team slots right | **88.6%** | 87.0% | 80.4% | 79.8% | 94.8% |
+
+The fifth of the field rated best before each event won 55.6% of its matches, the worst 42.2%. Players near its ten best teams won 53.7%, near the last top 8 52.9%: no clear difference.
+
+## What predicts real results?
+
+**The question.** The finder ranks teams, so its score should agree with how teams really do. The Teams project's event files hold every player's six and record for 11 online Reg M-D tournaments (1,641 entries, 9,042 match results) and 22 Reg M-C ones (4,043 entries, 23,726). Sets aren't in them, so each Pokémon got its common set, as in the finder. Every distinct team played a field of 60 of them, or 24 in Reg M-C (`scripts/finder-vs-tournaments.ts` and `.py`; the default field is 30).
+
+**What each score adds** in Reg M-D, as the gain in log-likelihood on players left out of the fit, allowing for the event:
+
+| Score | Gain | Effect per standard deviation |
+|---|---|---|
+| Tyranitar's quick games (240 a team) | +22.1 | +0.17 (0.12 to 0.22) |
+| The Rust engine's human-like player (180 a team) | +4.6 | +0.07 (0.02 to 0.12) |
+| Popularity of its Pokémon | +8.5 | +0.10 (0.06 to 0.17) |
+| Ratings of its Pokémon from the records | +26 | |
+| Quick games and ratings | +33 | |
+| Quick games, ratings and pairs of Pokémon | +13 to +24 | |
+
+- Next to the quick games, the human-like player adds nothing measurable (+0.02, -0.03 to +0.07).
+- **Ratings carry over.** Reg M-C's ratings alone, with the games, gave +28 in Reg M-D; Reg M-D's own gave +31 to +33. Starting from Reg M-C's gave +36.
+- **They hold over time.** Ratings from events before 13 December improved predictions for the five events after it (+7.6).
+- **They stop counting at the top.** Counting a team's ratings only up to the best tenth of real teams did as well or better: +43.8 against +41.6 in Reg M-C, +32.5 against +32.4 in Reg M-D.
+- **Weights that work in both:** with 0.8 for the win rate and 0.7 for the ratings, the gain is within 2 points of the best tried in each. Reg M-D alone would have trusted the games twice as much.
+
+**In plain numbers:** share of matches won by real teams, sorted by this score (players left out of the fit; the average is under 50% because players who drop out leave on a loss):
+
+| | Worst tenth | 10-25% | 25-50% | 50-75% | 75-90% | Best tenth |
+|---|---|---|---|---|---|---|
+| Reg M-D (average 47.5%) | 37.7% | 44.8% | 46.2% | 47.9% | 52.8% | **54.1%** |
+| Reg M-C (average 48.5%) | 39.8% | 45.5% | 47.8% | 51.7% | 49.9% | **51.2%** |
+
+It's best at telling bad teams from good ones. Among good teams, it says little: the player decides.
+
+**On the ladder,** the same quick games also beat the app's own simulator at predicting this repo's 4,971 Reg M-D games (977 matchups; gain on opponents left out of the fit, per 1,000 games):
+
+| Games per matchup | Gain |
+|---|---|
+| The app's own simulator, 16 | +2.3 |
+| The Rust engine's human-like player, about 24 | +1.2 |
+| Quick games, any four brought: 16 / 64 | +3.4 / +4.2 |
+| Quick games, brings learned from 64 more: 100 | **+5.9** |
+| The same with a wider-looking pilot: 80 | +2.8 |
+
+**The finder with both** (Reg M-D, first team of four searches each). All played the same 60 tournament teams, drawn from every entry:
+
+| First team of | Quick games | Wider pilot | Human-like player | Its Pokémon's ratings | Expected in real matches |
+|---|---|---|---|---|---|
+| The oldest finder | 54.3% | 51.7% | 59.0% | -0.03 | 50.3% |
+| The last one, Fast | 57.6% | 58.5% | 56.5% | +0.25 | 55.8% |
+| The last one, Normal | 55.0% | 55.9% | 61.5% | +0.06 | 52.0% |
+| Now, Fast | 61.8% | 61.9% | 59.3% | +0.27 | **57.0%** |
+| Now, Normal | 62.3% | 63.5% | 59.2% | +0.27 | **57.2%** |
+
+- "Expected" uses the weights above, and the finder now searches by that same score, so this isn't an independent test. The ratings also include every event so far. The human-like player is the only judge here that nothing was tuned on: it can't tell the new Normal from the last one (each team ±3).
+- Quick games alone weren't enough. A version that searched only by them reached 66.5% in its own games and 56.3% with the human-like player.
+
+## Sets: what people run, and what's better
+
+**Real lists.** Online tournaments publish every player's full list: 1,322 from 10 Reg M-D events and 1,900 from 14 Reg M-C ones (`scripts/fetch-lists.ts`). Until then the app guessed Reg M-D sets from borrowed Reg M-C ladder stats, which was wrong wherever the regulation brought something new: 742 of 830 Rillaboom hold Assault Vest, and the app gave them Miracle Seed.
+
+**Do lists guess ladder opponents better?** On 6,170 of this repo's Reg M-D ladder games (opponents rated 1300+, 21,274 opposing Pokémon), the average log-probability of what they showed:
+
+| Guess from | Moves (39,467 shown) | Items (only ones that always show themselves) |
+|---|---|---|
+| Borrowed ladder stats | -0.367 | -0.971 |
+| Lists, with borrowed stats counting as 5 teams (used) | **-0.314** | **-0.878** |
+| Lists alone | | -0.868 |
+
+Against opponents under 1300 the two are equal on moves (-0.341 and -0.345).
+
+**Do sets decide matches?** 3,337 Reg M-D and 4,813 Reg M-C matches have both full lists. The gain in log-likelihood on players left out of the fit, with ratings for each Pokémon:
+
+| Quick games played with | Reg M-D | Reg M-C |
+|---|---|---|
+| Everyone's most common sets | +13 to +16 | +11.0 |
+| The players' real sets | **+21 to +24** | **+22.8** |
+
+- A team whose own sets do better in the games than the usual ones also wins more: +0.145 log-odds per standard deviation in Reg M-D (0.044 to 0.257) and +0.106 in Reg M-C (0.045 to 0.183).
+- Usual moves win more than the games say, by 0.05 to 0.11 per standard deviation. Good players' habits are part of that, so the finder counts about half of it.
+
+**Tuning live doesn't work.** Set changes are worth 1 to 3 points, and telling them apart takes thousands of games each. Changes chosen by a live race for a finished team, then judged on new games against 100 real lists:
+
+| Method | Time per team | Gain per team |
+|---|---|---|
+| Race over 16 games per opponent, then a check | 2-3 s | +0.1 |
+| Race over 30 games per opponent, then a check | 6-7 s | +1.3 |
+| The first one again, on teams with measured sets | 2-3 s | -0.3 |
+
+**Measuring ahead of time does** (`scripts/tune-sets.ts`): 380 versions of 70 Reg M-D Pokémon, 1.63 million games in 17 minutes. An average alternative loses 0.9 points to the most common set; their true spread is 1.6. Players choose well: for half the Pokémon, nothing beat the most common set. Reg M-C came out the same: 330 versions of 77 Pokémon, 0.9 points lost on average, a spread of 1.6. Among the clearest gains in Reg M-D:
+
+| Pokémon | Change | Gain (95%) |
+|---|---|---|
+| Sinistcha | Sitrus Berry, Life Dew and Trick Room for Rocky Helmet, Protect and Strength Sap | +4.2 ±1.1 |
+| Regidrago | Choice Scarf and Dragon Pulse for Life Orb and Protect | +2.7 ±1.1 |
+| Indeedee-F | Sitrus Berry and Trick Room for Rocky Helmet and Protect | +2.2 ±1.0 |
+| Milotic | Icy Wind for Coil | +2.1 ±0.9 |
+
+**Does it hold with other players?** 28 teams the finder found, with everyone's most common sets and with tuned ones, against 60 real lists. Only the first kind of player was used to choose the sets:
+
+| Played by | Most common sets | Tuned sets | Change |
+|---|---|---|---|
+| Quick pilots | 52.0% | 54.0% | +2.0 ±1.0 |
+| Quick pilots that learn what to bring | 51.1% | 53.3% | +2.2 ±1.2 |
+| A wider-looking pilot | 52.9% | 54.6% | +1.7 ±1.3 |
+| Tyranitar's full pilot | 52.3% | 53.9% | +1.5 ±1.3 |
+| The Rust engine's human-like player | 50.4% | 53.0% | **+2.6 ±1.2** |
+
+**Tuned again on the lists of 23 December.** With 4,798 Reg M-D lists instead of 1,322: 705 versions of 121 Pokémon, 2.94 million games in 35 minutes. The average is the same 0.9 points lost and the spread is 2.0. For 46 Pokémon a version is clearly ahead of the most common set. Among the largest gains:
+
+| Pokémon | Change | Gain (95%) |
+|---|---|---|
+| Snorlax | Double-Edge for Stockpile | +5.0 ±0.9 |
+| Tatsugiri | Focus Sash and Protect for Choice Scarf and Icy Wind | +4.8 ±1.1 |
+| Meowscarada | Low Kick and Triple Axel for Play Rough and U-turn | +3.9 ±1.1 |
+| Armarouge | Focus Sash, Protect and Wide Guard for Weakness Policy, Aura Sphere and Endure | +3.6 ±1.1 |
+
+These are gains over the most common sets. How the new versions compare with the old tuned ones is [below](#the-second-tuning-against-the-first).
+
+**In real matches it can't be seen yet.** Among real teams the measured gains of their own sets only spread by 1.9 points, and 3,337 matches are too few for that: +1.25 log-odds per unit (-4.2 to +7.8), where the games would predict about 3.
+
+## Tuning stat points
+
+**The problem.** Team lists show natures but no stat points. The finder gave each set the usual ones for its nature, borrowed from the last regulation or made up to fit. Some were poor: Registeel with Iron Defense and Body Press had full Speed.
+
+**The method** (`scripts/tune-spreads.ts`, `games/src/bin/spreads.rs`). [Tyranitar](../../tyranitar) tunes the points of one whole team in a minute; this tunes one set over up to 40 real teams that run the Pokémon, so the answer fits whatever team the finder builds. Versions play in blocks with the same opponent, picks and dice. What a point buys (knocking out in one hit, surviving two, outspeeding the field) is learned from the games and suggests the next spreads to try. The best one then plays the usual one in new games against new opponents.
+
+**Tested on teams it hadn't seen.** Tuned on half the Reg M-D lists, 214 sets. Then 39 teams the finder found, with usual and with tuned points, met 60 lists from the other half:
+
+| Changes used | Played by | Change in win rate |
+|---|---|---|
+| Every proposal | The Rust engine's human-like player | +0.2 ±0.6 |
+| Any gain over 0.2 points | The same | +1.0 ±0.4 |
+| Any gain over 0.2 points | The Rust engine's quick player | -0.4 ±1.6 |
+| **Only gains of at least 1.5 times their error (what ships)** | The same human-like player | **+0.4 ±0.4** |
+| **The same, only the 14 teams it changes** | Tyranitar's strongest player, 2,400 games a team | **+1.3 ±0.6** |
+
+- **The looser rule looked better and wasn't.** Its extra changes mostly traded Speed for bulk. Those gained 0.6 ±0.2 with the human-like player, but only 0.1 ±0.6 with the strongest one: weaker simulated players let a slow, bulky Pokémon get away with more. So only the clear gains are used.
+- The new games are needed: taking the search's favourite every time, whatever the check said, is the first row.
+- The search promised 0.97 points a set on average and the new games gave 0.31 ±0.08. So a gain counts what the search said only as far as such promises held up.
+
+**What ships.** The most used sets of each regulation, about 220, from all its lists:
+
+| | Sets measured | Better points | Pokémon | Games | Time on 4 cores |
+|---|---|---|---|---|---|
+| Reg M-D, first tuning (replaced) | 220 | 68 | 36 | 7.1 million | 54 min |
+| Reg M-D, lists of 23 December | 219 | 74 | 41 | 6.8 million | 46 min |
+| Reg M-C | 220 | 33 | 23 | 6.6 million | 68 min |
+
+Reg M-C has usage stats with real stat points, so its usual spreads are what people run, and its largest gain is 1.6 points. Reg M-D's are borrowed or made up, and its largest is 3.3.
+
+The largest in Reg M-D (win rate in the games the Pokémon is brought to):
+
+| Set | Usual | Tuned | Gain |
+|---|---|---|---|
+| Archaludon, Assault Vest, Electro Shot, Snarl | Modest 2 HP / 32 SpA / 32 Spe | Modest 31 HP / 1 Def / 13 SpA / 21 SpD | +3.3 ±0.8 |
+| Mega Heatran, Heavy Slam | Quiet 32 HP / 32 SpA / 2 SpD | Modest 32 HP / 16 Def / 18 Spe | +3.2 ±0.8 |
+| Regieleki, Magnet | Timid 2 HP / 32 SpA / 32 Spe | Modest 13 HP / 21 SpA / 32 SpD | +3.1 ±0.8 |
+| Pelipper, Sitrus Berry, Wide Guard | Mild 2 HP / 32 SpA / 32 Spe | Calm 32 HP / 2 Def / 22 SpD / 10 Spe | +2.9 ±0.8 |
+| Milotic, Sitrus Berry, Ice Beam, Muddy Water | Bold 32 HP / 11 Def / 19 SpD / 4 Spe | Modest 27 HP / 2 Def / 32 SpA / 5 Spe | +2.7 ±0.8 |
+
+**What it doesn't show.** This is simulated play. The gain is about one win in a hundred games on the teams it changes, too small to see in real results. Even the strongest simulated player is weaker than a good human, so bulk may still be flattered a little.
+
+### The second tuning against the first
+
+The same teams (the finder's, and real ones with a newly covered Pokémon) with the best sets from the first tuning and from the second, against 80 real lists. ± is one standard error here, in points of win rate.
+
+| Change | Human-like player | A strong player |
+|---|---|---|
+| First tuning's items and moves over the most common sets | | +0.9 ±0.3 (129 teams) |
+| Second tuning's items and moves over the most common sets | | **+2.0 ±0.3** (129) |
+| Second tuning's items and moves over the first's | | +1.1 ±0.3 (129) |
+| New points on the new sets | +0.6 ±0.2 (178) | +1.2 ±0.3 (90) |
+| **New sets and points over the old sets and points** | **+1.1 ±0.3** (178) | **+1.5 ±0.3** (178) |
+
+- **The strong player** is Tyranitar's BEST pilot for the points on their own, and one as good at five times the speed for the rest (below).
+- **Corrected on 23 December:** this table first said +0.2 ±0.3 for everything and -0.2 ±0.3 for items and moves with the strong player. Both were wrong. `tyranitar duel` compares stat points only and takes no items or moves from its second file. `games/src/bin/versions.rs` compares whole teams and is what to use for sets. Results for stat points alone, here and above, aren't affected.
+- The 80 opponents are real lists that were also in the tuning data, so all of this may be slightly flattered.
+
+### Letting a strong player pick the items and moves
+
+**The quick player is weak.** It tunes the sets and plays the finder's games, and wins 23% against Tyranitar's BEST. How wide a pilot looks (single actions, joint actions, rounds of best answers to narrow them) and what that costs:
+
+| Pilot | Against BEST | Games a second, 4 cores |
+|---|---|---|
+| Quick (4, 3, 1) | 22.7% ±1.3 | 2,420 |
+| FULL (6, 6, 1) | 32.2% ±1.3 | 960 |
+| WIDE (9, 10, 1) | 40.8% ±1.4 | 530 |
+| **7, 10, 2** | 44.8% ±0.9 | 760 |
+| **9, 16, 3** | 49.9% ±1.0 | 290 |
+| BEST (7, 49, 0) | 50% | about 60 |
+
+**It agrees with the quick one.** `scripts/check-sets.ts` had the 9, 16, 3 pilot play 404 of the quick player's favourites, 1.71 million games in 94 minutes. On average a set's gain with the strong player was the quick player's gain less 0.2 points: a slope of 1.00, with 0.95 points left over for each set. It kept the pick for 88 of 121 Pokémon.
+
+**Its other 33 picks aren't better.** Whole teams with them against the same teams with the quick player's picks, played by the strong player:
+
+| Teams | Change |
+|---|---|
+| The teams above, three runs that mostly share teams | -0.6 ±0.2, -0.4 ±0.2, -0.3 ±0.3 |
+| 71 teams found with the quick picks, 71 found with the strong ones, 63 real ones | +0.1 ±0.2 |
+
+The human-like player had them at +0.3 ±0.2. That's level at best, so **the app keeps the quick player's picks**. Its own measurements promised +0.3 on the first teams. Why that didn't show isn't known.
+
+### A better player for the finder's last race
+
+**The question.** The finder also ranks whole teams with the quick player. The 7, 10, 2 player is much better and takes five times as long in the finder. Where is it worth that?
+
+**It knows more about real results.** How much better each player's games explain real tournament records than no games at all (log-likelihood, same teams and opponents):
+
+| Player | Games alone | On top of the tournament ratings (+117.7 alone) |
+|---|---|---|
+| Quick (4, 3, 1) | +55 | +13.9 |
+| 7, 10, 2 | +70 | +19.8 |
+| 9, 16, 3 | +82 | +22.6 |
+
+**But they mostly agree on teams.** The quick player's win rates correlate 0.97 with the 7, 10, 2 player's, once luck is taken out, and that one's about 1.0 with the 9, 16, 3 player's. The quick one misjudges a team by about 2 points. Below a few hundred games a team, luck is larger than that, so more games beat better games.
+
+**Races replayed.** 540 teams played 3,200 quick games and 1,280 better ones each. 2,400 races of 24 were replayed from them, each team's worth judged by better-player games its race didn't use. "Alike" races only draw the 160 teams that looked best in other quick games. Points of win rate, ± one standard error over the repeats:
+
+| Deep's last race | Best team, any teams | Top 3, any teams | Best team, alike | Top 3, alike | Shown win rate too high by |
+|---|---|---|---|---|---|
+| Quick player only (before) | 0 | 0 | 0 | 0 | 2.1 to 2.3 |
+| Quick player, 40% more games | 0.0 | 0.0 | 0.0 | 0.0 | 2.1 to 2.3 |
+| **Better player in the last two rounds** | **+0.4 ±0.1** | **+0.3 ±0.0** | **+0.2 ±0.1** | **+0.2 ±0.1** | **0.1** |
+
+- The repeats share the same 540 teams and stored games, so the true errors are somewhat larger.
+- More quick games add nothing at Deep: what's left is what the quick player misjudges.
+- At Normal it gained nothing (best team -0.1 ±0.4, top 3 0.0 ±0.3, for 6 more seconds), so **only Deep uses it**. A whole Deep search took 88 s with it and 75 s without, on 4 cores.
+- The two players' results are put together by how far each can be trusted (`combined` in `race.ts`).
+- The gain is small. The clearer win is honesty: Deep's games no longer flatter its best team.
+
+## Guessing a closed team's sets
+
+**The idea.** A Pokémon's set depends on its team: Regidrago beside Dondozo isn't the Regidrago beside Charizard. The app counted every team the same. Now a team counts e^2.5 (about 12) times as much for each Pokémon more it shares with the one asked about (`src/data/teams.ts`). It guesses from 10,671 whole Reg M-D teams: 1,322 tournament lists and the Engine project's 9,349 open-sheet ladder teams, collected up to 20 December 08:38 (10,302 different; `scripts/fetch-teams.ts`).
+
+**Against whole real teams.** 812 different teams from 900 public Bo3 battles played after that, 370 of them with six Pokémon no collected team has. Share guessed right from the six Pokémon alone:
+
+| Guess | Moves | Item | Whole set | Nature |
+|---|---|---|---|---|
+| All teams: before | 78.5% | 64.4% | 37.2% | 58.9% |
+| All teams: by team (used) | **85.7%** | **77.2%** | **53.8%** | **75.2%** |
+| New sixes: before | 73.2% | 58.7% | 28.6% | 53.2% |
+| New sixes: by team (used) | **78.0%** | **65.5%** | **35.7%** | **62.8%** |
+
+With the lists of 23 December added (4,798 lists and the same ladder teams, 12,570 different), whole sets are right 54.7% of the time, moves 85.9% and items 77.4%.
+
+It stays ahead once something was seen: with two moves and the item known, the whole set is right 77% of the time, 66% before (first 320 teams).
+
+**Against our own ladder games.** The average log-probability of what opposing Pokémon showed on 21-22 December, every opposing team counted once (415 sixes, 1,859 moves and 681 items). The weights were chosen on 20 December's games:
+
+| Guess from | Moves | Items | Moves, new sixes | Items, new sixes |
+|---|---|---|---|---|
+| Lists and borrowed stats (before) | -0.489 | -1.023 | -0.536 | -1.112 |
+| The Engine's `data/usage.json` | -0.508 | -0.978 | -0.563 | -1.043 |
+| Lists and ladder teams, all counted the same | -0.434 | -0.974 | -0.480 | -1.036 |
+| **Lists and ladder teams, by shared Pokémon (used)** | **-0.373** | **-0.786** | **-0.451** | **-0.940** |
+
+- The gain over before is 0.110 for moves (95%: 0.082 to 0.140) and 0.237 for items (0.179 to 0.297), leaving out whole teams at random. It's 0.115 and 0.244 against opponents rated 1300+.
+- So the Engine's usage file alone is no better than what the app had: a little better for items, worse for moves. The ladder teams it was made from are what helps, and knowing the teammates helps most.
+- What the opponent's *other* Pokémon showed adds nothing worth having once the six are known (+0.01 for items, none for moves).
+
+**With the Rust engine.** Its `best` op fills unseen sets by itself. The app now gives it four drawn teams as open sheets instead, a quarter of the time each, and averages the answers. Three checks:
+
+| Check | Its own guesses | Four drawn teams | Difference (95%) |
+|---|---|---|---|
+| Points given up a move, 191 positions from those battles | 1.80 | **1.08** | 0.73 fewer (0.15 to 1.41) |
+| The two played against each other, 414 games | 46.9% | **53.1%** | 53.1% is 49.3 to 57.2 |
+| Whole-turn agreement with the winners, 391 positions | **15.3%** | 14.3% | 1.0 less (1.5 more to 3.7 less) |
+
+- *Points given up* asks the same engine, knowing the real sets and which four came and with four times as long, what the chosen play was worth. Knowing the open sheet gives up 1.32, so drawn teams do about as well as the sheet. Teams drawn the old way gave up 1.41.
+- *The games* are Showdown's own simulator: closed sheets, 0.4 s a move, real teams from those battles, each matchup played from both sides, with the same team preview for both. No illegal choices. It was ahead 56.7% after 194 games and the planned number was played anyway: a small gain is likely, not certain.
+- *Agreement* is level within the noise. Most of these players are rated under 1450, and closed guesses always agreed a little more with people than open sheets do.
+
+## Team preview: which four to bring
+
+**Four drawn teams don't help the engine's preview.** Giving `best` drawn teams as open sheets paid off for moves (above), so the same was tried at preview. 226 previews from public Reg M-D games played after 20 December, closed sheets. Each pick is judged by [Tyranitar](../../tyranitar)'s quick games with both real teams, against the 30 picks people are likeliest to make with the other one:
+
+| Preview | Judged win rate | Against the engine's own (95%) |
+|---|---|---|
+| The engine's own guess (before) | 58.5% | |
+| One likeliest team | 58.1% | 0.4 less (2.3 less to 1.5 more) |
+| Two drawn teams, half the time each | 59.2% | 0.7 more (1.1 less to 2.4 more) |
+| Four drawn teams, four times the time | 59.4% | 0.9 more (1.0 less to 2.8 more) |
+| One likeliest team, four times the time | 58.9% | 0.4 more (1.3 less to 2.1 more) |
+| The real open sheet | 58.8% | 0.3 more (1.6 less to 2.4 more) |
+
+Even the real sheet gains nothing, so unknown sets aren't what holds it back. It fills a table of 90 × 90 pairings with one short playout each, and that is too noisy to tell good picks from fair ones.
+
+**Quick games do.** The app now races all 90 ways to bring and lead over the same quick games (same dice, same opposing four), and the better ones play on: 90 plans × 8 games, 40 × 16, 16 × 32, 6 × 80. The opposing four are drawn from the Engine's model of how people pick. On closed sheets 16 drawn teams take turns.
+
+| Check | Engine's preview | Quick games | Difference (95%) |
+|---|---|---|---|
+| Showdown games, only the preview differs, 480 games | 41.9% | **58.1%** | 58.1% is 54.2 to 62.3 |
+| Judged by quick games, 48 previews | 60.3% | **72.2%** | 11.9 more (8.9 to 15.4) |
+
+- *The Showdown games* are the check that counts. Dragonite plays both sides (0.15 s a move, open sheets once the battle starts), 240 matchups of real teams, each played with the quick-games preview on one side and then on the other. The number of games was fixed beforehand. Two of the 240 matchups had choices refused (14 in all); without them it's 58.2%.
+- *The second row flatters the quick games*, since the same simulator picks and judges. It was used to choose the settings: half as many games did as well as the full number (72.2% and 71.8%), three times as many hardly better (72.5%). Drawn teams did no better than one likeliest team (72.0%); the real sheet did (75.5%). Without the model of how people pick, 68.7%.
+- People's own picks judged 13 points below the quick games' in the 45 of these where all four were seen.
+
+**Do quick games know who wins?** 893 public battles, with the four that were really brought and led. Quick games for a player's pick against the other side's likely ones, against how often that player won:
+
+| Quick games say | 22% | 36% | 45% | 55% | 65% | 79% |
+|---|---|---|---|---|---|---|
+| Really won | 36% | 39% | 42% | 46% | 56% | 64% |
+| Times seen | 171 | 201 | 279 | 360 | 341 | 434 |
+
+They get the order right and overstate the size. So the win chance the app shows is their log-odds times 0.44 (0.28 to 0.60).
+
+**The opponent's likely picks** now come from the same model of human play instead of a second search. In 236 previews the real lead was in its first three 32.6% of the time, against 20.3% for the search (12.3 more, 4.7 to 19.9), and it was the first 13.6% against 10.6% (within the noise).
+
+## What earlier games say
+
+**The question.** You meet the same team again, most often in game 2 of a best-of-three. How much does the last game tell you about what they bring now? Measured on 900 public Reg M-D best-of-three battles played after 20 December: 1,785 previews, 452 of them with an earlier game of the same set on record.
+
+| | Same lead again | Same four again | Exactly the same |
+|---|---|---|---|
+| After they won | **46%** | **57%** | **41%** |
+| After they lost | 19% | 30% | 18% |
+| By chance | 7% | 7% | 1% |
+
+The model's likeliest lead is right 14% of the time, so the last game says more than the model does.
+
+**Predicting the next pick.** Average log-probability of what they really did (nearer 0 is better), fitted on four fifths of the players and tested on the rest:
+
+| | Previews | Lead: model | Lead: with earlier games | Whole pick: model | Whole pick: with earlier games | First guess at the lead |
+|---|---|---|---|---|---|---|
+| Later games of a set | 452 | -2.640 | **-2.239** | -4.338 | **-3.499** | 14% to **35%** |
+| Same player and team, other opponents | 454 | -2.615 | **-2.456** | -4.276 | **-4.005** | 15% to 22% |
+| Same six, another player | 593 | -2.661 | **-2.549** | -4.384 | **-4.256** | 14% to 17% |
+
+- Any lead at random is -2.708, so the model alone knows little. Flattening it (to the power 0.6) brings all 1,785 from -2.640 to -2.604.
+- The weights come from this fit: 1.5 for a game they won, 0.32 for one they lost, 0.05 to 0.16 for the rest, against 1 for the model. Half the weight goes to the exact same pick, 0.3 to the same four and 0.2 to the same lead. Without the part for the exact pick, whole picks score -3.714.
+- Multiplying the model's odds instead of adding shares did worse (-2.418 against -2.389 for leads, in the first version of the fit).
+
+**Does it win more?** All 320 later games where both earlier and present picks were seen in full. The quick-games preview picks for the other player, once without the earlier games and once with them. Each pick then plays 1,000 fresh quick games against the four that really came:
+
+| | Previews | Without | With earlier games | Difference (95%) |
+|---|---|---|---|---|
+| All | 320 | 66.8% | **69.9%** | **3.1 more** (0.5 to 5.9) |
+| After they won | 161 | 65.0% | **71.3%** | **6.3 more** (2.7 to 10.1) |
+| After they lost | 159 | 68.7% | 68.5% | 0.1 less (3.9 less to 3.9 more) |
+
+- So the gain is after a game they won, which is also when you need it. After one they lost, it changes nothing: the better prediction doesn't turn into wins there.
+- Quick games overstate an edge (see above), so expect a bit less than half of this in real battles.
+- The weights were fitted on these battles too, though they're only a handful of numbers and the predictions above were checked on players left out.
+
+**Should you change your own pick?** The same battles don't say. How often a player won the next game:
+
+| | Kept the same lead | Changed the lead |
+|---|---|---|
+| After winning the last one | 47% ±11 (86 games) | 50% ±10 (102) |
+| After losing it | 56% ±16 (36) | 51% ±8 (152) |
+
+So the preview shows your last pick's win chance beside the others and gives no rule about it.
+
 ## Team Finder: does it find strong teams?
+
+*These are the measurements behind the finder before it used quick games and tournament records ([above](#what-predicts-real-results)).*
 
 **The test.** Each version's first team plays 180 simulated games: two against each of 90 real opposing teams from the repo's Reg M-D ladder log (rated 1300+), which the finder never sees. Every team gets the same opponents and seeds. Four searches per version, so each average rests on 720 games (`scripts/finder-find.ts`, then `scripts/finder-judge.ts`).
 
@@ -227,7 +611,9 @@ Open questions for the next round:
 
 So the games carry real information, but not much per matchup: they're a guide to what to try, not a ladder forecast. This compares matchups of a bot's teams, not teams in people's hands. On opponents held out of the fit, the games helped most, and adding the model or popularity on top gained nothing.
 
-**Time** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
+**Time now** (4 cores, Reg M-D): Fast 9.9 s and Normal 22 s in the browser build, 11-14 s and 26-30 s on the local server.
+
+**Time then** (4 cores, Reg M-D, one run each). In the browser build: Fast 13 s, Normal 25 s. On the local server: Fast 11-14 s, Normal 28-38 s over four runs, down from 71-81 s (two searches side by side) with half the games. The games themselves are 1.8 times as fast (`src/ps-fast.ts`), and the bring-and-lead model went from 3.7 to 1.1 ms per matchup. The first release missed `ps-fast.ts` in the browser build, where Normal took 67 s.
 
 ## Team Finder ranking
 
@@ -245,3 +631,227 @@ How often does the finder's #1 deserve it? Four searches at Normal were recorded
 - **Single matchups:** a win rate from one game is off by 39 points on average, and by 23 with the matchup model counted as two games (Reg I table; the model alone is off by 31).
 - **Time** (4 cores, Reg M-C, one run each): Find best teams went from 13 s to 10 s at Fast and from 36 s to 21 s at Normal, with 2 to 3 times the games. The top team's margin at Normal went from about ±12 points to ±5.
 - The tables were recorded just before the finder stopped counting sun and rain setters as each other's weather core, so today's finalists differ a little.
+
+## Watching: what the messages are worth
+
+How far off the Watch tab's bar is, with and without reading what the game writes. 62 positions from turn 3 on, from simulated games between random usual teams played by the quick policy. The right answer is the bar with open sheets and every message read. The other rows misread 2% of the letters and miss 5% of the messages. Dragonite, 0.35 s a side.
+
+| What the bar knows | Off by, on average | More than 10 points off | Wrong side ahead |
+|---|---|---|---|
+| Everything, judged twice | 0.3 ±0.1 | 0% | 0% |
+| Open sheets, no messages | 8.4 ±2.6 | 13% | 11% |
+| **Open sheets, with messages** | **0.5 ±0.1** | 0% | 0% |
+| Closed sheets, no messages | 15.5 ±2.9 | 40% | 19% |
+| **Closed sheets, with messages** | **9.0 ±1.4** | 35% | 10% |
+
+What's left on closed sheets is the sets nobody has seen yet. Weather and terrain were left out of every row, so this is only about the messages.
+
+The tracker itself, over whole simulated games (`test/watch-text.ts`):
+
+| | Stat changes right | Used-up items right | Turns counted right |
+|---|---|---|---|
+| English, read exactly | 302 of 302 | 353 of 353 | 101 of 101 |
+| English, 2% of letters misread, 6% of messages missed, closed sheets | 256 of 260 | 297 of 297 | 84 of 84 |
+| The same without messages | 216 of 293 | 311 of 335 | 83 of 96 |
+| Eight other languages, 1% of letters misread | 427 of 435 | 531 of 531 | 154 of 154 |
+
+The messages in this test are made from the same text files the reader uses, so it can't show a wording those files have wrong. The real pictures in [DESIGN.md](DESIGN.md#watching-a-match) check that for English, Japanese and Korean.
+
+The story of a turn, checked against what the simulated players were told to do:
+
+| | Plays right | Plays known | Targets right | Targets known | Faints explained |
+|---|---|---|---|---|---|
+| 60 games, read exactly | 1,259 of 1,259 | 1,259 of 1,407 | 498 of 499 | 499 of 780 | 278 of 296 |
+| 40 games with misreads, closed sheets | 872 of 872 | 872 of 1,011 | 350 of 351 | 351 of 495 | 168 of 190 |
+
+A play stays unknown mostly because the Pokémon fainted before it moved.
+
+## Marks: do they mean anything?
+
+The marks (Brilliant to Blunder) go by how much win chance a play gives up. To see whether that's real, 778 decisions from 60 top-rated open-sheet games were judged by Dragonite for 1 second each. 421 could be marked; in 191 not all of the play was seen, and 166 had no value (see below).
+
+| Points given up | The player went on to win |
+|---|---|
+| 0 to 0.1 | 66% |
+| 0.1 to 3 | 64% |
+| 3 to 7 | 51% |
+| 7 to 15 | 45% |
+| 15 to 25 | 32% |
+| more than 25 | 39% |
+
+A straight-line fit that also knows how good the position was says a play that costs 10 points goes with winning about 8.5 points less often. Plays of one game share its result, so this is less sure than the counts suggest, and the larger sample below says less: about 3 points.
+
+| Mark | Share | Went on to win |
+|---|---|---|
+| Brilliant | 2.1% | 3 of 9, too few to say |
+| Great | 7.8% | 67% |
+| Best | 32.5% | 70% |
+| Good | 14.3% | 55% |
+| Book | 2.6% | too few to say |
+| not marked | 12.4% | 56% |
+| Miss | 5.5% | 35% |
+| Mistake | 9.3% | 38% |
+| Blunder | 13.5% | 35% |
+
+Both sides choose at once, so a daring read that the engine calls a gamble counts as a Mistake or Blunder even when it works. The limits for Brilliant and Great (3% and 10%) were picked for how rare those marks should be, not fitted to results.
+
+From a video a target is often unknown, so the same 421 plays were marked again with part of them hidden:
+
+| Targets known | Plays marked | Same mark as with the full play |
+|---|---|---|
+| all | 99% | 100% |
+| 64%, as a video tells them | 86% | 99.5% |
+| none | 61% | 98.8% |
+
+### The plays the search leaves out
+
+Of the 587 plays fully seen in those 60 games, 166 had no value. Asking Dragonite about the play by name, and two repairs in the app, left 1:
+
+| Why it had no value | Plays |
+|---|---|
+| Only one Pokémon left: the engine writes "move 4", the app looked for "move 4, pass" | 58 |
+| The target switched out in that turn, so no play fitted the one that was hit; or the search left the play out | 77 |
+| Nobody Mega Evolved though somebody could, which the search leaves out | 30 |
+| An effect the app can't rebuild | 1 |
+
+**Are the new costs as real as the old ones?** In the 60 games players won 67% after the new plays that cost 7 points or more, where the engine expected 47%, which looked bad. So it was tried on 1,306 plays from 575 other public open-sheet games of all ratings (0.4 s each). How much less often a player won for each 10 points a play gave up, at the same position value (95% range):
+
+| Plays | Number | Won less often by |
+|---|---|---|
+| No Mega Evolution though possible | 352 | 3.4 points (-1.2 to 7.4) |
+| A second Protect in a row | 137 | 2.5 points (-3.3 to 7.0) |
+| Other plays | 817 | 2.5 points (-0.7 to 5.8) |
+| All | 1,306 | 2.8 points (-0.1 to 5.0) |
+
+- The left-out plays' costs mean as much as any other's, so they're marked by the same limits. The 60 games were chance: many of those plays were the same opening in the same matchup.
+- Costs do go with losing, but by less than their size, and here only just beyond luck. A short search adds noise to them, which makes the link look weaker than it is. The Engine project found about 56% of the size over 983 games.
+- With them, the marks over all 586 plays: Brilliant 1.7%, Great 7.0%, Best 35.3%, Good 13.3%, Book 3.6%, none 10.4%, Miss 4.6%, Mistake 11.9%, Blunder 12.1%.
+- Usually not Mega Evolving costs next to nothing: half of these plays were within 0.2 points of the same play with it.
+
+## Fair play
+
+How strong are the best people, how do engines differ from them, and how often is the check on the Fair Play tab wrong? December 2026; the method is in [DESIGN.md](DESIGN.md#fair-play). It follows Ken Regan's for chess ([ChessBase](https://en.chessbase.com/post/prof-regan-s-statistical-system), [his 2022 talk](https://cse.buffalo.edu/faculty/regan/Talks/CrossLabsOct2022.pdf)).
+
+**In short:** somebody who plays Stockvish's own move every turn stands out after two or three matches. Everything less than that is hard to see: help on some turns, or another engine. One match proves nothing, and most flags would still be on honest players.
+
+```bash
+npx tsx scripts/fairplay/extract.ts tour 0/1 --regs regmd,regmc --games 400   # also: bots, ladder
+python3 scripts/fairplay/people.py && npx tsx scripts/fairplay/advice.ts 0/1 --games 140
+python3 scripts/fairplay/study.py            # --write makes the file the app reads
+```
+
+**Data:** 700 best-of-three games with open sheets. 400 are from tournaments (the best finishers' games first), 80 from the top of the ladder, and 220 are our three engines' ladder games. That gives 7,248 clear turns by 283 players. The judge is Dragonite, with two looks at every position and a value for every legal play. The raw logs hold names, so they stay out of the repository.
+
+### How good is the best human play?
+
+Points of win chance given up a turn against the judge's best, while the game was open (5% to 97%). ± is a 95% interval, drawing whole people.
+
+| Who | Turns | Given up a turn | Engine's pick | In its top 3 | Gave up 15+ |
+|---|---|---|---|---|---|
+| Finished 1st to 4th | 793 | 8.7 ±1.0 | 23% | 40% | 22% |
+| Finished 5th to 16th | 1,158 | 8.2 ±0.7 | 22% | 38% | 19% |
+| Finished 17th to 48th | 936 | 9.3 ±0.7 | 18% | 38% | 23% |
+| Finished below 48th | 677 | 9.5 ±0.9 | 19% | 33% | 24% |
+| Top of the ladder | 615 | 8.1 ±0.9 | 22% | 38% | 20% |
+| Dragonite | 269 | 4.5 ±0.8 | 34% | 57% | 9% |
+| Tyranitar | 265 | 6.8 ±1.1 | 26% | 48% | 17% |
+| Salamence | 389 | 7.6 ±0.9 | 23% | 40% | 18% |
+| Other people's bots | 269 | 8.4 ±1.6 | 22% | 44% | 20% |
+
+- **The cutting edge is about 8 points a turn.** Between the players with 25 or more open turns the true spread is about ±0.6 points once luck is taken out, so 1 in 100 would truly give up about 7.4.
+- Finishing higher goes with giving up less, but only by about a point, within the error.
+- Winners gave up 8.0 and losers 9.7. The third game is played worse (10.2 against 8.6 in the first two); that could be nerves, or closer games.
+- **These numbers favour engines.** The judge is a Dragonite build, so Dragonite's own row is a best case. Even it "gives up" 4.5, because a doubles turn is a guessing game: a good player mixes several plays, and one turn's click is only one of them. So 8 isn't 8 points of mistakes.
+
+### False alarms
+
+Every score here comes from a model and thresholds made without that person.
+
+| Group | n | Over 1.64 (should be 5%) | Over 2.33 (should be 1%) |
+|---|---|---|---|
+| People, all their games | 249 | 4.8% (2.8–8.2) | 2.4% (1.1–5.2) |
+| Single matches | 418 | 3.6% (2.2–5.8) | 0.5% (0.1–1.7) |
+| ... finished in the top 16 | 185 | 3.8% (1.8–7.6) | 0.0% (0.0–2.0) |
+| ... mostly won | 226 | 4.9% (2.7–8.5) | 0.4% (0.1–2.5) |
+| ... top of the ladder | 78 | 7.7% (3.6–15.8) | 1.3% (0.2–6.9) |
+
+- Winning, or finishing high, doesn't set it off.
+- Over all of a person's games 6 of 249 passed 2.33, more than the 2 or 3 the curve promises. So the app never says "1 in N" with a rarer N than was seen among these people: a score of 2.33 reads "1 in about 36", not "1 in 100". The highest was 2.87.
+- We can't know that none of them had help. If some did, the true false alarm rate is lower.
+
+### What it notices
+
+Share over 2.33 after so many matches (about 12 to 14 clear turns each). Each engine was scored with an engine model that had never seen it.
+
+| | 1 | 2 | 3 | 5 | 8 | 12 | 20 |
+|---|---|---|---|---|---|---|---|
+| Follows Stockvish every turn (simulated) | 34% | 73% | 92% | over 99% | over 99% | over 99% | over 99% |
+| ... on half the turns | 3% | 10% | 17% | 30% | 47% | 65% | 85% |
+| ... on a quarter | 3% | 4% | 6% | 9% | 14% | 20% | 31% |
+| Dragonite on its own | 3% | 5% | 9% | 17% | 31% | 46% | 69% |
+| Tyranitar on its own | 4% | 7% | 8% | 12% | 20% | 30% | 47% |
+| Salamence on its own | 0% | 3% | 4% | 6% | 9% | 14% | 21% |
+| Other people's bots | 0% | 0% | 1% | 2% | 2% | 2% | 1% |
+
+- **Following Stockvish is the best case, by some way.** 140 tournament games were played on paper with Dragonite's advice in place of the player's move (1,534 turns; it was what they did anyway in 17%). The advice came from its own one-second look with everybody's usual stat points. But it comes from the engine that judges, working from the same rebuilt position, and it was the judge's first choice 63% of the time. The live Dragonite bots, some older versions among them, made it 34% of the time.
+- **If 1 player in 100 had help,** a flag would be right about 1 time in 4 after two or three matches of following Stockvish, and 1 in 10 after 12 matches with another engine. That's why the page calls a flag a reason to look at more matches, never proof. Regan too treats the score as one tier of evidence.
+- The table draws matches from different people, so it doesn't show how much one person's or one engine's matches have in common. With 29 to 31 matches an engine, the right-hand columns are rough.
+
+### What didn't help
+
+| Try | Result |
+|---|---|
+| Leaving out what kind of play it is (switch, Protect, Mega Evolution, leaving a Choice lock) | Fewer Dragonite and more Salamence noticed (after 12 matches 14%, 37% and 24%), so no better on the whole. Some of what those facts catch may be the engines' own teams, not engines as such. |
+| Letting the weights change late in a game, or with a near-certain play | The human model is too sure of itself there: plays it gives 78% happen 55% of the time. Ten ways to allow for that raised its fit to unseen people by 0.03 bits a turn at most, and changed detection by no more than chance. Left out. |
+| Turn times | Not used. A log shows only the slower player's time, and a cheat can wait. |
+
+People's extra spread over the model is 1.3 times a turn and 1.8 times a match: a player's plan and team pull all their turns the same way. More games of one player average luck out, but not that.
+
+### The positions, checked
+
+The first draft of the study looked much better: some of the evidence was rebuilt positions that were wrong. An audit of 33,356 positions from replays found the state one turn late, the last move wrong, and sleep counts, hazards, Commander, swapped items and fallen Megas lost. The app now hands the engine the game's own log. On 29,672 positions, plays that couldn't be matched fell from 584 to 353 (255 of those are Ditto), and turns with one legal choice from 376 to 173 (real locks). Best move, reviews and Watch use the same code and gain from it.
+
+### What people do that engines don't
+
+From the tournament logs, against our three engines' ladder games. Each engine plays with about one team, so read these as leads.
+
+- **Resetting a Choice item is real.** Locked in, players switch out 25% (top 4) to 43% of the time (5th to 16th), against about 16% for the same Pokémon without a lock. In 43% of those switches the Pokémon came back and used another move. The judge puts the best switch 6.7 points below the best play that stays in, on average. Both models know the play, so it isn't held against anyone.
+- **Protect twice in a row:** people 5–7% of the time, Tyranitar 25%, Salamence 24%, Dragonite never.
+- **Mega Evolution on turn 1 when it leads:** people 62%, our engines 68–97%.
+- **After a loss** people bring the same four 34–47% of the time, engines 68–76%.
+- The winner of game 1 wins the match 83% of the time.
+
+### What a match gives away about stat points
+
+Open sheets hide the points. `spread-evidence.ts` works them out from how much hits took and who moved first. On 240 matches of bots whose real spreads we know, the error in stat points, against guessing by usage:
+
+| After | Speed | HP | Attacking stat | Defense | Sp. Def |
+|---|---|---|---|---|---|
+| 1 game | 7.5 → 6.6 | 8.4 → 6.7 | 5.9 → 4.0 | 3.2 → 2.5 | 2.8 → 2.2 |
+| 2 games | 7.4 → 5.8 | 8.3 → 6.0 | 5.9 → 3.2 | 3.3 → 2.2 | 2.9 → 2.1 |
+| 3 games | 7.6 → 5.8 | 8.3 → 6.1 | 6.0 → 2.5 | 3.3 → 2.2 | 3.2 → 2.0 |
+
+Those bots play only four teams. On 149 other matches with unknown spreads, earlier games also predicted later hits and turn orders better than usage did.
+
+People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatever they learn doesn't show here.
+
+### Scarlet and Violet
+
+Dragonite can't play them, so the built-in search was the judge (`scripts/fairplay/older.ts`), and Reg M-D games were measured the same way to compare. This judge sees fewer plays and another scale, so don't compare these with the table above.
+
+| Who | Open turns | Given up a turn | Engine's pick |
+|---|---|---|---|
+| People, Scarlet/Violet Reg I | 344 | 4.5 ±0.9 | 26% |
+| People, Champions Reg M-D | 94 | 2.7 ±0.9 | 20% |
+| Engines, Champions Reg M-D | 237 | 2.4 ±0.6 | 32% |
+
+- These are the best rated open-sheet games: 40 matches of Reg I, 11 of Reg M-D, and 49 engine games.
+- Reg I players give up more by this judge. That needn't mean they played worse: one turn can decide more in a format with restricted Pokémon, and the search may understand it less well. No engine's games in Reg I were there to compare with.
+- This judge hardly tells people from engines even in Reg M-D (2.7 against 2.4), so it couldn't carry a check. The tab doesn't cover these regulations.
+- All 40 of the Reg G replays had closed sheets.
+
+### Limits
+
+- Three engines, all ours, with about one team each. An engine we haven't seen may look different, and other people's bots, which play about as well as people do, go unnoticed.
+- Nobody known to have had help is in the data. "A person following Stockvish" is simulated: tournament players' turns with Stockvish's advice put in their place.
+- Only 75 turns are from after the human model was trained (23 December), too few to say whether it knows the older games better than it should. It predicts them about as well (0.63 ±0.34 bits a turn over an even guess, against 0.65 before).

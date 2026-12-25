@@ -1,0 +1,135 @@
+|t:|1797958131
+|gametype|doubles
+|player|p1|Opponent|1|1741
+|player|p2|Stockvishy|266|1751
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797958138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1797958142
+|switch|p2b: Gengar|Gengar, L50, M|137/137
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Gengar|0 fnt
+|-start|p1b: Regidrago|Disable|Dragon Energy|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|move|p1a: Charizard|Weather Ball|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797958144
+|switch|p2b: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|2
+|
+|t:|1797958146
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Swampert|Wave Crash|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Regidrago|move: Struggle
+|move|p1b: Regidrago|Struggle|p2b: Politoed
+|-damage|p2b: Politoed|181/197
+|-damage|p1b: Regidrago|75/100|[from] recoil
+|move|p2b: Politoed|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797958149
+|move|p2a: Swampert|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|11/100 slp
+|cant|p1b: Regidrago|slp
+|move|p1a: Charizard|Weather Ball|p2b: Politoed
+|-resisted|p2b: Politoed|1
+|-damage|p2b: Politoed|133/197
+|move|p2b: Politoed|Weather Ball|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|13/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797958156
+|move|p2a: Swampert|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Swampert|169/177|[from] Recoil
+|-curestatus|p1b: Regidrago|slp|[msg]
+|-activate|p1b: Regidrago|move: Struggle
+|move|p1b: Regidrago|Struggle|p2a: Swampert
+|-damage|p2a: Swampert|149/177
+|-damage|p1b: Regidrago|0 fnt|[from] recoil
+|faint|p1b: Regidrago
+|move|p2b: Politoed|Weather Ball|p1: Charizard|[notarget]
+|-fail|p2b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797958161
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797958166
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Swampert|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Swampert|97/177|[from] Recoil
+|move|p2b: Politoed|Hypnosis|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797958168
+|move|p2a: Swampert|Wave Crash|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Swampert|23/177|[from] Recoil
+|
+|win|Stockvishy

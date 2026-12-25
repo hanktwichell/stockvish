@@ -1,0 +1,176 @@
+|t:|1798050076
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1682
+|player|p2|Opponent|1|1776
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798050083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|1
+|
+|t:|1798050085
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1798050085
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|2
+|
+|t:|1798050088
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-status|p2b: Basculegion|par
+|move|p2a: Pelipper|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|73/137
+|move|p2b: Basculegion|Muddy Water|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Ninetales|96/150
+|-unboost|p1b: Ninetales|accuracy|1
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798050091
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798050093
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Archaludon|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Archaludon|69/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|38/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|62/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798050095
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|94/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|39/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798050097
+|move|p1a: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|24/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Ninetales|Freeze-Dry|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Pelipper|Weather Ball|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798050098
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Basculegion|Basculegion-F, L50, F|1/100 par
+|turn|6
+|
+|t:|1798050100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798050102
+|cant|p2a: Basculegion|par
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Pelipper|Weather Ball|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798050104
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2b: Pelipper|Weather Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

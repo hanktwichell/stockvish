@@ -1,0 +1,269 @@
+|t:|1798139170
+|gametype|doubles
+|player|p1|Stockvishy|266|1697
+|player|p2|Opponent|102|1801
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798139179
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798139182
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1b: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|93/100
+|cant|p2a: Salamence|flinch
+|move|p1a: Gengar|Sludge Bomb|p2a: Salamence
+|-damage|p2a: Salamence|23/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Gengar|1
+|-damage|p1a: Gengar|92/137
+|-damage|p1b: Rillaboom|101/207
+|
+|-heal|p1a: Gengar|100/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|113/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798139184
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Gengar|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Politoed|128/197
+|move|p2b: Sylveon|Hyper Voice|p1b: Politoed|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Politoed|40/197
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|89/197|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|108/137|[from] Grassy Terrain
+|-heal|p1b: Politoed|101/197|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798139186
+|switch|p1a: Rillaboom|Rillaboom, L50, M|113/207
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Rillaboom|[miss]
+|-miss|p2a: Salamence|p1a: Rillaboom
+|move|p2b: Sylveon|Hyper Voice|p1b: Politoed|[spread] p1a
+|-activate|p1b: Politoed|move: Protect
+|-damage|p1a: Rillaboom|11/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|23/207|[from] Grassy Terrain
+|-heal|p1b: Politoed|113/197|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798139190
+|switch|p1b: Gengar|Gengar-Mega, L50, F|108/137
+|move|p1a: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|14/100
+|cant|p2a: Salamence|flinch
+|move|p2b: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Gengar|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Gengar|66/137
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Gengar|74/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798139193
+|switch|p1a: Politoed|Politoed, L50, M|113/197
+|turn|5
+|
+|t:|1798139195
+|move|p2a: Salamence|Hyper Voice|p1b: Gengar|[spread] p1a,p1b
+|-crit|p1b: Gengar
+|-damage|p1a: Politoed|44/197
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p1a: Politoed|Weather Ball|p2b: Sylveon
+|-damage|p2b: Sylveon|61/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sylveon|67/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798139198
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|turn|6
+|
+|t:|1798139200
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798139202
+|switch|p2b: Salamence|Salamence-Mega, L50, M|14/100
+|switch|p2a: Sylveon|Sylveon, L50, M|67/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|upkeep
+|turn|8
+|
+|t:|1798139204
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|upkeep
+|turn|9
+|
+|t:|1798139206
+|switch|p2b: Salamence|Salamence-Mega, L50, M|14/100
+|switch|p2a: Sylveon|Sylveon, L50, M|67/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|upkeep
+|turn|10
+|
+|t:|1798139208
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Swampert|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|37/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798139210
+|switch|p2b: Salamence|Salamence-Mega, L50, M|14/100
+|switch|p2a: Sylveon|Sylveon, L50, M|67/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|upkeep
+|turn|12
+|
+|t:|1798139213
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|37/100
+|move|p1a: Swampert|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|2/100
+|-damage|p1a: Swampert|127/177|[from] Recoil
+|
+|upkeep
+|turn|13
+|
+|t:|1798139215
+|switch|p2b: Salamence|Salamence-Mega, L50, M|14/100
+|switch|p2a: Sylveon|Sylveon, L50, M|67/100
+|move|p1a: Swampert|Protect||[still]
+|-fail|p1a: Swampert
+|
+|upkeep
+|turn|14
+|
+|t:|1798139217
+|switch|p2b: Basculegion|Basculegion, L50, M|37/100
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Sylveon|Yawn|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798139219
+|switch|p2b: Sneasler|Sneasler, L50, M|2/100
+|move|p1a: Swampert|Ice Punch|p2a: Sylveon
+|-damage|p2a: Sylveon|42/100
+|-status|p2a: Sylveon|frz
+|cant|p2a: Sylveon|frz
+|
+|upkeep
+|turn|16
+|
+|t:|1798139221
+|switch|p2b: Basculegion|Basculegion, L50, M|37/100
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|-curestatus|p2a: Sylveon|frz|[msg]
+|move|p2a: Sylveon|Yawn|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798139223
+|switch|p2b: Sneasler|Sneasler, L50, M|2/100
+|move|p1a: Swampert|High Horsepower|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|upkeep
+|
+|t:|1798139224
+|switch|p2a: Salamence|Salamence-Mega, L50, M|14/100
+|turn|18
+|
+|t:|1798139227
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Swampert
+|-damage|p1a: Swampert|1/177
+|-unboost|p2a: Salamence|spa|2
+|move|p1a: Swampert|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|19
+|
+|t:|1798139229
+|move|p2a: Salamence|Hyper Voice|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|win|Opponent

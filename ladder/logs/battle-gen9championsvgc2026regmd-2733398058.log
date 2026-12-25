@@ -1,0 +1,253 @@
+|t:|1798043604
+|gametype|doubles
+|player|p1|Stockvishy|266|1638
+|player|p2|Opponent|102|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|teampreview|4
+|
+|t:|1798043613
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798043615
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Froslass|Blizzard|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Milotic|165/202
+|-damage|p1b: Dragonite|24/168
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Milotic|Scald|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|87/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|177/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798043617
+|move|p2b: Rillaboom|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|3/168
+|cant|p1b: Dragonite|flinch
+|move|p1a: Milotic|Scald|p2a: Froslass
+|-damage|p2a: Froslass|55/100
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|189/202|[from] Grassy Terrain
+|-heal|p2a: Froslass|61/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|99/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798043620
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dragonite
+|-resisted|p1b: Dragonite|2
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Milotic|Icy Wind|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|56/100
+|-damage|p2b: Rillaboom|88/100
+|-unboost|p2a: Froslass|spe|1
+|-unboost|p2b: Rillaboom|spe|1
+|move|p2a: Froslass|Blizzard|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|136/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|148/202|[from] Grassy Terrain
+|-heal|p2a: Froslass|62/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|94/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798043622
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798043625
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|42/210
+|move|p1b: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|81/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|55/210|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|87/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798043627
+|switch|p1b: Milotic|Milotic, L50, F|148/202
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|90/100
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|none
+|-heal|p1b: Milotic|160/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|93/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798043630
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|71/100
+|-damage|p1a: Rillaboom|190/207|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|87/207
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798043633
+|move|p1a: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|22/100
+|
+|t:|1798043634
+|switch|p1a: Basculegion|Basculegion, L50, M|55/210|[from] U-turn
+|move|p1b: Milotic|Ice Beam|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798043635
+|switch|p2b: Froslass|Froslass-Mega, L50, F|62/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|87/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798043637
+|move|p1a: Rillaboom|Grassy Glide|p2b: Froslass
+|-damage|p2b: Froslass|14/100
+|move|p2b: Froslass|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Milotic|124/202
+|faint|p1a: Rillaboom
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|58/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|34/202
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|84/202|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|21/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|96/202|[from] Grassy Terrain
+|-heal|p2a: Kingambit|64/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798043639
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|27/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|108/202|[from] Grassy Terrain
+|-heal|p2a: Kingambit|70/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798043641
+|move|p2b: Froslass|Shadow Ball|p1b: Milotic
+|-damage|p1b: Milotic|38/202
+|-unboost|p1b: Milotic|spd|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|33/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|50/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798043641
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|11
+|
+|t:|1798043643
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|39/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|62/202|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798043645
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent

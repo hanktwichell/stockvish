@@ -1,0 +1,159 @@
+|t:|1797925125
+|gametype|doubles
+|player|p1|Opponent|265|1845
+|player|p2|Stockvishy|266|1686
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797925130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Froslass|atk|1
+|turn|1
+|
+|t:|1797925148
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor
+|-damage|p2a: Staraptor|56/192
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|9/100
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925152
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797925160
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|84/100
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|move|p2b: Basculegion|Last Respects|p1a: Salamence
+|-damage|p1a: Salamence|24/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|90/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797925168
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|106/227
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Basculegion|84/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925169
+|switch|p1b: Kingambit|Kingambit, L50, M|9/100
+|turn|4
+|
+|t:|1797925172
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Basculegion|62/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797925172
+|switch|p1b: Salamence|Salamence-Mega, L50, F|24/100
+|turn|5
+|
+|t:|1797925174
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Whimsicott|Memento|p1a: Archaludon
+|-unboost|p1a: Archaludon|atk|2
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2a: Whimsicott
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Archaludon|Aura Sphere|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797925175
+|switch|p2a: Staraptor|Staraptor, L50, F|56/192
+|turn|6
+|
+|t:|1797925177
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|-damage|p2b: Basculegion|40/227|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1797925179
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2a: Staraptor|Brave Bird|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2a: Staraptor|42/192|[from] Recoil
+|
+|win|Stockvishy

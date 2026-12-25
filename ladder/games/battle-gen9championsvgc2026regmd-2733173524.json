@@ -1,0 +1,297 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733173524",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T03:49:51.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733173524",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Gardevoir + Indeedee Trick Room",
+  "ratingBefore": 1750,
+  "ratingAfter": 1721,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Incineroar",
+   "Regidrago",
+   "Gengar"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1588,
+  "preview": [
+   "Froslass",
+   "Salamence",
+   "Basculegion",
+   "Kingambit",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "brought": [
+   "Froslass",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Froslass",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil",
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2436",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.655",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.524,\"bring\":0.846},{\"name\":\"Salamence\",\"lead\":0.228,\"bring\":0.503},{\"name\":\"Basculegion\",\"lead\":0.368,\"bring\":0.815},{\"name\":\"Kingambit\",\"lead\":0.274,\"bring\":0.681},{\"name\":\"Rillaboom\",\"lead\":0.177,\"bring\":0.459},{\"name\":\"Sneasler\",\"lead\":0.429,\"bring\":0.695}],\"leads\":[{\"lead\":[\"Froslass\",\"Sneasler\"],\"p\":0.178},{\"lead\":[\"Froslass\",\"Basculegion\"],\"p\":0.149},{\"lead\":[\"Froslass\",\"Kingambit\"],\"p\":0.083},{\"lead\":[\"Basculegion\",\"Sneasler\"],\"p\":0.082},{\"lead\":[\"Kingambit\",\"Sneasler\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1234",
+     "p": 0.968
+    },
+    {
+     "choice": "team 2436",
+     "p": 0.031
+    }
+   ],
+   "memory": 221
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 63796 rows 58 cols 48 dets 4 value 0.534 time 2022 human 0.703"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 2",
+     "p": 0.381
+    },
+    {
+     "choice": "move 2 -2, move 2 2",
+     "p": 0.345
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.274
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 128608 rows 2 cols 1 dets 4 value 0.138 time 2006 human 0.703"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.781",
+    "sims 87212 rows 55 cols 58 dets 4 value 0.143 time 2009 human 0.703"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.68
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.32
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.514",
+    "sims 115585 rows 55 cols 80 dets 4 value 0.131 time 2011 human 0.463"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.564
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.368
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.061
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4 mega, pass",
+   "engine": true,
+   "info": [
+    "belief 0.514",
+    "sims 240081 rows 5 cols 7 dets 4 value 0.021 time 2001 human 0.463"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, pass",
+   "engine": true,
+   "info": [
+    "belief 0.843",
+    "sims 191701 rows 4 cols 6 dets 4 value 0.043 time 2000 human 0.759"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

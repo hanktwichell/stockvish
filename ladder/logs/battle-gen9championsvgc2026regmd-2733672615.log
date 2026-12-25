@@ -1,0 +1,140 @@
+|t:|1798087428
+|gametype|doubles
+|player|p1|Opponent|102|1360
+|player|p2|Stockvishy|266|1489
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798087436
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798087438
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|137/150
+|cant|p2a: Ninetales|flinch
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|5/150
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|22/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798087440
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Ninetales|Encore|p1b: Sneasler
+|-start|p1b: Sneasler|Encore
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798087444
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1798087446
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|156/207
+|move|p1b: Sneasler|Dire Claw|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Sneasler|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798087448
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|142/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798087449
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-status|p1b: Basculegion|psn
+|turn|5
+|
+|t:|1798087451
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Basculegion|87/100 psn|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-miss|p1a: Heatran|p2b: Kingambit
+|
+|-weather|none
+|-damage|p1b: Basculegion|75/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798087453
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|54/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

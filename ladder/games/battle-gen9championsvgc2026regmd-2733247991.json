@@ -1,0 +1,231 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733247991",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-23T08:35:04.000Z",
+ "version": "1.5",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733247991",
+ "us": {
+  "name": "Stockvish Bot",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1793,
+  "ratingAfter": 1805,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1646,
+  "preview": [
+   "Gardevoir",
+   "Basculegion",
+   "Regidrago",
+   "Indeedee-F",
+   "Pikachu",
+   "Talonflame"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Pikachu",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Pikachu"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Inner Focus",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Pikachu",
+    "moves": [
+     "Alluring Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Protect",
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.723",
+    "oppbring {\"mons\":[{\"name\":\"Gardevoir\",\"lead\":0.488,\"bring\":0.915},{\"name\":\"Basculegion\",\"lead\":0.183,\"bring\":0.773},{\"name\":\"Regidrago\",\"lead\":0.353,\"bring\":0.715},{\"name\":\"Indeedee-F\",\"lead\":0.333,\"bring\":0.650},{\"name\":\"Pikachu\",\"lead\":0.194,\"bring\":0.366},{\"name\":\"Talonflame\",\"lead\":0.448,\"bring\":0.581}],\"leads\":[{\"lead\":[\"Gardevoir\",\"Talonflame\"],\"p\":0.194},{\"lead\":[\"Gardevoir\",\"Indeedee-F\"],\"p\":0.109},{\"lead\":[\"Regidrago\",\"Talonflame\"],\"p\":0.109},{\"lead\":[\"Gardevoir\",\"Regidrago\"],\"p\":0.088},{\"lead\":[\"Regidrago\",\"Indeedee-F\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.532
+    },
+    {
+     "choice": "team 1523",
+     "p": 0.464
+    }
+   ],
+   "memory": 68
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 68483 rows 46 cols 61 dets 4 value 0.899 time 2020 human 0.729"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 1 1",
+     "p": 0.668
+    },
+    {
+     "choice": "move 3 mega, move 2",
+     "p": 0.332
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 85855 rows 38 cols 40 dets 4 value 0.978 time 2013 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 67313 rows 46 cols 25 dets 4 value 0.998 time 2004 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.995
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 100783 rows 34 cols 3 dets 4 value 1.000 time 2003 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.814
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.185
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

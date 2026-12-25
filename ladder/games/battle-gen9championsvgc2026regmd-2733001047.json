@@ -1,0 +1,297 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733001047",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T20:08:41.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733001047",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1683,
+  "ratingAfter": 1703,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1690,
+  "preview": [
+   "Gardevoir",
+   "Basculegion",
+   "Regidrago",
+   "Indeedee-F",
+   "Pikachu",
+   "Talonflame"
+  ],
+  "brought": [
+   "Pikachu",
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "leads": [
+   "Pikachu",
+   "Gardevoir"
+  ],
+  "revealed": [
+   {
+    "species": "Pikachu",
+    "moves": [
+     "Alluring Voice",
+     "Protect",
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Inner Focus",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.733",
+    "oppbring {\"mons\":[{\"name\":\"Gardevoir\",\"lead\":0.490,\"bring\":0.942},{\"name\":\"Basculegion\",\"lead\":0.176,\"bring\":0.737},{\"name\":\"Regidrago\",\"lead\":0.335,\"bring\":0.670},{\"name\":\"Indeedee-F\",\"lead\":0.319,\"bring\":0.618},{\"name\":\"Pikachu\",\"lead\":0.230,\"bring\":0.449},{\"name\":\"Talonflame\",\"lead\":0.450,\"bring\":0.584}],\"leads\":[{\"lead\":[\"Gardevoir\",\"Talonflame\"],\"p\":0.200},{\"lead\":[\"Gardevoir\",\"Indeedee-F\"],\"p\":0.107},{\"lead\":[\"Regidrago\",\"Talonflame\"],\"p\":0.099},{\"lead\":[\"Gardevoir\",\"Regidrago\"],\"p\":0.085},{\"lead\":[\"Indeedee-F\",\"Talonflame\"],\"p\":0.067}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1523",
+     "p": 0.704
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.296
+    }
+   ],
+   "memory": 44
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 73465 rows 46 cols 54 dets 4 value 0.807 time 2038 human 0.769"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.854",
+    "sims 62205 rows 38 cols 46 dets 4 value 0.970 time 2017 human 0.769"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.854",
+    "sims 104707 rows 46 cols 29 dets 4 value 0.992 time 2021 human 0.769"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.993
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 180997 rows 2 cols 1 dets 4 value 0.983 time 2000 human 0.769"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.854",
+    "sims 130247 rows 53 cols 25 dets 4 value 0.985 time 2003 human 0.769"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.938",
+    "sims 320796 rows 24 cols 4 dets 4 value 1.000 time 2000 human 0.844"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.2
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.2
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.2
+    },
+    {
+     "choice": "move 2 2, move 4 2",
+     "p": 0.2
+    },
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.2
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

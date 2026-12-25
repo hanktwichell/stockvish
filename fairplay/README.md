@@ -1,0 +1,45 @@
+# Stockvish Fair Play
+
+For people who run Pokémon VGC tournaments, Showdown servers or battle apps. It checks battles for play that looks more
+like an engine's than a strong person's, and gives your reviewers a private page to look at the accounts that stand out.
+
+**It never says that somebody cheated.** A high score is a reason for a person to look. Most flags are on honest
+players when few people cheat, and it can't see help on a few turns. Read [what it can and can't do](#what-it-can-and-cant-do) first.
+
+It runs on your own computer or server. Battles, names and results stay there.
+
+## Try the demo
+
+You need [Node](https://nodejs.org) 22.18 or newer (the "LTS" download) and [Git](https://git-scm.com). Then:
+
+```bash
+git clone --depth 1 https://github.com/hanktwichell/stockvish.git
+cd stockvish/fairplay
+npm run demo
+```
+
+The first start installs the detector, about two minutes. Then open the link it shows. Every player in the demo is made up.
+
+## Set it up
+
+| You run | Read |
+|---|---|
+| A tournament with replay links | [docs/SETUP.md](docs/SETUP.md), about 5 minutes |
+| A Showdown server | [docs/SETUP.md](docs/SETUP.md), then [docs/SHOWDOWN.md](docs/SHOWDOWN.md): one file and one line |
+| Another app or site | [docs/SETUP.md](docs/SETUP.md), then [docs/API.md](docs/API.md) |
+
+Then, for whoever reviews: [docs/REVIEWING.md](docs/REVIEWING.md).
+
+## What it can and can't do
+
+- **It was measured only on Champions Reg M-C and M-D with open team sheets.** Everything else is listed as "not checked", which says nothing about the players.
+- **Somebody who plays Stockvish's own move every turn** is noticed about 34% of the time after one match, 92% after three. That is simulated, and the best case.
+- **Less than that is hard to see.** Help on half the turns: 17% after three matches, 65% after twelve. Other engines: 14 to 46% after twelve.
+- **It flags honest people.** 6 of 249 strong players passed the line over all their games. If 1 player in 100 copies every move, only about 1 flag in 4 is right after two or three matches. The dashboard always says how many honest players to expect among your flags.
+- **It was measured on strong players.** How often it's wrong for beginners isn't known.
+
+The method and all numbers: [app/docs/BENCHMARKS.md](../app/docs/BENCHMARKS.md#fair-play).
+
+## For developers
+
+`npm test` (or `npm test -- --quick` without the real engine), `npm run typecheck` (needs `npm ci` in `app/`). How it's built and why: [docs/DESIGN.md](docs/DESIGN.md). What was tried: [docs/TESTING.md](docs/TESTING.md). Next: [docs/ROADMAP.md](docs/ROADMAP.md).

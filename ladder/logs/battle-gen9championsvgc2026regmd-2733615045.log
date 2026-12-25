@@ -1,0 +1,152 @@
+|t:|1798076749
+|gametype|doubles
+|player|p1|Opponent|170|1728
+|player|p2|Stockvish Bot|266|1992
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798076757
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798076764
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|172/224
+|-damage|p2b: Sneasler|70/155
+|move|p2a: Farigiraf|Psychic|p1a: Floette
+|-damage|p1a: Floette|69/100
+|-unboost|p1a: Floette|spd|1
+|
+|-heal|p2b: Sneasler|79/155|[from] Grassy Terrain
+|-heal|p1a: Floette|75/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|186/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798076774
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798076778
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|117/224
+|-damage|p2b: Kingambit|165/207
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2b: Kingambit|177/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|131/224|[from] Grassy Terrain
+|-heal|p1a: Floette|81/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798076782
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|61/100
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2b: Kingambit|189/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|145/224|[from] Grassy Terrain
+|-heal|p1a: Floette|87/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798076785
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|24/100
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|76/224
+|-damage|p2b: Kingambit|148/207
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|132/224|[from] item: Sitrus Berry
+|
+|-heal|p2b: Kingambit|160/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|146/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798076789
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798076793
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Low Kick|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|9/100
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|85/224
+|-damage|p2b: Kingambit|119/207
+|
+|-heal|p2b: Kingambit|131/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|99/224|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798076805
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Kingambit|Sucker Punch|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvish Bot

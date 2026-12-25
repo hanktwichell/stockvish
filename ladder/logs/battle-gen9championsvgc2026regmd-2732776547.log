@@ -1,0 +1,169 @@
+|t:|1797934203
+|gametype|doubles
+|player|p1|Opponent|265|1779
+|player|p2|Stockvishy|266|1729
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797934228
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1797934253
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|182/207
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Basculegion|Flip Turn|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|147/207
+|
+|t:|1797934254
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p2a: Tyranitar|Rock Slide|p1b: Floette|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|64/100
+|-damage|p1b: Floette|57/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Floette|51/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|58/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|135/207|[from] Sandstorm
+|-heal|p1b: Floette|57/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|147/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797934279
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Rillaboom|Grassy Glide|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|87/177
+|move|p1b: Floette|Dazzling Gleam|p2a: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|-damage|p2b: Rillaboom|78/207
+|faint|p2a: Tyranitar
+|move|p2b: Rillaboom|Wood Hammer|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Rillaboom|44/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|58/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|32/207|[from] Sandstorm
+|-heal|p1a: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|44/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797934281
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797934298
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|43/100
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Volcarona|Heat Wave|p2b: Rillaboom|[spread] p2a
+|-miss|p1b: Volcarona|p2b: Rillaboom
+|-damage|p2a: Sneasler|112/187
+|-status|p2a: Sneasler|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|101/187 brn|[from] Sandstorm
+|-damage|p1b: Volcarona|93/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|32/207|[from] Sandstorm
+|-heal|p2a: Sneasler|112/187 brn|[from] Grassy Terrain
+|-heal|p1b: Volcarona|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|44/207|[from] Grassy Terrain
+|-damage|p2a: Sneasler|101/187 brn|[from] brn
+|upkeep
+|
+|t:|1797934298
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797934301
+|move|p1a: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|55/187 brn
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|10/100
+|move|p2a: Sneasler|Rock Slide|p1b: Volcarona|[spread] p1a,p1b
+|-supereffective|p1b: Volcarona|2
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Volcarona|48/100
+|faint|p1a: Basculegion
+|move|p1b: Volcarona|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Volcarona|42/100|[from] Sandstorm
+|-heal|p1b: Volcarona|48/100|[from] Grassy Terrain
+|-heal|p1b: Volcarona|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797934303
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1797934305
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|
+|-weather|none
+|-heal|p1b: Volcarona|61/100|[from] Grassy Terrain
+|-heal|p1b: Volcarona|67/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797934307
+|move|p2a: Excadrill|Rock Slide|p1b: Volcarona
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|win|Stockvishy

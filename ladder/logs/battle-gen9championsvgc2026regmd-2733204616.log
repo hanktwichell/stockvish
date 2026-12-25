@@ -1,0 +1,166 @@
+|t:|1798004173
+|gametype|doubles
+|player|p1|Opponent|265|1633
+|player|p2|Stockvishy|266|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798004183
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798004199
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Heat Wave|p1a: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Tyranitar|1
+|-crit|p1a: Tyranitar
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Tyranitar|88/100
+|-damage|p1b: Excadrill|24/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|95/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|85/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798004201
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798004215
+|move|p1b: Excadrill|High Horsepower|p2a: Sneasler|[miss]
+|-miss|p1b: Excadrill|p2a: Sneasler
+|move|p2a: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|131/155|[from] Sandstorm
+|-damage|p2b: Dragonite|75/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798004216
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|turn|3
+|
+|t:|1798004234
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Milotic
+|-damage|p1a: Milotic|41/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|66/100|[from] item: Sitrus Berry
+|-damage|p2a: Sneasler|116/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1b: Excadrill|[spread] 
+|-activate|p1b: Excadrill|move: Protect
+|-miss|p2b: Dragonite|p1a: Milotic
+|move|p1a: Milotic|Icy Wind|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Sneasler|83/155
+|-damage|p2b: Dragonite|11/168
+|-unboost|p2a: Sneasler|spe|1
+|-unboost|p2b: Dragonite|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|74/155|[from] Sandstorm
+|-damage|p2b: Dragonite|1/168|[from] Sandstorm
+|-damage|p1a: Milotic|60/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798004248
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Excadrill|Iron Head|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Milotic|50/100g
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Milotic|Icy Wind|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|65/155|[from] Sandstorm
+|-damage|p1a: Milotic|44/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798004249
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Milotic|69/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|5
+|
+|t:|1798004259
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Milotic
+|-damage|p2a: Sneasler|50/155|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798004264
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sinistcha|Protect||[still]
+|-fail|p1b: Sinistcha
+|move|p2b: Basculegion|Last Respects|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|win|Stockvishy

@@ -1,0 +1,127 @@
+|t:|1798094279
+|gametype|doubles
+|player|p1|Opponent|1|1691
+|player|p2|Stockvishy|266|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798094287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|1
+|
+|t:|1798094290
+|move|p1a: Arcanine|Head Smash|p2b: Basculegion
+|-damage|p2b: Basculegion|30/210
+|move|p1b: Gholdengo|Make It Rain|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Farigiraf|88/226
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|144/226|[from] item: Sitrus Berry
+|faint|p2b: Basculegion
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798094292
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798094294
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|82/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|51/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798094296
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|27/207
+|
+|upkeep
+|
+|t:|1798094297
+|switch|p1b: Gholdengo|Gholdengo, L50|90/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798094299
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|22/155
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Kingambit
+|-damage|p1b: Gholdengo|80/100|[from] item: Life Orb
+|move|p2a: Sneasler|Rock Slide|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|68/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798094302
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798094304
+|move|p1a: Arcanine|Extreme Speed|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

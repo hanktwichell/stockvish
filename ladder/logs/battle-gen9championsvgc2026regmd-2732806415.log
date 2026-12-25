@@ -1,0 +1,103 @@
+|t:|1797940898
+|gametype|doubles
+|player|p1|Opponent|169|1815
+|player|p2|Stockvishy|266|1788
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797940904
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1797940959
+|move|p1b: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Gholdengo|99/164
+|faint|p2a: Raichu
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1797940962
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|2
+|
+|t:|1797940965
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|69/100
+|move|p1a: Sneasler|Close Combat|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|103/162
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|3/162
+|-damage|p2b: Arcanine|66/172
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|2/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1797940972
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|4
+|
+|t:|1797940974
+|switch|p1a: Regidrago|Regidrago, L50|2/100
+|move|p2b: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Psyshock|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

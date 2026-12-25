@@ -1,0 +1,165 @@
+|t:|1798031833
+|gametype|doubles
+|player|p1|Opponent|1|1750
+|player|p2|Stockvish Bot|266|1978
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798031842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798031844
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Dragonite|Heat Wave|p1a: Sneasler|[spread] p1a
+|-miss|p2b: Dragonite|p1b: Golisopod
+|-damage|p1a: Sneasler|59/100
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Leech Life|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|131/168
+|
+|upkeep
+|
+|t:|1798031845
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798031847
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Farigiraf|71/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798031849
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Golisopod|Leech Life|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|54/168
+|move|p1a: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|2/168
+|-unboost|p2b: Dragonite|spd|1
+|move|p2b: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Farigiraf|43/100
+|-damage|p1b: Golisopod|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|68/100|[from] item: Sitrus Berry
+|faint|p1b: Golisopod
+|
+|upkeep
+|
+|t:|1798031850
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1798031852
+|move|p2a: Farigiraf|Psychic|p1b: Torkoal
+|-damage|p1b: Torkoal|42/100
+|move|p1b: Torkoal|Overheat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|49/224
+|-unboost|p1b: Torkoal|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|105/224|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798031854
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798031856
+|move|p2a: Farigiraf|Psychic|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|116/210
+|move|p2b: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|34/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798031858
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798031860
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798031862
+|move|p1a: Farigiraf|Protect||[still]
+|-fail|p1a: Farigiraf
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Farigiraf
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|
+|win|Stockvish Bot

@@ -1,0 +1,123 @@
+|t:|1797922925
+|gametype|doubles
+|player|p1|Opponent|2|1318
+|player|p2|Stockvishy|266|1441
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797922928
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797922936
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Regieleki|Volt Switch|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|75/100
+|
+|t:|1797922939
+|switch|p2a: Froslass|Froslass, L50, F|147/147|[from] Volt Switch
+|move|p1a: Archaludon|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Iron Head|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|8/100
+|
+|upkeep
+|
+|t:|1797922942
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797922948
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|70/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|76/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797922948
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797922955
+|move|p2a: Regieleki|Volt Switch|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Dragon Pulse|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|57/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|63/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797922958
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797922962
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Charizard|Weather Ball|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Archaludon|Flash Cannon|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|69/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797922966
+|move|p1b: Charizard|Weather Ball|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

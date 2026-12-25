@@ -149,7 +149,11 @@ function toRequestChoice(choice: string, labels: string[], req: Req): string {
   }).join(', ');
 }
 
-/** Replacements after a faint: try each assignment of healthy benched Pokémon and keep the best evaluation. */
+/**
+ * Replacements after a faint: try each assignment of healthy benched Pokémon and keep the best
+ * evaluation. After Revival Blessing the request asks for a fainted teammate instead (its user is
+ * marked `reviving`), who comes back with half its HP.
+ */
 async function forcedSwitch(formatId: string, log: string[], req: Req): Promise<string> {
   const { board } = await boardNow(formatId, log, req);
   const reqMons: Req[] = req.side.pokemon;
@@ -157,6 +161,24 @@ async function forcedSwitch(formatId: string, log: string[], req: Req): Promise<
   const bench = reqMons.map((m, i) => ({ m, i })).filter(({ m, i }) => !(m.active && i < 2) && !condition(m.condition).fainted);
   const slots = forced.map((f, pos) => (f ? pos : -1)).filter(p => p >= 0);
   const f = await factoryFor(formatId);
+  const reviver = reqMons.findIndex((m, i) => m.reviving && forced[i]);
+  if (reviver >= 0) {
+    let pick = -1, top = -Infinity;
+    reqMons.forEach((m, i) => {
+      if (!condition(m.condition).fainted) return;
+      if (pick < 0) pick = i;
+      const b: Board = JSON.parse(JSON.stringify(board));
+      const mb = b.mine.mons.find(x => sameMon(x.species, speciesOfDetails(m.details)));
+      if (!mb) return;
+      // One that fell on the field comes straight back into its slot; the others wait on the bench.
+      Object.assign(mb, { hp: 50, fainted: false, status: '', boosts: {}, notFirstTurn: false, slot: i < forced.length ? i : null });
+      try {
+        const score = evaluate(createBattle(buildWorlds(b, f, 1)[0]));
+        if (score > top) { top = score; pick = i; }
+      } catch { /* a board the engine can't express: skip it */ }
+    });
+    return forced.map((_, i) => (i === reviver && pick >= 0 ? `switch ${pick + 1}` : 'pass')).join(', ');
+  }
   let best = { score: -Infinity, picks: [] as number[] };
   const tryPicks = (picks: number[]) => {
     const b: Board = JSON.parse(JSON.stringify(board));

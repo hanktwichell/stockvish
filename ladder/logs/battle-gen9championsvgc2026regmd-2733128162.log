@@ -1,0 +1,157 @@
+|t:|1797989771
+|gametype|doubles
+|player|p1|Stockvishy|266|1828
+|player|p2|Opponent|1|1651
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1797989782
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Talonflame|Talonflame, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Talonflame|atk|1
+|turn|1
+|
+|t:|1797989787
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p2b: Talonflame|Tailwind|p2b: Talonflame
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Gengar|Shadow Ball|p2a: Indeedee
+|-immune|p2a: Indeedee
+|move|p1a: Incineroar|Parting Shot|p2b: Talonflame
+|-unboost|p2b: Talonflame|atk|1
+|-unboost|p2b: Talonflame|spa|1
+|
+|t:|1797989789
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171|[from] Parting Shot
+|-ability|p1a: Gardevoir|Psychic Surge|Trace|[from] ability: Trace|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797989791
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Talonflame|atk|1
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p2b: Talonflame|Flare Blitz|p1a: Gardevoir
+|-damage|p1a: Gardevoir|132/171
+|-damage|p2b: Talonflame|91/100|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Indeedee|[spread] p2b
+|-activate|p2a: Indeedee|move: Protect
+|-damage|p2b: Talonflame|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797989796
+|move|p2b: Talonflame|Brave Bird|p1a: Gardevoir
+|-damage|p1a: Gardevoir|90/171
+|-damage|p2b: Talonflame|0 fnt|[from] Recoil
+|faint|p2b: Talonflame
+|move|p2a: Indeedee|Psychic|p1a: Gardevoir
+|-resisted|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|58/171
+|move|p1b: Incineroar|Throat Chop|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|17/100
+|-start|p2a: Indeedee|Throat Chop|[silent]
+|-damage|p1b: Incineroar|144/172|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1797989801
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797989805
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Basculegion|[spread] 
+|-activate|p2a: Indeedee|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-end|p2a: Indeedee|Throat Chop|[silent]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797989808
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|32/100
+|faint|p2a: Indeedee
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797989810
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p2a: Gardevoir|Psychic Surge|Trace|[from] ability: Trace|[of] p1a: Gardevoir
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Gardevoir
+|turn|6
+|
+|t:|1797989814
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1797989816
+|move|p1a: Gardevoir|Expanding Force|p2a: Gardevoir
+|-resisted|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|66/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Incineroar|112/172|[from] Recoil
+|
+|win|Stockvishy

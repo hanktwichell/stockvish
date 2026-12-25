@@ -1,0 +1,164 @@
+|t:|1797924113
+|gametype|doubles
+|player|p1|Opponent|265|1348
+|player|p2|Stockvishy|266|1466
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797924119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Whimsicott|Whimsicott, L50, F|167/167
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1797924139
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Whimsicott|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|44/100
+|move|p2a: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Staraptor|164/192|[from] Recoil
+|move|p1a: Excadrill|Iron Head|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/167
+|
+|upkeep
+|
+|t:|1797924139
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1797924156
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Excadrill|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|171/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|0 fnt|[from] Sandstorm
+|faint|p2b: Whimsicott
+|upkeep
+|
+|t:|1797924158
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797924171
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|30/100
+|move|p2b: Froslass|Blizzard|p1b: Gholdengo|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924171
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|4
+|
+|t:|1797924182
+|switch|p2b: Staraptor|Staraptor, L50, M|164/192
+|move|p1b: Gholdengo|Protect||[still]
+|-fail|p1b: Gholdengo
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Tyranitar|Knock Off|p2b: Staraptor
+|-damage|p2b: Staraptor|53/192
+|-enditem|p2b: Staraptor|Choice Scarf|[from] move: Knock Off|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|41/192|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797924188
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|29/192|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797924193
+|move|p1a: Tyranitar|Knock Off|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Iron Head|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|24/100
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1797924193
+|switch|p2b: Froslass|Froslass-Mega, L50, F|147/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|7
+|
+|t:|1797924198
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Froslass|Blizzard|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1797924202
+|move|p2b: Froslass|Blizzard|p1a: Tyranitar
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|Stockvishy

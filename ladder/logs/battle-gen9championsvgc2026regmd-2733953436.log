@@ -1,0 +1,93 @@
+|t:|1798142910
+|gametype|doubles
+|player|p1|Stockvishy|266|1632
+|player|p2|Opponent|265|1532
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798142930
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798142948
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Rillaboom|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|86/100
+|-damage|p1b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p1a: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|cant|p2b: Garchomp|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Garchomp|92/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798142948
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798142964
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Rillaboom|169/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1b: Rillaboom|109/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798142966
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798142973
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

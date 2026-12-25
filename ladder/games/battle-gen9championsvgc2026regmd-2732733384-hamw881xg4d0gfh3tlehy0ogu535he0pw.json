@@ -1,0 +1,270 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732733384-hamw881xg4d0gfh3tlehy0ogu535he0pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T07:12:53.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1495,
+  "ratingAfter": 1512,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Regieleki",
+   "Froslass",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regieleki",
+   "Froslass"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Explosion"
+    ],
+    "item": "Normal Gem",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [
+     "Blizzard",
+     "Shadow Ball"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects",
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1434,
+  "preview": [
+   "Raichu",
+   "Farigiraf",
+   "Staraptor",
+   "Whimsicott",
+   "Basculegion",
+   "Heatran"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Raichu",
+   "Heatran",
+   "Basculegion"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Thunderbolt"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": "Raichunite X",
+    "ability": null,
+    "mega": "Raichu-Mega-X",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Protect",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1356",
+   "engine": true,
+   "info": [
+    "playouts 15184 value 0.617",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.358,\"bring\":0.481},{\"name\":\"Farigiraf\",\"lead\":0.248,\"bring\":0.632},{\"name\":\"Staraptor\",\"lead\":0.452,\"bring\":0.627},{\"name\":\"Whimsicott\",\"lead\":0.599,\"bring\":0.789},{\"name\":\"Basculegion\",\"lead\":0.119,\"bring\":0.798},{\"name\":\"Heatran\",\"lead\":0.223,\"bring\":0.673}],\"leads\":[{\"lead\":[\"Staraptor\",\"Whimsicott\"],\"p\":0.292},{\"lead\":[\"Raichu\",\"Whimsicott\"],\"p\":0.184},{\"lead\":[\"Farigiraf\",\"Staraptor\"],\"p\":0.081},{\"lead\":[\"Raichu\",\"Farigiraf\"],\"p\":0.070},{\"lead\":[\"Raichu\",\"Heatran\"],\"p\":0.067}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1356",
+     "p": 0.819
+    },
+    {
+     "choice": "team 3516",
+     "p": 0.181
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 mega",
+   "engine": true,
+   "info": [
+    "sims 56230 rows 40 cols 47 dets 4 value 0.733 time 2028 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 120208 rows 2 cols 1 dets 4 value 0.515 time 2023 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 2",
+   "engine": true,
+   "info": [
+    "belief 0.945",
+    "sims 77765 rows 34 cols 54 dets 4 value 0.704 time 2005 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, switch 4",
+     "p": 0.838
+    },
+    {
+     "choice": "move 1 2, move 2",
+     "p": 0.162
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.945",
+    "sims 118720 rows 47 cols 24 dets 4 value 0.995 time 2002 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.419
+    },
+    {
+     "choice": "move 1 1, move 2",
+     "p": 0.282
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.199
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.945",
+    "sims 192741 rows 24 cols 6 dets 4 value 1.000 time 2001 human 0.850"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.977
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.023
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

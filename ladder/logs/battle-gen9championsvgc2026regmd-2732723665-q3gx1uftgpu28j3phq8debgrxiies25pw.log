@@ -1,0 +1,122 @@
+|t:|1797921124
+|gametype|doubles
+|player|p1|Opponent|lana-masters|1299
+|player|p2|Stockvishy|266|1309
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Glimmora, L50, F, shiny|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797921187
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797921220
+|switch|p1b: Glimmora|Glimmora, L50, F, shiny|100/100
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797921249
+|detailschange|p1b: Glimmora|Glimmora-Mega, L50, F, shiny
+|-mega|p1b: Glimmora|Glimmora|Glimmoranite
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|35/100
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|move|p1b: Glimmora|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1797921251
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|3
+|
+|t:|1797921283
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|10/100
+|move|p1b: Glimmora|Power Gem|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797921302
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Glimmora|Power Gem|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-activate|p2b: Froslass|move: Destiny Bond
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921319
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Whimsicott|Whimsicott, L50, F, shiny|100/100
+|turn|5
+|
+|t:|1797921329
+|move|p1b: Basculegion|Last Respects|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/167
+|move|p2a: Whimsicott|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|58/100
+|move|p1a: Whimsicott|Moonblast|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

@@ -1,0 +1,144 @@
+|t:|1797978917
+|gametype|doubles
+|player|p1|Opponent|1|1717
+|player|p2|Stockvishy|266|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797978929
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797978943
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] 
+|-activate|p2b: Raichu|move: Protect
+|-immune|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797978946
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|32/100
+|-status|p1b: Indeedee|par
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797978948
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1797978950
+|cant|p1b: Indeedee|par
+|move|p1a: Gardevoir|Hyper Voice|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Kingambit|114/207
+|-damage|p2b: Glimmora|107/160
+|move|p2b: Glimmora|Power Gem|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2a: Kingambit|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797978954
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1797978958
+|move|p1a: Talonflame|Protect|p1a: Talonflame
+|-singleturn|p1a: Talonflame|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Glimmora|Power Gem|p1b: Regidrago
+|-damage|p1b: Regidrago|39/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797978958
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|5
+|
+|t:|1797978960
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Earth Power|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Talonflame|45/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797978962
+|move|p1a: Talonflame|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1a: Talonflame|12/100|[from] Recoil
+|move|p2b: Glimmora|Sludge Bomb|p1a: Talonflame
+|-damage|p1a: Talonflame|0 fnt
+|faint|p1a: Talonflame
+|
+|win|Stockvishy

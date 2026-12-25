@@ -1,0 +1,161 @@
+|t:|1797920938
+|gametype|doubles
+|player|p1|Opponent|169|1378
+|player|p2|Stockvishy|266|1229
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797920969
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797920979
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|126/207
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797920981
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797920992
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|23/100
+|move|p1a: Raichu|Zap Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797921003
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Shadow Ball|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Froslass|35/147
+|-damage|p2b: Kingambit|35/207
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|81/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797921013
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921014
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|turn|5
+|
+|t:|1797921025
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Gholdengo|Make It Rain|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|205/227
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|71/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797921035
+|move|p2a: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Basculegion|139/227|[from] Recoil
+|-damage|p2b: Basculegion|117/227|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1797921036
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|turn|7
+|
+|t:|1797921046
+|move|p2a: Froslass|Shadow Ball|p1b: Volcarona
+|-damage|p1b: Volcarona|51/100
+|move|p1b: Volcarona|Tailwind|p1b: Volcarona
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Basculegion|Wave Crash|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|-damage|p2b: Basculegion|80/227|[from] item: Rocky Helmet|[of] p1b: Volcarona
+|-status|p2b: Basculegion|brn|[from] ability: Flame Body|[of] p1b: Volcarona
+|faint|p1b: Volcarona
+|-damage|p2b: Basculegion|51/227 brn|[from] Recoil
+|-damage|p2b: Basculegion|29/227 brn|[from] item: Life Orb
+|
+|win|Stockvishy

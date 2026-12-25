@@ -1,0 +1,164 @@
+|t:|1798135661
+|gametype|doubles
+|player|p1|Stockvishy|266|1706
+|player|p2|Opponent|1|1655
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798135670
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798135672
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Raichu|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|161/168
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Volcarona
+|-immune|p1a: Volcarona
+|cant|p1b: Dragonite|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798135675
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2b: Raichu|Zap Cannon|p1a: Volcarona
+|-damage|p1a: Volcarona|93/192
+|-status|p1a: Volcarona|par
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|3
+|
+|t:|1798135677
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|61/168
+|-status|p1b: Dragonite|par
+|move|p1a: Volcarona|Struggle Bug|p2b: Raichu
+|-damage|p2b: Raichu|67/100
+|-unboost|p2b: Raichu|spa|1
+|
+|upkeep
+|
+|t:|1798135679
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|4
+|
+|t:|1798135681
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Farigiraf|70/100
+|move|p1a: Volcarona|Struggle Bug|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|28/100
+|-unboost|p2a: Farigiraf|spa|1
+|move|p2a: Farigiraf|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|22/168 par
+|-unboost|p1b: Dragonite|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798135684
+|move|p2a: Farigiraf|Helping Hand|p2b: Raichu
+|-singleturn|p2b: Raichu|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Raichu|Zap Cannon|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|cant|p1b: Dragonite|par
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798135687
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798135689
+|move|p2b: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|150/210
+|
+|upkeep
+|
+|t:|1798135690
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798135692
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Focus Sash
+|-damage|p2b: Kingambit|1/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1798135694
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|33/207
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy

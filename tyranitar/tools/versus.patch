@@ -1,0 +1,11 @@
+--- a/versus/src/main.rs
++++ b/versus/src/main.rs
+@@ -171,7 +171,7 @@
+     let w: Vec<String> = get("width").unwrap_or("9:10:1".into()).split(':').map(str::to_string).collect();
+     let o = Opt {
+         games: num("games", 10) as usize, threads: num("threads", 4) as usize, seed: num("seed", 1),
+-        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, ms: num("ms", 0), net: get("net").map(|f| std::sync::Arc::new(tyranitar::value::judge(&f))), log: num("log", 0) == 1, rec: get("rec").map(|f| Mutex::new(std::fs::File::create(f).unwrap())), reader: get("foresee").map(|f| (std::sync::Arc::new(vec![tyranitar::foresee::Reader::load(&std::fs::read(f).unwrap())]), { let p: f32 = get("start").map_or(0.999, |x| x.parse().unwrap()); tyranitar::foresee::Watch::new([p, 0.0, 1.0 - p], get("trust").map_or(0.95, |x| x.parse().unwrap())) })), hold: get("start").is_none(), mind: if num("player", 0) == 1 { assert!(num("ms", 0) > 0, "player=1 needs ms="); Some(Box::leak(Box::new(tyranitar::player::Mind::standard()))) } else { None }, again: get("again").map_or(vec![], |x| x.split('+').map(str::to_string).collect()),
++        spec: get("dragonite").expect("dragonite=SPEC"), scout: num("scout", 2000) as usize, ms: num("ms", 0), net: get("net").map(|f| std::sync::Arc::new(tyranitar::value::judge(&f))), log: num("log", 0) == 1, rec: get("rec").map(|f| Mutex::new(std::fs::File::create(f).unwrap())), reader: get("foresee").map(|f| (std::sync::Arc::new(vec![tyranitar::foresee::Reader::load(&std::fs::read(f).unwrap())]), { let p: f32 = get("start").map_or(0.999, |x| x.parse().unwrap()); tyranitar::foresee::Watch::one(p, get("trust").map_or(0.95, |x| x.parse().unwrap())) })), hold: get("start").is_none(), mind: if num("player", 0) == 1 { assert!(num("ms", 0) > 0, "player=1 needs ms="); Some(Box::leak(Box::new(tyranitar::player::Mind::standard()))) } else { None }, again: get("again").map_or(vec![], |x| x.split('+').map(str::to_string).collect()),
+         width: Width { one: w[0].parse().unwrap(), joint: w[1].parse().unwrap(), rounds: w[2].parse().unwrap(), deep: w.get(3).map_or(false, |x| x == "deep") },
+         only: get("only").map(|x| { let (i, j) = x.split_once(',').unwrap(); (i.parse().unwrap(), j.parse().unwrap()) }),
+     };

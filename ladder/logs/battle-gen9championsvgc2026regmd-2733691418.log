@@ -1,0 +1,125 @@
+|t:|1798091456
+|gametype|doubles
+|player|p1|Opponent|1|1625
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798091465
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798091467
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|76/100
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Rillaboom
+|-status|p2b: Rillaboom|brn
+|cant|p1b: Raichu|flinch
+|move|p2a: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-damage|p2b: Rillaboom|187/199 brn|[from] brn
+|upkeep
+|
+|t:|1798091467
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798091470
+|move|p1a: Dragapult|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|92/199 brn
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Dragapult|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Dragapult|63/100
+|-damage|p1b: Kingambit|21/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p1a: Dragapult|69/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|104/199 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|92/199 brn|[from] brn
+|upkeep
+|
+|t:|1798091470
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798091472
+|move|p1a: Dragapult|Shadow Ball|p2a: Heatran
+|-damage|p2a: Heatran|89/168
+|-unboost|p2a: Heatran|spd|1
+|-damage|p1a: Dragapult|59/100|[from] item: Life Orb
+|move|p2a: Heatran|Flash Cannon|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|74/100
+|-damage|p2b: Rillaboom|73/199 brn|[from] Recoil
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|44/168
+|
+|-heal|p2a: Heatran|54/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|85/199 brn|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|81/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|73/199 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798091474
+|move|p2a: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|31/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|4/100
+|-damage|p2b: Rillaboom|53/199 brn|[from] Recoil
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|3/168
+|
+|-heal|p2a: Heatran|13/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|65/199 brn|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|11/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|53/199 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798091476
+|move|p2a: Heatran|Earth Power|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

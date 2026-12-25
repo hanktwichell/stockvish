@@ -1,0 +1,223 @@
+|t:|1798123660
+|gametype|doubles
+|player|p1|Opponent|169|1707
+|player|p2|StockvishSalamence|1|1711
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798123668
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798123670
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|55/100
+|-unboost|p2a: Salamence|spa|2
+|
+|-heal|p1a: Rillaboom|60/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798123673
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|31/100
+|-damage|p1b: Kingambit|90/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|71/187
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|5/187
+|
+|-heal|p2b: Sneasler|16/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|37/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798123675
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p2b: Sneasler|27/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798123677
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Rillaboom|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|90/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|cant|p1a: Salamence|flinch
+|
+|upkeep
+|
+|t:|1798123678
+|switch|p2b: Salamence|Salamence-Mega, L50, M|172/172
+|turn|5
+|
+|t:|1798123680
+|move|p2b: Salamence|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Salamence
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|68/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|57/207
+|
+|-heal|p2a: Rillaboom|69/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|73/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798123680
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798123682
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798123683
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|turn|7
+|
+|t:|1798123685
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798123687
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1a: Basculegion|Aqua Jet|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|59/187
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|79/100
+|-damage|p1b: Kingambit|63/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798123689
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Salamence|Tailwind||[still]
+|-fail|p2b: Salamence
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|94/172
+|
+|upkeep
+|turn|10
+|
+|t:|1798123691
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798123694
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1a: Basculegion|Aqua Jet|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|59/100
+|-damage|p1b: Kingambit|53/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

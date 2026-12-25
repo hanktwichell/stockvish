@@ -1,0 +1,233 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732874142",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T15:14:58.000Z",
+ "version": "1.4",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732874142",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team B (run3 built-02)",
+  "ratingBefore": 1607,
+  "ratingAfter": 1591,
+  "preview": [
+   "Milotic",
+   "Indeedee-F",
+   "Dragonite",
+   "Basculegion",
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1674,
+  "preview": [
+   "Regidrago",
+   "Ninetales-Alola",
+   "Rillaboom",
+   "Gengar",
+   "Kingambit",
+   "Sneasler"
+  ],
+  "brought": [
+   "Regidrago",
+   "Gengar"
+  ],
+  "leads": [
+   "Regidrago",
+   "Gengar"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Icy Wind",
+     "Shadow Ball"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:pick=max:style=greedy:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2346",
+   "engine": true,
+   "info": [
+    "playouts 16196 value 0.737",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.329,\"bring\":0.628},{\"name\":\"Ninetales-Alola\",\"lead\":0.193,\"bring\":0.710},{\"name\":\"Rillaboom\",\"lead\":0.287,\"bring\":0.600},{\"name\":\"Gengar\",\"lead\":0.658,\"bring\":0.868},{\"name\":\"Kingambit\",\"lead\":0.157,\"bring\":0.582},{\"name\":\"Sneasler\",\"lead\":0.376,\"bring\":0.611}],\"leads\":[{\"lead\":[\"Gengar\",\"Sneasler\"],\"p\":0.215},{\"lead\":[\"Regidrago\",\"Gengar\"],\"p\":0.152},{\"lead\":[\"Rillaboom\",\"Gengar\"],\"p\":0.128},{\"lead\":[\"Ninetales-Alola\",\"Gengar\"],\"p\":0.101},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.063}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2346",
+     "p": 0.996
+    }
+   ],
+   "memory": 15
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 2 1 mega",
+   "engine": true,
+   "info": [
+    "sims 89521 rows 47 cols 54 dets 4 value 0.562 time 2021 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1 mega",
+     "p": 0.321
+    },
+    {
+     "choice": "move 3, move 2 1 mega",
+     "p": 0.259
+    },
+    {
+     "choice": "move 3, move 1 mega",
+     "p": 0.255
+    },
+    {
+     "choice": "move 2 2, move 3 mega",
+     "p": 0.162
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 146806 rows 2 cols 1 dets 4 value 0.066 time 2012 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.884",
+    "sims 108392 rows 25 cols 61 dets 4 value 0.260 time 2004 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, pass",
+   "engine": true,
+   "info": [
+    "belief 0.884",
+    "sims 128125 rows 7 cols 34 dets 4 value 0.005 time 2001 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

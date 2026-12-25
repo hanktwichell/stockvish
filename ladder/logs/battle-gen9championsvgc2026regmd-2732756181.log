@@ -1,0 +1,138 @@
+|t:|1797929324
+|gametype|doubles
+|player|p1|Opponent|265|1672
+|player|p2|Stockvishy|266|1622
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797929345
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1797929368
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1797929369
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|2
+|
+|t:|1797929384
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Metagross|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Indeedee|70/100
+|move|p1b: Indeedee|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|138/168
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1797929409
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Indeedee|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|80/168
+|move|p1a: Metagross|Psychic Fangs|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1797929411
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1797929417
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|upkeep
+|
+|t:|1797929418
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|5
+|
+|t:|1797929420
+|move|p1b: Indeedee|Helping Hand|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|22/100
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|68/207
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797929424
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1797929426
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy

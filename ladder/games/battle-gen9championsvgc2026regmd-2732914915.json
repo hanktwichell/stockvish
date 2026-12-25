@@ -1,0 +1,309 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732914915",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T16:51:06.000Z",
+ "version": "1.4",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732914915",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+  "ratingBefore": 1772,
+  "ratingAfter": 1790,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Dragapult",
+   "Garchomp"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler",
+   "Incineroar"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz",
+     "Throat Chop"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1734,
+  "preview": [
+   "Regidrago",
+   "Golisopod",
+   "Farigiraf",
+   "Primarina",
+   "Sneasler",
+   "Torkoal"
+  ],
+  "brought": [
+   "Sneasler",
+   "Golisopod",
+   "Primarina",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Sneasler",
+   "Golisopod"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Leech Life",
+     "Protect"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:pick=max:style=greedy:te=5",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 13160 value 0.625",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.361,\"bring\":0.713},{\"name\":\"Golisopod\",\"lead\":0.400,\"bring\":0.716},{\"name\":\"Farigiraf\",\"lead\":0.588,\"bring\":0.788},{\"name\":\"Primarina\",\"lead\":0.177,\"bring\":0.745},{\"name\":\"Sneasler\",\"lead\":0.391,\"bring\":0.525},{\"name\":\"Torkoal\",\"lead\":0.083,\"bring\":0.513}],\"leads\":[{\"lead\":[\"Golisopod\",\"Farigiraf\"],\"p\":0.180},{\"lead\":[\"Farigiraf\",\"Sneasler\"],\"p\":0.152},{\"lead\":[\"Regidrago\",\"Farigiraf\"],\"p\":0.150},{\"lead\":[\"Regidrago\",\"Golisopod\"],\"p\":0.092},{\"lead\":[\"Golisopod\",\"Sneasler\"],\"p\":0.086}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3412",
+     "p": 0.719
+    },
+    {
+     "choice": "team 2513",
+     "p": 0.281
+    }
+   ],
+   "memory": 79
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 69610 rows 78 cols 70 dets 4 value 0.650 time 2100 human 0.171"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1 1",
+     "p": 0.424
+    },
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.251
+    },
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.233
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.091
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.314",
+    "sims 73424 rows 75 cols 54 dets 4 value 0.654 time 2029 human 0.282"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.458
+    },
+    {
+     "choice": "move 4 2, move 2 1",
+     "p": 0.411
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.069
+    },
+    {
+     "choice": "move 3 2, move 3",
+     "p": 0.062
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.738",
+    "sims 69698 rows 61 cols 61 dets 4 value 0.880 time 2022 human 0.664"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.538
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.448
+    },
+    {
+     "choice": "move 2 2, move 3",
+     "p": 0.014
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.743",
+    "sims 63468 rows 70 cols 47 dets 4 value 0.900 time 2026 human 0.669"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 2 2",
+     "p": 0.54
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.234
+    },
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.221
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.743",
+    "sims 86215 rows 61 cols 30 dets 4 value 0.906 time 2021 human 0.669"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.99
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 4 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.681",
+    "sims 127002 rows 34 cols 4 dets 4 value 1.000 time 2001 human 0.613"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 1 1",
+     "p": 0.499
+    },
+    {
+     "choice": "move 4 1, move 2 1",
+     "p": 0.499
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

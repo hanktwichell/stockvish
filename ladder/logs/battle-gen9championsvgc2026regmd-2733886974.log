@@ -1,0 +1,193 @@
+|t:|1798132339
+|gametype|doubles
+|player|p1|Opponent|266|1662
+|player|p2|Stockvishy|266|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798132359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798132386
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Incineroar|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|172/187
+|move|p1a: Kommo-o|Clangorous Soul|p1a: Kommo-o
+|-boost|p1a: Kommo-o|atk|1
+|-boost|p1a: Kommo-o|def|1
+|-boost|p1a: Kommo-o|spa|1
+|-boost|p1a: Kommo-o|spd|1
+|-boost|p1a: Kommo-o|spe|1
+|-damage|p1a: Kommo-o|67/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Kommo-o|61/100|[from] Sandstorm
+|-damage|p1b: Incineroar|94/100|[from] Sandstorm
+|-heal|p1a: Kommo-o|67/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798132409
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|16/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|41/100|[from] item: Sitrus Berry
+|move|p2a: Gholdengo|Make It Rain|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Kommo-o|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|10/100
+|-unboost|p2a: Gholdengo|spa|2
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|15/183
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Kommo-o|61/100|[from] Sandstorm
+|-heal|p1a: Kommo-o|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132410
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|turn|3
+|
+|t:|1798132425
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Kommo-o
+|-damage|p1a: Kommo-o|35/100
+|move|p1a: Kommo-o|Aura Sphere|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Gholdengo|Make It Rain|p1a: Kommo-o|[spread] p1a
+|-activate|p1b: Gengar|move: Protect
+|-damage|p1a: Kommo-o|5/100
+|-unboost|p2a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Kommo-o|0 fnt|[from] Sandstorm
+|-damage|p1b: Gengar|94/100|[from] Sandstorm
+|faint|p1a: Kommo-o
+|upkeep
+|
+|t:|1798132427
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798132430
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Tyranitar|Knock Off|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|-damage|p1a: Rillaboom|71/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Gengar|88/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|66/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|94/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132430
+|switch|p2b: Gholdengo|Gholdengo, L50|15/183
+|turn|5
+|
+|t:|1798132432
+|move|p1a: Rillaboom|Grassy Glide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|93/187
+|
+|-weather|none
+|-heal|p2a: Sneasler|104/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798132434
+|move|p2a: Sneasler|Rock Slide|p1b: Gengar
+|-damage|p1b: Gengar|64/100
+|move|p1b: Gengar|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|44/187
+|
+|-heal|p2a: Sneasler|55/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|70/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798132436
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-heal|p2a: Sneasler|66/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|76/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798132439
+|move|p2a: Sneasler|Rock Slide|p1b: Gengar
+|-damage|p1b: Gengar|37/100
+|move|p1b: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

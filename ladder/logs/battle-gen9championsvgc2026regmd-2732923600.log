@@ -1,0 +1,174 @@
+|t:|1797959485
+|gametype|doubles
+|player|p1|Stockvishy|266|1700
+|player|p2|Opponent|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797959489
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Regieleki|atk|1
+|turn|1
+|
+|t:|1797959492
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Regieleki|Thunderbolt|p2b: Heatran
+|-damage|p2b: Heatran|48/100
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Kingambit|72/100
+|-damage|p2b: Heatran|38/100
+|move|p2b: Heatran|Heat Wave|p1b: Regieleki|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|9/147
+|-damage|p1b: Regieleki|24/157
+|-status|p1b: Regieleki|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Regieleki|15/157 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1797959494
+|move|p2a: Kingambit|Sucker Punch|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|move|p1a: Froslass|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797959496
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|3
+|
+|t:|1797959498
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Heatran|168/198
+|faint|p1a: Froslass
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|77/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797959499
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1797959501
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|66/100
+|cant|p2a: Kingambit|flinch
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Rillaboom|87/207
+|-damage|p1b: Heatran|135/198
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Salamence|54/100
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|99/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|147/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797959502
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|5
+|
+|t:|1797959504
+|move|p2a: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|134/198
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|76/100
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Heatran|101/198
+|faint|p1a: Rillaboom
+|cant|p1b: Heatran|flinch
+|
+|-weather|none
+|-heal|p2a: Rillaboom|82/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|113/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797959506
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Rillaboom|88/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|125/198|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797959508
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|81/198
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Opponent

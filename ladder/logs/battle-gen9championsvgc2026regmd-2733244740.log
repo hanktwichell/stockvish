@@ -1,0 +1,117 @@
+|t:|1798014074
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1478
+|player|p2|Opponent|266|1372
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|teampreview|4
+|
+|t:|1798014083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798014086
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Arcanine|Head Smash|p1b: Indeedee
+|-damage|p1b: Indeedee|65/177
+|-damage|p2b: Arcanine|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Farigiraf|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|30/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798014089
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|73/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|
+|t:|1798014093
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798014095
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Farigiraf|Psychic|p2b: Arcanine
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|upkeep
+|
+|t:|1798014096
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798014098
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|turn|5
+|
+|t:|1798014100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Kingambit|Iron Head|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-crit|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|win|Stockvish Bot

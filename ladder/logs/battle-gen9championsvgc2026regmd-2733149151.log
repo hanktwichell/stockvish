@@ -1,0 +1,165 @@
+|t:|1797993408
+|gametype|doubles
+|player|p1|Opponent|169|1681
+|player|p2|Stockvishy|266|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regice, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797993417
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|1
+|
+|t:|1797993442
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797993463
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Garchomp|Rock Slide|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1b: Primarina|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1797993465
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1797993486
+|move|p2b: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|70/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Primarina|54/100
+|-status|p1b: Primarina|frz
+|faint|p1a: Garchomp
+|cant|p1b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|60/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1797993487
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1797993505
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|6/100 frz
+|cant|p1b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|12/100 frz|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797993525
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p2a: Ninetales|Blizzard|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797993527
+|switch|p1b: Regice|Regice, L50|100/100
+|-status|p1b: Regice|tox
+|turn|6
+|
+|t:|1797993534
+|move|p2b: Staraptor|Close Combat|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|24/100 tox
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Regice
+|-resisted|p1b: Regice|1
+|-damage|p1b: Regice|9/100 tox
+|move|p1b: Regice|Focus Blast|p1: Heatran|[notarget]
+|-fail|p1b: Regice
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|15/100 tox|[from] ability: Ice Body
+|-damage|p1b: Regice|9/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1797993538
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Regice|Blizzard|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|162/207
+|
+|-weather|none
+|-damage|p1b: Regice|0 fnt|[from] psn
+|faint|p1b: Regice
+|
+|win|Stockvishy

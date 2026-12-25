@@ -1,0 +1,152 @@
+|t:|1798001103
+|gametype|doubles
+|player|p1|Opponent|169|1695
+|player|p2|Stockvishy|266|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798001111
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798001114
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor|[miss]
+|-miss|p1b: Regidrago|p2b: Staraptor
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|70/150
+|-status|p2a: Ninetales|par
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Sneasler|48/100
+|-damage|p1b: Regidrago|9/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798001116
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|153/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798001116
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798001119
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|36/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|61/100|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|25/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798001121
+|move|p1a: Primarina|Haze|p1a: Primarina
+|-clearallboost
+|move|p1b: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|8/160
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|25/100
+|-status|p1a: Primarina|psn
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|31/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|18/100 psn|[from] psn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798001121
+|switch|p1b: Sneasler|Sneasler, L50, M|48/100
+|turn|5
+|
+|t:|1798001123
+|move|p1b: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|31/189
+|-boost|p2b: Staraptor|spa|1
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|6/189|[from] Recoil
+|
+|-weather|none
+|-heal|p1a: Primarina|24/100 psn|[from] item: Leftovers
+|-damage|p1a: Primarina|12/100 psn|[from] psn
+|upkeep
+|
+|t:|1798001125
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1798001127
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

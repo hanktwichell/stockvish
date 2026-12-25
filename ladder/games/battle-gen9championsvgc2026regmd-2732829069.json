@@ -1,0 +1,287 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732829069",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T13:15:05.000Z",
+ "version": "1.4",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732829069",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1685,
+  "ratingAfter": 1708,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Ceruledge",
+   "Glimmora"
+  ],
+  "leads": [
+   "Raichu",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Focus Blast",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Shadow Sneak",
+     "Bitter Blade"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Sludge Bomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1721,
+  "preview": [
+   "Regidrago",
+   "Whimsicott",
+   "Staraptor",
+   "Incineroar",
+   "Gholdengo",
+   "Raichu"
+  ],
+  "brought": [
+   "Gholdengo",
+   "Raichu",
+   "Incineroar",
+   "Whimsicott"
+  ],
+  "leads": [
+   "Gholdengo",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Shadow Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Darkest Lariat"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:pick=max:style=greedy:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3524",
+   "engine": true,
+   "info": [
+    "playouts 15184 value 0.641",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.281,\"bring\":0.795},{\"name\":\"Whimsicott\",\"lead\":0.599,\"bring\":0.914},{\"name\":\"Staraptor\",\"lead\":0.347,\"bring\":0.589},{\"name\":\"Incineroar\",\"lead\":0.282,\"bring\":0.729},{\"name\":\"Gholdengo\",\"lead\":0.123,\"bring\":0.424},{\"name\":\"Raichu\",\"lead\":0.368,\"bring\":0.548}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Staraptor\"],\"p\":0.201},{\"lead\":[\"Whimsicott\",\"Raichu\"],\"p\":0.161},{\"lead\":[\"Regidrago\",\"Whimsicott\"],\"p\":0.106},{\"lead\":[\"Whimsicott\",\"Incineroar\"],\"p\":0.087},{\"lead\":[\"Incineroar\",\"Raichu\"],\"p\":0.078}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 0.564
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.21
+    },
+    {
+     "choice": "team 3614",
+     "p": 0.183
+    },
+    {
+     "choice": "team 1325",
+     "p": 0.042
+    }
+   ],
+   "memory": 94
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 75767 rows 54 cols 47 dets 4 value 0.650 time 2061 human 0.693"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2 mega, move 3 2",
+     "p": 0.434
+    },
+    {
+     "choice": "move 1 1 mega, move 2 2",
+     "p": 0.417
+    },
+    {
+     "choice": "move 3 2 mega, move 2 1",
+     "p": 0.083
+    },
+    {
+     "choice": "move 3 2 mega, move 2 2",
+     "p": 0.066
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.687",
+    "sims 73854 rows 46 cols 22 dets 4 value 0.782 time 2035 human 0.618"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.805
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.195
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.687",
+    "sims 113885 rows 54 cols 56 dets 4 value 0.999 time 2015 human 0.618"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 197718 rows 2 cols 1 dets 4 value 1.000 time 2000 human 0.618"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.687",
+    "sims 143087 rows 47 cols 49 dets 4 value 1.000 time 2006 human 0.618"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.283
+    },
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.27
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.259
+    },
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.182
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+|t:|1798042523
+|gametype|doubles
+|player|p1|Stockvishy|266|1596
+|player|p2|Opponent|170|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri-Stretchy, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Flamigo, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798042590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798042605
+|switch|p2b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p2b: tatsugiristretchy|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Close Combat|p2a: Dondozo
+|-crit|p2a: Dondozo
+|-damage|p2a: Dondozo|33/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Floette|Moonblast|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|upkeep
+|
+|t:|1798042621
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798042636
+|detailschange|p2b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p2b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p2b: tatsugiristretchy|Special Order|boost
+|-boost|p2b: tatsugiristretchy|spa|1
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|147/187
+|cant|p1b: Sneasler|flinch
+|move|p2b: tatsugiristretchy|Muddy Water|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|107/173
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Rillaboom
+|-supereffective|p2b: tatsugiristretchy|1
+|-damage|p2a: Rillaboom|42/100
+|-damage|p2b: tatsugiristretchy|0 fnt
+|faint|p2b: tatsugiristretchy
+|
+|-heal|p1a: Floette|117/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798042638
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798042653
+|move|p2a: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|44/173
+|move|p2b: Regidrago|Earth Power|p1a: Floette
+|-damage|p1a: Floette|9/173
+|move|p1a: Floette|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|Stockvishy

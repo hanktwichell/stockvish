@@ -1,0 +1,45 @@
+/**
+ * Looking at an account after every match gives luck many chances to push the score over the line. The score that
+ * counts here is corrected for that: the highest it ever stood, brought down to what would be as unusual if we had
+ * looked only once.
+ *
+ * How likely honest play is to reach that high at any of the looks comes from drawing honest players from the
+ * detector's own model of people: a personal style that pulls every turn the same way (tau), plus luck (phi times the
+ * positions' own variance), with this account's turns at each look.
+ */
+export interface Look { decisions: number; excess: number; variance: number }
+/** Below this many judged turns there is nothing to score (the app draws the same line). */
+export const LEAST_TURNS = 8;
+const DRAWS = 20_000;
+
+function rng(seed: string) {
+  let a = 2166136261;
+  for (const c of seed) a = Math.imul(a ^ c.charCodeAt(0), 16777619);
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+/** The score whose tail is p. */
+export function scoreFor(p: number, tail: (z: number) => number): number {
+  let lo = -8, hi = 12;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (tail(mid) > p) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+
+/** `looks`: the running totals each time the account was scored, oldest first. Null: too few turns ever. */
+export function corrected(looks: Look[], o: { phi: number; tau: number; seed: string; tail: (z: number) => number }): number | null {
+  const spread = (l: Look) => Math.sqrt(o.phi * l.variance + (o.tau * l.decisions) ** 2), use = looks.filter(l => l.decisions >= LEAST_TURNS && l.variance > 0);
+  if (!use.length) return null;
+  const top = Math.max(...use.map(l => l.excess / spread(l)));
+  if (use.length === 1) return top;
+  const once = o.tail(top), most = Math.min(1, use.length * once), next = rng(o.seed), draws = Math.min(DRAWS, Math.ceil(5e6 / use.length));
+  const normal = () => Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next());
+  const steps = use.map((l, i) => { const b = use[i - 1]; return { turns: l.decisions - (b?.decisions ?? 0), luck: Math.sqrt(o.phi * Math.max(0, l.variance - (b?.variance ?? 0))), line: top * spread(l) }; });
+  let hits = 0;
+  for (let k = 0; k < draws; k++) {
+    const style = o.tau * normal();
+    let sum = 0;
+    for (const s of steps) { sum += style * s.turns + s.luck * normal(); if (sum >= s.line) { hits++; break; } }
+  }
+  // Too few hits to count on: the chance can't be more than the looks' chances added up.
+  const p = hits >= 20 ? Math.min(most, Math.max(once, hits / draws)) : most;
+  return scoreFor(p, o.tail);
+}

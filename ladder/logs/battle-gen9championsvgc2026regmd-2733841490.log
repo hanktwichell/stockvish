@@ -1,0 +1,168 @@
+|t:|1798125044
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1709
+|player|p2|Opponent|265|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798125065
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798125085
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|94/100
+|move|p1a: Sneasler|Dire Claw|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2b: Sneasler|p1b: Rillaboom
+|
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798125104
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|63/100
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|26/100
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|102/187
+|
+|-heal|p1a: Sneasler|113/187|[from] Grassy Terrain
+|-heal|p2b: Sneasler|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125104
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798125127
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|34/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|23/187|[from] Sandstorm
+|-heal|p1a: Sneasler|34/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125127
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798125144
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/100
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|23/187|[from] Sandstorm
+|-heal|p1b: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|34/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|24/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798125164
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1b: Excadrill|23/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|30/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798125164
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|turn|6
+|
+|t:|1798125183
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Kingambit|Low Kick|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798125196
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Tyranitar|Knock Off|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|8/100
+|-enditem|p2a: Kingambit|Chople Berry|[from] move: Knock Off|[of] p1a: Tyranitar
+|move|p2a: Kingambit|Low Kick|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|Opponent

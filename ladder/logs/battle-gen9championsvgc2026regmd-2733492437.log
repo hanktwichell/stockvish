@@ -1,0 +1,147 @@
+|t:|1798057043
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1678
+|player|p2|Opponent|169|1508
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798057063
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798057084
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Flash Cannon|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|move|p1a: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|2
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Heatran|91/100
+|faint|p2a: Salamence
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|27/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798057090
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798057098
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Basculegion|Flip Turn|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|59/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798057108
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p2a: Basculegion|Flip Turn|p1a: Ninetales
+|-damage|p1a: Ninetales|94/150
+|
+|t:|1798057111
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100|[from] Flip Turn
+|move|p2b: Heatran|Heat Wave|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798057114
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|4
+|
+|t:|1798057120
+|switch|p2b: Basculegion|Basculegion, L50, M|59/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|137/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798057123
+|switch|p2a: Heatran|Heatran, L50, M|27/100
+|turn|5
+|
+|t:|1798057128
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|171/207
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|StockvishTyranitar

@@ -1,0 +1,115 @@
+|t:|1797926491
+|gametype|doubles
+|player|p1|Opponent|266|1322
+|player|p2|Stockvishy|266|1425
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797926493
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|1
+|
+|t:|1797926503
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Regieleki|Explosion|p1b: Sneasler|[spread] p1a,p1b
+|-immune|p2b: Froslass
+|-enditem|p2a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p2a: Regieleki
+|faint|p1a: Raichu
+|faint|p1b: Sneasler
+|move|p2b: Froslass|Blizzard|p1: Raichu|[notarget]
+|-fail|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797926512
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1797926521
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|160/192
+|move|p2b: Froslass|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|42/100
+|-damage|p1b: Heatran|90/100
+|cant|p2a: Staraptor|flinch
+|move|p1b: Heatran|Magma Storm|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797926522
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797926531
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|127/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797926540
+|move|p2a: Staraptor|Brave Bird|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|69/100
+|-damage|p2a: Staraptor|107/192|[from] Recoil
+|move|p1b: Heatran|Magma Storm|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Basculegion|Last Respects|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|
+|win|Stockvishy

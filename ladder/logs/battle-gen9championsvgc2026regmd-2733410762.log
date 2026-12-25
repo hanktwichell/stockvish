@@ -1,0 +1,192 @@
+|t:|1798045376
+|gametype|doubles
+|player|p1|Opponent|1|1770
+|player|p2|StockvishTyranitar|170|1783
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798045383
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798045386
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|198/207
+|move|p1b: Tatsugiri|Hydro Pump|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798045388
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798045390
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Dondozo|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Ninetales|79/150
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|74/100
+|-status|p1a: Dondozo|psn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|81/100 psn|[from] item: Leftovers
+|-damage|p1a: Dondozo|68/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798045393
+|switch|p2a: Kingambit|Kingambit, L50, F|198/207
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|30/100 psn
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|50/207
+|-damage|p2b: Ninetales|7/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|37/100 psn|[from] item: Leftovers
+|-damage|p1a: Dondozo|24/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798045395
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2a: Kingambit|Iron Head|p1b: Tatsugiri
+|-resisted|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|61/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798045396
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|6
+|
+|t:|1798045398
+|move|p1a: Sneasler|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Kingambit|Sucker Punch|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798045399
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|7
+|
+|t:|1798045401
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|56/100
+|move|p1b: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|111/189
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798045404
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|65/189
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|13/189|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|16/100
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Golisopod|31/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798045404
+|switch|p2a: Glimmora|Glimmora, L50, F|1/160
+|turn|9
+|
+|t:|1798045406
+|move|p1b: Golisopod|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Golisopod
+|
+|win|StockvishTyranitar

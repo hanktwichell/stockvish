@@ -1,0 +1,244 @@
+|t:|1798073228
+|gametype|doubles
+|player|p1|Opponent|169|1562
+|player|p2|Stockvishy|266|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798073236
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, M|137/137
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798073239
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|115/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Gengar|Sludge Bomb|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798073242
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Incineroar
+|move|p1a: Charizard|Heat Wave|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798073245
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|3
+|
+|t:|1798073248
+|move|p1b: Sneasler|Rock Tomb|p2a: Gengar|[miss]
+|-miss|p1b: Sneasler|p2a: Gengar
+|move|p2a: Gengar|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Charizard|Weather Ball|p2a: Gengar
+|-damage|p2a: Gengar|23/137
+|move|p2b: Politoed|Weather Ball|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798073249
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798073253
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Gengar
+|-resisted|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798073253
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|turn|5
+|
+|t:|1798073256
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2a,p2b
+|-damage|p2a: Archaludon|33/197
+|-damage|p2b: Politoed|14/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|63/197|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon|[miss]
+|-miss|p1a: Rillaboom|p2a: Archaludon
+|move|p2a: Archaludon|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1b: Regidrago
+|move|p2b: Politoed|Hypnosis|p1a: Rillaboom|[miss]
+|-miss|p2b: Politoed|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|45/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|57/197|[from] item: Leftovers
+|-heal|p2b: Politoed|75/197|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798073259
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|90/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|69/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|81/197|[from] item: Leftovers
+|-heal|p2b: Politoed|87/197|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798073263
+|move|p1a: Rillaboom|Grassy Glide|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|82/100
+|
+|-weather|none
+|-heal|p1a: Rillaboom|88/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|93/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|105/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798073266
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-heal|p1a: Rillaboom|94/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|117/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|129/197|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798073270
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|57/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|
+|-heal|p2a: Archaludon|69/197|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798073273
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|11/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot|p1a: Rillaboom|[from] lockedmove
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|74/100
+|
+|-heal|p2a: Archaludon|23/197|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798073276
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-heal|p2a: Archaludon|35/197|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798073280
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|win|Opponent

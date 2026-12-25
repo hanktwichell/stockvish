@@ -1,0 +1,208 @@
+|t:|1798025860
+|gametype|doubles
+|player|p1|Opponent|169|1584
+|player|p2|Stockvishy|266|1557
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798025868
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798025870
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|31/207
+|-damage|p2b: Milotic|181/202
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2a: Rillaboom|43/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|193/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798025873
+|move|p2a: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|93/100
+|cant|p1b: Heatran|flinch
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|-heal|p2a: Rillaboom|55/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798025877
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Heatran|atk|1
+|move|p1b: Heatran|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Staraptor|45/162
+|-damage|p2b: Milotic|180/202
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|cant|p1a: Kingambit|slp
+|
+|-heal|p2b: Milotic|192/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798025880
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Milotic|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-miss|p1b: Heatran|p2b: Milotic
+|move|p2b: Milotic|Hypnosis|p1b: Heatran
+|-status|p1b: Heatran|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|5
+|
+|t:|1798025883
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|130/164
+|-damage|p2b: Milotic|160/202
+|cant|p1b: Heatran|slp
+|move|p2b: Milotic|Hypnosis|p1a: Salamence
+|-status|p1a: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Gholdengo|140/164|[from] Grassy Terrain
+|-heal|p2b: Milotic|172/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|184/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798025886
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100 slp
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|cant|p1b: Heatran|slp
+|move|p2b: Milotic|Muddy Water|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1b: Heatran|1
+|-damage|p1a: Kingambit|56/100 slp
+|-damage|p1b: Heatran|21/100 slp
+|-unboost|p1a: Kingambit|accuracy|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p1b: Heatran|27/100 slp|[from] item: Leftovers
+|-heal|p2b: Milotic|196/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798025888
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|-curestatus|p1b: Heatran|slp|[msg]
+|move|p1b: Heatran|Heat Wave|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Milotic|1
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|163/202
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Heatran|1
+|-damage|p1a: Kingambit|14/100 slp
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p1a: Kingambit|accuracy|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|faint|p1b: Heatran
+|-curestatus|p1a: Kingambit|slp|[msg]
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p2b: Milotic|175/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798025888
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798025890
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Gholdengo|124/164|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Milotic|187/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798025890
+|switch|p1b: Salamence|Salamence-Mega, L50, F|100/100 slp
+|turn|9
+|
+|t:|1798025893
+|move|p1a: Kingambit|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|66/202
+|cant|p1b: Salamence|slp
+|move|p2a: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Kingambit
+|faint|p1b: Salamence
+|-damage|p2a: Gholdengo|108/164|[from] item: Life Orb
+|
+|win|Stockvishy

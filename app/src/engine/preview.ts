@@ -43,12 +43,16 @@ function customFormatFor(formatId: string): string {
 /** A battle containing both full teams, every Pokémon Mega Evolved where possible, for calcs. */
 export function calcBattle(formatId: string, mine: PokemonSet[], theirs: PokemonSet[]): PSBattle {
   const b: PSBattle = new Battle({ formatid: customFormatFor(formatId), seed: [1, 2, 3, 4] });
-  b.setPlayer('p1', { name: 'You', team: mine.map(s => ({ ...s, level: 50 })) });
-  b.setPlayer('p2', { name: 'Opponent', team: theirs.map(s => ({ ...s, level: 50 })) });
+  // A doubles battle can't start with one Pokémon on a side: a plain copy stands beside it, and leaves the list below.
+  const teams = [mine, theirs].map(team => (team.length === 1 ? [team[0], { ...team[0], name: 'Partner', ability: '', item: '' }] : team).map(s => ({ ...s, level: 50 })));
+  b.setPlayer('p1', { name: 'You', team: teams[0] });
+  b.setPlayer('p2', { name: 'Opponent', team: teams[1] });
   if (b.requestState === 'teampreview') {
     const n = (k: number) => 'team ' + Array.from({ length: k }, (_, i) => i + 1).join(',');
-    b.makeChoices(n(mine.length), n(theirs.length));
+    b.makeChoices(n(teams[0].length), n(teams[1].length));
   }
+  if (mine.length === 1) b.sides[0].pokemon.length = 1;
+  if (theirs.length === 1) b.sides[1].pokemon.length = 1;
   for (const side of b.sides) {
     for (const p of side.pokemon) {
       const mega = p.canMegaEvo;

@@ -1,0 +1,148 @@
+|t:|1798013662
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1375
+|player|p2|Opponent|266|1396
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|teampreview|4
+|
+|t:|1798013671
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798013674
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Farigiraf|Helping Hand|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|61/100
+|move|p1a: Farigiraf|Psychic|p2a: Sylveon
+|-damage|p2a: Sylveon|74/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798013676
+|move|p2b: Farigiraf|Helping Hand|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Dragonite|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Sylveon|51/100
+|-damage|p2b: Farigiraf|41/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2a: Sylveon|Hyper Beam|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-mustrecharge|p2a: Sylveon
+|faint|p1b: Dragonite
+|move|p1a: Farigiraf|Psychic|p2a: Sylveon
+|-damage|p2a: Sylveon|27/100
+|
+|upkeep
+|
+|t:|1798013678
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798013680
+|move|p1b: Basculegion|Liquidation|p2b: Farigiraf
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|cant|p2a: Sylveon|recharge
+|move|p1a: Farigiraf|Psychic|p2a: Sylveon
+|-damage|p2a: Sylveon|3/100
+|
+|upkeep
+|
+|t:|1798013681
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798013685
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798013688
+|move|p2a: Sylveon|Hyper Beam|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-mustrecharge|p2a: Sylveon
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798013689
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|6
+|
+|t:|1798013692
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2b: Kingambit|80/100|[from] item: Life Orb
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|52/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798013694
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|42/100|[from] item: Life Orb
+|
+|win|Opponent

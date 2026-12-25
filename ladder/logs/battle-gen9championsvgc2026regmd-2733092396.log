@@ -1,0 +1,195 @@
+|t:|1797983621
+|gametype|doubles
+|player|p1|Opponent|1|1779
+|player|p2|Stockvishy|266|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797983630
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p1b: Incineroar
+|-ability|p2a: Gardevoir|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|1
+|
+|t:|1797983636
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gardevoir|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|61/100
+|-damage|p1b: Incineroar|53/100
+|move|p1b: Incineroar|Darkest Lariat|p2a: Gardevoir
+|-damage|p2a: Gardevoir|119/171
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1797983638
+|move|p1a: Farigiraf|Psyshock|p2b: Regidrago
+|-damage|p2b: Regidrago|166/275
+|move|p1b: Incineroar|Darkest Lariat|p2b: Regidrago
+|-damage|p2b: Regidrago|84/275
+|move|p2b: Regidrago|Dragon Energy|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|37/100
+|-damage|p1b: Incineroar|22/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|62/100|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|57/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|26/100
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1797983643
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1797983648
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|move|p1b: Primarina|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|55/171
+|-damage|p2b: Indeedee|84/154
+|-damage|p1b: Primarina|90/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2a: Gardevoir
+|-resisted|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|17/171
+|move|p2a: Gardevoir|Expanding Force|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Primarina|30/100
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797983655
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1797983660
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Gardevoir|Expanding Force|p1b: Primarina|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-damage|p1a: Charizard|41/100
+|move|p1a: Charizard|Weather Ball|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797983663
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Primarina|Hyper Voice|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-damage|p2b: Indeedee|55/154
+|-damage|p1b: Primarina|20/100y|[from] item: Life Orb
+|move|p1a: Charizard|Heat Wave|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797983667
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|6
+|
+|t:|1797983669
+|move|p1a: Charizard|Heat Wave|p2b: Sneasler|[spread] p2b
+|-miss|p1a: Charizard|p2a: Gardevoir
+|-damage|p2b: Sneasler|69/187
+|-status|p2b: Sneasler|brn
+|move|p2b: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|21/100
+|move|p2a: Gardevoir|Expanding Force|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Sneasler|58/187 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1797983673
+|switch|p2b: Regidrago|Regidrago, L50|57/275
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797983674
+|switch|p2b: Sneasler|Sneasler, L50, F|58/187 brn
+|turn|8
+|
+|t:|1797983676
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-weather|none
+|-damage|p2b: Sneasler|47/187 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1797983679
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Gardevoir|Expanding Force|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Stockvishy

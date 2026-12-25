@@ -1,0 +1,246 @@
+|t:|1797920075
+|gametype|doubles
+|player|p1|Opponent|169|1441
+|player|p2|Stockvishy|266|1363
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797920108
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1797920118
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|47/100
+|-damage|p2b: Basculegion|205/227|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Froslass|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Heatran|Flash Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920121
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|turn|2
+|
+|t:|1797920132
+|move|p2a: Froslass|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Heatran|41/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Staraptor|Brave Bird|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|11/100
+|-damage|p2b: Staraptor|172/192|[from] Recoil
+|move|p1a: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|13/147
+|-damage|p2b: Staraptor|67/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920132
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|3
+|
+|t:|1797920143
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Froslass|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Heatran|5/100
+|-damage|p1b: Staraptor|1/100
+|move|p2b: Staraptor|Brave Bird|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Staraptor|64/192|[from] Recoil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920143
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797920154
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Staraptor
+|move|p1a: Basculegion|Liquidation|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797920154
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|5
+|
+|t:|1797920165
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797920175
+|move|p2b: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|107/207
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797920178
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1797920181
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1797920185
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1797920189
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1797920192
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1797920195
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1797920199
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1797920202
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|15
+|
+|t:|1797920205
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1797920210
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|2/207
+|move|p2b: Kingambit|Iron Head|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

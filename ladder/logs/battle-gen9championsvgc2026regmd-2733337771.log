@@ -1,0 +1,166 @@
+|t:|1798034441
+|gametype|doubles
+|player|p1|Opponent|101|1797
+|player|p2|Stockvish Bot|266|1887
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798034470
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798034485
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Farigiraf|101/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|157/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798034501
+|move|p2a: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|60/100
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|99/224
+|-damage|p2b: Sneasler|89/155
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|1/100
+|-status|p1a: Regidrago|par
+|-damage|p2b: Sneasler|74/155|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|98/224
+|-damage|p2b: Sneasler|73/155
+|
+|upkeep
+|turn|3
+|
+|t:|1798034518
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|move|p1b: Primarina|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|38/224
+|-damage|p2b: Kingambit|138/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798034534
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|32/100
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Kingambit|69/207
+|faint|p2a: Farigiraf
+|
+|-heal|p1b: Primarina|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798034536
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798034550
+|switch|p1a: Regidrago|Regidrago, L50|1/100 par
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1b: Primarina|44/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798034561
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|6
+|
+|t:|1798034572
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798034573
+|switch|p1b: Sneasler|Sneasler, L50, M|1/100
+|turn|7
+|
+|t:|1798034582
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798034584
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798034586
+|move|p1b: Sneasler|Dire Claw|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvish Bot

@@ -1,0 +1,157 @@
+|t:|1798151715
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1796
+|player|p2|Opponent|102|1717
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798151723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Salamence
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|1
+|
+|t:|1798151725
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Salamence|Earthquake|p1b: Indeedee|[spread] p2a,p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|58/100
+|-damage|p1b: Indeedee|119/154
+|-ability|p2a: Armarouge|Weak Armor|boost
+|-unboost|p2a: Armarouge|def|1
+|-boost|p2a: Armarouge|spe|2
+|-enditem|p2a: Armarouge|Weakness Policy
+|-boost|p2a: Armarouge|atk|2|[from] item: Weakness Policy
+|-boost|p2a: Armarouge|spa|2|[from] item: Weakness Policy
+|move|p2a: Armarouge|Expanding Force|p1a: Gardevoir|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|47/154
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798151727
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Armarouge|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-resisted|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|
+|upkeep
+|
+|t:|1798151729
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1798151731
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Primarina|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|128/171
+|-damage|p1b: Indeedee|4/154
+|move|p1a: Gardevoir|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|56/100
+|-damage|p2b: Sneasler|41/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798151734
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|85/171
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798151736
+|switch|p2a: Salamence|Salamence-Mega, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798151738
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1a: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798151741
+|move|p2a: Salamence|Double-Edge|p1b: Regidrago
+|-damage|p1b: Regidrago|104/275
+|-damage|p2a: Salamence|67/100|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Salamence
+|-damage|p2a: Salamence|18/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1b: Regidrago|77/275|[from] item: Life Orb
+|
+|win|StockvishSalamence

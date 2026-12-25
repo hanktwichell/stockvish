@@ -1,0 +1,121 @@
+|t:|1798153911
+|gametype|doubles
+|player|p1|Opponent|102|1544
+|player|p2|Stockvishy|266|1572
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798153920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798153922
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Heatran|Heat Wave|p2b: Whimsicott|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798153925
+|move|p2b: Whimsicott|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|69/100
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Heatran|Heat Wave|p2a: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2a: Charizard|107/155
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|-status|p2b: Whimsicott|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Whimsicott|9/137 brn|[from] Grassy Terrain
+|-damage|p2b: Whimsicott|1/137 brn|[from] brn
+|upkeep
+|
+|t:|1798153925
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798153928
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2a: Charizard|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Charizard|47/155
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Charizard|Weather Ball|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|47/100
+|move|p1a: Heatran|Heat Wave|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798153930
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Metagross|Metagross, L50|155/155
+|turn|4
+|
+|t:|1798153932
+|move|p1b: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Metagross|115/155
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Metagross|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|9/100
+|move|p1a: Heatran|Heat Wave|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|win|Opponent

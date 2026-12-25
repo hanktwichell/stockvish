@@ -1,0 +1,86 @@
+|t:|1797943616
+|gametype|doubles
+|player|p1|Opponent|102|1576
+|player|p2|Stockvishy|266|1591
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797943643
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797943659
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Dragonite|Extreme Speed|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Dragonite|88/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Basculegion|Aqua Jet|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Basculegion|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|2
+|
+|t:|1797943677
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Glimmora|Sludge Bomb|p1b: Gengar
+|-resisted|p1b: Gengar|2
+|-damage|p1b: Gengar|85/100
+|move|p1a: Basculegion|Liquidation|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|20/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|3
+|
+|t:|1797943690
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Gengar
+|-crit|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|-damage|p2b: Staraptor|144/189|[from] Recoil
+|move|p2a: Glimmora|Earth Power|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

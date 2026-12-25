@@ -11,12 +11,14 @@ import { findTeams, testTeam } from './engine/teamfinder.ts';
 import { speedTiers } from './engine/speed.ts';
 import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
+import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
 import { parseReplay, loadReplaySource } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
-import type { RustEngine } from './engine/rust-search.ts';
+import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
+import { checkFairPlay, fairStudy } from './engine/fairplay.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
@@ -31,6 +33,8 @@ export { loadUsage, listVgcFormats };
  */
 let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
+/** Team preview: how many quick games for this thinking time, as a multiple of quick-preview.ts's rounds (2,350). */
+const previewScale = (ms: any) => Math.max(0.5, (Number(ms) || 1800) / 1800);
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -41,7 +45,7 @@ async function rustFor(body: any, formatId: string): Promise<RustReview | undefi
   return { engine, ms: Number(body.ms) || RUST_MS[body.quality] || RUST_MS.fast };
 }
 
-interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number }
+interface Job { id: string; kind: string; status: 'queued' | 'running' | 'done' | 'error'; progress: number; message: string; result?: unknown; error?: string; created: number; /** Nobody is waiting for it any more. */ cancelled?: boolean }
 const jobs = new Map<string, Job>();
 let queue: Promise<void> = Promise.resolve();
 let jobCounter = 0;
@@ -51,10 +55,12 @@ function startJob(kind: string, fn: (progress: (msg: string, frac: number) => vo
   jobs.set(job.id, job);
   // One job at a time: they all share the simulation workers.
   queue = queue.then(async () => {
+    if (job.cancelled) return;
     job.status = 'running';
     job.message = 'Starting…';
     try {
-      job.result = await fn((msg, frac) => { job.message = msg; job.progress = frac; });
+      job.result = await fn((msg, frac) => { if (job.cancelled) throw new Error('Cancelled'); job.message = msg; job.progress = frac; });
+      if (job.cancelled) return;
       job.status = 'done';
       job.progress = 1;
     } catch (e) {
@@ -143,7 +149,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     return send(200, {
       popular, all,
-      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom } : null,
+      source: usage ? { month: usage.month, rating: usage.rating, battles: usage.battles, borrowedFrom: usage.borrowedFrom, lists: usage.lists, teams: usage.teams && { lists: usage.teams.lists, ladder: usage.teams.ladder, latest: usage.teams.latest } } : null,
     });
   }
   if (method === 'GET' && p === '/api/curated') {
@@ -168,12 +174,42 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/parse-team') {
         return send(200, await parseTeamFor(body.format, body.paste || ''));
   }
+  if (method === 'POST' && p === '/api/read-team') {
+    // A team from the text the page read off a picture of the game's team screen (web/team-image.js).
+    const { languageOf, readTeam } = await import('./data/team-image.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Team pictures come from Pokémon Champions. Choose one of its regulations at the top first.');
+    const script = String(body.script || 'eng');
+    if (body.names) return send(200, languageOf(script, (body.names as unknown[]).map(String)));
+    const r = readTeam(f, script, body.moves || [], body.stats);
+    return send(200, {
+      lang: r.lang, notes: r.notes, paste: exportTeam(r.mons.map(m => m.set)),
+      mons: r.mons.map(m => ({ species: m.set.species, unsure: m.unsure, exactPoints: m.exactPoints })),
+    });
+  }
+  if (method === 'POST' && p === '/api/watch') {
+    // A match on video: what the page read off a frame (web/battle-image.js), as the next board.
+    // `steps`: the match over again from some point on, with the viewer's corrections. `menu`: what those can be.
+    const { watch, watchAgain, watchMenu } = await import('./engine/watch.ts');
+    const f = await factoryFor(body.format);
+    if (!f.champions) throw new Error('Videos are read from Pokémon Champions battles. Choose one of its regulations at the top first.');
+    return send(200, body.steps ? watchAgain(f, body) : body.menu ? watchMenu(f, body) : watch(f, body));
+  }
+  if (method === 'POST' && p === '/api/grade') {
+    // Marks for plays, from the engine's ranking of the position: one that was made ('mine', its place there), or one
+    // seen in a video ('did', by the Pokémon).
+    const { gradePlay, markPlay, costOf, creditOf, RUST_LIMITS, TS_LIMITS } = await import('./engine/grades.ts');
+    const limits = body.engine === 'rust' ? RUST_LIMITS : TS_LIMITS, plays = body.plays;
+    if (body.did) return send(200, { mark: markPlay(plays, body.did, limits, !!body.opening) });
+    const mine = plays[body.mine], { cost, decided } = costOf(plays[0].score, mine.score), grade = gradePlay(plays, mine, limits, !!body.opening);
+    return send(200, { grade, cost, credit: creditOf(grade, decided, limits) });
+  }
   if (method === 'POST' && p === '/api/likely-sets') {
     // Closed team sheets: most likely sets for a list of species (with any revealed info).
         const f = await factoryFor(body.format);
     const used = new Set<string>();
     const sets = (body.species as string[]).map((name, i) => {
-      const set = f.likelySet(name, body.known?.[i] || {}, used);
+      const set = f.likelySet(name, { ...body.known?.[i], team: body.species }, used);
       if (set.item) used.add(toID(set.item));
       return set;
     });
@@ -189,11 +225,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/jobs/test-team') {
     // Test the user's own team against the metagame.
     const team: PokemonSet[] = body.team || [];
-    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog, body.against));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target, against: body.against }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
@@ -201,9 +237,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const mine: PokemonSet[] = body.myTeam;
     let theirs: PokemonSet[] = body.oppTeam;
     if (body.sheets === 'closed') {
-      const used = new Set<string>();
+      const used = new Set<string>(), team = theirs.map(s => s.species);
       theirs = theirs.map(s => {
-        const set = f.likelySet(s.species, {}, used);
+        const set = f.likelySet(s.species, { team }, used);
         if (set.item) used.add(toID(set.item));
         return set;
       });
@@ -216,6 +252,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     }
     const job = startJob('preview', prog => analysePreview(body.format, mine, theirs, body.quality, prog));
     return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/quick-preview') {
+    // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
+    // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: previewScale(body.ms), seen: body.seen, last: body.last }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
@@ -275,11 +316,42 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { id: job.id });
   }
+  // What the fair play check was measured on.
+  if (method === 'GET' && p === '/api/fair-play') return send(200, fairStudy);
+  if (method === 'POST' && p === '/api/jobs/fair-play') {
+    // Do these games look like an engine's or a strong person's? body.sources: replay links or logs; or body.player, whose latest best-of-three games (open sheets) are looked up.
+    const sources: string[] = (Array.isArray(body.sources) ? body.sources : []).map(String).slice(0, 60), player = String(body.player || '').trim();
+    const format = getFormat(String(body.format || '')).id, count = Math.min(60, Math.max(1, Number(body.count) || 30));
+    const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!sources.length && !user) throw new Error('Paste replay links, or type a Showdown username.');
+    const job = startJob('fair-play', async prog => {
+      let list = sources;
+      if (!list.length) {
+        prog('Finding their games', 0);
+        const found: any[] = [];
+        for (let page = 1; page <= 4 && found.length < count; page++) {
+          const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}bo3&page=${page}`);
+          if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+          const more: any[] = await r.json();
+          found.push(...more.slice(0, 50).filter(x => !x.password && !x.private));
+          if (more.length < 51) break;
+        }
+        list = found.slice(0, count).map(x => x.id);
+        if (!list.length) throw new Error(`No public best-of-three ${getFormat(format).name} replays found for ${player}.`);
+      }
+      const { engine } = (await rustFor({ engine: 'rust' }, format))!;
+      return checkFairPlay(engine, list.map((x, i) => ({ id: /^https?:|^[a-z0-9]+-\d+/.test(x) ? x.replace(/^.*\//, '') : `game ${i + 1}`, load: async () => { const l = await loadReplay(x); if (!getFormat(l.formatId).champions) throw new Error('Stockvish Dragonite covers Pokémon Champions regulations only'); return l; } })), user || undefined, prog);
+    });
+    return send(200, { id: job.id });
+  }
   if (method === 'POST' && p === '/api/engine-position') {
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
-    return send(200, positionLog(board, await factoryFor(board.formatId)));
+    const f = await factoryFor(board.formatId);
+    return send(200, { ...positionLog(board, f), guesses: closedGuesses(board, f) });
   }
+  // The engine's answers for each guess at a closed team, as one.
+  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || [], body.weights));
   if (method === 'POST' && p === '/api/turn-options') {
     // Every legal play for both sides (analysis board).
     const board: Board = body.board;
@@ -300,6 +372,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const job = jobs.get(m[1]);
     if (!job) return send(404, { error: 'No such job' });
     return send(200, job);
+  }
+  // Nobody is waiting for it any more: it doesn't start, or stops at its next step, and the next job gets the workers.
+  const c = /^\/api\/jobs\/([\w-]+)\/cancel$/.exec(p);
+  if (method === 'POST' && c) {
+    const job = jobs.get(c[1]);
+    // Only a move search can stop midway: the others report their progress from inside the workers' answers.
+    if (job && (job.status === 'queued' || (job.status === 'running' && job.kind === 'move'))) Object.assign(job, { cancelled: true, status: 'error', error: 'Cancelled' });
+    return send(200, { ok: !!job });
   }
   return send(404, { error: 'Not found' });
 }

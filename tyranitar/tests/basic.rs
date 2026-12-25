@@ -45,7 +45,7 @@ fn team() -> Team { let (mut t, e) = parse_teams(PASTE, "x"); assert!(e.is_empty
 #[test] fn proposals_are_legal_and_the_locked_stay() {
     let m = Meta::load().unwrap(); let t = team(); let u = usage(&m.events, day(&m.latest().date) + 1, "M-D", PARAMS); let (f, h) = (m.field(&u, 24, 1, &|_| true), m.field(&u, 24, 2, &|_| true));
     let rock = dex().species("tyranitar").unwrap(); let b = Budget { rounds: 3, games: 600, confirm: 600, scout: 16, threads: 2, block: 6, width: FULL };
-    let r = optimize(&t, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| s.species == rock, b, 1, &mut |_| {});
+    let r = optimize(&t, &f, &h, &|s| m.seen(s).into_iter().map(|x| x.0).collect(), &|s| s.species == rock, &Prior::learned(), b, 1, &mut |_| {});
     assert_eq!(r.members.len(), 6); for v in &r.members { assert!(v.new.legal(), "{:?}", v.new); if v.set.species == rock { assert_eq!(v.new, v.set.spread); } }
     let mut x = Rng::new(1); assert!(x.f() < 1.0);
 }

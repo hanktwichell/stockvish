@@ -1,0 +1,163 @@
+|t:|1797950794
+|gametype|doubles
+|player|p1|Opponent|alder|1502
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M, shiny|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797950814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Lucci|Sneasler, L50, M, shiny|100/100
+|switch|p1b: Pudding|Indeedee-F, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Pudding
+|-enditem|p1a: Lucci|Psychic Seed
+|-boost|p1a: Lucci|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797950818
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Lucci|Rock Slide|p2b: Basculegion|[spread] p2b
+|-miss|p1a: Lucci|p2a: Volcarona
+|-damage|p2b: Basculegion|166/210
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|cant|p2b: Basculegion|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797950831
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Lucci|Rock Slide|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|131/168
+|-damage|p2b: Basculegion|122/210
+|move|p2b: Basculegion|Liquidation|p1b: Pudding
+|-damage|p1b: Pudding|38/100
+|-unboost|p1b: Pudding|def|1
+|-damage|p2b: Basculegion|87/210|[from] item: Rocky Helmet|[of] p1b: Pudding
+|
+|upkeep
+|turn|3
+|
+|t:|1797950852
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Lucci|Protect|p1a: Lucci
+|-singleturn|p1a: Lucci|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Lucci
+|-activate|p1a: Lucci|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Lucci
+|-activate|p1a: Lucci|move: Protect
+|move|p1b: Pudding|Psyshock|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1797950855
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1797950867
+|move|p1b: Pudding|Follow Me|p1b: Pudding
+|-singleturn|p1b: Pudding|move: Follow Me
+|move|p1a: Lucci|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|19/207
+|-unboost|p1a: Lucci|def|1
+|-unboost|p1a: Lucci|spd|1
+|move|p2a: Dragonite|Dragon Pulse|p1b: Pudding
+|-damage|p1b: Pudding|0 fnt
+|faint|p1b: Pudding
+|move|p2b: Kingambit|Iron Head|p1a: Lucci
+|-damage|p1a: Lucci|0 fnt
+|faint|p1a: Lucci
+|
+|upkeep
+|
+|t:|1797950879
+|switch|p1a: Dragonite|Dragonite, L50, F|100/100
+|switch|p1b: Shakky|Gardevoir, L50, M|100/100
+|-ability|p1b: Shakky|Defiant|Trace|[from] ability: Trace|[of] p2b: Kingambit
+|turn|5
+|
+|t:|1797950896
+|detailschange|p1b: Shakky|Gardevoir-Mega, L50, M
+|-mega|p1b: Shakky|Gardevoir|Gardevoirite
+|move|p2b: Kingambit|Sucker Punch|p1a: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Dragonite|58/100
+|move|p1b: Shakky|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Dragonite
+|faint|p2b: Kingambit
+|move|p1a: Dragonite|Stomping Tantrum|p2: Dragonite|[notarget]
+|-fail|p1a: Dragonite
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797950899
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|turn|6
+|
+|t:|1797950916
+|move|p1b: Shakky|Thunderbolt|p2a: Volcarona
+|-damage|p2a: Volcarona|127/192
+|-status|p2a: Volcarona|par
+|move|p1a: Dragonite|Dragon Claw|p2a: Volcarona
+|-damage|p2a: Volcarona|25/192 par
+|-damage|p1a: Dragonite|42/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|cant|p2a: Volcarona|par
+|
+|upkeep
+|turn|7
+|
+|t:|1797950925
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Shakky|Thunderbolt|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|move|p1a: Dragonite|Dragon Claw|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797950929
+|move|p1b: Shakky|Thunderbolt|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|
+|win|Opponent

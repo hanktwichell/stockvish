@@ -1,0 +1,138 @@
+|t:|1798036537
+|gametype|doubles
+|player|p1|Opponent|parasollady|1722
+|player|p2|Stockvishy|266|1752
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798036546
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1798036577
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|46/100
+|-damage|p2b: Basculegion|165/197|[from] Recoil
+|move|p2a: Froslass|Shadow Ball|p1a: Floette
+|-damage|p1a: Floette|19/100
+|-unboost|p1a: Floette|spd|1
+|move|p1a: Floette|Dazzling Gleam|p2a: Froslass|[spread] p2a,p2b
+|-damage|p2a: Froslass|86/177
+|-damage|p2b: Basculegion|51/197
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798036608
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1b: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1b: Incineroar|86/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798036610
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798036642
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|59/100
+|move|p2b: Basculegion|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798036673
+|switch|p2b: Heatran|Heatran, L50, F|168/168
+|switch|p1b: Floette|Floette-Mega, L50, F|19/100
+|-ability|p1b: Floette|Fairy Aura
+|turn|4
+|
+|t:|1798036704
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|94/199
+|move|p2b: Heatran|Heat Wave|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Sneasler|12/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Rillaboom|87/199|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Floette|25/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|99/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798036705
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798036736
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Heatran|Flash Cannon|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Stockvishy

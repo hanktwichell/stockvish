@@ -1,0 +1,154 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732733139",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T07:11:46.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732733139",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1482,
+  "ratingAfter": 1490,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Froslass",
+   "Basculegion"
+  ],
+  "leads": [
+   "Froslass",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1250,
+  "preview": [
+   "Froslass",
+   "Rillaboom",
+   "Latias",
+   "Heatran",
+   "Sneasler",
+   "Sylveon"
+  ],
+  "brought": [
+   "Sylveon",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Sylveon",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Sylveon",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3526",
+   "engine": true,
+   "info": [
+    "playouts 14172 value 0.662",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.608,\"bring\":0.896},{\"name\":\"Rillaboom\",\"lead\":0.278,\"bring\":0.625},{\"name\":\"Latias\",\"lead\":0.228,\"bring\":0.533},{\"name\":\"Heatran\",\"lead\":0.268,\"bring\":0.612},{\"name\":\"Sneasler\",\"lead\":0.460,\"bring\":0.706},{\"name\":\"Sylveon\",\"lead\":0.158,\"bring\":0.628}],\"leads\":[{\"lead\":[\"Froslass\",\"Sneasler\"],\"p\":0.258},{\"lead\":[\"Froslass\",\"Heatran\"],\"p\":0.106},{\"lead\":[\"Froslass\",\"Rillaboom\"],\"p\":0.104},{\"lead\":[\"Froslass\",\"Latias\"],\"p\":0.086},{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.064}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3425",
+     "p": 0.535
+    },
+    {
+     "choice": "team 3526",
+     "p": 0.325
+    },
+    {
+     "choice": "team 3456",
+     "p": 0.14
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 61865 rows 61 cols 62 dets 4 value 0.679 time 2057 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 mega, switch 4",
+     "p": 0.416
+    },
+    {
+     "choice": "move 2 mega, switch 3",
+     "p": 0.395
+    },
+    {
+     "choice": "move 2 mega, move 2 1",
+     "p": 0.189
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

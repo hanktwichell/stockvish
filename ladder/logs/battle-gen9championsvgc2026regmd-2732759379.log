@@ -1,0 +1,210 @@
+|t:|1797930092
+|gametype|doubles
+|player|p1|Opponent|102|1712
+|player|p2|Stockvishy|266|1646
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797930096
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797930099
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|52/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|19/137
+|move|p2a: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|27/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930099
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1797930104
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930106
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|3
+|
+|t:|1797930109
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797930113
+|move|p1b: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|81/172
+|move|p2a: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|13/100
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1a: Heatran
+|-status|p1a: Heatran|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|96/100 slp|[from] Grassy Terrain
+|-heal|p1b: Kingambit|18/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797930115
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|cant|p1a: Heatran|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|none
+|-heal|p1a: Heatran|100/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797930117
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|140/202
+|cant|p1a: Heatran|slp
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|152/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1797930119
+|cant|p1b: Basculegion|slp
+|-curestatus|p1a: Heatran|slp|[msg]
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|103/202
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|115/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797930121
+|cant|p1b: Basculegion|slp
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|70/202
+|-damage|p1a: Heatran|80/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1a: Heatran
+|-status|p1a: Heatran|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|82/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1797930123
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|cant|p1a: Heatran|slp
+|
+|-heal|p2b: Milotic|94/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797930125
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|36/202
+|cant|p1a: Heatran|slp
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|48/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797930128
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|cant|p1b: Basculegion|slp
+|-curestatus|p1a: Heatran|slp|[msg]
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|60/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1797930131
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|6/202
+|move|p1a: Heatran|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1a: Heatran|71/100|[from] item: Life Orb
+|
+|win|Opponent

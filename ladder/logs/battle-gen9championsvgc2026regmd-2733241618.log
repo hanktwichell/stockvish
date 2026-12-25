@@ -1,0 +1,166 @@
+|t:|1798013249
+|gametype|doubles
+|player|p1|Opponent|265|1603
+|player|p2|Stockvishy|266|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798013290
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798013321
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|73/100|[from] Recoil
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|104/168
+|
+|upkeep
+|
+|t:|1798013323
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798013337
+|move|p2a: Dragonite|Heat Wave|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|91/100
+|-damage|p1b: Staraptor|41/100
+|move|p2b: Basculegion|Liquidation|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Milotic|Ice Beam|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798013338
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798013355
+|move|p2a: Kingambit|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|45/100
+|move|p2b: Basculegion|Last Respects|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|150/207
+|
+|upkeep
+|
+|t:|1798013356
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|4
+|
+|t:|1798013368
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|1/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|26/100|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Low Kick|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|84/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|197/210|[from] Sandstorm
+|-damage|p1a: Milotic|20/100y|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798013376
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Tyranitar|Knock Off|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|184/210|[from] Sandstorm
+|-damage|p1a: Milotic|14/100|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798013386
+|move|p2b: Basculegion|Aqua Jet|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|48/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p1b: Tyranitar|Knock Off|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798013391
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798013395
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Kingambit|Low Kick|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy

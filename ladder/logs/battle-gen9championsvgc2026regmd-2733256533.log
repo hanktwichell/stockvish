@@ -1,0 +1,198 @@
+|t:|1798017034
+|gametype|doubles
+|player|p1|Opponent|169|1469
+|player|p2|Stockvishy|266|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regirock, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798017060
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798017071
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p2b: Garchomp|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|69/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|move|p1a: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Incineroar|44/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|69/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798017073
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798017084
+|move|p1b: Rillaboom|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|143/185
+|-damage|p1b: Rillaboom|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p2a: Heatran|Heat Wave|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|54/100
+|-damage|p1b: Rillaboom|35/100
+|move|p1a: Incineroar|Parting Shot|p2a: Heatran
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2a: Heatran|spa|1
+|
+|t:|1798017084
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|154/185|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|41/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798017095
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Grassy Glide|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|182/198
+|move|p2b: Garchomp|Rock Slide|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|81/100
+|-damage|p1b: Rillaboom|25/100
+|-damage|p2b: Garchomp|136/185|[from] item: Life Orb
+|move|p1a: Floette|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|34/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|40/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|30/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|194/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017095
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|turn|4
+|
+|t:|1798017106
+|switch|p1a: Incineroar|Incineroar, L50, M|54/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|109/207
+|
+|t:|1798017107
+|switch|p1b: Floette|Floette-Mega, L50, F|40/100|[from] U-turn
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Rillaboom|Wood Hammer|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Rillaboom|85/207|[from] Recoil
+|move|p2a: Heatran|Flash Cannon|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|43/100
+|-unboost|p1a: Incineroar|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|97/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Incineroar|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798017107
+|switch|p1b: Rillaboom|Rillaboom, L50, F|30/100
+|turn|5
+|
+|t:|1798017118
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|72/207
+|move|p1a: Incineroar|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|190/198
+|cant|p2b: Rillaboom|flinch
+|cant|p2a: Heatran|flinch
+|
+|-weather|none
+|-heal|p1b: Rillaboom|36/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|84/207|[from] Grassy Terrain
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Incineroar|55/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798017129
+|move|p2b: Rillaboom|Grassy Glide|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|43/100
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-heal|p1b: Rillaboom|42/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798017131
+|move|p1b: Rillaboom|Wood Hammer|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|173/198
+|-damage|p1b: Rillaboom|38/100|[from] Recoil
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Stockvishy

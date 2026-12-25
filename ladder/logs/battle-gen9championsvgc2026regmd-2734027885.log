@@ -1,0 +1,114 @@
+|t:|1798155502
+|gametype|doubles
+|player|p1|Opponent|102|1791
+|player|p2|StockvishSalamence|1|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798155510
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1a: Gardevoir|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p2a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p1a: Gardevoir
+|-ability|p2a: Gardevoir|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|1
+|
+|t:|1798155512
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2b: Incineroar|Throat Chop|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|45/100
+|-start|p1b: Indeedee|Throat Chop|[silent]
+|-damage|p2b: Incineroar|144/172|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|turn|2
+|
+|t:|1798155515
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|66/100
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p2b: Incineroar|Throat Chop|p1a: Gardevoir
+|-damage|p1a: Gardevoir|20/100y
+|-start|p1a: Gardevoir|Throat Chop|[silent]
+|cant|p1a: Gardevoir|move: Throat Chop
+|
+|upkeep
+|
+|t:|1798155516
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|3
+|
+|t:|1798155519
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Gardevoir|Expanding Force|p1a: Gardevoir|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|-end|p1a: Gardevoir|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798155520
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798155523
+|move|p2b: Regidrago|Draco Meteor|p1b: Basculegion
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Gardevoir
+|faint|p1b: Basculegion
+|
+|win|StockvishSalamence

@@ -1,0 +1,214 @@
+|t:|1798065462
+|gametype|doubles
+|player|p1|Stockvishy|266|1617
+|player|p2|Opponent|1|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798065472
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|1
+|
+|t:|1798065504
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Basculegion|Wave Crash|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-damage|p2a: Basculegion|73/100|[from] Recoil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Glimmora|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|22/100
+|move|p2b: Primarina|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p2b: Primarina|28/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798065507
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798065539
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|17/100
+|move|p1a: Glimmora|Power Gem|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Hyper Voice|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Glimmora|0 fnt
+|-damage|p1b: Ceruledge|42/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|79/150|[from] item: Sitrus Berry
+|faint|p1a: Glimmora
+|
+|-heal|p2b: Primarina|34/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798065571
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|-status|p2a: Farigiraf|psn
+|turn|3
+|
+|t:|1798065603
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|57/100 psn
+|-heal|p1b: Ceruledge|127/150|[from] drain|[of] p2a: Farigiraf
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2b: Primarina|40/100|[from] item: Leftovers
+|-damage|p2a: Farigiraf|45/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798065636
+|move|p2b: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|135/207
+|-damage|p1b: Ceruledge|11/150
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|3/100 psn
+|-heal|p1b: Ceruledge|59/150|[from] drain|[of] p2a: Farigiraf
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-damage|p2a: Farigiraf|0 fnt|[from] psn
+|faint|p2a: Farigiraf
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798065668
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798065700
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798065732
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|29/100
+|move|p2b: Charizard|Ancient Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798065765
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798065790
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798065818
+|move|p2b: Charizard|Protect||[still]
+|-fail|p2b: Charizard
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1798065850
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798065880
+|move|p2b: Charizard|Protect||[still]
+|-fail|p2b: Charizard
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1798065913
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|13
+|-message|Opponent lost due to inactivity.
+|
+|win|Stockvishy

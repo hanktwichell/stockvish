@@ -1,0 +1,127 @@
+|t:|1798009184
+|gametype|doubles
+|player|p1|Opponent|169|1710
+|player|p2|Stockvishy|266|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Tinkaton, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798009192
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tinkaton|Tinkaton, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|turn|1
+|
+|t:|1798009217
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Tinkaton|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|160/183
+|cant|p2b: Garchomp|flinch
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Dragapult
+|faint|p2b: Garchomp
+|
+|upkeep
+|
+|t:|1798009219
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2b: Incineroar|Intimidate|boost
+|-fail|p1a: Tinkaton|unboost|atk|[from] ability: Own Tempo|[of] p1a: Tinkaton
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798009244
+|move|p2a: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|82/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Tinkaton|Rock Slide|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|177/204
+|-damage|p2b: Incineroar|118/172
+|move|p2b: Incineroar|Throat Chop|p1b: Regidrago
+|-damage|p1b: Regidrago|38/100
+|-start|p1b: Regidrago|Throat Chop|[silent]
+|
+|-heal|p1b: Regidrago|45/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|128/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|189/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798009267
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|141/204
+|-damage|p2b: Incineroar|62/172
+|move|p1a: Tinkaton|Gigaton Hammer|p2a: Rillaboom
+|-damage|p2a: Rillaboom|29/204
+|move|p2b: Incineroar|Throat Chop|p1b: Regidrago
+|-damage|p1b: Regidrago|1/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Tinkaton
+|-supereffective|p1a: Tinkaton|1
+|-damage|p1a: Tinkaton|24/100
+|
+|-heal|p1b: Regidrago|7/100|[from] Grassy Terrain
+|-heal|p1a: Tinkaton|30/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|72/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|41/204|[from] Grassy Terrain
+|-end|p1b: Regidrago|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1798009285
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Golisopod
+|-damage|p1b: Golisopod|68/100
+|move|p1a: Tinkaton|Play Rough|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Incineroar|Throat Chop|p1a: Tinkaton
+|-resisted|p1a: Tinkaton|1
+|-crit|p1a: Tinkaton
+|-damage|p1a: Tinkaton|0 fnt
+|faint|p1a: Tinkaton
+|
+|-heal|p2b: Incineroar|82/172|[from] Grassy Terrain
+|-heal|p1b: Golisopod|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798009287
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798009294
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

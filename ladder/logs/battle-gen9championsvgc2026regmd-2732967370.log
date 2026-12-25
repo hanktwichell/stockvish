@@ -1,0 +1,148 @@
+|t:|1797965484
+|gametype|doubles
+|player|p1|Opponent|1|1687
+|player|p2|Stockvishy|266|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1797965487
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1797965490
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|70/100
+|
+|upkeep
+|
+|t:|1797965492
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|2
+|
+|t:|1797965494
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Sneasler|Dire Claw|p2a: Milotic
+|-damage|p2a: Milotic|81/202
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|131/202|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|52/100
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|39/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797965497
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-miss|p1b: Sneasler|p2b: Dragonite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|142/168
+|
+|upkeep
+|
+|t:|1797965497
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|4
+|
+|t:|1797965499
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|1/100
+|move|p1b: Armarouge|Expanding Force|p2b: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Milotic|34/202
+|-damage|p2b: Dragonite|37/168
+|move|p2a: Milotic|Scald|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1797965499
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Dragonite|atk|1
+|turn|5
+|
+|t:|1797965502
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Armarouge|Expanding Force|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1797965502
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|6
+|
+|t:|1797965505
+|move|p1a: Staraptor|Brave Bird|p2b: Indeedee
+|-damage|p2b: Indeedee|48/177
+|-damage|p1a: Staraptor|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Staraptor|60/100|[from] Recoil
+|move|p1b: Armarouge|Expanding Force|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Indeedee|1
+|-crit|p2b: Indeedee
+|-damage|p2a: Milotic|0 fnt
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2a: Milotic
+|faint|p2b: Indeedee
+|
+|win|Opponent

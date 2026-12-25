@@ -1014,6 +1014,11 @@ impl Battle {
             if self.check_win() { return; }
         }
     }
+    /// The Pokémon named come in for slots that wait for one, and the next turn is ready to be chosen
+    pub fn send(&mut self, picks: [u8; 4], r: &mut dyn Replacer) {
+        self.flag = [false; 4]; let mut w = [false; 4]; for p in 0..4 { if picks[p] != NONE { self.switch(p, picks[p], false); w[p] = true; } } for p in 0..4 { if self.id(p) != NONE && !self.up(p) { self.sides[p >> 1].act[p & 1] = NONE; } }
+        self.entry(w); self.after_action(r); if !self.over() { self.fill(r); }
+    }
     pub fn play_turn(&mut self, acts: [Act; 4], r: &mut dyn Replacer) {
         self.queue = acts; self.flag = [false; 4]; self.round = false;
         for p in 0..4 { self.done[p] = !self.up(p) || acts[p] == Act::Pass; }

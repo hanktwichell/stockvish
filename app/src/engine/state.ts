@@ -120,6 +120,9 @@ function applyBoard(battle: PSBattle, board: ConcreteBoard) {
     side.mons.forEach((m, i) => applyMon(battle, psSide.pokemon[i], m));
   });
 
+  // The battle starts with everyone up: a Tatsugiri whose Dondozo has fainted since is out again.
+  for (const s of battle.sides) for (const p of s.active) if (p?.volatiles.commanding && !s.active.some((x: PSPokemon) => x && !x.fainted && x.volatiles.commanded)) delete p.volatiles.commanding;
+
   // Ordinary weather may have been changed again by a Mega's ability (e.g. Drought); re-assert.
   if (weather && field.weather !== weather) { field.clearWeather(); field.setWeather(weather, 'debug'); }
   if (!weather && field.weather) field.clearWeather();
@@ -129,6 +132,8 @@ function applyBoard(battle: PSBattle, board: ConcreteBoard) {
 function applyMon(battle: PSBattle, p: PSPokemon, m: ConcreteMon) {
   const b = m.board;
   const side = p.side;
+  // Before the fainted check: a revived Pawmot doesn't get the move back.
+  if (b.revivalUsed) for (const x of [...p.moveSlots, ...p.baseMoveSlots]) if (x.id === 'revivalblessing') x.pp = 0;
   if (b.fainted || b.hp <= 0) {
     if (!p.fainted) {
       p.hp = 0;
@@ -147,7 +152,7 @@ function applyMon(battle: PSBattle, p: PSPokemon, m: ConcreteMon) {
   if (status !== p.status) {
     p.status = status;
     p.statusState = battle.initEffectState({ id: status, target: p });
-    if (status === 'slp') { p.statusState.startTime = 2; p.statusState.time = 2; }
+    if (status === 'slp') { p.statusState.startTime = 3; p.statusState.time = Math.max(1, b.slept ? 3 - b.slept : 2); }
     if (status === 'tox') p.statusState.stage = 0;
   }
 

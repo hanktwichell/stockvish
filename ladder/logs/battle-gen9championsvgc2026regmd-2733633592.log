@@ -1,0 +1,168 @@
+|t:|1798080065
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|265|1494
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798080113
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798080128
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Whimsicott|Moonblast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|105/177
+|move|p2a: Garchomp|Earthquake|p1a: Tyranitar|[spread] p2b,p1a,p1b
+|-resisted|p2b: Whimsicott|1
+|-supereffective|p1a: Tyranitar|1
+|-resisted|p1b: Rillaboom|1
+|-damage|p2b: Whimsicott|86/100
+|-damage|p1a: Tyranitar|51/177
+|-damage|p1b: Rillaboom|189/207
+|move|p1a: Tyranitar|Knock Off|p2a: Garchomp
+|-damage|p2a: Garchomp|42/100
+|-damage|p1a: Tyranitar|29/177|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-enditem|p2a: Garchomp|Assault Vest|[from] move: Knock Off|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|80/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|177/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|86/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|48/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|40/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798080143
+|move|p2b: Whimsicott|Moonblast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|move|p2a: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|107/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1b: Rillaboom|82/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|-damage|p1b: Rillaboom|51/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|80/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|39/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|86/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|51/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798080145
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798080164
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Sneasler|Dire Claw|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|2
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|176/187|[from] Sandstorm
+|-heal|p1a: Sneasler|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798080165
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|turn|4
+|
+|t:|1798080180
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Kingambit|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|84/187
+|move|p2b: Charizard|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Sneasler|48/187
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Sneasler|59/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798080185
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Charizard|Weather Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Sneasler|70/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798080190
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798080194
+|move|p1a: Sneasler|Rock Slide|p2b: Charizard
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|Stockvishy

@@ -1,0 +1,170 @@
+|t:|1798138384
+|gametype|doubles
+|player|p1|Opponent|169|1763
+|player|p2|Stockvishy|266|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798138392
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1798138395
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|49/157
+|move|p2a: Regieleki|Thunderbolt|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Garchomp|Rock Slide|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Dondozo|move: Protect
+|-damage|p1b: Golisopod|81/100
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798138398
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Dondozo|Wave Crash|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798138401
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|-heal|p1b: Golisopod|96/100|[from] drain|[of] p2a: Regieleki
+|faint|p2a: Regieleki
+|
+|upkeep
+|
+|t:|1798138403
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|turn|4
+|
+|t:|1798138406
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Dondozo|Order Up|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Primarina|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|70/100
+|-unboost|p1a: Dondozo|spa|1
+|
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798138408
+|move|p1a: Dondozo|Earthquake|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|69/187
+|-damage|p2b: Garchomp|78/185
+|move|p2b: Garchomp|Dragon Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|55/100
+|-damage|p2b: Garchomp|60/185|[from] item: Life Orb
+|move|p2a: Primarina|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|28/100
+|
+|-heal|p1a: Dondozo|34/100|[from] item: Leftovers
+|-heal|p2a: Primarina|80/187|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798138410
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Primarina|[spread] 
+|-activate|p2a: Primarina|move: Protect
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1a: Dondozo|40/100|[from] item: Leftovers
+|-heal|p2a: Primarina|91/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798138412
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p1a: Dondozo|Earthquake|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|24/198
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-heal|p1a: Dondozo|46/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138413
+|switch|p2b: Primarina|Primarina, L50, M|91/187
+|turn|8
+|
+|t:|1798138415
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Dondozo|Order Up|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Dondozo|52/100|[from] item: Leftovers
+|-heal|p2b: Primarina|102/187|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798138417
+|move|p1a: Dondozo|Earthquake|p2a: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|-damage|p2b: Primarina|0 fnt
+|faint|p2a: Heatran
+|faint|p2b: Primarina
+|
+|win|Opponent

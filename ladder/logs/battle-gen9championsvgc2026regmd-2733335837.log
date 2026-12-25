@@ -1,0 +1,147 @@
+|t:|1798034105
+|gametype|doubles
+|player|p1|Opponent|1|1777
+|player|p2|Stockvish Bot|266|1872
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798034113
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798034116
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|156/168
+|-status|p2b: Dragonite|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|cant|p2b: Dragonite|flinch
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|22/100
+|
+|-damage|p2b: Dragonite|135/168 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798034118
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|162/210
+|-damage|p2b: Dragonite|103/168 psn
+|
+|-damage|p2b: Dragonite|82/168 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798034121
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|44/100
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|69/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-damage|p2b: Dragonite|61/168 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798034123
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Basculegion|Liquidation|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|75/100
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798034125
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|61/168 psn
+|turn|5
+|
+|t:|1798034128
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-damage|p2a: Dragonite|40/168 psn|[from] psn
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798034130
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|168/207
+|faint|p2a: Dragonite
+|move|p1a: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|30/207
+|-damage|p1a: Basculegion|46/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|9/100
+|
+|upkeep
+|
+|t:|1798034130
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798034132
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

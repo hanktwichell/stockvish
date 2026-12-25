@@ -1,0 +1,155 @@
+|t:|1798129547
+|gametype|doubles
+|player|p1|Opponent|169|1807
+|player|p2|Stockvishy|266|1634
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798129556
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798129558
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|move|p1b: Heatran|Flamethrower|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Heatran|49/100
+|faint|p1a: Sneasler
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798129559
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1798129562
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Heatran|atk|1
+|switch|p2b: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2b: Gardevoir|Flash Fire|Trace|[from] ability: Trace|[of] p1b: Heatran
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Heatran|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|50/172
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|93/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798129565
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Dondozo|Earthquake|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Gardevoir|101/171
+|faint|p2a: Incineroar
+|move|p2b: Gardevoir|Expanding Force|p1a: Dondozo
+|-damage|p1a: Dondozo|50/100g
+|
+|-heal|p1a: Dondozo|56/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798129567
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|turn|4
+|
+|t:|1798129569
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Dondozo|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Dondozo|40/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Dondozo|18/100|[from] Recoil
+|move|p2b: Gardevoir|Trick Room|p2b: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2b: Gardevoir
+|
+|-heal|p1a: Dondozo|24/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798129569
+|switch|p2a: Regidrago|Regidrago, L50|248/275
+|turn|5
+|
+|t:|1798129571
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|30/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798129574
+|move|p2a: Regidrago|Dragon Energy|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2a: Regidrago|221/275|[from] item: Life Orb
+|move|p2b: Gardevoir|Hyper Voice|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798129574
+|switch|p1a: Heatran|Heatran, L50, M|49/100
+|turn|7
+|
+|t:|1798129577
+|move|p2a: Regidrago|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Regidrago|194/275|[from] item: Life Orb
+|
+|win|Stockvishy

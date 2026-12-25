@@ -1,0 +1,156 @@
+|t:|1798097126
+|gametype|doubles
+|player|p1|Stockvishy|266|1600
+|player|p2|Opponent|170|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798097134
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, F|192/192
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798097140
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Volcarona|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|54/168
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Charizard|Heat Wave|p1b: Dragonite|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|6/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798097145
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|2
+|
+|t:|1798097149
+|move|p2b: Incineroar|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Volcarona|Struggle Bug|p2a: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Charizard|2
+|-damage|p2a: Charizard|96/100
+|-damage|p2b: Incineroar|80/100
+|-unboost|p2a: Charizard|spa|1
+|-unboost|p2b: Incineroar|spa|1
+|move|p2a: Charizard|Heat Wave|p1a: Volcarona
+|-damage|p1a: Volcarona|104/192
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798097151
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|3
+|
+|t:|1798097155
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|17/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Volcarona|Struggle Bug|p2a: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Charizard|2
+|-damage|p2a: Charizard|92/100
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p2a: Charizard|spa|1
+|faint|p2b: Incineroar
+|move|p2a: Charizard|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Volcarona|55/192
+|-damage|p1b: Sneasler|55/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798097162
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|4
+|
+|t:|1798097169
+|move|p1b: Sneasler|Rock Slide|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Farigiraf|80/100
+|faint|p2a: Charizard
+|move|p1a: Volcarona|Struggle Bug|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|39/100
+|-unboost|p2b: Farigiraf|spa|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|64/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psyshock|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798097170
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798097174
+|move|p1a: Volcarona|Struggle Bug|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|26/100
+|-unboost|p2b: Farigiraf|spa|1
+|move|p1b: Basculegion|Liquidation|p2b: Farigiraf
+|-damage|p2b: Farigiraf|1/100
+|move|p2b: Farigiraf|Psyshock|p1b: Basculegion
+|-damage|p1b: Basculegion|174/210
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798097178
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Basculegion|Liquidation|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Stockvishy

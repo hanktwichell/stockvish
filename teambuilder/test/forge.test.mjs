@@ -199,3 +199,48 @@ test('mean of two paired differences', () => {
 	const m = F.meanDiff([{ diff: 0.06, se: 0.03 }, { diff: 0.02, se: 0.04 }]);
 	assert.ok(Math.abs(m.diff - 0.04) < 1e-12 && Math.abs(m.se - 0.025) < 1e-12);
 });
+
+test('weighByRecords moves member swaps by the records and leaves other changes alone', () => {
+	const cs = [{ kind: 'member', from: 'Dragalge', to: 'Garchomp-Mega-Z', prior: 0.2, sig: 'a' }, { kind: 'member', from: 'Garchomp', to: 'Basculegion-F', prior: 0.2, sig: 'b' }, { kind: 'item', from: 'x', to: 'y', prior: 0.2, sig: 'c' }];
+	const w = F.weighByRecords(cs, { Garchomp: { rating: -0.1 }, Basculegion: { rating: 0.2 } }, 5);
+	assert.ok(Math.abs(w[0].prior - 0.2 * Math.exp(-0.5)) < 1e-12);
+	assert.ok(Math.abs(w[1].prior - 0.2 * Math.exp(1.5)) < 1e-12);
+	assert.equal(w[2].prior, 0.2);
+	assert.equal(cs[0].prior, 0.2);
+});
+
+test('held-out lists veto a team that is clearly worse on one set or worse on average', () => {
+	const d = (diff, se) => ({ n: 240, diff, se });
+	assert.equal(F.heldOutAgree([d(0.006, 0.033), d(0.01, 0.033), d(-0.092, 0.044)]).ok, false); // the Dec 22 Sneasler team
+	assert.equal(F.heldOutAgree([d(0.03, 0.033), d(-0.02, 0.033)]).ok, true);
+	assert.equal(F.heldOutAgree([d(0.01, 0.033), d(-0.02, 0.033)]).ok, false);
+	assert.equal(F.heldOutAgree([]).ok, true);
+});
+
+const LISTS = new URL('../../app/src/data/lists/gen9championsvgc2026regmd.json', import.meta.url).pathname;
+test('published sets: new members get the most used set with a free item, and members get whole-set changes', { skip: !hasUsage || !fs.existsSync(LISTS) }, () => {
+	const listSets = F.loadListSets(LISTS), t0 = team();
+	assert.equal(F.setFor(usage, pool, 'Rillaboom', { listSets }).item, 'Assault Vest');
+	assert.notEqual(F.setFor(usage, pool, 'Rillaboom', { taken: new Set(['Assault Vest']), listSets }).item, 'Assault Vest');
+	assert.equal(F.setFor(usage, pool, 'Charizard', { mega: 'Charizard-Mega-Y', listSets }).item, 'Charizardite Y');
+	const base = F.neighborhood(t0, usage, pool).filter(c => c.kind === 'set');
+	assert.equal(base.length, 0);
+	const sets = F.neighborhood(t0, usage, pool, { listSets }).filter(c => c.kind === 'set');
+	assert.ok(sets.length > 3);
+	for (const c of sets) {
+		const t = F.applyChanges(t0, [c]);
+		assert.ok(t && F.teamHash(t) !== F.teamHash(t0));
+		assert.ok(F.conflicts(c, { kind: 'item', who: c.who }) && !F.conflicts(c, { kind: 'item', who: 'Nobody' }));
+	}
+});
+
+test('allot: every list gets its share of the games in pairs, and exactly its share over many seeds', () => {
+	const w = [0.4, 0.3, 0.2, 0.07, 0.03], tot = w.map(() => 0);
+	for (let seed = 0; seed < 2000; seed++) {
+		const n = F.allot(w, 24, seed);
+		assert.equal(n.reduce((a, x) => a + x, 0), 24);
+		n.forEach((x, i) => { assert.ok(x % 2 === 0 && Math.abs(x / 2 - w[i] * 12) < 1 + 1e-9); tot[i] += x; });
+	}
+	w.forEach((x, i) => assert.ok(Math.abs(tot[i] / 2000 / 24 - x) < 0.003, `${i}: ${tot[i] / 2000 / 24}`));
+	assert.deepEqual(F.allot(w, 24, 7), F.allot(w, 24, 7));
+});

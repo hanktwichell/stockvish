@@ -1,0 +1,154 @@
+|t:|1798014223
+|gametype|doubles
+|player|p1|Opponent|2|1593
+|player|p2|Stockvishy|266|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798014232
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, F, shiny|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798014234
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kommo-o|atk|1
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Blizzard|p1b: Kommo-o|[spread] p1a,p1b
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1a: Raichu|49/100
+|-damage|p1b: Kommo-o|19/100
+|-status|p1b: Kommo-o|frz
+|cant|p1b: Kommo-o|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kommo-o|25/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1798014237
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798014239
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|32/150
+|-status|p2a: Ninetales|par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|78/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798014239
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798014242
+|cant|p2a: Ninetales|par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|65/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|102/150|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|4/150
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ceruledge|13/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798014243
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1a: Kommo-o|Kommo-o, L50, F, shiny|25/100 frz
+|turn|4
+|
+|t:|1798014246
+|cant|p1a: Kommo-o|frz
+|move|p2a: Glimmora|Sludge Bomb|p1a: Kommo-o
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|68/100
+|-heal|p2b: Ceruledge|28/150|[from] drain|[of] p1b: Primarina
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-crit|p2a: Glimmora
+|-supereffective|p2b: Ceruledge|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1b: Primarina|74/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798014248
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|none
+|-heal|p2a: Glimmora|21/160|[from] Grassy Terrain
+|-heal|p1b: Primarina|80/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798014250
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

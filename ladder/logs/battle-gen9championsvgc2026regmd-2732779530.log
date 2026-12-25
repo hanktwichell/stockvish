@@ -1,0 +1,138 @@
+|t:|1797934915
+|gametype|doubles
+|player|p1|Opponent|102|1724
+|player|p2|Stockvishy|266|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797934918
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797934920
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|78/100
+|-damage|p1b: Kingambit|81/100
+|-status|p1b: Kingambit|frz
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|-curestatus|p1b: Kingambit|frz|[msg]
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797934922
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1797934924
+|move|p2a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1a: Froslass|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|108/150
+|-damage|p2b: Glimmora|60/160
+|move|p2b: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|40/100
+|move|p1b: Kingambit|Low Kick|p2a: Ninetales
+|-damage|p2a: Ninetales|82/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797934926
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Froslass|63/100
+|-damage|p1b: Heatran|93/100
+|move|p1a: Froslass|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|40/150
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797934927
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|4
+|
+|t:|1797934929
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Froslass|Blizzard|p2b: Staraptor|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797934931
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Froslass|47/100
+|-damage|p1b: Heatran|87/100
+|move|p1a: Froslass|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|3/189
+|faint|p2a: Ninetales
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Heatran|77/100|[from] item: Life Orb
+|
+|win|Opponent

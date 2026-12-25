@@ -1,0 +1,150 @@
+|t:|1797921960
+|gametype|doubles
+|player|p1|Opponent|169|1337
+|player|p2|Stockvishy|266|1398
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797921992
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797922003
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Froslass|5/147
+|-damage|p2b: Kingambit|132/207
+|move|p2a: Froslass|Blizzard|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Delphox|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922003
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|2
+|
+|t:|1797922014
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Delphox|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922016
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|turn|3
+|
+|t:|1797922027
+|move|p1a: Tsareena|Helping Hand|p1b: Delphox
+|-singleturn|p1b: Delphox|Helping Hand|[of] p1a: Tsareena
+|move|p2b: Regieleki|Electroweb|p1b: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Tsareena|1
+|-damage|p1a: Tsareena|89/100
+|-damage|p1b: Delphox|84/100
+|-unboost|p1a: Tsareena|spe|1
+|-unboost|p1b: Delphox|spe|1
+|move|p2a: Staraptor|Brave Bird|p1b: Delphox
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|-damage|p2a: Staraptor|149/192|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922027
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1797922038
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Tsareena
+|-supereffective|p1a: Tsareena|1
+|-damage|p1a: Tsareena|0 fnt
+|faint|p1a: Tsareena
+|-damage|p2a: Staraptor|105/192|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Regieleki|move: Protect
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797922040
+|move|p2b: Regieleki|Volt Switch|p1b: Gholdengo
+|-damage|p1b: Gholdengo|66/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Regieleki
+|-resisted|p2b: Regieleki|1
+|-damage|p2b: Regieleki|89/157
+|-unboost|p1b: Gholdengo|spa|2
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797922042
+|move|p2b: Regieleki|Volt Switch|p1b: Gholdengo
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|18/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Regieleki
+|-resisted|p2b: Regieleki|1
+|-damage|p2b: Regieleki|41/157
+|-unboost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1797922044
+|move|p2b: Regieleki|Volt Switch|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Stockvishy

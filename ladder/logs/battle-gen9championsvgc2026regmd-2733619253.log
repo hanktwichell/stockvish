@@ -1,0 +1,189 @@
+|t:|1798077493
+|gametype|doubles
+|player|p1|Opponent|102|1663
+|player|p2|Stockvishy|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798077502
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Latios|atk|1
+|turn|1
+|
+|t:|1798077504
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798077507
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Rillaboom|Grassy Glide|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|184/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2b: Incineroar|Parting Shot|p1a: Sneasler
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1a: Sneasler|spa|1
+|
+|t:|1798077509
+|switch|p2b: Gengar|Gengar, L50, M|137/137|[from] Parting Shot
+|
+|-heal|p2a: Archaludon|196/197|[from] Grassy Terrain
+|-heal|p2a: Archaludon|197/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798077511
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2b: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|18/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|21/137
+|
+|-heal|p2b: Gengar|29/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|24/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798077514
+|move|p2a: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|88/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Gengar
+|-resisted|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|-start|p1b: Rillaboom|Disable|Grassy Glide|[from] ability: Cursed Body|[of] p2b: Gengar
+|faint|p2b: Gengar
+|cant|p1a: Sneasler|flinch
+|
+|-heal|p1a: Sneasler|94/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798077517
+|switch|p2b: Swampert|Swampert-Mega, L50, F|177/177
+|turn|5
+|
+|t:|1798077519
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Archaludon
+|move|p2b: Swampert|Ice Punch|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|8/100
+|
+|-heal|p1a: Sneasler|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798077520
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Latios|atk|1
+|turn|6
+|
+|t:|1798077522
+|move|p1b: Latios|Protect|p1b: Latios
+|-singleturn|p1b: Latios|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Latios
+|-activate|p1b: Latios|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|114/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Swampert|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798077523
+|switch|p1a: Rillaboom|Rillaboom, L50, F|30/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798077526
+|move|p2b: Swampert|Protect|p2b: Swampert
+|-singleturn|p2b: Swampert|Protect
+|move|p1b: Latios|Draco Meteor|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Latios|spa|2
+|faint|p2a: Incineroar
+|-damage|p1b: Latios|0 fnt|[from] item: Life Orb
+|faint|p1b: Latios
+|move|p1a: Rillaboom|Wood Hammer|p2b: Swampert
+|-activate|p2b: Swampert|move: Protect
+|
+|-heal|p1a: Rillaboom|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798077526
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|8
+|
+|t:|1798077528
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Rillaboom|Grassy Glide|p2b: Swampert
+|-supereffective|p2b: Swampert|2
+|-damage|p2b: Swampert|0 fnt
+|faint|p2b: Swampert
+|
+|win|Opponent

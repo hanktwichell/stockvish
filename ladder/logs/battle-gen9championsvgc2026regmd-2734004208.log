@@ -1,0 +1,109 @@
+|t:|1798151346
+|gametype|doubles
+|player|p1|Stockvishy|266|1696
+|player|p2|Opponent|102|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798151354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798151356
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-start|p2a: Heatran|ability: Flash Fire
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798151358
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|79/185
+|-damage|p2b: Kingambit|87/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Heatran|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798151361
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182
+|turn|3
+|
+|t:|1798151363
+|detailschange|p2a: Heatran|Heatran-Mega, L50, M
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p1a: Golisopod|Iron Head|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|92/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Kingambit|75/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Heatran|Heat Wave|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798151365
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|4
+|
+|t:|1798151367
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798151370
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Opponent

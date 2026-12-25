@@ -1,0 +1,186 @@
+|t:|1798138442
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1818
+|player|p2|Opponent|169|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798138450
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|1
+|
+|t:|1798138453
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2b: Salamence|[miss]
+|-miss|p1b: Milotic|p2b: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798138456
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Milotic|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Milotic|146/200
+|move|p2a: Heatran|Flash Cannon|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|158/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798138458
+|move|p2b: Salamence|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|82/152
+|-damage|p1b: Milotic|101/200
+|cant|p2a: Heatran|slp
+|move|p1a: Ninetales|Blizzard|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Salamence|2
+|-damage|p2a: Heatran|90/100 slp
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1b: Milotic|Muddy Water|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|113/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138459
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798138461
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|125/200|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798138464
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798138466
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|141/189
+|-status|p1a: Staraptor|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|19/200
+|
+|-weather|none
+|-heal|p1b: Milotic|31/200|[from] item: Leftovers
+|-damage|p1a: Staraptor|118/189 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798138468
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|75/100
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|-damage|p1a: Staraptor|95/189 psn|[from] psn
+|upkeep
+|
+|t:|1798138469
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|7
+|
+|t:|1798138471
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|17/100
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|42/100|[from] item: Sitrus Berry
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Staraptor|67/189 psn|[from] Recoil
+|move|p2a: Sneasler|Dire Claw|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|151/182
+|
+|-damage|p1a: Staraptor|44/189 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798138473
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|63/100
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Staraptor|11/189 psn|[from] Recoil
+|
+|win|StockvishTyranitar

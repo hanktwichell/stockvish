@@ -1,0 +1,122 @@
+|t:|1798127866
+|gametype|doubles
+|player|p1|Stockvishy|266|1715
+|player|p2|Opponent|266|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M, shiny|
+|poke|p2|Basculegion, L50, M, shiny|
+|poke|p2|Rillaboom, L50, M, shiny|
+|poke|p2|Heatran, L50, M, shiny|
+|poke|p2|Sneasler, L50, M, shiny|
+|teampreview|4
+|
+|t:|1798127921
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, F|197/197
+|switch|p2a: Sneasler|Sneasler, L50, M, shiny|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1798127943
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p1b: Politoed|Hypnosis|p2b: Floette|[miss]
+|-miss|p1b: Politoed|p2b: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798127949
+|switch|p2a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Swampert|Wave Crash|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Politoed|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798127959
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Swampert|Wave Crash|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1a: Swampert|119/177|[from] Recoil
+|cant|p2a: Rillaboom|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|130/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798127964
+|switch|p2b: Sneasler|Sneasler, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1798127973
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|189/207
+|move|p1a: Swampert|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|cant|p2a: Rillaboom|slp
+|cant|p1b: Rillaboom|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|141/177|[from] Grassy Terrain
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|201/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798127983
+|switch|p1a: Archaludon|Archaludon, L50, F|197/197
+|-curestatus|p2a: Rillaboom|slp|[msg]
+|move|p2a: Rillaboom|Grassy Glide|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|185/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|none
+|-heal|p1a: Archaludon|197/197|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

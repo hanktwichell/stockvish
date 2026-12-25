@@ -1,0 +1,166 @@
+|t:|1797930020
+|gametype|doubles
+|player|p1|Opponent|169|1716
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797930026
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Regieleki|atk|1
+|turn|1
+|
+|t:|1797930032
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p2a: Froslass|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Incineroar|79/100
+|-damage|p1b: Primarina|82/100
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797930035
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Regieleki|Thunderbolt|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Incineroar|Parting Shot|p2b: Regieleki
+|-unboost|p2b: Regieleki|atk|1
+|-unboost|p2b: Regieleki|spa|1
+|
+|t:|1797930043
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797930049
+|move|p2b: Regieleki|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|40/100
+|move|p2a: Froslass|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Farigiraf|67/100
+|-damage|p1b: Primarina|27/100
+|move|p1b: Primarina|Moonblast|p2a: Froslass
+|-damage|p2a: Froslass|32/147
+|-damage|p1b: Primarina|17/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797930052
+|move|p1b: Primarina|Hyper Voice|p2b: Regieleki|[spread] p2a,p2b
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Regieleki|13/157
+|faint|p2a: Froslass
+|-damage|p1b: Primarina|8/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797930054
+|switch|p2a: Garchomp|Garchomp, L50, M|185/185
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1797930056
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Primarina|Moonblast|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Rillaboom|157/207|[from] Recoil
+|
+|-weather|none
+|-heal|p1b: Primarina|13/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|169/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930060
+|switch|p1a: Incineroar|Incineroar, L50, M|79/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1797930064
+|move|p1a: Incineroar|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|148/207
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Primarina|Moonblast|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1b: Primarina|4/100|[from] item: Life Orb
+|
+|-heal|p1b: Primarina|10/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|85/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|160/207|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1797930066
+|move|p2b: Rillaboom|Grassy Glide|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Incineroar|58/100|[from] Recoil
+|
+|win|Opponent

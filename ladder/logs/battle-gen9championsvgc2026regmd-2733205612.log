@@ -1,0 +1,217 @@
+|t:|1798004384
+|gametype|doubles
+|player|p1|Stockvishy|266|1814
+|player|p2|Opponent|169|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Registeel, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798004393
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Registeel|Registeel, L50|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Registeel|unboost|[from] ability: Clear Body|[of] p2a: Registeel
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798004420
+|switch|p1a: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Fake Out|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Incineroar|Fake Out|p1a: Gengar
+|-immune|p1a: Gengar
+|
+|upkeep
+|turn|2
+|
+|t:|1798004452
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Basculegion|Flip Turn|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|76/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|119/172|[from] item: Sitrus Berry
+|
+|t:|1798004454
+|switch|p2a: Registeel|Registeel, L50|100/100|[from] Flip Turn
+|move|p1a: Gengar|Shadow Ball|p2a: Registeel
+|-damage|p2a: Registeel|69/100
+|move|p2b: Incineroar|Parting Shot|p1a: Gengar
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1a: Gengar|spa|1
+|
+|t:|1798004456
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|-heal|p2a: Registeel|75/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798004481
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|1/100
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|move|p2a: Registeel|Body Press|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2a: Registeel|81/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798004483
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1798004505
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|move|p2a: Registeel|Protect|p2a: Registeel
+|-singleturn|p2a: Registeel|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|53/187
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p1b: Sneasler|Close Combat|p2a: Registeel
+|-activate|p2a: Registeel|move: Protect
+|
+|-heal|p2a: Registeel|87/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798004506
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798004525
+|switch|p1a: Gengar|Gengar-Mega, L50, F|135/135
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Moonblast|p1a: Gengar
+|-resisted|p1a: Gengar|1
+|-damage|p1a: Gengar|63/135
+|move|p1b: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|12/100
+|-status|p2b: Floette|par
+|move|p2a: Registeel|Body Press|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|22/187
+|
+|-heal|p2a: Registeel|93/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798004545
+|move|p2a: Registeel|Protect|p2a: Registeel
+|-singleturn|p2a: Registeel|Protect
+|move|p1a: Gengar|Shadow Ball|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1b: Sneasler|Close Combat|p2a: Registeel
+|-activate|p2a: Registeel|move: Protect
+|
+|-heal|p2a: Registeel|98/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798004547
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|7
+|
+|t:|1798004562
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|move|p2b: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|243/275
+|move|p1a: Gengar|Shadow Ball|p2a: Registeel
+|-damage|p2a: Registeel|66/100
+|move|p2a: Registeel|Iron Defense|p2a: Registeel
+|-boost|p2a: Registeel|def|2
+|
+|-heal|p2a: Registeel|72/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798004577
+|move|p1a: Gengar|Shadow Ball|p2a: Registeel
+|-damage|p2a: Registeel|38/100
+|move|p1b: Regidrago|Earth Power|p2a: Registeel
+|-supereffective|p2a: Registeel|1
+|-damage|p2a: Registeel|0 fnt
+|faint|p2a: Registeel
+|-damage|p1b: Regidrago|216/275|[from] item: Life Orb
+|move|p2b: Incineroar|Flare Blitz|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|-damage|p2b: Incineroar|89/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798004577
+|switch|p1a: Sneasler|Sneasler, L50, F|22/187
+|turn|9
+|
+|t:|1798004583
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|1/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|25/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Incineroar|21/100|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798004585
+|move|p1b: Regidrago|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Regidrago|189/275|[from] item: Life Orb
+|
+|win|Stockvishy

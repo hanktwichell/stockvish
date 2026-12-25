@@ -1,0 +1,237 @@
+|t:|1798011818
+|gametype|doubles
+|player|p1|Opponent|1|1735
+|player|p2|Stockvishy|266|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798011826
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798011831
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Sneasler|[miss]
+|-miss|p2b: Dragapult|p1b: Sneasler
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Incineroar
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798011834
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1798011836
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Sneasler|Poison Jab|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|
+|-damage|p1b: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798011839
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|133/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Sneasler|Poison Jab|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|84/173
+|
+|-damage|p1b: Sneasler|88/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798011842
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|54/173
+|move|p2a: Floette|Moonblast|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Sneasler|Close Combat|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|35/173
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-heal|p2a: Floette|45/173|[from] Grassy Terrain
+|-heal|p1b: Sneasler|94/100 brn|[from] Grassy Terrain
+|-damage|p1b: Sneasler|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1798011842
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798011845
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Floette|55/173|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798011846
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1798011848
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2a: Floette|65/173|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798011850
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Staraptor
+|-status|p1b: Staraptor|brn
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2a: Floette|75/173|[from] Grassy Terrain
+|-damage|p1b: Staraptor|94/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798011852
+|move|p1a: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|28/173
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Staraptor|89/100 brn|[from] Recoil
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|
+|-heal|p1a: Kingambit|96/100 brn|[from] Grassy Terrain
+|-damage|p1b: Staraptor|83/100 brn|[from] brn
+|-damage|p1a: Kingambit|90/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798011853
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798011855
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|85/100 brn
+|move|p2b: Dragapult|Shadow Ball|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|cant|p1a: Kingambit|flinch
+|
+|-heal|p1a: Kingambit|90/100 brn|[from] Grassy Terrain
+|-damage|p1b: Staraptor|77/100 brn|[from] brn
+|-damage|p1a: Kingambit|85/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798011857
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p2b: Dragapult|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|1/100 brn
+|-unboost|p2b: Dragapult|spa|2
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|35/100 brn
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-damage|p1a: Kingambit|26/100 brn|[from] item: Life Orb
+|
+|-heal|p1a: Kingambit|31/100 brn|[from] Grassy Terrain
+|-damage|p1b: Staraptor|0 fnt|[from] brn
+|faint|p1b: Staraptor
+|-damage|p1a: Kingambit|26/100 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798011860
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Rillaboom|186/204|[from] Recoil
+|
+|win|Stockvishy

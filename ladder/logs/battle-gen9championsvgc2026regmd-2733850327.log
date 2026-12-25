@@ -1,0 +1,185 @@
+|t:|1798126474
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1717
+|player|p2|Opponent|169|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798126482
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798126485
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Gholdengo|[spread] 
+|-activate|p1a: Gholdengo|move: Protect
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Golisopod|Swords Dance|p2a: Golisopod
+|-boost|p2a: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798126487
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p1b: Milotic|Hypnosis|p2a: Golisopod
+|-status|p2a: Golisopod|slp|[from] move: Hypnosis
+|cant|p2a: Golisopod|slp
+|
+|upkeep
+|turn|3
+|
+|t:|1798126491
+|cant|p2a: Golisopod|slp
+|move|p1a: Gholdengo|Shadow Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|5/100 slp
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2b: Primarina|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Gholdengo|78/164
+|-damage|p1b: Milotic|181/202
+|
+|-heal|p1b: Milotic|193/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798126494
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|-curestatus|p2a: Golisopod|slp|[msg]
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798126497
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Milotic|Hypnosis|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p2b: Primarina|Haze|p2b: Primarina
+|-clearallboost
+|
+|upkeep
+|turn|6
+|
+|t:|1798126500
+|move|p2a: Golisopod|Sucker Punch|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|78/202
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p1b: Milotic|Muddy Water|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Golisopod|0 fnt
+|-damage|p2b: Primarina|89/100
+|faint|p2a: Golisopod
+|move|p2b: Primarina|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Gholdengo|6/164
+|-damage|p1b: Milotic|59/202
+|
+|-heal|p1b: Milotic|71/202|[from] item: Leftovers
+|-heal|p2b: Primarina|95/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126501
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798126504
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Milotic|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2b: Primarina|Haze|p2b: Primarina
+|-clearallboost
+|
+|-heal|p1b: Milotic|83/202|[from] item: Leftovers
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126504
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|8
+|
+|t:|1798126507
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Arcanine|12/172
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Arcanine|Head Smash|p2a: Regidrago|[miss]
+|-miss|p1a: Arcanine|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798126507
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|9
+|
+|t:|1798126509
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Staraptor|2/162
+|faint|p1a: Arcanine
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|12/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Opponent

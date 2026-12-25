@@ -1,0 +1,272 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732975441",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T19:09:42.000Z",
+ "version": "1.4",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732975441",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Gardevoir + Indeedee Trick Room",
+  "ratingBefore": 1665,
+  "ratingAfter": 1633,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "brought": [
+   "Regidrago",
+   "Gengar",
+   "Sneasler",
+   "Incineroar"
+  ],
+  "leads": [
+   "Regidrago",
+   "Gengar"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [
+     "Icy Wind"
+    ],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Throat Chop",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1415,
+  "preview": [
+   "Kangaskhan",
+   "Heatran",
+   "Farigiraf",
+   "Raichu",
+   "Sinistcha",
+   "Garchomp"
+  ],
+  "brought": [
+   "Garchomp",
+   "Raichu",
+   "Sinistcha",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Garchomp",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Dragon Claw",
+     "Stomping Tantrum"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon",
+     "Fake Out"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sinistcha",
+    "moves": [
+     "Rage Powder"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:pick=max:style=greedy:te=5",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3645",
+   "engine": true,
+   "info": [
+    "playouts 15184 value 0.920",
+    "oppbring {\"mons\":[{\"name\":\"Kangaskhan\",\"lead\":0.492,\"bring\":0.634},{\"name\":\"Heatran\",\"lead\":0.264,\"bring\":0.726},{\"name\":\"Farigiraf\",\"lead\":0.597,\"bring\":0.863},{\"name\":\"Raichu\",\"lead\":0.390,\"bring\":0.526},{\"name\":\"Sinistcha\",\"lead\":0.088,\"bring\":0.467},{\"name\":\"Garchomp\",\"lead\":0.170,\"bring\":0.785}],\"leads\":[{\"lead\":[\"Kangaskhan\",\"Farigiraf\"],\"p\":0.353},{\"lead\":[\"Farigiraf\",\"Raichu\"],\"p\":0.150},{\"lead\":[\"Heatran\",\"Raichu\"],\"p\":0.112},{\"lead\":[\"Raichu\",\"Garchomp\"],\"p\":0.053},{\"lead\":[\"Kangaskhan\",\"Heatran\"],\"p\":0.051}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3645",
+     "p": 0.999
+    }
+   ],
+   "memory": 9
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 3 mega",
+   "engine": true,
+   "info": [
+    "sims 73936 rows 62 cols 96 dets 4 value 0.695 time 2014 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, switch 4",
+   "engine": true,
+   "info": [
+    "sims 143700 rows 2 cols 1 dets 4 value 0.083 time 2000 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 104640 rows 63 cols 26 dets 4 value 0.375 time 2004 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.958",
+    "sims 118086 rows 28 cols 47 dets 4 value 0.371 time 2003 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.771
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.132
+    },
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.077
+    },
+    {
+     "choice": "move 4 2, move 3 2",
+     "p": 0.017
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.835",
+    "sims 187960 rows 35 cols 14 dets 4 value 0.057 time 2002 human 0.751"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

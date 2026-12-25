@@ -1,0 +1,172 @@
+|t:|1797924845
+|gametype|doubles
+|player|p1|Opponent|266|1791
+|player|p2|Stockvishy|266|1680
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797924849
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797924852
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Froslass|Destiny Bond|p2a: Froslass
+|-singlemove|p2a: Froslass|Destiny Bond
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|183/227
+|move|p1b: Golisopod|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-activate|p2a: Froslass|move: Destiny Bond
+|faint|p1b: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797924854
+|switch|p2a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1797924856
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|69/100
+|-damage|p2b: Basculegion|161/227|[from] item: Life Orb
+|move|p1b: Dondozo|Earthquake|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|92/167
+|-damage|p2b: Basculegion|47/227
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|75/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797924858
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|59/100
+|move|p1b: Dondozo|Earthquake|p2a: Whimsicott|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|46/167
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|65/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797924861
+|move|p2a: Whimsicott|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|50/100g
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|-damage|p2b: Basculegion|25/227|[from] item: Life Orb
+|move|p1b: Dondozo|Earthquake|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|23/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797924862
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen3|[silent]
+|turn|5
+|
+|t:|1797924864
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Dondozo|Wave Crash|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Dondozo|29/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797924866
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|7/100
+|move|p1b: Dondozo|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|26/207
+|-damage|p1b: Dondozo|0 fnt|[from] Recoil
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1797924867
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1797924869
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797924871
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen3|[silent]
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|win|Opponent

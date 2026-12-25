@@ -10,12 +10,18 @@ For each Pokémon it takes, over all those games:
   - the ability seen most often, if the base forme can have it (Trace, if it only ever showed ours);
   - the moves seen most often, up to four.
 The rest comes from the Engine's usage data (engine/data/usage.json): items not already on the team
-(Item Clause), the top ability, the top moves, and the top spread. So spreads are always guessed.
+(Item Clause), the top ability, the top moves, and the top spread. So spreads are always guessed;
+a spread that invests in the attack stat none of the moves use is skipped.
 Each file's header gives the games, our record against it and how much was seen rather than filled.
 Files are named by archetype (the six species), never by player.
 
 --split A,B writes the lists to two folders instead: one a team search may use, one it must not. Opponents that
 share 5 or more species are one group and stay on the same side; groups go, biggest first, to the smaller side.
+
+--field OUT --since ISO-DATE [--top 50] writes the "ladder field" instead: the teams met most often since that
+date, rebuilt from every game ever played against them, and OUT/weights.json with each one's share of those games.
+A win rate averaged with these weights estimates the ladder, where a few opponents make up most games.
+It also writes previews.json: how often each team really led each pair, and how often each Pokémon was seen in battle.
 """
 import argparse, collections, glob, json, os, re
 
@@ -25,6 +31,9 @@ ap.add_argument('--min-games', type=int, default=30)
 ap.add_argument('--out', default='meta/ladder-repeat')
 ap.add_argument('--games', default=os.path.join(ROOT, '..', 'ladder', 'games'))
 ap.add_argument('--split', default=None)
+ap.add_argument('--field', default=None)
+ap.add_argument('--since', default=None)
+ap.add_argument('--top', type=int, default=50)
 args = ap.parse_args()
 
 load = lambda p: json.load(open(os.path.join(ROOT, p)))
@@ -41,6 +50,17 @@ for f in glob.glob(os.path.join(args.games, '*.json')):
     prev = tuple(sorted(d['them'].get('preview') or []))
     if len(prev) == 6:
         teams[prev].append(d)
+
+def pick_spread(spreads, moves):
+    """Most used spread that does not invest in the attacking stat the moves never use (Garchomp with four physical moves
+    is not the special set). Falls back to the top spread."""
+    cats = {MOVES.get(sid(m), {}).get('category') for m in moves}
+    def fits(x):
+        _, atk, _, spa, _, _ = map(int, x.split(':')[1].split('/'))
+        if 'Physical' in cats and 'Special' not in cats: return atk >= spa
+        if 'Special' in cats and 'Physical' not in cats: return spa >= atk
+        return True
+    return next((x for x in spreads if fits(x)), spreads[0])
 
 def build(prev, games):
     seen = {s: {'item': collections.Counter(), 'ability': collections.Counter(), 'moves': collections.Counter(), 'mega': collections.Counter()} for s in prev}
@@ -89,13 +109,37 @@ def build(prev, games):
             if MOVES.get(sid(m), {}).get('category') == 'Status' and (sid(item or '').startswith('choice') or sid(item or '') == 'assaultvest'): continue
             if n and n not in moves:
                 moves.append(n); filled += 1
-        spread = (u.get('spreads') or [['Hardy:0/0/0/0/0/0']])[0][0]
+        spread = pick_spread([x for x, _ in u.get('spreads') or []] or ['Hardy:0/0/0/0/0/0'], moves)
         nature, evs = spread.split(':')
         ev = ' / '.join(f'{v} {k}' for k, v in zip(['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'], map(int, evs.split('/'))) if v)
         sets.append(f"{sp} @ {item}\nAbility: {ability}\nLevel: 50\nEVs: {ev}\n{nature} Nature\n" + ''.join(f'- {m}\n' for m in moves))
     return sets, filled
 
 rows = sorted(((p, g) for p, g in teams.items() if len(g) >= args.min_games), key=lambda x: (-len(x[1]), x[0]))
+if args.field:
+    if not args.since: ap.error('--field needs --since')
+    recent = {p: n for p, n in ((p, sum(d['date'] >= args.since for d in g)) for p, g in teams.items()) if n}
+    total = sum(recent.values())
+    os.makedirs(os.path.join(ROOT, args.field), exist_ok=True)
+    weights, previews = {}, {}
+    for i, p in enumerate(sorted(recent, key=lambda p: (-recent[p], p))[:args.top], 1):
+        sets, filled = build(p, teams[p])
+        name = f"f{i:02d}-" + '-'.join(sid(s)[:8] for s in p[:3])
+        head = (f"# Ladder field: {' / '.join(p)}\n# {recent[p]} of {total} games since {args.since}; rebuilt from {len(teams[p])} games; "
+                f"{filled} of 30 item and move slots filled from usage data, all spreads guessed\n\n")
+        open(os.path.join(ROOT, args.field, name + '.txt'), 'w').write(head + '\n'.join(sets))
+        weights[name] = round(recent[p] / total, 5)
+        # how they really open: lead pairs, and how often each Pokémon was seen in battle
+        since = [d['them'] for d in teams[p] if d['date'] >= args.since]
+        leads = collections.Counter('+'.join(sorted(t['leads'])) for t in since if len(t.get('leads') or []) == 2)
+        brought = collections.Counter(x for t in since for x in set(t.get('brought') or []))
+        previews[name] = {'games': sum(leads.values()), 'leads': dict(sorted(leads.items(), key=lambda x: (-x[1], x[0]))),
+                          'seen': dict(sorted(brought.items(), key=lambda x: (-x[1], x[0])))}
+    json.dump({'since': args.since, 'games': total, 'teams': len(recent), 'covered': round(sum(weights.values()), 3), 'weights': weights},
+              open(os.path.join(ROOT, args.field, 'weights.json'), 'w'), indent=1)
+    json.dump(previews, open(os.path.join(ROOT, args.field, 'previews.json'), 'w'), indent=1)
+    print(f"{len(weights)} of {len(recent)} teams, {100 * sum(weights.values()):.1f}% of {total} games")
+    raise SystemExit
 side = {}
 if args.split:
     group = {p: p for p, _ in rows}

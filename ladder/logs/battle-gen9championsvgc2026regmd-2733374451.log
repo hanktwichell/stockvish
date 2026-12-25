@@ -1,0 +1,126 @@
+|t:|1798040190
+|gametype|doubles
+|player|p1|Opponent|169|1212
+|player|p2|StockvishTyranitar|170|1111
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798040199
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798040216
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Regieleki|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|110/207
+|-damage|p1b: Regieleki|90/100|[from] item: Life Orb
+|
+|t:|1798040232
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Volt Switch
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|
+|-heal|p1b: Rillaboom|48/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|122/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798040240
+|switch|p1a: Regieleki|Regieleki, L50|90/100
+|turn|2
+|
+|t:|1798040251
+|move|p1b: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|96/137
+|move|p2b: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|cant|p2a: Raichu|flinch
+|
+|-heal|p2a: Raichu|104/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|54/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|134/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798040259
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798040265
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|44/100
+|-status|p1a: Heatran|par
+|move|p1b: Rillaboom|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|cant|p1a: Heatran|par
+|
+|-heal|p2b: Kingambit|146/207|[from] Grassy Terrain
+|-heal|p1a: Heatran|50/100g par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798040266
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|turn|4
+|
+|t:|1798040269
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2b: Kingambit|158/207|[from] Grassy Terrain
+|-heal|p1a: Heatran|56/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798040271
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|win|StockvishTyranitar

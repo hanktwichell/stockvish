@@ -1,0 +1,224 @@
+|t:|1797996966
+|gametype|doubles
+|player|p1|Opponent|101|1697
+|player|p2|Stockvishy|266|1754
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Cobalion, L50|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797997001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797997013
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|136/150
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Staraptor|50/189
+|move|p2b: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|39/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797997024
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Staraptor|11/189
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|46/150
+|-status|p2a: Ninetales|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Ninetales|Encore|p1b: Sneasler
+|-start|p1b: Sneasler|Encore
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|28/150 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797997035
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|52/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|73/100
+|-damage|p1b: Sneasler|3/100
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|10/150 psn|[from] psn
+|upkeep
+|
+|t:|1797997038
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1797997045
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] 
+|-activate|p1a: Farigiraf|move: Protect
+|-miss|p2a: Ninetales|p1b: Tyranitar
+|move|p2b: Ceruledge|Bitter Blade|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|81/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ninetales|1/150 psn|[from] Sandstorm
+|-damage|p2b: Ceruledge|141/150|[from] Sandstorm
+|-damage|p1a: Farigiraf|66/100|[from] Sandstorm
+|-damage|p2a: Ninetales|0 fnt|[from] psn
+|faint|p2a: Ninetales
+|upkeep
+|
+|t:|1797997046
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1797997054
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p1a: Farigiraf|Protect||[still]
+|-fail|p1a: Farigiraf
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Iron Head|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ceruledge|132/150|[from] Sandstorm
+|-damage|p1a: Farigiraf|60/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797997061
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Tyranitar|Low Kick|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p1a: Farigiraf|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-crit|p1b: Tyranitar
+|-damage|p1b: Tyranitar|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ceruledge|123/150|[from] Sandstorm
+|-damage|p1a: Farigiraf|54/100|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1797997070
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|-heal|p2b: Ceruledge|124/150|[from] drain|[of] p1b: Tyranitar
+|faint|p1b: Tyranitar
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ceruledge|115/150|[from] Sandstorm
+|-damage|p1a: Farigiraf|48/100|[from] Sandstorm
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|73/100|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1797997078
+|switch|p1b: Sneasler|Sneasler, L50, F|3/100
+|turn|8
+|
+|t:|1797997085
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|118/150|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|move|p1a: Farigiraf|Psychic|p2b: Ceruledge
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|42/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|79/150|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|
+|t:|1797997086
+|switch|p1b: Regidrago|Regidrago, L50|39/100
+|turn|9
+|
+|t:|1797997091
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|95/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|29/100
+|-heal|p2b: Ceruledge|126/150|[from] drain|[of] p1a: Farigiraf
+|move|p1a: Farigiraf|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|46/207
+|move|p2a: Kingambit|Iron Head|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|turn|10
+|
+|t:|1797997096
+|move|p2b: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

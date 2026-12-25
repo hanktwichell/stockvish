@@ -1,0 +1,88 @@
+|t:|1797927532
+|gametype|doubles
+|player|p1|Stockvishy|266|1444
+|player|p2|Opponent|cynthia-gen4|1449
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797927537
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1797927539
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Regieleki|Explosion|p2b: Heatran|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-immune|p1b: Basculegion
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p2a: Raichu|0 fnt
+|faint|p1a: Regieleki
+|faint|p2a: Raichu
+|move|p1b: Basculegion|Last Respects|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797927541
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1797927543
+|move|p1a: Staraptor|Brave Bird|p2a: Golisopod
+|-supereffective|p2a: Golisopod|1
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Staraptor|132/192|[from] Recoil
+|move|p1b: Basculegion|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1b: Basculegion|164/227|[from] Recoil
+|-damage|p1b: Basculegion|142/227|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797927544
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1797927546
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Staraptor|66/192|[from] Recoil
+|
+|win|Stockvishy

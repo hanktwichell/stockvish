@@ -1,0 +1,151 @@
+|t:|1797921067
+|gametype|doubles
+|player|p1|Opponent|265|1292
+|player|p2|Stockvishy|266|1346
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1797921076
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1797921090
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|33/100
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|31/207
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|44/192
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Kingambit
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797921092
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1797921109
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|11/100
+|move|p2a: Staraptor|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Excadrill
+|move|p1b: Gholdengo|Make It Rain|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Froslass|46/147
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|-damage|p1b: Gholdengo|1/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921110
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|167/167
+|turn|3
+|
+|t:|1797921122
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Milotic|Scald|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797921135
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Whimsicott|Moonblast|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Scald|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-activate|p2b: Froslass|move: Destiny Bond
+|faint|p1a: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797921136
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|turn|5
+|
+|t:|1797921141
+|move|p2a: Whimsicott|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|61/100
+|move|p1a: Staraptor|Brave Bird|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/167
+|-damage|p1a: Staraptor|32/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1797921146
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1797921151
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2a: Whimsicott|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

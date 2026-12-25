@@ -1,0 +1,131 @@
+|t:|1798050972
+|gametype|doubles
+|player|p1|Opponent|170|1842
+|player|p2|Stockvish Bot|266|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798051040
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798051056
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|73/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|
+|-heal|p1a: Dondozo|90/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|player|p2|
+|
+|t:|1798051071
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|-status|p1a: Dondozo|par
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-boost|p1a: Dondozo|spe|1
+|
+|-heal|p1a: Dondozo|78/100 par|[from] item: Leftovers
+|upkeep
+|player|p2|Stockvish Bot|266|
+|player|p2|Stockvish Bot|266|
+|
+|t:|1798051099
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798051114
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|57/100 par
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Basculegion|96/210
+|
+|-heal|p1a: Dondozo|64/100 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798051129
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|37/100 par
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|13/100 par
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Dondozo|19/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798051132
+|switch|p2a: Kingambit|Kingambit, L50, M|73/207
+|turn|5
+|
+|t:|1798051147
+|move|p2a: Kingambit|Iron Head|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|12/100 par
+|cant|p1a: Dondozo|flinch
+|
+|-heal|p1a: Dondozo|19/100 par|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798051162
+|move|p2a: Kingambit|Low Kick|p1a: Dondozo
+|-damage|p1a: Dondozo|3/100 par
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,208 @@
+|t:|1797974324
+|gametype|doubles
+|player|p1|Opponent|265|1548
+|player|p2|Stockvishy|266|1766
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1797974351
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797974379
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|73/100|[from] Recoil
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|158/168|[from] Sandstorm
+|-damage|p1b: Staraptor|67/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797974381
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1797974398
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Staraptor|92/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Dragonite|Heat Wave|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|45/100
+|-damage|p1b: Staraptor|62/100
+|move|p2b: Basculegion|Liquidation|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|20/100y
+|-damage|p2b: Basculegion|175/210|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|56/100|[from] Sandstorm
+|-damage|p2a: Dragonite|148/168|[from] Sandstorm
+|-damage|p2b: Basculegion|162/210|[from] Sandstorm
+|-damage|p1a: Sinistcha|14/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1797974416
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|24/210
+|-damage|p1b: Staraptor|32/100|[from] Recoil
+|move|p2a: Dragonite|Heat Wave|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Staraptor|3/100
+|faint|p1a: Sinistcha
+|move|p2b: Basculegion|Liquidation|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|138/168|[from] Sandstorm
+|-damage|p2b: Basculegion|11/210|[from] Sandstorm
+|upkeep
+|
+|t:|1797974417
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|4
+|
+|t:|1797974430
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|128/168|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797974441
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|move|p1b: Tyranitar|Rock Slide|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|6/168
+|-damage|p2b: Kingambit|10/207
+|cant|p2a: Dragonite|flinch
+|cant|p2b: Kingambit|flinch
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1797974453
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2b
+|-miss|p1b: Tyranitar|p2a: Dragonite
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1797974453
+|switch|p2b: Basculegion|Basculegion, L50, M|11/210
+|turn|7
+|
+|t:|1797974464
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Tyranitar|Knock Off|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Excadrill|Rock Slide|p2a: Dragonite|[spread] 
+|-activate|p2a: Dragonite|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797974474
+|move|p2a: Dragonite|Heat Wave|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Excadrill|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Excadrill|18/100
+|-damage|p1b: Tyranitar|86/100
+|-status|p1b: Tyranitar|brn
+|move|p2b: Basculegion|Liquidation|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|move|p1a: Excadrill|Rock Slide|p2a: Dragonite|[spread] p2b
+|-miss|p1a: Excadrill|p2a: Dragonite
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|9
+|
+|t:|1797974478
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1797974481
+|move|p2a: Dragonite|Dragon Pulse|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Stockvishy

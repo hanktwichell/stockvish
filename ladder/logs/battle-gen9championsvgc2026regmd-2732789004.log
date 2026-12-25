@@ -1,0 +1,117 @@
+|t:|1797937127
+|gametype|doubles
+|player|p1|Opponent|169|1803
+|player|p2|Stockvishy|266|1802
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797937129
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Sneasler|Sneasler, L50, F|157/157
+|turn|1
+|
+|t:|1797937131
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|78/100
+|cant|p1a: Sneasler|flinch
+|cant|p1b: Regidrago|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1797937133
+|move|p1b: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|17/137
+|-damage|p2b: Sneasler|36/157
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|13/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1797937134
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1797937136
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|45/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|17/157|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1797937138
+|move|p1a: Charizard|Protect||[still]
+|-fail|p1a: Charizard
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|faint|p2b: Sneasler
+|move|p2a: Raichu|Zap Cannon|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|upkeep
+|
+|t:|1797937140
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|switch|p1a: Regidrago|Regidrago, L50|13/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|turn|5
+|
+|t:|1797937142
+|move|p1a: Regidrago|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

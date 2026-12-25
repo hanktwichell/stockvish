@@ -1,0 +1,329 @@
+|t:|1797948240
+|gametype|doubles
+|player|p1|Stockvishy|266|1755
+|player|p2|Opponent|2|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797948264
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797948291
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|move|p2a: Archaludon|Snarl|p1a: Heatran|[spread] p1b
+|-miss|p2a: Archaludon|p1a: Heatran
+|-damage|p1b: Rillaboom|189/207
+|-unboost|p1b: Rillaboom|spa|1
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|57/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Rillaboom|[spread] p1a
+|-miss|p2b: Sinistcha|p1b: Rillaboom
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|185/198
+|
+|-heal|p1b: Rillaboom|201/207|[from] Grassy Terrain
+|-heal|p2a: Archaludon|63/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|197/198|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797948319
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|62/100
+|-damage|p1b: Rillaboom|167/207|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|-damage|p1b: Rillaboom|145/207|[from] Recoil
+|move|p1a: Heatran|Heat Wave|p2a: Pelipper|[spread] p2a,p2b
+|-resisted|p2a: Pelipper|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Pelipper|86/100
+|-damage|p2b: Sinistcha|24/100
+|move|p2b: Sinistcha|Trick Room|p2b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p2b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|30/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|157/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797948339
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Pelipper|Hurricane|p1b: Salamence
+|-damage|p1b: Salamence|81/172
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-resisted|p1b: Salamence|2
+|-crit|p1b: Salamence
+|-damage|p1b: Salamence|56/172
+|-heal|p2b: Sinistcha|38/100|[from] drain|[of] p1b: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|44/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797948349
+|switch|p1a: Rillaboom|Rillaboom, L50, F|157/207
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Pelipper|Hurricane|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|127/207
+|-heal|p2b: Sinistcha|52/100|[from] drain|[of] p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|58/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|139/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797948351
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|turn|5
+|
+|t:|1797948358
+|switch|p2b: Archaludon|Archaludon, L50, M|63/100
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|49/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|55/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|151/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797948366
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Pelipper|Weather Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1797948372
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|60/100
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1797948379
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Pelipper|Weather Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1797948380
+|switch|p2b: Sinistcha|Sinistcha, L50|58/100
+|-heal|p2a: Pelipper|85/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|9
+|
+|t:|1797948384
+|switch|p2a: Archaludon|Archaludon, L50, M|55/100
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|88/137
+|-heal|p2b: Sinistcha|73/100|[from] drain|[of] p1a: Raichu
+|-damage|p1b: Heatran|188/198
+|-heal|p2b: Sinistcha|75/100|[from] drain|[of] p1b: Heatran
+|-status|p1a: Raichu|brn
+|move|p1a: Raichu|Zap Cannon|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|41/100
+|-status|p2a: Archaludon|par
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Heatran|Heat Wave|p2b: Sinistcha|[spread] p2a
+|-miss|p1b: Heatran|p2b: Sinistcha
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|3/100 par
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-damage|p1a: Raichu|80/137 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1797948390
+|switch|p2a: Pelipper|Pelipper, L50, F|85/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Sinistcha|[spread] p2a,p2b
+|-resisted|p2a: Pelipper|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Pelipper|71/100
+|-damage|p2b: Sinistcha|38/100
+|move|p2b: Sinistcha|Trick Room|p2b: Sinistcha
+|-fieldstart|move: Trick Room|[of] p2b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Raichu|72/137 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1797948395
+|switch|p1a: Rillaboom|Rillaboom, L50, F|151/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p2a: Pelipper|Weather Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|44/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|163/207|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1797948398
+|move|p1a: Rillaboom|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|56/100
+|cant|p2a: Pelipper|flinch
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Rillaboom|129/207
+|-heal|p2b: Sinistcha|54/100|[from] drain|[of] p1a: Rillaboom
+|-damage|p1b: Heatran|185/198
+|-heal|p2b: Sinistcha|58/100|[from] drain|[of] p1b: Heatran
+|move|p1b: Heatran|Flash Cannon|p2b: Sinistcha
+|-damage|p2b: Sinistcha|14/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|20/100y|[from] Grassy Terrain
+|-heal|p1b: Heatran|197/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|141/207|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1797948402
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Pelipper|Weather Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|119/207
+|-heal|p2b: Sinistcha|26/100|[from] drain|[of] p1a: Rillaboom
+|move|p1a: Rillaboom|Wood Hammer|p2a: Pelipper
+|-crit|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1a: Rillaboom|88/207|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sinistcha|33/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797948402
+|switch|p2a: Archaludon|Archaludon, L50, M|3/100 par
+|turn|14
+|
+|t:|1797948405
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1b: Heatran|Flash Cannon|p2b: Sinistcha
+|-activate|p2b: Sinistcha|move: Protect
+|
+|-weather|none
+|-heal|p2b: Sinistcha|39/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|112/207|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|15
+|
+|t:|1797948407
+|switch|p1a: Raichu|Raichu, L50, F|72/137 brn
+|move|p2b: Sinistcha|Protect||[still]
+|-fail|p2b: Sinistcha
+|move|p1b: Heatran|Flash Cannon|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|win|Stockvishy

@@ -1,0 +1,158 @@
+|t:|1797994050
+|gametype|doubles
+|player|p1|Opponent|1|1707
+|player|p2|Stockvishy|266|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797994058
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|turn|1
+|
+|t:|1797994061
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|99/172
+|move|p1b: Metagross|Stomping Tantrum|p2a: Gardevoir
+|-damage|p2a: Gardevoir|95/171
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|turn|2
+|
+|t:|1797994064
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Gardevoir|Expanding Force|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2b: Incineroar|Flare Blitz|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|
+|t:|1797994065
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1797994067
+|move|p1a: Kingambit|Low Kick|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Gardevoir|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Kingambit|41/100
+|-damage|p1b: Metagross|77/100
+|move|p1b: Metagross|Psychic Fangs|p2a: Gardevoir
+|-resisted|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|17/171
+|
+|upkeep
+|
+|t:|1797994070
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797994072
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1a: Kingambit|31/100|[from] item: Life Orb
+|move|p1b: Metagross|Psychic Fangs|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|70/154
+|-damage|p1b: Metagross|60/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|upkeep
+|
+|t:|1797994073
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|5
+|
+|t:|1797994075
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Metagross|Stomping Tantrum|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797994077
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Metagross|Stomping Tantrum|p2b: Indeedee
+|-damage|p2b: Indeedee|1/154
+|-damage|p1b: Metagross|44/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Metagross|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Metagross
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797994078
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|7
+|
+|t:|1797994080
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Garchomp|Dragon Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Garchomp|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|-damage|p2a: Regidrago|221/275|[from] item: Life Orb
+|
+|win|Stockvishy

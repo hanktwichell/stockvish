@@ -1,0 +1,195 @@
+|t:|1798013027
+|gametype|doubles
+|player|p1|Opponent|rood|1284
+|player|p2|Stockvish Bot|266|1206
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latios, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Overqwil, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798013035
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Overqwil|Overqwil, L50, M|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Overqwil|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798013042
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Latios|Simple Beam|p1a: Overqwil
+|-ability|p1a: Overqwil|Simple|Intimidate|[from] move: Simple Beam
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Overqwil|Minimize|p1a: Overqwil
+|-boost|p1a: Overqwil|evasion|4
+|move|p2a: Kingambit|Iron Head|p1b: Latios
+|-damage|p1b: Latios|22/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798013060
+|move|p2b: Dragonite|Dragon Pulse|p1a: Overqwil|[miss]
+|-miss|p2b: Dragonite|p1a: Overqwil
+|move|p1b: Latios|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|80/168
+|-unboost|p1b: Latios|spa|2
+|move|p1a: Overqwil|Stockpile|p1a: Overqwil
+|-start|p1a: Overqwil|stockpile1
+|-boost|p1a: Overqwil|def|2
+|-boost|p1a: Overqwil|spd|2
+|move|p2a: Kingambit|Iron Head|p1b: Latios
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|
+|upkeep
+|
+|t:|1798013071
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|3
+|
+|t:|1798013075
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Overqwil|Minimize|p1a: Overqwil
+|-boost|p1a: Overqwil|evasion|2
+|move|p2a: Kingambit|Iron Head|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798013079
+|move|p2b: Dragonite|Dragon Pulse|p1a: Overqwil|[miss]
+|-miss|p2b: Dragonite|p1a: Overqwil
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Overqwil|Stockpile|p1a: Overqwil
+|-start|p1a: Overqwil|stockpile2
+|-boost|p1a: Overqwil|def|2
+|-boost|p1a: Overqwil|spd|2
+|move|p2a: Kingambit|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798013089
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|-copyboost|p1b: Flamigo|p1a: Overqwil|[from] ability: Costar
+|turn|5
+|
+|t:|1798013091
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Overqwil|Stockpile|p1a: Overqwil
+|-start|p1a: Overqwil|stockpile3
+|-boost|p1a: Overqwil|def|2
+|-boost|p1a: Overqwil|spd|2
+|move|p1b: Flamigo|Swords Dance|p1b: Flamigo
+|-boost|p1b: Flamigo|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798013100
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Flamigo|[miss]
+|-miss|p2a: Sneasler|p1b: Flamigo
+|move|p1a: Overqwil|Sludge Bomb|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Flamigo|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Flamigo|71/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798013103
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798013121
+|move|p2b: Dragonite|Heat Wave|p1b: Flamigo|[spread] p1a,p1b
+|-damage|p1a: Overqwil|93/100
+|-damage|p1b: Flamigo|60/100
+|-status|p1a: Overqwil|brn
+|move|p2a: Basculegion|Last Respects|p1b: Flamigo
+|-damage|p1b: Flamigo|37/100
+|move|p1a: Overqwil|Dark Pulse|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|130/210
+|move|p1b: Flamigo|Close Combat|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1b: Flamigo|def|1
+|-unboost|p1b: Flamigo|spd|1
+|faint|p2b: Dragonite
+|
+|-weather|none
+|-heal|p1a: Overqwil|99/100 brn|[from] item: Leftovers
+|-damage|p1a: Overqwil|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1798013121
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798013131
+|move|p2a: Basculegion|Last Respects|p1b: Flamigo|[miss]
+|-miss|p2a: Basculegion|p1b: Flamigo
+|move|p1a: Overqwil|Dark Pulse|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Flamigo
+|-resisted|p1b: Flamigo|1
+|-damage|p1b: Flamigo|29/100
+|move|p1b: Flamigo|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Flamigo|def|1
+|-unboost|p1b: Flamigo|spd|1
+|faint|p2b: Kingambit
+|
+|win|Opponent

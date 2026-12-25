@@ -1,0 +1,138 @@
+|t:|1797985889
+|gametype|doubles
+|player|p1|Opponent|101|1637
+|player|p2|Stockvishy|266|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1797985910
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797985918
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Incineroar|perish3|[silent]
+|-start|p2a: Indeedee|perish3|[silent]
+|-start|p2b: Regidrago|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Regidrago|Dragon Energy|p1a: Gengar|[spread] p1a,p1b
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Gengar
+|faint|p1b: Incineroar
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|
+|-start|p2a: Indeedee|perish3
+|-start|p2b: Regidrago|perish3
+|upkeep
+|
+|t:|1797985924
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|2
+|
+|t:|1797985931
+|move|p1a: Dondozo|Earthquake|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|71/154
+|-damage|p2b: Regidrago|107/275
+|move|p2b: Regidrago|Dragon Energy|p1a: Dondozo
+|-damage|p1a: Dondozo|77/100
+|-damage|p2b: Regidrago|80/275|[from] item: Life Orb
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-heal|p1a: Dondozo|83/100|[from] item: Leftovers
+|-start|p2b: Regidrago|perish2
+|-start|p2a: Indeedee|perish2
+|upkeep
+|turn|3
+|
+|t:|1797985938
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Unaware|Trace|[from] ability: Trace|[of] p1a: Dondozo
+|move|p2b: Regidrago|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|32/100
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|53/275|[from] item: Life Orb
+|move|p1a: Dondozo|Earthquake|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|124/171
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p1a: Dondozo|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797985940
+|switch|p2b: Indeedee|Indeedee-F, L50, F|71/154
+|turn|4
+|
+|t:|1797985946
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Expanding Force|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|45/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1797985953
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Expanding Force|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1797985957
+|move|p2a: Gardevoir|Hyper Voice|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|Stockvishy

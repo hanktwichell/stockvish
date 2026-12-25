@@ -1,0 +1,131 @@
+# Log of everything tried
+
+Every trial with its number and its 95% interval, failures included. "Pairs" are two games with the teams swapped.
+Hardware throughout: 4 Xeon vCPUs at 2.1 GHz, no GPU. "In the simulator": `arena`, both sides' sets open; "in Showdown": `match/`, closed sheets.
+
+## Stage 0: baselines
+- Held-out teams: 179 tournament sixes from Dec 21-22 that are in none of the repository's team files (`tools/heldout.py`). 100 to develop on, 79 locked for the final match.
+- Reference match, Dragonite v1.5 against Tyranitar v1.2, their release settings, in Showdown (`match/ref.sh`): see the results table in the README.
+
+## The pieces
+- Damage estimates (`facts.rs`) against the simulator's own damage, 295,392 hits from random play on 9,552 teams: mean error 1.5% of HP; 1.5% of hits off by more than 8%, and most of those are immunities by ability (Flash Fire, Lightning Rod) that the check itself leaves out.
+- Inference (`net.rs`) against PyTorch on 573 positions: win-chance logits within 0.003, policies within 0.003.
+- Speed, one core: facts 2.5 µs, win chance 14 µs, both policies 59 µs, a simulated turn 13 µs.
+
+## Stage 0, the reference match
+- Dragonite v1.5 against Tyranitar v1.2, 49 pairs (98 games) in Showdown at 2 s a move, development teams: 37.8% [29.4, 46.1] for Dragonite, as on record (121-79 for Tyranitar, 39.5%). No fallbacks; slowest move 2.47 s, slowest preview 8.36 s.
+
+## Stage 2: the network from human games (`h0`)
+- 215k parameters, trained on 491,275 positions of open-sheet Reg M-A and M-B games (VGC-Bench logs), 6,000 steps of 1,024.
+- On what people chose in 2,176 Reg M-D Bo3 games it never saw (49,203 choices; no Reg M-D game was trained on): log loss **1.425**, first guess right **47.0%**. Dragonite v1.5's human model on the same choices: 1.640, 38.1%. (Its v1.6 successor reports 1.442 / 45.9% on another sample of such games, some of the kind it was trained on.)
+- Win chance: it overfits the results of 70,000 games after step 2,000 (log loss on the Reg M-D games 0.513 at 2,000, 0.556 at 6,000), so self-play started from the step-2,000 weights.
+- The bare policy, drawn at its own odds, beats Dragonite's human-like player 63.2% ± 4.1 (step 1,000, 400 games).
+
+## Stage 1: ceilings (in the simulator, open sheets, both games of a pair from the same random fours; network r1)
+| Test | Score |
+|---|---|
+| 46 ms a turn against a one-turn look (4 ms) | 58.8% ± 4.2 (400 games) |
+| 4 chance samples a cell against 1, one-turn look | 54.8% ± 3.9 (400) |
+| 8 bare-policy playouts a leaf (547 ms) against the network (5 ms), one-turn look | 51.0% ± 6.1 (200) |
+| **told the opponent's real move** against not, one-turn look | **79.0% ± 5.1** (200) |
+| 160 ms against 40 ms | 49.0% ± 4.6 (300) |
+| tree against only more samples, 40 ms | 52.8% ± 4.6 (400) |
+| tree against only more samples, 160 ms | 54.3% ± 4.7 (300) |
+| the likeliest action against drawing from the mix | 54.2% ± 4.3 (400) |
+| 4 inner choices against 6 | 53.0% ± 4.1 (400) |
+| 2 samples a cell to start against 1 | 50.2% ± 4.3 (400) |
+
+Reading: past ~40 ms the search has got what this evaluation can give. A better evaluation or better prediction is where the wins are.
+
+## Stage 4: self-play rounds
+- r1 (20,000 games at 31.9 a second): 55.0% ± 4.7 over r0, 83.7% ± 3.9 over the human-like player, 52.7% ± 4.8 over Dragonite v1.5 at about equal time a turn (172 / 130 ms).
+- r2 (30,000 games): 48.7% ± 4.8 over r1, 81.7% ± 4.0 over the human-like player, 59.0% ± 4.5 over Dragonite v1.5 (136 / 131 ms).
+- r1 against Tyranitar v1.2 in the simulator (`panel/`), 120 ms: 45.0% ± 7.7 (80 games, the machine busy with self-play).
+
+## A bug found at round 3
+- The cache of what a set contributes was keyed without "may still mega evolve" and weight, so a team's other Pokémon kept a stale vector after a mega evolution, and weights above 397 kg were clipped in training but not in play. Win-chance logits were off by 0.073 on average and up to 1.3 against PyTorch; now 0.013 and 0.07 (what rounding to a 64th leaves). Rounds 1-3 were played with it.
+
+## Opponent types (person / engine that expects people / best play), first try
+- r1 at 60 ms against Dragonite v1.5: 53.0% ± 5.5 with the types, 54.5% ± 5.6 without. Nothing gained.
+
+## A larger network
+- Attention over ten tokens (each side: four Pokémon and its field), 657k parameters (`big:128:3:4`), against larger plain ones, same data (0.63 million positions of r1-r3, 3,000 steps of 2,048). Held-out loss on r3, value / policy: plain 96 (215k) 0.3727 / 1.358 at 3,000 steps; plain 256 (1.0M) 0.3767 / 1.375; **attention 128 0.3639 / 1.303**; attention 256 four deep (2.5M) no better at step 1,000 (0.3713 / 1.374 against 0.3689 / 1.361) and five times slower, so stopped.
+- Speed: the processor's matrix tiles (AMX, 16-bit floats) bring it to 36 us a position in batches (150 on plain AVX-512); the small network takes 7-9.
+- `b0` (attention 128 on r1-r3) at the same 48 steps against r2: 53.5% ± 4.1 (400 games). Against Dragonite v1.5 at 300 ms: 57.5% ± 6.1 (200 games).
+- Now time counts: 1,000 ms against 100 ms 62.5% ± 7.2 (120 games); with the small network 160 against 40 ms was 49.0% ± 4.6.
+- 16-bit floats in training: the first try kept the loss itself in 16 bits and the policy loss went up to 2.8; sums and losses are now in 32.
+
+## First match in Showdown (closed sheets, 2 s a move, 8 s preview, development teams)
+- `b0`, before the speed-ups, leaning on opponent types (0.7 at most): 50.9% ± 8.5 against Dragonite v1.5 (112 games). No fallbacks, slowest move 2.24 s.
+
+## Round 5 (20,000 games by the attention network; with r1-r4)
+- 48.0% ± 4.7 over the network before, 86.3% ± 3.7 over the human-like player, 60.0% ± 4.3 over Dragonite v1.5 at 200 ms (300 games each). A round without gain.
+
+## Opponent types, again (network r5, 150 ms, Dragonite v1.5 in the simulator)
+- Mean log chance of what Dragonite chose (a uniform guess: -3.7): like a person -2.5, engine that expects people -2.2, our own policy -2.3, our exact mix -3.3. Tyranitar v1.2: -3.0, -2.5, -2.6, -4.4 (network b0). General types predict engines poorly.
+- Leaning on them: engine only, at most half: 57.0% ± 4.8; engine only, at most 0.9: 58.3% ± 4.7; all three, at most 0.9: 62.7% ± 4.8; person only: 55.0% ± 4.4; none: 57.7% ± 4.8 (300 games each). The best of them again on 500 fresh games: **56.6% ± 3.7 against 57.8% ± 3.8 with none. No gain.**
+
+## Small attention networks, and what the search gives away
+- `big:64:2:2` (attention, 64 wide, two deep, 248k parameters; r1-r5, 0.88 million positions): held-out value on r3 / r5 0.3667 / 0.3799, policy 1.325 / 1.319; 64 wide three deep 0.3710 / 0.3761, 1.316 / 1.308; the 128-wide r5 0.3669 / 0.3727, 1.283 / 1.248. In play 13.6 us a position against 26.
+- At equal time (300 ms), 64 wide against 128 wide: 53.8% ± 5.2 (260 games). The smaller one is used from here on.
+- What a choice gives away, in win chance, against a 10-second search with the same network (`regret`, 192 positions of games with Dragonite): 1.54% ± 0.63 at 30 ms, 0.95 ± 0.35 at 100, 0.41 ± 0.19 at 300, 0.29 ± 0.15 at 1,000. Settings at 300 ms: inner menus of 4 / 6 / 8: 0.50 / 0.41 / 0.44; exploring 0.25 / 0.5 / 0.75: 0.85 / 0.41 / 0.49; samples 0.5 / 1 / 2: 0.85 / 0.41 / 0.47; root menus 16 x 12 instead of 24 x 16: 0.72. The settings stay as they were. The 128-wide network's choice, judged by the 64-wide one's search: 1.48: networks disagree more than the search errs.
+- Calibration of the searched value over all of round 5, by tenths: 0.02:0.03, 0.15:0.17, 0.25:0.25, 0.35:0.35, 0.45:0.45, 0.55:0.55, 0.65:0.64, 0.75:0.74, 0.85:0.84, 0.98:0.97 (within 2 points).
+- Value target from the later searches of the same game, each step counting less, then the result: held-out loss against results 0.4046 / 0.3868 / 0.3646 / 0.3808 / 0.3786 on r1-r5 with 0.8 a step, 0.4100 / 0.3892 / 0.3712 / 0.3876 / 0.3787 with 0.93, 0.4080 / 0.3877 / 0.3667 / 0.3828 / 0.3799 with half search, half result (before). 0.75 from round 6 on.
+
+## Round 6 (40,000 games by `t80`, the 64-wide network with the new targets; 27 games a second; r1-r6, 4,000 steps)
+- 53.5% ± 3.8 over the network before (400 games), 84.0% ± 3.5 over the human-like player, 59.8% ± 3.5 over Dragonite v1.5 at 200 ms.
+- Tyranitar v1.2 at 200 ms, same random fours: 55.3% ± 4.4 (300 games).
+- With real previews (2 s each), open sheets, 200 ms a move: **Dragonite v1.5 69.5% ± 6.1** (200 games), **Tyranitar v1.2 60.0% ± 5.5** (220 games): the preview is worth more than the play.
+- In Showdown (closed sheets, 2 s, 8 s preview, always the likeliest choice, no leaning on types), development teams: Dragonite v1.5 65.0% [55.4, 74.6] (60 games), Tyranitar v1.2 55.2% [45.0, 65.3] (58 games). Stopped there to free the machine.
+
+## Round 7 (40,000 games by r6; r2-r7, 4,000 steps)
+- Held-out losses all better (r5 / r6 value 0.3711 / 0.3808 against 0.3735 / 0.3846), but in play level: 45.0% ± 4.1 against r6 at 48 steps on the same fours, 51.0% ± 4.0 with its own previews at 100 ms (400 games each); 85.8% ± 3.2 over the human-like player; 55.8% ± 4.4 over Tyranitar v1.2 at 200 ms (r6: 55.3). A round without gain.
+
+## Two larger tries at a better evaluation
+- Attention 128 wide, three deep, trained on r2-r7 (2.0 million positions, 5,000 steps from r5's weights), against the 64-wide r7 at 600 ms each: 47.7% ± 4.9 (300 games). No gain. They differ by 6.7 points (root mean square) on the win chance of a typical position, and yet have the same loss.
+- Both averaged, against r7 alone, 600 ms each: 48.2% ± 4.2 (400 games). No gain.
+
+## Fitted to one opponent ("prepared"), a first look, in the simulator, same random fours, 150 ms, 500 games each on the same games
+- Dragonite v1.5's choices (46,300 at 100 ms a move, training teams): the policy's log loss on them 2.36 as it stands, 2.10 fine-tuned on them (it overfits after 300 steps). Tyranitar v1.2 (37,000): 2.26 fine-tuned.
+- r7 against Dragonite v1.5: 62.0% ± 3.6 (r5, 128 wide: 57.8 ± 3.8 on the same games); leaning on the fitted model at most 0.9: 62.2 ± 3.6; at most 0.5: 64.6 ± 3.7.
+- r7 against Tyranitar v1.2: 51.8% ± 3.6; leaning on its fitted model at most 0.9: 55.4% ± 3.7.
+
+## Team preview (open sheets, 50 ms a move)
+- 4,000 ms against 300 ms of preview: 51.7% ± 4.0 (400 games).
+- 1,000 ms of preview against none (the network's own 90 x 90 game, solved): 57.2% ± 3.8 (500 games). Searching the likeliest pairs is worth it; most of it comes in the first 300 ms.
+- Expecting half-inexact picks of the other side (`plean=0.5`): 49.2% ± 3.9 against not (500 games); against Dragonite v1.5 at 50 ms, 1 s of preview, 67.6% ± 3.7 with and 65.8% ± 3.7 without (500 each). Not shown to help; off.
+
+## Round 8 (90,000 games by r7 at 47.6 a second: 30% of the positions searched in full, the rest quickly and used only for the win chance; r4-r8, 2.1 million positions, 5,000 steps)
+- Held-out win-chance loss on r7 / r8 0.3799 / 0.3775, policy 1.248 / 1.238.
+- 50.0% ± 3.6 against r7 at 48 steps (500 games). On the fixed games of the prepared section: Dragonite v1.5 61.8% ± 3.5 (r7: 62.0), Tyranitar v1.2 56.0% ± 3.5 (r7: 51.8 ± 3.6; the difference is within the noise). Twice the games for no gain that shows: the second round without one.
+
+## Round 9 (90,000 games by r8 at 50.7 a second, same settings; r6-r9, 8,000 steps)
+- Held-out losses the best so far (r8 / r9 value 0.3757 / 0.3719, policy 1.230 / 1.224), and again not in play: 47.4% ± 3.6 against r8 at 48 steps, Dragonite v1.5 61.2% ± 3.5, Tyranitar v1.2 55.6% ± 3.6 (500 games each, the same fixed games). The third round without a gain: self-play stops, as planned.
+- `nets/salamence.bin` is r8 (61.8 and 56.0 on those games). Chosen on the simulator's development games only.
+
+## Is more time worth it? And averaging, once more
+- r8 at 2,000 ms against itself at 500 ms: 50.9% ± 4.2 (340 games, same fours). **2 s is not shown to beat 0.5 s**, as stage 3 asked: past half a second the search is as good as this evaluation lets it be.
+- So time could pay for a better judge. On 48,000 held-out positions of r9, loss against results: r5 / r6 / r7 / r8 / r9 0.3786 / 0.3750 / 0.3729 / 0.3709 / 0.3705; r8 and r9 averaged 0.3703, r6 to r9 averaged 0.3709; the search that played those games 0.3569. Averaging buys nothing: the networks share their mistakes.
+
+## The final match, as decided before it starts
+- `nets/salamence.bin` (r8), `floor=1:pfloor=1`, 2 s a move, 8 s of preview, closed sheets, `teams/final.txt`, seed `final`. Unprepared: 300 pairs (600 games) against each of the four, in turns of 50 pairs. Prepared (leaning on the models fitted to Dragonite v1.5, at most 0.5, and Tyranitar v1.2, at most 0.9, also against their newer versions): 150 pairs each. The brief asks for 2,000 games each; at the 4 games a minute this machine manages, that is about 67 hours for all eight.
+- Added at 06:10 UTC on Dec 24, with 200 unprepared games played against each, because the owner asked for the latest versions too: 300 pairs each against Dragonite v1.7 (`6a9105eb`) and Tyranitar v1.6 (`39bf1387`), same teams, seed and pairings. Both play their ladder settings, and unlike the other four they remember Salamence for the whole match (one memory for each half of the pairings).
+- One of Salamence's first 8,000 decisions or so failed ("unknown item figyberry", from `engine/src/position.rs`) and the harness played a fallback. The build stays as it is during the match.
+
+## The final match, unprepared: result (Dec 24, 16:47 UTC; 300 pairs each)
+| Opponent | Won-lost | Score | 95% interval | 65%? | Interval above 60%? |
+|---|---|---|---|---|---|
+| Dragonite v1.5 | 393-207 | 65.5% | 61.9-69.1 | yes | yes |
+| Dragonite v1.6 | 370-230 | 61.7% | 57.9-65.4 | no | no |
+| Tyranitar v1.2 | 361-239 | 60.2% | 56.8-63.5 | no | no |
+| Tyranitar v1.3 | 366-234 | 61.0% | 57.5-64.5 | no | no |
+| Dragonite v1.7 (added, no target set) | 329-271 | 54.8% | 51.1-58.5 | | |
+| Tyranitar v1.6 (added, no target set) | 324-276 | 54.0% | 50.2-57.8 | | |
+
+- **The target isn't met.** Ahead of all four, but 65% only against Dragonite v1.5, and with 600 games where the brief asks for 2,000. More games would hardly change it: both Tyranitar intervals lie below 65%.
+- By hundred pairs: Dragonite v1.7 57.5 / 53.0 / 54.0, Tyranitar v1.6 52.5 / 57.5 / 52.0. Those two remember Salamence for the whole match; these numbers don't show that it helped them.
+- Salamence's slowest move 2.46 s, slowest preview 8.3 s. In about 37,300 decisions, three went wrong, two different ways, both in what the engines share:
+  - "unknown item figyberry" (`engine/src/position.rs`): one fallback each against Tyranitar v1.2 and v1.3. Tyranitar v1.2 had it once too.
+  - **Revival Blessing**: Showdown refused its choice ("You have to pass to a fainted Pokémon") twice in a row in one game against Dragonite v1.7. Dragonite v1.6 had the same twice in one game. The simulator knows the move, but nothing in the harness or in `position.rs` passes on that the request is a revival. One team of the 79 has it (F70).
+- Another session's match on our own 15 teams, 2,250 games against Dragonite v1.7: 1,115-1,135, 49.6% ± 2.7 (`versus/results/salamence1`). Worst against what Dragonite makes of the same team: The Martyrs 26 / 49, A-Volcarona 37 / 55, Team B 40 / 53.
+- The prepared games follow, 150 pairs against each of the first four.

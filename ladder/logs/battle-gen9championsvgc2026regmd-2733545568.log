@@ -1,0 +1,198 @@
+|t:|1798064912
+|gametype|doubles
+|player|p1|Opponent|1|1600
+|player|p2|Stockvishy|266|1589
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798064920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Camerupt|Camerupt, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798064922
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, F
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Rillaboom
+|-status|p2a: Rillaboom|brn
+|move|p2a: Rillaboom|Wood Hammer|p1b: Camerupt
+|-damage|p1b: Camerupt|58/100
+|-damage|p2a: Rillaboom|183/207 brn|[from] Recoil
+|move|p2b: Heatran|Earth Power|p1b: Camerupt
+|-supereffective|p1b: Camerupt|1
+|-damage|p1b: Camerupt|0 fnt
+|faint|p1b: Camerupt
+|
+|-heal|p2a: Rillaboom|195/207 brn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|183/207 brn|[from] brn
+|upkeep
+|
+|t:|1798064923
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|2
+|
+|t:|1798064925
+|move|p1b: Rillaboom|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|184/198
+|move|p1a: Dragapult|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|109/198
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|61/100
+|-damage|p2a: Rillaboom|167/207 brn|[from] Recoil
+|cant|p2b: Heatran|flinch
+|
+|-heal|p1a: Dragapult|67/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|179/207 brn|[from] Grassy Terrain
+|-heal|p2b: Heatran|121/198|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|167/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798064928
+|move|p1a: Dragapult|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|51/198
+|-damage|p1a: Dragapult|58/100|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|3/198
+|-damage|p1b: Rillaboom|92/100|[from] Recoil
+|move|p2a: Rillaboom|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|84/100
+|move|p2b: Heatran|Flash Cannon|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|179/207 brn|[from] Grassy Terrain
+|-heal|p2b: Heatran|15/198|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|167/207 brn|[from] brn
+|upkeep
+|
+|t:|1798064928
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|-enditem|p1a: Farigiraf|Grassy Seed
+|-boost|p1a: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798064930
+|move|p1b: Rillaboom|Grassy Glide|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|70/100
+|-damage|p2a: Rillaboom|154/207 brn|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2a: Rillaboom|166/207 brn|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|76/100|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|154/207 brn|[from] brn
+|upkeep
+|
+|t:|1798064932
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|5
+|
+|t:|1798064935
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|99/207 brn
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|56/100
+|-damage|p2a: Rillaboom|85/207 brn|[from] Recoil
+|move|p1b: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Rillaboom|62/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798064936
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|turn|6
+|
+|t:|1798064938
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|9/100
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798064940
+|move|p1a: Farigiraf|Thunderbolt|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|103/187
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Farigiraf|58/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Farigiraf
+|-damage|p1a: Farigiraf|33/100
+|-damage|p2b: Garchomp|149/185|[from] item: Life Orb
+|
+|-heal|p2a: Primarina|114/187|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798064942
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|6/100
+|-damage|p2b: Garchomp|131/185|[from] item: Life Orb
+|
+|-heal|p2a: Primarina|125/187|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798064944
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Garchomp|113/185|[from] item: Life Orb
+|
+|win|Stockvishy

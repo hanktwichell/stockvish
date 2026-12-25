@@ -1,0 +1,185 @@
+|t:|1798017682
+|gametype|doubles
+|player|p1|Stockvishy|266|1640
+|player|p2|Opponent|1|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Armarouge, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798017691
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|197/197
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|t:|1798017699
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Psychic Terrain
+|move|p1a: Politoed|Hypnosis|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798017709
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p1b: Rillaboom|Protect|p1b: Rillaboom
+|-singleturn|p1b: Rillaboom|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Politoed|[spread] p1a
+|-activate|p1b: Rillaboom|move: Protect
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798017711
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|turn|3
+|
+|t:|1798017713
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Swampert|Ice Punch|p2a: Indeedee
+|-damage|p2a: Indeedee|67/100
+|-damage|p1a: Swampert|148/177|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1a: Swampert|[spread] p1a,p1b
+|-damage|p1a: Swampert|1/177
+|-damage|p1b: Archaludon|47/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|59/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798017716
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Swampert|High Horsepower|p2b: Regidrago
+|-damage|p2b: Regidrago|35/100
+|move|p2b: Regidrago|Earth Power|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-damage|p2a: Sneasler|50/100g
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|71/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798017716
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798017718
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|24/100
+|cant|p2b: Regidrago|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p2a: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|30/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|83/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|95/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798017722
+|move|p1a: Rillaboom|Protect|p1a: Rillaboom
+|-singleturn|p1a: Rillaboom|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-activate|p1a: Rillaboom|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Archaludon
+|
+|-heal|p2a: Sneasler|62/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|37/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798017724
+|move|p2a: Sneasler|Throat Chop|p1a: Rillaboom
+|-damage|p1a: Rillaboom|165/207
+|-start|p1a: Rillaboom|Throat Chop|[silent]
+|move|p2b: Regidrago|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|30/207
+|-unboost|p2b: Regidrago|spa|2
+|move|p1a: Rillaboom|U-turn|p2b: Regidrago
+|-damage|p2b: Regidrago|18/100
+|
+|-heal|p2a: Sneasler|68/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|24/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798017731
+|move|p1a: Rillaboom|Protect|p1a: Rillaboom
+|-singleturn|p1a: Rillaboom|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-activate|p1a: Rillaboom|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Rillaboom
+|-activate|p1a: Rillaboom|move: Protect
+|
+|-heal|p2a: Sneasler|74/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|30/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|54/207|[from] Grassy Terrain
+|-end|p1a: Rillaboom|Throat Chop|[silent]
+|upkeep
+|turn|9
+|
+|t:|1798017734
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Rillaboom
+|
+|win|Opponent

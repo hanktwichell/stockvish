@@ -1,0 +1,224 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732728148",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T06:50:52.000Z",
+ "version": "1.3",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2732728148",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "The Martyrs",
+  "ratingBefore": 1382,
+  "ratingAfter": 1402,
+  "preview": [
+   "Regieleki",
+   "Staraptor",
+   "Froslass",
+   "Whimsicott",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Regieleki",
+   "Froslass",
+   "Staraptor",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regieleki",
+   "Froslass"
+  ],
+  "revealed": [
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Explosion"
+    ],
+    "item": "Normal Gem",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [
+     "Destiny Bond"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1378,
+  "preview": [
+   "Charizard",
+   "Kingambit",
+   "Garchomp",
+   "Raichu",
+   "Sneasler",
+   "Whimsicott"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Sneasler",
+   "Whimsicott"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v13.json:h=data/candidates/human_policy_v13f.json:ad:mem=mem-v1.3.json:style=aggressive:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1325",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.650",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.302,\"bring\":0.642},{\"name\":\"Kingambit\",\"lead\":0.176,\"bring\":0.790},{\"name\":\"Garchomp\",\"lead\":0.101,\"bring\":0.400},{\"name\":\"Raichu\",\"lead\":0.394,\"bring\":0.579},{\"name\":\"Sneasler\",\"lead\":0.364,\"bring\":0.716},{\"name\":\"Whimsicott\",\"lead\":0.663,\"bring\":0.873}],\"leads\":[{\"lead\":[\"Raichu\",\"Whimsicott\"],\"p\":0.219},{\"lead\":[\"Charizard\",\"Whimsicott\"],\"p\":0.164},{\"lead\":[\"Sneasler\",\"Whimsicott\"],\"p\":0.156},{\"lead\":[\"Raichu\",\"Sneasler\"],\"p\":0.088},{\"lead\":[\"Kingambit\",\"Whimsicott\"],\"p\":0.074}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1325",
+     "p": 0.989
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 mega",
+   "engine": true,
+   "info": [
+    "sims 45954 rows 47 cols 61 dets 4 value 0.368 time 2028 human 0.828"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, switch 4",
+   "engine": true,
+   "info": [
+    "sims 155843 rows 2 cols 2 dets 4 value 0.882 time 2000 human 0.828"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, switch 4",
+     "p": 0.869
+    },
+    {
+     "choice": "switch 4, switch 3",
+     "p": 0.131
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.920",
+    "sims 88449 rows 56 cols 25 dets 4 value 0.966 time 2006 human 0.828"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

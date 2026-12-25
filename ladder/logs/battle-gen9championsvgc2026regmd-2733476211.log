@@ -1,0 +1,190 @@
+|t:|1798054691
+|gametype|doubles
+|player|p1|Stockvishy|266|1819
+|player|p2|Opponent|101|1700
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798054717
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Clear Body|Trace|[from] ability: Trace|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798054730
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Metagross|Steel Roller|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-fieldend|move: Psychic Terrain
+|-damage|p2b: Metagross|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798054732
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Metagross|atk|1
+|turn|2
+|
+|t:|1798054744
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Metagross|[spread] p2a
+|-activate|p2b: Metagross|move: Protect
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|65/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798054756
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Incineroar|Throat Chop|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Incineroar|144/172|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Metagross|Steel Roller|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|
+|t:|1798054767
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798054778
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Regidrago|[spread] 
+|-activate|p2a: Regidrago|move: Protect
+|-activate|p2b: Metagross|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798054788
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Metagross|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Incineroar|Flare Blitz|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798054789
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798054799
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p2b: Metagross|Steel Roller|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798054799
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1798054806
+|move|p2a: Sneasler|Dire Claw|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|9/171
+|-status|p1a: Gardevoir|par
+|move|p2b: Metagross|Psychic Fangs|p1b: Regidrago
+|-damage|p1b: Regidrago|133/275
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Metagross|57/100
+|faint|p2a: Sneasler
+|-damage|p1b: Regidrago|106/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|turn|8
+|
+|t:|1798054808
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798054810
+|cant|p1a: Gardevoir|par
+|move|p1b: Regidrago|Earth Power|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-crit|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|-damage|p1b: Regidrago|79/275|[from] item: Life Orb
+|
+|win|Stockvishy

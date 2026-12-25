@@ -1,0 +1,209 @@
+|t:|1797950837
+|gametype|doubles
+|player|p1|Opponent|266|1741
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797950840
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1797950843
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|92/162
+|-status|p2a: Staraptor|slp
+|cant|p2a: Staraptor|slp
+|move|p2b: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1797950843
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|2
+|
+|t:|1797950846
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|86/207
+|-damage|p1b: Dondozo|82/100|[from] Recoil
+|
+|-heal|p1b: Dondozo|88/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|94/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|98/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797950848
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Arcanine|Head Smash|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|110/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797950850
+|move|p1b: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|8/207
+|-damage|p1b: Dondozo|85/100|[from] Recoil
+|move|p2b: Arcanine|Head Smash|p1b: Dondozo|[miss]
+|-miss|p2b: Arcanine|p1b: Dondozo
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|18/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Dondozo|24/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|30/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797950852
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|turn|5
+|
+|t:|1797950854
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Arcanine|Head Smash|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p1b: Dondozo|36/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1797950857
+|move|p1b: Dondozo|Order Up|p2b: Arcanine
+|-damage|p2b: Arcanine|57/172
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Arcanine|Head Smash|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|move|p2a: Milotic|Muddy Water|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|8/100
+|
+|-heal|p1b: Dondozo|14/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|20/100y|[from] item: Leftovers
+|-heal|p2b: Arcanine|67/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797950859
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Arcanine|Head Smash|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p1b: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1797950862
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-heal|p1b: Dondozo|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1797950862
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|92/162 slp
+|turn|9
+|
+|t:|1797950864
+|cant|p2b: Staraptor|slp
+|move|p1b: Dondozo|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Dondozo|19/100|[from] Recoil
+|move|p2a: Milotic|Hypnosis|p1b: Dondozo|[miss]
+|-miss|p2a: Milotic|p1b: Dondozo
+|
+|-heal|p1b: Dondozo|25/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1797950866
+|move|p1b: Dondozo|Wave Crash|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|57/202
+|-damage|p1b: Dondozo|4/100|[from] Recoil
+|move|p2a: Milotic|Hypnosis|p1b: Dondozo|[miss]
+|-miss|p2a: Milotic|p1b: Dondozo
+|
+|-heal|p1b: Dondozo|11/100|[from] item: Leftovers
+|-heal|p2a: Milotic|69/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1797950868
+|move|p1b: Dondozo|Wave Crash|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Dondozo|1/100|[from] Recoil
+|
+|win|Opponent

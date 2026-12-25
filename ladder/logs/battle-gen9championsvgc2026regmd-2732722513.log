@@ -1,0 +1,227 @@
+|t:|1797920836
+|gametype|doubles
+|player|p1|Stockvishy|266|1230
+|player|p2|Opponent|265|1242
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797920839
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|167/167
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797920859
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|44/100
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|157/167|[from] Sandstorm
+|-damage|p2b: Staraptor|39/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797920872
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|23/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1b
+|-miss|p2a: Tyranitar|p1a: Whimsicott
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|174/207
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|147/167|[from] Sandstorm
+|upkeep
+|
+|t:|1797920873
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1797920883
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|137/167|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1797920895
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|move|p1a: Whimsicott|Moonblast|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|81/100
+|move|p2b: Excadrill|High Horsepower|p1b: Froslass
+|-damage|p1b: Froslass|5/147
+|move|p2a: Tyranitar|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Whimsicott|22/167
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|12/167|[from] Sandstorm
+|upkeep
+|
+|t:|1797920897
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|turn|5
+|
+|t:|1797920911
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Staraptor|U-turn|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797920926
+|move|p2a: Tyranitar|Protect||[still]
+|-fail|p2a: Tyranitar
+|move|p1a: Whimsicott|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|53/100
+|move|p1b: Staraptor|U-turn|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|12/100
+|
+|t:|1797920926
+|switch|p1b: Kingambit|Kingambit, L50, F|174/207|[from] U-turn
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1797920938
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|1/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Kingambit|130/207
+|faint|p1a: Whimsicott
+|move|p2b: Gholdengo|Make It Rain|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|-damage|p2b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1797920942
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Excadrill|Excadrill, L50, F|81/100
+|turn|8
+|
+|t:|1797920948
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Staraptor|184/192|[from] Recoil
+|
+|upkeep
+|turn|9
+|
+|t:|1797920952
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1797920955
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|27/100
+|-damage|p1a: Staraptor|150/192|[from] Recoil
+|move|p2b: Excadrill|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|42/192
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1797920959
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1797920962
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1a: Staraptor|25/192|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,258 @@
+|t:|1797937626
+|gametype|doubles
+|player|p1|Opponent|265|1567
+|player|p2|Stockvishy|266|1661
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797937668
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1797937686
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Milotic|Ice Beam|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|152/162|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-damage|p2b: Milotic|190/202|[from] Sandstorm
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1797937700
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1b: Milotic
+|-status|p1b: Milotic|slp|[from] move: Hypnosis
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|cant|p1b: Milotic|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|142/162|[from] Sandstorm
+|-damage|p2b: Milotic|190/202|[from] Sandstorm
+|-damage|p1b: Milotic|88/100 slp|[from] Sandstorm
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797937712
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|cant|p1b: Milotic|slp
+|move|p2b: Milotic|Muddy Water|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Gholdengo|78/100
+|-damage|p1b: Milotic|81/100 slp
+|move|p1a: Gholdengo|Shadow Ball|p2a: Arcanine
+|-damage|p2a: Arcanine|30/172
+|-unboost|p2a: Arcanine|spd|1
+|-damage|p1a: Gholdengo|69/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|190/202|[from] Sandstorm
+|-damage|p1b: Milotic|75/100 slp|[from] Sandstorm
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797937725
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|-curestatus|p1b: Milotic|slp|[msg]
+|move|p1b: Milotic|Scald|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|190/202|[from] Sandstorm
+|-damage|p1b: Milotic|69/100|[from] Sandstorm
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797937727
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797937747
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|1/100
+|move|p2b: Milotic|Hypnosis|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|138/202
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Rillaboom
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|-weather|none
+|-heal|p2b: Milotic|150/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|162/202|[from] item: Leftovers
+|-heal|p1b: Milotic|75/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1797937747
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|142/162
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|6
+|
+|t:|1797937761
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1b: Milotic
+|-status|p1b: Milotic|slp|[from] move: Hypnosis
+|cant|p1b: Milotic|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|132/162|[from] Sandstorm
+|-damage|p2b: Milotic|150/202|[from] Sandstorm
+|-damage|p1b: Milotic|69/100 slp|[from] Sandstorm
+|-heal|p2b: Milotic|162/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|174/202|[from] item: Leftovers
+|-heal|p1b: Milotic|75/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1797937777
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|14/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|39/100 slp|[from] item: Sitrus Berry
+|move|p2b: Milotic|Hypnosis|p1a: Excadrill
+|-status|p1a: Excadrill|slp|[from] move: Hypnosis
+|cant|p1b: Milotic|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|122/162|[from] Sandstorm
+|-damage|p2b: Milotic|162/202|[from] Sandstorm
+|-damage|p1b: Milotic|33/100 slp|[from] Sandstorm
+|-heal|p2b: Milotic|174/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|186/202|[from] item: Leftovers
+|-heal|p1b: Milotic|39/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1797937790
+|move|p2a: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Milotic
+|cant|p1a: Excadrill|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|112/162|[from] Sandstorm
+|-damage|p2b: Milotic|174/202|[from] Sandstorm
+|-heal|p2b: Milotic|186/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|198/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1797937791
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|turn|9
+|
+|t:|1797937806
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|cant|p1a: Excadrill|slp
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Muddy Water|p1b: Tyranitar|[spread] p1a
+|-activate|p1b: Tyranitar|move: Protect
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|102/162|[from] Sandstorm
+|-damage|p2b: Milotic|186/202|[from] Sandstorm
+|-heal|p2b: Milotic|198/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797937811
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy

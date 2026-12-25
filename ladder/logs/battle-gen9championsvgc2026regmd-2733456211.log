@@ -1,0 +1,177 @@
+|t:|1798051827
+|gametype|doubles
+|player|p1|Opponent|170|1839
+|player|p2|Stockvishy|266|1856
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798051895
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1798051910
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|78/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Floette|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|41/100
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Floette|87/173
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Dondozo|47/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798051912
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|2
+|
+|t:|1798051928
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|54/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|60/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798051943
+|move|p2a: Rillaboom|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|55/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Dondozo
+|-damage|p1a: Dondozo|33/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|cant|p1a: Dondozo|flinch
+|
+|-heal|p2b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Dondozo|39/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|45/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798051958
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2b: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p1a: Dondozo|52/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|58/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798051973
+|switch|p2b: Floette|Floette-Mega, L50, F|87/173
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|102/204
+|-damage|p1a: Dondozo|45/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2a: Rillaboom|64/204|[from] Recoil
+|
+|-heal|p2b: Floette|97/173|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|76/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798051989
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1798052004
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1b: tatsugiristretchy|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1b: tatsugiristretchy|spa|2
+|faint|p2a: Rillaboom
+|move|p2b: Floette|Dazzling Gleam|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: tatsugiristretchy|1
+|-damage|p1a: Heatran|92/100
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|move|p1a: Heatran|Flash Cannon|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-heal|p1a: Heatran|98/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798052007
+|switch|p1b: Flamigo|Flamigo, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|-copyboost|p1b: Flamigo|p1a: Heatran|[from] ability: Costar
+|turn|7
+|
+|t:|1798052022
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Flamigo|Brave Bird|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798052037
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Flamigo
+|-status|p1b: Flamigo|brn
+|move|p1b: Flamigo|Brave Bird|p2a: Dragapult
+|-damage|p2a: Dragapult|99/165
+|-damage|p1b: Flamigo|86/100 brn|[from] Recoil
+|move|p1a: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|win|Opponent

@@ -1,0 +1,142 @@
+|t:|1797930755
+|gametype|doubles
+|player|p1|Opponent|265|1625
+|player|p2|Stockvishy|266|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Meganium, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1797930777
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797930805
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1a: Latias|Latias-Mega, L50, F
+|-mega|p1a: Latias|Latias|Latiasite
+|move|p2a: Rillaboom|Fake Out|p1a: Latias
+|-damage|p1a: Latias|87/100
+|move|p2b: Sneasler|Dire Claw|p1a: Latias
+|-crit|p1a: Latias
+|-damage|p1a: Latias|32/100
+|-status|p1a: Latias|psn
+|cant|p1a: Latias|flinch
+|
+|-damage|p1a: Latias|20/100r psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1797930823
+|switch|p1b: Meganium|Meganium, L50, M|100/100
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Meganium
+|-resisted|p1b: Meganium|1
+|-damage|p1b: Meganium|81/100
+|
+|-heal|p1b: Meganium|87/100|[from] Grassy Terrain
+|-damage|p1a: Latias|8/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1797930837
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Latias
+|-resisted|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|move|p2b: Sneasler|Close Combat|p1b: Meganium
+|-activate|p1b: Meganium|move: Protect
+|
+|-heal|p1b: Meganium|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797930838
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1797930847
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|85/100
+|move|p2b: Sneasler|Dire Claw|p1b: Meganium
+|-supereffective|p1b: Meganium|1
+|-damage|p1b: Meganium|1/100
+|move|p1b: Meganium|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|77/187
+|-unboost|p2b: Sneasler|spd|1
+|
+|-heal|p2b: Sneasler|88/187|[from] Grassy Terrain
+|-heal|p1b: Meganium|6/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797930850
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Rillaboom|138/204|[from] Recoil
+|
+|-heal|p2b: Sneasler|99/187|[from] Grassy Terrain
+|-heal|p1b: Meganium|12/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|150/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797930851
+|switch|p1a: Kingambit|Kingambit, L50, M|91/100
+|turn|6
+|
+|t:|1797930854
+|move|p1b: Meganium|Protect||[still]
+|-fail|p1b: Meganium
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Rillaboom|Wood Hammer|p1b: Meganium
+|-resisted|p1b: Meganium|1
+|-damage|p1b: Meganium|0 fnt
+|faint|p1b: Meganium
+|-damage|p2a: Rillaboom|143/204|[from] Recoil
+|
+|win|Stockvishy

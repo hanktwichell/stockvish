@@ -1,0 +1,184 @@
+|t:|1798057900
+|gametype|doubles
+|player|p1|Opponent|265|1606
+|player|p2|Stockvish Bot|266|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798057908
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798057926
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/207
+|move|p2b: Dragonite|Heat Wave|p1a: Milotic|[spread] p1b
+|-miss|p2b: Dragonite|p1a: Milotic
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|18/100
+|move|p2a: Kingambit|Low Kick|p1a: Milotic
+|-damage|p1a: Milotic|60/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|158/168|[from] Sandstorm
+|-damage|p1a: Milotic|54/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798057943
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|38/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|28/168|[from] Sandstorm
+|-damage|p1a: Milotic|49/100|[from] Sandstorm
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|73/100|[from] item: Sitrus Berry
+|upkeep
+|turn|3
+|
+|t:|1798057959
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Dragonite|Heat Wave|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Milotic|64/100
+|-damage|p1b: Gholdengo|46/100
+|move|p2a: Kingambit|Low Kick|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|18/168|[from] Sandstorm
+|-damage|p1a: Milotic|58/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798057961
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798057977
+|move|p2a: Sneasler|Dire Claw|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|131/155|[from] Sandstorm
+|-damage|p2b: Dragonite|8/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798057978
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1a: Excadrill|Excadrill, L50, M|18/100
+|turn|5
+|
+|t:|1798057992
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-weather|none
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798058006
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p1a: Excadrill|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|122/155|[from] Sandstorm
+|-damage|p2b: Dragonite|0 fnt|[from] Sandstorm
+|faint|p2b: Dragonite
+|upkeep
+|
+|t:|1798058007
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798058012
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|113/155|[from] Sandstorm
+|-damage|p2b: Basculegion|197/210|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798058017
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2b: Basculegion|Aqua Jet|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|62/100
+|move|p2a: Sneasler|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Tyranitar
+|-damage|p2a: Sneasler|98/155|[from] item: Life Orb
+|
+|win|Stockvish Bot

@@ -1,0 +1,231 @@
+|t:|1798073061
+|gametype|doubles
+|player|p1|Stockvishy|266|1694
+|player|p2|Opponent|1|1629
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798073070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798073072
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Pelipper|Hurricane|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798073074
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion|[miss]
+|-miss|p1b: Milotic|p2b: Basculegion
+|move|p2a: Pelipper|Hurricane|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798073077
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1798073080
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Milotic|Hypnosis|p2a: Pelipper
+|-status|p2a: Pelipper|slp|[from] move: Hypnosis
+|cant|p2a: Pelipper|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798073082
+|move|p1a: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Basculegion|Shadow Ball|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|10/164
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|cant|p2a: Pelipper|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798073084
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|cant|p2b: Basculegion|slp
+|-curestatus|p2a: Pelipper|slp|[msg]
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798073087
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Ice Beam|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2a: Pelipper|Hurricane|p1b: Milotic
+|-damage|p1b: Milotic|154/202
+|-start|p1b: Milotic|confusion
+|-activate|p1b: Milotic|confusion
+|-damage|p1b: Milotic|142/202|[from] confusion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798073087
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798073089
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p1a: Rillaboom|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|94/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Basculegion|Ice Beam|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|77/207
+|-activate|p1b: Milotic|confusion
+|move|p1b: Milotic|Hypnosis|p2a: Archaludon
+|-status|p2a: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|89/207|[from] Grassy Terrain
+|-heal|p2a: Archaludon|100/100 slp|[from] Grassy Terrain
+|-heal|p1b: Milotic|166/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798073092
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|cant|p2a: Archaludon|slp
+|-activate|p1b: Milotic|confusion
+|move|p1b: Milotic|Hypnosis|p2a: Archaludon
+|-fail|p2a: Archaludon|slp
+|
+|-weather|none
+|-heal|p1a: Rillaboom|101/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|190/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798073092
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|9
+|
+|t:|1798073095
+|move|p1a: Rillaboom|Grassy Glide|p2b: Pelipper
+|-damage|p2b: Pelipper|35/100
+|move|p2b: Pelipper|Hurricane|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2a: Archaludon|slp
+|-activate|p1b: Milotic|confusion
+|move|p1b: Milotic|Hypnosis|p2b: Pelipper
+|-status|p2b: Pelipper|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798073097
+|-end|p1b: Milotic|confusion
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|cant|p2b: Pelipper|slp
+|-curestatus|p2a: Archaludon|slp|[msg]
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798073099
+|-curestatus|p2b: Pelipper|slp|[msg]
+|move|p2b: Pelipper|Hurricane|p1b: Milotic
+|-damage|p1b: Milotic|150/202
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent

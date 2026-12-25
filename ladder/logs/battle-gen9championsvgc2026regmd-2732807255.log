@@ -1,0 +1,139 @@
+|t:|1797941071
+|gametype|doubles
+|player|p1|Opponent|169|1848
+|player|p2|Stockvishy|266|1782
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797941080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1797941087
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Talonflame|[spread] 
+|-activate|p1a: Regidrago|move: Protect
+|-activate|p1b: Talonflame|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797941089
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Gholdengo|68/164
+|faint|p2a: Raichu
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Make It Rain|p1b: Talonflame|[spread] p1a,p1b
+|-resisted|p1b: Talonflame|1
+|-damage|p1a: Regidrago|10/100
+|-damage|p1b: Talonflame|52/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|52/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797941092
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|turn|3
+|
+|t:|1797941096
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Talonflame|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|94/202
+|-damage|p1b: Talonflame|29/100|[from] Recoil
+|move|p1a: Regidrago|Draco Meteor|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Milotic
+|-damage|p1a: Regidrago|1/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797941098
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1797941102
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Rillaboom|Fake Out|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Psychic Terrain
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1797941106
+|switch|p1a: Talonflame|Talonflame, L50, M|29/100
+|turn|5
+|
+|t:|1797941109
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Talonflame|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|37/207
+|-damage|p1a: Talonflame|0 fnt|[from] Recoil
+|faint|p1a: Talonflame
+|move|p2a: Rillaboom|Grassy Glide|p1b: Indeedee
+|-damage|p1b: Indeedee|67/100
+|-damage|p2a: Rillaboom|3/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797941115
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1797941119
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Rillaboom|High Horsepower|p1b: Indeedee
+|-damage|p1b: Indeedee|31/100
+|-damage|p2a: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p2a: Rillaboom
+|
+|win|Opponent

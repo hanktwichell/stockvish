@@ -1,0 +1,186 @@
+|t:|1798133565
+|gametype|doubles
+|player|p1|Opponent|169|1750
+|player|p2|Stockvishy|266|1627
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798133573
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|1
+|
+|t:|1798133577
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Sneasler|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Sneasler
+|move|p1b: Charizard|Weather Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|1
+|-damage|p1a: Farigiraf|82/100
+|-damage|p1b: Charizard|61/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798133579
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1798133581
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798133583
+|move|p1a: Whimsicott|Encore|p2b: Primarina
+|-start|p2b: Primarina|Encore
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798133584
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798133586
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|move|p1a: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|54/100
+|-status|p1a: Whimsicott|par
+|move|p1b: Kingambit|Iron Head|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|179/198
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798133588
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Low Kick|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-crit|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|43/100
+|-status|p1b: Kingambit|par
+|
+|-weather|none
+|upkeep
+|
+|t:|1798133589
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|6
+|
+|t:|1798133591
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|26/137
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Primarina|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798133592
+|switch|p1a: Farigiraf|Farigiraf, L50, F|82/100
+|turn|7
+|
+|t:|1798133594
+|move|p1a: Farigiraf|Thunderbolt|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|87/187
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2b: Primarina|98/187|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798133596
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Primarina|109/187|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798133598
+|move|p1a: Farigiraf|Psychic Noise|p2b: Primarina
+|-damage|p2b: Primarina|72/187
+|-start|p2b: Primarina|move: Heal Block
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|upkeep
+|turn|10
+|
+|t:|1798133602
+|move|p1a: Farigiraf|Psychic Noise|p2b: Primarina
+|-damage|p2b: Primarina|41/187
+|move|p2b: Primarina|Hyper Voice|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

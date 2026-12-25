@@ -1,0 +1,442 @@
+|t:|1798132356
+|gametype|doubles
+|player|p1|Opponent|102|1861
+|player|p2|StockvishSalamence|1|1854
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798132363
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798132366
+|move|p2b: Rillaboom|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|82/100
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Regidrago|flinch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-heal|p1a: Regidrago|88/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798132369
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Talonflame|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|34/162
+|-damage|p1b: Talonflame|72/100|[from] Recoil
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|14/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|15/162
+|-damage|p2b: Milotic|186/202
+|-damage|p1a: Regidrago|4/100|[from] item: Life Orb
+|
+|-heal|p1a: Regidrago|10/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|198/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798132371
+|move|p1b: Talonflame|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Talonflame|69/100|[from] Recoil
+|move|p1a: Regidrago|Draco Meteor|p2b: Milotic
+|-damage|p2b: Milotic|76/202
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|1/100|[from] item: Life Orb
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1a: Regidrago|7/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|88/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|100/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132371
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1798132374
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Talonflame|Brave Bird|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p1a: Regidrago|13/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|112/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|124/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798132377
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1b: Talonflame|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|42/164
+|-damage|p1b: Talonflame|43/100|[from] Recoil
+|move|p1a: Regidrago|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1a: Regidrago|3/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1b: Talonflame
+|-status|p1b: Talonflame|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Regidrago|9/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|136/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|148/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798132378
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798132380
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Rillaboom|Fake Out|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Psychic Terrain
+|cant|p1b: Talonflame|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|160/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798132383
+|move|p1a: Indeedee|Helping Hand|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Helping Hand|[of] p1a: Indeedee
+|-curestatus|p1b: Talonflame|slp|[msg]
+|move|p1b: Talonflame|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|43/207
+|-damage|p1b: Talonflame|9/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|20/100y
+|-damage|p2a: Rillaboom|9/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|172/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798132385
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|cant|p1a: Indeedee|slp
+|move|p2b: Milotic|Hypnosis|p1b: Talonflame
+|-activate|p1b: Talonflame|move: Protect
+|
+|-heal|p2b: Milotic|184/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798132387
+|move|p1b: Talonflame|Flare Blitz|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|167/202
+|-damage|p1b: Talonflame|5/100|[from] Recoil
+|cant|p1a: Indeedee|slp
+|move|p2b: Milotic|Hypnosis|p1b: Talonflame
+|-status|p1b: Talonflame|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|179/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798132390
+|-curestatus|p1a: Indeedee|slp|[msg]
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|cant|p1b: Talonflame|slp
+|move|p2b: Milotic|Hypnosis|p1b: Talonflame
+|-fail|p1b: Talonflame|slp
+|
+|-heal|p2b: Milotic|191/202|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|11
+|
+|t:|1798132393
+|-curestatus|p1b: Talonflame|slp|[msg]
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p1a: Indeedee|Psychic|p1b: Talonflame
+|-activate|p1b: Talonflame|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798132395
+|move|p1b: Talonflame|Protect||[still]
+|-fail|p1b: Talonflame
+|cant|p1a: Indeedee|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|13
+|
+|t:|1798132398
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|cant|p1a: Indeedee|slp
+|
+|upkeep
+|turn|14
+|
+|t:|1798132400
+|-curestatus|p1a: Indeedee|slp|[msg]
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|move|p1b: Talonflame|Flare Blitz|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|188/202
+|-damage|p1b: Talonflame|1/100|[from] Recoil
+|
+|-heal|p2b: Milotic|200/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798132403
+|move|p1b: Talonflame|Flare Blitz|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|186/202
+|-damage|p1b: Talonflame|0 fnt|[from] Recoil
+|faint|p1b: Talonflame
+|move|p1a: Indeedee|Psychic|p1: Talonflame|[notarget]
+|-fail|p1a: Indeedee
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|198/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132404
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|16
+|
+|t:|1798132407
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798132409
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|130/202
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|142/202|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1798132411
+|cant|p1a: Indeedee|slp
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|92/202
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-fail|p1a: Indeedee|slp
+|
+|-heal|p2b: Milotic|104/202|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1798132415
+|-curestatus|p1a: Indeedee|slp|[msg]
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|116/202|[from] item: Leftovers
+|upkeep
+|turn|20
+|
+|t:|1798132417
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|128/202|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|t:|1798132419
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|54/202
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|66/202|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|t:|1798132422
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Basculegion|slp
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|78/202|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|t:|1798132424
+|cant|p1a: Indeedee|slp
+|cant|p1b: Basculegion|slp
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee
+|-fail|p1a: Indeedee|slp
+|
+|-heal|p2b: Milotic|90/202|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|t:|1798132427
+|-curestatus|p1a: Indeedee|slp|[msg]
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|14/202
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|26/202|[from] item: Leftovers
+|upkeep
+|turn|25
+|
+|t:|1798132429
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Basculegion|slp
+|
+|-heal|p2b: Milotic|38/202|[from] item: Leftovers
+|upkeep
+|turn|26
+|
+|t:|1798132431
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Basculegion|slp
+|move|p2b: Milotic|Muddy Water|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Basculegion|87/100 slp
+|faint|p1a: Indeedee
+|
+|-heal|p2b: Milotic|50/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132432
+|switch|p1a: Regidrago|Regidrago, L50|9/100
+|turn|27
+|
+|t:|1798132435
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Liquidation|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|62/202|[from] item: Leftovers
+|upkeep
+|turn|28
+|
+|t:|1798132437
+|move|p1a: Regidrago|Earth Power|p2b: Milotic
+|-damage|p2b: Milotic|18/202
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent

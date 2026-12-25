@@ -1,0 +1,118 @@
+|t:|1797965229
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1457
+|player|p2|Stockvishy|266|1639
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1797965232
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1797965234
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Rillaboom|46/207
+|-damage|p2b: Heatran|124/198
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Regidrago|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-miss|p2b: Heatran|p1b: Regidrago
+|
+|-heal|p1b: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|58/207|[from] Grassy Terrain
+|-heal|p2b: Heatran|136/198|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797965236
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|16/100
+|move|p1a: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Regidrago|86/100|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|21/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797965238
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1797965240
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|13/157
+|-status|p2a: Sneasler|par
+|move|p2b: Salamence|Hyper Voice|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-heal|p1b: Regidrago|98/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|22/157 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797965241
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1797965243
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|150/172
+|cant|p2b: Salamence|flinch
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Salamence|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Salamence
+|-damage|p1b: Regidrago|89/100|[from] item: Life Orb
+|
+|win|Opponent

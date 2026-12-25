@@ -1,0 +1,161 @@
+|t:|1798106733
+|gametype|doubles
+|player|p1|Opponent|1|1719
+|player|p2|StockvishTyranitar|170|2004
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798106741
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798106743
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|102/207
+|move|p2b: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|31/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishTyranitar|move: Toxic Spikes
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798106744
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-status|p2a: Ninetales|psn
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|2
+|
+|t:|1798106747
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Glimmora|Sludge Bomb|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|4/178 psn
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1a: Whimsicott
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|0 fnt|[from] psn
+|faint|p2a: Ninetales
+|upkeep
+|
+|t:|1798106748
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|182/182
+|-status|p2a: Ceruledge|psn
+|turn|3
+|
+|t:|1798106751
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Ceruledge
+|-damage|p2b: Ceruledge|31/182 psn
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|76/182 psn|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Ceruledge|54/182 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798106753
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|70/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|148/182
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|33/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Metagross|Psychic Fangs|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|22/182
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Ceruledge|32/182 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798106756
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Ceruledge|10/182 psn|[from] psn
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798106758
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Metagross|Bullet Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Kingambit|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Kingambit|80/100|[from] item: Life Orb
+|
+|win|Opponent

@@ -1,0 +1,156 @@
+|t:|1797961519
+|gametype|doubles
+|player|p1|Opponent|1|1701
+|player|p2|Stockvishy|266|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797961522
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797961525
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|139/150
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Focus Sash
+|-damage|p1a: Kingambit|1/100
+|cant|p2a: Ninetales|flinch
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797961528
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1797961530
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797961532
+|switch|p1a: Camerupt|Camerupt, L50, F|100/100
+|turn|3
+|
+|t:|1797961534
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Camerupt
+|-damage|p1a: Camerupt|35/100
+|move|p1b: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|53/150
+|-status|p2a: Ceruledge|par
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|90/150 par|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|24/100
+|-heal|p2a: Ceruledge|150/150 par|[from] drain|[of] p1b: Raichu
+|move|p1a: Camerupt|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797961535
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1797961537
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2a: Ceruledge
+|move|p1b: Raichu|Zap Cannon|p2b: Glimmora
+|-damage|p2b: Glimmora|22/160
+|-status|p2b: Glimmora|par
+|move|p2b: Glimmora|Power Gem|p1a: Farigiraf
+|-damage|p1a: Farigiraf|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1797961540
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Ceruledge
+|-damage|p2a: Ceruledge|63/150 par
+|move|p1a: Farigiraf|Psychic|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|14/100
+|-heal|p2a: Ceruledge|110/150 par|[from] drain|[of] p1a: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797961542
+|move|p1b: Raichu|Focus Blast|p2b: Glimmora
+|-crit|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p1a: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|56/150 par
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2a: Ceruledge|72/150 par|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1797961543
+|switch|p1a: Camerupt|Camerupt, L50, F|35/100
+|turn|7
+|
+|t:|1797961545
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Camerupt|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

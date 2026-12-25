@@ -1,11 +1,11 @@
 /*
  * Static web build only: lets the installed app work offline. Same-origin files are served from
- * the network when it answers and from the cache when it doesn't, except content-hashed chunks and
+ * the network when it answers and from the cache when it doesn't, except content-hashed chunks, the picture reader and
  * images, which never change and come from the cache first. Each build gets its own cache.
  */
-const CACHE = 'stockvish-5bae9fac1114';
+const CACHE = 'stockvish-7e104d7c460b';
 /** The app shell, the engine and the default regulation's usage stats, cached on install. */
-const PRECACHE = ["./","api-worker.js","app.js","brand.css","chunks/chunk-2PT3VOJ5.js","chunks/chunk-6OM5TL2O.js","chunks/sets-RF2D2PRN.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","sim-worker.js","style.css","web-api.js"];
+const PRECACHE = ["./","api-worker.js","app.js","battle-image.js","brand.css","chunks/chunk-7GDV6WPC.js","chunks/chunk-AC3H3HH2.js","chunks/chunk-BGRTG542.js","chunks/chunk-IA5IBKKD.js","chunks/chunk-L4W3TENU.js","chunks/chunk-NZWJMM7J.js","chunks/chunk-PPN4P56W.js","chunks/grades-4DPNY3BL.js","chunks/sets-CX3H2YS4.js","chunks/team-image-R6JNXFH7.js","chunks/watch-SIHI2IK4.js","data/curated/gen9championsvgc2026regmd.json","data/usage/gen9championsvgc2026regmd.json","fair.js","fonts/OFL-besley.txt","fonts/OFL-source-sans-3.txt","fonts/besley.woff2","fonts/source-sans-3.woff2","games.wasm","img/dracovish-pixel.png","img/dracovish.png","img/icon-1024.png","img/icon-16.png","img/icon-180.png","img/icon-192.png","img/icon-32.png","img/icon-512.png","manifest.webmanifest","meta.js","meta.json","picture.js","sim-worker.js","style.css","team-image.js","watch-fix.js","watch.js","web-api.js"];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  const immutable = /\/chunks\/|\/img\//.test(url.pathname);
+  const immutable = /\/chunks\/|\/img\/|\/ocr\//.test(url.pathname);
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (immutable) {

@@ -1,0 +1,145 @@
+|t:|1797988056
+|gametype|doubles
+|player|p1|Opponent|265|1620
+|player|p2|Stockvishy|266|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797988100
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1797988114
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Sneasler|Fake Out|p1a: Milotic
+|-damage|p1a: Milotic|87/100
+|move|p2b: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|11/100
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1b: Gholdengo|1/100|[from] item: Life Orb
+|cant|p1a: Milotic|flinch
+|
+|upkeep
+|
+|t:|1797988116
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1797988131
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Sneasler|66/187
+|-damage|p2b: Regidrago|166/275
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|upkeep
+|
+|t:|1797988132
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1797988148
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Excadrill|High Horsepower|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Milotic
+|-damage|p1a: Milotic|54/100
+|move|p1a: Milotic|Scald|p2a: Sneasler
+|-damage|p2a: Sneasler|8/187
+|
+|upkeep
+|turn|4
+|
+|t:|1797988166
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Excadrill|High Horsepower|p2b: Indeedee
+|-damage|p2b: Indeedee|55/154
+|-damage|p1b: Excadrill|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1b: Excadrill
+|move|p1a: Milotic|Icy Wind|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Indeedee|41/154
+|-unboost|p2b: Indeedee|spe|1
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1797988167
+|switch|p2a: Regidrago|Regidrago, L50|166/275
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|5
+|
+|t:|1797988182
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Milotic|Ice Beam|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|6
+|
+|t:|1797988193
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Milotic
+|faint|p1b: Staraptor
+|-damage|p2a: Regidrago|139/275|[from] item: Life Orb
+|
+|win|Stockvishy

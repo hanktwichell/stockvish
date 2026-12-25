@@ -1,0 +1,159 @@
+|t:|1798001736
+|gametype|doubles
+|player|p1|Opponent|1|1757
+|player|p2|Stockvishy|266|1915
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798001745
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798001750
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|8/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|51/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|1/100
+|-start|p1a: Basculegion|Throat Chop|[silent]
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798001753
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p1a: Basculegion
+|move|p2b: Incineroar|Throat Chop|p1b: Regidrago
+|-damage|p1b: Regidrago|50/100g
+|-start|p1b: Regidrago|Throat Chop|[silent]
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1b: Regidrago|Dragon Energy|p2a: Gardevoir
+|-immune|p2a: Gardevoir
+|
+|-end|p1a: Basculegion|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798001755
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1798001757
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Regidrago|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798001762
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|-ability|p1a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p2b: Regidrago
+|turn|4
+|
+|t:|1798001766
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Gardevoir
+|-damage|p1a: Gardevoir|64/100
+|-damage|p2b: Regidrago|221/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1b: Talonflame|[spread] p1a
+|-activate|p1b: Talonflame|move: Protect
+|-resisted|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|33/100
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798001768
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2a: Gardevoir|Expanding Force|p1a: Gardevoir|[spread] 
+|-activate|p1a: Gardevoir|move: Protect
+|-activate|p1b: Talonflame|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798001770
+|move|p1b: Talonflame|Flare Blitz|p2a: Gardevoir
+|-damage|p2a: Gardevoir|90/171
+|-damage|p1b: Talonflame|82/100|[from] Recoil
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-resisted|p1b: Talonflame|1
+|-damage|p1a: Gardevoir|10/100
+|-damage|p1b: Talonflame|44/100
+|move|p2b: Regidrago|Earth Power|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2b: Regidrago|194/275|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798001772
+|move|p1b: Talonflame|Brave Bird|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|-damage|p1b: Talonflame|25/100|[from] Recoil
+|move|p2b: Regidrago|Dragon Energy|p1b: Talonflame
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|-damage|p2b: Regidrago|167/275|[from] item: Life Orb
+|
+|win|Stockvishy

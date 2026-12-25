@@ -1,0 +1,142 @@
+|t:|1797977772
+|gametype|doubles
+|player|p1|Opponent|265|1528
+|player|p2|Stockvishy|266|1643
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797977815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1797977829
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|17/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|42/100|[from] item: Sitrus Berry
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Gholdengo|Make It Rain|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|114/172
+|-damage|p2b: Sneasler|65/187
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1a: Milotic
+|-damage|p1a: Milotic|1/100
+|-start|p1a: Milotic|Throat Chop|[silent]
+|move|p1a: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797977831
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|2
+|
+|t:|1797977849
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Icy Wind|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-crit|p1b: Tyranitar
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Tyranitar|84/100
+|-unboost|p1b: Tyranitar|spe|1
+|faint|p1a: Milotic
+|move|p2a: Incineroar|Flare Blitz|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|54/100
+|-damage|p2a: Incineroar|95/172|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Gengar|127/135|[from] Sandstorm
+|-damage|p2a: Incineroar|85/172|[from] Sandstorm
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|128/172|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1797977849
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1797977862
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1b: Tyranitar|Rock Slide|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Gengar|119/135|[from] Sandstorm
+|upkeep
+|
+|t:|1797977862
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1797977874
+|move|p1a: Excadrill|High Horsepower|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Regidrago|Dragon Energy|p1a: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|32/100
+|-damage|p1b: Tyranitar|3/100
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Tyranitar|Knock Off|p2a: Regidrago
+|-damage|p2a: Regidrago|71/275
+|-enditem|p2a: Regidrago|Life Orb|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|54/275|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1797977880
+|move|p1a: Excadrill|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Opponent

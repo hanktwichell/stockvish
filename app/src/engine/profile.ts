@@ -3,11 +3,12 @@
  * You get accuracy over all graded turns, the kinds of mistakes they repeat, and the costliest turns.
  *
  * Mistake kinds come from comparing the played play with the engine's best, Pokémon by Pokémon,
- * on Inaccuracies, Mistakes and Blunders only. A turn can carry more than one kind (one per Pokémon).
+ * on plays that cost more than a Good one only. A turn can carry more than one kind (one per Pokémon).
  */
 import type { SetFactory } from '../data/sets.ts';
 import type { ReplayData } from '../data/replay.ts';
-import { reviewGame, type Grade, type ReviewResult, type RustReview } from './review.ts';
+import { reviewGame, type ReviewResult, type RustReview } from './review.ts';
+import { noGrades, type Grade } from './grades.ts';
 import type { Quality } from './search.ts';
 
 export type MistakeKind = 'overprotect' | 'underprotect' | 'switched' | 'stayed' | 'target' | 'mega' | 'move';
@@ -77,7 +78,6 @@ export interface PlayerProfile {
   ms: number;
 }
 
-const CREDIT: Record<Grade, number> = { best: 1, excellent: 1, good: 0.85, inaccuracy: 0.55, mistake: 0.25, blunder: 0 };
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export async function reviewPlayer(player: string, games: { id: string; load: () => Promise<{ replay: ReplayData; factory: SetFactory }> }[],
@@ -85,7 +85,7 @@ export async function reviewPlayer(player: string, games: { id: string; load: ()
   const t0 = Date.now();
   const out: PlayerProfile = {
     player, games: [], accuracy: null, record: { won: 0, lost: 0 },
-    counts: { best: 0, excellent: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 }, mistakes: [], worst: [], failed: [], ms: 0,
+    counts: noGrades(), mistakes: [], worst: [], failed: [], ms: 0,
   };
   const bad: ProfileTurn[] = [];
   let credit = 0, graded = 0;
@@ -111,11 +111,11 @@ export async function reviewPlayer(player: string, games: { id: string; load: ()
     out.games.push({ id, side: res.side, opponent, won: res.won, accuracy: res.accuracy, graded: gGraded.length, turns: res.turns.length });
     if (res.won === true) out.record.won++;
     else if (res.won === false) out.record.lost++;
+    credit += res.credit;
     for (const t of gGraded) {
       out.counts[t.grade!]++;
-      credit += CREDIT[t.grade!];
       graded++;
-      if (t.grade === 'inaccuracy' || t.grade === 'mistake' || t.grade === 'blunder') {
+      if (t.grade === 'unmarked' || t.grade === 'miss' || t.grade === 'mistake' || t.grade === 'blunder') {
         bad.push({ gameId: id, side: res.side, opponent, turn: t.turn, played: t.playedLabels || [], engine: t.engine || [], regret: t.regret || 0, grade: t.grade, kinds: classifyMistake(t.playedLabels || [], t.engine || []) });
       }
     }

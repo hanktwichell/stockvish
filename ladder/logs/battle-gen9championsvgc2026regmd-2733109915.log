@@ -1,0 +1,121 @@
+|t:|1797986601
+|gametype|doubles
+|player|p1|Stockvishy|266|1807
+|player|p2|Opponent|1|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1797986610
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Glimmora|Glimmora, L50, F|100/100
+|turn|1
+|
+|t:|1797986612
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|125/210
+|-unboost|p1a: Basculegion|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Occa Berry|[eat]
+|-enditem|p2a: Whimsicott|Occa Berry|[weaken]
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Whimsicott|48/100
+|-damage|p2b: Glimmora|81/100
+|move|p2b: Glimmora|Power Gem|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|96/168
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1797986612
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1797986614
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Glimmora|Power Gem|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797986616
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1797986618
+|move|p1a: Sneasler|Rock Slide|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Glimmora|46/100
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|faint|p2a: Charizard
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p1b: Kingambit|Iron Head|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1797986618
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1797986620
+|move|p1b: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|57/100
+|-damage|p1b: Kingambit|182/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1a: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|121/155|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|-damage|p1a: Sneasler|106/155|[from] item: Life Orb
+|
+|win|Stockvishy

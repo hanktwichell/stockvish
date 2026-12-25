@@ -1,0 +1,112 @@
+|t:|1798050913
+|gametype|doubles
+|player|p1|Opponent|169|1595
+|player|p2|Stockvishy|266|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798050938
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, F|177/177
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|1
+|
+|t:|1798050965
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|High Horsepower|p1b: Pelipper
+|-immune|p1b: Pelipper
+|move|p1a: Indeedee|Expanding Force|p2a: Swampert|[spread] p2a
+|-immune|p2b: Incineroar
+|-damage|p2a: Swampert|96/177
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798050979
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Incineroar|Fake Out|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Psychic Terrain
+|move|p2a: Swampert|High Horsepower|p1a: Indeedee
+|-enditem|p1a: Indeedee|Focus Sash
+|-damage|p1a: Indeedee|1/100
+|move|p1a: Indeedee|Expanding Force|p2a: Swampert|[spread] p2a
+|-immune|p2b: Incineroar
+|-damage|p2a: Swampert|9/177
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798050990
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Swampert|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|move|p1b: Archaludon|Draco Meteor|p2a: Swampert|[miss]
+|-miss|p1b: Archaludon|p2a: Swampert
+|move|p2b: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1798050992
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798051004
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Swampert|Ice Punch|p1b: Sneasler
+|-damage|p1b: Sneasler|45/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798051014
+|switch|p1b: Archaludon|Archaludon, L50, M|13/100
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

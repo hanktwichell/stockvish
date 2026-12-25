@@ -1,0 +1,197 @@
+|t:|1797993551
+|gametype|doubles
+|player|p1|Opponent|2|1447
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F, shiny|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kommo-o, L50, F, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797993559
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F, shiny|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M, shiny|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p1b: Incineroar
+|-ability|p2a: Gardevoir|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|1
+|
+|t:|1797993562
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F, shiny
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Expanding Force|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1797993565
+|move|p1b: Rillaboom|Fake Out|p2b: Indeedee
+|-damage|p2b: Indeedee|127/154
+|-damage|p1b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|cant|p2b: Indeedee|flinch
+|move|p1a: Gengar|Sludge Bomb|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|25/171
+|move|p2a: Gardevoir|Expanding Force|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|5/100
+|
+|-heal|p1a: Gengar|11/100|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|35/171|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p2b: Indeedee|136/154|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797993568
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gengar|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Rillaboom|57/100
+|move|p1b: Rillaboom|U-turn|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|4/154
+|-damage|p1b: Rillaboom|41/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|t:|1797993569
+|switch|p1b: Primarina|Primarina, L50, M|100/100|[from] U-turn
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|
+|-heal|p1a: Gengar|17/100|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|45/171|[from] Grassy Terrain
+|-heal|p2b: Indeedee|13/154|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797993572
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Gengar|Sludge Bomb|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1a: Gengar|[spread] p1a,p1b
+|-resisted|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Primarina|57/100
+|faint|p1a: Gengar
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p2a: Gardevoir|55/171|[from] Grassy Terrain
+|-heal|p1b: Primarina|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797993574
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|41/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1797993576
+|switch|p1a: Incineroar|Incineroar, L50, M, shiny|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p2a: Gardevoir|65/171|[from] Grassy Terrain
+|-heal|p1b: Primarina|69/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797993579
+|move|p1a: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|168/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Gardevoir|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Incineroar|57/100
+|-damage|p1b: Primarina|43/100
+|move|p1b: Primarina|Hyper Voice|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Sneasler|57/187
+|faint|p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1797993579
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1797993581
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Primarina|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797993581
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|41/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1797993584
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|20/187
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|221/275|[from] item: Life Orb
+|
+|win|Stockvishy

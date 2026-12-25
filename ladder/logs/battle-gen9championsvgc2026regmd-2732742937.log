@@ -1,0 +1,160 @@
+|t:|1797925973
+|gametype|doubles
+|player|p1|Opponent|265|1463
+|player|p2|Stockvishy|266|1523
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797925976
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1797925990
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Milotic
+|-damage|p1a: Milotic|30/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|54/100|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|145/192|[from] Recoil
+|move|p1a: Milotic|Scald|p2a: Staraptor
+|-damage|p2a: Staraptor|58/192
+|
+|upkeep
+|turn|2
+|
+|t:|1797926007
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Froslass|Blizzard|p1b: Tyranitar|[spread] p1b
+|-activate|p1a: Milotic|move: Protect
+|-damage|p1b: Tyranitar|61/100
+|move|p2a: Staraptor|Brave Bird|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797926032
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Froslass|Destiny Bond|p2b: Froslass
+|-singlemove|p2b: Froslass|Destiny Bond
+|move|p2a: Staraptor|Brave Bird|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Staraptor|21/192|[from] Recoil
+|move|p1b: Tyranitar|Rock Slide|p2b: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Froslass|1/147
+|faint|p2a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Froslass|0 fnt|[from] Sandstorm
+|faint|p2b: Froslass
+|upkeep
+|
+|t:|1797926034
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1797926045
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|21/207
+|move|p1b: Tyranitar|Knock Off|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|213/227|[from] Sandstorm
+|upkeep
+|
+|t:|1797926046
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|turn|5
+|
+|t:|1797926056
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|11/100
+|move|p1a: Excadrill|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|68/227
+|move|p2a: Basculegion|Last Respects|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|54/227|[from] Sandstorm
+|-damage|p1b: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1797926066
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Excadrill|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1797926073
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-end|p2b: Kingambit|fallen2|[silent]
+|
+|win|Opponent

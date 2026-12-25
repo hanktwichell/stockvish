@@ -1,0 +1,134 @@
+|t:|1797922623
+|gametype|doubles
+|player|p1|Opponent|266|1239
+|player|p2|Stockvishy|266|1449
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Regieleki, L50|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1797922632
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Whimsicott|Whimsicott, L50, M|167/167
+|turn|1
+|
+|t:|1797922639
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Regice|Blizzard|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Froslass|115/147
+|-damage|p2b: Whimsicott|11/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797922650
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|2
+|
+|t:|1797922654
+|move|p2a: Froslass|Blizzard|p1a: Regieleki|[spread] p1a,p1b
+|-resisted|p1b: Regice|1
+|-damage|p1a: Regieleki|16/100
+|-damage|p1b: Regice|87/100
+|move|p2b: Whimsicott|Moonblast|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Regice|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Froslass|85/147
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|93/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797922661
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|3
+|
+|t:|1797922668
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Regice|1
+|-damage|p1a: Sneasler|38/100
+|-damage|p1b: Regice|81/100
+|move|p2b: Basculegion|Wave Crash|p1b: Regice
+|-damage|p1b: Regice|19/100
+|-damage|p2b: Basculegion|190/227|[from] Recoil
+|-damage|p2b: Basculegion|168/227|[from] item: Life Orb
+|move|p1a: Sneasler|Rock Slide|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|13/147
+|-damage|p2b: Basculegion|115/227
+|move|p1b: Regice|Blizzard|p2a: Froslass|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Basculegion|73/227
+|-status|p2b: Basculegion|frz
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|25/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1797922669
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1797922677
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|cant|p2b: Basculegion|frz
+|move|p1b: Regice|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|174/207
+|-damage|p2b: Basculegion|31/227 frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|31/100|[from] ability: Ice Body
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

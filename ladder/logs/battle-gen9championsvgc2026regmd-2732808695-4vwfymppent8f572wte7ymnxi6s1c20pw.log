@@ -1,0 +1,112 @@
+|t:|1797941370
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1588
+|player|p2|Stockvishy|266|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, M, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797941412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Trixie|Whimsicott, L50, M, shiny|100/100
+|switch|p1b: Fat Man|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Trixie|atk|1
+|-unboost|p1b: Fat Man|atk|1
+|turn|1
+|
+|t:|1797941416
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Trixie|Tailwind|p1a: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Fat Man|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Annihilape|19/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|65/187|[from] item: Sitrus Berry
+|faint|p2a: Salamence
+|-damage|p1b: Fat Man|90/100|[from] item: Life Orb
+|move|p2b: Annihilape|Drain Punch|p1b: Fat Man
+|-damage|p1b: Fat Man|44/100
+|-heal|p2b: Annihilape|130/187|[from] drain|[of] p1b: Fat Man
+|
+|upkeep
+|
+|t:|1797941418
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1797941434
+|move|p1a: Trixie|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|14/187
+|move|p1b: Fat Man|Dragon Energy|p2b: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Arcanine|99/202
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1b: Fat Man|34/100|[from] item: Life Orb
+|move|p2a: Arcanine|Flare Blitz|p1a: Trixie
+|-supereffective|p1a: Trixie|1
+|-enditem|p1a: Trixie|Focus Sash
+|-damage|p1a: Trixie|1/100
+|-status|p1a: Trixie|brn
+|
+|-damage|p1a: Trixie|0 fnt|[from] brn
+|faint|p1a: Trixie
+|upkeep
+|
+|t:|1797941445
+|switch|p1a: Nepo Baby|Charizard, L50, F, shiny|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1797941452
+|switch|p1b: Fig|Farigiraf, L50, M, shiny|100/100
+|detailschange|p1a: Nepo Baby|Charizard-Mega-Y, L50, F, shiny
+|-mega|p1a: Nepo Baby|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Nepo Baby
+|move|p2a: Arcanine|Extreme Speed||[still]
+|cant|p1b: Fig|ability: Armor Tail|Extreme Speed|[of] p2a: Arcanine
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1b: Fig|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1a: Nepo Baby|Heat Wave|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-crit|p2a: Arcanine
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Arcanine|50/202
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797941465
+|move|p1a: Nepo Baby|Scorching Sands|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

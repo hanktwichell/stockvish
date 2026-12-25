@@ -1,0 +1,224 @@
+|t:|1798134757
+|gametype|doubles
+|player|p1|Stockvishy|266|1794
+|player|p2|Opponent|266|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1798134771
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|1
+|
+|t:|1798134791
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|178/204
+|
+|-heal|p1b: Rillaboom|190/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798134805
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-status|p2a: Basculegion|par
+|move|p1b: Rillaboom|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Moonblast|p1a: Raichu
+|-damage|p1a: Raichu|46/137
+|-unboost|p1a: Raichu|spa|1
+|
+|-heal|p1a: Raichu|54/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|202/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798134806
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798134819
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|47/100
+|-status|p2a: Salamence|par
+|move|p1b: Rillaboom|Wood Hammer|p2b: Archaludon
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|89/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Rillaboom|195/204|[from] Recoil
+|cant|p2a: Salamence|par
+|
+|-heal|p1a: Raichu|62/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|95/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798134827
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p2b: Archaludon|Aura Sphere|p1a: Raichu
+|-damage|p1a: Raichu|3/137
+|
+|-heal|p1a: Raichu|11/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798134833
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1b: Arcanine|Head Smash|p2a: Salamence|[miss]
+|-miss|p1b: Arcanine|p2a: Salamence
+|move|p2b: Archaludon|Snarl|p1b: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|179/204
+|-damage|p1b: Arcanine|170/202
+|-unboost|p1a: Rillaboom|spa|1
+|-unboost|p1b: Arcanine|spa|1
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p1b: Arcanine|182/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|191/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798134838
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Archaludon|Snarl|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Rillaboom|166/204
+|-unboost|p1a: Rillaboom|spa|1
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|34/204
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|64/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798134844
+|move|p2b: Archaludon|Draco Meteor|p1b: Arcanine
+|-damage|p1b: Arcanine|22/202
+|-unboost|p2b: Archaludon|spa|2
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798134846
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|11/137
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798134848
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|95/207
+|move|p2a: Salamence|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|56/207
+|move|p1a: Kingambit|Brick Break|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|31/100 par
+|-damage|p1a: Kingambit|36/207|[from] item: Life Orb
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798134850
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|76/100
+|
+|-heal|p2b: Primarina|82/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798134853
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Raichu|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-heal|p2b: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798134855
+|move|p2b: Primarina|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

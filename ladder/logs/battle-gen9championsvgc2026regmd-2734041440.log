@@ -1,0 +1,180 @@
+|t:|1798157993
+|gametype|doubles
+|player|p1|Opponent|169|1547
+|player|p2|Stockvishy|266|1632
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798158001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798158003
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Staraptor|86/189
+|-damage|p2b: Kingambit|100/207
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|71/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798158006
+|switch|p2a: Torkoal|Torkoal, L50, M|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1a: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2b
+|-miss|p1a: Basculegion|p2a: Torkoal
+|-damage|p2b: Kingambit|64/207
+|-damage|p1a: Basculegion|80/100|[from] item: Life Orb
+|move|p1b: Pelipper|Weather Ball|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798158008
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|86/189
+|turn|3
+|
+|t:|1798158010
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Ice Beam|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Torkoal|Eruption|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|30/100
+|-damage|p1b: Archaludon|51/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798158013
+|switch|p1b: Pelipper|Pelipper, L50, M|71/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|move|p1a: Basculegion|Muddy Water|p2a: Sneasler|[spread] p2a
+|-miss|p1a: Basculegion|p2b: Staraptor
+|-damage|p2a: Sneasler|38/155
+|-damage|p1a: Basculegion|21/100|[from] item: Life Orb
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|72/189|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798158013
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798158015
+|move|p2a: Sneasler|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|92/100
+|cant|p1a: Incineroar|flinch
+|move|p2b: Staraptor|Brave Bird|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2b: Staraptor|33/189|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798158015
+|switch|p1b: Archaludon|Archaludon, L50, F|51/100
+|turn|6
+|
+|t:|1798158017
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|16/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|41/100|[from] item: Sitrus Berry
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p1a: Incineroar|Throat Chop|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|14/189
+|-start|p2b: Staraptor|Throat Chop|[silent]
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798158020
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Incineroar|Protect|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-activate|p1a: Incineroar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-end|p2b: Staraptor|Throat Chop|[silent]
+|upkeep
+|turn|8
+|
+|t:|1798158022
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|
+|win|Stockvishy

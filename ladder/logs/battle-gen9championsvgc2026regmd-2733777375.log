@@ -1,0 +1,117 @@
+|t:|1798112637
+|gametype|doubles
+|player|p1|Opponent|102|1686
+|player|p2|StockvishTyranitar|170|1839
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798112645
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798112674
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|8/100
+|-status|p1b: Sneasler|par
+|move|p2a: Milotic|Hypnosis|p1a: Archaludon
+|-status|p1a: Archaludon|slp|[from] move: Hypnosis
+|cant|p1b: Sneasler|par
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798112699
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Raichu|Focus Blast|p1a: Dondozo
+|-damage|p1a: Dondozo|58/100
+|move|p2a: Milotic|Muddy Water|p1a: Dondozo|[spread] p1a,p1b
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|39/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dondozo|45/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798112701
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|turn|3
+|
+|t:|1798112723
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100 slp
+|move|p2b: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798112725
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|4
+|
+|t:|1798112741
+|move|p2b: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|52/100 slp
+|-unboost|p1b: Archaludon|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Ninetales|Blizzard|p1a: Pelipper|[spread] 
+|-miss|p2a: Ninetales|p1a: Pelipper
+|-miss|p2a: Ninetales|p1b: Archaludon
+|cant|p1b: Archaludon|slp
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798112762
+|cant|p1b: Archaludon|slp
+|move|p2b: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Pelipper|Weather Ball|p2b: Raichu
+|-damage|p2b: Raichu|65/167
+|move|p2a: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|StockvishTyranitar

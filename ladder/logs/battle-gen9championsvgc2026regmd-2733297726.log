@@ -1,0 +1,159 @@
+|t:|1798026748
+|gametype|doubles
+|player|p1|Stockvishy|266|1698
+|player|p2|Opponent|169|1554
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798026757
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|177/177
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798026759
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2b: Floette
+|-damage|p2b: Floette|16/100
+|-damage|p1b: Basculegion|153/197|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|53/100
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|109/177
+|-damage|p1b: Basculegion|100/197
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798026759
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798026762
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1b: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|10/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|35/100|[from] item: Sitrus Berry
+|-damage|p1b: Basculegion|41/197|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Froslass|Shadow Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|17/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798026765
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798026767
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Incineroar|Parting Shot|p1b: Staraptor
+|-unboost|p1b: Staraptor|atk|1
+|-unboost|p1b: Staraptor|spa|1
+|
+|t:|1798026767
+|switch|p2a: Sneasler|Sneasler, L50, F|53/100|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798026769
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|157/189|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798026770
+|switch|p1a: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2a: Incineroar|Incineroar, L50, M|17/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798026773
+|move|p2a: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|182/199
+|move|p1b: Staraptor|Brave Bird|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Staraptor|145/189|[from] Recoil
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|85/199
+|
+|-weather|none
+|-heal|p1a: Rillaboom|97/199|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798026775
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p1a: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Rillaboom|33/199|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,145 @@
+|t:|1797935158
+|gametype|doubles
+|player|p1|Opponent|169|1561
+|player|p2|Stockvishy|266|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797935160
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1797935163
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Heatran|133/198
+|faint|p2a: Salamence
+|move|p1a: Gengar|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|58/198
+|-unboost|p2b: Heatran|spd|1
+|move|p2b: Heatran|Heat Wave|p1b: Regidrago|[spread] p1b
+|-miss|p2b: Heatran|p1a: Gengar
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|77/100
+|
+|upkeep
+|
+|t:|1797935165
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|turn|2
+|
+|t:|1797935167
+|move|p2a: Sneasler|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|60/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Gengar|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|107/157
+|move|p2b: Heatran|Heat Wave|p1a: Gengar|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Gengar|57/100
+|-damage|p1b: Regidrago|40/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797935169
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Sneasler|46/157
+|-damage|p2b: Heatran|24/198
+|move|p2a: Sneasler|Dire Claw|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Heatran|Earth Power|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|
+|t:|1797935169
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1797935171
+|move|p1a: Gengar|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1797935172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1797935174
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|179/207
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|26/100
+|move|p1a: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Gengar|63/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|32/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|191/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797935176
+|move|p1a: Gengar|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|47/207
+|-status|p2b: Rillaboom|psn
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

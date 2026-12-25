@@ -1,0 +1,196 @@
+|t:|1797959420
+|gametype|doubles
+|player|p1|Opponent|266|1688
+|player|p2|Stockvishy|266|1665
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1797959424
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1797959426
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|70/172
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|60/172|[from] Sandstorm
+|-damage|p1a: Tatsugiri|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1797959428
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|High Horsepower|p1b: Dondozo
+|-damage|p1b: Dondozo|78/100
+|move|p2a: Salamence|Hyper Voice|p1b: Dondozo
+|-damage|p1b: Dondozo|46/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|50/172|[from] Sandstorm
+|-damage|p1b: Dondozo|40/100|[from] Sandstorm
+|-damage|p1a: Tatsugiri|88/100|[from] Sandstorm
+|-heal|p1b: Dondozo|46/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1797959431
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Excadrill|Iron Head|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|40/172|[from] Sandstorm
+|-damage|p1b: Dondozo|40/100|[from] Sandstorm
+|-damage|p1a: Tatsugiri|82/100|[from] Sandstorm
+|-heal|p1b: Dondozo|46/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1797959434
+|move|p2b: Excadrill|High Horsepower|p1b: Dondozo
+|-damage|p1b: Dondozo|26/100
+|move|p2a: Salamence|Hyper Voice|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|30/172|[from] Sandstorm
+|-damage|p1a: Tatsugiri|77/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797959435
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1797959438
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Golisopod|Leech Life|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|105/187
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1797959440
+|move|p1a: Tatsugiri|Protect||[still]
+|-fail|p1a: Tatsugiri
+|move|p1b: Golisopod|Sucker Punch|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Excadrill|Rock Slide|p1a: Tatsugiri|[spread] p1a
+|-miss|p2b: Excadrill|p1b: Golisopod
+|-damage|p1a: Tatsugiri|42/100
+|
+|upkeep
+|
+|t:|1797959442
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|7
+|
+|t:|1797959445
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Tatsugiri|Hydro Pump|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|upkeep
+|
+|t:|1797959446
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|8
+|
+|t:|1797959449
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|54/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Tyranitar|Rock Slide|p1a: Tatsugiri|[spread] p1b
+|-activate|p1a: Tatsugiri|move: Protect
+|-damage|p1b: Golisopod|35/100
+|move|p1b: Golisopod|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Tatsugiri|37/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1797959452
+|move|p1a: Tatsugiri|Hydro Pump|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|75/177
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|move|p1b: Golisopod|Leech Life|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|-heal|p1b: Golisopod|58/100|[from] drain|[of] p2b: Tyranitar
+|faint|p2b: Tyranitar
+|
+|win|Opponent

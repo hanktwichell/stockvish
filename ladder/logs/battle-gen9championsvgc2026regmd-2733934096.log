@@ -1,0 +1,226 @@
+|t:|1798139835
+|gametype|doubles
+|player|p1|Opponent|169|1790
+|player|p2|StockvishSalamence|1|1772
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798139842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798139845
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p2b: Milotic|Hypnosis|p1a: Golisopod
+|-status|p1a: Golisopod|slp|[from] move: Hypnosis
+|cant|p1a: Golisopod|slp
+|
+|upkeep
+|turn|2
+|
+|t:|1798139848
+|cant|p1a: Golisopod|slp
+|move|p2a: Gholdengo|Shadow Ball|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Golisopod
+|-damage|p1a: Golisopod|74/100 slp
+|
+|upkeep
+|
+|t:|1798139849
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798139851
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|-curestatus|p1a: Golisopod|slp|[msg]
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] 
+|-activate|p2a: Gholdengo|move: Protect
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798139853
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-damage|p2b: Milotic|114/202
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago|[miss]
+|-miss|p2b: Milotic|p1b: Regidrago
+|
+|-heal|p2b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798139856
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p1b: Regidrago|Dragon Energy|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139856
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|6
+|
+|t:|1798139859
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Milotic|47/202
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|59/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798139861
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|74/100
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|24/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Hypnosis|p1a: Farigiraf
+|-status|p1a: Farigiraf|slp|[from] move: Hypnosis
+|cant|p1a: Farigiraf|slp
+|
+|-heal|p2b: Milotic|71/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798139864
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|33/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|58/100 slp|[from] item: Sitrus Berry
+|-curestatus|p1a: Farigiraf|slp|[msg]
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|96/162
+|move|p1b: Golisopod|Leech Life|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|83/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798139866
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Milotic|Muddy Water|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Golisopod|3/100
+|move|p1b: Golisopod|Leech Life|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-heal|p1b: Golisopod|31/100|[from] drain|[of] p2b: Milotic
+|faint|p2b: Milotic
+|
+|upkeep
+|
+|t:|1798139867
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|10
+|
+|t:|1798139869
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Farigiraf
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|
+|t:|1798139870
+|switch|p1a: Regidrago|Regidrago, L50|100/100 slp
+|turn|11
+|
+|t:|1798139872
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|94/172
+|cant|p1a: Regidrago|slp
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|25/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|turn|12
+|
+|t:|1798139874
+|-curestatus|p1a: Regidrago|slp|[msg]
+|move|p1a: Regidrago|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Staraptor|Brave Bird|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Staraptor|72/162|[from] Recoil
+|
+|win|StockvishSalamence

@@ -1,0 +1,139 @@
+|t:|1797927237
+|gametype|doubles
+|player|p1|Stockvishy|266|1389
+|player|p2|Opponent|266|1303
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1797927241
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1797927245
+|move|p1a: Regieleki|Explosion|p2a: Garchomp|[spread] p1b,p2a,p2b
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|151/207
+|-damage|p2a: Garchomp|29/100
+|-damage|p2b: Rillaboom|34/100
+|faint|p1a: Regieleki
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|37/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Garchomp|34/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|40/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927247
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|2
+|
+|t:|1797927249
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|41/227
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|63/100
+|-damage|p2b: Rillaboom|0 fnt
+|-start|p1a: Froslass|Disable|Blizzard|[from] ability: Cursed Body|[of] p2a: Froslass
+|faint|p2b: Rillaboom
+|move|p1b: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-start|p1b: Basculegion|Disable|Last Respects|[from] ability: Cursed Body|[of] p2a: Froslass
+|faint|p2a: Froslass
+|-damage|p1b: Basculegion|19/227|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|33/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797927250
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|34/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1797927253
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|96/147
+|-status|p1a: Froslass|par
+|move|p2b: Garchomp|Rock Slide|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|40/147 par
+|cant|p1a: Froslass|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|40/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|47/227|[from] Grassy Terrain
+|-heal|p1a: Froslass|49/147 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797927255
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Garchomp|Rock Slide|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|46/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|58/147 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797927257
+|move|p2a: Sneasler|Rock Tomb|p1a: Froslass|[miss]
+|-miss|p2a: Sneasler|p1a: Froslass
+|move|p2b: Garchomp|Rock Slide|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Opponent

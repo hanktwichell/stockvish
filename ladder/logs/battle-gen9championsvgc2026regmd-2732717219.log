@@ -1,0 +1,157 @@
+|t:|1797919528
+|gametype|doubles
+|player|p1|Stockvishy|266|1463
+|player|p2|Opponent|1|1271
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Latias, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1797919533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regieleki|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1797919557
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Regieleki|Explosion|p2b: Rillaboom|[spread] p2a,p2b
+|-immune|p1b: Basculegion
+|-enditem|p1a: Regieleki|Normal Gem|[from] gem|[move] Explosion
+|-damage|p2a: Incineroar|58/100
+|-damage|p2b: Rillaboom|52/100
+|faint|p1a: Regieleki
+|move|p1b: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Basculegion|188/227|[from] Recoil
+|-damage|p1b: Basculegion|166/227|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|180/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919559
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|turn|2
+|
+|t:|1797919577
+|switch|p1b: Whimsicott|Whimsicott, L50, M|167/167
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|83/147
+|move|p2a: Regieleki|Volt Switch|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|122/167
+|
+|t:|1797919579
+|switch|p2a: Charizard|Charizard, L50, F|100/100|[from] Volt Switch
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2a: Charizard|41/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|92/147|[from] Grassy Terrain
+|-heal|p1b: Whimsicott|132/167|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919580
+|switch|p2b: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1797919589
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Froslass|Shadow Ball|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Regieleki|Electroweb|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Froslass|53/147
+|-damage|p1b: Whimsicott|105/167
+|-unboost|p1a: Froslass|spe|1
+|-unboost|p1b: Whimsicott|spe|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Froslass|62/147|[from] Grassy Terrain
+|-heal|p1b: Whimsicott|115/167|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797919599
+|move|p1b: Whimsicott|Memento|p2b: Regieleki
+|-unboost|p2b: Regieleki|atk|2
+|-unboost|p2b: Regieleki|spa|2
+|faint|p1b: Whimsicott
+|move|p2b: Regieleki|Thunderbolt|p1a: Froslass
+|-damage|p1a: Froslass|14/147
+|move|p1a: Froslass|Shadow Ball|p2b: Regieleki
+|-damage|p2b: Regieleki|10/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Regieleki|15/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|23/147|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797919599
+|switch|p1b: Basculegion|Basculegion, L50, M|180/227
+|turn|5
+|
+|t:|1797919603
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Regieleki|21/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|32/147|[from] Grassy Terrain
+|-heal|p1b: Basculegion|194/227|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797919607
+|move|p2b: Regieleki|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|74/227
+|move|p1a: Froslass|Shadow Ball|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|win|Stockvishy

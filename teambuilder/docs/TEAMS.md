@@ -33,6 +33,32 @@ Real tournament results stay the primary evidence.
 
 The static matchup score from `npm run analyze` is a coverage/damage profile, **not** a win-rate predictor.
 
+## Weather teams for the ladder (Dec 24)
+
+Four teams the owner asked for, one of each kind, picked from 34 candidates: the best real tournament lists and match-built teams, plus four rebuilt from ladder opponents. 30 played a quick test and the best 12 a full-strength one against the 50 teams we meet most (`../results/engine/weather-screen.md`, `weather-strong.md`). Team A scores 62.5 in the same games.
+
+| Paste | Team | Full strength | Real matches between people |
+|---|---|---|---|
+| `../../teams/added/weather-rain.txt` | Archaludon, Basculegion, Farigiraf, Golisopod, Pelipper, Raichu | 57.0 ± 2.8 | 53.1 |
+| `../../teams/added/weather-dual.txt` | Archaludon, Charizard, Farigiraf, Garchomp, Golisopod, Pelipper | 55.6 ± 2.8 | 51.0 |
+| `../../teams/added/weather-charizard-sun.txt` | Charizard, Indeedee-F, Metagross, Regidrago, Sneasler, Whimsicott | 55.6 ± 3.0 | 54.6 |
+| `../../teams/added/weather-torkoal-sun.txt` | Delphox, Farigiraf, Kingambit, Sneasler, Staraptor, Torkoal | 49.5 ± 2.9 | 45.7 |
+
+- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 447-348 in real matches.
+- **Charizard was the closest pick.** The version with Garchomp and Kingambit won 70% against our bots on the ladder, but that came from the games against v1.3 (110-22). Against v1.4 it won 66 of 116, just what the ratings expect. It rates 54.0 in the simulator and 47.6 by real matches.
+- **Torkoal is weak on every measure**, and this is the best of eight Torkoal teams. Opponents with these six won 36% against our bots.
+- The best teams of a large test are partly lucky, so expect a little less than these numbers. Spreads are guesses.
+
+## On the real ladder (Dec 23)
+
+**Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
+
+**A better Team A, in the simulator.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. It has not played on the ladder yet. See [FORGE.md](FORGE.md).
+
+**Against people the order is different.** By 18,609 real matches at 146 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (62 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 3%, and the Froslass teams are last (44% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
+
+The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
+
 ## Ranking
 
 Three kinds of evidence, in order of weight: real tournament results, the Engine, and this simulator. There are two simulators:
@@ -498,7 +524,7 @@ Across all opponents with Indeedee-F the team is 19 points below what the rating
 
 ## Candidates, not ranked yet *(Dec 22)*
 
-These have good Engine results but no games on the ladder as ours, so they are not in the ranking above.
+These have good Engine results but little or no ladder record as our own teams, so they are not in the ranking above. The Kingambit Floette team is in the ladder qualifier that started on Dec 22 (100 games); the Staraptor / Sylveon teams have not been played by us.
 
 **Floette Goodstuff with Life Orb Kingambit for Mega Garchomp-Z** — `teams/forge-floette-kingambit.txt`. Built by the team-search tool ([FORGE.md](FORGE.md)). Only one member changes.
 
@@ -511,10 +537,34 @@ These have good Engine results but no games on the ladder as ours, so they are n
 
 It matches the two-Mega team overall without that team's worst matchup. In one later run of 470 games it scored 68.7 against the two-Mega team's 74.7, so treat "level" as the most it has shown.
 
+**Mega Froslass / Mega Staraptor / Heatran / Rillaboom / Basculegion / Kingambit** — `meta/top-cuts/t16-froslass-heatran-rillaboo.txt`. **First in the simulator, average on the ladder: its trial (Dec 22) went 57-43, performance rating 1669 ± 36, level with 10th of the 16 qualifier combos.** It won MetaVGC Arena 6 (Dec 5). It is the player's team, not ours; the stat points are filled in from usage because tournament lists don't show them.
+
+It came out of a test of 50 real top-8 teams ([FORGE.md](FORGE.md), "Real top-cut teams as seeds"). At full strength, against 44 lists not used to pick it (424 games each, ±2.3):
+
+| Team | Overall | Ladder opponents | December lists |
+|---|---|---|---|
+| **Froslass / Staraptor** (`t16`) | **65.3** | 61.4 | 70.2 |
+| Salamence / Heatran / Sneasler / Kingambit / Rillaboom / Basculegion (`t09`, 3rd at MetaVGC Arena 7) | 63.0 | 55.5 | 72.3 |
+| Staraptor / Sylveon, Chandelure | 57.1 | 55.5 | 59.0 |
+
+On the ladder, opponents with the Froslass / Staraptor six have beaten our bot 37-26. The simulator overrated it: see "Does the simulator predict the ladder?" in [FORGE.md](FORGE.md).
+
 **Mega Staraptor / Sylveon / Kingambit / Basculegion / Primarina** — `meta/ladder-hold/r35-*.txt` (Chandelure) and `r26-*.txt` (Dragalge). These are ladder opponents' teams, not ours. All their spreads are guesses and about a third of their items and moves come from usage data.
 - **Engine:** 76.6 ± 2.0 and 74.7 ± 2.0 on all 47 lists, against 74.7 for the two-Mega team in the same run (`results/engine/ladder-seeds-confirm.md`). They were picked from a 94-game screen of 65 teams (52 rebuilt ladder teams and 13 of ours), then re-tested on a new seed.
 - **Ladder, against our accounts:** the Dragalge version is 28-13, where the ratings predicted about 21 wins. The Chandelure version is 12-24, where they predicted about 14. So the ladder leans in favor of the first and says nothing special about the second.
-- The team-search tool is now looking for improvements, starting from the Dragalge version.
+- **First search for improvements (from the Dragalge version): nothing kept.** Its result, with Sneasler for Dragalge and Black Glasses on Kingambit, gained on the lists it practiced on and lost 9 points on unseen ladder teams at full strength. A second search, from the Chandelure version, also kept nothing: none of its 64 changes held up on fresh games. So both stay as the ladder players built them.
+
+**All of these at full strength** (360 games each, ±2.6, `results/engine/next-seed-strong.md`). The lists are the 25 held-out ladder opponents and the 19 fresh December lists. The two Staraptor / Sylveon teams are themselves among the 25, so their mirror matches are left out here for every team.
+
+| Team | Overall | Ladder opponents (23) | December lists (19) |
+|---|---|---|---|
+| Staraptor / Sylveon, Chandelure | **60.1** | 60.7 | 59.3 |
+| Staraptor / Sylveon, Dragalge | **57.8** | 56.1 | 60.0 |
+| Salamence / Kingambit / Arcanine | 55.2 | 54.1 | 56.7 |
+| Two-Mega Garchomp-Z | 52.9 | 54.1 | 51.3 |
+| Floette Goodstuff with Kingambit | 49.7 | 40.8 | 61.3 |
+
+The Chandelure team leads the two-Mega team by about 7 ± 4 points. The Kingambit Floette team is good against tournament lists and poor against these ladder teams, so expect less from it on the ladder than its 68.9 suggests.
 
 ---
 

@@ -1,0 +1,238 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732820112-agpmlts25akbl5qy31pcdvkqq9nf167pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T12:46:56.000Z",
+ "version": "1.4",
+ "arm": "erratic",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1615,
+  "ratingAfter": 1633,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Glimmora",
+   "Kingambit",
+   "Staraptor"
+  ],
+  "leads": [
+   "Glimmora",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield",
+     "Sludge Bomb",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Tailwind",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1576,
+  "preview": [
+   "Gengar",
+   "Incineroar",
+   "Rillaboom",
+   "Basculegion",
+   "Floette-Eternal",
+   "Dragonite"
+  ],
+  "brought": [
+   "Basculegion",
+   "Dragonite",
+   "Gengar"
+  ],
+  "leads": [
+   "Basculegion",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet",
+     "Liquidation",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Extreme Speed"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gengar",
+    "moves": [],
+    "item": "Gengarite",
+    "ability": null,
+    "mega": "Gengar-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:style=erratic:te=5",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2416",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.789",
+    "oppbring {\"mons\":[{\"name\":\"Gengar\",\"lead\":0.574,\"bring\":0.694},{\"name\":\"Incineroar\",\"lead\":0.415,\"bring\":0.756},{\"name\":\"Rillaboom\",\"lead\":0.340,\"bring\":0.731},{\"name\":\"Basculegion\",\"lead\":0.153,\"bring\":0.749},{\"name\":\"Floette-Eternal\",\"lead\":0.340,\"bring\":0.731},{\"name\":\"Dragonite\",\"lead\":0.178,\"bring\":0.339}],\"leads\":[{\"lead\":[\"Gengar\",\"Incineroar\"],\"p\":0.250},{\"lead\":[\"Gengar\",\"Rillaboom\"],\"p\":0.132},{\"lead\":[\"Gengar\",\"Floette-Eternal\"],\"p\":0.132},{\"lead\":[\"Rillaboom\",\"Floette-Eternal\"],\"p\":0.084},{\"lead\":[\"Gengar\",\"Basculegion\"],\"p\":0.051}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2416",
+     "p": 0.563
+    },
+    {
+     "choice": "team 4526",
+     "p": 0.281
+    },
+    {
+     "choice": "team 4612",
+     "p": 0.14
+    },
+    {
+     "choice": "team 3416",
+     "p": 0.016
+    }
+   ],
+   "memory": 9
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, switch 4",
+   "engine": true,
+   "info": [
+    "sims 67870 rows 70 cols 79 dets 4 value 0.810 time 2020 human 0.855"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, switch 4",
+     "p": 0.569
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.429
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 mega",
+   "engine": true,
+   "info": [
+    "belief 0.961",
+    "sims 60282 rows 47 cols 70 dets 4 value 0.873 time 2051 human 0.865"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 mega",
+     "p": 0.52
+    },
+    {
+     "choice": "move 2 2, move 2 mega",
+     "p": 0.355
+    },
+    {
+     "choice": "move 2 2, move 3 1 mega",
+     "p": 0.12
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.794",
+    "sims 49845 rows 43 cols 70 dets 4 value 0.801 time 2022 human 0.715"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 4",
+     "p": 0.663
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.187
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.084
+    },
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.067
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+// Builds games/ (Tyranitar's battles) into web/games.wasm, which the local app and the browser build both load.
+// Needs Rust with the wasm32-unknown-unknown target. The result is committed, so most people never run this.
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+const dir = path.join(import.meta.dirname, '../games');
+execFileSync('cargo', ['build', '--release', '--lib', '--target', 'wasm32-unknown-unknown'], { cwd: dir, stdio: 'inherit', env: { ...process.env, RUSTFLAGS: '-C target-feature=+simd128,+bulk-memory' } });
+const out = path.join(import.meta.dirname, '../web/games.wasm');
+copyFileSync(path.join(dir, 'target/wasm32-unknown-unknown/release/finder_games.wasm'), out);
+console.log(`web/games.wasm: ${(statSync(out).size / 1024).toFixed(0)} KB`);

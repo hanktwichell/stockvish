@@ -1,0 +1,128 @@
+|t:|1798000853
+|gametype|doubles
+|player|p1|Opponent|1|1733
+|player|p2|Stockvishy|266|1934
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798000862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Gardevoir|Snow Warning|Trace|[from] ability: Trace|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798000873
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu|[spread] 
+|-activate|p2b: Raichu|move: Protect
+|-immune|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798000875
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Gardevoir|Expanding Force|p2b: Ceruledge|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Ceruledge|32/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|69/150|[from] item: Sitrus Berry
+|move|p1b: Indeedee|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|8/150
+|-unboost|p2b: Ceruledge|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798000878
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|turn|3
+|
+|t:|1798000882
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Talonflame
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Talonflame|67/100
+|move|p1a: Talonflame|Flare Blitz|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p1b: Indeedee|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Talonflame
+|-damage|p1a: Talonflame|0 fnt
+|faint|p1a: Talonflame
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798000884
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1798000887
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|13/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] p2a
+|-immune|p2b: Ninetales
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|193/207
+|-damage|p1a: Regidrago|3/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798000891
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|159/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|win|Stockvishy

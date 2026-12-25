@@ -1,0 +1,228 @@
+|t:|1798074159
+|gametype|doubles
+|player|p1|Stockvishy|266|1684
+|player|p2|Opponent|169|1680
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798074167
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|177/177
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798074170
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|68/100
+|move|p1a: Froslass|Blizzard|p2a: Charizard|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-miss|p1a: Froslass|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|73/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798074173
+|switch|p1b: Heatran|Heatran, L50, F|168/168
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|150/168
+|move|p2a: Charizard|Heat Wave|p1b: Heatran|[spread] 
+|-activate|p1a: Froslass|move: Protect
+|-start|p1b: Heatran|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Heatran|160/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798074177
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Charizard|Heat Wave|p1b: Heatran|[spread] p1a
+|-immune|p1b: Heatran|[from] ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|15/207
+|move|p1b: Heatran|Heat Wave|p2a: Charizard|[spread] p2a
+|-miss|p1b: Heatran|p2b: Rillaboom
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|53/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran|[miss]
+|-miss|p2b: Rillaboom|p1b: Heatran
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Heatran|168/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|27/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798074180
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Heatran|Heat Wave|p2a: Charizard|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Kingambit|Iron Head|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|39/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798074182
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798074185
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798074187
+|switch|p1a: Froslass|Froslass-Mega, L50, F|177/177
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|6
+|
+|t:|1798074190
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Sneasler|Rock Tomb|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|97/177
+|-unboost|p1a: Froslass|spe|1
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Sneasler|50/100g
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798074194
+|switch|p1b: Heatran|Heatran, L50, F|168/168
+|move|p2b: Sneasler|Rock Tomb|p1b: Heatran
+|-damage|p1b: Heatran|130/168
+|-unboost|p1b: Heatran|spe|1
+|move|p2a: Regidrago|Dragon Energy|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Heatran|51/168
+|faint|p1a: Froslass
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798074194
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|turn|8
+|
+|t:|1798074197
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798074201
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798074202
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|53/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|10
+|
+|t:|1798074205
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Sneasler|Rock Tomb|p1a: Basculegion
+|-damage|p1a: Basculegion|137/197
+|-unboost|p1a: Basculegion|spe|1
+|move|p1a: Basculegion|Last Respects|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798074209
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion|[miss]
+|-miss|p2b: Sneasler|p1a: Basculegion
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

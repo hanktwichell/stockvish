@@ -1,0 +1,186 @@
+|t:|1797928470
+|gametype|doubles
+|player|p1|Stockvishy|266|1468
+|player|p2|Opponent|169|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1797928496
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797928507
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Rillaboom|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|87/100
+|cant|p2a: Ninetales|flinch
+|move|p2b: Garchomp|Draco Meteor|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|93/168
+|-unboost|p2b: Garchomp|spa|2
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797928517
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Ninetales
+|-damage|p2a: Ninetales|51/100
+|move|p1a: Dragonite|Heat Wave|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797928518
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|3
+|
+|t:|1797928528
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Rillaboom|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|73/168
+|cant|p1a: Dragonite|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|38/100
+|-damage|p1b: Rillaboom|169/207|[from] Recoil
+|move|p2b: Garchomp|Draco Meteor|p1a: Dragonite|[miss]
+|-miss|p2b: Garchomp|p1a: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|181/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797928539
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|49/100
+|
+|t:|1797928542
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210|[from] U-turn
+|move|p2a: Rillaboom|U-turn|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|182/210
+|
+|t:|1797928542
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] U-turn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|195/210|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1797928553
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Garchomp|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|65/155
+|-unboost|p2b: Garchomp|spa|2
+|
+|-weather|none
+|-heal|p1a: Sneasler|74/155|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1797928555
+|switch|p1b: Rillaboom|Rillaboom, L50, M|181/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1797928566
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Sneasler|Dire Claw|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1a: Sneasler|83/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|193/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797928566
+|switch|p2a: Rillaboom|Rillaboom, L50, M|49/100
+|turn|7
+|
+|t:|1797928577
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|47/155
+|move|p2b: Garchomp|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1b: Rillaboom|170/207|[from] Recoil
+|
+|-heal|p2a: Rillaboom|55/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|182/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797928578
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|73/168
+|turn|8
+|
+|t:|1797928580
+|move|p2a: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|149/207
+|move|p1a: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|20/100y
+|move|p1b: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Stockvishy

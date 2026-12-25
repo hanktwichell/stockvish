@@ -1,0 +1,474 @@
+{
+ "made": "2026-12-24",
+ "features": [
+  "log human",
+  "given up",
+  "given up, first 5 points",
+  "given up, log odds",
+  "engine's pick",
+  "engine's mix",
+  "switches",
+  "Protects",
+  "Mega Evolves",
+  "frees a Choice item"
+ ],
+ "weights": {
+  "people": [
+   0.638,
+   -0.415,
+   -0.7304,
+   -0.7265,
+   -0.2465,
+   0.4451,
+   0.8261,
+   0.789,
+   -0.103,
+   0.115
+  ],
+  "engines": [
+   0.4093,
+   -0.6851,
+   -0.5728,
+   -1.0849,
+   0.2327,
+   0.1414,
+   0.8049,
+   0.9505,
+   0.4238,
+   -0.6873
+  ]
+ },
+ "people": {
+  "phi": 1.7,
+  "tau": 0.035,
+  "count": 249,
+  "highest": [
+   2.87,
+   2.71,
+   2.68,
+   2.66,
+   2.49,
+   2.42,
+   2.11,
+   2.0,
+   1.89,
+   1.75,
+   1.72,
+   1.66,
+   1.58,
+   1.57,
+   1.57,
+   1.53,
+   1.5,
+   1.49,
+   1.49,
+   1.45,
+   1.43,
+   1.41,
+   1.41,
+   1.39
+  ]
+ },
+ "variance": 0.3125,
+ "engines": {
+  "mean": 0.1205,
+  "variance": 0.3389,
+  "phi": 0.65,
+  "tau": 0.115
+ },
+ "followers": {
+  "mean": 0.4783,
+  "variance": 0.3266,
+  "phi": 0.9,
+  "tau": 0.14
+ },
+ "caught": [
+  [
+   13.8,
+   2.1
+  ],
+  [
+   27.6,
+   5.0
+  ],
+  [
+   41.4,
+   6.9
+  ],
+  [
+   55.2,
+   9.3
+  ],
+  [
+   69.0,
+   12.0
+  ],
+  [
+   82.9,
+   14.5
+  ],
+  [
+   110.5,
+   19.7
+  ],
+  [
+   138.1,
+   25.0
+  ],
+  [
+   165.7,
+   29.7
+  ],
+  [
+   220.9,
+   38.1
+  ],
+  [
+   276.2,
+   45.6
+  ],
+  [
+   414.3,
+   59.3
+  ]
+ ],
+ "followed": [
+  [
+   10.5,
+   33.7
+  ],
+  [
+   21.1,
+   73.2
+  ],
+  [
+   31.6,
+   92.0
+  ],
+  [
+   42.2,
+   98.1
+  ],
+  [
+   52.7,
+   99.7
+  ],
+  [
+   63.3,
+   100.0
+  ],
+  [
+   84.4,
+   100.0
+  ],
+  [
+   105.5,
+   100.0
+  ],
+  [
+   126.6,
+   100.0
+  ],
+  [
+   168.8,
+   100.0
+  ],
+  [
+   211.0,
+   100.0
+  ],
+  [
+   316.5,
+   100.0
+  ]
+ ],
+ "least": 50,
+ "power": [
+  {
+   "name": "Follows Stockvish every turn",
+   "by": [
+    [
+     1,
+     34
+    ],
+    [
+     2,
+     73
+    ],
+    [
+     3,
+     92
+    ],
+    [
+     5,
+     100
+    ],
+    [
+     8,
+     100
+    ],
+    [
+     12,
+     100
+    ],
+    [
+     20,
+     100
+    ]
+   ]
+  },
+  {
+   "name": "... on half the turns",
+   "by": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     8,
+     47
+    ],
+    [
+     12,
+     65
+    ],
+    [
+     20,
+     85
+    ]
+   ]
+  },
+  {
+   "name": "... on a quarter",
+   "by": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     20,
+     31
+    ]
+   ]
+  },
+  {
+   "name": "Dragonite itself",
+   "by": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     8,
+     31
+    ],
+    [
+     12,
+     46
+    ],
+    [
+     20,
+     69
+    ]
+   ]
+  },
+  {
+   "name": "Tyranitar itself",
+   "by": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     20,
+     47
+    ]
+   ]
+  },
+  {
+   "name": "Salamence itself",
+   "by": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     20,
+     21
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "key": "top",
+   "name": "Tournament players, finished in the top 16",
+   "turns": 1951,
+   "givenUp": 8.4,
+   "error": 0.6,
+   "picks": 22.2,
+   "top3": 39.0,
+   "blunders": 20.1
+  },
+  {
+   "key": "all",
+   "name": "Tournament players, all",
+   "turns": 3564,
+   "givenUp": 8.84,
+   "error": 0.43,
+   "picks": 20.5,
+   "top3": 37.5,
+   "blunders": 21.6
+  },
+  {
+   "key": "ladder",
+   "name": "Best rated on the best-of-three ladder",
+   "turns": 615,
+   "givenUp": 8.07,
+   "error": 0.94,
+   "picks": 22.1,
+   "top3": 38.2,
+   "blunders": 19.8
+  },
+  {
+   "key": "engines",
+   "name": "Engines, all three",
+   "turns": 923,
+   "givenUp": 6.44,
+   "error": 0.63,
+   "picks": 27.0,
+   "top3": 47.3,
+   "blunders": 14.8,
+   "engine": true
+  },
+  {
+   "key": "dragonite",
+   "name": "Stockvish Dragonite",
+   "turns": 269,
+   "givenUp": 4.52,
+   "error": 0.81,
+   "picks": 33.8,
+   "top3": 56.9,
+   "blunders": 8.6,
+   "engine": true
+  },
+  {
+   "key": "tyranitar",
+   "name": "Stockvish Tyranitar",
+   "turns": 265,
+   "givenUp": 6.76,
+   "error": 1.1,
+   "picks": 26.0,
+   "top3": 47.9,
+   "blunders": 17.0,
+   "engine": true
+  },
+  {
+   "key": "salamence",
+   "name": "Stockvish Salamence",
+   "turns": 389,
+   "givenUp": 7.55,
+   "error": 0.93,
+   "picks": 22.9,
+   "top3": 40.4,
+   "blunders": 17.7,
+   "engine": true
+  }
+ ],
+ "text": {
+  "human": "The best people give up about 8 to 9 points of win chance a turn against the engine’s best play. That isn’t 8 points of mistakes: a turn is a guessing game, a good player mixes several plays, and even Stockvish Dragonite gives up 4.5 when it’s judged like this. People who finish higher play a little better, but only by about a point.",
+  "groups": "Best-of-three games with open sheets, December 2026, on turns where the game was still open. ± is the 95% margin. The judge is a build of Dragonite, which flatters engines, Dragonite most of all.",
+  "trust": [
+   "<b>It notices copying, not talent.</b> Somebody who plays Stockvish’s move every turn stands out within a few matches. Help on a quarter of the turns mostly doesn’t show, even after 20.",
+   "<b>That’s the best case.</b> The advice came from the same engine that judges, and was put in place of tournament players’ own moves. Nobody known to have had help was in the data.",
+   "<b>Other engines are hard to see.</b> We tested three, all ours, with about one team each. Bots written by others play about as well as people do, and go unnoticed.",
+   "<b>Most flags would be wrong.</b> If 1 player in 100 copied every move, about 1 flag in 4 would be right after two or three matches. For our engines playing on their own it’s about 1 in 10, after 12 matches.",
+   "<b>Winning doesn’t set it off.</b> None of the 185 matches by players who finished in a top 16 scored over 2.33.",
+   "<b>Normal habits are allowed for.</b> Switching out to reset a Choice item is part of the model of human play. And each turn is judged with the stat points a player could have worked out by then."
+  ]
+ }
+}

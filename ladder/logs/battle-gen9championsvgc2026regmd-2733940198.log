@@ -1,0 +1,194 @@
+|t:|1798140790
+|gametype|doubles
+|player|p1|Stockvishy|266|1630
+|player|p2|Opponent|169|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798140816
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798140827
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Blizzard|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|144/196
+|-damage|p1b: Golisopod|142/182
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Snarl|p2b: Froslass|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Heatran|88/100
+|-damage|p2b: Froslass|75/100
+|-unboost|p2a: Heatran|spa|1
+|-unboost|p2b: Froslass|spa|1
+|move|p2a: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|86/196
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798140838
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1a: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Heatran|Heat Wave|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Pelipper|154/166
+|-damage|p1b: Golisopod|58/182
+|move|p1b: Golisopod|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|30/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|36/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|94/100|[from] Grassy Terrain
+|-heal|p1b: Golisopod|69/182|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798140848
+|switch|p2b: Froslass|Froslass-Mega, L50, F|75/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p2a: Heatran|Heat Wave|p1b: Golisopod|[spread] 
+|-activate|p1a: Pelipper|move: Wide Guard
+|-activate|p1b: Golisopod|move: Wide Guard
+|move|p1b: Golisopod|Iron Head|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1b: Golisopod|80/182|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798140849
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798140859
+|switch|p1a: Archaludon|Archaludon, L50, M|86/196
+|move|p2b: Basculegion|Aqua Jet|p1b: Golisopod
+|-damage|p1b: Golisopod|46/182
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Heatran|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Archaludon|55/196
+|-damage|p1b: Golisopod|0 fnt
+|-status|p1a: Archaludon|brn
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|67/196 brn|[from] Grassy Terrain
+|-damage|p1a: Archaludon|55/196 brn|[from] brn
+|upkeep
+|
+|t:|1798140862
+|switch|p1b: Pelipper|Pelipper, L50, M|154/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|5
+|
+|t:|1798140873
+|move|p1b: Pelipper|Helping Hand|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Helping Hand|[of] p1b: Pelipper
+|move|p2b: Basculegion|Last Respects|p1b: Pelipper
+|-damage|p1b: Pelipper|36/166
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798140874
+|switch|p2b: Rillaboom|Rillaboom, L50, M|36/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798140884
+|move|p2b: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Basculegion|171/195|[from] Recoil
+|move|p2a: Heatran|Heat Wave|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|152/195
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|164/195|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798140889
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798140894
+|move|p1a: Basculegion|Wave Crash|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1a: Basculegion|99/195|[from] Recoil
+|
+|win|Stockvishy

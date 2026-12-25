@@ -1,0 +1,193 @@
+|t:|1798104579
+|gametype|doubles
+|player|p1|Opponent|169|1774
+|player|p2|Stockvishy|266|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798104606
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798104618
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Pelipper|Protect|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|83/100
+|move|p2a: Raichu|Focus Blast|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sinistcha|89/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798104631
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Raichu|Zap Cannon|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|56/100
+|-status|p1a: Sinistcha|par
+|move|p1b: Pelipper|Hurricane|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|46/204
+|move|p2b: Rillaboom|Wood Hammer|p1b: Pelipper
+|-enditem|p1b: Pelipper|Focus Sash
+|-damage|p1b: Pelipper|1/100
+|-damage|p2b: Rillaboom|1/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|13/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|62/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798104644
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|move|p2a: Raichu|Focus Blast|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|cant|p1a: Sinistcha|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sinistcha|68/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798104657
+|switch|p1b: Swampert|Swampert, L50, M|100/100
+|turn|4
+|
+|t:|1798104670
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1b: Swampert|Swampert-Mega, L50, M
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Swampert|Ice Punch|p2b: Salamence
+|-supereffective|p2b: Salamence|2
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798104672
+|switch|p2b: Rillaboom|Rillaboom, L50, M|13/204
+|turn|5
+|
+|t:|1798104684
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1a: Sinistcha|Sinistcha, L50|68/100 par
+|move|p1b: Swampert|Protect|p1b: Swampert
+|-singleturn|p1b: Swampert|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Swampert
+|-activate|p1b: Swampert|move: Protect
+|
+|-weather|none
+|-heal|p2b: Rillaboom|25/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|74/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798104695
+|move|p1b: Swampert|Earthquake|p2a: Annihilape|[spread] p1a,p2a,p2b
+|-resisted|p1a: Sinistcha|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p1a: Sinistcha|55/100 par
+|-damage|p2a: Annihilape|82/187
+|-damage|p2b: Rillaboom|0 fnt
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|128/187|[from] item: Sitrus Berry
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|upkeep
+|
+|t:|1798104696
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|7
+|
+|t:|1798104707
+|move|p1b: Swampert|Protect|p1b: Swampert
+|-singleturn|p1b: Swampert|Protect
+|move|p2b: Raichu|Fake Out|p1b: Swampert
+|-activate|p1b: Swampert|move: Protect
+|cant|p1a: Sinistcha|par
+|move|p2a: Annihilape|Drain Punch|p1b: Swampert
+|-activate|p1b: Swampert|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798104718
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Annihilape|Drain Punch|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Swampert|Earthquake|p2a: Annihilape|[spread] p1a,p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|35/100 par
+|-damage|p2a: Annihilape|58/187
+|-enditem|p1a: Sinistcha|Sitrus Berry|[eat]
+|-heal|p1a: Sinistcha|60/100 par|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|9
+|
+|t:|1798104726
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Annihilape|Rage Fist|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Swampert|Earthquake|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Raichu|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Annihilape
+|faint|p2b: Raichu
+|
+|win|Opponent

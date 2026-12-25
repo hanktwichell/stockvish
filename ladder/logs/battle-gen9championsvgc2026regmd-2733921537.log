@@ -1,0 +1,165 @@
+|t:|1798137828
+|gametype|doubles
+|player|p1|Stockvishy|266|1727
+|player|p2|Opponent|265|1564
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798137839
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798137858
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|50/100g
+|-damage|p2b: Excadrill|39/100
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: Excadrill|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|move|p2a: Tyranitar|Knock Off|p1b: Regidrago
+|-damage|p1b: Regidrago|76/277
+|-enditem|p1b: Regidrago|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p1b: Regidrago|59/277|[from] Sandstorm
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798137860
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|turn|2
+|
+|t:|1798137876
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798137876
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|turn|3
+|
+|t:|1798137892
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Charizard|Weather Ball|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Milotic|Icy Wind|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Charizard|138/155
+|-unboost|p1a: Charizard|spe|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798137893
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798137906
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Milotic|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|77/100
+|move|p2a: Milotic|Icy Wind|p1a: Charizard|[spread] p1a,p1b
+|-damage|p1a: Charizard|120/155
+|-damage|p1b: Sneasler|133/155
+|-unboost|p1a: Charizard|spe|1
+|-unboost|p1b: Sneasler|spe|1
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798137918
+|switch|p1a: Regidrago|Regidrago, L50|59/277
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798137918
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|120/155
+|turn|6
+|
+|t:|1798137930
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Charizard|Heat Wave|p2a: Milotic|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|52/100
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Milotic
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798137937
+|move|p1a: Charizard|Heat Wave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|Stockvishy

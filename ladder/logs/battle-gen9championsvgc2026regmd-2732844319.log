@@ -1,0 +1,231 @@
+|t:|1797947959
+|gametype|doubles
+|player|p1|Stockvishy|266|1728
+|player|p2|Opponent|2|1663
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1797947981
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1797948001
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Swampert|Ice Punch|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Swampert
+|-damage|p1a: Swampert|120/177
+|move|p1b: Politoed|Weather Ball|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797948029
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Swampert|Ice Punch|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|41/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Swampert|[miss]
+|-miss|p2a: Regidrago|p1a: Swampert
+|move|p1b: Politoed|Weather Ball|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|20/100r
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797948041
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Swampert
+|-damage|p1a: Swampert|65/177
+|move|p1a: Swampert|High Horsepower|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Politoed|Hypnosis|p2b: Whimsicott|[miss]
+|-miss|p1b: Politoed|p2b: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797948050
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p2b: Whimsicott|Moonblast|p1a: Swampert
+|-damage|p1a: Swampert|11/177
+|move|p1a: Swampert|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Politoed|Hypnosis|p2b: Whimsicott
+|-status|p2b: Whimsicott|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797948051
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1797948057
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Rillaboom|Fake Out|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|cant|p2b: Whimsicott|slp
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1797948059
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|6
+|
+|t:|1797948064
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p1a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-curestatus|p2b: Whimsicott|slp|[msg]
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1797948070
+|detailschange|p2a: Heatran|Heatran-Mega, L50, F
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p2b: Whimsicott|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|142/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Heatran
+|-damage|p2a: Heatran|48/100
+|move|p2a: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Politoed|Weather Ball|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1797948073
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|8
+|
+|t:|1797948077
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|89/100
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Politoed|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|95/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1797948079
+|cant|p2a: Rillaboom|slp
+|move|p2b: Whimsicott|Moonblast|p1b: Incineroar
+|-damage|p1b: Incineroar|139/202
+|move|p1a: Politoed|Weather Ball|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|63/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-damage|p1b: Incineroar|110/202|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|100/100 slp|[from] Grassy Terrain
+|-heal|p1b: Incineroar|122/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1797948081
+|cant|p2a: Rillaboom|slp
+|move|p1a: Politoed|Weather Ball|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|82/100 slp
+|move|p1b: Incineroar|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|-weather|none
+|upkeep
+|turn|11
+|
+|t:|1797948083
+|-curestatus|p2a: Rillaboom|slp|[msg]
+|move|p2a: Rillaboom|High Horsepower|p1b: Incineroar|[miss]
+|-miss|p2a: Rillaboom|p1b: Incineroar
+|move|p1a: Politoed|Perish Song|p1a: Politoed
+|-start|p1a: Politoed|perish3|[silent]
+|-start|p1b: Incineroar|perish3|[silent]
+|-start|p2a: Rillaboom|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|66/202|[from] Recoil
+|
+|win|Stockvishy

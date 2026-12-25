@@ -1,0 +1,191 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2732863127-h1lnugcs7edhj28pl7vrl84sn6ub36vpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-22T14:48:12.000Z",
+ "version": "1.4",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+  "ratingBefore": 1544,
+  "ratingAfter": 1558,
+  "preview": [
+   "Raichu",
+   "Staraptor",
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Milotic",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Raichu",
+   "Gholdengo"
+  ],
+  "leads": [
+   "Raichu",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Make It Rain",
+     "Shadow Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1444,
+  "preview": [
+   "Staraptor",
+   "Raichu",
+   "Glimmora",
+   "Ceruledge",
+   "Kingambit",
+   "Ninetales-Alola"
+  ],
+  "brought": [
+   "Raichu",
+   "Glimmora",
+   "Kingambit"
+  ],
+  "leads": [
+   "Raichu",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=2400:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.4.json:pick=max:style=greedy:te=5",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1436",
+   "engine": true,
+   "info": [
+    "playouts 12148 value 0.711",
+    "oppbring {\"mons\":[{\"name\":\"Staraptor\",\"lead\":0.199,\"bring\":0.405},{\"name\":\"Raichu\",\"lead\":0.595,\"bring\":0.774},{\"name\":\"Glimmora\",\"lead\":0.183,\"bring\":0.363},{\"name\":\"Ceruledge\",\"lead\":0.286,\"bring\":0.669},{\"name\":\"Kingambit\",\"lead\":0.361,\"bring\":0.920},{\"name\":\"Ninetales-Alola\",\"lead\":0.376,\"bring\":0.868}],\"leads\":[{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.172},{\"lead\":[\"Raichu\",\"Ninetales-Alola\"],\"p\":0.158},{\"lead\":[\"Raichu\",\"Ceruledge\"],\"p\":0.134},{\"lead\":[\"Staraptor\",\"Raichu\"],\"p\":0.066},{\"lead\":[\"Raichu\",\"Glimmora\"],\"p\":0.064}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1436",
+     "p": 0.35
+    },
+    {
+     "choice": "team 4623",
+     "p": 0.293
+    },
+    {
+     "choice": "team 2513",
+     "p": 0.248
+    },
+    {
+     "choice": "team 1534",
+     "p": 0.07
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.039
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1 mega, move 1",
+   "engine": true,
+   "info": [
+    "sims 69191 rows 61 cols 84 dets 4 value 0.658 time 2054 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1 mega, move 1",
+     "p": 0.593
+    },
+    {
+     "choice": "move 3 2 mega, move 1",
+     "p": 0.407
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 95168 rows 47 cols 39 dets 4 value 0.824 time 2009 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

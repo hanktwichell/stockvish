@@ -1,0 +1,236 @@
+|t:|1798152443
+|gametype|doubles
+|player|p1|Opponent|2|1655
+|player|p2|StockvishSalamence|1|1787
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798152457
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798152462
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Gengar|Shadow Ball|p1b: Charizard
+|-crit|p1b: Charizard
+|-damage|p1b: Charizard|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798152467
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2b: Gengar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|101/172
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Incineroar|Parting Shot|p1a: Whimsicott
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1a: Whimsicott|spa|1
+|
+|t:|1798152468
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171|[from] Parting Shot
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798152468
+|switch|p2b: Incineroar|Incineroar, L50, M|101/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1798152474
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Gardevoir
+|-damage|p2a: Gardevoir|134/171
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798152479
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Incineroar|Throat Chop|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798152480
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798152485
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|move|p1a: Whimsicott|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|136/187
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798152491
+|move|p2b: Incineroar|Parting Shot|p1b: Regidrago
+|-unboost|p1b: Regidrago|atk|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|t:|1798152492
+|switch|p2b: Gardevoir|Gardevoir, L50, F|134/171|[from] Parting Shot
+|-ability|p2b: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p1b: Regidrago
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|36/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Regidrago|Dragon Energy|p2b: Gardevoir|[spread] p2a
+|-immune|p2b: Gardevoir
+|-damage|p2a: Sneasler|81/187
+|-damage|p1b: Regidrago|27/100|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|35/187
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798152497
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798152502
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Sneasler|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Whimsicott
+|move|p2b: Gardevoir|Trick Room|p2b: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2b: Gardevoir
+|
+|upkeep
+|
+|t:|1798152503
+|switch|p1a: Regidrago|Regidrago, L50|27/100
+|turn|9
+|
+|t:|1798152509
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|turn|10
+|
+|t:|1798152514
+|move|p2b: Gardevoir|Expanding Force|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|76/100
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gardevoir
+|-supereffective|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|move|p2a: Sneasler|Dire Claw|p2: Gardevoir|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798152515
+|switch|p2b: Incineroar|Incineroar, L50, M|101/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Gholdengo|atk|1
+|turn|11
+|
+|t:|1798152521
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Incineroar|Throat Chop|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798152526
+|move|p2b: Incineroar|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|StockvishSalamence

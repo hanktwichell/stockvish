@@ -1,0 +1,175 @@
+|t:|1798100782
+|gametype|doubles
+|player|p1|Stockvishy|266|1658
+|player|p2|Opponent|102|1698
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tatsugiri-Stretchy, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Terrakion, L50|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Tauros-Paldea-Aqua, L50, M|
+|teampreview|4
+|
+|t:|1798100790
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Terrakion|Terrakion, L50|100/100
+|turn|1
+|
+|t:|1798100814
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Terrakion|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|63/224
+|-unboost|p2b: Terrakion|def|1
+|-unboost|p2b: Terrakion|spd|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|119/224|[from] item: Sitrus Berry
+|-damage|p2b: Terrakion|90/100|[from] item: Life Orb
+|move|p2a: Gholdengo|Make It Rain|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Golisopod|127/182
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Farigiraf
+|move|p1b: Golisopod|Iron Head|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|64/100
+|
+|upkeep
+|
+|t:|1798100816
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|player|p1|
+|
+|t:|1798100841
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Tatsugiri|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1a: Basculegion|Aqua Jet|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|94/100
+|move|p1b: Golisopod|Leech Life|p2b: Dondozo
+|-damage|p2b: Dondozo|70/100
+|-heal|p1b: Golisopod|155/182|[from] drain|[of] p2b: Dondozo
+|
+|-heal|p2b: Dondozo|76/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798100861
+|switch|p1a: Archaludon|Archaludon, L50, F|196/196
+|move|p2b: Dondozo|Earthquake|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|72/196
+|-damage|p1b: Golisopod|104/182
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2b: Dondozo
+|-damage|p2b: Dondozo|54/100
+|-heal|p1b: Golisopod|129/182|[from] drain|[of] p2b: Dondozo
+|
+|-heal|p2b: Dondozo|60/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798100870
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Archaludon|Aura Sphere|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798100878
+|move|p2b: Dondozo|Wave Crash|p1b: Golisopod
+|-damage|p1b: Golisopod|5/182
+|-damage|p2b: Dondozo|48/100|[from] Recoil
+|move|p1a: Archaludon|Dragon Pulse|p2b: Dondozo
+|-damage|p2b: Dondozo|25/100
+|move|p1b: Golisopod|Leech Life|p2b: Dondozo
+|-damage|p2b: Dondozo|4/100
+|-heal|p1b: Golisopod|30/182|[from] drain|[of] p2b: Dondozo
+|
+|-heal|p2b: Dondozo|10/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798100887
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|16/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798100895
+|move|p2b: Dondozo|Earthquake|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1a: Archaludon
+|faint|p1b: Golisopod
+|
+|-heal|p2b: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798100897
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798100901
+|move|p2b: Dondozo|Earthquake|p1a: Basculegion
+|-damage|p1a: Basculegion|34/195
+|move|p1a: Basculegion|Last Respects|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|upkeep
+|
+|t:|1798100902
+|switch|p2b: Gholdengo|Gholdengo, L50|64/100
+|turn|9
+|
+|t:|1798100909
+|detailschange|p2a: Tatsugiri|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p2b: Gholdengo|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

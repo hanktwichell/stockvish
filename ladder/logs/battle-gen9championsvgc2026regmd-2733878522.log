@@ -1,0 +1,262 @@
+|t:|1798131015
+|gametype|doubles
+|player|p1|Opponent|102|1743
+|player|p2|StockvishTyranitar|170|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798131023
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|switch|p2b: Milotic|Milotic, L50, F|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798131026
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2a: Ninetales|Blizzard|p1a: Charizard|[spread] p1a,p1b
+|-damage|p1a: Charizard|55/100
+|-damage|p1b: Sneasler|50/100g
+|move|p1b: Sneasler|Gunk Shot|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Milotic|Hypnosis|p1a: Charizard
+|-status|p1a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798131028
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|turn|2
+|
+|t:|1798131030
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|72/100
+|move|p1b: Sneasler|Throat Chop|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|48/182
+|-start|p2a: Ceruledge|Throat Chop|[silent]
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|93/182|[from] item: Sitrus Berry
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798131032
+|cant|p1b: Sneasler|slp
+|move|p2b: Milotic|Hypnosis|p1a: Primarina
+|-status|p1a: Primarina|slp|[from] move: Hypnosis
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|43/100 slp
+|-heal|p2a: Ceruledge|120/182|[from] drain|[of] p1a: Primarina
+|cant|p1a: Primarina|slp
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Ceruledge|Throat Chop|[silent]
+|upkeep
+|turn|4
+|
+|t:|1798131035
+|-curestatus|p1b: Sneasler|slp|[msg]
+|move|p1b: Sneasler|Throat Chop|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Milotic|Muddy Water|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|34/100 slp
+|-damage|p1b: Sneasler|15/100
+|-unboost|p1b: Sneasler|accuracy|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|cant|p1a: Primarina|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798131035
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|turn|5
+|
+|t:|1798131037
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|-curestatus|p1a: Primarina|slp|[msg]
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798131039
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|125/200
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p2b: Milotic|137/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798131041
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|cant|p1b: Sneasler|slp
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|149/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798131044
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|cant|p1b: Sneasler|slp
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Milotic|Muddy Water|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Milotic|161/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131045
+|switch|p1b: Charizard|Charizard, L50, F|55/100 slp
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|9
+|
+|t:|1798131047
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Milotic|50/200
+|cant|p1b: Charizard|slp
+|move|p2b: Milotic|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|62/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798131049
+|cant|p1a: Regidrago|slp
+|move|p2a: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|55/100 slp
+|cant|p1b: Charizard|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|74/200|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798131052
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|-curestatus|p1a: Regidrago|slp|[msg]
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-damage|p2a: Raichu|82/167
+|-damage|p2b: Milotic|11/200
+|move|p2a: Raichu|Zap Cannon|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|46/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|23/200|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798131054
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Raichu|6/167
+|move|p2a: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|10/100
+|-status|p1a: Regidrago|par
+|move|p1b: Charizard|Heat Wave|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|35/200|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798131056
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|move|p1b: Charizard|Weather Ball|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent

@@ -1,0 +1,178 @@
+|t:|1797919930
+|gametype|doubles
+|player|p1|Stockvishy|266|1404
+|player|p2|Opponent|169|1586
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sinistcha, L50|
+|teampreview|4
+|
+|t:|1797919935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|turn|1
+|
+|t:|1797919938
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Milotic|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|85/100
+|move|p2b: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|191/227
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797919940
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|-damage|p1b: Basculegion|169/227|[from] item: Life Orb
+|move|p2a: Excadrill|Iron Head|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2b: Milotic|Scald|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1797919942
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Milotic|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|71/100
+|move|p2b: Milotic|Icy Wind|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1a: Froslass|138/147
+|-damage|p1b: Basculegion|152/227
+|-unboost|p1a: Froslass|spe|1
+|-unboost|p1b: Basculegion|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797919945
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Milotic|96/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Basculegion|Aqua Jet|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|85/100
+|-damage|p1b: Basculegion|115/227|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|-damage|p1b: Basculegion|93/227|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2a: Sinistcha|[spread] p2a,p2b
+|-supereffective|p2a: Sinistcha|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p2b: Milotic|81/100
+|faint|p2a: Sinistcha
+|move|p2b: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|61/227
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797919945
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|5
+|
+|t:|1797919948
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Milotic|Scald|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|27/227
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Froslass|129/147|[from] Sandstorm
+|-damage|p2b: Milotic|75/100|[from] Sandstorm
+|-damage|p1b: Basculegion|13/227|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1797919950
+|move|p1b: Basculegion|Aqua Jet|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|51/100
+|-damage|p1b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p1b: Basculegion
+|move|p1a: Froslass|Destiny Bond|p1a: Froslass
+|-singlemove|p1a: Froslass|Destiny Bond
+|move|p2a: Tyranitar|Rock Slide|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-activate|p1a: Froslass|move: Destiny Bond
+|faint|p2a: Tyranitar
+|move|p2b: Milotic|Scald|p1: Froslass|[notarget]
+|-fail|p2b: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|69/100|[from] Sandstorm
+|upkeep
+|
+|t:|1797919953
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Excadrill|Excadrill, L50, F|1/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen2|[silent]
+|turn|7
+|
+|t:|1797919957
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Staraptor|Brave Bird|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1a: Staraptor|146/192|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,177 @@
+|t:|1797998278
+|gametype|doubles
+|player|p1|Opponent|169|1652
+|player|p2|Stockvishy|266|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1797998286
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1b: Sneasler
+|turn|1
+|
+|t:|1797998289
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Energy|p2b: Indeedee|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Indeedee|66/154
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|-heal|p2b: Indeedee|75/154|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797998291
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|154/171
+|cant|p2a: Gardevoir|flinch
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Incineroar|30/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|73/172|[from] item: Sitrus Berry
+|
+|-heal|p2a: Gardevoir|164/171|[from] Grassy Terrain
+|-heal|p2b: Incineroar|83/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797998294
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Gardevoir
+|-damage|p2a: Gardevoir|112/171
+|move|p2a: Gardevoir|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-damage|p1a: Whimsicott|25/100
+|-damage|p1b: Rillaboom|66/100
+|move|p2b: Incineroar|Parting Shot|p1b: Rillaboom
+|-unboost|p1b: Rillaboom|atk|1
+|-unboost|p1b: Rillaboom|spa|1
+|
+|t:|1797998296
+|switch|p2b: Regidrago|Regidrago, L50|275/275|[from] Parting Shot
+|
+|-heal|p1b: Rillaboom|72/100|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|122/171|[from] Grassy Terrain
+|-heal|p1a: Whimsicott|31/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797998298
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Gardevoir
+|-damage|p2a: Gardevoir|83/171
+|move|p2b: Regidrago|Dragon Energy|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Rillaboom|1/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Regidrago|265/275|[from] Grassy Terrain
+|-heal|p2a: Gardevoir|93/171|[from] Grassy Terrain
+|-heal|p1a: Whimsicott|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797998298
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1797998300
+|switch|p2b: Indeedee|Indeedee-F, L50, F|75/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Whimsicott|Encore|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Psychic Terrain
+|move|p2a: Gardevoir|Expanding Force|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797998300
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797998302
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|5/154
+|move|p1b: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Gardevoir|Trick Room|p2a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1797998304
+|switch|p2b: Regidrago|Regidrago, L50|265/275
+|turn|7
+|
+|t:|1797998307
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Regidrago
+|-damage|p1a: Regidrago|62/100
+|-damage|p2b: Regidrago|238/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|turn|8
+|
+|t:|1797998309
+|switch|p2a: Incineroar|Incineroar, L50, F|83/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|211/275|[from] item: Life Orb
+|
+|win|Stockvishy

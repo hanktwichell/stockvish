@@ -4,6 +4,20 @@
 
 The Engine's `teameval` is the only rating used. The JS simulator in `src/` is never used for fitness.
 
+**For tournaments, don't choose teams with this.** Tested on 2,531 real matches between people, the simulator's view of which team is strong adds nothing to what those matches say ([PEOPLE.md](PEOPLE.md)). Use the forge for the ladder, and `scripts/match-search.py` for tournaments.
+
+## Version 3 (Dec 23)
+
+The defaults changed after the simulator was compared with the ladder ([below](#does-the-simulator-predict-the-ladder-dec-22)):
+
+- **The screening player expects people:** `search:20:hp=0.9:max:p=48:te=5` instead of `search:20`. It knows real matchups almost as well as full strength (0.30 against 0.37), and `search:20` does not (0.03). It takes about twice as long. Any player with `hp=` now gets the v13 value net and human model.
+- **Each opponent as often as we really meet it.** The fit lists are the 50 most-met ladder teams (`meta/ladder-field`), and `--weights` splits every batch's games by their share. Lists get their expected number of game pairs rounded down or up, by a draw from the seed, so the plain win rate estimates the weighted one without bias. A batch with any list that has no weight draws lists at random, as before.
+- **A change must also work at tournaments.** Almost all our ladder opponents are bots (below), so the ladder field alone would tune teams to beat bots. The guard, which the strong player plays before anything is adopted and which counts as much as the fit lists, is now `meta/tour-field`: 50 real top-8 lists weighted by what 18 Reg M-D events since Dec 14 played (70% of 1,971 teams), made by `scripts/tour-field.mjs`. The held-out lists are the tournament sets `holdout-dec` and `holdout-official`.
+- **A stopped batch goes on where it was**, list by list, when lists have weights.
+- A strong game counts as 2.5 fast ones in the budget (`--strong-cost`).
+
+To resume or repeat a version 2 run, pass its settings: `--player search:20 --weights 0 --fit gauntlet,holdout,holdout-official,holdout-extra,ladder-fit --guard ladder-fit --holdout holdout-dec,ladder-hold --holdout-strong ladder-hold,holdout-dec,ladder-gardevoir`.
+
 ## Version 2 (Dec 21)
 
 The proof run below used version 1 (commit `ca3a734e`). It showed where the search was weak, and version 2 changes the defaults:
@@ -47,7 +61,7 @@ Each round starts from the current team (the incumbent) and has four steps.
 **Finals** (lessons 2 and 3). Every team in the chain of adopted teams, the seed, and any `--compare` teams play the same fresh seeds:
 - the 47 fit lists at search:20 (940 games);
 - the 47 fit lists at the strong setting (235 games). An earlier team in the chain replaces the last one only if it beats it here by one sd;
-- held-out lists, reported and never used for selection: `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
+- held-out lists, never used to choose between teams (since Dec 22 they can veto a result, see the second run below): `holdout-dec` and `ladder-repeat` at search:20 (380 games each), and the ladder Indeedee-F rebuild (`ladder-indeedee-rep`) at the strong setting (120 games).
 
 **Resume.** The run is deterministic given its Engine results. Every batch's matrix is written to `cache/` under its batch number, the teams, games, player and seed. A rerun of the same command replays every finished batch from disk in seconds and carries on from the first missing one. The floette run was killed and resumed twice this way.
 
@@ -71,9 +85,17 @@ ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine \
 - `--confirm-games 705` and `--min-z 1`: the confirm size and the bar for adoption.
 - `--final-games 940`, `--final-strong 235`, `--holdout-games 380` and `--holdout-strong-games 120`: the finals.
 - `--fit`, `--holdout` and `--holdout-strong`: list sets. Each is a folder under `meta/` or a path.
-- `--player` (default search:20) and `--strong`: the two players. The strong player also gets the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
+- `--weights FILE`: each list's share of the games; `0` turns it off.
+- `--player` (default `search:20:hp=0.9:max:p=48:te=5`) and `--strong`: the two players. The strong player and any player with `hp=` also get the v13 value net and human model through `VGC_EVAL_WEIGHTS` / `VGC_HUMAN`.
 - `--pool`: where real sets come from.
 - `--spreadopt 0`: turns off spreadopt's spread proposals.
+- `--lock "Pelipper,Charizard"`: these members are never swapped out and keep their ability. Their moves, items and spreads can still change. For a team that has to stay what it is, such as a weather team.
+- `--records 1`: weigh member swaps by real tournament records (`results/records/ratings.json`, made by `scripts/record-rating.py`). A swap's prior grows by exp(5 × the gain in rating). It only decides which swaps are tried first; games still decide what is kept. Off by default.
+- `--lists 1`: use whole sets from the 1,322 published Reg M-D tournament lists the app counted (`app/src/data/lists/`). Off by default. It does two things:
+  - A new member gets the most used real set whose item is free. Without it, the most typical set of the small pool can be an odd one: Rillaboom came with Miracle Seed, while 690 of 800 real Rillaboom run one of two Assault Vest sets.
+  - Each member also gets up to three whole-set changes (kind `set`), which replace moves, item and ability together. Single changes can only reach such a set one step at a time.
+  - The lists don't publish stat points. A changed member keeps its own spread; a new one gets the most used spread that fits.
+  - The counts include some of the `holdout-dec` events, so popular sets there are not fully unseen.
 
 **Output** goes to `results/forge/<name>/`:
 - `progress.log`;
@@ -180,3 +202,196 @@ The gain over the seed is about 5 points on both kinds of list, not the 8 of the
 - **The ladder matchups are not in the fitness.** On the 47 lists Kingambit is clearly better than Mega Garchomp-Z. Against the ladder's Indeedee-F team it is clearly worse, and the 47 lists cannot see that. If ladder results matter, a ladder-weighted fit set (with `ladder-repeat` and its own held-out split) should be part of the fitness, at the strong setting.
 - **The member candidates are generic.** Usage teammates put Heatran, Kingambit, Raichu and Whimsicott at the top for almost any core. Dragapult, the manual search's best member, was never offered. A candidate source from real lists that share 3 or more members with the team would be more specific.
 - **An overlapping job spoiled one finals run.** The first finals run of the two ladder columns overlapped the ladder Gardevoir run, two Engine jobs on 4 cores. Those results were thrown away and both columns replayed on an idle machine; the numbers above are the clean ones. Don't run two Engine jobs at once.
+
+## Second run: from the ladder's Staraptor / Sylveon team (Dec 22)
+
+Run: `results/forge/staraptor-sylveon/`, the v2 tool, 36,768 search games. Seed: the rebuilt ladder team `meta/ladder-hold/r26` (Staraptor / Sylveon / Kingambit / Basculegion / Primarina / Dragalge). The fit is the 47 lists and the 26 lists of `ladder-fit`.
+
+Round 1 adopted two changes together: White Herb Sneasler for Dragalge and Black Glasses for Chople Berry on Kingambit (+6.6 ± 2.6 in the confirm). Round 2 confirmed nothing, so the search stopped.
+
+| Finals (fresh seeds) | Seed (Dragalge) | Search result (Sneasler) | `r35` (Chandelure) | `garchomp-z-floette` |
+|---|---|---|---|---|
+| Fit, search:20, ±1.5 | 66.7 | 69.6 | 71.5 | 71.5 |
+| Fit, strong, ±3.6 | 48.9 | 58.5 | 53.2 | 51.6 |
+| holdout-dec, search:20, ±2.4 | 64.7 | 65.3 | 66.1 | 72.4 |
+| ladder-hold, search:20, ±2.4 | 72.4 | 73.4 | 73.2 | 55.3 |
+| ladder-hold, strong, ±3.2 | 62.1 | 52.9 | 60.4 | 51.2 |
+| ladder Gardevoir, strong, ±3 | 68.3 | 73.3 | 55.4 | 12.1 |
+
+**Not adopted as a team.** On the lists the search used, the changes help (+2.9 fast, +9.6 strong). On lists it never saw they add about 1 point with the fast player and lose 9.2 ± 4.4 on ladder-hold with the strong one. That is what fitting to the test lists looks like, so the tool's "best" is not our pick. `ladder-hold` includes the seed and `r35` themselves (2 of 25 lists).
+
+**What it does show:** the core is strong against the teams we keep meeting on the ladder, with any of the three sixth members.
+
+**Now a rule in the tool.** A search result is only named "best" if the held-out lists agree with it. It fails if any held-out set of three or more lists has it worse than the seed by more than 1.5 standard errors, or if those sets have it worse on average. Then an earlier team in the chain is tried, and finally the seed. Replayed on this run, the rule rejects the Sneasler team (mean −2.5 ± 2.0) and keeps the seed. The cost is that the held-out lists now make one yes/no choice, so a winner's held-out numbers are slightly flattering. `holdout-dec` is now also played at the strong setting in the finals.
+
+## Choosing the next seed (Dec 22)
+
+Five teams played 360 games each at the strong setting against `ladder-hold` and `holdout-dec` (`results/engine/next-seed-strong.md`, table in [TEAMS.md](TEAMS.md)). `r35` (Chandelure) came first at 60.0 and `r26` (Dragalge) second at 58.3, which is a tie at ±2.6. The third run starts from `r35`, with `--records 1` and 300 strong games per team in each confirm.
+
+These games were on the held-out lists, so `r35`'s own held-out rating is a little flattering in that run. Differences between its variants are not affected.
+
+## Third run: from the Chandelure version (Dec 22)
+
+Run: `results/forge/staraptor-chandelure/`, 25,104 search games. **Nothing was adopted.** The seed is still the best version of this team.
+
+| Round 1 confirm (fresh seeds) | Fast, 720 games on the 73 fit lists | Strong, 300 games on ladder-fit | Mean change |
+|---|---|---|---|
+| Seed | 77.5 | 49.0 | |
+| Haze for Calm Mind on Primarina | 74.9 | 48.7 | −1.5 ± 2.1 |
+| The same, Colbur Berry Chandelure and a new Primarina spread | 73.3 | 50.0 | −1.6 ± 2.1 |
+| Swords Dance for Protect on Kingambit | 73.9 | 44.0 | −4.3 ± 2.2 |
+
+- **Screen leads vanished.** The best four of 64 changes led by 12 to 15 points after 72 games. After 432 games the best of any change was +1.6.
+- **Staraptor is the team.** Replacing it lost 10 to 36 points in the first rung, except for one Mega Dragonite swap that did not last.
+- **Finals.** After the one-round search only the fast fit final was played (940 games: seed 70.9, `r26` 68.3, `garchomp-z-floette` 69.8, ±1.5). The strong and held-out finals were skipped, because there was no new team to judge.
+
+**What this says about the method.** Two runs from good teams have found no single change or small combination that survives fresh games. Where the seed starts matters more than the polishing. The next step is a wider choice of seeds: the real top-8 teams of ten Reg M-D events, ordered by tournament records and tested in games.
+
+## Real top-cut teams as seeds (Dec 22)
+
+`scripts/top-cuts.mjs` takes the 77 published top-cut teams of ten Reg M-D events (Dec 4 to 19) and writes the 50 with the best record ratings to `meta/top-cuts/` (75 were legal and distinct). Each file names the event and place. Tournament lists give no stat points, so those are filled in from usage. Many of these teams share six species with a list we already test against.
+
+**Fast screen** (`results/engine/top-cuts-screen.md`): 146 games each on the 73 fit lists, `search:20`, seed 9201, ±4. Below, the opponent list with the same six species is left out for each team.
+
+| Team | Finish | Win rate |
+|---|---|---|
+| `t16` Froslass / Staraptor / Heatran / Rillaboom / Basculegion / Kingambit | 1st, MetaVGC Arena 6 | 71.5 |
+| `t18` Raichu / Salamence / Rillaboom / Heatran / Sneasler / Basculegion | 1st, Donuts GCQ 1 | 68.1 |
+| `t11` Floette / Garchomp / Incineroar / Rillaboom / Sneasler / Basculegion | 6th, Chadweezy 46 | 68.1 |
+| `r35` Chandelure (reference) | | 67.1 |
+| `t43` Staraptor / Raichu / Heatran / Rillaboom / Farigiraf / Sylveon | 7th, Donuts GCQ 1 | 67.1 |
+| `t09` Salamence / Basculegion / Heatran / Sneasler / Kingambit / Rillaboom | 3rd, MetaVGC Arena 7 | 66.7 |
+| `garchomp-z-floette` (reference) | | 64.4 |
+| `t01` Raichu / Salamence / Kingambit / Rillaboom / Sneasler / Basculegion (best record rating) | 1st, Chadweezy 46 | 58.9 |
+
+- **Tournament records and the simulator hardly agree** about these 50 teams (correlation 0.07). All of them did well for real, so the range of records is narrow, but it is a reason not to pick by either one alone.
+- **The top of a 50-team screen is flattered by luck.** The order needs fresh games.
+- **Next:** the best ten and `t01` play 192 games each at the strong setting on `ladder-fit`, with the same two references (seed 9301).
+
+**Strong test** (`results/engine/top-cuts-strong.md`): 192 games each on `ladder-fit`, ±3.6. `t09` 69.3, `t16` 64.1, `t43` 59.4, `r35` 57.3, `t18` and `t12` 54.2, `garchomp-z-floette` 53.6, `t11` 52.6, `t01` 52.1, the three sand teams 48 to 51, `t24` 46.9.
+
+- `t09` leads `r35` by 12.0 ± 4.9 and `t16` leads it by 6.8 ± 5.0. As the best of eleven, `t09`'s number is a little flattering. The held-out lists decide.
+- Both share six species with ladder opponents our bot has trouble with: `r15` (our bot 29-31) and `r14` (26-37). Those two were also among the hardest lists in this test: they beat the 13 teams 67% and 64% of the time (`r40` 65%).
+- Running: `t09`, `t16` and `r35` on `ladder-hold` and `holdout-dec` (440 games each, seed 9401), then `r15`, `r14`, `r40`, `r13` and `r32` on the same lists (264 games each).
+
+**Held-out test** (`results/engine/top-cuts-heldout.md`): 440 games each at the strong setting. Mirror lists `r26` and `r35` are left out for every team (424 games, ±2.3).
+
+| Team | All held-out | Ladder opponents (±3.2) | December lists (±3.4) | Strong test before it |
+|---|---|---|---|---|
+| **`t16` Froslass / Staraptor / Heatran / Rillaboom / Basculegion / Kingambit** | **65.3** | **61.4** | 70.2 | 65.4 |
+| `t09` Salamence / Heatran / Sneasler / Kingambit / Rillaboom / Basculegion | 63.0 | 55.5 | 72.3 | 70.7 |
+| `r35` Chandelure | 57.1 | 55.5 | 59.0 | 57.3 |
+
+- **`t16` beats `r35` by 8.2 ± 3.3** and `t09` beats it by 5.9 ± 3.3. The two are a tie with each other here (2.3 ± 3.3).
+- **`t16` is the pick for a ladder trial.** It came first in the fast screen, second in the strong test and first on lists not used to choose it. It is the better of the two against ladder opponents. It won its event, and ladder opponents with these six have beaten our bot 37-26.
+- **`t09` is weak to Trick Room in these games:** 6-14 against `r16`, 4-12 against `r41`, 5-11 against `r33`. `t16` went 10-10, 12-4 and 4-12.
+- **Limit:** the ladder has disagreed with the simulator before (the Salamence / Kingambit / Arcanine team).
+
+**The five hardest ladder opponents as seeds** (`results/engine/hard-opps-heldout.md`): 264 games each, same lists, setting and seed. Everything below uses the same 39 lists (without the `r26`/`r35` mirrors and three lists that got no games in this shorter run).
+
+| Team | All held-out | Ladder opponents | December lists |
+|---|---|---|---|
+| `r15`, ladder version of `t09` (Chople Kingambit, White Herb Sneasler, offensive Heatran) | 66.5 ± 3.0 | 56.9 | 76.6 |
+| `t16` | 65.8 ± 2.3 | 61.5 | 71.2 |
+| `t09` | 62.9 ± 2.4 | 56.0 | 71.7 |
+| `r40` Salamence / Archaludon / Primarina / Kingambit / Sneasler / Basculegion | 60.6 ± 3.1 | 56.2 | 65.3 |
+| `r35` | 56.9 ± 2.4 | 56.0 | 58.2 |
+| `r13` | 54.7 ± 3.1 | 53.1 | 56.5 |
+| `r14`, ladder version of `t16` | 54.3 ± 3.1 | 47.7 | 61.3 |
+| `r32` | 49.6 ± 3.1 | 40.0 | 59.7 |
+
+- **None beats `t16`.** `r15` ties it, so the Salamence / Heatran six is as good in its ladder version.
+- **The same six can be 11 points apart** (`t16` against `r14`, ± 3.9). They differ in items (`t16`: Miracle Seed Rillaboom and Assault Vest Kingambit; `r14`: Assault Vest Rillaboom and Life Orb Kingambit) and in guessed stat points: `t16` has the faster Froslass and Heatran. So sets and spreads matter here, and all spreads in both are guesses.
+
+**Fourth run:** from `t16`, `--records 1 --lists 1`, 300 strong games per team in each confirm, seed base 840. Started Dec 22, 17:55 UTC.
+
+**`t16` on the real ladder (Dec 22): 57-43, performance rating 1669 ± 36.** That ties for 10th of the 16 qualifier combos and is well short of what its simulator score promised.
+
+**Fourth run paused** after two rungs of round 1 (`forge-frostar` cache), until the check below is settled.
+
+## Does the simulator predict the ladder? (Dec 22)
+
+The qualifier gave 13 teams 100 ladder games each with the same engine version and pilot, and `t16` had its own 100. All 14 played 210 games each at the strong setting on `ladder-fit`, `ladder-hold` and `holdout-dec` (`results/engine/sim-vs-ladder.md`, seed 9501).
+
+| Team | Ladder rating (±35) | Simulator, lists equal | Simulator, weighted by how often we meet each team |
+|---|---|---|---|
+| Snow | 1801 | 55.7 | 57.1 |
+| Two-Mega Garchomp-Z | 1739 | 46.1 | 51.3 |
+| Team A | 1739 | 53.8 | 61.0 |
+| Gardevoir Trick Room | 1736 | 45.2 | 51.2 |
+| Tyranitar Sand | 1706 | 55.1 | 52.8 |
+| Team A-Volcarona | 1679 | 51.5 | 52.4 |
+| Raichu / Staraptor | 1669 | 56.5 | 58.6 |
+| Froslass / Staraptor (`t16`) | 1669 | 62.4 | 66.5 |
+| Perish trap | 1658 | 43.7 | 43.1 |
+| Salamence / Kingambit / Arcanine | 1650 | 50.8 | 46.5 |
+| Team B | 1641 | 46.4 | 43.8 |
+| Kingambit Floette | 1636 | 62.2 | 63.8 |
+| Raichu / Salamence | 1635 | 51.7 | 41.0 |
+| Froslass veil | 1632 | 52.9 | 52.9 |
+
+- **Averaged over our lists, we found no link between the simulator and the ladder order** (14 teams can't rule out a modest one): correlation −0.09 (90% interval −0.51 to 0.34). Weighted by how often each opponent really appears it is 0.27 (−0.10 to 0.67). Noise hides part of it: with ±35 on the ladder and ±3.4 in the simulator, even a perfect simulator would show only about 0.6.
+- **Single matchups carry some signal.** In 726 qualifier and trial games with an opponent from our lists, the simulator's view of that matchup (beyond how hard the list is for everyone) predicts the result: coefficient 0.43 ± 0.13. Older games agree less: 0.28 ± 0.16 in v1.2 and 0.08 ± 0.09 in v1.3 (two teams each). Pooled, it is real but modest.
+- **Which lists are hard in the simulator does not match** which opponents are hard on the ladder (−0.28 ± 0.16). Other pilots play those teams, not our engine.
+- **Our ladder opponents are nearly all bots.** Showdown matches a registered bot with other bots and with players who agreed to meet bots. The ladder session counted 1,245 of our last 1,300 games (96%) against 24 accounts with the bot rank. So a rating here says how a team does against other programs, and says less about people or tournaments.
+- **The ladder is a small field.** 107 different sixes made up 1,881 games, and the 50 most common made up 92.6%.
+
+**The follow-up (Dec 23): against the teams we really meet.** `scripts/ladder-opponents.py --field meta/ladder-field --since 2026-12-22T08:32 --top 50` rebuilds the 50 most-met teams with a weight for each (`weights.json`) and how they really open (`previews.json`). `engine-rate.mjs --weights` plays each list as often as we meet it. `scripts/sim-vs-ladder.py` then compares a simulator setting with 2,432 ladder games (Dragonite v1.4 and Dragonite v1.5) in two ways: does it rank the 14 teams, and does it know which matchups are good for which team, beyond the team's and the opponent's general strength (1 would be perfect, 0 useless)?
+
+| Simulator setting (`results/engine/field-*`) | Games per team | Ranks teams (correlation) | Knows matchups (coefficient) | z |
+|---|---|---|---|---|
+| **Full strength** (`search:200:hp=0.9:max:p=480:te=5`) | 396 | 0.35 | **0.37 ± 0.07** | **4.9** |
+| **Fast, expects people** (`search:20:hp=0.9:max:p=48:te=5`, `field-human-fast`) | 404 | 0.38 | **0.30 ± 0.07** | **4.3** |
+| Middle (`search:20`, `field-middle`) | 404 | 0.46 | 0.03 ± 0.06 | 0.5 |
+| Quick (`quick`) | 976 | 0.47 | 0.07 ± 0.05 | 1.4 |
+| Quick against human-like play (`opp=human`) | 488 | 0.25 | 0.19 ± 0.06 | 3.2 |
+
+- **What matters is not assuming perfect play, rather than thinking longer.** Both players with `hp=0.9` (their opponent model learned from people's games) know matchups, even though nearly all these opponents are bots. Plain `search:20` thinks as long as the fast one, used the same value net here, and does not. The fast one takes 0.8 s a game on 4 cores against 1.8 s at full strength.
+- **The full-strength result is solid** (checked on the first 2,191 games). It holds without any one team (0.30 to 0.41). When each team is given another team's simulator record, 300 shuffles average z = -0.35 with a spread of 1.26 and never pass 3.4, so the real z is nearer 4 than 4.6.
+- **No setting is good at ranking teams.** The correlations are too close, with 14 teams, to prefer one setting (90% intervals run from about 0 to 0.7). Real differences between the teams are about 40 rating points (standard deviation), so a perfect simulator would reach about 0.78. Most of these teams were picked with a simulator in the first place, which hides some of its skill. Every setting puts Perish last.
+- **Real openings did not help** at the fast setting: letting the lists pick their four as the real teams do (`--leads`) gave 0.26 for ranking, and 0.08 together with `--opp human`, inside the noise of the 0.44 without.
+- **Mind the engine version.** Against Charizard / Garchomp / Kingambit / Regidrago / Sneasler / Whimsicott all our teams together went 22-110 with v1.3 and 50-66 with Dragonite v1.4, where ratings predicted 49 wins both times. Matchup records from different versions must not be pooled.
+- **Two faults found on the way.** Without `--weights` the Engine draws lists at random: with 200 games, 8 of the 50 lists got none in `field-strong-a`. And 16 sets on the rebuilt lists had a usage spread for the wrong attack stat (Garchomp with four physical moves and 32 Sp. Atk); fixed in `ladder-field`, `ladder-fit`, `ladder-hold` and `ladder-gardevoir`. Results before Dec 23 on those lists used the wrong spreads.
+
+**What this means for the forge.** It used to screen with plain `search:20`, which does not see real matchups, so its early rounds partly sorted by noise. Version 3 (above) screens with the fast player that does. Teams still go on the ladder on ladder evidence; the simulator is for matchups and for checking changes to a team.
+
+## Fifth run: from Team A, against the teams we really meet (Dec 23)
+
+Run: `results/forge/team-a/`, 19,320 search games and 5,100 in the finals. The first run with version 3: the fast player that expects people, `ladder-field` weighted by how often we meet each team, and `tour-field` at full strength as the guard. **It adopted one change, and it held up on the held-out lists:** Sneasler takes White Herb and Fake Out (Close Combat / Dire Claw / Fake Out / Protect) for Life Orb and Rock Slide. The other five stay as they are. The team is `results/forge/team-a/best.txt`.
+
+Round 1 confirm (fresh seeds, ladder field 720 games, tournament field 300 at full strength):
+
+| Version | Ladder field | Tournament field | Mean change |
+|---|---|---|---|
+| Team A | 58.6 | 57.0 | |
+| **White Herb and Fake Out** | 68.6 | 66.7 | **+9.8 ± 2.2** |
+| Fake Out only (still Life Orb) | 68.9 | 65.0 | +9.1 ± 2.2 |
+| Fake Out only, and Flip Turn on Basculegion | 66.0 | 65.7 | +8.0 ± 2.2 |
+
+Finals (fresh seeds, the same games for every team in a column):
+
+| Team | Ladder field, fast (600) | Ladder field, full strength (300) | December lists, fast (200) | Official events, fast (200) | December lists, full strength (200) | Official events, full strength (200) |
+|---|---|---|---|---|---|---|
+| Team A | 59.8 | 67.3 | 57.5 | 50.0 | 51.5 | 45.5 |
+| **With the change** | **63.8** | **70.7** | **62.5** | **60.0** | **64.5** | **60.0** |
+| Team A-Volcarona | 58.2 | 60.3 | 54.5 | 49.0 | 56.0 | 57.5 |
+
+- **In these finals the gain is about 4 points on the ladder field** (+4.0 ± 2.8 and +3.4 ± 3.8) **and about 10 on the held-out tournament lists** (+10.6 ± 2.3 over the four columns). The confirm's 10 points helped choose the change, so they flatter it.
+- **Fake Out does the work; the item hardly matters.** On another 698 fresh games per team at full strength on the ladder field (`results/engine/team-a-fakeout-strong.md`, seed 8701): White Herb and Fake Out 66.5 ± 1.7, Life Orb and Fake Out 66.0 ± 1.7, Team A 58.6 ± 1.8. We keep White Herb, the version with the held-out results.
+- **All fresh ladder-field games after the choice together** (+4.0, +3.4 and +7.9): +5.6 ± 1.7.
+- **Real matches between people hardly tell the two apart:** 49.2 ± 2.6 for the new version, 48.4 ± 2.4 for Team A (`scripts/match-model.py`). It stays a ladder team. White Herb with these four moves is the most common Sneasler set of all at tournaments (429 of 1,556 White Herb Sneasler).
+- **Known clash:** Psychic Terrain from our own Indeedee-F stops Fake Out against targets on the ground.
+- **The budget ran out before round 2**, so further changes on top of this one have not been tried.
+
+## Weather teams (Dec 24)
+
+One run for each weather team on the ladder, with a new `--lock` for its weather setter: 9,000 search games, one round, then 2,320 fresh games.
+
+**Rain: nothing proven, so the ladder team stays as it is.** Run: `results/forge/weather-rain/` (`seed.txt` is the team on the ladder). The search picked Modest Pelipper with 11 Speed for Bold, and Protect for Feint on Raichu (+5.1 ± 2.7 when it was chosen). `best.txt` has both changes. On fresh games most of the gain is gone:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) | All 1,160 |
+|---|---|---|---|---|---|---|
+| On the ladder | 56.0 | 60.0 | 54.5 | 52.0 | 45.6 | |
+| Changed | 59.8 | 56.5 | 56.5 | 50.5 | 48.1 | +1.1 ± 2.1 |
+
+Charizard sun, dual weather and Torkoal sun follow.

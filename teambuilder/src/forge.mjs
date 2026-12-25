@@ -2,7 +2,7 @@
 // paired statistics and the racing bookkeeping. scripts/forge.mjs drives it with the Engine (`teameval`).
 //
 // A team is an array of sets as parseTeam returns them. A change is a plain object
-//   { kind: 'move'|'item'|'spread'|'ability'|'member', who: <species of the member it touches>, ...fields, sig, label }
+//   { kind: 'move'|'item'|'spread'|'ability'|'set'|'member', who: <species of the member it touches>, ...fields, sig, label }
 // `sig` is a stable string id, `label` a human one. Changes are always relative to one incumbent team.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -128,12 +128,69 @@ export function synthSet(usage, species, stone, taken = new Set()) {
 	return set;
 }
 
+// ---------- whole sets from published tournament lists ----------
+
+// Whole sets by species from the app's count of published lists (app/src/data/lists/<format>.json): for each species
+// (Mega formes under their own name) its sets that at least `min` teams ran, most used first, with their share.
+// The lists don't publish stat points, so a set here has a nature but no spread.
+export function loadListSets(file, { min = 3 } = {}) {
+	const out = {};
+	for (const e of Object.values(JSON.parse(fs.readFileSync(file, 'utf8')).pokemon)) {
+		const sets = (e.sets ?? []).filter(x => x.n >= min).map(x => ({
+			item: Dex.item(x.item)?.name ?? '', ability: Dex.ability(x.ability)?.name ?? '', nature: x.nature, moves: x.moves.map(m => Dex.move(m)?.name), share: x.n / e.n,
+		})).filter(x => x.item && x.ability && x.moves.length === 4 && x.moves.every(Boolean));
+		if (sets.length) out[e.name] = sets.sort((a, b) => b.share - a.share);
+	}
+	return out;
+}
+
+// A published set with stat points: `own` (the current member's points) if it keeps the same attack style, else the most
+// used spread that fits it, with the published nature first. Null if usage has no spread that fits.
+function withSpread(usage, species, x, own = null) {
+	const set = { species, item: x.item, ability: x.ability, nature: x.nature, sps: {}, moves: [...x.moves], level: 50 };
+	if (own && attackStyle(own) === attackStyle(set)) return { ...set, nature: own.nature, sps: clone(own.sps) };
+	const keys = (usageOf(usage, set).play?.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k));
+	const key = keys.find(k => parseSpread(k).nature === x.nature) ?? keys[0];
+	return key ? Object.assign(set, parseSpread(key)) : null;
+}
+
+// A published team (meta/events-sets) with stat points, or null if usage has no spread for a set. Some lists show the
+// Mega's ability; those sets get the species' most used one.
+export function listedTeam(usage, sets) {
+	const ability = s => { const ok = Object.values(Dex.species(s.species).abilities); return ok.includes(s.ability) ? s.ability : (usage[s.species]?.abilities ?? []).map(([a]) => Dex.ability(a)?.name).find(a => ok.includes(a)) ?? ok[0]; };
+	const team = sets.map(s => withSpread(usage, s.species, { ...s, ability: ability(s) }));
+	return team.every(Boolean) ? team : null;
+}
+
+// Whole-set changes: each member's `n` most used published sets that differ from its own. A set change replaces moves,
+// item and ability together, which single changes can only reach one step at a time.
+function setChanges(team, usage, listSets, n) {
+	const out = [];
+	for (const s of team) {
+		const who = baseName(s);
+		const same = x => toID(x.item) === toID(s.item) && x.moves.map(toID).sort().join() === s.moves.map(toID).sort().join();
+		for (const x of (listSets[megaName(s) ?? who] ?? []).filter(x => !same(x)).slice(0, n)) {
+			const set = withSpread(usage, who, x, s);
+			if (!set) continue;
+			const key = `${x.item}:${x.moves.map(toID).sort().join(',')}`;
+			out.push({ kind: 'set', who, set, sig: `set:${who}>${key}`, label: `${who} set: ${x.item}, ${x.moves.join(' / ')}`, prior: x.share });
+		}
+	}
+	return out;
+}
+
 // The best set for a species (optionally as a given Mega) for a team: the most typical pool set, its item replaced by
-// the best usage item not on the rest of the team if it clashes; a usage-built set when the pool has none.
-export function setFor(usage, pool, species, { mega = null, taken = new Set() } = {}) {
+// the best usage item not on the rest of the team if it clashes; a usage-built set when the pool has none. With
+// `listSets`, the most used published set whose item is free comes first.
+export function setFor(usage, pool, species, { mega = null, taken = new Set(), listSets = null } = {}) {
 	const name = Dex.species(species)?.name;
 	const stone = mega ? findStone(name, mega) : null;
 	if (mega && !stone) return null;
+	for (const x of listSets?.[mega ?? name] ?? []) {
+		if (taken.has(x.item) || isStone(x.item) !== !!mega) continue;
+		const set = withSpread(usage, name, x);
+		if (set && !validateTeam([set]).filter(p => !/Team has/.test(p)).length) return set;
+	}
 	const cands = pool.filter(s => s.species === name && (mega ? s.item === stone : !isStone(s.item)));
 	let set = cands.length ? clone(cands.sort((a, b) => typicality(usage, b) - typicality(usage, a) || a.source.localeCompare(b.source))[0]) : synthSet(usage, name, stone, taken);
 	if (!set) return null;
@@ -170,7 +227,7 @@ export function applyChange(team, ch) {
 		case 'item': if (s.item !== ch.from) return null; s.item = ch.to; break;
 		case 'ability': if (s.ability !== ch.from) return null; s.ability = ch.to; break;
 		case 'spread': if (spreadKey(s) !== ch.from) return null; Object.assign(s, parseSpread(ch.to)); break;
-		case 'member': t[i] = clone(ch.set); break;
+		case 'member': case 'set': t[i] = clone(ch.set); break;
 		default: throw new Error(`unknown change ${ch.kind}`);
 	}
 	return t;
@@ -183,11 +240,11 @@ export function applyChanges(team, changes) {
 	return legal(t).length ? null : t;
 }
 
-// Two changes conflict when they touch the same thing (a member that is replaced, the same move, item, spread or
+// Two changes conflict when they touch the same thing (a member or whole set that is replaced, the same move, item, spread or
 // ability of one member).
 export function conflicts(a, b) {
 	if (a.who !== b.who) return false;
-	if (a.kind === 'member' || b.kind === 'member') return true;
+	if ([a.kind, b.kind].some(k => k === 'member' || k === 'set')) return true;
 	if (a.kind !== b.kind) return false;
 	if (a.kind === 'move') return toID(a.from) === toID(b.from) || toID(a.to) === toID(b.to);
 	return true;
@@ -199,9 +256,10 @@ const mk = (kind, who, from, to, label) => ({ kind, who, from, to, sig: `${kind}
 // what it brings in). Options:
 //   moves: new moves per member (4), items: per member (3), spreads: per member (2), members: new species (8), each tried in two slots,
 //   minShare: the least usage share an option needs (0.02), extraSpreads: { species: [spreadKey...] } (spreadopt),
-//   listMembers: members taken from real lists that share 3 or more species with the team (0 = off).
+//   listMembers: members taken from real lists that share 3 or more species with the team (0 = off),
+//   listSets: whole published sets (loadListSets); then sets: whole-set changes per member (3).
 export function neighborhood(team, usage, pool, opt = {}) {
-	const { moves: nMoves = 4, items: nItems = 3, spreads: nSpreads = 2, members: nMembers = 8, minShare = 0.02, extraSpreads = {}, listMembers: nList = 0 } = opt;
+	const { moves: nMoves = 4, items: nItems = 3, spreads: nSpreads = 2, members: nMembers = 8, minShare = 0.02, extraSpreads = {}, listMembers: nList = 0, listSets = null, sets: nSets = 3 } = opt;
 	const out = [];
 	const teamItems = new Set(team.map(s => s.item).filter(Boolean));
 	for (const s of team) {
@@ -266,7 +324,7 @@ export function neighborhood(team, usage, pool, opt = {}) {
 			const who = baseName(s);
 			const rest = team.filter(x => x !== s);
 			if (fsp.isMega && rest.filter(x => isStone(x.item)).length >= 2) continue;
-			const set = setFor(usage, pool, base.name, { mega: fsp.isMega ? fsp.name : null, taken: new Set(rest.map(x => x.item).filter(Boolean)) });
+			const set = setFor(usage, pool, base.name, { mega: fsp.isMega ? fsp.name : null, taken: new Set(rest.map(x => x.item).filter(Boolean)), listSets });
 			if (!set || legal([...rest, set]).length) continue;
 			any = true;
 			out.push({ kind: 'member', who, from: who, to: fsp.name, set, sig: `member:${who}>${fsp.name}`, label: `${who} → ${fsp.isMega ? fsp.name : base.name} @ ${set.item || 'no item'}`, prior: w / team.length });
@@ -274,6 +332,7 @@ export function neighborhood(team, usage, pool, opt = {}) {
 		if (any) added++;
 	}
 	if (nList) out.push(...listMembers(team, pool, nList));
+	if (listSets) out.push(...setChanges(team, usage, listSets, nSets));
 	// keep the legal ones, once each
 	const seen = new Set();
 	return out.filter(ch => { if (seen.has(ch.sig)) return false; seen.add(ch.sig); return !!applyChanges(team, [ch]); });
@@ -320,6 +379,15 @@ export function listMembers(team, pool, n) {
 	return out;
 }
 
+// Member swaps weighed by real tournament records (results/records/ratings.json from scripts/record-rating.py): the
+// prior of X → Y grows by exp(k × (rating of Y - rating of X)). The records predicted held-out results about as well as
+// simulated games did, and they come from people. They only order the changes; games still decide.
+export function weighByRecords(changes, ratings, k = 5) {
+	const key = n => { const s = Dex.species(n); const b = s?.isMega ? s.baseSpecies : s?.name ?? n; return /^(Floette|Basculegion|Indeedee)/.exec(b)?.[0] ?? b; };
+	const r = n => ratings[key(n)]?.rating ?? 0;
+	return changes.map(c => (c.kind === 'member' ? { ...c, prior: c.prior * Math.exp(k * (r(c.to) - r(c.from))) } : c));
+}
+
 // The `n` most promising changes by prior, keeping each kind's share of the list (priors are not comparable between
 // kinds: a common move has a share near 1, a common teammate near 0.3).
 export function trimByPrior(changes, n) {
@@ -347,6 +415,15 @@ export function meanDiff(ds) {
 	return { diff: ds.reduce((a, d) => a + d.diff, 0) / ds.length, se: Math.sqrt(ds.reduce((a, d) => a + d.se ** 2, 0)) / ds.length };
 }
 
+// Do the held-out lists agree that a change helps? `diffs` holds one paired difference to the seed (from pairedDiff) per
+// held-out set. They disagree when any set is worse by more than `maxZ` of its own se, or when they are worse on average.
+export function heldOutAgree(diffs, { maxZ = 1.5 } = {}) {
+	const ds = diffs.filter(d => d && d.n);
+	if (!ds.length) return { ok: true, mean: null };
+	const mean = meanDiff(ds);
+	return { ok: mean.diff >= 0 && ds.every(d => d.diff >= -maxZ * d.se), mean };
+}
+
 // Compatible combinations of the given changes: every pair, and every larger set up to `maxSize` drawn from the
 // first `topForTriples` changes. Each combination is an array of changes in the input order.
 export function combinations(changes, { maxSize = 3, topForTriples = 5 } = {}) {
@@ -366,6 +443,21 @@ export const comboSig = chs => chs.map(c => c.sig).sort().join(' + ');
 export const comboLabel = chs => chs.map(c => c.label).join(' + ');
 
 // ---------- paired statistics on teameval matrices ----------
+
+// Splits `games` over lists by weight, in pairs of games (each side once). Systematic sampling: every list gets its
+// expected number of pairs rounded down or up, and exactly that number on average over seeds, so the plain win rate over
+// the games is an unbiased estimate of the weighted one.
+export function allot(weights, games, seed) {
+	const sum = weights.reduce((a, x) => a + x, 0), pairs = Math.max(1, Math.round(games / 2));
+	const u = crypto.createHash('sha1').update(`allot ${seed}`).digest().readUInt32BE(0) / 2 ** 32;
+	let c = 0, done = 0;
+	return weights.map((w, i) => {
+		c += w / sum * pairs;
+		const upto = i === weights.length - 1 ? pairs : Math.min(pairs, Math.floor(c + u)), n = upto - done;
+		done = upto;
+		return 2 * n;
+	});
+}
 
 // A matrix as teameval writes it: header "team\t<list>...", rows "<team>\tw/n...". Returns { lists, rows: {team: [[w,n]...]} }.
 export function parseMatrix(text) {

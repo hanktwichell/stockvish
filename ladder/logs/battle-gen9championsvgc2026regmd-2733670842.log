@@ -1,0 +1,124 @@
+|t:|1798087065
+|gametype|doubles
+|player|p1|Stockvishy|266|1579
+|player|p2|Opponent|169|1561
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798087073
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p2b: Regidrago
+|turn|1
+|
+|t:|1798087076
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798087079
+|move|p2b: Rillaboom|Fake Out|p1a: Gardevoir
+|-damage|p1a: Gardevoir|145/171
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|cant|p1a: Gardevoir|flinch
+|move|p2a: Gengar|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|85/154
+|
+|-heal|p1b: Indeedee|94/154|[from] Grassy Terrain
+|-heal|p1a: Gardevoir|155/171|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798087081
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p2b: Rillaboom|Wood Hammer|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Rillaboom|68/100|[from] Recoil
+|
+|-heal|p1a: Gardevoir|165/171|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087085
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798087087
+|move|p2a: Sneasler|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|235/275
+|cant|p1b: Regidrago|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1a: Gardevoir
+|-damage|p1a: Gardevoir|17/171
+|-damage|p2b: Rillaboom|50/100g|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Regidrago|252/275|[from] Grassy Terrain
+|-heal|p1a: Gardevoir|27/171|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087087
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798087090
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Regidrago
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|225/275|[from] item: Life Orb
+|
+|win|Stockvishy

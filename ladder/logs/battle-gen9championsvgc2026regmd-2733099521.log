@@ -1,0 +1,125 @@
+|t:|1797984840
+|gametype|doubles
+|player|p1|Opponent|169|1443
+|player|p2|Stockvishy|266|1614
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1797984866
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1797984877
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Delphox|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Ninetales|10/150
+|-damage|p2b: Kingambit|51/207
+|move|p2a: Ninetales|Blizzard|p1b: Delphox|[spread] p1a,p1b
+|-supereffective|p1a: Tsareena|1
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Tsareena|2/100
+|-damage|p1b: Delphox|81/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1797984888
+|move|p1a: Tsareena|Helping Hand|p1b: Delphox
+|-singleturn|p1b: Delphox|Helping Hand|[of] p1a: Tsareena
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Delphox|Heat Wave|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797984890
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tsareena|atk|1
+|-unboost|p1b: Delphox|atk|1
+|turn|3
+|
+|t:|1797984900
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Tsareena|Helping Hand|p1b: Delphox
+|-singleturn|p1b: Delphox|Helping Hand|[of] p1a: Tsareena
+|move|p1b: Delphox|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ceruledge|Bitter Blade|p1b: Delphox
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|44/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1797984911
+|move|p1b: Delphox|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|66/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|103/150|[from] item: Sitrus Berry
+|move|p1a: Tsareena|Taunt|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Taunt
+|move|p2b: Ceruledge|Bitter Blade|p1a: Tsareena
+|-supereffective|p1a: Tsareena|1
+|-damage|p1a: Tsareena|0 fnt
+|-heal|p2b: Ceruledge|105/150|[from] drain|[of] p1a: Tsareena
+|faint|p1a: Tsareena
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1797984911
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1797984922
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

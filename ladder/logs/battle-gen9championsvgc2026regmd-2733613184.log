@@ -1,0 +1,206 @@
+|t:|1798076423
+|gametype|doubles
+|player|p1|Stockvishy|266|1544
+|player|p2|Opponent|265|1446
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798076463
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798076476
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|move|p2b: Gholdengo|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|36/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|82/187|[from] item: Sitrus Berry
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|move|p1a: Annihilape|Drain Punch|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|
+|upkeep
+|turn|2
+|
+|t:|1798076488
+|move|p1b: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|30/100
+|-status|p2b: Gholdengo|par
+|move|p1a: Annihilape|Rage Fist|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Annihilape|43/187
+|-damage|p1b: Raichu|89/137
+|
+|upkeep
+|
+|t:|1798076489
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1798076503
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Excadrill|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|150/204
+|move|p1a: Annihilape|Drain Punch|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|
+|-heal|p1a: Annihilape|54/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798076517
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Annihilape|5/187
+|-damage|p1b: Rillaboom|135/204
+|
+|-heal|p1a: Annihilape|16/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|147/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798076530
+|move|p2b: Excadrill|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Rillaboom|High Horsepower|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|1/100
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|115/204
+|
+|-heal|p2b: Excadrill|7/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|127/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798076533
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|89/137
+|turn|6
+|
+|t:|1798076547
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|104/204
+|
+|-heal|p1a: Raichu|97/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|116/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798076564
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|62/100
+|-status|p2a: Sinistcha|par
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|
+|-heal|p2a: Sinistcha|68/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798076565
+|switch|p1a: Rillaboom|Rillaboom, L50, F|116/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798076577
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|90/100
+|cant|p2b: Staraptor|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-heal|p1a: Rillaboom|128/204|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|73/100 par|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798076588
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sinistcha|Protect||[still]
+|-fail|p2a: Sinistcha
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|68/100|[from] Recoil
+|
+|-heal|p2a: Sinistcha|79/100 par|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798076595
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

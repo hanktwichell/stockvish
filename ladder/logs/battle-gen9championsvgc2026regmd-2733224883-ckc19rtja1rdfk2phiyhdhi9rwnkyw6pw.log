@@ -1,0 +1,152 @@
+|t:|1798008918
+|gametype|doubles
+|player|p1|Opponent|scientist-gen4dp|1589
+|player|p2|Stockvishy|266|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F, shiny|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Whimsicott, L50, F, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798008937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Trixie|Whimsicott, L50, F, shiny|100/100
+|switch|p1b: Houndfish|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798008952
+|move|p1a: Trixie|Tailwind|p1a: Trixie
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Houndfish|Phantom Force||[still]
+|-prepare|p1b: Houndfish|Phantom Force
+|move|p2a: Ninetales|Blizzard|p1a: Trixie|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Houndfish
+|-supereffective|p1a: Trixie|1
+|-enditem|p1a: Trixie|Focus Sash
+|-damage|p1a: Trixie|1/100
+|-status|p1a: Trixie|frz
+|move|p2b: Glimmora|Power Gem|p1b: Houndfish|[miss]
+|-miss|p2b: Glimmora|p1b: Houndfish
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798008962
+|cant|p1a: Trixie|frz
+|move|p1b: Houndfish|Phantom Force|p2a: Ninetales|[from] lockedmove
+|-damage|p2a: Ninetales|64/150
+|move|p2a: Ninetales|Freeze-Dry|p1b: Houndfish
+|-supereffective|p1b: Houndfish|1
+|-damage|p1b: Houndfish|52/100
+|move|p2b: Glimmora|Power Gem|p1b: Houndfish
+|-damage|p1b: Houndfish|20/100r
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798008973
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|cant|p1a: Trixie|frz
+|move|p1b: Houndfish|Wave Crash|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p1b: Houndfish|7/100|[from] Spiky Shield|[of] p2b: Glimmora
+|move|p2a: Ninetales|Freeze-Dry|p1b: Houndfish
+|-supereffective|p1b: Houndfish|1
+|-damage|p1b: Houndfish|0 fnt
+|faint|p1b: Houndfish
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798008975
+|switch|p1b: Nepo Baby|Charizard, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1798008980
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1b: Nepo Baby|Charizard-Mega-Y, L50, M, shiny
+|-mega|p1b: Nepo Baby|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Nepo Baby
+|-curestatus|p1a: Trixie|frz|[msg]
+|move|p1a: Trixie|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|122/150
+|move|p1b: Nepo Baby|Scorching Sands|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|move|p2b: Glimmora|Power Gem|p1b: Nepo Baby
+|-supereffective|p1b: Nepo Baby|2
+|-damage|p1b: Nepo Baby|0 fnt
+|faint|p1b: Nepo Baby
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798008983
+|switch|p1b: Fat Man|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798008986
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|64/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Trixie|Protect|p1a: Trixie
+|-singleturn|p1a: Trixie|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Trixie
+|-activate|p1a: Trixie|move: Protect
+|move|p1b: Fat Man|Dragon Energy|p2a: Ceruledge|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1b: Fat Man|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798008989
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|player|p1|
+|player|p1|Opponent|scientist-gen4dp|
+|
+|t:|1798009007
+|move|p1a: Trixie|Protect||[still]
+|-fail|p1a: Trixie
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ninetales|Blizzard|p1a: Trixie|[spread] p1a,p1b
+|-supereffective|p1a: Trixie|1
+|-supereffective|p1b: Fat Man|1
+|-damage|p1a: Trixie|0 fnt
+|-damage|p1b: Fat Man|7/100
+|faint|p1a: Trixie
+|move|p1b: Fat Man|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1b: Fat Man|0 fnt|[from] item: Life Orb
+|faint|p1b: Fat Man
+|
+|win|Stockvishy

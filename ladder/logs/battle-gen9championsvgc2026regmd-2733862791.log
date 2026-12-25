@@ -1,0 +1,158 @@
+|t:|1798128514
+|gametype|doubles
+|player|p1|Stockvishy|266|1680
+|player|p2|Opponent|265|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798128522
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798128536
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Excadrill|Rock Slide|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Golisopod|157/182
+|move|p2a: Tyranitar|Knock Off|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|cant|p1b: Golisopod|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|210/224|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798128549
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Farigiraf
+|move|p1b: Golisopod|Leech Life|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|16/100
+|-heal|p1b: Golisopod|182/182|[from] drain|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798128551
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|3
+|
+|t:|1798128568
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Milotic
+|-damage|p2b: Milotic|59/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|53/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798128583
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|move|p2b: Milotic|Ice Beam|p1a: Garchomp
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Golisopod|Leech Life|p2b: Milotic
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798128584
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798128600
+|move|p1b: Golisopod|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Archaludon|Snarl|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|71/100
+|-unboost|p2b: Gholdengo|spa|1
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|none
+|upkeep
+|
+|t:|1798128601
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|16/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|6
+|
+|t:|1798128616
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Archaludon|Snarl|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|49/100
+|-unboost|p2b: Gholdengo|spa|1
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Golisopod|Leech Life|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798128629
+|move|p1b: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Tyranitar|Knock Off|p1b: Golisopod
+|-damage|p1b: Golisopod|143/182
+|move|p1a: Archaludon|Dragon Pulse|p2a: Tyranitar
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|win|Stockvishy

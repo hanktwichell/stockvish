@@ -1,0 +1,184 @@
+|t:|1797951820
+|gametype|doubles
+|player|p1|Opponent|byron|1463
+|player|p2|Stockvishy|266|1577
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1797951861
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1797951881
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|28/100
+|-damage|p2b: Staraptor|145/189|[from] Recoil
+|
+|-heal|p1a: Sneasler|34/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1797951906
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Incineroar|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|131/150
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Sneasler|21/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|27/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|140/150|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797951920
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|41/100
+|-status|p1b: Rillaboom|frz
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|33/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|149/150|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|47/100 frz|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797951942
+|cant|p1b: Rillaboom|frz
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|3/160
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Rillaboom
+|move|p2a: Glimmora|Power Gem|p1: Sneasler|[notarget]
+|-fail|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|150/150|[from] Grassy Terrain
+|-heal|p2a: Glimmora|13/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797951958
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Glimmora
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|5
+|
+|t:|1797951967
+|detailschange|p1b: Glimmora|Glimmora-Mega, L50, M
+|-mega|p1b: Glimmora|Glimmora|Glimmoranite
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Incineroar|Fake Out|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Glimmora|Power Gem|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Glimmora|23/160|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797951985
+|move|p2b: Ninetales|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|83/100
+|-damage|p1b: Glimmora|61/100
+|move|p1b: Glimmora|Power Gem|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1a: Incineroar|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1a: Incineroar|58/100|[from] Recoil
+|
+|-weather|none
+|upkeep
+|
+|t:|1797951987
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|145/189
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1797952004
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p1b: Glimmora|Power Gem|p2b: Staraptor
+|-damage|p2b: Staraptor|63/189
+|move|p2a: Kingambit|Iron Head|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|win|Stockvishy

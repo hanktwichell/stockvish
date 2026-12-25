@@ -1,0 +1,154 @@
+|t:|1797937517
+|gametype|doubles
+|player|p1|Stockvishy|266|1653
+|player|p2|Opponent|265|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1797937558
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1797937581
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|93/100
+|move|p1a: Gengar|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|cant|p2a: Staraptor|flinch
+|
+|upkeep
+|
+|t:|1797937582
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1797937595
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|126/207
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Tyranitar|Rock Slide|p1a: Gengar|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Rillaboom|86/207
+|move|p1b: Rillaboom|U-turn|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|75/100
+|
+|t:|1797937597
+|switch|p1b: Politoed|Politoed, L50, M|197/197|[from] U-turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Tyranitar|81/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797937610
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|51/100
+|move|p2a: Staraptor|Close Combat|p1a: Gengar
+|-immune|p1a: Gengar
+|move|p2b: Tyranitar|Knock Off|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|5/137
+|move|p1b: Politoed|Weather Ball|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|13/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1797937611
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1797937623
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|8/100
+|move|p2a: Staraptor|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|113/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Excadrill|High Horsepower|p1b: Politoed
+|-damage|p1b: Politoed|32/197
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|81/197|[from] item: Sitrus Berry
+|move|p1b: Politoed|Weather Ball|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|21/137|[from] Grassy Terrain
+|-heal|p2b: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p1b: Politoed|93/197|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1797937634
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Gengar|Shadow Ball|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|9/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Politoed|Weather Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gengar|29/137|[from] Grassy Terrain
+|-heal|p2b: Excadrill|12/100|[from] Grassy Terrain
+|-heal|p1b: Politoed|21/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1797937640
+|switch|p1b: Rillaboom|Rillaboom, L50, F|86/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Gengar|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Stockvishy

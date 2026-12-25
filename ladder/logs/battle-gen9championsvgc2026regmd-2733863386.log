@@ -1,0 +1,291 @@
+|t:|1798128618
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1680
+|player|p2|Opponent|1|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798128626
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798128630
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|81/207
+|
+|-heal|p1a: Rillaboom|93/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798128635
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|move|p2a: Indeedee|Psyshock|p1a: Rillaboom
+|-damage|p1a: Rillaboom|39/207
+|move|p1b: Milotic|Hypnosis|p2a: Indeedee|[miss]
+|-miss|p1b: Milotic|p2a: Indeedee
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1a: Rillaboom|51/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798128640
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit|[miss]
+|-miss|p1b: Milotic|p2b: Kingambit
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798128644
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|move|p2a: Indeedee|Psyshock|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798128649
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Muddy Water|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|79/100
+|-damage|p2b: Kingambit|79/100 slp
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Indeedee|Psyshock|p1a: Arcanine
+|-damage|p1a: Arcanine|115/172
+|move|p1a: Arcanine|Head Smash|p2a: Indeedee|[miss]
+|-miss|p1a: Arcanine|p2a: Indeedee
+|
+|-heal|p2b: Kingambit|85/100 slp|[from] Grassy Terrain
+|-heal|p2a: Indeedee|85/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|125/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798128653
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798128656
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|80/100 slp
+|-curestatus|p2b: Kingambit|slp|[msg]
+|cant|p2b: Kingambit|flinch
+|move|p1b: Milotic|Hypnosis|p2a: Indeedee
+|-status|p2a: Indeedee|slp|[from] move: Hypnosis
+|cant|p2a: Indeedee|slp
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798128660
+|switch|p1a: Rillaboom|Rillaboom, L50, F|51/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|-curestatus|p2a: Indeedee|slp|[msg]
+|move|p2a: Indeedee|Psyshock|p1b: Milotic
+|-damage|p1b: Milotic|172/202
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2a: Indeedee|91/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|63/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|184/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|196/202|[from] item: Leftovers
+|-heal|p2b: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798128665
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|81/100
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1a: Rillaboom|75/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|202/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798128669
+|cant|p2a: Sneasler|slp
+|move|p1a: Rillaboom|Wood Hammer|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|12/100 slp
+|-damage|p1a: Rillaboom|29/207|[from] Recoil
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|cant|p2b: Kingambit|slp
+|
+|-heal|p2a: Sneasler|17/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|41/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|92/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798128674
+|-curestatus|p2a: Sneasler|slp|[msg]
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Rillaboom
+|move|p1b: Milotic|Muddy Water|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|68/100 slp
+|faint|p2a: Sneasler
+|cant|p2b: Kingambit|slp
+|
+|-heal|p2b: Kingambit|73/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128675
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|12
+|
+|t:|1798128679
+|switch|p2a: Indeedee|Indeedee-F, L50, F|91/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Raichu|Fake Out|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Psychic Terrain
+|move|p1b: Milotic|Hypnosis|p2a: Indeedee
+|-status|p2a: Indeedee|slp|[from] move: Hypnosis
+|-curestatus|p2b: Kingambit|slp|[msg]
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798128679
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|125/172
+|turn|13
+|
+|t:|1798128683
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Indeedee
+|-damage|p2a: Indeedee|30/100 slp
+|-damage|p1a: Arcanine|97/172|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|cant|p2a: Indeedee|slp
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798128685
+|cant|p2a: Indeedee|slp
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Milotic|Muddy Water|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798128686
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|15
+|
+|t:|1798128689
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Raichu
+|-status|p2a: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|16
+|
+|t:|1798128691
+|cant|p2a: Raichu|slp
+|move|p1a: Arcanine|Flare Blitz|p2a: Raichu
+|-damage|p2a: Raichu|1/100 slp
+|move|p1b: Milotic|Hypnosis|p1a: Arcanine
+|-status|p1a: Arcanine|slp|[from] move: Hypnosis
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|17
+|
+|t:|1798128693
+|cant|p1a: Arcanine|slp
+|cant|p2a: Raichu|slp
+|move|p1b: Milotic|Muddy Water|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|StockvishSalamence

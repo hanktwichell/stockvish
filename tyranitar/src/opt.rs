@@ -12,8 +12,8 @@ use crate::pilot::*;
 use crate::rng::Rng;
 use crate::team::*;
 
-pub const FN: usize = 8;
-pub const FEATURES: [&str; FN] = ["knocks out in one hit", "knocks out in two", "survives a hit", "survives two hits", "outspeeds", "outspeeds in Tailwind", "outspeeds what's in Tailwind", "faster than it could be"];
+pub const FN: usize = 10;
+pub const FEATURES: [&str; FN] = ["knocks out in one hit", "knocks out in two", "survives a hit", "survives two hits", "outspeeds", "outspeeds in Tailwind", "outspeeds what's in Tailwind", "faster than it could be", "damage dealt", "damage taken"];
 type Feat = [f64; FN];
 
 /// The Pokémon a member meets, with weights: one entry per distinct set
@@ -33,10 +33,11 @@ pub fn features(s: &Set, foes: &Foes) -> Feat {
     let m = Mon::new(s); let spe = speed_of(&m);
     let mut f = [0.0; FN];
     for (o, w) in &foes.mons {
-        let (x, y) = pair(&m, o); let (x, y) = (x as f64 / 0.92, y as f64 / 0.92);
+        let [(x, _), (y, _)] = pair(&m, o); let (x, y) = (x as f64 / 0.92, y as f64 / 0.92);
         let os = speed_of(o);
         // a member at three quarters, or a foe hit once by its partner, makes the thresholds matter more often
         f[0] += w * (0.6 * sure(x) + 0.4 * sure(x / 0.7)); f[1] += w * sure(2.0 * x);
+        f[8] += w * x.min(1.0); f[9] += w * y.min(1.0);
         f[2] += w * (1.0 - 0.6 * sure(y) - 0.4 * sure(y / 0.7)); f[3] += w * (1.0 - sure(2.0 * y));
         let faster = |a: f64, b: f64| if a > b { 1.0 } else if a == b { 0.5 } else { 0.0 };
         f[4] += w * faster(spe, os); f[5] += w * faster(2.0 * spe, os); f[6] += w * faster(spe, 2.0 * os);
@@ -50,10 +51,11 @@ pub struct Member { pub set: Set, pub arms: Vec<Arm> }
 
 #[derive(Clone, Copy)]
 pub struct Budget { pub rounds: usize, pub games: usize, pub confirm: usize, pub scout: usize, pub threads: usize, pub block: usize, pub width: Width }
-impl Budget { pub fn seconds(s: f64, threads: usize) -> Budget { let g = (s * 210.0 * threads as f64) as usize; Budget { rounds: 5, games: g * 55 / 100 / 5, confirm: g * 45 / 100, scout: 64, threads, block: 6, width: WIDE } } }
+impl Budget { pub fn seconds(s: f64, threads: usize) -> Budget { let g = (s * 210.0 * threads as f64) as usize; Budget { rounds: 5, games: g * 80 / 100 / 5, confirm: g * 20 / 100, scout: 64, threads, block: 6, width: WIDE } } }
 
-pub struct Verdict { pub set: Set, pub new: Spread, pub gain: f64, pub se: f64, pub belief: (f64, f64), pub kept: bool, pub tried: usize, pub worth: Vec<(&'static str, f64)> }
-pub struct Report { pub members: Vec<Verdict>, pub games: usize, pub base: f64 }
+pub struct Verdict { pub set: Set, pub new: Spread, pub gain: f64, pub se: f64, pub belief: (f64, f64), pub kept: bool, pub tried: usize, pub worth: Vec<(&'static str, f64)>, pub rates: (Vec<f64>, Vec<Vec<f64>>) }
+/// `team`: what all the changes together add in new games, with its error; `belief`: that and the search's estimate
+pub struct Report { pub members: Vec<Verdict>, pub games: usize, pub base: f64, pub team: (f64, f64), pub belief: (f64, f64) }
 
 /// A game to play: matchup, plans, dice, and which arm each of the six uses
 struct Job { opp: usize, seed: u64, a: Plan, b: Plan }
@@ -79,8 +81,17 @@ fn run_blocks(ms: &[Member], field: &[Vec<Mon>], mus: &[Matchup], blocks: usize,
 /// Posterior of the member effects. In the search y is half the result and half the margin, which tells close games
 /// apart and needs fewer of them; the confirmation counts wins alone. y (within its block) = sum over the four brought of rates·features + the arm's own
 struct Fit { mean: Vec<f64>, cov: Vec<Vec<f64>>, off: Vec<usize> }
-const RATE_SD: f64 = 0.15; const ARM_SD: f64 = 0.008;
-fn fit(ms: &[Member], obs: &[Obs], block: usize) -> Fit {
+/// What a feature is worth before any game with this team: the mean over many tuned teams' members, and how much they
+/// differ (`tools/rates.py` fits it from `optimize ... rates=FILE` runs), so a tuning starts from what others learned
+pub struct Prior { pub mean: Feat, pub prec: Vec<Vec<f64>>, pub arm_sd: f64 }
+#[derive(serde::Deserialize)] struct PriorFile { mean: Vec<f64>, cov: Vec<Vec<f64>>, arm_sd: f64 }
+impl Prior {
+    /// Knows nothing: any worth of either sign
+    pub fn flat(sd: f64) -> Prior { Prior { mean: [0.0; FN], prec: (0..FN).map(|i| (0..FN).map(|j| if i == j { 1.0 / (sd * sd) } else { 0.0 }).collect()).collect(), arm_sd: 0.008 } }
+    pub fn learned() -> Prior { Prior::load(include_str!("../data/rates.json")) }
+    pub fn load(text: &str) -> Prior { let f: PriorFile = serde_json::from_str(text).unwrap(); Prior { mean: f.mean.try_into().unwrap(), prec: invert(f.cov), arm_sd: f.arm_sd } }
+}
+fn fit(ms: &[Member], obs: &[Obs], prior: &Prior) -> Fit {
     let mut off = vec![]; let mut n = 0; for m in ms { off.push(n); n += FN + m.arms.len(); }
     let mut a = vec![vec![0.0f64; n]; n]; let mut b = vec![0.0f64; n];
     // group by block and center
@@ -95,7 +106,7 @@ fn fit(ms: &[Member], obs: &[Obs], block: usize) -> Fit {
         for o in v { let ix: Vec<usize> = o.arms.iter().map(|&(i, x)| off[i as usize] + FN + x as usize).collect(); for &p in &ix { b[p] += o.y as f64 - my; for &q in &ix { a[p][q] += 1.0; } } }
         for (p, x) in cols.iter().zip(&cnt) { for (q, y) in cols.iter().zip(&cnt) { a[*p][*q] -= x * y / c; } }
     }
-    let _ = block; let s2 = (ss / df).max(0.02);
+    let s2 = (ss / df).max(0.02);
     // rates: columns F'A, with features taken from the original's
     let d = |i: usize, x: usize, f: usize| ms[i].arms[x].feat[f] - ms[i].arms[0].feat[f];
     let arms: Vec<(usize, usize, usize)> = ms.iter().enumerate().flat_map(|(i, m)| (0..m.arms.len()).map(move |x| (i, x, 0))).map(|(i, x, _)| (i, x, off[i] + FN + x)).collect();
@@ -103,7 +114,7 @@ fn fit(ms: &[Member], obs: &[Obs], block: usize) -> Fit {
     for &(i, x, p) in &arms { for f in 0..FN { let z = d(i, x, f); if z != 0.0 { b[off[i] + f] += z * b[p]; for &(_, _, q) in &arms { let v = z * a[p][q]; a[off[i] + f][q] += v; } } } }
     for &(i, x, p) in &arms { for f in 0..FN { let z = d(i, x, f); if z != 0.0 { for (j, _) in ms.iter().enumerate() { for g in 0..FN { let v = z * a[off[j] + g][p]; a[off[j] + g][off[i] + f] += v; } } } } }
     for &(_, _, p) in &arms { for j in 0..ms.len() { for g in 0..FN { a[p][off[j] + g] = a[off[j] + g][p]; } } }
-    for (i, m) in ms.iter().enumerate() { for f in 0..FN { a[off[i] + f][off[i] + f] += s2 / RATE_SD.powi(2); } for x in 0..m.arms.len() { a[off[i] + FN + x][off[i] + FN + x] += s2 / ARM_SD.powi(2); } }
+    for (i, m) in ms.iter().enumerate() { for f in 0..FN { for g in 0..FN { a[off[i] + f][off[i] + g] += s2 * prior.prec[f][g]; b[off[i] + f] += s2 * prior.prec[f][g] * prior.mean[g]; } } for x in 0..m.arms.len() { a[off[i] + FN + x][off[i] + FN + x] += s2 / prior.arm_sd.powi(2); } }
     let cov = invert(a); let mean: Vec<f64> = (0..n).map(|i| cov[i].iter().zip(&b).map(|(x, y)| x * y).sum()).collect();
     Fit { mean, cov: cov.into_iter().map(|r| r.into_iter().map(|x| x * s2).collect()).collect(), off }
 }
@@ -130,13 +141,13 @@ impl Fit {
     }
 }
 
-/// Natures worth trying on a set: no drop to what it attacks with
+/// Natures worth trying on a set: no drop to what it attacks with, or with attacks of both kinds, any one of the four
 fn natures(s: &Set) -> Vec<u8> {
     let d = dex(); let (mut ph, mut sp, mut fp) = (false, false, false);
     for &m in &s.moves { let m = &d.moves[m as usize]; match m.cat { Cat::Physical => if m.fx == Fx::BodyPress { fp = true } else if m.fx != Fx::FakeOut || s.moves.len() < 2 { ph = true }, Cat::Special => sp = true, _ => {} } }
     let slow = d.natures[s.spread.nature as usize].minus == SPE || s.moves.iter().any(|&m| matches!(d.moves[m as usize].fx, Fx::TrickRoom | Fx::GyroBall));
     (0..d.natures.len() as u8).filter(|&i| { let n = &d.natures[i as usize]; if i == s.spread.nature { return true; } if n.plus == n.minus { return false; }
-        let drop = match n.minus { ATK => !ph, SPA => !sp, SPE => slow, _ => false }; let raise = match n.plus { ATK => ph, SPA => sp, DEF => true, SPD => true, SPE => !slow, _ => false } || (fp && n.plus == DEF); drop && raise }).collect()
+        let both = ph && sp; let drop = match n.minus { ATK => !ph || both, SPA => !sp || both, SPE => slow, DEF | SPD => both, _ => false }; let raise = match n.plus { ATK => ph, SPA => sp, DEF => true, SPD => true, SPE => !slow, _ => false } || (fp && n.plus == DEF); drop && raise }).collect()
 }
 /// The attacking stat a set has no use for
 fn idle(s: &Set) -> Option<usize> {
@@ -177,9 +188,9 @@ fn scouts(sets: &[Set], field: &[Vec<Mon>], b: Budget, seed: u64) -> Vec<Matchup
 
 /// Tunes a team against `field`; the result is confirmed against `fresh`. `seen` gives the spreads players use on a set,
 /// `locked` the members to leave alone.
-pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set) -> Vec<Spread> + Sync), locked: &(dyn Fn(&Set) -> bool + Sync), b: Budget, seed: u64, say: &mut dyn FnMut(String)) -> Report {
+pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set) -> Vec<Spread> + Sync), locked: &(dyn Fn(&Set) -> bool + Sync), prior: &Prior, b: Budget, seed: u64, say: &mut dyn FnMut(String)) -> Report {
     let mut r = Rng::new(seed); let foes = Foes::new(field);
-    let fm: Vec<Vec<Mon>> = field.iter().map(|t| t.sets.iter().map(Mon::new).collect()).collect(); let hm: Vec<Vec<Mon>> = fresh.iter().map(|t| t.sets.iter().map(Mon::new).collect()).collect();
+    let fm: Vec<Vec<Mon>> = field.iter().map(|t| t.sets.iter().map(Mon::new).collect()).collect();
     let mus = scouts(&team.sets, &fm, b, r.next()); let mut games = 0;
     let arm = |s: &Set, x: Spread, why| { let mut t = s.clone(); t.spread = x; Arm { spread: x, feat: features(&t, &foes), why, live: true } };
     let mut ms: Vec<Member> = par(b.threads, team.sets.clone(), |s| {
@@ -193,7 +204,7 @@ pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set
         let nb = b.games / b.block; let sd = r.next();
         let mut o = run_blocks(&ms, &fm, &mus, nb, b, sd, &|i, r, _| live[i][r.below(live[i].len())]);
         for x in &mut o { x.block += blocks_done; x.y = 0.5 * (x.y + x.m); } blocks_done += nb as u32; games += o.len(); obs.extend(o);
-        let f = fit(&ms, &obs, b.block);
+        let f = fit(&ms, &obs, prior);
         let sds: Vec<u64> = ms.iter().map(|_| r.next()).collect();
         if round + 1 < b.rounds {
             let work: Vec<(usize, u64)> = (0..ms.len()).map(|i| (i, sds[i])).collect();
@@ -215,36 +226,19 @@ pub fn optimize(team: &Team, field: &[Team], fresh: &[Team], seen: &(dyn Fn(&Set
         last = Some(f);
     }
     let f = last.unwrap();
-    // each member's best against its original, all at once, on opponents the search never saw
-    let best: Vec<(usize, f64)> = (0..ms.len()).map(|i| (0..ms[i].arms.len()).map(|x| { let (g, s) = f.gain(&ms, i, x); (x, g - 0.5 * s) }).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap()).collect();
-    let tried: Vec<usize> = ms.iter().map(|m| m.arms.len()).collect();
-    let worth: Vec<Vec<(&'static str, f64)>> = (0..ms.len()).map(|i| (0..FN).map(|k| (FEATURES[k], f.mean[f.off[i] + k])).collect()).collect();
-    let cm: Vec<Member> = ms.iter().enumerate().map(|(i, m)| { let mut arms = vec![Arm { spread: m.arms[0].spread, feat: [0.0; FN], why: "original", live: true }]; if best[i].0 != 0 { let a = &m.arms[best[i].0]; arms.push(Arm { spread: a.spread, feat: [0.0; FN], why: a.why, live: true }); } Member { set: m.set.clone(), arms } }).collect();
-    let hmu = scouts(&team.sets, &hm, b, r.next());
-    let o = run_blocks(&cm, &hm, &hmu, b.confirm / b.block, b, r.next(), &|i, r, _| r.below(cm[i].arms.len()) as u16); games += o.len();
-    let base = o.iter().map(|x| x.y as f64).sum::<f64>() / o.len().max(1) as f64;
-    let eff = plain(&cm, &o);
-    let members = (0..cm.len()).map(|i| { let (g, se) = eff[i]; let new = cm[i].arms.last().unwrap().spread;
-        // the search's own estimate counts too, with twice its stated error (its games share opponents); it is already
-        // shrunk toward no change, so having been picked as the best doesn't inflate it much
-        let (pg, ps) = f.gain(&ms, i, best[i].0); let (w0, w1) = (1.0 / (4.0 * ps * ps + 1e-6), 1.0 / (se * se + 1e-9)); let belief = ((pg * w0 + g * w1) / (w0 + w1), (w0 + w1).powf(-0.5));
-        Verdict { set: cm[i].set.clone(), new, gain: g, se, belief, kept: cm[i].arms.len() > 1 && g > 0.0 && belief.0 > belief.1, tried: tried[i], worth: worth[i].clone() } }).collect();
-    Report { members, games, base }
-}
-/// Unshrunk least squares for two-armed members: the confirmation takes nothing from the search. A change's worth differs
-/// from opponent to opponent by more than the dice do, so the errors are clustered by opponent.
-fn plain(ms: &[Member], obs: &[Obs]) -> Vec<(f64, f64)> {
-    let n = ms.len(); let mut a = vec![vec![0.0; n]; n]; let mut b = vec![0.0; n];
-    let mut by: std::collections::BTreeMap<u32, Vec<&Obs>> = Default::default(); for o in obs { by.entry(o.block).or_default().push(o); }
-    let mut rows: Vec<(u32, Vec<f64>, f64)> = vec![];
-    for v in by.values() { let c = v.len() as f64; let x: Vec<Vec<f64>> = v.iter().map(|o| { let mut z = vec![0.0; n]; for &(i, k) in &o.arms { z[i as usize] = k as f64; } z }).collect();
-        let mx: Vec<f64> = (0..n).map(|i| x.iter().map(|r| r[i]).sum::<f64>() / c).collect(); let my = v.iter().map(|o| o.y as f64).sum::<f64>() / c;
-        for (r, o) in x.iter().zip(v) { let e = o.y as f64 - my; let z: Vec<f64> = (0..n).map(|i| r[i] - mx[i]).collect(); for i in 0..n { b[i] += z[i] * e; for j in 0..n { a[i][j] += z[i] * z[j]; } } rows.push((o.opp, z, e)); } }
-    let dead: Vec<bool> = (0..n).map(|i| a[i][i] < 1e-9).collect(); for i in 0..n { if dead[i] { a[i][i] = 1.0; } else { a[i][i] += 1e-9; } }
-    let inv = invert(a); let beta: Vec<f64> = (0..n).map(|i| (0..n).map(|j| inv[i][j] * b[j]).sum()).collect();
-    let mut g: std::collections::BTreeMap<u32, Vec<f64>> = Default::default();
-    for (o, z, e) in &rows { let r = e - z.iter().zip(&beta).map(|(a, b)| a * b).sum::<f64>(); let v = g.entry(*o).or_insert_with(|| vec![0.0; n]); for i in 0..n { v[i] += z[i] * r; } }
-    (0..n).map(|i| if dead[i] { (0.0, 0.0) } else { (beta[i], g.values().map(|v| (0..n).map(|j| inv[i][j] * v[j]).sum::<f64>().powi(2)).sum::<f64>().sqrt()) }).collect()
+    // the best of each, all together, against the original team on opponents the search never saw. (Checking the six one by
+    // one took as many games and told less: single changes are small.)
+    let best: Vec<usize> = (0..ms.len()).map(|i| (0..ms[i].arms.len()).map(|x| { let (g, s) = f.gain(&ms, i, x); (x, g - 0.25 * s) }).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0).collect();
+    let mut new = team.clone(); for (i, s) in new.sets.iter_mut().enumerate() { s.spread = ms[i].arms[best[i]].spread; }
+    let found: Vec<(f64, f64)> = (0..ms.len()).map(|i| f.gain(&ms, i, best[i])).collect(); let sum = found.iter().map(|x| x.0).sum::<f64>() * 4.0 / 6.0; let var = found.iter().map(|x| x.1 * x.1).sum::<f64>() * 4.0 / 9.0;
+    let (mut base, mut check) = (0.0, (0.0, 0.0)); let sd = r.next();
+    if b.confirm >= 2 && best.iter().any(|&x| x != 0) { let d = duel(team, &new, fresh, b.confirm, b, sd); base = d.0; check = (d.1, d.2); games += b.confirm / 2 * 2; }
+    // the search's estimate counts with twice its stated error (its games share opponents)
+    let (w0, w1) = (1.0 / (4.0 * var + 1e-7), if check.1 > 0.0 { 1.0 / (check.1 * check.1) } else { 0.0 }); let belief = ((sum * w0 + check.0 * w1) / (w0 + w1), (w0 + w1).powf(-0.5));
+    let members = (0..ms.len()).map(|i| { let (gain, se) = found[i]; let o = f.off[i];
+        Verdict { set: ms[i].set.clone(), new: ms[i].arms[best[i]].spread, gain, se, belief, kept: best[i] != 0 && belief.0 > 0.0, tried: ms[i].arms.len(),
+            worth: (0..FN).map(|k| (FEATURES[k], f.mean[o + k])).collect(), rates: (f.mean[o..o + FN].to_vec(), (0..FN).map(|a| f.cov[o + a][o..o + FN].to_vec()).collect()) } }).collect();
+    Report { members, games, base, team: check, belief }
 }
 /// Two versions of a team (same species in the same order) in paired games against `field`: the first's score, what the
 /// second adds, and its error clustered by opponent

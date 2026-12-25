@@ -1,0 +1,156 @@
+|t:|1797994968
+|gametype|doubles
+|player|p1|Stockvishy|266|1670
+|player|p2|Opponent|1|1758
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1797994977
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1797994979
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|45/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|54/100
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p1b: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1797994979
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1797994981
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|149/173
+|-damage|p1b: Dragapult|134/165
+|move|p1a: Floette|Dazzling Gleam|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1797994982
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|3
+|
+|t:|1797994984
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Kingambit
+|-status|p2a: Kingambit|brn
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Kingambit|49/100 brn
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|31/173
+|-damage|p2a: Kingambit|39/100 brn|[from] item: Life Orb
+|
+|-damage|p2a: Kingambit|33/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1797994986
+|switch|p1a: Garchomp|Garchomp, L50, F|183/183
+|move|p1b: Dragapult|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|21/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|118/165|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|78/183
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|8/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-damage|p2a: Kingambit|24/100 brn|[from] item: Life Orb
+|
+|-damage|p2a: Kingambit|18/100 brn|[from] brn
+|upkeep
+|
+|t:|1797994988
+|switch|p1b: Floette|Floette-Mega, L50, F|31/173
+|-ability|p1b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1797994991
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Garchomp|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1797994994
+|switch|p1b: Incineroar|Incineroar, L50, M|45/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-boost|p2b: Staraptor|atk|1
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

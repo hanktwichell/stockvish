@@ -1,0 +1,179 @@
+|t:|1797951078
+|gametype|doubles
+|player|p1|Stockvishy|266|1525
+|player|p2|Opponent|cynthia-gen4|1389
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1797951081
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Lightning Rod|Trace|[from] ability: Trace|[of] p2a: Raichu
+|turn|1
+|
+|t:|1797951086
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|71/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1797951088
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Flash Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|90/154
+|move|p1a: Gardevoir|Expanding Force|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|48/100
+|
+|-heal|p1b: Indeedee|99/154|[from] Grassy Terrain
+|-heal|p2a: Heatran|55/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1797951090
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Heatran|Earth Power|p1b: Regidrago
+|-damage|p1b: Regidrago|197/275
+|-unboost|p1b: Regidrago|spd|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|77/275
+|-damage|p2b: Rillaboom|80/100|[from] Recoil
+|
+|-heal|p1b: Regidrago|94/275|[from] Grassy Terrain
+|-heal|p2a: Heatran|61/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|86/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1797951094
+|switch|p1a: Indeedee|Indeedee-F, L50, F|99/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|1/100
+|-damage|p1b: Regidrago|67/275|[from] item: Life Orb
+|move|p2a: Heatran|Flash Cannon|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|69/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2b: Rillaboom|53/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1797951096
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, M|171/171
+|turn|5
+|
+|t:|1797951098
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|45/187
+|move|p2b: Rillaboom|Wood Hammer|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1797951099
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1797951101
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] 
+|-activate|p1b: Sneasler|move: Protect
+|-immune|p1a: Gardevoir
+|move|p1a: Gardevoir|Hyper Voice|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1797951102
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|7
+|
+|t:|1797951104
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p1a: Gardevoir|Expanding Force|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1797951107
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Raichu
+|
+|win|Stockvishy
