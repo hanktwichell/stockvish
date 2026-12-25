@@ -1,0 +1,156 @@
+|t:|1798199637
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1774
+|player|p2|Opponent|169|1861
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798199649
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798199657
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798199664
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|26/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Heatran|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Sneasler|62/155
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798199666
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798199671
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Heatran|Flash Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|92/168
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|71/155|[from] Grassy Terrain
+|-heal|p2a: Heatran|32/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798199676
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|41/100
+|move|p1a: Dragonite|Heat Wave|p2b: Rillaboom|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|12/100
+|-status|p2b: Rillaboom|brn
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Heatran|Heat Wave|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|32/168
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|18/100 brn|[from] Grassy Terrain
+|-heal|p2a: Heatran|38/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|12/100 brn|[from] brn
+|upkeep
+|
+|t:|1798199676
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798199679
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Dragonite|Dragon Pulse|p2b: Primarina
+|-immune|p2b: Primarina
+|move|p1b: Basculegion|Last Respects|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798199680
+|switch|p2a: Rillaboom|Rillaboom, L50, F|12/100 brn
+|turn|6
+|
+|t:|1798199683
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|119/210
+|move|p1a: Dragonite|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Primarina|87/100
+|faint|p2a: Rillaboom
+|move|p1b: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|StockvishSalamence
