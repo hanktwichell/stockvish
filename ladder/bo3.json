@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T13:55:42.113Z",
+ "updated": "2026-12-25T13:57:08.029Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734249203",
@@ -13,8 +13,8 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1659,
-   "ratingAfter": null,
-   "oppRating": 1674,
+   "ratingAfter": 1640,
+   "oppRating": 1672,
    "opp": "dc0aeafd53",
    "oppBot": null,
    "oppTeam": [
@@ -59,6 +59,24 @@
       "Regidrago",
       "Staraptor",
       "Farigiraf"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Salamence",
+      "Gholdengo",
+      "Tyranitar",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Heatran",
+      "Regidrago",
+      "Farigiraf",
+      "Staraptor"
      ],
      "openSheets": true,
      "replay": null
