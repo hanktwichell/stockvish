@@ -219,6 +219,21 @@ What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 1
 - The recommended play changes little with time: even the shortest search gives up less than a point. With 12 positions the differences in the last two columns are within chance, except perhaps from the shortest to the longest.
 - In real play the Engine project found no gain from more time either (6 s against 2 s: -0.5 ±0.8 points a move).
 
+## Salamence in the browser
+
+Is Stockvish Salamence still the stronger engine on open sheets as WebAssembly, on one thread? Its network is written for processor instructions a browser doesn't offer, so it loses more speed there than Dragonite does.
+
+500 games with both engines as WebAssembly in one simulator, 0.5 s a move each, 100 tournament teams, December 25, 2026. Each pair of games has the same teams, fours and leads with the sides swapped. Dragonite had the app's settings, Salamence v1.2 its own.
+
+| | Score | 95% margin | Time a turn |
+|---|---|---|---|
+| **Salamence against Dragonite** | **63.8%** | ±3.5 | 0.57 s and 0.59 s |
+
+- **So Best move asks Salamence on open sheets.** Both engines saw both teams whole here, stat points and the back two included, which a player doesn't. In Showdown matches with real open sheets, on native builds, Salamence v1.1 scored 55.8% ± 2.5 and v1.0 57.2% ± 2.3 against Dragonite v1.8, with previews of their own ([versus/](../../versus/README.md)). Expect an edge of that size, not of 14 points.
+- **On closed sheets they are level** in the same project's matches (Dragonite v1.8 52.1% ± 2.8 against v1.1), so Dragonite stays there. v1.2 wasn't in those yet.
+- **One slow instruction.** `mul_add` in the network's attention step is a library call in WebAssembly. Plain arithmetic instead gave 1.54 times the simulations in the same time (6 replay positions, 2 s each).
+- A first look at a position takes Salamence 0.2 to 0.7 s, about 2,000 simulations. Its simulations count for more than Dragonite's: each ends in its network's judgement.
+
 ## The meta forecast, blind
 
 Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).
