@@ -40,7 +40,8 @@ A fresh copy from GitHub, with only the docs, on a 4-core machine that was busy 
 | `npm start` until the link shows (installs the detector) | 115 s |
 | In the browser: account, links pasted, a key made, a reviewer invited and signed in | 1.3 s for a script; a person needs a few minutes |
 
-The Docker image builds and runs too: 617 MB, as an ordinary user, and it checks a real match.
+The Docker image (`bash test/image.sh IMAGE`) starts as an ordinary user, keeps its data when the container is replaced, reports itself healthy and checks a real match.
+The ARM version was built but not run here: the publishing workflow runs it on an ARM machine.
 Not tried: Windows, macOS, Caddy in front, a slow connection.
 
 ## The correction for repeated looks
