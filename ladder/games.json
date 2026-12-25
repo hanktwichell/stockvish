@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:54:03.642Z",
+ "updated": "2026-12-25T15:54:50.682Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734284473",
+   "date": "2026-12-25T15:53:28.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2153,
+   "ratingAfter": 2159,
+   "oppRating": 1859,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Kingambit",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Golisopod",
+    "Incineroar",
+    "Gengar",
+    "Regidrago",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Regidrago",
+    "Primarina",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Gengar / Farigiraf / Flamigo / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734284473",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734284473.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734284473.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734284109",
    "date": "2026-12-25T15:52:24.000Z",
