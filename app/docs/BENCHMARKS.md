@@ -935,7 +935,7 @@ People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatev
 
 ### Stat points in the Battle Assistant
 
-The same reader shows the opponent's points over a best-of-three. On some 450 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
+The same reader shows the opponent's points over a best-of-three. On 282 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
 
 | | Points off, the spread the engine gets | Ranges that hold the real number |
 |---|---|---|
