@@ -1744,3 +1744,11 @@ See the log at the end of this file.
   925 ladder games, how well the memory foretold the opponent's preview (log loss of the pair that leads / of all four): none 2.69 / 4.46, its own games as now 1.45 / 2.30, all bots' games with `mw=0.9/8`
   **1.24 / 2.00** (-0.21 ±0.06 and -0.30 ±0.09). The gain is largest against those it hadn't met itself (-0.73, -1.46) and stays after six games of its own (-0.17, -0.19). With the old weights `0.9/4` sharing helps less (-0.09 ±0.06).
   What an opponent did counts from every bot's games; our own results and turn 1s only from Dragonite's. Several processes can now write one file (`OppMemory.alone`: a lock, tested with four at once).
+- Dec 25, **the new Team S holds with the real search** (`tools/swarm/confirm.sh`, two machines, 8 of 24 seeds; 1,504 games a team, half against field B, half against the 44 tournament lists of `tour-field-2`; each side at full
+  strength). Points won more than Team S with Dragonite's spreads, field B / tournament lists / both:
+  - Team S + Basculegion (Focus Sash) + Regidrago (Choice Scarf): +9.2 ±4.7 / +10.3 ±4.7 / **+9.8 ±3.3**
+  - The Martyrs + Staraptor + Regidrago: +9.0 ±4.7 / +8.5 ±5.0 / **+8.8 ±3.4**
+  - ladder list 6424 (Charizard Y, Garchomp), untuned: +10.8 ±4.7 / +6.1 ±5.2 / **+8.7 ±3.5**
+  - ladder list 1239 (Raichu Y, Alolan Ninetales, Regidrago), untuned: +1.4 ±4.9 / -2.8 ±5.0 / -0.7 ±3.5
+  Against Team A Fake Out the first three are 14 to 15 points ahead (±3.4). That passes the rule set beforehand for a recommendation; the three can't be told apart. The seeds run on to 24. Engine games haven't
+  ranked teams as the ladder does, so the ladder has the last word.
