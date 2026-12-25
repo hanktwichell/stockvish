@@ -1,0 +1,183 @@
+|t:|1798191221
+|gametype|doubles
+|player|p1|Opponent|102|1855
+|player|p2|StockvishTyranitar|170|2104
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798191229
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|217/217
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|turn|1
+|
+|t:|1798191232
+|move|p2b: Arcanine|Extreme Speed|p1a: Regidrago
+|-damage|p1a: Regidrago|68/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|142/217
+|-damage|p2b: Arcanine|60/171
+|move|p1b: Sneasler|Gunk Shot|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|65/217
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|119/217|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|35/100
+|-heal|p2a: Annihilape|166/217|[from] drain|[of] p1a: Regidrago
+|
+|upkeep
+|turn|2
+|
+|t:|1798191234
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Arcanine|Extreme Speed||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p2b: Arcanine
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Arcanine
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|74/100
+|-heal|p2a: Annihilape|195/217|[from] drain|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798191236
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798191238
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Throat Chop|p2b: Salamence
+|-damage|p2b: Salamence|140/172
+|-start|p2b: Salamence|Throat Chop|[silent]
+|cant|p2b: Salamence|move: Throat Chop
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1a: Farigiraf|Psyshock|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|109/217
+|
+|upkeep
+|turn|4
+|
+|t:|1798191240
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Salamence
+|-damage|p2b: Salamence|79/172
+|-status|p2b: Salamence|psn
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Annihilape|Drain Punch|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-damage|p2b: Salamence|58/172 psn|[from] psn
+|-end|p2b: Salamence|Throat Chop|[silent]
+|upkeep
+|turn|5
+|
+|t:|1798191242
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Farigiraf|44/100
+|-damage|p1b: Sneasler|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|69/100|[from] item: Sitrus Berry
+|faint|p1b: Sneasler
+|move|p2a: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|29/100
+|-heal|p2a: Annihilape|154/217|[from] drain|[of] p1a: Farigiraf
+|move|p1a: Farigiraf|Psyshock|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|74/217
+|
+|-damage|p2b: Salamence|37/172 psn|[from] psn
+|upkeep
+|
+|t:|1798191243
+|switch|p1b: Regidrago|Regidrago, L50|35/100
+|turn|6
+|
+|t:|1798191246
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Annihilape|Drain Punch|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-damage|p2b: Salamence|16/172 psn|[from] psn
+|upkeep
+|
+|t:|1798191247
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|7
+|
+|t:|1798191250
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Farigiraf|Protect||[still]
+|-fail|p1a: Farigiraf
+|move|p2b: Salamence|Draco Meteor|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-damage|p2b: Salamence|0 fnt|[from] psn
+|faint|p2b: Salamence
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798191250
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798191252
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Farigiraf|Helping Hand|p1b: Charizard
+|-singleturn|p1b: Charizard|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Annihilape
+|faint|p2b: Rillaboom
+|
+|win|Opponent
