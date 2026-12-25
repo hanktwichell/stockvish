@@ -1,11 +1,11 @@
 /**
  * Fair play study, step 1: every decision of many logged games, with the engine's values and the model of human play.
  *
- *   npx tsx scripts/fairplay/extract.ts tour|bots|ladder|external|closed SHARD/SHARDS [--games N] [--regs regmd,regmc]
+ *   npx tsx scripts/fairplay/extract.ts tour|bots|ladder|external|closed|sim SHARD/SHARDS [--games N] [--regs regmd,regmc]
  *
  * Reads cache/fairplay (tour: the claude/tournament-logs branch; bots: our own bots' best-of-three games; ladder: the
  * best rated best-of-three games; external: best-of-three games of bots we didn't write, their side only;
- * closed: best-of-one games with closed sheets, by two such bots and by the best rated people) and appends to cache/fairplay/out/SOURCE-SHARD.jsonl, one line a decision; games
+ * closed: best-of-one games with closed sheets, by two such bots and by the best rated people; sim: play.ts's matches) and appends to cache/fairplay/out/SOURCE-SHARD.jsonl, one line a decision; games
  * already there are skipped. Player names stay out of it: players are scrambled labels.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -39,6 +39,8 @@ if (source === 'external') json(`${DIR}/external-index.json`).forEach((m: any, k
   meta: p => ({ match: 'ext-' + m.games[0], game: g + 1, players: p.map(hash), kind: p.map(n => toID(n) === toID(m.bot) ? 'outside' : 'unknown'), version: m.key, ratings: ['p1', 'p2'].map(x => Number(text(f).match(new RegExp(`^\\|player\\|${x}\\|[^|]*\\|[^|]*\\|(\\d+)`, 'm'))?.[1] || 0)) }) }); }); });
 if (source === 'closed') json(`${DIR}/closed-index.json`).forEach((x: any, k: number) => { const f = `${DIR}/${x.dir}/${x.id}.json`; if (existsSync(f)) games.push({ id: x.id, only: x.bot, order: String(k).padStart(5, '0'), log: () => text(f), mates: () => [f],
   meta: p => ({ match: x.id, game: 1, players: p.map(hash), kind: p.map(n => !x.bot ? 'person' : toID(n) === toID(x.bot) ? 'outside' : 'unknown'), version: x.key, ratings: ['p1', 'p2'].map(s => Number(text(f).match(new RegExp(`^\\|player\\|${s}\\|[^|]*\\|[^|]*\\|(\\d+)`, 'm'))?.[1] || 0)) }) }); });
+if (source === 'sim') for (const f of readdirSync(DIR).filter(f => f.startsWith('sim-index-'))) for (const l of readFileSync(`${DIR}/${f}`, 'utf8').split('\n').filter(Boolean)) { const m = JSON.parse(l), files = m.games.map((x: string) => `${DIR}/sim/${x}.json`); m.games.forEach((id: string, g: number) => games.push({ id, order: String(m.k).padStart(5, '0') + m.share, log: () => text(files[g]), mates: () => files,
+  meta: () => ({ match: `sim${m.share}-${m.k}`, game: g + 1, players: [0, 1].map(s => `sim${m.share}-${m.k}-${s}`), kind: [0, 1].map(s => s === m.follower ? m.share === 1 ? 'follower' : 'half follower' : 'simulated person') }) })); }
 games = games.filter(g => regs.some(r => g.id.includes(r))).sort((a, b) => a.order.localeCompare(b.order)).slice(0, Number(opt('games', '99999'))).filter((_, i) => i % shards === shard);
 
 mkdirSync(`${DIR}/out`, { recursive: true });
