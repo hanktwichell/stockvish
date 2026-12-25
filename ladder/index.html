@@ -93,7 +93,7 @@
 <main>
   <div class="opening">
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar and Salamence, two rebuilds from scratch, play here too. Each engine has its own account: StockvishDragonite, StockvishTyranitar and StockvishSalamence. Stockvishy tests teams and play styles, and earlier games were played on Stockvish Bot and Stockvish 1.0. All of these play [Gen 9 Champions] VGC 2026 Reg M-D. StockvishDitto plays random doubles. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar and Salamence, two rebuilds from scratch, play here too. Each engine has its own account: StockvishDragonite, StockvishTyranitar and StockvishSalamence. Stockvishy tests teams and play styles, and earlier games were played on Stockvish Bot and Stockvish 1.0. All of these play [Gen 9 Champions] VGC 2026 Reg M-D. Stockvish Ditto plays random doubles on StockvishDitto: <a href="#random-card">see its results</a>. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">All accounts</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -310,7 +310,8 @@ function pilotTable() {
 }
 
 function tiles() {
-  const games = view();
+  // an account or version that only plays random doubles shows its record there
+  const games = view().length ? view() : randomView();
   const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length;
   $('t-rec').textContent = `${count(w)} ${w === 1 ? 'win' : 'wins'} and ${count(l)} ${l === 1 ? 'loss' : 'losses'}`;
   $('t-pct').textContent = pct(w, w + l);
@@ -367,16 +368,17 @@ function gameTable() {
     <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => /^(tyranitar|salamence)$/.test(v.kind) && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
-  </tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';
+  </tr>`).join('') || `<tr><td colspan="8">${!games.length && randomView().length ? 'Ditto plays only random doubles. <a href="#random-card">Its games are further down</a>.' : 'No games match these filters. Try clearing one.'}</td></tr>`;
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
 // The random doubles ladder (random.json): Stockvish Ditto, with teams dealt by Showdown; it has its own ratings.
 let random = [];
+const randomView = () => random.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
 function randomTable() {
   const box = $('random-card');
   if (!random.length) { box.innerHTML = ''; return; }
-  const all = random.filter(g => (!state.bot || g.bot === state.bot) && !state.ver), name = v => v ? 'Ditto v' + v.replace('ditto-', '') : '–', n = state.randomShown || 10;
+  const all = randomView(), name = v => v ? 'Ditto v' + v.replace('ditto-', '') : '–', n = state.randomShown || 10;
   const rows = [...new Set(all.map(g => g.version + '|' + g.bot))].map(k => { const [v, bot] = k.split('|'), gs = all.filter(g => g.version === v && g.bot === bot), w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length, p = performance(gs.filter(g => g.oppRating != null)), rated = gs.filter(g => g.ratingAfter != null);
     return `<tr><td>${esc(name(v))}<div class="small">${esc(bot)}</div></td><td class="num">${w}-${l}</td><td class="num">${pct(w, w + l)}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${rated.length ? `${rated[0].ratingAfter}<div class="small">highest ${Math.max(...rated.map(g => g.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('');
   const list = all.slice(0, n).map(g => `<tr><td class="num">${esc(g.date.slice(5, 16).replace('T', ' '))}</td><td><b>${g.result === 'win' ? 'Win' : g.result === 'loss' ? 'Loss' : 'Tie'}</b></td><td class="num">${g.oppRating ?? '–'}</td><td style="min-width:13rem">${esc(g.ourTeam.join(', '))}</td><td style="min-width:13rem">${esc(g.oppTeam.join(', '))}</td><td class="links">${g.replay ? `<a href="${esc(g.replay)}">Watch</a>` : ''}</td></tr>`).join('');
@@ -441,7 +443,9 @@ fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   if (known.length) $('sub').insertAdjacentHTML('beforeend', ` Showdown pairs a bot only with other bots and with players who agreed to meet them, so ${(100 * vsBots / known.length).toFixed(0)}% of these games were against other bots.`);
   $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
   setup(); render();
-  fetch('random.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {games: []}).then(b => { random = b.games; const have = [...$('f-bot').children].map(x => x.dataset.v); $('f-bot').insertAdjacentHTML('beforeend', [...new Set(random.map(g => g.bot))].filter(x => !have.includes(x)).map(x => `<button data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')); randomTable(); }).catch(() => {});
+  fetch('random.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {games: []}).then(b => { random = b.games; const have = [...$('f-bot').children].map(x => x.dataset.v); $('f-bot').insertAdjacentHTML('beforeend', [...new Set(random.map(g => g.bot))].filter(x => !have.includes(x)).map(x => `<button data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join(''));
+    $('f-ver').insertAdjacentHTML('beforeend', [...new Set(random.map(g => g.version))].filter(Boolean).map(x => `<button data-v="${esc(x)}" aria-pressed="false">Ditto v${esc(x.replace('ditto-', ''))}</button>`).join(''));
+    randomTable(); if (location.hash === '#random-card') $('random-card').scrollIntoView(); }).catch(() => {});
   fetch('bo3.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {matches: []}).then(b => { bo3 = b.matches; bo3Table(); }).catch(() => {});
 }).catch(e => { $('t-rec').textContent = 'The games did not load'; $('sub').textContent = 'Reload the page to try again. The reason given was: ' + e.message; });
 </script>
