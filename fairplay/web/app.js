@@ -52,6 +52,7 @@ async function signIn() {
     } catch (e) { main.innerHTML = `<h1>This link doesn’t work</h1><p>${esc(e.message)}</p>`; pending = null; return; }
   }
   if (state.setup) { main.innerHTML = '<h1>Almost there</h1><p>Open the set-up link that the terminal shows. Only whoever started this service can create the first account.</p>'; return; }
+  if (state.demo) { main.innerHTML = '<h1>This is the demo</h1><p>Open the link that the terminal shows. It works for as long as the demo runs, in any browser on this computer.</p>'; return; }
   onSubmit(form('Sign in', 'For the named reviewers of this event or site.', '<label for="name">Name</label><input id="name" name="name" required autocomplete="username"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password">', 'Sign in'), v => enter('/api/login', v));
 }
 
