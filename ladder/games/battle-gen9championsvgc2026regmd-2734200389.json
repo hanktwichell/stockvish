@@ -1,0 +1,373 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734200389",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T10:22:00.000Z",
+ "version": "tyranitar-1.8",
+ "arm": "ace3",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734200389",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p1",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
+  "ratingBefore": 2105,
+  "ratingAfter": 2121,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Rillaboom",
+   "Arcanine-Hisui"
+  ],
+  "leads": [
+   "Salamence",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Tailwind",
+     "Draco Meteor",
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Head Smash",
+     "Extreme Speed"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 2037,
+  "preview": [
+   "Salamence",
+   "Arcanine-Hisui",
+   "Indeedee",
+   "Milotic",
+   "Metagross",
+   "Sneasler"
+  ],
+  "brought": [
+   "Sneasler",
+   "Indeedee",
+   "Salamence",
+   "Arcanine-Hisui"
+  ],
+  "leads": [
+   "Sneasler",
+   "Indeedee"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Throat Chop",
+     "Protect"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee",
+    "moves": [
+     "Expanding Force"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.8/tyranitar-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1645",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.792 met 29 results 10"
+   ],
+   "policy": [
+    {
+     "choice": "team 1645",
+     "p": 1
+    }
+   ],
+   "memory": 27
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 341731 nodes 1965 worlds 8 depth 2.9 value 0.980 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 4 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.824",
+    "sims 252552 nodes 1460 worlds 8 depth 2.6 value 0.750 trust 0.82 ladder 0.63"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 4 1",
+     "p": 0.663
+    },
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.337
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.848",
+    "sims 322438 nodes 1862 worlds 8 depth 2.6 value 0.873 trust 0.85 ladder 0.74"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.639
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.361
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.897",
+    "sims 233183 nodes 1639 worlds 8 depth 2.6 value 0.968 trust 0.90 ladder 0.79"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 3, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.917",
+    "sims 340839 nodes 12707 worlds 8 depth 2.6 value 1.000 trust 0.92 ladder 0.75"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.642
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.249
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.109
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.925",
+    "sims 34558 nodes 9569 worlds 8 depth 2.1 value 1.000 trust 0.92 ladder 0.76"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.042
+    },
+    {
+     "choice": "move 2 1, switch 3",
+     "p": 0.042
+    },
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 0.042
+    },
+    {
+     "choice": "move 3 1, switch 4",
+     "p": 0.042
+    },
+    {
+     "choice": "move 4 1, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 4 1, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 4 1, move 2 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.042
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "switch 4, move 1 1",
+     "p": 0.042
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.042
+    },
+    {
+     "choice": "move 4 1, switch 4",
+     "p": 0.042
+    },
+    {
+     "choice": "move 1 1, switch 4",
+     "p": 0.042
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
