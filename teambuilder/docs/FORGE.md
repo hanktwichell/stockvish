@@ -442,4 +442,15 @@ It is ahead in all six sets, by 7.1 ± 1.7 points over all games. The gain is la
 
 **People play the Sneasler version, and nobody plays ours.** In 20,003 real matches the same six with Sneasler is 132-54. One player has 93-30 of that; the other ten are 39-24. Theirs carries Grassy Seed and Acrobatics, not White Herb and Fake Out. No team with Mega Salamence, Kingambit and Annihilape appears at all, so our Annihilape rests on the simulator alone. The model of real matches can't separate the two: Sneasler is 2.5 ± 1.8 points worse, or 1.4 ± 2.5 better if the exact six gets a weight of its own. There is no support from people for Dragon Pulse: Mega Salamence is 100-103 with it and 1,995-1,723 with Draco Meteor, though those are different teams and players.
 
-**Not adopted yet.** A side-by-side test of the two changes, apart and together, with the list people play, is running (`results/candidates/salamence-sneasler`).
+**Side by side at full strength, the gain is gone against current teams.** Six versions, 506 fresh games each against the 50 lists of `tour-field` (`results/engine/salamence-sneasler.md`, seed 9101), and 270 each against nine lists with Regidrago and Charizard (`salamence-sneasler-rz.md`, seed 9102):
+
+| Version | Tournament field | Regidrago + Charizard lists |
+|---|---|---|
+| Current | 61.5 ± 2.0 | 52.6 ± 3.0 |
+| Only Dragon Pulse | 61.2 ± 2.1 | 59.3 ± 3.0 |
+| Both changes (`best.txt`) | 61.0 ± 2.0 | 55.9 ± 3.0 |
+| Only Sneasler with White Herb | 60.6 ± 2.0 | 54.1 ± 3.0 |
+| Only Sneasler with Grassy Seed | 59.6 ± 2.1 | 59.6 ± 3.0 |
+| The list people play (spreads are guesses) | 57.5 ± 2.0 | 45.9 ± 3.0 |
+
+So the +7.1 above came from the fast setting and from the older held-out lists. At full strength against recent top-8 teams the two are level over 806 fresh games. Not adopted. The deciding test is on `meta/tour-field-2`: 44 more top-8 lists from the same 22 events (`tour-field.mjs --skip`), none used in any search.

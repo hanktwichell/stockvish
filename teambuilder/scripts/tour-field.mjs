@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // The tournament field: real top-8 lists standing for what tournaments are playing now, with a weight for each. The
 // counterpart of meta/ladder-field, whose opponents are nearly all other bots.
-//   node scripts/tour-field.mjs [--since 2026-12-14] [--lists 50] [--out meta/tour-field]
+//   node scripts/tour-field.mjs [--since 2026-12-14] [--lists 50] [--out meta/tour-field] [--skip meta/tour-field]
 // Every team of the Reg M-D events since that date is grouped into archetypes (src/forecast.mjs: 3 or more shared
 // Pokemon and a shared Mega). The most common archetypes are represented by their best-placed lists, one per 1.5% of
 // the field (at most 5, each with a different six), which share the archetype's weight. Spreads are guesses:
-// tournaments don't publish them. Writes one paste per list and weights.json.
+// tournaments don't publish them. --skip leaves out every six of an earlier field, for a second field nobody has used. Writes one paste per list and weights.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import * as F from '../src/forge.mjs';
@@ -20,15 +20,17 @@ const all = loadEvents(path.join(ROOT, 'meta/events')), arch = assignArchetypes(
 const events = all.filter(e => e.regulation === 'M-D' && e.date >= SINCE);
 const total = events.reduce((a, e) => a + e.teams.length, 0);
 const share = new Map(), lists = new Map();
+const sixOf = team => team.map(F.baseName).sort().join('/');
+const used = new Set(args.skip ? fs.readdirSync(path.resolve(ROOT, args.skip)).filter(f => f.endsWith('.txt')).map(f => fs.readFileSync(path.resolve(ROOT, args.skip, f), 'utf8').split('\n')[0].replace(/^# /, '').split(' / ').sort().join('/')) : []);
 for (const e of events) {
 	for (const t of e.teams) share.set(t.arch, (share.get(t.arch) ?? 0) + 1 / total);
 	const f = path.join(ROOT, 'meta/events-sets', e.file);
 	if (!fs.existsSync(f)) continue;
 	for (const x of JSON.parse(fs.readFileSync(f, 'utf8')).teams) {
 		const t = e.teams.find(t => t.place === x.place && t.record === x.record), team = t && F.listedTeam(usage, x.sets);
-		if (!team || F.legal(team).length) continue;
+		if (!team || F.legal(team).length || used.has(sixOf(team))) continue;
 		if (!lists.has(t.arch)) lists.set(t.arch, []);
-		lists.get(t.arch).push({ team, score: x.place / e.players, from: `place ${x.place} of ${e.players}, ${x.record}, ${e.file.replace('.json', '')}`, six: team.map(F.baseName).sort().join('/') });
+		lists.get(t.arch).push({ team, score: x.place / e.players, from: `place ${x.place} of ${e.players}, ${x.record}, ${e.file.replace('.json', '')}`, six: sixOf(team) });
 	}
 }
 const out = [];

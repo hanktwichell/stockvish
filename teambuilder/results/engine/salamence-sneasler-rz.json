@@ -1,0 +1,147 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 270,
+ "seed": 9102,
+ "against": [
+  "regidrago-charizard"
+ ],
+ "candidates": [
+  "a-current",
+  "b-improver",
+  "c-herb-sneasler",
+  "d-dragon-pulse",
+  "e-seed-sneasler",
+  "f-people"
+ ],
+ "seconds": 2469,
+ "engineStdout": [
+  "0.596 ±0.059  e-seed-sneasler  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.593 ±0.059  d-dragon-pulse  Salamence / Annihilape / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.559 ±0.059  b-improver  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.541 ±0.059  c-herb-sneasler  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.526 ±0.060  a-current  Salamence / Annihilape / Raichu / Arcanine-Hisui / Kingambit / Rillaboom",
+  "0.459 ±0.059  f-people  Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom"
+ ],
+ "rows": [
+  {
+   "id": "e-seed-sneasler",
+   "wr": 59.6,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 59.6
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "14/44",
+    "d05-basculeg-charizar-incinero": "14/18",
+    "d06-charizar-kecleon-regidrag": "26/34",
+    "f03-charizar-garchomp-kingambi": "15/28",
+    "f10-charizar-farigira-incinero": "26/28",
+    "f13-charizar-indeedee-metagros": "19/34",
+    "f40-charizar-gengar-kingambi": "22/26",
+    "f42-basculeg-charizar-farigira": "11/28",
+    "f44-charizar-metagros-regidrag": "14/30"
+   }
+  },
+  {
+   "id": "d-dragon-pulse",
+   "wr": 59.3,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 59.3
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "24/44",
+    "d05-basculeg-charizar-incinero": "5/18",
+    "d06-charizar-kecleon-regidrag": "31/34",
+    "f03-charizar-garchomp-kingambi": "14/28",
+    "f10-charizar-farigira-incinero": "20/28",
+    "f13-charizar-indeedee-metagros": "20/34",
+    "f40-charizar-gengar-kingambi": "13/26",
+    "f42-basculeg-charizar-farigira": "16/28",
+    "f44-charizar-metagros-regidrag": "17/30"
+   }
+  },
+  {
+   "id": "b-improver",
+   "wr": 55.9,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 55.9
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "21/44",
+    "d05-basculeg-charizar-incinero": "14/18",
+    "d06-charizar-kecleon-regidrag": "26/34",
+    "f03-charizar-garchomp-kingambi": "10/28",
+    "f10-charizar-farigira-incinero": "20/28",
+    "f13-charizar-indeedee-metagros": "16/34",
+    "f40-charizar-gengar-kingambi": "21/26",
+    "f42-basculeg-charizar-farigira": "9/28",
+    "f44-charizar-metagros-regidrag": "14/30"
+   }
+  },
+  {
+   "id": "c-herb-sneasler",
+   "wr": 54.1,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 54.1
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "9/44",
+    "d05-basculeg-charizar-incinero": "11/18",
+    "d06-charizar-kecleon-regidrag": "22/34",
+    "f03-charizar-garchomp-kingambi": "14/28",
+    "f10-charizar-farigira-incinero": "22/28",
+    "f13-charizar-indeedee-metagros": "14/34",
+    "f40-charizar-gengar-kingambi": "20/26",
+    "f42-basculeg-charizar-farigira": "16/28",
+    "f44-charizar-metagros-regidrag": "18/30"
+   }
+  },
+  {
+   "id": "a-current",
+   "wr": 52.6,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 52.6
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "17/44",
+    "d05-basculeg-charizar-incinero": "7/18",
+    "d06-charizar-kecleon-regidrag": "26/34",
+    "f03-charizar-garchomp-kingambi": "10/28",
+    "f10-charizar-farigira-incinero": "19/28",
+    "f13-charizar-indeedee-metagros": "12/34",
+    "f40-charizar-gengar-kingambi": "22/26",
+    "f42-basculeg-charizar-farigira": "15/28",
+    "f44-charizar-metagros-regidrag": "14/30"
+   }
+  },
+  {
+   "id": "f-people",
+   "wr": 45.9,
+   "sd": 3,
+   "games": 270,
+   "bySet": {
+    "regidrago-charizard": 45.9
+   },
+   "per": {
+    "d02-charizar-indeedee-metagros": "19/44",
+    "d05-basculeg-charizar-incinero": "9/18",
+    "d06-charizar-kecleon-regidrag": "20/34",
+    "f03-charizar-garchomp-kingambi": "11/28",
+    "f10-charizar-farigira-incinero": "13/28",
+    "f13-charizar-indeedee-metagros": "9/34",
+    "f40-charizar-gengar-kingambi": "17/26",
+    "f42-basculeg-charizar-farigira": "11/28",
+    "f44-charizar-metagros-regidrag": "15/30"
+   }
+  }
+ ]
+}
