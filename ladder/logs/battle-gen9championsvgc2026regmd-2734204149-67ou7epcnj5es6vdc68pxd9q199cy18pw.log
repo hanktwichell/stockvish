@@ -1,0 +1,88 @@
+|t:|1798195216
+|gametype|doubles
+|player|p1|Opponent|265|1699
+|player|p2|StockvishDragonite|170|1982
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798195242
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798195252
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Kingambit|123/207
+|-damage|p2b: Glimmora|115/160
+|move|p1b: Basculegion|Liquidation|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|10/100
+|
+|upkeep
+|
+|t:|1798195254
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|2
+|
+|t:|1798195274
+|move|p2b: Ninetales|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Basculegion|78/100
+|faint|p1a: Floette
+|move|p1b: Basculegion|Last Respects|p2b: Ninetales
+|-damage|p2b: Ninetales|80/150
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798195282
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|-status|p1a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|-message|Opponent forfeited.
+|
+|win|StockvishDragonite
