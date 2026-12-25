@@ -98,3 +98,6 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   ($DITTO_PERSON, 800 games each, 0.5 s a move). 200 games against v1.1 at 2 s a move are played too, and a small loss there is expected. (A first rule asked for no significant loss to v1.1; it was changed when the arena showed
   the trade above, before any Showdown game.)
 - **The owner, late on Dec 25**: two engines under Ditto, random doubles and random singles (the main [Gen 9] Random Battle ladder), developed side by side; 1.2 for doubles is finished first.
+- **1.2's first Showdown matches** (sets hidden, 0.5 s a move, 800 games each on the same teams, against the human-like player): 1.2 744-56 (93.0% ±1.8), v1.1 742-58 (92.8% ±1.8); game by game **+0.25 ±2.5**.
+  Both within noise of each other: the arena's +3.2 with sets open does not show here. The rule asked only for a higher score, which two games more would meet and which proves nothing, so it is made stricter: 1,600
+  more games each (seed 7003), and 1.2 ships only if the difference over all 2,400 is clearly above zero (its 95% interval).
