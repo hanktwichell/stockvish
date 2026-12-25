@@ -479,4 +479,16 @@ Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for
 
 The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `results/candidates/salamence-final/g-tyranitar-spreads.txt`.
 
-**Recommended, and waiting for the owner's approval.** A test that puts one Pokémon at a time back to its old spread is running (`salamence-one-spread`).
+**All four changes together make the gain.** With one Pokémon put back to its old spread, on the 44 lists and seed of the deciding test (`salamence-one-spread.md`, 904 games each), the new version's 68.1 becomes:
+
+| Back to the old spread | Win rate | Cost |
+|---|---|---|
+| Arcanine-Hisui | 66.9 ± 1.5 | 1.2 ± 2.1 |
+| Mega Raichu-Y | 66.5 ± 1.5 | 1.6 ± 2.1 |
+| Annihilape | 66.0 ± 1.5 | 2.1 ± 2.1 |
+| Rillaboom | 66.0 ± 1.5 | 2.1 ± 2.1 |
+| All of them (the current team) | 62.0 ± 1.5 | 6.1 ± 2.1 |
+
+No single one is proven, but none is better undone, and all four of these versions beat the current team by 4 to 5 points.
+
+**Recommended, and waiting for the owner's approval.**
