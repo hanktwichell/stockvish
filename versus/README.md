@@ -31,6 +31,8 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `viz/` (the page) and `report.py` serve both; `match.json` next to the games says who played.
 
+`setup.sh` prepares a machine, `live.sh` keeps the page up to date; `RUNNING.md` has the steps for playing a match on a machine of its own.
+
 ## Elo
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
