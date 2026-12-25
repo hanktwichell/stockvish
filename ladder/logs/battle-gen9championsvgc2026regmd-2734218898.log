@@ -1,0 +1,208 @@
+|t:|1798199316
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2104
+|player|p2|Opponent|169|1999
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798199324
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|turn|1
+|
+|t:|1798199327
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2a: Regidrago|Dragon Energy|p1a: Ninetales|[spread] p1b
+|-immune|p1a: Ninetales
+|-damage|p1b: Ceruledge|48/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|92/178|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Indeedee
+|-damage|p2b: Indeedee|51/100
+|-heal|p1b: Ceruledge|135/178|[from] drain|[of] p2b: Indeedee
+|-damage|p1b: Ceruledge|106/178|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798199330
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|66/100
+|-damage|p2b: Indeedee|14/100
+|move|p2b: Indeedee|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|80/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798199332
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798199334
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2b: Gardevoir|Expanding Force|p1b: Ceruledge|[spread] p1b
+|-immune|p1a: Kingambit
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798199336
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gardevoir|atk|1
+|turn|5
+|
+|t:|1798199341
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|157/192|[from] Recoil
+|move|p2b: Gardevoir|Expanding Force|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798199342
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|80/149
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|6
+|
+|t:|1798199344
+|switch|p2a: Indeedee|Indeedee-F, L50, F|14/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Kingambit|105/207
+|move|p1a: Kingambit|Iron Head|p2b: Gardevoir
+|-supereffective|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798199345
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798199347
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Regidrago|Ancient Power|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Kingambit|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|71/207|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798199350
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Regidrago|Ancient Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798199353
+|move|p2b: Regidrago|Ancient Power|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|52/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|31/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798199355
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Regidrago|Ancient Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|11
+|
+|t:|1798199357
+|move|p2b: Regidrago|Ancient Power|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|31/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|StockvishDragonite
