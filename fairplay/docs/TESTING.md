@@ -16,6 +16,15 @@ Nine picked moves at random from the engine's model of human play. One, "Lemon S
 | 7 links pasted, one of them wrong | 6 replays fetched at one a second and checked, the wrong one listed with its reason |
 | Speed | about 38 seconds a match for each checker, two at once on 4 cores |
 
+### The same battles with the refitted detector, 25 December 2026
+
+35 of the matches (those in the demo) were checked again after the App project fitted the detector anew. The table above is from the version before.
+
+| | Result |
+|---|---|
+| The copying bot | would have come up after its 3rd match (2.44). After 7 matches: 4.22 corrected, 4.64 as it stood |
+| The nine others | none came up. Highest corrected score −0.11 |
+
 **Don't read too much into it.** One copying bot isn't a measure of how often copying is noticed, and it copied the same engine
 that judges, the best case. The other bots aren't people either: drawn straight from the model of human play, they look more human than
 humans do, so they say nothing about false alarms. Both are measured properly in
