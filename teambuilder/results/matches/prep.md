@@ -2,110 +2,110 @@
 
 Made by `scripts/match-prep.py`: real matches between people, plus what the simulator knows about each matchup. Win rates at equal skill against `meta/tour-field`. Pokemon figures are points of win rate that a Pokemon of theirs costs or gives this team, beyond how good it is against everyone. The teams m01 to m08 were chosen by the same matches, so theirs are about 4 points too high.
 
-## m01-basculeg-kingambi-raichu: 63.6%
+## m01-basculeg-kingambi-raichu: 64.5%
 
-Look out for: Kingambit (-3.7), Indeedee-F (-1.9), Pelipper (-1.9), Dragapult (-1.8). Good against: Primarina (+4.7), Rillaboom (+4.6), Heatran (+3.1), Tyranitar (+3.0).
+Look out for: Indeedee-F (-3.4), Kingambit (-3.2), Dragapult (-2.3), Garchomp (-2.2). Good against: Primarina (+5.3), Rillaboom (+4.1), Heatran (+3.3), Incineroar (+3.2).
 
 | Opponent | Share | Win rate | People only |
 |---|---|---|---|
 | Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 43 | 52 |
-| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 46 | 56 |
-| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 47 | 54 |
-| Metagross / Rillaboom / Sneasler / Dragapult / Primarina / Raichu | 1.8 | 49 | 62 |
-| Gengar / Scrafty / Sinistcha / Politoed / Archaludon / Golisopod | 1.0 | 51 | 54 |
-| Grimmsnarl / Archaludon / Politoed / Charizard / Golisopod / Garchomp | 0.7 | 53 | 53 |
+| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 47 | 57 |
+| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 50 | 57 |
+| Metagross / Rillaboom / Sneasler / Dragapult / Primarina / Raichu | 1.8 | 50 | 63 |
+| Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 53 | 55 |
+| Basculegion / Sneasler / Salamence / Kingambit / Primarina / Archaludon | 1.5 | 53 | 57 |
 | ... | | | |
-| Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 75 | 72 |
-| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 75 | 74 |
-| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 75 | 71 |
-| Froslass / Heatran / Rillaboom / Primarina / Sneasler / Dragapult | 2.1 | 76 | 68 |
+| Froslass / Rillaboom / Heatran / Sneasler / Gliscor / Floette-Eternal | 2.4 | 76 | 72 |
+| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 76 | 75 |
+| Froslass / Heatran / Rillaboom / Primarina / Sneasler / Dragapult | 2.1 | 76 | 69 |
+| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 76 | 73 |
 
-## m02-basculeg-floettee-incinero: 63.2%
+## m02-basculeg-floettee-incinero: 64.0%
 
-Look out for: Kingambit (-3.2), Sneasler (-2.5), Staraptor (-1.7), Pelipper (-1.5). Good against: Rillaboom (+6.4), Whimsicott (+3.5), Primarina (+3.4), Incineroar (+2.4).
+Look out for: Sneasler (-3.4), Kingambit (-2.5), Indeedee-F (-2.3), Dragapult (-2.0). Good against: Rillaboom (+5.3), Primarina (+3.9), Whimsicott (+3.5), Floette-Eternal (+3.1).
 
 | Opponent | Share | Win rate | People only |
 |---|---|---|---|
-| Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 50 | 52 |
-| Regieleki / Sneasler / Kingambit / Basculegion / Rillaboom / Salamence | 2.4 | 52 | 58 |
-| Gengar / Scrafty / Sinistcha / Politoed / Archaludon / Golisopod | 1.0 | 53 | 54 |
-| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 54 | 60 |
-| Basculegion / Sneasler / Salamence / Kingambit / Primarina / Archaludon | 1.5 | 55 | 57 |
-| Garchomp / Sneasler / Floette-Eternal / Incineroar / Rillaboom / Kingambit | 2.3 | 56 | 64 |
+| Regieleki / Sneasler / Kingambit / Basculegion / Rillaboom / Salamence | 2.4 | 49 | 55 |
+| Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 49 | 51 |
+| Basculegion / Sneasler / Salamence / Kingambit / Primarina / Archaludon | 1.5 | 53 | 55 |
+| Salamence / Sneasler / Indeedee-F / Gardevoir / Basculegion / Heatran | 1.0 | 55 | 55 |
+| Froslass / Sneasler / Kingambit / Heatran / Basculegion / Rillaboom | 1.2 | 55 | 59 |
+| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 56 | 62 |
 | ... | | | |
-| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 73 | 72 |
-| Kecleon / Sneasler / Whimsicott / Regidrago / Charizard / Venusaur | 2.7 | 73 | 64 |
-| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 73 | 71 |
-| Charizard / Whimsicott / Regidrago / Basculegion / Sneasler / Incineroar | 2.7 | 74 | 65 |
+| Kecleon / Sneasler / Whimsicott / Regidrago / Charizard / Venusaur | 2.7 | 73 | 65 |
+| Froslass / Rillaboom / Heatran / Sneasler / Gliscor / Floette-Eternal | 2.4 | 74 | 70 |
+| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 74 | 73 |
+| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 74 | 72 |
 
-## m03-charizar-incinero-metagros: 62.3%
+## m03-charizar-incinero-metagros: 62.6%
 
-Look out for: Kingambit (-3.8), Indeedee-F (-2.3), Metagross (-1.7), Salamence (-1.6). Good against: Rillaboom (+8.1), Heatran (+4.5), Primarina (+3.7), Floette-Eternal (+2.2).
+Look out for: Kingambit (-3.6), Indeedee-F (-2.9), Farigiraf (-2.2), Salamence (-1.7). Good against: Rillaboom (+7.7), Heatran (+4.9), Primarina (+3.5), Floette-Eternal (+3.1).
 
 | Opponent | Share | Win rate | People only |
 |---|---|---|---|
-| Whimsicott / Charizard / Garchomp / Floette-Eternal / Basculegion / Incineroar | 2.4 | 47 | 57 |
+| Whimsicott / Charizard / Garchomp / Floette-Eternal / Basculegion / Incineroar | 2.4 | 46 | 56 |
+| Regieleki / Sneasler / Kingambit / Basculegion / Rillaboom / Salamence | 2.4 | 49 | 58 |
 | Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 50 | 53 |
 | Charizard / Whimsicott / Regidrago / Basculegion / Sneasler / Incineroar | 2.7 | 51 | 58 |
-| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 51 | 59 |
-| Regieleki / Sneasler / Kingambit / Basculegion / Rillaboom / Salamence | 2.4 | 52 | 60 |
-| Kecleon / Sneasler / Whimsicott / Regidrago / Charizard / Venusaur | 2.7 | 53 | 59 |
+| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 52 | 59 |
+| Kecleon / Sneasler / Whimsicott / Regidrago / Charizard / Venusaur | 2.7 | 52 | 58 |
 | ... | | | |
-| Heatran / Primarina / Rillaboom / Dragapult / Glimmora / Staraptor | 1.8 | 74 | 74 |
-| Froslass / Rillaboom / Heatran / Sneasler / Gliscor / Floette-Eternal | 2.4 | 74 | 72 |
-| Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 75 | 75 |
+| Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 74 | 74 |
+| Raichu / Staraptor / Heatran / Basculegion / Rillaboom / Ninetales-Alola | 1.9 | 75 | 68 |
 | Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 76 | 66 |
+| Froslass / Rillaboom / Heatran / Sneasler / Gliscor / Floette-Eternal | 2.4 | 76 | 75 |
 
-## salamence-kingambit: 61.6%
+## m05-basculeg-floettee-incinero: 61.5%
 
-Look out for: Dragapult (-3.1), Archaludon (-2.1), Regidrago (-2.1), Indeedee-F (-2.1). Good against: Tatsugiri (+3.5), Tyranitar (+3.2), Primarina (+2.4), Gholdengo (+2.3).
-
-| Opponent | Share | Win rate | People only |
-|---|---|---|---|
-| Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 43 | 55 |
-| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 47 | 59 |
-| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 47 | 56 |
-| Grimmsnarl / Archaludon / Politoed / Charizard / Golisopod / Garchomp | 0.7 | 48 | 54 |
-| Raichu / Staraptor / Heatran / Basculegion / Rillaboom / Ninetales-Alola | 1.9 | 50 | 62 |
-| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 53 | 59 |
-| ... | | | |
-| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 72 | 73 |
-| Froslass / Regieleki / Garchomp / Sneasler / Rillaboom / Heatran | 2.1 | 73 | 66 |
-| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 73 | 69 |
-| Camerupt / Rillaboom / Farigiraf / Regieleki / Dondozo / Tatsugiri | 1.3 | 79 | 76 |
-
-## m05-basculeg-floettee-incinero: 60.6%
-
-Look out for: Kingambit (-2.6), Sneasler (-2.4), Metagross (-2.1), Indeedee-F (-2.0). Good against: Primarina (+5.3), Rillaboom (+5.0), Heatran (+3.6), Incineroar (+3.1).
+Look out for: Sneasler (-3.5), Indeedee-F (-3.2), Kingambit (-2.5), Garchomp (-2.3). Good against: Primarina (+5.6), Rillaboom (+4.4), Heatran (+3.7), Incineroar (+3.3).
 
 | Opponent | Share | Win rate | People only |
 |---|---|---|---|
-| Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 46 | 50 |
-| Gengar / Scrafty / Sinistcha / Politoed / Archaludon / Golisopod | 1.0 | 49 | 54 |
+| Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 44 | 49 |
+| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 49 | 54 |
 | Basculegion / Heatran / Indeedee-F / Metagross / Regidrago / Whimsicott | 3.7 | 50 | 55 |
-| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 50 | 55 |
-| Garchomp / Sneasler / Floette-Eternal / Incineroar / Rillaboom / Kingambit | 2.3 | 52 | 60 |
-| Heatran / Salamence / Rillaboom / Basculegion / Ninetales-Alola / Annihilape | 1.2 | 53 | 59 |
+| Garchomp / Sneasler / Floette-Eternal / Incineroar / Rillaboom / Kingambit | 2.3 | 53 | 60 |
+| Salamence / Sneasler / Indeedee-F / Gardevoir / Basculegion / Heatran | 1.0 | 53 | 53 |
+| Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 53 | 48 |
 | ... | | | |
-| Camerupt / Rillaboom / Farigiraf / Regieleki / Dondozo / Tatsugiri | 1.3 | 70 | 72 |
-| Tyranitar / Excadrill / Staraptor / Gholdengo / Milotic / Sinistcha | 6.0 | 70 | 61 |
+| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 71 | 72 |
 | Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 71 | 72 |
-| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 72 | 71 |
+| Tyranitar / Excadrill / Staraptor / Gholdengo / Milotic / Sinistcha | 6.0 | 72 | 63 |
+| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 73 | 72 |
 
-## floette-kingambit: 57.4%
+## salamence-kingambit: 61.1%
 
-Look out for: Sneasler (-4.2), Kingambit (-2.9), Regidrago (-2.7), Metagross (-2.5). Good against: Rillaboom (+5.5), Heatran (+4.4), Primarina (+3.8), Whimsicott (+2.6).
+Look out for: Dragapult (-3.6), Indeedee-F (-3.1), Archaludon (-2.2), Garchomp (-1.9). Good against: Tatsugiri (+3.8), Tyranitar (+3.7), Primarina (+3.5), Gholdengo (+2.9).
+
+| Opponent | Share | Win rate | People only |
+|---|---|---|---|
+| Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 42 | 54 |
+| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 44 | 52 |
+| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 46 | 58 |
+| Grimmsnarl / Archaludon / Politoed / Charizard / Golisopod / Garchomp | 0.7 | 47 | 53 |
+| Raichu / Staraptor / Heatran / Basculegion / Rillaboom / Ninetales-Alola | 1.9 | 49 | 60 |
+| Charizard / Whimsicott / Garchomp / Sneasler / Floette-Eternal / Basculegion | 2.4 | 51 | 57 |
+| ... | | | |
+| Froslass / Regieleki / Garchomp / Sneasler / Rillaboom / Heatran | 2.1 | 73 | 66 |
+| Primarina / Salamence / Tyranitar / Excadrill / Rillaboom / Sneasler | 2.7 | 73 | 70 |
+| Camerupt / Incineroar / Farigiraf / Rillaboom / Primarina / Raichu | 2.2 | 74 | 70 |
+| Camerupt / Rillaboom / Farigiraf / Regieleki / Dondozo / Tatsugiri | 1.3 | 78 | 76 |
+
+## floette-kingambit: 58.7%
+
+Look out for: Sneasler (-5.3), Dragapult (-3.4), Regidrago (-2.8), Metagross (-2.5). Good against: Heatran (+4.6), Rillaboom (+4.6), Primarina (+4.3), Tatsugiri (+2.8).
 
 | Opponent | Share | Win rate | People only |
 |---|---|---|---|
 | Salamence / Sneasler / Raichu / Arcanine-Hisui / Kingambit / Rillaboom | 2.0 | 41 | 46 |
 | Whimsicott / Regidrago / Metagross / Sneasler / Indeedee-F / Charizard | 3.7 | 44 | 47 |
-| Sinistcha / Delphox / Incineroar / Kingambit / Sneasler / Floette-Eternal | 1.5 | 48 | 51 |
-| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 49 | 50 |
-| Salamence / Sneasler / Indeedee-F / Gardevoir / Basculegion / Heatran | 1.0 | 50 | 52 |
-| Pelipper / Venusaur / Archaludon / Charizard / Grimmsnarl / Swampert | 1.5 | 50 | 56 |
+| Salamence / Sneasler / Indeedee-F / Gardevoir / Basculegion / Heatran | 1.0 | 49 | 51 |
+| Floette-Eternal / Incineroar / Rillaboom / Basculegion / Sneasler / Regieleki | 2.0 | 51 | 58 |
+| Pelipper / Archaludon / Basculegion-F / Sneasler / Golisopod / Raichu | 2.3 | 52 | 53 |
+| Basculegion / Sneasler / Salamence / Kingambit / Primarina / Archaludon | 1.5 | 52 | 49 |
 | ... | | | |
-| Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 72 | 68 |
-| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 73 | 68 |
-| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 77 | 73 |
+| Sneasler / Froslass / Heatran / Primarina / Regieleki / Rillaboom | 2.1 | 72 | 69 |
+| Blaziken / Froslass / Regieleki / Primarina / Rillaboom / Farigiraf | 2.1 | 74 | 70 |
 | Camerupt / Rillaboom / Farigiraf / Regieleki / Dondozo / Tatsugiri | 1.3 | 78 | 72 |
+| Porygon-Z / Raichu / Whimsicott / Heatran / Rillaboom / Basculegion | 1.1 | 78 | 74 |

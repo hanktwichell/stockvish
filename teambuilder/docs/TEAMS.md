@@ -229,9 +229,11 @@ This simulator had also swapped in **Specs Gholdengo for Mega Raichu-Y** and **D
 **Leads**
 - *Default:* **Rillaboom + Salamence**. Fake Out plus Tailwind on turn 1, then spread Hyper Voice.
 - *Vs Trick Room:* **Raichu + Rillaboom**. Two Fake Outs on the setter, then Focus Blast or Zap Cannon. Kingambit is the back-up.
-- *Vs Psychic Terrain:* lead Salamence and Arcanine. Salamence is Flying, so the terrain doesn't affect it. Your priority moves into grounded foes are blocked.
+- *Vs Regidrago + Charizard, no Indeedee-F:* **Kingambit + Rillaboom** or **Kingambit + Raichu**, with **Salamence + Arcanine in the back**. They won 67% and 68% in the simulator, the default lead 50% (all ± 5 to 7, [`results/leads`](../results/leads/README.md)). Salamence does better coming in later than leading here.
+- *Vs Psychic Terrain (Indeedee-F):* **Rillaboom + Salamence** or Salamence + Arcanine. Salamence is Flying, so the terrain doesn't affect it. Your priority moves into grounded foes are blocked. Against the two Indeedee-F lists we tested, the first won 76% and the second 66% (80 games each).
 
 **Watch out for**
+- **Regidrago with Charizard: the worst matchup.** On the ladder the team is 27-53 against teams with both, and 254-135 against teams with neither (Dec 25). The simulator shows the same weakness, less strongly. Real matches between people show a little of it: teams with Salamence and Kingambit win 55.5% against teams with either Pokémon and 60.5% against the rest. About 8% of tournament teams since Dec 15 have both. The leads above help; they don't fix it.
 - **Trick Room.** Shadow Tag traps your pair, and Trick Room turns your speed against you. Focus the setter on turn 1.
 - **Aurora Veil teams.** Froslass Blizzard is 4× on Salamence, and Close Combat OHKOs Kingambit. Brick Break the veil off. Sucker Punch and Head Smash both OHKO Mega Froslass.
 
