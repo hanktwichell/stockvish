@@ -102,3 +102,8 @@ Hardware: 4 Xeon vCPUs at 2.1 GHz with AMX, 16 GB, no GPU. "In the simulator": `
 - So the remaining speed gap to Salamence is in the features (12 us a position: every damage number is worked out afresh) and nothing short of caching them per set will close it.
 - 17:05, matches session, build 72846b081 under Showdown at 2 s (10 pairs against Tyranitar, clean): median 49,700 positions judged a move against 26,200 on the old build, 2,724 steps against 1,824. So under Showdown the fast path does give 1.9 times the evaluations (six worlds make large root batches); the simulator's 100 ms test understated it. Whether it shows in results is for the full-time matches to say.
 - 18:32, matches session: **n76 with belief=1:blind=0.3, build 72846b081, against Tyranitar v1.8, closed sheets, full time, 200 pairs: 223-177, 55.8% [51.0, 60.5].** Clean. The first full-time match won at 95%. Queued on the same build with the newest network: Salamence open (plain), Dragonite closed (beliefs), Salamence closed (beliefs).
+
+## Dec 25, 19:20-19:50 UTC
+- Matches session, build 72846b081, **n93 plain against Salamence v1.1, open sheets, full time: 40.3% [34.0, 46.6] after 98 pairs**; n44 on the old build had 41.8% on the same 98 pairs. Twice the evaluations and 49 more networks: no change.
+- Simulator, n103 against Salamence at **1,000 ms a move each, same fours: 44.8% ± 7.5 (116) and 45.0% ± 7.5 (100)**, together 44.9% over 216. At 100 steps each we are level (48.7 to 51.5 over 600 each). So the gap opens with thinking time; a helper thread now measures this properly at 100 to 2,000 ms.
+- Hank chose "full swarm" at 19:38. Second wave of seven threads (briefs in /mnt/project-files/metagross/SWARM2.md) and farms B and C back: 13 sessions.
