@@ -199,3 +199,54 @@ test('inference is consistent with the truth on real tournament teams (teams/rea
   }
   assert.deepStrictEqual(errs, []);
 });
+
+test('what a game said of a set is kept for the next one', () => {
+  const {Belief, CARRY} = require('../infer');
+  const six = ['Garchomp'];
+  const speed = (b, p) => b.spread(p).sp.spe;
+  const fast = b => b.particles.reduce((a, p) => a + (speed(b, p) >= 30 ? Math.exp(p.logw) : 0), 0);
+  const make = () => new Belief(six[0], 'p2');
+  const a = make(), before = fast(a);
+  // a reveal is no evidence: it is kept as a fact
+  a.reweight(p => (p.item === 'lifeorb' ? 0.5 : 1), p => p.item);
+  assert.ok(!a.particles.some(p => p.ll));
+  // it moved first twice, which a slow one does 1 time in 10
+  a.counting = true;
+  for (let i = 0; i < 2; i++) a.reweight(p => (speed(a, p) >= 30 ? 1 : 0.1), p => speed(a, p));
+  a.counting = false;
+  const ev = JSON.parse(JSON.stringify(a.evidence()));
+  assert.ok(Object.keys(ev.s).length <= CARRY.sets && ev.lo < 0 && Math.max(...Object.values(ev.s)) === 0);
+  const b = make();
+  b.carry(ev);
+  assert.ok(fast(b) > before + 0.3 * (fast(a) - before), `${before} ${fast(a)} ${fast(b)}`);
+  // but a changed set can still be told: the share that starts afresh
+  assert.ok(1 - fast(b) > 0.5 * CARRY.changed * (1 - before));
+  const c = make();
+  c.carry(ev);
+  for (let i = 0; i < 4; i++) c.reweight(p => (speed(c, p) >= 30 ? 0.02 : 1), p => speed(c, p));
+  assert.ok(fast(c) < 0.2, String(fast(c)));
+  // and it adds up from game to game
+  assert.ok(b.evidence().lo < 0);
+});
+
+test('a game played with a memory starts from the earlier ones', async () => {
+  const [g] = await games(1, 77, () => heuristicPlayer());
+  const {OppMemory, factsFromLog} = require('../opp_memory');
+  const {parseInputLog} = require('../lib/replay');
+  const {Teams} = require('../lib/sd');
+  const team = Teams.unpack(parseInputLog(g.inputLog).players.p1.team);
+  const mem = new OppMemory(null);
+  const play = () => {
+    const inf = new Inference({side: 'p1', team, memory: mem.lookup('x', factsFromLog(g.p1Log, 'p2').preview)});
+    inf.feedAll(g.p1Log);
+    mem.record('x', {...factsFromLog(g.p1Log, 'p2'), evidence: inf.evidence()}, factsFromLog(g.p1Log, 'p1'), true);
+    return inf;
+  };
+  play();
+  const e = mem.lookup('x', factsFromLog(g.p1Log, 'p2').preview);
+  const kept = Object.values(e.sets).filter(s => s.ev);
+  assert.ok(kept.length > 0, 'evidence of a Pokémon that came in');
+  const again = play();
+  assert.ok(again.beliefs.some(b => b.particles.some(p => p.ll)));
+  assert.ok(again.forState().every(o => o && Math.abs(o.sets.reduce((a, x) => a + x.w, 0) - 1) < 0.02));
+});
