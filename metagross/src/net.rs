@@ -27,7 +27,10 @@ pub struct Net {
     /// The option head's first layer, split by what it reads: the slot's token, the target's token, the move (already a table), the option's facts.
     ps: Vec<f32>, pt: Vec<f32>, pm: Vec<f32>, pf: Vec<f32>, pb: Vec<f32>, p2: (Vec<f32>, Vec<f32>),
     pub name: String,
+    /// The same layers laid out for the matrix tiles (`tile.rs`), made on first use.
+    tl: std::sync::OnceLock<Option<Tl>>,
 }
+struct Tl { inp: crate::tile::Mat, layers: Vec<[crate::tile::Mat; 4]> }
 
 pub struct Out {
     /// The viewer's chance of winning.
@@ -117,6 +120,8 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
 }
 #[inline]
 fn layer_norm(x: &[f32], p: &(Vec<f32>, Vec<f32>), out: &mut [f32]) {
+    #[cfg(target_arch = "x86_64")]
+    if x.len() % 16 == 0 && fast::ok() { debug_assert!(p.0.len() == x.len() && p.1.len() == x.len() && out.len() == x.len()); unsafe { fast::layer_norm(x.as_ptr(), p.0.as_ptr(), p.1.as_ptr(), out.as_mut_ptr(), x.len()) } return; }
     let n = x.len() as f32;
     let mut acc = [0f32; 16];
     for c in x.chunks_exact(16) { for j in 0..16 { acc[j] += c[j] } }
@@ -125,6 +130,94 @@ fn layer_norm(x: &[f32], p: &(Vec<f32>, Vec<f32>), out: &mut [f32]) {
     let var = dot(out, out) / n;
     let inv = 1.0 / (var + 1e-5).sqrt();
     for i in 0..x.len() { out[i] = out[i] * inv * p.0[i] + p.1[i] }
+}
+
+/// Attention within one position: nine rows of queries, keys and values (3·D a row) in, nine rows of D out.
+fn attend(qkv: &[f32], mix: &mut [f32]) {
+    const T: usize = 9;
+    debug_assert!(qkv.len() == T * 3 * D && mix.len() == T * D);
+    #[cfg(target_arch = "x86_64")]
+    if fast::ok() { unsafe { fast::attend(qkv.as_ptr(), mix.as_mut_ptr()) } return; }
+    let dh = D / HEADS;
+    let scale = 1.0 / (dh as f32).sqrt();
+    for hd in 0..HEADS {
+        // keys turned on their side, so that one query's nine scores are one row of sums
+        let mut kt = [[0f32; 16]; D / HEADS];
+        for u in 0..T { for i in 0..dh { kt[i][u] = qkv[u * 3 * D + D + hd * dh + i] } }
+        for t in 0..T {
+            let q = &qkv[t * 3 * D + hd * dh..t * 3 * D + (hd + 1) * dh];
+            let mut a = [0f32; 16];
+            for i in 0..dh { let qi = q[i] * scale; for u in 0..16 { a[u] = qi.mul_add(kt[i][u], a[u]) } }
+            for u in T..16 { a[u] = -1e30 }
+            let mut mx = f32::MIN;
+            for u in 0..16 { mx = mx.max(a[u]) }
+            for u in 0..16 { a[u] = exp_neg(a[u] - mx) }
+            let mut tot = 0.0;
+            for u in 0..T { tot += a[u] }
+            let inv = 1.0 / tot;
+            let mut out = [0f32; D / HEADS];
+            for u in 0..T { let w = a[u] * inv; let v = &qkv[u * 3 * D + 2 * D + hd * dh..u * 3 * D + 2 * D + (hd + 1) * dh]; for i in 0..dh { out[i] = w.mul_add(v[i], out[i]) } }
+            mix[t * D + hd * dh..t * D + (hd + 1) * dh].copy_from_slice(&out);
+        }
+    }
+}
+
+/// The two inner loops the compiler does not turn into good vector code, written out for 16-lane registers.
+#[cfg(target_arch = "x86_64")]
+mod fast {
+    use super::{D, HEADS};
+    use std::arch::x86_64::*;
+    pub fn ok() -> bool { static OK: std::sync::OnceLock<bool> = std::sync::OnceLock::new(); *OK.get_or_init(|| D / HEADS == 16 && is_x86_feature_detected!("avx512f") && std::env::var("MG_PLAIN").is_err()) }
+    #[target_feature(enable = "avx512f")]
+    unsafe fn exp(x: __m512) -> __m512 {
+        let k = _mm512_roundscale_ps::<0>(_mm512_mul_ps(x, _mm512_set1_ps(std::f32::consts::LOG2_E)));
+        let r = _mm512_fnmadd_ps(k, _mm512_set1_ps(0.693_359_4), x);
+        let r = _mm512_fmadd_ps(k, _mm512_set1_ps(2.121_944_4e-4), r);
+        let mut p = _mm512_set1_ps(1.0 / 720.0);
+        for c in [1.0 / 120.0, 1.0 / 24.0, 1.0 / 6.0, 0.5, 1.0, 1.0] { p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(c)) }
+        _mm512_scalef_ps(p, k)
+    }
+    #[target_feature(enable = "avx512f")]
+    pub unsafe fn attend(qkv: *const f32, mix: *mut f32) {
+        const T: usize = 9;
+        let scale = 0.25f32;
+        let live: __mmask16 = (1 << T) - 1;
+        for hd in 0..HEADS {
+            let mut kt = [[0f32; 16]; 16];
+            for u in 0..T { for i in 0..16 { kt[i][u] = *qkv.add(u * 3 * D + D + hd * 16 + i) } }
+            let mut k = [_mm512_setzero_ps(); 16];
+            for i in 0..16 { k[i] = _mm512_loadu_ps(kt[i].as_ptr()) }
+            let mut v = [_mm512_setzero_ps(); T];
+            for u in 0..T { v[u] = _mm512_loadu_ps(qkv.add(u * 3 * D + 2 * D + hd * 16)) }
+            for t in 0..T {
+                let q = qkv.add(t * 3 * D + hd * 16);
+                let mut a = _mm512_setzero_ps();
+                for i in 0..16 { a = _mm512_fmadd_ps(_mm512_set1_ps(*q.add(i) * scale), k[i], a) }
+                let a = _mm512_mask_mov_ps(_mm512_set1_ps(-1e30), live, a);
+                let mx = _mm512_reduce_max_ps(a);
+                let e = _mm512_maskz_mov_ps(live, exp(_mm512_max_ps(_mm512_sub_ps(a, _mm512_set1_ps(mx)), _mm512_set1_ps(-80.0))));
+                let w = _mm512_mul_ps(e, _mm512_set1_ps(1.0 / _mm512_reduce_add_ps(e)));
+                let mut ws = [0f32; 16];
+                _mm512_storeu_ps(ws.as_mut_ptr(), w);
+                let mut o = _mm512_setzero_ps();
+                for u in 0..T { o = _mm512_fmadd_ps(_mm512_set1_ps(ws[u]), v[u], o) }
+                _mm512_storeu_ps(mix.add(t * D + hd * 16), o);
+            }
+        }
+    }
+    #[target_feature(enable = "avx512f")]
+    pub unsafe fn layer_norm(x: *const f32, g: *const f32, b: *const f32, out: *mut f32, n: usize) {
+        let mut s = _mm512_setzero_ps();
+        for c in 0..n / 16 { s = _mm512_add_ps(s, _mm512_loadu_ps(x.add(16 * c))) }
+        let mean = _mm512_set1_ps(_mm512_reduce_add_ps(s) / n as f32);
+        let mut v = _mm512_setzero_ps();
+        for c in 0..n / 16 { let d = _mm512_sub_ps(_mm512_loadu_ps(x.add(16 * c)), mean); v = _mm512_fmadd_ps(d, d, v) }
+        let inv = _mm512_set1_ps(1.0 / (_mm512_reduce_add_ps(v) / n as f32 + 1e-5).sqrt());
+        for c in 0..n / 16 {
+            let d = _mm512_mul_ps(_mm512_sub_ps(_mm512_loadu_ps(x.add(16 * c)), mean), inv);
+            _mm512_storeu_ps(out.add(16 * c), _mm512_fmadd_ps(d, _mm512_loadu_ps(g.add(16 * c)), _mm512_loadu_ps(b.add(16 * c))));
+        }
+    }
 }
 
 impl Net {
@@ -172,9 +265,79 @@ impl Net {
         let pmw = row(2 * D, pe);
         for m in 0..=mf.len() { add_lin(&pmove[m * pe..(m + 1) * pe], &pmw, &mut pm[m * PH..(m + 1) * PH]) }
         Ok(Net { tab: [get("emb_species.weight")?.1, get("emb_ability.weight")?.1, get("emb_item.weight")?.1, moves], inp: lin2("inp")?, pos: get("pos")?.1, gin: lin2("gin")?, layers, lnf: ln("lnf")?,
-            v1: lin2("v1")?, v2: lin2("v2")?, ps: row(0, D), pt: row(D, D), pm, pf: row(2 * D + pe, OF), pb: p1b, p2: lin2("p2")?, name: path.to_string() })
+            v1: lin2("v1")?, v2: lin2("v2")?, ps: row(0, D), pt: row(D, D), pm, pf: row(2 * D + pe, OF), pb: p1b, p2: lin2("p2")?, name: path.to_string(), tl: Default::default() })
     }
 
+    /// The viewer's chance of winning in each of many positions at once. With matrix tiles the linear layers of the whole batch go
+    /// through `tile.rs` (16-bit floats: values differ from `eval`'s in the third decimal at most); without, one `eval` each.
+    pub fn values(&self, fs: &[Feat]) -> Vec<f32> {
+        use crate::tile::{halves, Mat};
+        let tl = self.tl.get_or_init(|| {
+            if !crate::tile::have() || D % 32 != 0 || F % 32 != 0 { return None; }
+            Some(Tl { inp: Mat::new(&self.inp.0, &self.inp.1, F, D), layers: self.layers.iter().map(|l| [Mat::new(&l.qkv.0, &l.qkv.1, D, 3 * D), Mat::new(&l.o.0, &l.o.1, D, D), Mat::new(&l.ff1.0, &l.ff1.1, D, FF), Mat::new(&l.ff2.0, &l.ff2.1, FF, D)]).collect() })
+        });
+        let Some(tl) = tl else { return fs.iter().map(|f| self.eval(f, false).value).collect() };
+        if fs.len() < 3 { return fs.iter().map(|f| self.eval(f, false).value).collect(); }
+        const T: usize = 9;
+        let rows = fs.len() * T;
+        let pad = (rows + 15) / 16 * 16;
+        let mut xh = vec![0u16; pad * FF.max(F)];
+        let mut h = vec![0f32; pad * D];
+        // in: the eight Pokémon tokens through the tiles, the field token by hand
+        for (p, f) in fs.iter().enumerate() { for t in 0..8 { halves(&f.x[t], &mut xh[(p * T + t) * F..(p * T + t + 1) * F]) } }
+        tl.inp.apply(pad, &xh, &mut h);
+        for (p, f) in fs.iter().enumerate() {
+            for t in 0..8 {
+                let r = &mut h[(p * T + t) * D..(p * T + t + 1) * D];
+                for (k, tab) in [(0, 0), (1, 1), (2, 2), (3, 3), (4, 3), (5, 3), (6, 3)] {
+                    let i = f.ids[t][k] as usize;
+                    if i == 0 { continue; }
+                    let e = &self.tab[tab][i * D..(i + 1) * D];
+                    for q in 0..D { r[q] += e[q] }
+                }
+                for q in 0..D { r[q] += self.pos[t * D + q] }
+            }
+            lin(&f.g, &self.gin.0, &self.gin.1, &mut h[(p * T + 8) * D..(p * T + 9) * D]);
+        }
+        let dh = D / HEADS;
+        let scale = 1.0 / (dh as f32).sqrt();
+        let mut y = vec![0f32; pad * D];
+        let mut qkv = vec![0f32; pad * 3 * D];
+        let mut mix = vec![0f32; pad * D];
+        let mut ff = vec![0f32; pad * FF];
+        let mut o = vec![0f32; pad * D];
+        for (l, m) in self.layers.iter().zip(&tl.layers) {
+            for r in 0..rows { layer_norm(&h[r * D..(r + 1) * D], &l.ln1, &mut y[r * D..(r + 1) * D]) }
+            halves(&y, &mut xh[..pad * D]);
+            m[0].apply(pad, &xh, &mut qkv);
+            for p in 0..fs.len() { attend(&qkv[p * T * 3 * D..(p + 1) * T * 3 * D], &mut mix[p * T * D..(p + 1) * T * D]) }
+            halves(&mix, &mut xh[..pad * D]);
+            m[1].apply(pad, &xh, &mut o);
+            for i in 0..rows * D { h[i] += o[i] }
+            for r in 0..rows { layer_norm(&h[r * D..(r + 1) * D], &l.ln2, &mut y[r * D..(r + 1) * D]) }
+            halves(&y, &mut xh[..pad * D]);
+            m[2].apply(pad, &xh, &mut ff);
+            for v in ff.iter_mut() { if *v < 0.0 { *v = 0.0 } }
+            halves(&ff, &mut xh[..pad * FF]);
+            m[3].apply(pad, &xh, &mut o);
+            for i in 0..rows * D { h[i] += o[i] }
+        }
+        let mut res = Vec::with_capacity(fs.len());
+        let mut n = [[0f32; D]; T];
+        for p in 0..fs.len() {
+            for t in 0..T { layer_norm(&h[(p * T + t) * D..(p * T + t + 1) * D], &self.lnf, &mut n[t]) }
+            let mut vin = [0f32; 3 * D];
+            vin[..D].copy_from_slice(&n[8]);
+            for t in 0..4 { for i in 0..D { vin[D + i] += n[t][i] * 0.25; vin[2 * D + i] += n[4 + t][i] * 0.25 } }
+            let mut vh = [0f32; VH];
+            lin(&vin, &self.v1.0, &self.v1.1, &mut vh);
+            for v in vh.iter_mut() { if *v < 0.0 { *v = 0.0 } }
+            let mut vo = [0f32; 1 + AUX];
+            lin(&vh, &self.v2.0, &self.v2.1, &mut vo);
+            res.push(1.0 / (1.0 + (-vo[0]).exp()));
+        }
+        res
+    }
     pub fn eval(&self, f: &Feat, policy: bool) -> Out {
         const T: usize = 9;
         let mut h = [[0f32; D]; T];
@@ -200,26 +363,7 @@ impl Net {
         for l in &self.layers {
             for t in 0..T { layer_norm(&h[t], &l.ln1, &mut y[t]); }
             lin_all(&y, &l.qkv.0, &l.qkv.1, &mut qkv);
-            for hd in 0..HEADS {
-                // keys turned on their side, so that one query's nine scores are one row of sums
-                let mut kt = [[0f32; 16]; D / HEADS];
-                for u in 0..T { for i in 0..dh { kt[i][u] = qkv[u][D + hd * dh + i] } }
-                for t in 0..T {
-                    let q = &qkv[t][hd * dh..(hd + 1) * dh];
-                    let mut a = [0f32; 16];
-                    for i in 0..dh { let qi = q[i] * scale; for u in 0..16 { a[u] = qi.mul_add(kt[i][u], a[u]) } }
-                    for u in T..16 { a[u] = -1e30 }
-                    let mut mx = f32::MIN;
-                    for u in 0..16 { mx = mx.max(a[u]) }
-                    for u in 0..16 { a[u] = exp_neg(a[u] - mx) }
-                    let mut tot = 0.0;
-                    for u in 0..T { tot += a[u] }
-                    let inv = 1.0 / tot;
-                    let mut out = [0f32; D / HEADS];
-                    for u in 0..T { let w = a[u] * inv; let v = &qkv[u][2 * D + hd * dh..2 * D + (hd + 1) * dh]; for i in 0..dh { out[i] = w.mul_add(v[i], out[i]) } }
-                    mix[t][hd * dh..(hd + 1) * dh].copy_from_slice(&out);
-                }
-            }
+            attend(qkv.as_flattened(), mix.as_flattened_mut());
             lin_all(&mix, &l.o.0, &l.o.1, &mut o);
             for t in 0..T { for i in 0..D { h[t][i] += o[t][i] } }
             for t in 0..T { layer_norm(&h[t], &l.ln2, &mut y[t]); }

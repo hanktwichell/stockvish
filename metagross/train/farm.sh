@@ -3,13 +3,15 @@
 # Forever: read the newest network's name from $SHARE/nets/latest, play CHUNK self-play games with it on all cores (settings from
 # $SHARE/nets/gen_args), and leave the games, gzipped, in $SHARE/data/NAME/NET-SEED.rec.gz for the trainer (train/live.py).
 # If $SHARE/nets/commit names a commit other than the one checked out, it checks that commit out and rebuilds first, so the farms
-# follow the main session without being told. Nothing is written to the repository.
+# follow the main session without being told. Nothing is written to the repository. ROUNDS=N: stop after N chunks (one bounded command).
 main() {
   cd "$(dirname "$0")/.." || exit 1
   NAME=$1; BASE=$2; CHUNK=${3:-2000}; SHARE=${SHARE:-/mnt/project-files/metagross}; T=${TEAMS:-$SHARE/train_teams.txt}
   mkdir -p "$SHARE/data/$NAME" /tmp/farm; i=$(ls "$SHARE/data/$NAME/" | wc -l)
   [ -x target/release/gen ] || cargo build --release 2>&1 | tail -1
-  while true; do
+  n=0
+  while [ -z "$ROUNDS" ] || [ $n -lt "$ROUNDS" ]; do
+    n=$((n+1))
     want=$(cat "$SHARE/nets/commit" 2>/dev/null)
     if [ -n "$want" ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse "$want^{commit}" 2>/dev/null)" ]; then
       git fetch -q origin claude/project-thread-2b542r && git checkout -q --detach "$want" && cargo build --release 2>&1 | tail -1

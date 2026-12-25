@@ -34,9 +34,11 @@ pub struct Params {
     pub depth: usize,
     /// Team preview: how much the network's first guess of a cell counts beside one search of it.
     pub pblend: f32,
+    /// Share of the opponent that is taken to play as the network's first guess says, whatever we do (0: it answers us exactly).
+    pub lean: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -128,7 +130,9 @@ impl<'a> Search<'a> {
         let seed = self.r.next_u64();
         let mut m = Vec::with_capacity(n * k);
         let mut cells = Vec::with_capacity(n * k);
-        for i in 0..n { for j in 0..k { let t = self.play(&b, [a[0][i], a[1][j]], seed); let v = self.worth(&t); m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); } }
+        let mut ts = Vec::with_capacity(n * k);
+        for i in 0..n { for j in 0..k { ts.push(self.play(&b, [a[0][i], a[1][j]], seed)) } }
+        for v in self.judge.values(&ts) { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); }
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
@@ -252,6 +256,18 @@ impl<'a> Search<'a> {
                 }
                 trust = (trust + th).min(self.cap.max(self.trust));
             }
+        }
+        // lean: with nothing better known of this opponent, part of it plays as the network's first guess says a player would
+        if self.p.lean > 0.0 {
+            for z in 0..ws.len() {
+                if model[z].is_some() { continue; }
+                let o = &ws[z].1.a[foe];
+                let mut m: Vec<f32> = o.iter().map(|c| seen[z].legal[foe].iter().position(|x| x == c).map_or(0.0, |i| seen[z].prior[foe][i])).collect();
+                let t: f32 = m.iter().sum::<f32>().max(1e-9);
+                for x in m.iter_mut() { *x /= t }
+                model[z] = Some(m);
+            }
+            trust = trust.max(self.p.lean);
         }
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
