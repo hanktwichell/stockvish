@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:42:32.103Z",
+ "updated": "2026-12-25T13:45:38.209Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,563 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246637",
+   "date": "2026-12-25T13:44:32.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1847,
+   "ratingAfter": 1827,
+   "oppRating": 1839,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Golisopod",
+    "Incineroar",
+    "Gengar",
+    "Regidrago",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Regidrago",
+    "Primarina",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Gengar / Farigiraf / Flamigo / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246637",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246637.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246637.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246587",
+   "date": "2026-12-25T13:44:21.000Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1914,
+   "ratingAfter": 1889,
+   "oppRating": 1826,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Regidrago",
+    "Rillaboom",
+    "Raichu",
+    "Staraptor",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Raichu",
+    "Primarina",
+    "Regidrago"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246587",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246587.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246587.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246577",
+   "date": "2026-12-25T13:44:18.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.8",
+   "arm": "ace4",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 2119,
+   "ratingAfter": 2089,
+   "oppRating": 1899,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Glimmora",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Regidrago",
+    "Basculegion"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246577",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246577.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246577.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246465",
+   "date": "2026-12-25T13:43:56.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1889,
+   "ratingAfter": 1871,
+   "oppRating": 1899,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Arcanine-Hisui",
+    "Kingambit",
+    "Rillaboom",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Basculegion",
+    "Regidrago",
+    "Heatran"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246465",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246465.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246465.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246389",
+   "date": "2026-12-25T13:43:39.000Z",
+   "result": "win",
+   "turns": 4,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1870,
+   "ratingAfter": 1889,
+   "oppRating": 1845,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Raichu",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Regidrago",
+    "Rillaboom",
+    "Raichu",
+    "Staraptor",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Raichu",
+    "Rillaboom",
+    "Heatran"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246389",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246389.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246389.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246363",
+   "date": "2026-12-25T13:43:34.000Z",
+   "result": "loss",
+   "turns": 17,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1936,
+   "ratingAfter": 1914,
+   "oppRating": 1899,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Staraptor",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Regidrago",
+    "Heatran"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246363",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246363.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246363.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246319",
+   "date": "2026-12-25T13:43:24.000Z",
+   "result": "loss",
+   "turns": 13,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1871,
+   "ratingAfter": 1847,
+   "oppRating": 1794,
+   "opp": "bfb4cc7205",
+   "oppBot": false,
+   "ourBrought": [
+    "Kingambit",
+    "Farigiraf",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Rillaboom",
+    "Primarina",
+    "Froslass",
+    "Sneasler",
+    "Dragapult"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Froslass",
+    "Rillaboom",
+    "Primarina"
+   ],
+   "archetype": "Mega Froslass / Heatran / Primarina / Regieleki",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246319",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246319.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246319.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246271",
+   "date": "2026-12-25T13:43:12.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1921,
+   "ratingAfter": 1936,
+   "oppRating": 1834,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Golisopod",
+    "Incineroar",
+    "Gengar",
+    "Regidrago",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Regidrago",
+    "Primarina",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Gengar / Farigiraf / Flamigo / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246271",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246271.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246271.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246257",
+   "date": "2026-12-25T13:43:09.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+   "teamId": null,
+   "rating": 1896,
+   "ratingAfter": 1870,
+   "oppRating": 1793,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Sneasler",
+    "Staraptor",
+    "Torkoal",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Golisopod",
+    "Heatran",
+    "Cobalion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Golisopod",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246257",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246257.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246257.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734246239",
+   "date": "2026-12-25T13:43:06.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.8",
+   "arm": "ace4",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 2112,
+   "ratingAfter": 2119,
+   "oppRating": 1852,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Glimmora",
+    "Raichu"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Regidrago",
+    "Rillaboom",
+    "Raichu",
+    "Staraptor",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Raichu",
+    "Primarina",
+    "Staraptor"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734246239",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734246239.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734246239.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734245963",
+   "date": "2026-12-25T13:42:07.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1943,
+   "ratingAfter": 1921,
+   "oppRating": 1931,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Staraptor",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Regidrago",
+    "Heatran"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734245963",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734245963.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734245963.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734245944",
+   "date": "2026-12-25T13:42:03.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+   "teamId": null,
+   "rating": 1924,
+   "ratingAfter": 1896,
+   "oppRating": 1777,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Garchomp"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Regidrago",
+    "Rillaboom",
+    "Raichu",
+    "Staraptor",
+    "Primarina"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Staraptor",
+    "Heatran",
+    "Primarina"
+   ],
+   "archetype": "Mega Froslass / Mega Raichu Y / Heatran / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734245944",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734245944.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734245944.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734245870",
+   "date": "2026-12-25T13:41:48.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1909,
+   "ratingAfter": 1924,
+   "oppRating": 1829,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Metagross",
+    "Regidrago",
+    "Whimsicott",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Arcanine-Hisui",
+    "Indeedee",
+    "Milotic",
+    "Metagross",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Metagross",
+    "Salamence"
+   ],
+   "archetype": "Mega Metagross / Mega Salamence / Arcanine-Hisui / Sneasler",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734245870",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734245870.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734245870.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734245858",
+   "date": "2026-12-25T13:41:43.000Z",
+   "result": "win",
+   "turns": 4,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2128,
+   "ratingAfter": 2138,
+   "oppRating": 1941,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Heatran",
+    "Regidrago"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734245858",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734245858.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734245858.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734245542",
    "date": "2026-12-25T13:40:29.000Z",
