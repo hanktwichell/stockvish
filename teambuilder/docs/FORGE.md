@@ -491,4 +491,6 @@ The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 De
 
 No single one is proven, but none is better undone, and all four of these versions beat the current team by 4 to 5 points.
 
-**Recommended, and waiting for the owner's approval.**
+**Dragonite's spreads for the same team are not as good.** On the same opponents and seeds they won 64.7 ± 1.5 on the second tournament field and 59.9 ± 2.0 on the first (`salamence-dragonite-2.md`, `salamence-dragonite-1.md`): 4.4 ± 1.7 behind Tyranitar's over both, and level with the current spreads (+1.2 ± 1.7). In the engine's own tests over nine teams the two sets of spreads were level, so this says something about this team, not about the two tuners.
+
+**Recommended: Tyranitar's spreads. Waiting for the owner's approval.**
