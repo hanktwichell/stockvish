@@ -39,3 +39,5 @@
 - **Round 2** (24,000 games): 57.5% ±4.5 against round 1's. **In Showdown against v1.0, 1 s a move, sets hidden, fresh teams, sides swapped: 96-64 (60.0% [52.3, 67.3])**, 2,648
   decisions, no fallback, 0.87 s a decision against v1.0's 0.95. People-only network before self-play: 32-40.
 - v1.0 on the ladder: from 1000 to 1714 in its first 61 games (54 won), no missed decision.
+- **Sleep in the guesses**: equal guesses are merged, and the comparison left out how long a sleep still lasts, so the length drawn since 2f5ff905d was lost once every set was known.
+  Kept apart now: with a Pokémon one turn asleep and all sets known, two guesses instead of one (win chance 0.960, was 0.997).

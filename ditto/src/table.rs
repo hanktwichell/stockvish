@@ -41,7 +41,8 @@ impl Table {
     fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
         let v = determinizations(&self.state, n, self.r.next_u64())?;
         let k = v[0].battle.request;
-        let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().map(crate::facts::key)).collect() };
+        // (the turns left asleep are hidden too, and no part of a set's key)
+        let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
         let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
         for p in v {
             if p.battle.request != k { continue; }
