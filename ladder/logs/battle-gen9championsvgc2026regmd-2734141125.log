@@ -1,0 +1,168 @@
+|t:|1798177942
+|gametype|doubles
+|player|p1|Opponent|2|1734
+|player|p2|Stockvishy|266|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798177950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798177956
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798177958
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798177963
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Basculegion|Muddy Water|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Raichu|68/167
+|-damage|p2b: Incineroar|64/202
+|move|p2a: Raichu|Zap Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|70/100
+|-status|p1b: Archaludon|par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Incineroar|Throat Chop|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-start|p1a: Basculegion|Throat Chop|[silent]
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|76/100 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798177969
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Basculegion|Muddy Water|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|82/100 par|[from] item: Leftovers
+|-end|p1a: Basculegion|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798177971
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798177977
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|88/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798177978
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798177984
+|move|p1a: Golisopod|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Basculegion|Liquidation|p1a: Golisopod
+|-damage|p1a: Golisopod|52/100
+|-unboost|p1a: Golisopod|def|1
+|cant|p1b: Archaludon|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|94/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798177984
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798177990
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|100/100 par|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798177995
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|31/100 par
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Basculegion|Last Respects|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Stockvishy
