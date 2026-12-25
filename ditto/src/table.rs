@@ -22,6 +22,21 @@ struct Table { s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<S
 
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
+/// `n` positions with what is hidden filled in, equal ones merged: (how often it came up, the position).
+pub fn guesses(state: &Value, n: usize, r: &mut Xoshiro) -> Result<Vec<(f32, Position)>, String> {
+    let v = determinizations(state, n, r.next_u64())?;
+    let k = v[0].battle.request;
+    // (the turns left asleep are hidden too, and no part of a set's key)
+    let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
+    let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
+    for p in v {
+        if p.battle.request != k { continue; }
+        let q = keys(&p.battle);
+        match out.iter_mut().find(|o| o.1 == q) { Some(o) => o.0 += 1.0, None => out.push((1.0, q, p)) }
+    }
+    Ok(out.into_iter().map(|(w, _, p)| (w, p)).collect())
+}
+
 impl Table {
     fn fresh(&self) -> Game { Game { belief: self.s.belief.clone(), last: None } }
     /// What they did last turn (`move:id`, `switch:species` or `-` a slot): moves the belief about what they play like.
@@ -37,25 +52,11 @@ impl Table {
         }
         g.belief.odds[0]
     }
-    /// Positions with what is hidden filled in, equal ones merged.
-    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
-        let v = determinizations(&self.state, n, self.r.next_u64())?;
-        let k = v[0].battle.request;
-        // (the turns left asleep are hidden too, and no part of a set's key)
-        let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
-        let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
-        for p in v {
-            if p.battle.request != k { continue; }
-            let q = keys(&p.battle);
-            match out.iter_mut().find(|o| o.1 == q) { Some(o) => o.0 += 1.0, None => out.push((1.0, q, p)) }
-        }
-        Ok(out.into_iter().map(|(w, _, p)| (w, p)).collect())
-    }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
     fn go(&mut self, ms: u64, threads: Option<usize>, game: &str) -> Result<String, String> {
         let t0 = Instant::now();
-        let v = self.guesses(self.worlds)?;
+        let v = guesses(&self.state, self.worlds, &mut self.r)?;
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();

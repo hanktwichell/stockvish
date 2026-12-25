@@ -195,8 +195,11 @@ pub struct Found {
     pub depth: f32,
     /// Per world, each of the opponent's choices with its chance under every type: person, engine, strong, best play.
     pub types: Vec<Vec<(Choice, [f32; 4])>>,
-    /// The first world's game as it stood at the end: win chance of the searching side, our choices by theirs.
-    pub game: Vec<f32>,
+    /// Per world, the game as it stood at the end: win chance of the searching side, our choices by theirs (the lab's).
+    pub games: Vec<Vec<f32>>,
+    /// Our choices as our own policy and as people's find them likely.
+    pub prior: Vec<f32>,
+    pub ours: Vec<f32>,
 }
 
 impl<'a> Search<'a> {
@@ -439,8 +442,8 @@ impl<'a> Search<'a> {
         if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
         let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
-        let game = { let g = &w[0].1.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() };
-        let out = Found { game, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
+        let games = w.iter().map(|(_, nd)| { let g = &nd.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() }).collect();
+        let out = Found { games, prior: pm, ours: ours.clone(), types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
         self.nodes.clear();
         out
     }
