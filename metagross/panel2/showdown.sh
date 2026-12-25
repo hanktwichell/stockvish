@@ -18,7 +18,7 @@ OUT=$4; PARTS=${5:-2}; HCTS=$([ "$SHEETS" = cts ] && echo -cts); mkdir -p "$OUT"
 grep -v '^ *#' "${PANEL:-$P/panel-showdown.txt}" | while read -r name group dir bspec; do
   [ -z "$name" ] && continue
   [ -n "$MEMBERS" ] && ! echo " $MEMBERS " | grep -q " $name " && continue
-  sub() { echo "$1" | W=$W E=$E P=$P MS=$MS PV=$PV PT=$PT SHEETS=$SHEETS TP=$TP HCTS=$HCTS envsubst '$W $E $P $MS $PV $PT $SHEETS $TP $HCTS'; }
+  sub() { local x=$1 k; for k in HCTS SHEETS MS PV PT TP W E P; do x=${x//\$$k/${!k}}; done; echo "$x"; }
   B=$(sub "$dir"); S=$(sub "$bspec")
   [ -d "$B/harness" ] || { echo "$name: $B is not built (see panel-showdown.txt); left out" >&2; continue; }
   mkdir -p "$OUT/$name"

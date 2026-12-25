@@ -18,12 +18,16 @@ fn go(h: &mut Hl, state: &Value, r: &mut Xoshiro, preview: bool) -> Result<Strin
     if preview { let c = h.team_preview(&b, me); return Ok(format!("bestmove {}", team_choice_string(&v[0], &c.0))); }
     let text = |c: &Choice| b.choice_string(me, c);
     let opts = allowed(state);
-    let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
+    // a choice's text names every slot ("pass, switch 3") or leaves a passing slot out ("move 1"): both are read
+    let fits = |c: &Choice| -> bool { let s = text(c); let parts: Vec<&str> = s.split(", ").map(str::trim).collect(); let whole = parts.len() == opts.len(); let mut p = parts.into_iter();
+        opts.iter().all(|l| { let pass = l.len() == 1 && l[0] == "pass"; if pass && !whole { return true; } let x = p.next(); pass || x.map_or(false, |x| l.iter().any(|y| y == x)) }) };
     let legal = b.legal_choices(me, true);
     if legal.len() <= 1 { return Ok(format!("bestmove {}", legal.first().map_or("default".into(), text))); }
     // a few draws for one Showdown's request allows; else the likeliest that it does
     for _ in 0..8 { let c = h.choose(&b, me); if fits(&c) { return Ok(format!("bestmove {}", text(&c))); } }
-    Ok(format!("bestmove {}", legal.iter().find(|c| fits(c)).map_or("default".into(), text)))
+    if let Some(c) = legal.iter().find(|c| fits(c)) { return Ok(format!("bestmove {}", text(c))); }
+    eprintln!("hl: nothing of ours fits Showdown's options {opts:?}; ours: {:?}", legal.iter().map(text).collect::<Vec<_>>());
+    Ok("bestmove default".into())
 }
 
 fn main() {

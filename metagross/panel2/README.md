@@ -15,7 +15,7 @@ and the scripts that score any engine against it. Measuring only: nothing is tra
 **The human-like player** (`src/lib.rs`, `Hl`) is a network of Metagross's shape that was only shown what people chose
 in public Reg M-D best-of-three replays (open sheets, bots' battles left out) and who won. It doesn't search: it draws
 its choice from what the network thinks a person would do. `human.sh` makes it: the shared fetch tool with its built-in
-delay, the shared ingest tool, `bin/humanrec`, then Metagross's own trainer. The replays stay in a cache folder outside
+delay, the shared ingest tool, `bin/humanrec`, then `train_human.py` (Metagross's own model and losses). The replays stay in a cache folder outside
 the repository; only the weights are committed. `nets/human.txt` says what the committed network was made from.
 
 ## Scoring an engine
@@ -26,7 +26,8 @@ In the simulator (both sides' sets open; fast, for development), from `metagross
     panel2/target/release/panel sal:../salamence/nets/salamence.bin:ms=100 panel2/panel.txt 100 4 1 teams/dev.txt runs/panel-sal
 
 The same seed and teams give both engines the same pairs. A stopped run carries on, and a later run with more pairs
-adds to it. Output: `summary.md` and `summary.json` in the output folder.
+adds to it. Output: `summary.md` and `summary.json` in the output folder. `python3 panel2/compare.py OUT_A OUT_B` gives
+the difference between two engines member by member over the same pairs, and says who is ahead.
 
 In real Showdown at release settings (what the bar is about):
 
@@ -47,7 +48,7 @@ a warning.
 - `src/bin/hl_engine.rs`: the human-like player behind the command protocol, for Showdown.
 - `showdown.sh`, `showdown.js`, `summary.py`: the panel in Showdown. `showdown.js` is `match/match.js` (Salamence's
   match script) cut down, with the harness's own players allowed as members.
-- `human.sh`, `bin2pt.py`: making the human-like network.
+- `human.sh`, `train_human.py`, `bin2pt.py`: making the human-like network. `compare.py`: two engines on the simulator panel.
 
 ## Rules
 
