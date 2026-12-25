@@ -1,0 +1,393 @@
+{
+ "name": "weather-dual",
+ "started": "2026-12-24T19:38:48.456Z",
+ "seed": "8c3bcb705e",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "8c3bcb705e",
+   "singles": 20,
+   "confirm": {
+    "incumbent": {
+     "id": "8c3bcb705e",
+     "w": 241,
+     "n": 480,
+     "p": 0.5020833333333333,
+     "se": 0.022821575122851687
+    },
+    "finalists": [
+     {
+      "id": "5799c0d83a",
+      "label": "Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+      "w": 254,
+      "n": 480,
+      "p": 0.5291666666666667,
+      "se": 0.027735889318641606,
+      "diff": 0.04854166666666667,
+      "fast": {
+       "n": 480,
+       "diff": 0.027083333333333334,
+       "se": 0.030683374757702574
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.07,
+       "se": 0.0462130797357429
+      },
+      "guardRate": 0.565
+     },
+     {
+      "id": "7d9c7a3a54",
+      "label": "Garchomp: Stomping Tantrum → Earthquake + Archaludon set: Assault Vest, Dragon Pulse / Electro Shot / Flash Cannon / Snarl",
+      "w": 249,
+      "n": 480,
+      "p": 0.51875,
+      "se": 0.027675635506952588,
+      "diff": 0.04833333333333333,
+      "fast": {
+       "n": 480,
+       "diff": 0.016666666666666666,
+       "se": 0.030524660719465063
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.08,
+       "se": 0.04617367530115321
+      },
+      "guardRate": 0.575
+     },
+     {
+      "id": "b9cc5278ae",
+      "label": "Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum",
+      "w": 264,
+      "n": 480,
+      "p": 0.55,
+      "se": 0.02768037977521377,
+      "diff": 0.03395833333333333,
+      "fast": {
+       "n": 480,
+       "diff": 0.04791666666666667,
+       "se": 0.030340770452122225
+      },
+      "guard": {
+       "n": 200,
+       "diff": 0.02,
+       "se": 0.04630606165905152
+      },
+      "guardRate": 0.515
+     }
+    ]
+   },
+   "adopted": "5799c0d83a"
+  }
+ ],
+ "chain": [
+  {
+   "id": "8c3bcb705e",
+   "label": "seed",
+   "changes": []
+  },
+  {
+   "id": "5799c0d83a",
+   "label": "Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+   "changes": [
+    "Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum",
+    "Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball"
+   ],
+   "round": 1,
+   "confirm": {
+    "diff": 0.04854166666666667,
+    "se": 0.027735889318641606,
+    "p": 0.5291666666666667,
+    "n": 480
+   }
+  }
+ ],
+ "searchGames": 8888,
+ "heldOut": {
+  "5799c0d83a": {
+   "ok": false,
+   "mean": {
+    "diff": -0.08666666666666667,
+    "se": 0.028362613390314265
+   }
+  }
+ },
+ "best": "8c3bcb705e",
+ "finalGames": 2320,
+ "finals": {
+  "fit": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 400,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 960006,
+   "rows": [
+    {
+     "id": "8c3bcb705e",
+     "label": "seed",
+     "w": 185,
+     "n": 400,
+     "p": 0.4625,
+     "se": 0.02492958834397391,
+     "bySet": {
+      "ladder-field": {
+       "w": 185,
+       "n": 400,
+       "p": 0.4625,
+       "se": 0.02492958834397391
+      }
+     },
+     "vsFinal": {
+      "n": 400,
+      "diff": -0.105,
+      "se": 0.03309428584672078
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5799c0d83a",
+     "label": "forge r1: Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+     "w": 227,
+     "n": 400,
+     "p": 0.5675,
+     "se": 0.02477113996165699,
+     "bySet": {
+      "ladder-field": {
+       "w": 227,
+       "n": 400,
+       "p": 0.5675,
+       "se": 0.02477113996165699
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 400,
+      "diff": 0.105,
+      "se": 0.03309428584672078
+     }
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 960007,
+   "rows": [
+    {
+     "id": "8c3bcb705e",
+     "label": "seed",
+     "w": 99,
+     "n": 200,
+     "p": 0.495,
+     "se": 0.03535357124817803,
+     "bySet": {
+      "ladder-field": {
+       "w": 99,
+       "n": 200,
+       "p": 0.495,
+       "se": 0.03535357124817803
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": 0.005,
+      "se": 0.046507307089333406
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5799c0d83a",
+     "label": "forge r1: Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+     "w": 98,
+     "n": 200,
+     "p": 0.49,
+     "se": 0.03534826728426727,
+     "bySet": {
+      "ladder-field": {
+       "w": 98,
+       "n": 200,
+       "p": 0.49,
+       "se": 0.03534826728426727
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.005,
+      "se": 0.046507307089333406
+     }
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 960008,
+   "rows": [
+    {
+     "id": "8c3bcb705e",
+     "label": "seed",
+     "w": 111,
+     "n": 200,
+     "p": 0.555,
+     "se": 0.03514078826662828,
+     "bySet": {
+      "holdout-dec": {
+       "w": 111,
+       "n": 200,
+       "p": 0.555,
+       "se": 0.03514078826662828
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": 0,
+      "se": 0.0468039155281078
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5799c0d83a",
+     "label": "forge r1: Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+     "w": 111,
+     "n": 200,
+     "p": 0.555,
+     "se": 0.03514078826662828,
+     "bySet": {
+      "holdout-dec": {
+       "w": 111,
+       "n": 200,
+       "p": 0.555,
+       "se": 0.03514078826662828
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0,
+      "se": 0.0468039155281078
+     }
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 960009,
+   "rows": [
+    {
+     "id": "8c3bcb705e",
+     "label": "seed",
+     "w": 127,
+     "n": 200,
+     "p": 0.635,
+     "se": 0.0340422531569225,
+     "bySet": {
+      "holdout-official": {
+       "w": 127,
+       "n": 200,
+       "p": 0.635,
+       "se": 0.0340422531569225
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": 0.185,
+      "se": 0.04720383636195041
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5799c0d83a",
+     "label": "forge r1: Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+     "w": 90,
+     "n": 200,
+     "p": 0.45,
+     "se": 0.03517811819867572,
+     "bySet": {
+      "holdout-official": {
+       "w": 90,
+       "n": 200,
+       "p": 0.45,
+       "se": 0.03517811819867572
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": -0.185,
+      "se": 0.04720383636195041
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 160,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 960010,
+   "rows": [
+    {
+     "id": "8c3bcb705e",
+     "label": "seed",
+     "w": 89,
+     "n": 160,
+     "p": 0.55625,
+     "se": 0.03927753313759661,
+     "bySet": {
+      "holdout-official": {
+       "w": 89,
+       "n": 160,
+       "p": 0.55625,
+       "se": 0.03927753313759661
+      }
+     },
+     "vsFinal": {
+      "n": 160,
+      "diff": 0.075,
+      "se": 0.05311432828256293
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "5799c0d83a",
+     "label": "forge r1: Garchomp set: Choice Scarf, Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum + Charizard set: Charizardite Y, Heat Wave / Protect / Scorching Sands / Weather Ball",
+     "w": 77,
+     "n": 160,
+     "p": 0.48125,
+     "se": 0.03950066751809392,
+     "bySet": {
+      "holdout-official": {
+       "w": 77,
+       "n": 160,
+       "p": 0.48125,
+       "se": 0.03950066751809392
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 160,
+      "diff": -0.075,
+      "se": 0.05311432828256293
+     }
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-24T21:15:15.255Z",
+ "gamesUsed": 8888,
+ "finalGamesUsed": 2320
+}

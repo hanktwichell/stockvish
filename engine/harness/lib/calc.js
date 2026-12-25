@@ -98,7 +98,7 @@ function speciesOverrides(name) {
 function mkPokemon(spec) {
   const ov = speciesOverrides(spec.species);
   const opts = {
-    level: 50,
+    level: spec.level || 50,
     nature: spec.nature || 'Serious',
     evs: spec.sp || spec.evs || {},
     ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31},

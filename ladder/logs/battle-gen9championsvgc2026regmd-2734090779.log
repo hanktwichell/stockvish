@@ -1,0 +1,160 @@
+|t:|1798167290
+|gametype|doubles
+|player|p1|Opponent|169|1782
+|player|p2|StockvishDragonite|170|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798167298
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798167301
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Farigiraf|95/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|151/224|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|13/224
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-status|p2a: Farigiraf|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-damage|p2a: Farigiraf|0 fnt|[from] psn
+|faint|p2a: Farigiraf
+|upkeep
+|
+|t:|1798167303
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798167305
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-unboost|p1a: Sneasler|def|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|60/100
+|move|p1a: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|136/168
+|-status|p2b: Dragonite|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|
+|-damage|p2b: Dragonite|115/168 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798167308
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|116/210
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-damage|p1a: Golisopod|47/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798167308
+|switch|p1a: Sneasler|Sneasler, L50, F|1/100
+|
+|-damage|p2b: Dragonite|94/168 psn|[from] psn
+|upkeep
+|
+|t:|1798167309
+|switch|p1b: Golisopod|Golisopod, L50, M|47/100
+|turn|4
+|
+|t:|1798167311
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-damage|p2b: Dragonite|73/168 psn|[from] psn
+|upkeep
+|
+|t:|1798167311
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798167313
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Leech Life|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|16/168 psn
+|-heal|p1b: Golisopod|66/100|[from] drain|[of] p2b: Dragonite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1a: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|6/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798167316
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|68/155
+|move|p2a: Sneasler|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Regidrago|68/100
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Sneasler|53/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798167316
+|switch|p1b: Sneasler|Sneasler, L50, F|1/100
+|turn|7
+|
+|t:|1798167318
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

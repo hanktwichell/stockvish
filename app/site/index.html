@@ -20,6 +20,7 @@
       <button data-tab="battle" class="tab">Battle Assistant</button>
       <button data-tab="meta" class="tab">Meta</button>
       <button data-tab="watch" class="tab">Watch</button>
+      <button data-tab="fair" class="tab">Fair Play</button>
     </nav>
     <div class="settings">
     <label class="field-inline">Regulation
@@ -242,6 +243,24 @@
         </div>
       </div>
     </section>
+    <!-- FAIR PLAY -->
+    <section id="tab-fair" class="tab-panel hidden">
+      <div class="card">
+        <h2>Was it played by an engine?</h2>
+        <p>Compares each choice with what strong people and engines do in the same position. It can say that somebody’s play is unusual for a person. It can’t say that they cheated, and one match is almost never enough.</p>
+        <label for="fair-source">Replay links, one a line: all games of a match, or of several matches</label>
+        <textarea id="fair-source" rows="4" placeholder="https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-…"></textarea>
+        <div class="row wrap">
+          <label class="field-inline">Player <input id="fair-player" class="player-name" placeholder="both, if left empty" autocomplete="off"></label>
+          <label class="field-inline" title="Without links: how many of the player’s latest public best-of-three games to look up">Without links, their latest <select id="fair-count"><option value="10">10 games</option><option value="30" selected>30 games</option><option value="60">60 games</option></select></label>
+          <button id="fair-go" class="primary">Check</button>
+        </div>
+        <div id="fair-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+        <p class="muted small">Champions Reg M-C and M-D with open team sheets. About a second a turn; the engine thinks on this device, and nothing is saved.</p>
+      </div>
+      <div id="fair-result"></div>
+      <div id="fair-study"><div class="card"><p class="muted">Loading…</p></div></div>
+    </section>
   </main>
 
   <datalist id="species-list"></datalist>
@@ -251,6 +270,7 @@
   <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
   <script src="meta.js"></script>
+  <script src="fair.js"></script>
   <script src="web-api.js"></script>
   <script src="app.js"></script>
 </body>

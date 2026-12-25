@@ -1,0 +1,167 @@
+|t:|1798166211
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1788
+|player|p2|Opponent|1|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798166220
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798166223
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Indeedee|142/177
+|move|p1a: Indeedee|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Farigiraf|Psychic|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798166225
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Rock Slide|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Indeedee|109/177
+|-damage|p1b: Dragonite|135/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Farigiraf
+|-damage|p2a: Farigiraf|50/100y
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|75/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798166228
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|63/168
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2a
+|-miss|p1b: Dragonite|p2b: Kingambit
+|-damage|p2a: Farigiraf|50/100y
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|4
+|
+|t:|1798166231
+|move|p2b: Kingambit|Sucker Punch|p1b: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Indeedee|Psychic|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|31/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798166233
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798166235
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|73/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2b: Kingambit|64/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|161/207
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798166236
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798166238
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2b: Kingambit|54/100|[from] item: Life Orb
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798166238
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|1/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|7
+|
+|t:|1798166241
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Torkoal|Eruption|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798166243
+|move|p2b: Torkoal|Eruption|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

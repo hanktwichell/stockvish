@@ -1,0 +1,127 @@
+|t:|1798163905
+|gametype|doubles
+|player|p1|Opponent|1|1682
+|player|p2|StockvishTyranitar|170|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798163913
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798163917
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|25/100
+|-status|p1b: Milotic|par
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|50/100g par|[from] item: Sitrus Berry
+|move|p1a: Arcanine|Head Smash|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798163918
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|2
+|
+|t:|1798163921
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|175/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|38/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|cant|p2a: Glimmora|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798163924
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|31/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|49/184
+|-status|p2a: Glimmora|par
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798163924
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1798163926
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ninetales|Blizzard|p1a: Staraptor|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798163929
+|move|p1b: Raichu|Zap Cannon|p2b: Ninetales
+|-damage|p2b: Ninetales|76/178
+|-status|p2b: Ninetales|par
+|move|p2b: Ninetales|Blizzard|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|win|StockvishTyranitar

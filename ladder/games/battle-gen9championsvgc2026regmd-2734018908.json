@@ -1,0 +1,342 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734018908",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T23:12:00.000Z",
+ "version": "salamence-1.0",
+ "arm": "ace3",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734018908",
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p1",
+  "team": "Mega Gardevoir + Indeedee Trick Room",
+  "ratingBefore": 1769,
+  "ratingAfter": 1788,
+  "preview": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar",
+   "Sneasler",
+   "Gengar"
+  ],
+  "brought": [
+   "Gardevoir",
+   "Indeedee-F",
+   "Regidrago",
+   "Incineroar"
+  ],
+  "leads": [
+   "Gardevoir",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Hyper Voice",
+     "Expanding Force"
+    ],
+    "item": "Gardevoirite",
+    "ability": "Armor Tail",
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Helping Hand",
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1755,
+  "preview": [
+   "Charizard",
+   "Farigiraf",
+   "Incineroar",
+   "Primarina",
+   "Regidrago",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Primarina",
+   "Incineroar",
+   "Sneasler"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Primarina"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Helping Hand",
+     "Psyshock"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Darkest Lariat"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7400:ad:tp=teams_md.json:path=salamence-v1.0/salamence-engine",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1234",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 141 value 0.412"
+   ],
+   "policy": [
+    {
+     "choice": "team 1234",
+     "p": 0.63
+    },
+    {
+     "choice": "team 3645",
+     "p": 0.282
+    },
+    {
+     "choice": "team 1245",
+     "p": 0.087
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 2 -1",
+   "engine": true,
+   "info": [
+    "sims 37194 steps 1204 worlds 6 depth 1.5 value 0.648"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 -1",
+     "p": 0.367,
+     "v": 0.648
+    },
+    {
+     "choice": "move 2 1 mega, move 2 -1",
+     "p": 0.307,
+     "v": 0.648
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.124,
+     "v": 0.648
+    },
+    {
+     "choice": "move 1 mega, move 1",
+     "p": 0.11,
+     "v": 0.648
+    },
+    {
+     "choice": "move 2 2 mega, move 1",
+     "p": 0.086,
+     "v": 0.648
+    },
+    {
+     "choice": "move 2 2, move 2 -1",
+     "p": 0.006,
+     "v": 0.647
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 36058 steps 1556 worlds 6 depth 1.5 value 0.694"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.408,
+     "v": 0.694
+    },
+    {
+     "choice": "move 4, move 3",
+     "p": 0.298,
+     "v": 0.694
+    },
+    {
+     "choice": "move 1, move 2 -1",
+     "p": 0.153,
+     "v": 0.694
+    },
+    {
+     "choice": "move 1, move 3",
+     "p": 0.127,
+     "v": 0.694
+    },
+    {
+     "choice": "move 4, move 4",
+     "p": 0.012,
+     "v": 0.692
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 11266 steps 480 worlds 6 depth 1.8 value 0.796 odd"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1,
+     "v": 0.796
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 50707 steps 3008 worlds 6 depth 1.7 value 0.691"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.562,
+     "v": 0.691
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.245,
+     "v": 0.69
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.178,
+     "v": 0.691
+    },
+    {
+     "choice": "move 3, move 4",
+     "p": 0.014,
+     "v": 0.689
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 150467 steps 12260 worlds 6 depth 1.2 value 0.988"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.838,
+     "v": 0.988
+    },
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.148,
+     "v": 0.988
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.012,
+     "v": 0.988
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

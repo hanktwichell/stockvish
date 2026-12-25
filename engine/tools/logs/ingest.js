@@ -233,5 +233,5 @@ async function main() {
   process.stderr.write(`${inp}: ${games} battles, ${ok} used, ${rows} turns; skipped ${JSON.stringify(why)}\n`);
 }
 
-module.exports = {ingest};
+module.exports = {ingest, actions, ratings, speciesId};
 if (require.main === module) main();

@@ -883,8 +883,16 @@
       "team": "Mega Gardevoir + Indeedee Trick Room",
       "style": "its own",
       "start": "2026-12-24T21:41:25Z",
-      "end": null,
+      "end": "2026-12-25T02:30:19Z",
       "why": "28-20 in its games against Dragonite v1.7 so far"
+     },
+     {
+      "arm": "ace4",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+      "style": "its own",
+      "start": "2026-12-25T02:30:19Z",
+      "end": null,
+      "why": "31-23 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -1134,6 +1142,11 @@
    "date": "2026-12-24T21:51:24Z",
    "takes_effect": "now",
    "change": "Cautious against greedy on the ladder, asked for by the owner: the five best teams of the simulated test play until each has 200 games in both styles. The search drops Mega Gengar + Incineroar Perish Trap and Mega Gardevoir + Indeedee Trick Room (under 50% in the simulator with either style) and the two weakest styles, minimax and aggressive. 68 pairs go on."
+  },
+  {
+   "date": "2026-12-25T02:30:19Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 4: Mega Salamence + Kingambit + Arcanine-Hisui, its own, for 250 games (31-23 in its games against Dragonite v1.7 so far)."
   }
  ]
 }

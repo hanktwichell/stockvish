@@ -1,0 +1,116 @@
+|t:|1798165330
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1648
+|player|p2|Opponent|102|1663
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1798165338
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p2a: Gardevoir|Cursed Body|Trace|[from] ability: Trace|[of] p1b: Gengar
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p1a: Gardevoir|Psychic Surge|Trace|[from] ability: Trace|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798165340
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Gengar|Sludge Bomb|p2b: Indeedee
+|-damage|p2b: Indeedee|55/100
+|move|p2a: Gardevoir|Expanding Force|p1b: Gengar|[spread] p1a,p1b
+|-resisted|p1a: Gardevoir|1
+|-supereffective|p1b: Gengar|1
+|-damage|p1a: Gardevoir|118/171
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p1a: Gardevoir|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|56/100
+|-damage|p2b: Indeedee|4/100
+|
+|upkeep
+|
+|t:|1798165341
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|turn|2
+|
+|t:|1798165344
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|18/171
+|-damage|p1b: Indeedee|51/154
+|move|p1a: Gardevoir|Expanding Force|p2a: Gardevoir|[spread] p2a,p2b
+|-resisted|p2a: Gardevoir|1
+|-resisted|p2b: Indeedee|1
+|-damage|p2a: Gardevoir|21/100
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798165345
+|switch|p2b: Talonflame|Talonflame, L50, M|100/100
+|turn|3
+|
+|t:|1798165348
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-damage|p2b: Talonflame|0 fnt
+|faint|p2b: Talonflame
+|
+|upkeep
+|
+|t:|1798165349
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798165352
+|move|p2a: Gardevoir|Protect||[still]
+|-fail|p2a: Gardevoir
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Expanding Force|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|-damage|p2b: Basculegion|13/100
+|faint|p2a: Gardevoir
+|move|p2b: Basculegion|Liquidation|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|faint|p2b: Basculegion
+|
+|win|StockvishSalamence

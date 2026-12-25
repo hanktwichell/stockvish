@@ -140,6 +140,7 @@
     <div class="scroll"><table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <div id="random-card"></div>
   <div id="bo3-card"></div>
   <div id="combo-cards"></div>
   <div id="pilot-cards"></div>
@@ -370,6 +371,23 @@ function gameTable() {
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
+// The random doubles ladder (random.json): Stockvish Ditto, with teams dealt by Showdown; it has its own ratings.
+let random = [];
+function randomTable() {
+  const box = $('random-card');
+  if (!random.length) { box.innerHTML = ''; return; }
+  const all = random.filter(g => (!state.bot || g.bot === state.bot) && !state.ver), name = v => v ? 'Ditto v' + v.replace('ditto-', '') : '–', n = state.randomShown || 10;
+  const rows = [...new Set(all.map(g => g.version))].map(v => { const gs = all.filter(g => g.version === v), w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length, p = performance(gs.filter(g => g.oppRating != null)), rated = gs.filter(g => g.ratingAfter != null);
+    return `<tr><td>${esc(name(v))}</td><td class="num">${w}-${l}</td><td class="num">${pct(w, w + l)}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${rated.length ? `${rated[0].ratingAfter}<div class="small">highest ${Math.max(...rated.map(g => g.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('');
+  const list = all.slice(0, n).map(g => `<tr><td class="num">${esc(g.date.slice(5, 16).replace('T', ' '))}</td><td><b>${g.result === 'win' ? 'Win' : g.result === 'loss' ? 'Loss' : 'Tie'}</b></td><td class="num">${g.oppRating ?? '–'}</td><td style="min-width:13rem">${esc(g.ourTeam.join(', '))}</td><td style="min-width:13rem">${esc(g.oppTeam.join(', '))}</td><td class="links">${g.replay ? `<a href="${esc(g.replay)}">Watch</a>` : ''}</td></tr>`).join('');
+  box.innerHTML = `<section class="part"><h2>Random doubles: Stockvish Ditto</h2>
+    <p class="note">A ladder where Showdown deals both teams, six Pokémon a side with no team preview. Stockvish Ditto is a separate engine built for it. Its ratings are separate, so these games aren’t counted anywhere else on this page. Performance is the rating at which the expected wins equal the actual ones.</p>
+    ${all.length ? `<div class="scroll"><table><thead><tr><th>Version</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h3>Latest games</h3><div class="scroll"><table><thead><tr><th class="num">Date (UTC)</th><th>Result</th><th class="num">Opponent’s rating</th><th>Our Pokémon</th><th>Theirs</th><th>Replay</th></tr></thead><tbody>${list}</tbody></table></div>
+    ${all.length > n ? '<button class="more" id="more-random">Show more games</button>' : ''}` : '<p>No random doubles games for this choice.</p>'}</section>`;
+  if ($('more-random')) $('more-random').onclick = () => { state.randomShown = n + 50; randomTable(); };
+}
+
 // The best-of-three ladder (bo3.json): matches, not games; it has its own ratings.
 let bo3 = [];
 function bo3Table() {
@@ -388,7 +406,7 @@ function bo3Table() {
   if ($('more-bo3')) $('more-bo3').onclick = () => { state.bo3Shown = (state.bo3Shown || 10) + 50; bo3Table(); };
 }
 
-function render() { state.shown = 25; bo3Table(); versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+function render() { state.shown = 25; randomTable(); bo3Table(); versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -423,6 +441,7 @@ fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   if (known.length) $('sub').insertAdjacentHTML('beforeend', ` Showdown pairs a bot only with other bots and with players who agreed to meet them, so ${(100 * vsBots / known.length).toFixed(0)}% of these games were against other bots.`);
   $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
   setup(); render();
+  fetch('random.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {games: []}).then(b => { random = b.games; randomTable(); }).catch(() => {});
   fetch('bo3.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {matches: []}).then(b => { bo3 = b.matches; bo3Table(); }).catch(() => {});
 }).catch(e => { $('t-rec').textContent = 'The games did not load'; $('sub').textContent = 'Reload the page to try again. The reason given was: ' + e.message; });
 </script>

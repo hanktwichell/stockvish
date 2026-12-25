@@ -1,0 +1,197 @@
+|t:|1798153510
+|gametype|doubles
+|player|p1|Opponent|1|1880
+|player|p2|StockvishTyranitar|170|1981
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798153519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798153524
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Staraptor|110/182|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Politoed
+|-resisted|p1a: Politoed|1
+|-damage|p1a: Politoed|68/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798153524
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1798153534
+|move|p1a: Politoed|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Ninetales
+|-damage|p2a: Ninetales|80/178
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798153537
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|turn|3
+|
+|t:|1798153545
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798153554
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798153565
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|none
+|upkeep
+|
+|t:|1798153565
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798153569
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Kingambit
+|-status|p2a: Kingambit|brn
+|move|p1b: Archaludon|Dragon Pulse|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|76/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1b: Archaludon|82/100|[from] item: Leftovers
+|-damage|p2a: Kingambit|195/207 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798153575
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Dragapult|Dragon Darts|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Archaludon|Dragon Pulse|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1b: Archaludon|88/100|[from] item: Leftovers
+|-damage|p2a: Kingambit|183/207 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798153581
+|move|p1a: Dragapult|Dragon Darts|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|164/207 brn
+|-anim|p1a: Dragapult|Dragon Darts|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|132/207 brn
+|move|p1b: Archaludon|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|30/207 brn
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|70/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1b: Archaludon|76/100|[from] item: Leftovers
+|-damage|p2a: Kingambit|18/207 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798153583
+|move|p2a: Kingambit|Sucker Punch|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|30/100
+|move|p1a: Dragapult|Dragon Darts|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

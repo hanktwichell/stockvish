@@ -1,0 +1,179 @@
+|t:|1798165571
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1587
+|player|p2|Opponent|1|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798165578
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|-ability|p1a: Gardevoir|Emergency Exit|Trace|[from] ability: Trace|[of] p2a: Golisopod
+|turn|1
+|
+|t:|1798165581
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Annihilape|Drain Punch|p1b: Indeedee
+|-damage|p1b: Indeedee|69/154
+|-damage|p2b: Annihilape|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2b: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-supereffective|p2b: Annihilape|1
+|-damage|p2a: Golisopod|70/100
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Golisopod|Leech Life|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2a: Golisopod|89/100|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Golisopod|73/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798165582
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1798165584
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Dragapult|Dragon Darts|p1b: Regidrago
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2a: Golisopod|Iron Head|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798165587
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|move|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|117/172
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|65/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|108/172|[from] item: Sitrus Berry
+|move|p1a: Gardevoir|Hyper Voice|p2b: Dragapult|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Golisopod|51/100
+|-enditem|p2b: Dragapult|Focus Sash
+|-damage|p2b: Dragapult|1/100
+|move|p2a: Golisopod|Leech Life|p1b: Incineroar
+|-damage|p1b: Incineroar|41/172
+|-heal|p2a: Golisopod|70/100|[from] drain|[of] p1b: Incineroar
+|
+|upkeep
+|turn|4
+|
+|t:|1798165589
+|move|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Gardevoir|Expanding Force|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-crit|p2a: Golisopod
+|-damage|p2a: Golisopod|28/100
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Golisopod|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-crit|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798165591
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|5
+|
+|t:|1798165593
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Politoed|Ice Beam|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Golisopod|Iron Head|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798165595
+|move|p2a: Golisopod|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|213/275
+|move|p2b: Politoed|Ice Beam|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|103/275
+|move|p1a: Regidrago|Dragon Energy|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|12/100
+|-damage|p2b: Politoed|57/100
+|-damage|p1a: Regidrago|76/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798165598
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Politoed|Ice Beam|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Golisopod|Leech Life|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798165600
+|move|p2b: Politoed|Ice Beam|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent

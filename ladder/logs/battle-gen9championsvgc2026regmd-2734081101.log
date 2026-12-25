@@ -1,0 +1,150 @@
+|t:|1798165470
+|gametype|doubles
+|player|p1|Opponent|2|1729
+|player|p2|Stockvishy|266|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798165479
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798165484
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Gholdengo|Make It Rain|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798165490
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|17/164
+|-damage|p2b: Milotic|97/202
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Gholdengo|Make It Rain|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|76/100
+|-damage|p1b: Regidrago|55/100
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|1/164|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|109/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798165496
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|cant|p1b: Regidrago|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798165498
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|4
+|
+|t:|1798165504
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|-curestatus|p1b: Regidrago|slp|[msg]
+|move|p1b: Regidrago|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-damage|p1b: Regidrago|45/100|[from] item: Life Orb
+|move|p2a: Arcanine|Flare Blitz|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|56/100
+|-damage|p2a: Arcanine|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p2a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798165504
+|switch|p2a: Gholdengo|Gholdengo, L50|1/164
+|turn|5
+|
+|t:|1798165510
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Staraptor
+|-damage|p1b: Regidrago|35/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798165516
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

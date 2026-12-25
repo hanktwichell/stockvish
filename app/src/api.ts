@@ -18,6 +18,7 @@ import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
+import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
@@ -312,6 +313,35 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
       const found = ((await r.json()) as any[]).filter(x => !x.password && !x.private).slice(0, count);
       if (!found.length) throw new Error(`No public ${getFormat(format).name} replays found for ${player}.`);
       return reviewPlayer(player, found.map(x => ({ id: x.id, load: () => loadReplay(x.id) })), body.quality || 'fast', prog, rust);
+    });
+    return send(200, { id: job.id });
+  }
+  // What the fair play check was measured on.
+  if (method === 'GET' && p === '/api/fair-play') return send(200, fairStudy);
+  if (method === 'POST' && p === '/api/jobs/fair-play') {
+    // Do these games look like an engine's or a strong person's? body.sources: replay links or logs; or body.player, whose latest best-of-three games (open sheets) are looked up.
+    const sources: string[] = (Array.isArray(body.sources) ? body.sources : []).map(String).slice(0, 60), player = String(body.player || '').trim();
+    const format = getFormat(String(body.format || '')).id, count = Math.min(60, Math.max(1, Number(body.count) || 30));
+    const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!sources.length && !user) throw new Error('Paste replay links, or type a Showdown username.');
+    if (!sources.length && !measured(format)) throw new Error(`The check was only measured on Champions Reg M-C and M-D, not on ${getFormat(format).name}. Pick one of those at the top.`);
+    const job = startJob('fair-play', async prog => {
+      let list = sources;
+      if (!list.length) {
+        prog('Finding their games', 0);
+        const found: any[] = [];
+        for (let page = 1; page <= 4 && found.length < count; page++) {
+          const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}bo3&page=${page}`);
+          if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+          const more: any[] = await r.json();
+          found.push(...more.slice(0, 50).filter(x => !x.password && !x.private));
+          if (more.length < 51) break;
+        }
+        list = found.slice(0, count).map(x => x.id);
+        if (!list.length) throw new Error(`No public best-of-three ${getFormat(format).name} replays found for ${player}.`);
+      }
+      const { engine } = (await rustFor({ engine: 'rust' }, format))!;
+      return checkFairPlay(engine, list.map((x, i) => ({ id: /^https?:|^[a-z0-9]+-\d+/.test(x) ? x.replace(/^.*\//, '') : `game ${i + 1}`, load: async () => { const l = await loadReplay(x); if (!getFormat(l.formatId).champions) throw new Error('Stockvish Dragonite covers Pokémon Champions regulations only'); return l; } })), user || undefined, prog);
     });
     return send(200, { id: job.id });
   }

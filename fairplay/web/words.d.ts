@@ -1,0 +1,2 @@
+export function finding(a: any, study?: any): { key: string; short: string; head: string; text: string };
+export function limits(study: any): string[]; export const STATUS: Record<string, string>;

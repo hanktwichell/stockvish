@@ -13,6 +13,7 @@
 const {dex, toID} = require('./lib/sd');
 const {randomChoice, slotOptions, switchSlotOptions, benchIndices, combinable, isFainted} = require('./lib/choices');
 const C = require('./lib/calc');
+const {isRandom, setsFor} = require('./random_sets');
 const usage = require('../data/usage.json').species;
 
 const usageById = new Map(Object.entries(usage).map(([k, v]) => [toID(k), v]));
@@ -81,6 +82,8 @@ function previewSheets(ctx) {
   return foe.preview.map(p => guessSheet(p.species, null));
 }
 
+const EVEN = {hp: 11, atk: 11, def: 11, spa: 11, spd: 11, spe: 11};
+
 /** The heuristic's protocol tracker (per game, in ctx.memo), for games without an in-process Battle. */
 function logTracker(ctx) {
   const memo = ctx.memo || (ctx.memo = {});
@@ -135,6 +138,7 @@ function logSnapshot(ctx) {
     lightScreen: !!s.conditions.lightscreen, auroraVeil: !!s.conditions.auroraveil});
   const mySide = flags(meT);
   const foeSide = flags(foeT);
+  const random = isRandom(ctx.format);
   const team = ctx.team || [];
   const own = reqMons.map((p, i) => {
     const name = p.ident.slice(p.ident.indexOf(':') + 1).trim();
@@ -146,7 +150,8 @@ function logSnapshot(ctx) {
     const base = dex.species.get(species).baseSpecies;
     const set = team.find(s => (s.name || s.species) === name) ||
       team.find(s => dex.species.get(s.species).baseSpecies === base) || null;
-    const spread = set ? {nature: set.nature, sp: set.evs} : mostCommonSpread(species);
+    const level = +(/, L(\d+)/.exec(p.details) || [0, 50])[1];
+    const spread = set ? {nature: set.nature, sp: set.evs} : random ? {nature: 'Serious', sp: EVEN} : mostCommonSpread(species);
     const boosts = tm && !c.fainted ? {...tm.boosts} : {};
     const ability = toID(p.ability || p.baseAbility);
     let spe = Math.floor(p.stats.spe * boostMult(boosts.spe));
@@ -165,7 +170,7 @@ function logSnapshot(ctx) {
       canMega = !!(stone && stone.includes(dex.species.get(species).name));
     }
     return {
-      ref: null, species, ability, item: p.item || '', nature: spread.nature, sp: spread.sp,
+      ref: null, species, level, ability, item: p.item || '', nature: spread.nature, sp: spread.sp,
       moves: p.moves.map(toID), boosts, status: c.fainted ? 'fnt' : c.status, hpFrac: c.hp / c.maxhp, curHP: c.hp,
       fainted: c.fainted, active, firstTurn: active !== null && (!tm || tm.moveActions === 0),
       protectCount: tm ? tm.protectCount : 0, lastMove: tm ? tm.lastMove : '',
@@ -176,14 +181,17 @@ function logSnapshot(ctx) {
   const foes = [0, 1].map(slot => {
     const m = foeT.active[slot];
     if (!m || m.fainted) return null;
-    const sheet = sheetBySpecies.get(toID(dex.species.get(m.species).baseSpecies)) || guessSheet(m.species, m);
-    const spread = mostCommonSpread(m.species);
+    // random formats: the likeliest of the generator's sets that fits what it has shown
+    const sheet = random && setsFor(m.species, m.level, {item: m.item, moves: m.moves})[0] ||
+      sheetBySpecies.get(toID(dex.species.get(m.species).baseSpecies)) || guessSheet(m.species, m);
+    const level = random ? m.level : 50;
+    const spread = random ? {nature: 'Serious', sp: EVEN} : mostCommonSpread(m.species);
     const item = m.item === '' ? '' : (m.item || sheet.item || '');
     const ability = m.ability || sheet.ability || '';
-    const est = C.mkPokemon({species: m.species, nature: spread.nature, sp: spread.sp, ability, item});
+    const est = C.mkPokemon({species: m.species, level, nature: spread.nature, sp: spread.sp, ability, item});
     const boosts = {...m.boosts};
     const moves = [...new Set([...sheet.moves.map(toID), ...m.moves.map(toID)])];
-    return {ref: null, slot, species: m.species, ability, item, moves, boosts, status: m.status,
+    return {ref: null, slot, species: m.species, level, ability, item, moves, boosts, status: m.status,
       hpFrac: m.hp / (m.maxhp || 100), types: typesOf(m.species, m), spread,
       spe: est.stats.spe * boostMult(boosts.spe) * (m.status === 'par' ? 0.5 : 1) * (foeSide.tailwind ? 2 : 1)};
   });
@@ -192,7 +200,7 @@ function logSnapshot(ctx) {
 
 /** Public snapshot for the heuristic. Own side: full info. Foes: species, HP fraction, status, boosts, sheet. */
 function snapshot(ctx, opts = {}) {
-  if (!ctx.battle || opts.fromLog) return logSnapshot(ctx);
+  if (!ctx.battle || opts.fromLog || isRandom(ctx.format)) return logSnapshot(ctx);
   const b = ctx.battle;
   const me = b.sides[ctx.sideIndex];
   const foe = b.sides[1 - ctx.sideIndex];
@@ -238,12 +246,12 @@ function calcOwn(o, mega) {
   }
   const sp = dex.species.get(species);
   const ability = mega && sp.abilities ? sp.abilities[0] : o.ability;
-  return C.mkPokemon({species, nature: o.nature, sp: o.sp, ability, item: o.item, boosts: o.boosts, status: o.status,
+  return C.mkPokemon({species, level: o.level, nature: o.nature, sp: o.sp, ability, item: o.item, boosts: o.boosts, status: o.status,
     curHP: o.curHP});
 }
 
 function calcFoe(f) {
-  return C.mkPokemon({species: f.species, nature: f.spread.nature, sp: f.spread.sp, ability: f.ability, item: f.item,
+  return C.mkPokemon({species: f.species, level: f.level, nature: f.spread.nature, sp: f.spread.sp, ability: f.ability, item: f.item,
     boosts: f.boosts, status: f.status, hpFrac: f.hpFrac});
 }
 

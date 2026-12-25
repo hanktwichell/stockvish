@@ -1,0 +1,131 @@
+|t:|1798159684
+|gametype|doubles
+|player|p1|Opponent|169|1710
+|player|p2|Stockvishy|266|1823
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798159692
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798159695
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Indeedee|Expanding Force|p2a: Tyranitar|[spread] p2b
+|-immune|p2a: Tyranitar
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|116/187
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|94/100|[from] Sandstorm
+|-damage|p1a: Indeedee|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798159697
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Indeedee|Expanding Force|p2b: Excadrill|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|38/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Indeedee|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798159697
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798159700
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2b: Excadrill|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|3/100
+|move|p1a: Indeedee|Expanding Force|p2b: Excadrill|[spread] p2b
+|-immune|p2a: Tyranitar
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Tyranitar|Knock Off|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Indeedee|82/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798159702
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798159704
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2a: Tyranitar|Rock Slide|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798159706
+|move|p2b: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|47/100
+|move|p2a: Tyranitar|Knock Off|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|-enditem|p1b: Arcanine|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Arcanine
+|
+|win|Stockvishy
