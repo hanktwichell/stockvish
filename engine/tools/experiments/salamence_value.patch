@@ -1,0 +1,86 @@
+diff --git a/engine/src/search/eval.rs b/engine/src/search/eval.rs
+index 6fc8078bc..9711e2308 100644
+--- a/engine/src/search/eval.rs
++++ b/engine/src/search/eval.rs
+@@ -94,8 +94,13 @@ pub enum Learned {
+     Net(super::mlp::Mlp),
+     /// The value network (`{"kind": "vnet", ...}`, `search::vnet`).
+     VNet(super::vnet::VNet),
++    /// Another program's network (`OUTSIDE`).
++    Outside(Box<dyn Fn(&Battle) -> f32 + Send + Sync>),
+ }
+ 
++/// Loads the files ending in `.bin` for `load_model`: a program built on this library puts it in place before it starts.
++pub static OUTSIDE: std::sync::OnceLock<fn(&str) -> Option<Box<dyn Fn(&Battle) -> f32 + Send + Sync>>> = std::sync::OnceLock::new();
++
+ /// Loads a model file (for a player that brings its own evaluation); leaked, as players live for the process.
+ pub fn load_model(path: &str) -> Option<&'static Learned> {
+     // once per file: players are made anew for every game
+@@ -104,6 +109,11 @@ pub fn load_model(path: &str) -> Option<&'static Learned> {
+     if let Some(x) = all.iter().find(|x| x.0 == path) {
+         return Some(x.1);
+     }
++    if path.ends_with(".bin") {
++        let l: &'static Learned = Box::leak(Box::new(Learned::Outside(OUTSIDE.get()?(path)?)));
++        all.push((path.to_string(), l));
++        return Some(l);
++    }
+     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
+     let l = if v.get("kind").and_then(|k| k.as_str()) == Some("mlp") {
+         Learned::Net(super::mlp::Mlp::from_json(&v)?)
+@@ -119,6 +129,12 @@ pub fn load_model(path: &str) -> Option<&'static Learned> {
+     Some(l)
+ }
+ 
++/// A network from a file, outside `load_model`'s list.
++pub fn load_quiet(path: &str) -> Option<&'static Learned> {
++    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()?;
++    Some(Box::leak(Box::new(Learned::VNet(super::vnet::VNet::from_json(&v)?))))
++}
++
+ pub fn learned() -> Option<&'static Learned> {
+     if let Some(m) = MODEL.with(|m| m.get()) {
+         return Some(m);
+@@ -173,6 +189,7 @@ pub fn evaluate(b: &Battle) -> f32 {
+                 net.logit(&a, &c)
+             }
+             Learned::VNet(net) => return net.value(b),
++            Learned::Outside(f) => return f(b),
+         };
+         return 1.0 / (1.0 + (-z).exp());
+     }
+diff --git a/salamence/src/bin/d19.rs b/salamence/src/bin/d19.rs
+new file mode 100644
+index 000000000..b8c4323b3
+--- /dev/null
++++ b/salamence/src/bin/d19.rs
+@@ -0,0 +1,29 @@
++//! Test only: Dragonite's program with Salamence's network as its win chance (`w=FILE.bin`).
++use salamence::net::{Net, Store};
++use std::cell::RefCell;
++use vgc::state::Battle;
++fn load(path: &str) -> Option<Box<dyn Fn(&Battle) -> f32 + Send + Sync>> {
++    let net: &'static Net = Box::leak(Box::new(Net::load(path).ok()?));
++    // $D19_MIX=FILE: averaged (as logits) with Dragonite's own network
++    let own = std::env::var("D19_MIX").ok().map(|f| vgc::search::eval::load_quiet(&f).expect("D19_MIX"));
++    Some(Box::new(move |b| {
++        thread_local! { static ST: RefCell<Store> = RefCell::new(Store::new()); }
++        ST.with(|s| { let mut s = s.borrow_mut(); if s.full() { *s = Store::new() } let v = net.value(b, &mut s); match own { Some(vgc::search::eval::Learned::VNet(o)) => { let l = |p: f32| { let p = p.clamp(1e-5, 1.0 - 1e-5); (p / (1.0 - p)).ln() }; 1.0 / (1.0 + (-0.5 * (l(v) + l(o.value(b)))).exp()) } _ => v } })
++    }))
++}
++fn main() {
++    vgc::search::eval::OUTSIDE.set(load).ok();
++    if let Some(f) = std::env::args().nth(1).filter(|x| x == "time") {
++        let _ = f; let teams = vgc::team::parse_team_file(&std::fs::read_to_string(std::env::args().nth(2).unwrap()).unwrap()).unwrap();
++        let mut b = Battle::new([&teams[0].1, &teams[1].1]);
++        let mut g = vgc::rng::Xoshiro::new(1);
++        b.team_preview(&mut vgc::sim::Ctx::new(&mut g), [vgc::sim::choice::TeamChoice([0, 1, 2, 3]); 2]);
++        for w in std::env::args().skip(3) {
++            let l = vgc::search::eval::load_model(&w).unwrap(); vgc::search::eval::MODEL.with(|m| m.set(Some(l)));
++            let t = std::time::Instant::now(); let mut s = 0.0; for _ in 0..20000 { s += vgc::search::eval::evaluate(&b) }
++            println!("{w}: {:.1} us, value {:.3}", t.elapsed().as_secs_f64() * 50.0, s / 20000.0);
++        }
++        return;
++    }
++    vgc::serve::serve("Stockvish Dragonite, Salamence's network (test)");
++}
