@@ -36,13 +36,13 @@ const Fair = (() => {
     $('#fair-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /** How many more matches like these it takes until somebody following Stockvish would be noticed more often than not. */
+  /** How many more matches like these it takes until nearly everybody following Stockvish would be noticed. */
   function yet(p) {
     const matches = p.matches, need = study.followed.find(([, c]) => c >= study.least)?.[0];
-    return need > p.decisions && matches ? `${say(Math.ceil((need - p.decisions) / (p.decisions / matches)), 'more match', 'more matches')} like ${matches > 1 ? 'these' : 'this'} would be enough to notice most who do that.` : 'Add more of their matches.';
+    return need > p.decisions && matches ? `${say(Math.ceil((need - p.decisions) / (p.decisions / matches)), 'more match', 'more matches')} like ${matches > 1 ? 'these' : 'this'} would be enough to notice nearly everyone who does that.` : 'Add more of their matches.';
   }
   /** What the check would have noticed with this many turns. */
-  const reach = p => `With ${say(p.decisions, 'turn')} the check notices about ${Math.round(p.followed)} in 100 people who follow Stockvish on every turn, and about ${Math.round(p.caught)} in 100 other engines.`;
+  const reach = p => `With ${say(p.decisions, 'turn')} the check notices about ${Math.round(p.followed)} in 100 people who follow Stockvish on every turn, and about ${Math.round(p.caught)} in 100 of our own engines playing by themselves. Most other bots go unnoticed.`;
 
   /** The finding in words. With few turns there is little to find, and a high score rests on little. */
   function finding(p) {
