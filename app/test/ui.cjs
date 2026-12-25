@@ -82,7 +82,7 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
     await page.waitForFunction(() => { const y = document.querySelector('#move-results').getBoundingClientRect().top, bar = document.querySelector('.topbar').getBoundingClientRect().bottom; return y >= bar && y < bar + 60; }, null, { timeout: 5000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
-    const engineName = async () => /Dragonite/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
+    const engineName = async () => /Dragonite|Salamence/.exec(await page.locator('#move-results h2 .tag').first().innerText().catch(() => ''))?.[0] || 'built-in';
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
@@ -291,7 +291,8 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
 
     // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
     if (await page.locator('#engine-field:not(.hidden)').count()) {
-      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Rust is the default engine');
+      assert.equal(await page.locator('#engine').inputValue(), 'auto', 'the engine is picked by the sheets');
+      await page.selectOption('#engine', 'rust');
       await page.click('text=Battle Assistant');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h2 .tag:has-text("Dragonite")', { timeout: 120000 });
@@ -337,7 +338,7 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
     if (await page.locator('#compare-engines:not(.hidden)').count()) {
       await page.click('#compare-engines');
       await page.waitForSelector('#move-results h2:has-text("Engines compared")', { timeout: 240000 });
-      assert.equal(await page.locator('#move-results .result-grid table').count(), 2, 'both engines listed');
+      assert.equal(await page.locator('#move-results .result-grid table').count(), 3, 'all three engines listed');
       console.log(`  compare engines: ${(await page.locator('#move-results .recommend').innerText()).trim()}`);
     }
 

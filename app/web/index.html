@@ -32,8 +32,10 @@
       <span aria-hidden="true">Depth</span>
       <output id="think-out" for="think">4 s</output>
     </div>
-    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations). Dragonite is recommended.">Engine
+    <label class="field-inline hidden" id="engine-field" title="Which engine finds the best move (Champions regulations). Automatic takes the one that wins more games on these sheets: Salamence on open ones, Dragonite on closed ones. Team preview, reviews and grades are Dragonite's either way.">Engine
       <select id="engine">
+        <option value="auto">Automatic</option>
+        <option value="salamence">Salamence</option>
         <option value="rust">Dragonite</option>
         <option value="ts">Built-in search</option>
       </select>
@@ -173,7 +175,7 @@
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
         <div class="row board-actions">
           <button id="best-move" class="primary" title="The engine's best play for this board (shortcut: B)">Find best move</button>
-          <button id="compare-engines" class="hidden" title="Run Stockvish Dragonite and the built-in search on this board, side by side">Compare engines</button>
+          <button id="compare-engines" class="hidden" title="Ask every engine about this board, side by side">Compare engines</button>
           <button id="play-turn" title="Pick your play and their reply, and the simulator plays the turn: the board moves on, and Back undoes it (shortcut: P)">Play a turn ▸</button>
           <button id="board-back" class="hidden" title="Undo the last played turn (shortcut: Z)">◂ Back</button>
           <button id="next-turn" title="Move to the next turn by hand: counts down durations; you update HP and the rest (shortcut: N)">Next turn ▸</button>
