@@ -1,0 +1,146 @@
+|t:|1798192698
+|gametype|doubles
+|player|p1|Opponent|169|1984
+|player|p2|Stockvishy|266|1854
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798192707
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1798192710
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|30/100
+|-status|p1b: Golisopod|par
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-heal|p1b: Golisopod|72/100 par|[from] drain|[of] p2b: Raichu
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798192712
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1798192715
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|125/202
+|move|p1a: Heatran|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798192715
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798192718
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Rillaboom|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|94/100
+|cant|p1a: Dondozo|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p1a: Dondozo|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798192720
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-damage|p2b: Rillaboom|107/204
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|43/100
+|-damage|p2b: Rillaboom|65/204|[from] Recoil
+|
+|-heal|p1a: Dondozo|49/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|55/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|77/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798192723
+|move|p1a: Dondozo|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Dondozo|44/100|[from] Recoil
+|move|p2a: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|29/100
+|
+|-heal|p1a: Dondozo|36/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798192725
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Wave Crash|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p1a: Dondozo|48/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798192728
+|move|p1a: Dondozo|Wave Crash|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1a: Dondozo|27/100|[from] Recoil
+|
+|win|Opponent
