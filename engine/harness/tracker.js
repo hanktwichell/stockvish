@@ -23,6 +23,7 @@ const WEATHER_IDS = {sunnyday: 'sunnyday', raindance: 'raindance', sandstorm: 's
   deltastream: 'deltastream'};
 const WEATHER_ROCK = {sunnyday: 'heatrock', raindance: 'damprock', sandstorm: 'smoothrock', snowscape: 'icyrock',
   hail: 'icyrock'};
+const LONG_SCREENS = new Set(['reflect', 'lightscreen', 'auroraveil']);   // 8 turns with a Light Clay
 const SIDE_DURATION = {tailwind: 4, reflect: 5, lightscreen: 5, auroraveil: 5, safeguard: 5, mist: 5,
   luckychant: 5, quickguard: 0, wideguard: 0, craftyshield: 0, matblock: 0};
 const FIELD_DURATION = {trickroom: 5, gravity: 5, magicroom: 5, wonderroom: 5, mudsport: 5, watersport: 5};
@@ -35,7 +36,7 @@ const RAMPAGE_MOVES = new Set(['outrage', 'petaldance', 'ragingfury', 'thrash'])
 const SINGLE_TURN = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap',
   'burningbulwark', 'obstruct', 'maxguard', 'endure', 'helpinghand', 'followme', 'ragepowder', 'spotlight',
   'roost', 'focuspunch', 'beakblast', 'shelltrap', 'magiccoat', 'snatch', 'quickguard', 'wideguard',
-  'craftyshield', 'matblock', 'electrify', 'powder', 'instruct', 'shelltrapcharge']);
+  'craftyshield', 'matblock', 'flinch', 'electrify', 'powder', 'instruct', 'shelltrapcharge']);
 
 const BATON_PASSED = ['substitute', 'confusion', 'leechseed', 'perishsong', 'focusenergy', 'magnetrise', 'aquaring',
   'ingrain', 'curse', 'embargo', 'gastroacid', 'healblock', 'laserfocus', 'lockon', 'powertrick', 'telekinesis',
@@ -108,6 +109,7 @@ class Mon {
     this.itemKnown = false;
     this.firstItem = '';         // the item it came with, if the log tells (not one from a Trick or Thief)
     this.lostItem = null;        // last item it had before losing it
+    this.itemIsNew = false;      // got it by Trick & co. and hasn't moved since (a Choice item doesn't lock it yet)
     this.itemLostActive = false; // lost it during the current stint on the field (Unburden)
     this.ability = null;         // current ability if known
     this.baseAbility = null;     // set ability if known
@@ -118,6 +120,9 @@ class Mon {
     this.moveActions = 0;        // move actions since switch-in (Fake Out works while 0)
     this.protectCount = 0;
     this.protectedThisTurn = false;
+    this.allySwitchCount = 0;    // Ally Switch used this many turns in a row: the next works 1 time in 3^count
+    this.allySwitchedThisTurn = false;
+    this.timesAttacked = 0;      // hits taken from moves since switch-in (Rage Fist)
     this.actedThisTurn = false;
     this.choiceLock = '';
     this.megaEvolved = false;
@@ -142,6 +147,8 @@ class Tracker {
     this.turn = 0;
     this.gameType = 'doubles';
     this.field = {weather: '', weatherTurns: 0, terrain: '', terrainTurns: 0, pseudo: {}};
+    // who set the weather, terrain and each side's screens, how long ago: 8 turns instead of 5 if it held the item
+    this.setters = {};
     this.sides = {};
     for (const s of ['p1', 'p2']) {
       this.sides[s] = {id: s, name: '', preview: [], teamSize: null, mons: [], active: [null, null],
@@ -230,6 +237,7 @@ class Tracker {
     for (const side of Object.values(this.sides)) {
       for (const m of side.mons) {
         m.protectedThisTurn = false;
+        m.allySwitchedThisTurn = false;
         m.actedThisTurn = false;
         m.switchedThisTurn = false;
       }
@@ -317,6 +325,8 @@ class Tracker {
         for (const v of Object.keys(m.volatiles)) if (SINGLE_TURN.has(v)) delete m.volatiles[v];
         if (m.slot !== null && !m.fainted) m.protectCount = m.protectedThisTurn ? m.protectCount + 1 : 0;
         m.protectedThisTurn = false;
+        m.allySwitchCount = m.slot !== null && !m.fainted && m.allySwitchedThisTurn ? m.allySwitchCount + 1 : 0;
+        m.allySwitchedThisTurn = false;
       }
     }
     const f = this.field;
@@ -328,6 +338,7 @@ class Tracker {
         const c = side.conditions[k];
         if (c.turns > 0) c.turns--;
       }
+      for (const k of Object.keys(side.conditions)) this.longer(`${side.id}:${k}`, side.conditions[k], 'turns');
       for (const m of side.active) {
         if (!m || m.fainted) continue;
         for (const [k, v] of Object.entries(m.volatiles)) {
@@ -337,6 +348,40 @@ class Tracker {
         if (m.status === 'tox') m.statusTurns++;
       }
     }
+    if (f.weather) this.longer('weather', f, 'weatherTurns');
+    if (f.terrain) this.longer('terrain', f, 'terrainTurns');
+  }
+
+  /** Notes who set a weather, terrain or screen (`key`) that `item` would make last 8 turns, not known to be held. */
+  setBy(key, mon, item, turns) {
+    delete this.setters[key];
+    if (item && turns === 5 && !(mon && mon.itemKnown)) this.setters[key] = {mon: mon || null, item, age: 0};
+  }
+
+  /** End of a turn with that effect still up: after the fifth it was an 8-turn one, and its setter held the item. */
+  longer(key, at, turns) {
+    const s = this.setters[key];
+    if (!s || ++s.age < 5) return;
+    at[turns] = 3;
+    delete this.setters[key];
+    if (s.mon && !s.mon.itemKnown) this.revealItem(s.mon, s.item);
+  }
+
+  /** That effect is over. If it ran its 5 turns (it ends in the residual of the fifth), its setter didn't hold the item. */
+  setterDone(key) {
+    const s = this.setters[key];
+    delete this.setters[key];
+    if (s && s.mon && s.age === 4 && !this.lastMoveEvent) {
+      this.events.push({type: 'noitem', turn: this.turn, side: s.mon.side, mon: s.mon.name, item: s.item});
+    }
+  }
+
+  /** The effect `key` may last 3 turns more: {more: 3} if its setter is known to have held the item, {mon} if it may have. */
+  mayLast(key) {
+    const s = this.setters[key];
+    if (!s || !s.mon) return null;
+    if (s.mon.itemKnown) return (s.mon.firstItem || s.mon.item || s.mon.lostItem) === s.item ? {more: 3} : null;
+    return {mon: s.mon};
   }
 
   switchIn(args, kw, isDrag) {
@@ -366,6 +411,8 @@ class Tracker {
     m.boosts = {};
     m.volatiles = {};
     m.protectCount = 0;
+    m.allySwitchCount = 0;
+    m.timesAttacked = 0;
     m.choiceLock = '';
     m.timesSwitchedIn++;
     if (m.status === 'tox') m.statusTurns = 0;
@@ -385,6 +432,9 @@ class Tracker {
     m.choiceLock = '';
     m.moveActions = 0;
     m.protectCount = 0;
+    m.allySwitchCount = 0;
+    m.timesAttacked = 0;
+    m.itemIsNew = false;
     m.itemLostActive = false;
     m.lastMove = '';             // Showdown's clearVolatile (Encore needs a move used since switching in)
     // abilities that revert (e.g. after Trace / Skill Swap) go back to the base ability
@@ -516,6 +566,9 @@ class Tracker {
       ev.spread = !!mv.spread;
       ev.hitIndex = (mv.hits[`${m.side}:${m.name}`] = (mv.hits[`${m.side}:${m.name}`] || 0) + 1);
       mv.damages.push(ev);
+      if (mv.mon !== m.name || mv.side !== m.side) m.timesAttacked++;
+      // (for a switch in the middle of the turn: it will lose its move, unless Inner Focus or a Covert Cloak shows later)
+      if (mv.move === 'fakeout' && !m.actedThisTurn && m.ability !== 'innerfocus') m.volatiles.flinch = {};
     }
     this.events.push(ev);
   }
@@ -559,7 +612,7 @@ class Tracker {
       return;
     }
     const rid = effectId(reason);
-    if (rid === 'slp') m.statusTurns++;
+    if (rid === 'slp' || rid === 'frz') m.statusTurns++;   // both have a last turn (Champions: freeze thaws by the third)
     delete m.volatiles.twoturnmove;   // Showdown's onMoveAborted
     if (rid === 'recharge') delete m.volatiles.mustrecharge;
     m.moveActions++;
@@ -583,6 +636,7 @@ class Tracker {
     if (own) this.revealMove(m, move, true);
     if (action) {
       m.moveActions++;
+      m.itemIsNew = false;
       m.lastMove = move;
       const pp = m.volatiles.transform ? m.volatiles.transform.ppUsed : m.ppUsed;
       if (!locked && !from) pp[move] = (pp[move] || 0) + 1;
@@ -590,6 +644,7 @@ class Tracker {
       if (item && CHOICE_ITEMS.has(item) && !m.choiceLock) m.choiceLock = move;
     }
     if (from && /^ability: /i.test(from)) this.revealFrom(from, m);
+    if (move === 'allyswitch') m.allySwitchedThisTurn = true;
     m.actedThisTurn = true;
     const target = args[2] ? parseIdent(args[2]) : null;
     // the locked turn of a charge move (or one the user could not finish) ends Showdown's 'twoturnmove'
@@ -634,6 +689,8 @@ class Tracker {
       this.lastMoveEvent.failed = true;
       // a failed Protect (consecutive-use roll) clears the counter at once
       if (STALL_COUNTERS.has(this.lastMoveEvent.move)) { m.protectCount = 0; m.protectedThisTurn = false; }
+      // (with no ally to swap with, "|-fail|...|move: Ally Switch", it still counts)
+      if (this.lastMoveEvent.move === 'allyswitch' && !args[1]) { m.allySwitchCount = 0; m.allySwitchedThisTurn = false; }
     }
     if (m && kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
   }
@@ -801,6 +858,10 @@ class Tracker {
     // Frisk / Trick / Thief: the mon now holds `item`
     if (!m.itemKnown && (!kw.from || /ability: Frisk/i.test(String(kw.from)))) m.firstItem = item;
     if (/move: (Trick|Switcheroo)/i.test(String(kw.from)) && this.swapped && this.swapped.get(m)) this.swapped.get(m).firstItem = item;
+    if (m.item !== item && kw.from && !/ability: Frisk/i.test(String(kw.from))) {   // a new item: a Choice item's lock starts afresh
+      m.choiceLock = '';
+      m.itemIsNew = true;
+    }
     m.item = item;
     m.itemKnown = true;
     if (kw.from) {
@@ -848,7 +909,7 @@ class Tracker {
   on__weather(args, kw) {
     const w = WEATHER_IDS[toID(args[0])] || '';
     if (kw.upkeep) return;
-    if (!w) { this.field.weather = ''; this.field.weatherTurns = 0; return; }
+    if (!w) { this.field.weather = ''; this.field.weatherTurns = 0; this.setterDone('weather'); return; }
     let src = kw.of ? this.mon(kw.of) : null;
     if (kw.from) this.revealFrom(kw.from, src);
     if (!src && this.lastMoveEvent) src = this.sides[this.lastMoveEvent.side].mons.find(x => x.name === this.lastMoveEvent.mon);
@@ -856,6 +917,7 @@ class Tracker {
     const item = src ? this.itemOf(src) : null;
     this.field.weather = w;
     this.field.weatherTurns = ['desolateland', 'primordialsea', 'deltastream'].includes(w) ? 0 : (rock && item === rock ? 8 : 5);
+    this.setBy('weather', src, rock, this.field.weatherTurns);
     this.events.push({type: 'weather', turn: this.turn, weather: w, mon: src ? src.name : null});
   }
 
@@ -867,13 +929,14 @@ class Tracker {
     if (/terrain$/.test(id)) {
       this.field.terrain = id;
       this.field.terrainTurns = src && this.itemOf(src) === 'terrainextender' ? 8 : 5;
+      this.setBy('terrain', src, 'terrainextender', this.field.terrainTurns);
     } else {
       this.field.pseudo[id] = FIELD_DURATION[id] || 5;
     }
   }
   on__fieldend(args) {
     const id = effectId(args[0]);
-    if (/terrain$/.test(id)) { if (this.field.terrain === id) { this.field.terrain = ''; this.field.terrainTurns = 0; } }
+    if (/terrain$/.test(id)) { if (this.field.terrain === id) { this.field.terrain = ''; this.field.terrainTurns = 0; this.setterDone('terrain'); } }
     else delete this.field.pseudo[id];
   }
   on__sidestart(args, kw) {
@@ -882,10 +945,11 @@ class Tracker {
     const side = this.sides[sideId];
     let turns = SIDE_DURATION[id];
     if (turns === undefined) turns = 0;
-    if (['reflect', 'lightscreen', 'auroraveil'].includes(id)) {
+    if (LONG_SCREENS.has(id)) {
       const ev = this.lastMoveEvent;
       const src = ev ? this.sides[ev.side].mons.find(x => x.name === ev.mon) : null;
       if (src && this.itemOf(src) === 'lightclay') turns = 8;
+      this.setBy(`${sideId}:${id}`, src, 'lightclay', turns);
     }
     if (id === 'tailwind' && kw.persistent) turns = 6;
     const prev = side.conditions[id];
@@ -894,11 +958,15 @@ class Tracker {
   on__sideend(args) {
     const sideId = args[0].slice(0, 2);
     delete this.sides[sideId].conditions[effectId(args[1])];
+    this.setterDone(`${sideId}:${effectId(args[1])}`);
   }
   on__swapsideconditions() {
     const a = this.sides.p1.conditions;
     this.sides.p1.conditions = this.sides.p2.conditions;
     this.sides.p2.conditions = a;
+    const was = this.setters;   // Court Change: the screens' setters go with them
+    this.setters = {};
+    for (const [k, v] of Object.entries(was)) this.setters[k.replace(/^p[12]:/, x => x === 'p1:' ? 'p2:' : 'p1:')] = v;
   }
 
   on__transform(args) {
@@ -963,10 +1031,14 @@ class Tracker {
     // mid-turn (U-turn / Parting Shot / Eject Button switch requests) a protect used this turn already counts
     const pc = m.protectCount + (m.protectedThisTurn ? 1 : 0);
     if (pc > 0) out.push(`protect_count:${pc}`);
+    const as = m.allySwitchCount + (m.allySwitchedThisTurn ? 1 : 0);
+    if (as > 0) out.push(`allyswitch_count:${as}${m.allySwitchedThisTurn ? ':now' : ''}`);
+    if (m.timesAttacked > 0) out.push(`timesattacked:${m.timesAttacked}`);
     if (m.moveActions > 0) out.push('fakeoutused');
     // before encore, whose own move takes precedence
     if (m.lastMove) out.push(`lastmove:${m.lastMove}`);
     if (m.choiceLock) out.push(`choicelock:${m.choiceLock}`);
+    else if (m.itemIsNew) out.push('newitem');
     if (m.itemLostActive) out.push('itemlost');   // Unburden is on
     for (const [k, v] of Object.entries(m.volatiles)) {
       // single-turn effects (protect, helpinghand, followme, ...) only exist mid-turn; they end at upkeep

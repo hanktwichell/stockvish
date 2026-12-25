@@ -1712,3 +1712,25 @@ See the log at the end of this file.
   (`tools/swarm/`): all 8,981 ladder teams ranked for a better base than Team S (successive halving, `rank.py`), and the members of the six best teams tuned
   side by side. Here: an audit of the engine and the harness part by part, each finding checked by a second reader; the 57 losses of Team S with tuned spreads read
   turn by turn; what the ladder's regulars do and what we don't use of it. A change is kept only if it beats v1.8 in a test whose rule is set beforehand.
+- Dec 25, the same test at its end, 600 games a version and team: the ten teams together **+2.7 ±1.6 points** with their tuned items and moves. The Martyrs +8.8 ±5.0 (42.5 to 51.3)
+  and Mega Floette Goodstuff (Kingambit) +8.0 ±5.1 (45.0 to 53.0) are ahead by themselves; the other eight between -4.2 and +5.5, each within its error.
+- Dec 25, **what the audit found: the harness told the engine wrong things** (candidate for v1.9; none of it is in v1.8). The value network, the search and the look-ahead came out as well
+  calibrated as before; what cost ladder games were plain bugs in what the engine is told of the battle and of the opponent.
+  - *An item an opponent only got from our Trick was remembered as theirs.* One regular's Choice Scarf Indeedee was stored with the Sitrus Berry we had swapped onto it, and later games
+    never saw it hold a Scarf. v1.8 is 0-18 with Team S against that opponent; on the same six Tyranitar and Salamence with Team S are 13-7. How much of that is this bug isn't known. The memory now
+    keeps the first item a Pokémon was seen with (`firstItem`), and `node harness/opp_memory.js fix-items MEMORY.json GAMES...` corrects a file from the game files (11 entries of all 17,671 ladder games).
+  - *A switch in the middle of a turn ended the turn* (U-turn, Parting Shot, Eject Button): the moves still to come weren't played. Now they are: our partner's as chosen, the opponent's as the human
+    model says, drawn over at least 24 guesses (`rest_of_turn`). On 48 such switches the error against the value of the next position fell from 17.6 to 12.7 points (root mean square).
+  - *Counters that weren't passed on*: Ally Switch in a row, turns frozen, hits taken (Rage Fist), a flinch, an item swapped onto a Pokémon that had moved (no Choice lock from it), and weather, terrain and
+    screens that may last 8 turns: three turns more in the guesses where the setter holds the item.
+  - *An item remembered from earlier games was taken as certain.* It is now a strong guess (0.98) that the battle can still refute.
+- Dec 25, **what a game says of an opponent's stat points is kept for the next one** (`ev` in the memory; on with `mem=` and closed sheets). Damage and turn orders rule sets out during a game; so far that was
+  forgotten at its end. Now the 32 likeliest sets of each Pokémon are stored with their log likelihoods (at most 40 apart), and the next game with the same six starts from them, at 0.9 a game. On 349 games of regulars:
+  the turn order of turns 1 and 2 called right 78.7% before, **91.8%** with it; of all turns 84.4% and 90.6%; the damage's log likelihood 0.16 ±0.04 (their hits) and 0.23 ±0.03 (ours) better a hit.
+  `opp_memory.js build … --teams=FILE,DIR` makes it from past game files (it needs the teams we played, by the files' `teamName`).
+- Dec 25, **an opponent knocked out before it moved had chosen something too** (`h=MODEL+unseen`; being tested). The human model is fitted to choices a log shows. A Protect always shows, an attack of a Pokémon
+  that falls first doesn't, so threatened Pokémon seemed to protect too often. Eight weights fitted to such turns give the chance that a choice stays unseen, and the model's chances are corrected by it: log loss
+  on held-out games 0.010 ±0.002 and 0.014 ±0.002 better. `offeval --unseen 1` counts those turns, with the choice drawn from the model; without it the test would lean the same way as the model did.
+- Dec 25, **the memory's weights with two ages** (`mw=D/S[/L]@O`): the last 60 games fade by D as before, older ones count O of that. Back two by lead from the last 300 games. On 808 previews +0.5 (-0.3 to +1.4)
+  points with the opponent's likely picks sharpened by 2, +0.6 (-0.2 to +1.5) by 3: not proven, a second run with other dice decides. `by=NAME` reads one memory shared by several of our models, but the
+  habits an opponent shows against NAME first.

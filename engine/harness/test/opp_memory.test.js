@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings, fixSwapped} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings, engineOf, fixSwapped} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -202,4 +202,33 @@ test('our own turn 1s, for the games with these two teams', () => {
   assert.deepEqual(o.games.map(g => g.w), [0, 1]);
   assert.deepEqual(o.games[1], {l: ['rillaboom', 'sneasler'], b: them.dexLeads, f: us.brought, a: acts, w: 1});
   assert.equal(ownOpenings(e, 'another team', []), null);
+});
+
+test('two ages: games with our team of now by those since, others by all since; and the back by the lead', () => {
+  const m = new OppMemory(null);
+  const play = (l, b, us) => m.record('someone', {preview: SIX, leads: l, brought: [...l, ...b], sets: {}}, ours(us), true);
+  const them = ['Tyranitar', ...US.slice(1)];
+  play(['gardevoir', 'pikachu'], ['basculegion', 'indeedeef'], US);
+  play(['gardevoir', 'pikachu'], ['basculegion', 'indeedeef'], US);
+  for (let i = 0; i < 3; i++) play(['talonflame', 'regidrago'], ['pikachu', 'gardevoir'], them);
+  const w = weighted(m.lookup('someone', SIX), sixKey(US), {decay: 0.9, same: 8, other: 0.8});
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+  near(w.leads['gardevoir+pikachu'], 8 * 1.9);
+  near(w.leads['regidrago+talonflame'], 1 + 0.8 + 0.64);
+  near(w.with['gardevoir+pikachu'].basculegion, 8 * 1.9);
+  near(w.with['regidrago+talonflame'].gardevoir, 2.44);
+  assert.equal(w.with['regidrago+talonflame'].basculegion, undefined);
+  near(w.brought.gardevoir, 8 * 1.9 + 2.44);
+  assert.equal(weighted(m.lookup('someone', SIX), sixKey(US)).with, undefined);
+});
+
+test('a memory several engines share: their games of the opponent, our own results', () => {
+  assert.deepEqual(['1.8', 'pilots', 'tyranitar-1.9'].map(engineOf), ['dragonite', 'dragonite', 'tyranitar']);
+  const m = new OppMemory(null);
+  for (const by of ['dragonite', 'tyranitar', undefined]) m.record('someone', facts('basculegion', 'pikachu'), ours(US), by === 'tyranitar', undefined, by);
+  const e = m.lookup('someone', SIX);
+  const us = US.map(x => x.toLowerCase().replace(/\W/g, ''));
+  assert.equal(e.n, 3);
+  assert.deepEqual(ownResults(e, us).map(g => g[2]), [0, 1, 0]);
+  assert.deepEqual(ownResults(e, us, 'dragonite').map(g => g[2]), [0, 0]);
 });
