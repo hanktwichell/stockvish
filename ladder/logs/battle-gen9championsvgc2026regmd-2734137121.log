@@ -1,0 +1,154 @@
+|t:|1798177017
+|gametype|doubles
+|player|p1|Opponent|1|1639
+|player|p2|StockvishSalamence|1|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kecleon, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798177050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798177058
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|177/204
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|60/204
+|faint|p2a: Salamence
+|
+|-heal|p2b: Rillaboom|72/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177059
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798177064
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|77/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|22/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom
+|-damage|p2b: Rillaboom|38/204
+|
+|-heal|p1b: Regidrago|28/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|50/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177064
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798177069
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-damage|p1b: Whimsicott|56/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|27/100
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|
+|-heal|p1b: Whimsicott|32/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|62/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798177074
+|move|p2a: Arcanine|Extreme Speed|p1a: Sneasler
+|-damage|p1a: Sneasler|12/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Whimsicott|38/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|25/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177076
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798177080
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|44/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|37/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798177085
+|switch|p1b: Regidrago|Regidrago, L50|28/100
+|move|p2a: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Charizard|Weather Ball|p2a: Arcanine
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent
