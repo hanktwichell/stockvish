@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:43:36.847Z",
+ "updated": "2026-12-25T15:44:22.599Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734281271",
+   "date": "2026-12-25T15:43:12.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1675,
+   "ratingAfter": 1694,
+   "oppRating": 1651,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Sneasler",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Excadrill",
+    "Staraptor",
+    "Tyranitar",
+    "Gholdengo"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734281271",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734281271.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734281271.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734281162-gahqgx76v6a3r5fonoeual43p7tgde3pw",
+   "date": "2026-12-25T15:42:53.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+   "teamId": null,
+   "rating": 1655,
+   "ratingAfter": 1675,
+   "oppRating": 1644,
+   "opp": "87bc24bf07",
+   "oppBot": null,
+   "ourBrought": [
+    "Golisopod",
+    "Pelipper",
+    "Basculegion",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Farigiraf",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Sneasler",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Rillaboom",
+    "Floette-Eternal",
+    "Heatran",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Farigiraf / Floette-Eternal",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734281162-gahqgx76v6a3r5fonoeual43p7tgde3pw.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734281162-gahqgx76v6a3r5fonoeual43p7tgde3pw.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734281007",
    "date": "2026-12-25T15:42:22.000Z",
