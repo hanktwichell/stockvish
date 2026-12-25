@@ -241,3 +241,17 @@ This was the third time these 79 teams were played in a final match (v1.0, v1.1,
   **47.7%** ± 2.9 closed, falling from 50.0% in rounds 1-5 to 45.5% in 6-10 as Tyranitar's memory fills.
 - The integrator, against the unchanged Dragonite v1.5 in the same hours (ratings rose by about 110 that night): v1.1 with Team A Fake Out +30 ± 52,
   Dragonite v1.8 with the same team +300 ± 57. Memory explains some of that, not all: v1.1 won 56% even without the opponent that beat it 38 times.
+
+### Why Dragonite does better on the ladder with the same team, first look (Dec 25, 19:55 UTC)
+
+From the public logs of both Team A Fake Out rounds, 250 games each:
+- **Turn 1**: v1.1 lost 0.30 Pokémon a game and took 0.17, Dragonite v1.8 0.16 and 0.33. For v1.1 that is one opponent, the one met 61 times
+  (0.75 against 0.07); without it 0.16 against 0.20. Memory is the answer to that one. Dragonite's surplus (0.41 without its most-met opponent) stays unexplained.
+- **Protect**: v1.1 30 per 100 turns, Dragonite 16, alike in every split. Its opponents: 29 and 36.
+- **It is not the way one choice is taken from the mix.** Attacks are split over moves and targets and Protect is one choice, so the likeliest
+  choice favours it, but only a little: of the Pokémon that could protect, 24.1% by the mix, 27.7% by the likeliest choice (387 positions).
+- **Protecting less doesn't help.** The mix's weight of a choice times 0.5 or 0.2 for each Protect in it, against Dragonite v1.5's search in the
+  simulator (open sheets, 24 steps, same teams and seeds, 1,200 games each): 54.9% ± 2.5 as it is, 53.8% ± 2.4 at 0.5, 50.9% ± 2.5 at 0.2. The setting
+  was dropped. People may punish Protect differently from an engine; this says nothing about that.
+
+v1.2's own ladder rounds, with Team S snow and Team A Fake Out, are the next evidence.
