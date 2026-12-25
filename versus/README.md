@@ -57,7 +57,7 @@ the closest before it was v1.7 against v1.5.
 
 ## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 in sets of three
 
-Played December 24 and 25, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd98905d`) improve best-of-three play with open team sheets, and with
+Played December 24 and 25, 2026. Dragonite v1.8 (`47d7aeb9`) and Tyranitar v1.8 (`dd989051`) improve best-of-three play with open team sheets, and with
 hidden teams are meant to play like the versions already matched below. So these matches use the best-of-three ladder's rules: each side sees the other's
 items, moves and natures, and remembers the earlier games of the set (Salamence remembers nothing).
 
