@@ -1606,6 +1606,7 @@ See the log at the end of this file.
   Floette Garchomp-Z +1.5, The Martyrs +5.5, Perish Gengar +2.6, Raichu-Y Salamence Basculegion +1.9, Team A Fake Out +0.7 (level); Team A -0.5 and A-Volcarona -0.7 (both level,
   keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
 - Dec 24, **the same spreads with the real search: +3.5 ±1.2 points over 16 teams; ten teams are recommended** (`data/teams_dragonite_spreads.txt`, all legal in Showdown's validator).
+- Dec 25: the owner said yes to playing the ten on the ladder in place of the originals; the integrator has been asked. Results against people to follow here.
   Original against tuned, same opponents and dice, 600 games a version and team, v1.7's search at 50 ms a move; the opponents are the fast players of the first check, so this says
   nothing yet about strong opponents or people on the ladder. A single team's result is only good to ±4 to ±5 points, so both checks are read together (the rematch regressed on
   the fast check, correlation 0.72, with room for a team of its own). Rematch, then the combined estimate:
