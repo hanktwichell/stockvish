@@ -1,0 +1,223 @@
+|t:|1798180364
+|gametype|doubles
+|player|p1|Opponent|169|1921
+|player|p2|StockvishTyranitar|170|1894
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798180372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|217/217
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Arcanine|atk|1
+|turn|1
+|
+|t:|1798180375
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|101/217
+|-damage|p2b: Rillaboom|91/195
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|155/217|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|168/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|103/195|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798180377
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-heal|p2a: Annihilape|181/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|115/195|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798180380
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Arcanine|1
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|109/171
+|
+|-heal|p2b: Arcanine|119/171|[from] Grassy Terrain
+|-heal|p2a: Annihilape|194/217|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798180382
+|move|p1a: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Arcanine
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|50/217
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|24/100
+|-heal|p2a: Annihilape|109/217|[from] drain|[of] p1a: Sneasler
+|
+|-heal|p1a: Sneasler|30/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|122/217|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180385
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|5
+|
+|t:|1798180387
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Draco Meteor|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Salamence
+|move|p2a: Annihilape|Drain Punch|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|-heal|p2a: Annihilape|135/217|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798180388
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798180390
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|70/172
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798180390
+|switch|p2b: Rillaboom|Rillaboom, L50, M|115/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798180393
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|50/195|[from] Recoil
+|
+|-heal|p2a: Annihilape|148/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|62/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180393
+|switch|p1a: Sneasler|Sneasler, L50, M|30/100
+|turn|8
+|
+|t:|1798180395
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|90/217
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|3/100
+|-heal|p2a: Annihilape|175/217|[from] drain|[of] p1b: Kingambit
+|
+|-heal|p2a: Annihilape|188/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|74/195|[from] Grassy Terrain
+|-heal|p1b: Kingambit|10/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798180397
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|201/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|86/195|[from] Grassy Terrain
+|-heal|p1b: Kingambit|16/100|[from] Grassy Terrain
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798180399
+|move|p1b: Kingambit|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|158/217
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Annihilape|173/217|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar
