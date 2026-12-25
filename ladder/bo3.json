@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T12:00:46.209Z",
+ "updated": "2026-12-25T12:02:51.389Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734221478",
+   "date": "2026-12-25T11:59:44.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1474,
+   "ratingAfter": 1459,
+   "oppRating": 1566,
+   "opp": "dc0aeafd53",
+   "oppBot": null,
+   "oppTeam": [
+    "Gengar",
+    "Incineroar",
+    "Rillaboom",
+    "Dondozo",
+    "Tatsugiri",
+    "Pawmot"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 14,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Dondozo",
+      "Pawmot",
+      "Tatsugiri",
+      "Incineroar"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 12,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Dondozo",
+      "Pawmot",
+      "Tatsugiri",
+      "Incineroar"
+     ],
+     "openSheets": true,
+     "replay": null
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734221144",
    "date": "2026-12-25T11:58:17.000Z",
@@ -13,8 +76,8 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1539,
-   "ratingAfter": null,
-   "oppRating": 1586,
+   "ratingAfter": 1561,
+   "oppRating": 1576,
    "opp": "dc0aeafd53",
    "oppBot": null,
    "oppTeam": [
@@ -51,6 +114,24 @@
      "ourBrought": [
       "Salamence",
       "Excadrill",
+      "Sneasler",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Gengar",
+      "Incineroar",
+      "Dondozo",
+      "Tatsugiri"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Tyranitar",
+      "Salamence",
       "Sneasler",
       "Rillaboom"
      ],
