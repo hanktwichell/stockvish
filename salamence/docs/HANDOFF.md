@@ -1,7 +1,7 @@
 # For the integrator: Stockvish Salamence
 
 ## v1.1
-- **Build it from the commit titled "Salamence 1.1"**, not from a later one or from main: that source made the program that was tested (sha256 `0b6be9ec2d2f8b853d8aa00d0aa88bffbf8873f26adb9d3140267c70944a3956` on the machine it was tested on). Network and settings are v1.0's.
+- **Build it from commit `58886938b`, "Salamence 1.1"**, not from a later one or from main: that source made the program that was tested (sha256 `0b6be9ec2d2f8b853d8aa00d0aa88bffbf8873f26adb9d3140267c70944a3956` on the machine it was tested on). Network and settings are v1.0's.
 - Against v1.0 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 660 wins against 653, +0.6 ± 3.6 points. **Not shown to be stronger.** The reason to take it is the corrections: sleep, four damage estimates, and both faults below.
 - The commit after it makes no difference by itself. It lets Salamence's sleep and the shared code's (`2f5ff905d`) live together; without it sleep would be shortened twice once both are on main.
 - Memory of opponents (`mem=FILE` in the player spec): +2.7 [-2.4, +7.8] against Dragonite v1.7, so off. On the ladder that file would hold players' names: it must stay out of the repository.
