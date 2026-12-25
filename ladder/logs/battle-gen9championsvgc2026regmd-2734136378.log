@@ -1,0 +1,204 @@
+|t:|1798176848
+|gametype|doubles
+|player|p1|Opponent|169|1799
+|player|p2|StockvishDragonite|170|1871
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798176856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798176859
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1a: Salamence|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Salamence|2
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798176859
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798176861
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p1a: Basculegion|87/100|[from] Spiky Shield|[of] p2b: Glimmora
+|move|p1b: Heatran|Heat Wave|p2a: Ninetales|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798176864
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Last Respects|p2b: Glimmora
+|-damage|p2b: Glimmora|50/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Heatran|Flash Cannon|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|159/207
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|35/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798176866
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|move|p1a: Basculegion|Aqua Jet|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798176868
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798176870
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|173/189
+|cant|p2b: Staraptor|flinch
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|71/189
+|-damage|p1a: Basculegion|70/100|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|13/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798176872
+|switch|p1b: Heatran|Heatran, L50, F|35/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|39/189
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|turn|7
+|
+|t:|1798176875
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|3/189
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798176875
+|switch|p1a: Sneasler|Sneasler, L50, M|13/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|8
+|
+|t:|1798176877
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798176879
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798176881
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Sneasler
+|
+|win|StockvishDragonite
