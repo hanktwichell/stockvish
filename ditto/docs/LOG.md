@@ -79,3 +79,5 @@
 - **Several cores** (`threads`; `go ... threads N`): the guesses at the hidden sets are trees of their own, so they grow side by side; with fewer guesses than cores several trees grow from one guess and pool what
   they find at its root. On four free cores 89,000 outcomes in 1.5 s against 26,000 on one (3.4 times), 30 MB of memory; on an overloaded machine as many as on one. On one core it plays exactly as before. Four times the
   time was worth 56% to 61% with sets open. A match of four cores against one follows when the machine is free; and how many guesses are best (4, 8, 16).
+- The ladder's machine has 4 cores, shared by all our engines (load 1.5 to 3 as a rule), so four a game is out and two is the candidate. With two busy loops beside it on 4 cores, 2 s a move: 62,800 outcomes on two
+  cores against 36,000 on one (1.75 times), 63,500 on four; slowest move 2.02 s in all three. What twice the search is worth is being measured over 1,000 games.
