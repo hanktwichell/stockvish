@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:10:42.318Z",
+ "updated": "2026-12-25T19:16:33.614Z",
  "versions": [
   {
    "version": "1.0",
@@ -1020,6 +1020,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734352987",
+   "date": "2026-12-25T19:15:21.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1867,
+   "ratingAfter": 1876,
+   "oppRating": 1664,
+   "opp": "c8bb12d446",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Golisopod",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Sinistcha",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Basculegion-F",
+    "Archaludon",
+    "Golisopod"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734352987",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734352987.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734352987.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734352471",
+   "date": "2026-12-25T19:13:54.000Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "1.8",
+   "arm": "ace4",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 1993,
+   "ratingAfter": 1967,
+   "oppRating": 1883,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Froslass",
+    "Heatran",
+    "Sneasler"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734352471",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734352471.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734352471.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734348917",
    "date": "2026-12-25T19:03:51.000Z",
