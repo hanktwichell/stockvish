@@ -22,8 +22,9 @@ Stockvish also runs entirely in the browser, from the project site's [`/app/`](h
 - **Usage stats** are baked into the build, so they only update when the site is rebuilt (`npm run build:web`, below).
 
 - **Three engines.** The **Engine** menu in the top bar says who finds the best move in Champions regulations:
-  - **Automatic** (the default) asks **Stockvish Salamence** on open sheets, where it wins more games, and **Stockvish Dragonite** on closed ones ([docs/BENCHMARKS.md](docs/BENCHMARKS.md#salamence-in-the-browser)). Both are Rust programs compiled to WebAssembly, running in your tab. Salamence (2 MB) loads with the first question it gets.
-  - **Salamence** or **Dragonite** always asks that one.
+  - **Stockvish Dragonite** (the default) plays to how people play, and does better against them.
+  - **Stockvish Salamence** expects the best reply. It beats Dragonite when the two meet on open sheets, so it's a good second opinion, and worth a try against another engine ([docs/BENCHMARKS.md](docs/BENCHMARKS.md#salamence-in-the-browser)). It loads (2 MB) with the first question it gets.
+  - Both are Rust programs compiled to WebAssembly, running in your tab.
   - **Built-in search**, this app's own, gives another kind of analysis: worst case, the opponent's likely plays, two-turn tags, and simulated win chances for each preview pick. It uses Dragonite's model of how people play to predict the opponent.
   - **Team preview**, the **game and player reviews**, grades, Watch and Fair play use Dragonite, or the built-in search if you chose it.
 

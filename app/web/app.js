@@ -165,9 +165,9 @@ async function init() {
     S.rustAvailable = true;
     S.rustOps = f.ops || ['best'];
     S.salamence = !!f.salamence;
-    // Without Salamence there's nothing to choose between the Rust engines. Those are the default: they agree with strong players' choices more often (docs/BENCHMARKS.md).
-    if (!S.salamence) for (const v of ['auto', 'salamence']) $(`#engine option[value="${v}"]`).remove();
-    $('#engine').value = localStorage.getItem('vgc.engine') || 'auto';
+    if (!S.salamence) $('#engine option[value="salamence"]').remove();
+    // Dragonite by default: its plays do better against people than Salamence's (docs/BENCHMARKS.md, "Salamence in the browser").
+    $('#engine').value = localStorage.getItem('vgc.engine') || 'rust';
     if (!$('#engine').value) $('#engine').value = 'rust';
     $('#engine').addEventListener('change', e => localStorage.setItem('vgc.engine', e.target.value));
     renderEngineField();
@@ -2079,11 +2079,8 @@ function renderEngineField() {
   renderThink();
 }
 const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value !== 'ts';
-/**
- * Which Rust engine looks for the best move: Salamence wins more games on open sheets, on closed ones they are level
- * (docs/BENCHMARKS.md, "Salamence in the browser"). All else is Dragonite's: the marks and the fair play check are fitted to its win chances.
- */
-const moveEngine = () => (S.salamence && ($('#engine').value === 'salamence' || ($('#engine').value === 'auto' && S.sheets === 'open')) ? 'salamence' : 'rust');
+/** Which Rust engine looks for the best move. All else is Dragonite's: the marks and the fair play check are fitted to its win chances. */
+const moveEngine = () => (S.salamence && $('#engine').value === 'salamence' ? 'salamence' : 'rust');
 const engineName = id => (id === 'salamence' ? SALAMENCE : DRAGONITE);
 /** The engine a game or player review asks for: the engine picker's choice, when it applies to that regulation. */
 const reviewEngine = formatId => S.rustAvailable && S.formats.find(f => f.id === formatId)?.champions && $('#engine').value !== 'ts' ? 'rust' : 'ts';
@@ -2732,7 +2729,7 @@ async function compareEngines() {
       const r = await runJob('/api/jobs/move', { board, quality: thinkQuality(), policy }, $('#move-progress'), null);
       return { name: 'Built-in search', short: `the ${BUILT_IN}`, tag: 'Built-in', heads: ['Position', 'Mix'], says: `position ${r.best[0].score}`, rows: r.best.map(x => ({ labels: x.labels, cells: [x.score, `${x.mix}%`] })), sims: r.sims, ms: r.ms };
     };
-    engines.push(...(await Promise.all([...(S.salamence ? [ask('salamence')] : []), ask('rust'), builtIn()])).filter(Boolean));
+    engines.push(...(await Promise.all([ask('rust'), ...(S.salamence ? [ask('salamence')] : []), builtIn()])).filter(Boolean));
   } catch (e) {
     out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
     return;
@@ -2767,7 +2764,7 @@ async function compareEngines() {
         <p class="muted small">${e.sims.toLocaleString()} simulations, ${(e.ms / 1000).toFixed(1)}s</p>
       </div>`).join('')}
     </div>
-    <p class="muted small">Win chance is against the opponent's predicted play. Position, from the app's original engine, is the expected board score after the turn (50 = even). The scales differ from engine to engine, so compare the orderings, not the numbers. ${S.salamence ? 'In matches between them, Salamence wins more games than Dragonite on open sheets, and they are level on closed ones. ' : ''}Where they disagree, it's a close or tricky turn. “Find best move” gives one engine's full card.</p>
+    <p class="muted small">Win chance is against the opponent's predicted play. Position, from the app's original engine, is the expected board score after the turn (50 = even). The scales differ from engine to engine, so compare the orderings, not the numbers. ${S.salamence ? 'Dragonite plays to how people play and does better against them; Salamence expects the best reply, and beats Dragonite when the two meet on open sheets. ' : ''}Where they disagree, it's a close or tricky turn. “Find best move” gives one engine's full card.</p>
   </div>`;
   out.scrollIntoView({ behavior: 'smooth' });
 }

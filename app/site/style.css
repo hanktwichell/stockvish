@@ -185,6 +185,7 @@ kbd { font: 13px var(--mono); padding: 0 5px; border: 1px solid var(--line); bor
 .hp-input input[type=range] { flex: 1; }
 .field-panel { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 10px 12px; border: 1px dashed var(--line); border-radius: var(--radius); }
 .result-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+.result-grid.compare { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 @media (max-width: 1000px) { .result-grid { grid-template-columns: 1fr; } }
 .play-line { display: block; }
 /* A share or a cost under its number: zero on the left, full scale on the right. */

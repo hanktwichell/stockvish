@@ -291,8 +291,7 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
 
     // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
     if (await page.locator('#engine-field:not(.hidden)').count()) {
-      assert.equal(await page.locator('#engine').inputValue(), 'auto', 'the engine is picked by the sheets');
-      await page.selectOption('#engine', 'rust');
+      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Dragonite is the default engine');
       await page.click('text=Battle Assistant');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h2 .tag:has-text("Dragonite")', { timeout: 120000 });

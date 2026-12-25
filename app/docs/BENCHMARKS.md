@@ -221,7 +221,7 @@ What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 1
 
 ## Salamence in the browser
 
-Is Stockvish Salamence still the stronger engine on open sheets as WebAssembly, on one thread? Its network is written for processor instructions a browser doesn't offer, so it loses more speed there than Dragonite does.
+Salamence beats Dragonite on open sheets natively. Does it still, as WebAssembly on one thread, and should the app ask it for the best move? Its network is written for processor instructions a browser doesn't offer, so it loses more speed there than Dragonite does.
 
 500 games with both engines as WebAssembly in one simulator, 0.5 s a move each, 100 tournament teams, December 25, 2026. Each pair of games has the same teams, fours and leads with the sides swapped. Dragonite had the app's settings, Salamence v1.2 its own.
 
@@ -229,9 +229,13 @@ Is Stockvish Salamence still the stronger engine on open sheets as WebAssembly, 
 |---|---|---|---|
 | **Salamence against Dragonite** | **63.8%** | ±3.5 | 0.57 s and 0.59 s |
 
-- **So Best move asks Salamence on open sheets.** Both engines saw both teams whole here, stat points and the back two included, which a player doesn't. In Showdown matches with real open sheets, on native builds, Salamence v1.1 scored 55.8% ± 2.5 and v1.0 57.2% ± 2.3 against Dragonite v1.8, with previews of their own ([versus/](../../versus/README.md)). Expect an edge of that size, not of 14 points.
-- **On closed sheets they are level** in the same project's matches (Dragonite v1.8 52.1% ± 2.8 against v1.1), so Dragonite stays there. v1.2 wasn't in those yet.
+- **It beats Dragonite in the browser too.** Both engines saw both teams whole here, stat points and the back two included, which a player doesn't. In Showdown matches with real open sheets, on native builds, Salamence v1.1 scored 55.8% ± 2.5 against Dragonite v1.8 ([versus/](../../versus/README.md)): expect an edge of that size, not of 14 points. On closed sheets the two are level there.
+- **But not against people, so Dragonite stays the default.** From the Engine project's log (`engine/docs/ENGINE.md`, December 25):
+  - On 1,064 turns of people's open-sheet games, each choice played on from what the other side really did, Salamence's gave up 1.9 ± 0.8 points of win chance a move against Dragonite's by one judge and 1.5 ± 1.0 by the other, which is Salamence's own policy.
+  - In best-of-three sets on Showdown's ladder with open sheets, Dragonite v1.8 won 65.6% ± 4.7 of its games and Salamence v1.0 59.1% ± 4.9, against opponents rated about alike.
+  - Dragonite plays to people's habits. Another engine doesn't have them.
 - **One slow instruction.** `mul_add` in the network's attention step is a library call in WebAssembly. Plain arithmetic instead gave 1.54 times the simulations in the same time (6 replay positions, 2 s each).
+- **Averaging looks of 2 s suits it too** (`think-time.ts`, 10 positions): five averaged give up 0.68 points and vary by ±1.5, one search of 10 s gives up 0.77 and varies by ±3.4. Only the 0.5 s look the page starts with is much worse (2.5), and it counts for little in the average.
 - A first look at a position takes Salamence 0.2 to 0.7 s, about 2,000 simulations. Its simulations count for more than Dragonite's: each ends in its network's judgement.
 
 ## The meta forecast, blind
