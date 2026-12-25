@@ -1660,6 +1660,8 @@ See the log at the end of this file.
   The two networks averaged (their log-odds, 57 us a look instead of 19): 99-101 and 96-104, **195-205 (48.8% ± 4.9)**, closed sheets: dropped too.
 - Dec 25, **both engines' searches together** (each half the time, their mixes averaged, the likeliest move played; open sheets, 1 s): **103-97** against v1.8 alone (51.5% ± 6.9). The two named the same move first 36% of the time,
   and the pair played Dragonite's 67% of the time, whose mixes are the sharper. No gain to see; next, which part of Salamence's play earns its edge with open sheets: the team preview or the moves.
+  - **The moves.** Dragonite's preview with Salamence's moves against v1.8: 130-70 and 117-83, **247-153 (61.8% ± 4.8)**. Salamence's preview with Dragonite's moves: 112-88 and 97-103, 209-191 (52.3% ± 4.9). (Open sheets, 1 s a move.)
+  - So the next design to test is Salamence's growing tree over the policy's choices, with Dragonite's preview and its model of how people play (`human_policy_v16`, memory included) as the opponent the tree expects.
 - Dec 25, **engine matches aren't the ladder.** Best-of-three sets on Showdown (open sheets, `ladder/bo3.json` as of 09:30 UTC): Dragonite v1.8 **257-135** (65.6% ± 4.7; opponents 1445 on average), Tyranitar v1.8 189-117 (61.8% ± 5.4; 1460),
   Salamence v1.0 224-155 (59.1% ± 4.9; 1413). So against the ladder's players the order is the reverse of the engine matches', where Salamence beats Dragonite 57-43: Dragonite plays to people's habits, which another engine doesn't have.
   A change that only wins against engines with nothing hidden isn't yet a better ladder player: judge it on people's replies too (`offeval`).
