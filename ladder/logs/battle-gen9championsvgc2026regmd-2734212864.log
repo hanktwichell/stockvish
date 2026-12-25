@@ -1,0 +1,131 @@
+|t:|1798197658
+|gametype|doubles
+|player|p1|Opponent|102|1990
+|player|p2|Stockvishy|266|1929
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798197666
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798197669
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|34/100
+|-status|p1a: Kingambit|par
+|move|p1b: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Raichu|34/137
+|-damage|p2b: Rillaboom|125/204
+|move|p2b: Rillaboom|Wood Hammer|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Rillaboom|75/204|[from] Recoil
+|
+|-heal|p2a: Raichu|42/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|87/204|[from] Grassy Terrain
+|-heal|p1a: Kingambit|40/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798197670
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798197673
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|169/207
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|4/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Basculegion|10/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|181/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|46/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798197675
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798197677
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|161/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|173/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|52/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798197678
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798197681
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Kingambit|Brick Break|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Kingambit|153/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|165/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798197683
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|31/100
+|-damage|p2a: Kingambit|145/207|[from] item: Life Orb
+|move|p1b: Sneasler|Close Combat|p1: Kingambit|[notarget]
+|-fail|p1b: Sneasler
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy
