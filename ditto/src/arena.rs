@@ -1,5 +1,7 @@
 //! Two players in the simulator with open sheets, in pairs with the teams swapped: `arena A B PAIRS THREADS SEED TEAMS` (whole teams, no preview).
 //! $WATCH=FILE: also writes what B chose as training records (FILE.rec) and as raw positions (FILE.raw, for `types`).
+//! $PAIRS_OUT=FILE: A's score in every pair, a line each, so that two runs on the same seed can be compared pair by pair.
+//! $TURNS_OUT=FILE and $TURNS_NET=NET: a line for every turn of A's: that network's win chance for A, Pokémon left (A's, B's), turn, A's result.
 use crate::search::HINT;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -31,6 +33,7 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
     let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[6]).unwrap()).unwrap();
     let hint = [a[1].contains("oracle"), a[2].contains("oracle")];
     let watch = std::env::var("WATCH").ok().map(|f| Mutex::new([".rec", ".raw"].map(|e| std::io::BufWriter::new(std::fs::File::create(format!("{f}{e}")).unwrap()))));
+    let turns = std::env::var("TURNS_OUT").ok().map(|f| (crate::player::net(&std::env::var("TURNS_NET").expect("TURNS_NET")), Mutex::new(std::io::BufWriter::new(std::fs::File::create(f).unwrap()))));
     let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0f64; 2]));
     std::thread::scope(|s| for _ in 0..threads { s.spawn(|| loop {
         let g = next.fetch_add(1, Ordering::SeqCst); if g >= pairs { break; }
@@ -43,11 +46,17 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
             let mut z = [0f64; 2]; let mut log = vec![];
             let (w, n) = if k == 0 { play([p.as_mut(), q.as_mut()], [&teams[x].1, &teams[y].1], gs, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log) } else { let (w, n) = play([q.as_mut(), p.as_mut()], [&teams[x].1, &teams[y].1], gs, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log); z.swap(0, 1); (1.0 - w, n) };
             if let Some(f) = &watch { record(&log, 1 - k, if k == 0 { w } else { 1.0 - w }, (seed as u32).wrapping_mul(97_003).wrapping_add(2 * g as u32 + k as u32), &mut f.lock().unwrap()) }
+            if let Some((net, f)) = &turns {
+                let mut st = crate::net::Store::new(); let mut l = String::new();
+                for (b, _) in &log { let v = net.value(b, &mut st); l += &format!("{:.4} {} {} {} {}\n", if k == 0 { v } else { 1.0 - v }, b.pokemon_left(k), b.pokemon_left(1 - k), b.turn, w) }
+                std::io::Write::write_all(&mut *f.lock().unwrap(), l.as_bytes()).unwrap()
+            }
             sc += w as f64; t += n as u64; tm[0] += z[0]; tm[1] += z[1];
         }
-        let mut o = out.lock().unwrap(); o.0.push(sc / 2.0); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
+        let mut o = out.lock().unwrap(); o.0.push((g, sc / 2.0)); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
     }); });
-    let (v, t, tm) = out.into_inner().unwrap(); let n = v.len() as f64;
+    let (mut v, t, tm) = out.into_inner().unwrap(); let n = v.len() as f64; v.sort_by_key(|x| x.0); let v: Vec<f64> = v.into_iter().map(|x| x.1).collect();
+    if let Ok(f) = std::env::var("PAIRS_OUT") { std::fs::write(f, v.iter().map(|x| format!("{x}\n")).collect::<String>()).unwrap() }
     let m = v.iter().sum::<f64>() / n; let sd = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0)).sqrt() / n.sqrt() * 1.96;
     println!("{} vs {}: {:.1}% ± {:.1} over {} games, {:.1} turns, {:.0}/{:.0} ms a turn", a[1], a[2], 100.0 * m, 100.0 * sd, 2 * v.len(), t as f64 / n / 2.0, tm[0] * 1e3 / t as f64, tm[1] * 1e3 / t as f64);
     let z = crate::search::SEEN.lock().unwrap();
