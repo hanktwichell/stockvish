@@ -107,7 +107,13 @@ pub struct Found {
     pub steps: usize,
     pub depth: f32,
     pub evals: u64,
+    /// Worlds the answer rests on (fewer than given when a deadline came first; 0: none was ready and the answer is the priors).
+    pub worlds: usize,
+    /// With a deadline: the longest the search went without looking at the clock (on a busy machine, the longest it was kept waiting).
+    pub gap: Duration,
 }
+
+fn late(hard: Option<Instant>) -> bool { hard.map_or(false, |d| Instant::now() >= d) }
 
 pub struct Search<'a> {
     pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>, kept: Vec<f32>,
@@ -119,10 +125,14 @@ pub struct Search<'a> {
     pub blind: Vec<Vec<Battle>>, pub trust: f32,
     /// This opponent's habits (`habit.rs`) and the most they may weigh.
     pub habit: Option<crate::habit::Habit>, pub cap: f32,
+    /// A hard limit: `run` returns by then (give or take one step of a few hundred microseconds and the last solve, for which it
+    /// leaves room), with what it has: fewer worlds, fewer steps, at worst the priors. Without one only `p.time` and `p.steps`
+    /// end the growth, and everything before the growth runs to its end.
+    pub deadline: Option<Instant>,
 }
 
 impl<'a> Search<'a> {
-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0 } }
+    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, deadline: None } }
 
     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
     /// Judges positions and keeps the judge's numbers of each; returns the values and where the first one's numbers are.
@@ -133,20 +143,25 @@ impl<'a> Search<'a> {
     }
 
     /// A position with given menus: every cell played once (the same dice for all, so that cells differ by the choices) and solved.
-    fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize) -> Node {
+    fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize) -> Node { self.fill_by(b, a, prior, iters, None).unwrap() }
+    /// `fill` that gives up (None) when `hard` passes: the cells are then judged in batches of 64 with a look at the clock before each.
+    fn fill_by(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize, hard: Option<Instant>) -> Option<Node> {
         let (n, k) = (a[0].len(), a[1].len());
         let seed = self.r.next_u64();
         let mut m = Vec::with_capacity(n * k);
         let mut cells = Vec::with_capacity(n * k);
         let mut ts = Vec::with_capacity(n * k);
         for i in 0..n { for j in 0..k { ts.push(self.play(&b, [a[0][i], a[1][j]], seed)) } }
-        let (vs, h0) = self.judged(&ts);
-        for (q, v) in vs.into_iter().enumerate() { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0, h: if h0 == NONE_KEPT { h0 } else { h0 + q as u32 } }]); }
+        for c in ts.chunks(if hard.is_some() { 64 } else { ts.len().max(1) }) {
+            if late(hard) { return None; }
+            let (vs, h0) = self.judged(c);
+            for (q, v) in vs.into_iter().enumerate() { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0, h: if h0 == NONE_KEPT { h0 } else { h0 + q as u32 } }]); }
+        }
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
         let v = solve(&m, n, k, &mut reg, &mut mix, iters);
-        Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v }
+        Some(Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v })
     }
     fn expand(&mut self, b: Battle, h: u32) -> u32 {
         let s = if h == NONE_KEPT { self.judge.see(&b, true) } else { let k = self.judge.keeps(); self.judge.see_kept(&b, &self.kept[h as usize * k..(h as usize + 1) * k]) };
@@ -207,10 +222,14 @@ impl<'a> Search<'a> {
     /// Searches for side `me` over weighted worlds that differ only in what `me` can't see. `allowed`: which of our choices may be played.
     pub fn run(&mut self, worlds: &[(f32, Battle)], me: usize, allowed: Option<&dyn Fn(&Choice) -> bool>) -> Found {
         let t0 = Instant::now();
-        let tot: f32 = worlds.iter().map(|w| w.0).sum();
+        let hard = self.deadline;
+        let end = hard.map_or(t0 + self.p.time, |d| d.min(t0 + self.p.time));
         let foe = 1 - me;
-        // our menu: the priors' average over the worlds, on the choices legal in all of them
-        let seen: Vec<Seen> = worlds.iter().map(|w| self.judge.see(&w.1, true)).collect();
+        // our menu: the priors' average over the worlds, on the choices legal in all of them (with a deadline: over the worlds there is time to look at)
+        let mut seen: Vec<Seen> = vec![];
+        for w in worlds { if !seen.is_empty() && late(hard) { break; } seen.push(self.judge.see(&w.1, true)) }
+        let worlds = &worlds[..seen.len()];
+        let tot: f32 = worlds.iter().map(|w| w.0).sum();
         let mut mine: Vec<Choice> = seen[0].legal[me].iter().filter(|c| allowed.map_or(true, |f| f(c))).copied().collect();
         if mine.is_empty() { mine = seen[0].legal[me].clone() }
         if seen.len() > 1 { let all: Vec<Choice> = mine.iter().filter(|c| seen[1..].iter().all(|s| s.legal[me].contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
@@ -222,9 +241,18 @@ impl<'a> Search<'a> {
         for (s, w) in seen.iter().zip(worlds) {
             let (o, po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
             let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
-            let nd = self.fill(w.1, a, pr, 1);
-            ws.push((w.0 / tot, nd));
+            match self.fill_by(w.1, a, pr, 1, hard) { Some(nd) => ws.push((w.0, nd)), None => break }
         }
+        if ws.is_empty() {
+            // the deadline came before one world's table was judged: the priors are the answer
+            let v = if me == 0 { seen[0].value } else { 1.0 - seen[0].value };
+            self.nodes.clear(); self.kept.clear();
+            return Found { mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
+        }
+        let worlds = &worlds[..ws.len()];
+        seen.truncate(ws.len());
+        let tw: f32 = ws.iter().map(|x| x.0).sum();
+        for x in ws.iter_mut() { x.0 /= tw }
         // the other side's play when it cannot see our sets: its strategies in the games it may imagine, averaged
         let mut model: Vec<Option<Vec<f32>>> = vec![None; ws.len()];
         if self.trust > 0.0 && !self.blind.is_empty() {
@@ -234,6 +262,7 @@ impl<'a> Search<'a> {
                 let mut sum = vec![0f32; o.len()];
                 let mut cnt = 0;
                 for t in alts {
+                    if late(hard) { break; }
                     let s = self.judge.see(t, true);
                     // its menu must be the world's; a position where that fails is not one it could imagine from here
                     if !o.iter().all(|c| s.legal[foe].contains(c)) { continue; }
@@ -280,12 +309,20 @@ impl<'a> Search<'a> {
         }
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
+        let ts = Instant::now();
         let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
+        // with a deadline the growth ends early enough for the last solve, which is this one again: twice what it took just now
+        let room = if hard.is_some() { ts.elapsed() * 2 + Duration::from_micros(300) } else { Duration::ZERO };
+        let (mut last, mut gap) = (Instant::now(), Duration::ZERO);
         let (mut steps, mut deep) = (0usize, 0usize);
         let alone = n == 1 && self.p.steps == 0;
         let wt: Vec<f32> = ws.iter().map(|x| x.0).collect();
         while !alone && (self.p.steps == 0 || steps < self.p.steps) {
-            if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
+            if hard.is_some() {
+                let now = Instant::now();
+                gap = gap.max(now - last); last = now;
+                if now + room >= end { break; }
+            } else if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
             steps += 1;
             let z = draw(&wt, &mut self.r);
             let (i, j) = { let (m, p) = (ws[z].1.mix.clone(), ws[z].1.prior.clone()); self.pick(&m, &p) };
@@ -312,7 +349,7 @@ impl<'a> Search<'a> {
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
         let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
-            value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count() };
+            value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count(), worlds: ws.len(), gap };
         self.nodes.clear();
         self.kept.clear();
         out

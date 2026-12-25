@@ -20,6 +20,8 @@ pub fn start(b: &Battle, picks: [TeamChoice; 2], seed: u64) -> Battle { let mut 
 pub struct Picked { pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub searched: usize }
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random plans a side (self-play). `p`: the search of a cell.
+/// `time`, when not zero, is a hard limit: the answer is back by then (give or take a row of the table), from what is there: fewer
+/// worlds, fewer searched cells, at worst a first table whose unjudged rows count as the average of the judged ones.
 pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64) -> Picked {
     preview_with(judge, worlds, me, time, p, subset, seed, None)
 }
@@ -45,10 +47,28 @@ pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, 
     let s0 = r.next_u64();
     // every world costs a full table of first guesses: with little time, fewer worlds
     let mut used = 0.0;
+    let hard = if time > Duration::ZERO { Some(t0 + time) } else { None };
+    let late = |by: Duration| hard.map_or(false, |d| Instant::now() + by >= d);
     for (wi, (w, b)) in worlds.iter().enumerate() {
         if wi > 0 && time > Duration::ZERO && t0.elapsed().mul_f32((wi + 1) as f32 / wi as f32) > time / 2 { break; }
-        for i in 0..n { for j in 0..k { let t = start(b, [a[0][i], a[1][j]], s0); m[i * k + j] += w * if t.ended { terminal(&t) } else { judge.see(&t, false).value } } }
+        // a row at a time, judged as one batch, with a look at the clock between rows
+        let mut tab = vec![0f32; n * k];
+        let mut rows = 0;
+        for i in 0..n {
+            if (wi > 0 || i > 0) && late(time / 20) { break; }
+            let ts: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect();
+            tab[i * k..(i + 1) * k].copy_from_slice(&judge.values(&ts));
+            rows += 1;
+        }
+        if rows < n {
+            // out of time. A later world's unfinished table is dropped; the first one is all there is
+            if wi > 0 { break; }
+            let mean = tab[..rows * k].iter().sum::<f32>() / (rows * k) as f32;
+            for x in tab[rows * k..].iter_mut() { *x = mean }
+        }
+        for (x, y) in m.iter_mut().zip(&tab) { *x += w * y }
         used += w;
+        if rows < n { break; }
     }
     for x in m.iter_mut() { *x /= used }
     let mut reg = [vec![0f32; n], vec![0f32; k]];
@@ -61,12 +81,15 @@ pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, 
             None => solve(m, n, k, reg, mix, iters),
         }
     };
+    let ts = Instant::now();
     let mut v = go(&m, &mut reg, &mut mix, 400);
+    // room for the last solve (this one again) and for the one after a batch of searches: twice what this took
+    let room = ts.elapsed() * 2 + Duration::from_micros(500);
     let raw = m.clone();
     let (mut sum, mut done) = (vec![0f32; n * k], vec![0u32; n * k]);
     let mut searched = 0;
     let wt: Vec<f32> = worlds.iter().map(|w| w.0).collect();
-    while time > Duration::ZERO && t0.elapsed() < time {
+    while time > Duration::ZERO && !late(room) {
         // the cell that carries the most weight for the looks it has had
         let (mut bq, mut bw) = (0, -1.0);
         for i in 0..n { if mix[0][i] <= 0.0 { continue; } for j in 0..k { let q = i * k + j; let z = (mix[0][i] + 0.02) * (mix[1][j] + 0.02) / (1.0 + done[q] as f32 * 3.0); if z > bw { bw = z; bq = q } } }
@@ -76,7 +99,11 @@ pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, 
         if t.ended { break; }
         // steps 0: a one-turn look (the cell's first turn as a game of its own, solved), many cells; else a search of that many steps, few cells
         let mut q = p.clone(); if q.steps == 0 { q.time = Duration::ZERO }
-        let f = Search::new(judge, q, r.next_u64()).run(&[(1.0, t)], 0, None);
+        let mut se = Search::new(judge, q, r.next_u64());
+        se.deadline = hard.map(|d| d.checked_sub(room).unwrap_or(d));
+        let f = se.run(&[(1.0, t)], 0, None);
+        // a search the deadline cut before its table was judged says nothing
+        if f.worlds == 0 { break; }
         sum[bq] += f.value; done[bq] += 1; searched += 1;
         // a search counts as much as the first guess
         m[bq] = (sum[bq] + p.pblend * raw[bq]) / (done[bq] as f32 + p.pblend);

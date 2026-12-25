@@ -29,10 +29,32 @@ struct Met { mem: SetMem, pred: Vec<(TeamChoice, f32)>, leads: Option<[u8; 2]>, 
 struct Table { set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
     /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
     /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
-    guess: Vec<(Choice, f32)>, tally: [f64; 4] }
+    guess: Vec<(Choice, f32)>, tally: [f64; 4],
+    /// When the first line of the request being served was read: the harness's clock starts as it writes that line.
+    asked: Option<Instant>,
+    /// What the clock has shown of this machine lately, each fading by a tenth a decision: the longest the search was kept from
+    /// the clock, and by how much an answer missed its own target.
+    gap: Duration, slip: Duration }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
 impl Table {
+    /// When the answer to a request of `ms` must be written: `ms` after the request was read, less a margin for what happens after
+    /// the last look at the clock (writing, the pipe, the harness waking up): 25 ms or a fiftieth of the budget, plus twice the
+    /// longest recent wait for the processor, plus the last miss. `$MG_MARGIN`: the fixed part in ms.
+    fn target(&mut self, ms: u64) -> (Instant, Instant) {
+        let t0 = self.asked.take().unwrap_or_else(Instant::now);
+        let fixed = std::env::var("MG_MARGIN").ok().and_then(|x| x.parse().ok()).unwrap_or((ms / 50).max(25));
+        let margin = (Duration::from_millis(fixed) + self.gap * 2 + self.slip).min(Duration::from_millis(ms / 2));
+        (t0 + Duration::from_millis(ms), t0 + Duration::from_millis(ms) - margin)
+    }
+    /// Notes how the decision went against its target, and says how much of the budget was left (negative: over).
+    fn clocked(&mut self, limit: Instant, target: Instant, gap: Duration) -> String {
+        let now = Instant::now();
+        self.gap = (self.gap * 9 / 10).max(gap.min(Duration::from_millis(500)));
+        self.slip = (self.slip * 9 / 10).max(now.saturating_duration_since(target).min(Duration::from_millis(500)));
+        let left = if now <= limit { (limit - now).as_secs_f64() } else { -((now - limit).as_secs_f64()) };
+        format!("left {:.0}", left * 1e3)
+    }
     /// Full positions for what the state leaves open, with weights; those asking for another kind of choice than the first are dropped.
     fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> { let st = self.state.clone(); self.guesses_of(&st, n) }
     /// Their six as the state lists them, and a key that tells this team from others.
@@ -77,12 +99,13 @@ impl Table {
         Ok(v.into_iter().filter(|p| p.battle.request == k).map(|p| (1.0, p)).collect())
     }
     fn preview(&mut self, ms: u64) -> Result<String, String> {
-        let t0 = Instant::now();
+        let (limit, target) = self.target(ms);
         let v = self.guesses(self.pworlds)?;
         let me = v[0].1.side;
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = self.s.psteps; p.mine = self.s.pm; p.theirs = self.s.pm; p.time = Duration::from_secs(60);
-        let left = Duration::from_millis(ms.saturating_sub(150)).saturating_sub(t0.elapsed());
+        // (never zero: that would mean no limit)
+        let left = target.saturating_duration_since(Instant::now()).max(Duration::from_millis(1));
         let seed = self.r.next_u64();
         // a set: what this player did in the earlier games with this team (the harness's memory counts them; none: a stranger)
         let mut lean = None;
@@ -113,10 +136,11 @@ impl Table {
         if let Some((_, key)) = key { if let Some(m) = self.met.get_mut(&key) { m.pred = f.theirs.clone() } }
         let known = lean.as_ref().map_or(String::new(), |l| format!(" set {} lean {:.2}", key.and_then(|k| self.met.get(&k.1)).map_or(0, |m| m.mem.games.len()), l.1));
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
+        let clock = self.clocked(limit, target, Duration::ZERO);
         let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect();
         l.sort_by(|a, b| b.1.total_cmp(&a.1));
         let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
-        Ok(format!("info worlds {} searches {} value {:.3}{known}\nbestmove {}\npolicy [{}]", w.len(), f.searched, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+        Ok(format!("info worlds {} searches {} value {:.3}{known} {clock}\nbestmove {}\npolicy [{}]", w.len(), f.searched, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
@@ -141,6 +165,7 @@ impl Table {
     }
     fn go(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
+        let asked = self.asked;
         let v = match self.back_worlds() { Some(v) if !v.is_empty() => v, _ => self.guesses(self.worlds)? };
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
@@ -156,7 +181,9 @@ impl Table {
         let mut p = self.s.p.clone(); p.steps = 0;
         // a replacement is a smaller choice: a quarter of the time
         let ms = if b.request == RequestKind::Move { ms } else { ms / 4 };
-        p.time = Duration::from_millis(ms.saturating_sub(40)).saturating_sub(t0.elapsed()).max(Duration::from_millis(5));
+        self.asked = asked;
+        let (limit, target) = self.target(ms);
+        p.time = Duration::from_secs(3600);
         let ok = |c: &Choice| open.contains(c);
         let seed = self.r.next_u64();
         // closed sheets: each world as the other side may imagine it, our sets drawn again from what it can know
@@ -168,13 +195,15 @@ impl Table {
         let mut se = Search::new(self.s.judge.as_mut(), p, seed);
         se.blind = alts; se.trust = self.blind;
         if self.s.cap > 0.0 { se.habit = Some(self.habit.clone()); se.cap = self.s.cap; }
+        se.deadline = Some(target);
         let f = se.run(&w, me, Some(&ok));
+        let clock = self.clocked(limit, target, f.gap);
         self.guess = f.theirs.first().cloned().unwrap_or_default();
         let c = take(&f.mix, self.s.floor, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
         l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
-        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else { "" }, text(&c), pol.join(",")))
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3} {clock}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, f.worlds, f.depth, f.value, if odd { " odd" } else { "" }, text(&c), pol.join(",")))
     }
 }
 
@@ -189,13 +218,15 @@ fn main() {
     let (sm, back) = (fnum("set="), fnum("back=") > 0.0);
     let flat = set.split(':').find_map(|x| x.strip_prefix("flat=")).map_or(0.15, |x| x.parse::<f32>().unwrap());
     let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
-    let mut t = Table { set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4] };
+    let mut t = Table { set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
         let (cmd, rest) = line.split_once(' ').unwrap_or((line, ""));
+        // the harness writes what it knows of the last turn, the position and the question in one go and starts its clock
+        if matches!(cmd, "oppdid" | "position" | "teampreview") && t.asked.is_none() { t.asked = Some(Instant::now()) }
         let words: Vec<&str> = rest.rsplit('}').next().unwrap_or("").split_whitespace().collect();
         let say = match cmd {
             "vgc" => "id name Stockvish Metagross\nvgcok".to_string(),
@@ -207,7 +238,7 @@ fn main() {
                 Ok(v) => { t.state = v; if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
                 Err(e) => { t.state = Value::Null; format!("info error {e}") }
             },
-            "go" => t.go(arg(&words, "movetime", 1000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
+            "go" => { let s = t.go(arg(&words, "movetime", 1000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")); t.asked = None; s }
             _ => format!("info error unknown command {cmd}"),
         };
         if say.contains(" odd") || say.contains("info error") || log { eprintln!("{say}"); }
