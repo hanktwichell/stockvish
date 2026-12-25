@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T04:07:18.033Z",
+ "updated": "2026-12-25T04:10:10.854Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734112163",
@@ -13,7 +13,7 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1420,
-   "ratingAfter": null,
+   "ratingAfter": 1434,
    "oppRating": 1304,
    "opp": "eed4874f88",
    "oppBot": null,
@@ -44,6 +44,87 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734112164"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Rillaboom",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Regidrago",
+      "Kingambit",
+      "Whimsicott",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734112266"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734111822",
+   "date": "2026-12-25T04:05:24.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "tyranitar-1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S with Milotic; Tyranitar spreads",
+   "rating": 1592,
+   "ratingAfter": 1605,
+   "oppRating": 1468,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Golisopod",
+    "Sneasler",
+    "Kingambit",
+    "Registeel",
+    "Salamence",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Milotic",
+      "Staraptor",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Kingambit",
+      "Basculegion",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734111823"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Milotic",
+      "Staraptor",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Sneasler",
+      "Salamence",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734112156"
     }
    ]
   },
