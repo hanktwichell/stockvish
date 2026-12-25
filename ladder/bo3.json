@@ -1,7 +1,87 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T15:23:22.254Z",
+ "updated": "2026-12-25T15:24:16.576Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734274743",
+   "date": "2026-12-25T15:22:16.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1536,
+   "ratingAfter": 1506,
+   "oppRating": 1355,
+   "opp": "9db4b35682",
+   "oppBot": null,
+   "oppTeam": [
+    "Charizard",
+    "Metagross",
+    "Regidrago",
+    "Sneasler",
+    "Indeedee-F",
+    "Whimsicott"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Farigiraf",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Regidrago",
+      "Whimsicott",
+      "Indeedee-F",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734274744"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Farigiraf",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Regidrago",
+      "Whimsicott",
+      "Indeedee-F",
+      "Charizard"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734274910"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Farigiraf",
+      "Sneasler",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Indeedee-F",
+      "Regidrago",
+      "Charizard",
+      "Metagross"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734275018"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734273138",
    "date": "2026-12-25T15:17:01.000Z",
