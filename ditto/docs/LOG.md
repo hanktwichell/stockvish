@@ -81,3 +81,15 @@
   time was worth 56% to 61% with sets open. A match of four cores against one follows when the machine is free; and how many guesses are best (4, 8, 16).
 - The ladder's machine has 4 cores, shared by all our engines (load 1.5 to 3 as a rule), so four a game is out and two is the candidate. With two busy loops beside it on 4 cores, 2 s a move: 62,800 outcomes on two
   cores against 36,000 on one (1.75 times), 63,500 on four; slowest move 2.02 s in all three. What twice the search is worth is being measured over 1,000 games.
+
+## Dec 25 (evening): playing against people, for the next version (all of it Random Doubles)
+All arena scores: 32 search steps a turn unless said, sets open, against `hum`, an opponent that draws its choices from people's habits; "luck out" is `$LUCK`'s corrected score.
+- **People's habits inside the tree** (`habit=1`, with the belief starting at 0.7 person and `cap` 0.95): 91.6% ±1.1 against 88.4% ±1.4 for v1.1's settings, luck out, 1,200 games each, **+3.2 ±1.6**. Ditto
+  predicted with a network trained on one half of the replays and the opponent played from one trained on the other half. With 128 steps 93.0% against 91.0% (+2.0 ±1.7, 800 games each).
+- The same belief settings without the habits: +0.9 ±1.7. The favourite's view of outcomes (`edge`, `keep`, `fade`), alone at the root or at every leaf: +0.6 and +0.5 ±1.6; on top of the habits -0.5 at 32 steps, +1.0 at
+  128. Nothing that shows.
+- Four times the search: about +3. Knowing every reply in advance: 97.8% ±1.1, the ceiling for prediction.
+- **Ratings don't help the people network**: given both players' ratings it names choices no better on 640 held-out games (+0.004 ±0.007 log loss; players above 1500 +0.012 ±0.011, worse).
+- **A leak found**: `ingest_random.js` gives a `rating` that mostly lacks the loser's, so a missing one tells who lost. `tools/rated.js` takes both from the log's player lines. Reported to the Dragonite session.
+- Not done: play against other engines with these settings, sets hidden, equal time, a match against v1.1 in Showdown. No version comes of this before that.
+- **The owner, late on Dec 25: Ditto should be playing random singles.** Doubles work paused here.
