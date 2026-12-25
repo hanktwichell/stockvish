@@ -14,6 +14,7 @@ use crate::rng::Rng;
 use crate::search::{self, draw, search_worlds_with, Found, Judge, Lean, Limits, World, LIMITS};
 use std::time::{Duration, Instant};
 
+fn small() -> Box<dyn Judge + Send + Sync> { crate::value::judge_of(include_bytes!("../data/value.net")) }
 /// The networks, shared by any number of games
 pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: the ladder's regulars (nearly all of them bots), Dragonite, and people (public replays)
     pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
@@ -21,11 +22,12 @@ pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has st
     pub hold: usize, pub shy: f32, pub race: search::Race, /// what each kind brings to a game
     pub picks: Vec<picks::Reader> }
 impl Mind {
-    /// The networks in `data/`: values from self-play, predictions from the opponents of our ladder games and from Dragonite's recorded
+    /// The networks in `data/`: the search's values (`judge.net`), the small network's for the predictions and for narrowing the
+    /// moves inside the tree (`value.net`), predictions from the opponents of our ladder games and from Dragonite's recorded
     /// decisions
-    pub fn standard() -> Mind { Mind { judge: crate::value::judge_of(include_bytes!("../data/value.net")), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net"))], start: [0.3, 0.3, 0.25, 0.15], cap: 0.95, hold: LIMITS.hold, shy: LIMITS.shy, race: LIMITS.race, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))] } }
-    /// Searches with the value network in `file`; the predictions keep seeing the present one's values
-    pub fn judged_by(mut self, file: &str) -> Mind { self.judge = Box::new(crate::value::Pair { search: crate::value::judge(file), quick: self.judge }); self }
+    pub fn standard() -> Mind { Mind { judge: Box::new(crate::value::Pair { search: crate::value::judge_of(include_bytes!("../data/judge.net")), quick: small() }), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net"))], start: [0.3, 0.3, 0.25, 0.15], cap: 0.95, hold: LIMITS.hold, shy: LIMITS.shy, race: LIMITS.race, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))] } }
+    /// Searches with the value network in `file`; the predictions keep seeing the small one's values
+    pub fn judged_by(mut self, file: &str) -> Mind { self.judge = Box::new(crate::value::Pair { search: crate::value::judge(file), quick: small() }); self }
     /// How far to count on each prediction at team preview, before anything is known
     pub fn lean(&self) -> Vec<(&picks::Reader, f32)> { self.picks.iter().zip(self.start).map(|(r, w)| (r, w * self.cap)).filter(|x| x.1 > 0.0).collect() }
 }
