@@ -17,6 +17,10 @@ pub trait Judge {
     fn see(&mut self, b: &Battle, policy: bool) -> Seen;
     /// How many positions it has judged.
     fn count(&self) -> u64;
+    /// Side 0's chance of winning in each of several positions (the network judges them in one batch).
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> { ts.iter().map(|t| self.see(t, false).value).collect() }
+    /// Whether `values` may use the fast 16-bit batch path (on by default).
+    fn exact(&mut self, _on: bool) {}
 }
 
 pub fn terminal(b: &Battle) -> f32 { match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 } }
@@ -36,8 +40,8 @@ pub fn softmax(p: &mut [f32]) {
     for v in p.iter_mut() { *v /= t }
 }
 
-pub struct NetJudge<'a> { pub net: &'a Net, pub n: u64 }
-impl<'a> NetJudge<'a> { pub fn new(net: &'a Net) -> Self { NetJudge { net, n: 0 } } }
+pub struct NetJudge<'a> { pub net: &'a Net, pub n: u64, pub exact: bool }
+impl<'a> NetJudge<'a> { pub fn new(net: &'a Net) -> Self { NetJudge { net, n: 0, exact: false } } }
 impl<'a> Judge for NetJudge<'a> {
     fn see(&mut self, b: &Battle, policy: bool) -> Seen {
         self.n += 1;
@@ -49,6 +53,17 @@ impl<'a> Judge for NetJudge<'a> {
         Seen { value: o.value, legal: std::mem::take(&mut f.legal), prior }
     }
     fn count(&self) -> u64 { self.n }
+    fn exact(&mut self, on: bool) { self.exact = on }
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> {
+        if self.exact { return ts.iter().map(|t| self.see(t, false).value).collect(); }
+        self.n += ts.len() as u64;
+        let live: Vec<usize> = (0..ts.len()).filter(|&i| !ts[i].ended).collect();
+        let fs: Vec<Feat> = live.iter().map(|&i| Feat::new(&ts[i], 0, false)).collect();
+        let v = self.net.values(&fs);
+        let mut out: Vec<f32> = ts.iter().map(|t| if t.ended { terminal(t) } else { 0.0 }).collect();
+        for (i, x) in live.into_iter().zip(v) { out[i] = x }
+        out
+    }
 }
 
 /// Before the first network: HP and numbers left for the value, damage for the choices.

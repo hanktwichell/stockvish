@@ -6,5 +6,6 @@ pub mod judge;
 pub mod net;
 pub mod rec;
 pub mod search;
+pub mod tile;
 pub mod preview;
 pub mod player;

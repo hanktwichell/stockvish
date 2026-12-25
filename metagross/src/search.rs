@@ -130,7 +130,9 @@ impl<'a> Search<'a> {
         let seed = self.r.next_u64();
         let mut m = Vec::with_capacity(n * k);
         let mut cells = Vec::with_capacity(n * k);
-        for i in 0..n { for j in 0..k { let t = self.play(&b, [a[0][i], a[1][j]], seed); let v = self.worth(&t); m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); } }
+        let mut ts = Vec::with_capacity(n * k);
+        for i in 0..n { for j in 0..k { ts.push(self.play(&b, [a[0][i], a[1][j]], seed)) } }
+        for v in self.judge.values(&ts) { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); }
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
