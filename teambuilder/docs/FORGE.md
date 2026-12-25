@@ -494,3 +494,13 @@ No single one is proven, but none is better undone, and all four of these versio
 **Dragonite's spreads for the same team are not as good.** On the same opponents and seeds they won 64.7 ± 1.5 on the second tournament field and 59.9 ± 2.0 on the first (`salamence-dragonite-2.md`, `salamence-dragonite-1.md`): 4.4 ± 1.7 behind Tyranitar's over both, and level with the current spreads (+1.2 ± 1.7). In the engine's own tests over nine teams the two sets of spreads were level, so this says something about this team, not about the two tuners.
 
 **Adopted (Dec 25, approved by the owner): Tyranitar's spreads, as `teams/salamence-kingambit-arcanine-spreads.txt`, are our tournament pick.** The older file is unchanged.
+
+**The same spreads on three other tournament teams: a large gain for two, a loss for one.** Full strength against the 44 lists of `tour-field-2`, 506 games each (`tour-teams-spreads.md`, seed 9104):
+
+| Team | Original spreads | Tyranitar's spreads | Difference |
+|---|---|---|---|
+| Mega Floette / Kingambit | 57.7 ± 2.0 | 65.6 ± 2.1 | +7.9 ± 2.9 |
+| Mega Raichu-Y / Mega Staraptor | 49.2 ± 2.1 | 59.3 ± 2.1 | +10.1 ± 3.0 |
+| Mega Raichu-Y / Mega Salamence | 58.5 ± 2.1 | 54.6 ± 2.1 | −3.9 ± 3.0 |
+
+So tuned spreads need a test per team before anyone takes them. Mega Floette / Kingambit comes close to our pick (68.1 ± 1.4 on the same lists, other games). The two are being played on the same fresh games against `tour-field` (`pick-vs-floette`, seed 9105).
