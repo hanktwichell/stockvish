@@ -19,7 +19,7 @@ ap.add_argument('--base', action='store_true'); ap.add_argument('--const', actio
 ap.add_argument('--layers', type=int, default=3); ap.add_argument('--d', type=int, default=64); ap.add_argument('--seed', type=int, default=1)
 a = ap.parse_args()
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
-torch.set_num_threads(4)
+torch.set_num_threads(int(os.environ.get('THREADS', 4)))
 here = os.path.dirname(os.path.abspath(__file__))
 net = Net(tables(os.path.join(here, '../../train/tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
 NEW = net.p1.weight.shape[1] - (40 - OF0)   # first column of the new facts in the option head

@@ -43,3 +43,33 @@ unhalved). 26 of 77,942 pairs differ from a fresh copy. Left as it is here, so t
     target/release/arena mgx:RICH.bin:steps=100 mgx:BASE.bin:steps=100 300 4 1 ../teams/dev.txt same
 
 `--base` is the control: the same network, batches and steps, never shown the new facts.
+
+## Result, Dec 25 (stopped early: the swarm was cut to two sessions)
+
+Data: 100,000 fresh self-play games by the main network n108 with the farms' settings (1,027,268 positions, 2% held out),
+written in this crate's record format. Two networks were fine-tuned from the published n108 for 3,000 steps each (batch 1,024,
+constant rate 3e-4, same seed and batches): the control never sees the new facts, the rich one does.
+
+| | control | rich |
+|---|---|---|
+| held-out choice loss | 1.2224 | 1.2220 |
+| held-out value loss | 0.3561 | 0.3559 |
+
+In the simulator, development teams, same fours, both sides' sets open:
+- rich against control, priors alone: **50.1% ± 0.6 (20,000 games)**
+- rich against control, 100 search steps each: **51.3% ± 3.5 (600 games)**
+- against n108 itself, priors alone: rich 49.4% ± 0.6, control 49.4% ± 0.6 (20,000 games each)
+
+**Verdict: no gain shown from the richer options when fine-tuning the trained network.** Its tokens already carry damage and
+speed, and three epochs at a low rate hardly moved the choice loss either way. A gain under 1 point in priors-only play is ruled
+out; in searched play anything within ±3.5 is still open.
+
+Not finished: the same pair trained from nothing (4,000 steps, one cycle to 2e-3) was stopped at step 400. There the rich network
+was learning the choices faster (running choice loss 1.494 against 1.519 at step 400, 1.669 against 1.705 at step 200; value loss
+equal). So the facts do carry something a young network has not worked out; whether that lasts to convergence is untested.
+Also untested: a network trained on its own self-play with the rich options over many rounds, and the cost at equal time
+(options cost 17.6 us against 14.2 us a position, on policy nodes only).
+
+To resume: networks, logs and the three scripts are in `/mnt/project-files/metagross/exp/` (`ftr`/`ftb` .bin and .pt, the starting
+weights `n108-init.avg`, `gen.sh`, `ft.sh`, `sc.sh`). The self-play files (11.6 GB) were not kept; `gen.sh` writes them again from
+fixed seeds in about 35 minutes, and `sc.sh b --base` / `sc.sh r` run the from-nothing pair (paths inside are `/home/user/xd`).
