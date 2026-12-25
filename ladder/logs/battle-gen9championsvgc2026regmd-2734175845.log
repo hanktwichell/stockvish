@@ -1,0 +1,166 @@
+|t:|1798186968
+|gametype|doubles
+|player|p1|Opponent|2|1842
+|player|p2|StockvishSalamence|1|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798186976
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798186981
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|142/168
+|-damage|p2b: Sneasler|10/155
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798186987
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|48/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Charizard|77/100
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Charizard|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|93/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798186988
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798186994
+|move|p1b: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|32/168
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Kingambit
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|55/100
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798186995
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798187001
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|73/100
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798187006
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798187012
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798187018
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|34/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|14/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|70/224|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|8
+|
+|t:|1798187023
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence
