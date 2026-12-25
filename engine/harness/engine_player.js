@@ -478,9 +478,9 @@ function enginePlayer(o = {}) {
       } catch (err) {
         why = err.message;
         if (err.code === 'TIMEOUT') stats.timeouts++;
+        else stats.crashes++;
         // (ENGINE_DUMP=DIR keeps the command that got no answer, to run again by hand)
         if (process.env.ENGINE_DUMP) fs.writeFileSync(path.join(process.env.ENGINE_DUMP, `${process.pid}-${Date.now()}.txt`), m.lastCmd || '');
-        else stats.crashes++;
         stats.lastError = err.message;
       }
     }

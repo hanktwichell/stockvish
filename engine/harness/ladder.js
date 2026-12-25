@@ -566,6 +566,8 @@ class LadderClient {
       } else if (cmd === 'turn') {
         g.turn = +parts[2];
         g.turnLines++;
+        // (without a team preview the first turn tells the order)
+        if (!g.order) g.order = g.pending ? 'request-first' : 'log-first';
       } else if (cmd === 'teampreview') {
         g.sawPreview = true;
         // Showdown's servers send a request before the log lines it belongs to; a local BattleStream after them

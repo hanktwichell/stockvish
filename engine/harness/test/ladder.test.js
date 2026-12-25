@@ -370,7 +370,9 @@ test('random format: no team, no preview, the engine\'s state from what the requ
       const states = [];
       const {StateBuilder} = require('../state');
       const heur = P.makePlayer('heuristic');
+      let switches = 0;
       const player = {name: 'spy', choose(req, ctx) {
+        if (req.forceSwitch) switches++;
         ctx.memo.spy ||= new StateBuilder(ctx, 'cts');
         states.push(ctx.memo.spy.build(req));
         return heur.choose(req, ctx);
@@ -381,6 +383,9 @@ test('random format: no team, no preview, the engine\'s state from what the requ
       assert.deepStrictEqual(res.flatMap(r => r.errors), []);
       assert.ok(srv.received.some(m => m.endsWith('/utm null')));
       assert.ok(states.length > 5);
+      // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
+      assert.ok(switches > 0);
+      assert.deepStrictEqual(c.logs.filter(x => /answering without the log/.test(x)), []);
       for (const s of states) {
         assert.strictEqual(s.teamSize, 6);
         assert.strictEqual(s.sides[s.side].pokemon.length, 6);
