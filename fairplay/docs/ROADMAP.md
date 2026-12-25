@@ -2,6 +2,11 @@
 
 Done: see [TESTING.md](TESTING.md).
 
+## When the detector changes
+
+The App agent fits the model again from time to time. The service reads it from `app/` and checks everything again by itself. In this folder: run `npm test`, then
+`node demo/recheck.ts` so that the demo shows the new results, and see whether the copying bot still comes up in it.
+
 ## Next
 
 1. **Ask real organisers.** What do they have after an event: links, a sheet, a Limitless page? (The owner decides whom to ask.)
