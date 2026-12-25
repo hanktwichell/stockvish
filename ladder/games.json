@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:50:31.092Z",
+ "updated": "2026-12-25T02:51:28.574Z",
  "versions": [
   {
    "version": "1.0",
@@ -928,6 +928,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734089256",
+   "date": "2026-12-25T02:49:57.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "tyranitar-1.8",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1770,
+   "ratingAfter": 1788,
+   "oppRating": 1748,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Kingambit",
+    "Farigiraf",
+    "Torkoal"
+   ],
+   "archetype": "Mega Delphox / Mega Staraptor / Sneasler / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734089256",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734089256.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734089256.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734089198",
+   "date": "2026-12-25T02:49:48.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "salamence-1.0",
+   "arm": "ace4",
+   "bot": "StockvishSalamence",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1765,
+   "ratingAfter": 1784,
+   "oppRating": 1773,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Arcanine-Hisui",
+    "Annihilape",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Armarouge",
+    "Staraptor",
+    "Indeedee-F",
+    "Kingambit",
+    "Raichu",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Indeedee-F",
+    "Kingambit",
+    "Raichu",
+    "Sneasler"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Basculegion / Farigiraf",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734089198",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734089198.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734089198.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734089073",
    "date": "2026-12-25T02:49:20.000Z",
