@@ -6,3 +6,7 @@
 What counts as a gain: new games on field B, ahead by more than the error. A fast check isn't enough to recommend a team: the real search plays it too
 (`teameval` with the player of `docs/ENGINE.md`, Dec 25), and the owner decides before a tuned team plays on the ladder. `data/teams_dragonite_sets.txt`
 holds teams in testing (Team S with its tuned spreads, then ten teams with tuned items and moves), not recommendations.
+
+`field/`: the 50 sixes our bots met most since Dec 24 09:00 UTC (90.5% of 5,498 games), how they lead and what they bring, made by
+`teambuilder/scripts/ladder-opponents.py --field`. The list of Dec 22 (`teambuilder/meta/ladder-field`) covers only 56% of v1.8's games, so rebuild it before a new
+round of tuning. Opponents are named by their six, never by player; spreads are guessed.

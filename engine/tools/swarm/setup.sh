@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/../.."; R=$PWD; D=$(mkdir -p "$1"; cd "$1"; pwd)
 export CARGO_TARGET_DIR=$D/target CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_DEBUG=0
 cargo build --release --bin spreadtune --bin teameval
-F=../teambuilder/meta; python3 -I - "$D/regulars.txt" $F/ladder-field/f*.txt <<'P'
+F=${FIELD:-tools/swarm/field}; python3 -I - "$D/regulars.txt" $F/f*.txt <<'P'
 import re, sys, os
 out = open(sys.argv[1], 'w')
 for f in sys.argv[2:]:
@@ -17,5 +17,5 @@ P
 # A tunes, B checks: other people's teams, and the regulars' with spreads drawn anew
 python3 tools/logs/tune_field.py $D/A.txt --people 350 --half 0 --field $D/regulars.txt --seed 1
 python3 tools/logs/tune_field.py $D/B.txt --people 350 --half 1 --field $D/regulars.txt --seed 2 --redraw
-cp $F/ladder-field/previews.json $D/previews.json
+cp $F/previews.json $D/previews.json
 echo ready: $D
