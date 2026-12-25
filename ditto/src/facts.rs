@@ -7,7 +7,7 @@ use vgc::sim::damage::{resist_berry, type_boost_item};
 use vgc::state::*;
 
 #[derive(Copy, Clone, Debug, PartialEq)]
-pub enum Var { No, UserHp, LowHp, Weight, WeightRatio, SpeedUp, SpeedDown, Boosts, FoeHp, Hex, Acro, KnockOff, Facade, Weather, Faint, Terrain(u8), RageFist, Fixed(u16), HalfHp, FoulPlay, BodyPress, Quake, Solar, Pulse, Expand, Tantrum, Endeavor, Darkest }
+pub enum Var { No, UserHp, LowHp, Weight, WeightRatio, SpeedUp, SpeedDown, Boosts, FoeHp, Hex, Acro, KnockOff, Facade, Weather, Faint, Terrain(u8), RageFist, Fixed(u16), HalfHp, FoulPlay, BodyPress, Quake, Solar, Pulse, Expand, Tantrum, Endeavor, Darkest, Gambit, FreezeDry }
 
 /// One attack or status move of a set, with everything the set itself does to its power.
 #[derive(Copy, Clone, Debug)]
@@ -34,9 +34,10 @@ pub struct Atk {
     pub ignores_ability: bool,
     pub scrappy: bool,
     pub gale: bool,
+    pub crit: bool,
 }
 impl Atk {
-    const NONE: Atk = Atk { id: 0, damaging: false, typ: 0, phys: false, vs_def: false, power: 0.0, fin: 1.0, spread: false, hits_ally: false, priority: 0, acc: 1.0, var: Var::No, contact: false, sound: false, bullet: false, tinted: false, se_boost: 1.0, multi: false, ignores_ability: false, scrappy: false, gale: false };
+    const NONE: Atk = Atk { id: 0, damaging: false, typ: 0, phys: false, vs_def: false, power: 0.0, fin: 1.0, spread: false, hits_ally: false, priority: 0, acc: 1.0, var: Var::No, contact: false, sound: false, bullet: false, tinted: false, se_boost: 1.0, multi: false, ignores_ability: false, scrappy: false, gale: false, crit: false };
 }
 
 /// What a set can do, apart from the battle's state.
@@ -54,6 +55,7 @@ pub struct Card {
     pub ground: bool,
     pub full_half: bool,
     pub contact_mult: f32,
+    pub sound_mult: f32,
     pub se_cut: f32,
     pub soundproof: bool,
     pub bulletproof: bool,
@@ -117,6 +119,8 @@ fn var_of(id: &str) -> Var {
         "expandingforce" => Var::Expand,
         "stompingtantrum" | "temperflare" => Var::Tantrum,
         "endeavor" => Var::Endeavor,
+        "finalgambit" => Var::Gambit,
+        "freezedry" => Var::FreezeDry,
         "darkestlariat" | "sacredsword" | "chipaway" => Var::Darkest,
         _ => Var::No,
     }
@@ -130,7 +134,8 @@ impl Card {
         let it = if ab == "klutz" { "" } else { nm.it[m.item as usize].as_str() };
         let mut c = Card {
             key: key(m), atk: [Atk::NONE; 4], n: m.nmoves, eff: [1.0; 20], chart: [1.0; 20], berry: resist_berry(m.item).map(|t| t as u8),
-            def_mult: [1.0; 2], atk_mult: [1.0; 2], ground: false, full_half: matches!(ab, "multiscale" | "shadowshield"), contact_mult: 1.0,
+            def_mult: [1.0; 2], atk_mult: [1.0; 2], ground: false, full_half: matches!(ab, "multiscale" | "shadowshield"), contact_mult: if matches!(ab, "fluffy" | "auraguard") { 0.5 } else { 1.0 },
+            sound_mult: if ab == "punkrock" { 0.5 } else { 1.0 },
             se_cut: if matches!(ab, "filter" | "solidrock" | "prismarmor") { 0.75 } else { 1.0 }, soundproof: ab == "soundproof", bulletproof: ab == "bulletproof",
             wall: matches!(ab, "armortail" | "queenlymajesty" | "dazzling"), unaware: ab == "unaware", friend_guard: ab == "friendguard", guts: ab == "guts",
             one_hit: it == "focussash" || ab == "sturdy" || ab == "disguise", weight: m.weight_hg as f32 / 10.0, ability: m.ability, item: m.item, prankster: ab == "prankster",
@@ -153,7 +158,6 @@ impl Card {
             c.eff[t as usize] = x * k;
         }
         c.ground = !m.has_type(Type::Flying) && !matches!(ab, "levitate" | "eelevate") && it != "airballoon";
-        if ab == "fluffy" { c.contact_mult = 0.5 }
         if ab == "furcoat" { c.def_mult[0] *= 2.0 }
         if ab == "icescales" { c.def_mult[1] *= 2.0 }
         if it == "assaultvest" { c.def_mult[1] *= 1.5 }
@@ -197,6 +201,7 @@ fn attack(m: &Mon, id: MoveId, ab: &str, it: &str) -> Atk {
     match mv.id.as_str() { "assurance" | "avalanche" | "payback" => p *= 1.1, "beatup" => p = 40.0, "tripleaxel" => p = 108.0 * 0.95, "watershuriken" => p = 15.0 * 3.0, "firstimpression" => {} "fling" => p = 30.0, _ => {} }
     if let Some((lo, hi)) = mv.multihit { if !matches!(mv.id.as_str(), "tripleaxel" | "watershuriken" | "beatup") { a.multi = true; p *= if lo == hi { lo as f32 } else if ab == "skilllink" { hi as f32 } else if it == "loadeddice" { 4.5 } else { 3.1 }; } }
     let mut t = mv.typ;
+    if mv.id == "aurawheel" && dex().sp(m.species).id == "morpekohangry" { t = Type::Dark }
     let mut ate = false;
     if t == Type::Normal && !matches!(a.var, Var::Weather) { let n = match ab { "pixilate" => Type::Fairy, "aerilate" => Type::Flying, "refrigerate" => Type::Ice, "galvanize" => Type::Electric, "dragonize" => Type::Dragon, _ => t }; if n != t { t = n; ate = true; p *= 1.2; } }
     if ab == "liquidvoice" && a.sound { t = Type::Water }
@@ -216,7 +221,11 @@ fn attack(m: &Mon, id: MoveId, ab: &str, it: &str) -> Atk {
     a.fin = if stab { if ab == "adaptability" { 2.0 } else { 1.5 } } else { 1.0 };
     if it == "lifeorb" { a.fin *= 1.3 }
     a.se_boost = if it == "expertbelt" { 1.2 } else { 1.0 };
-    if mv.will_crit { a.fin *= 1.5 }
+    // moves that always land a critical hit, and those that do with what the set adds (a Leek and Leaf Blade)
+    let ratio = mv.crit_ratio as i32 + (ab == "superluck") as i32 + (it == "scopelens") as i32 + if it == "leek" && matches!(dex().sp(m.species).base_species.as_str(), "farfetchd" | "sirfetchd") { 2 } else { 0 };
+    a.crit = mv.will_crit || ratio >= 4;
+    let more = if ab == "sniper" { 2.25 } else { 1.5 };
+    if a.crit { a.fin *= more } else if ratio == 3 { a.fin *= (1.0 + more) / 2.0 }
     a.power = p;
     a
 }
@@ -244,6 +253,9 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     let mut typ = a.typ as usize;
     let mut p = a.power;
     let mut fin = a.fin;
+    let k = ids();
+    // (a Mega Sol user's moves act as in sun)
+    let w = if am.ability == k.a_megasol { Weather::Sun } else { l.weather };
     match a.var {
         Var::No => {}
         Var::Fixed(x) => return if tc.chart[typ] == 0.0 { 0.0 } else { x as f32 / tm.maxhp as f32 },
@@ -264,21 +276,25 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
         Var::RageFist => p = 50.0 * (1.0 + am.times_attacked as f32).min(7.0),
         Var::Terrain(_) => if l.terrain == Terrain::Electric && tc.ground { p *= 2.0 },
         Var::Weather => {
-            let t = match l.weather { Weather::Sun => Type::Fire, Weather::Rain => Type::Water, Weather::Sand => Type::Rock, Weather::Snow => Type::Ice, Weather::None => Type::Normal };
-            if t != Type::Normal { p *= 2.0 }
+            let t = match w { Weather::Sun => Type::Fire, Weather::Rain => Type::Water, Weather::Sand => Type::Rock, Weather::Snow => Type::Ice, Weather::None => Type::Normal };
+            if t != Type::Normal { p *= 2.0; if type_boost_item(am.item) == Some(t) { p *= 1.2 } }
             typ = t as usize;
             if am.has_type(t) { fin = fin.max(1.5) }
         }
         Var::Quake => if l.terrain == Terrain::Grassy && tc.ground { p *= 0.5 },
-        Var::Solar => if matches!(l.weather, Weather::Rain | Weather::Sand | Weather::Snow) { p *= 0.5 },
+        Var::Solar => if matches!(w, Weather::Rain | Weather::Sand | Weather::Snow) { p *= 0.5 },
         Var::Pulse => if ac.ground { let t = match l.terrain { Terrain::Electric => Type::Electric, Terrain::Grassy => Type::Grass, Terrain::Misty => Type::Fairy, Terrain::Psychic => Type::Psychic, Terrain::None => Type::Normal }; if t != Type::Normal { p *= 2.0; typ = t as usize; if am.has_type(t) { fin = fin.max(1.5) } } },
         Var::Expand => if l.terrain == Terrain::Psychic && ac.ground { p *= 1.5; if b.foes_alive(Pos::new(ts, 0)).count() > 0 && b.sides[ts].active.iter().filter(|i| **i != NONE && b.sides[ts].mons[**i as usize].alive()).count() > 1 { fin *= 0.75 } },
         Var::Tantrum => if am.move_last_turn_failed { p *= 2.0 },
         Var::Endeavor => return if tc.chart[typ] == 0.0 { 0.0 } else { (tm.hp as f32 - am.hp as f32).max(0.0) / tm.maxhp as f32 },
-        Var::FoulPlay | Var::BodyPress | Var::Darkest => {}
+        // the user's whole HP, and it faints
+        Var::Gambit => return if tc.chart[typ] == 0.0 { 0.0 } else { am.hp as f32 / tm.maxhp as f32 },
+        Var::FoulPlay | Var::BodyPress | Var::Darkest | Var::FreezeDry => {}
     }
     if am.vol.protean_used && a.fin >= 1.5 && ac.protean && !am.has_type(all_types()[typ]) { fin /= 1.5 }
     let e = if a.ignores_ability { tc.chart[typ] } else { tc.eff[typ] };
+    // Freeze-Dry hits Water for double, not for half
+    let e = if a.var == Var::FreezeDry && tm.has_type(Type::Water) { e * 4.0 } else { e };
     let e = if e == 0.0 && a.scrappy && (typ == Type::Normal as usize || typ == Type::Fighting as usize) { 1.0 } else { e };
     if e == 0.0 || p <= 0.0 { return 0.0; }
     if !a.ignores_ability && ((a.sound && tc.soundproof) || (a.bullet && tc.bulletproof)) { return 0.0; }
@@ -288,19 +304,20 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     if a.var == Var::FoulPlay { s = tm.stats[ATK] as f32; sb = tm.boosts[0] }
     if a.var == Var::BodyPress { s = am.stats[DEF] as f32; sb = am.boosts[1] }
     if tc.unaware && !a.ignores_ability { sb = 0 }
+    if a.crit { sb = sb.max(0) }
     let mut s = boosted(s, sb);
     s *= ac.atk_mult[if a.phys { 0 } else { 1 }];
     if ac.guts && a.phys && am.status != Status::None { s *= 1.5 }
-    if a.phys { if am.vol.slow_start > 0 { s *= 0.5 } if am.ability == ids().a_toxicboost && matches!(am.status, Status::Psn | Status::Tox) { p *= 1.5 } }
+    if a.phys { if am.vol.slow_start > 0 { s *= 0.5 } if am.ability == k.a_toxicboost && matches!(am.status, Status::Psn | Status::Tox) { p *= 2.0 } } else if am.ability == k.a_flareboost && am.status == Status::Brn { p *= 1.5 }
+    if am.ability == k.a_defeatist && am.hp as u32 * 2 <= am.maxhp as u32 { s *= 0.5 }
     let (di, dbi) = if a.vs_def { (DEF, 1) } else { (SPD, 3) };
-    let db = if ac.unaware || a.var == Var::Darkest { 0 } else { tm.boosts[dbi] };
+    let db = if ac.unaware || a.var == Var::Darkest { 0 } else if a.crit { tm.boosts[dbi].min(0) } else { tm.boosts[dbi] };
     let mut d = boosted(tm.stats[di] as f32, db) * if a.ignores_ability { 1.0 } else { tc.def_mult[if a.vs_def { 0 } else { 1 }] };
-    if l.weather == Weather::Sand && !a.vs_def && tc.sand_spd { d *= 1.5 }
-    if l.weather == Weather::Snow && a.vs_def && tc.snow_def { d *= 1.5 }
+    if w == Weather::Sand && !a.vs_def && tc.sand_spd { d *= 1.5 }
+    if w == Weather::Snow && a.vs_def && tc.snow_def { d *= 1.5 }
+    if a.vs_def && tm.ability == k.a_marvelscale && tm.status != Status::None && !a.ignores_ability { d *= 1.5 }
     let tt = typ as u8;
     // field
-    let k = ids();
-    let w = if am.ability == k.a_megasol { Weather::Sun } else { l.weather };
     match w {
         Weather::Sun => { if tt == Type::Fire as u8 { fin *= 1.5 } else if tt == Type::Water as u8 { fin *= 0.5 } if am.ability == k.a_solarpower && !a.phys { s *= 1.5 } }
         Weather::Rain => if tt == Type::Water as u8 { fin *= 1.5 } else if tt == Type::Fire as u8 { fin *= 0.5 },
@@ -314,11 +331,16 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
         Terrain::Misty if tt == Type::Dragon as u8 && tc.ground => p *= 0.5,
         _ => {}
     }
+    if am.ability == k.a_supremeoverlord && !am.vol.ability_suppressed {
+        // counted as it comes in: one on the bench would come in with today's count
+        let n = if am.active { am.vol.fallen } else { b.sides[1 - ts].fainted_total };
+        p *= 1.0 + 0.1 * n.min(5) as f32;
+    }
     if l.fairy_aura && tt == Type::Fairy as u8 { p *= 1.33 }
     if ac.pinch == Some(tt) && am.hp as u32 * 3 <= am.maxhp as u32 { s *= 1.5 }
     if am.vol.flash_fire && tt == Type::Fire as u8 { s *= 1.5 }
     if am.vol.charge && tt == Type::Electric as u8 { p *= 2.0 }
-    let mut dmg = (0.4 * am.level as f32 + 2.0) * p * s / d.max(1.0) / 50.0 + 2.0;
+    let mut dmg = (2 * am.level as u32 / 5 + 2) as f32 * p * s / d.max(1.0) / 50.0 + 2.0;
     if two && a.spread { dmg *= 0.75 }
     dmg *= 0.925 * fin * e;
     if e > 1.0 { dmg *= a.se_boost * tc.se_cut; if tc.berry == Some(tt) { dmg *= 0.5 } } else if e < 1.0 && a.tinted { dmg *= 2.0 }
@@ -326,8 +348,14 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     if a.phys && am.status == Status::Brn && !ac.guts && a.var != Var::Facade { dmg *= 0.5 }
     if tc.full_half && tm.hp == tm.maxhp && !a.ignores_ability { dmg *= 0.5 }
     if a.contact && !a.ignores_ability { dmg *= tc.contact_mult }
+    if a.sound && !a.ignores_ability { dmg *= tc.sound_mult }
+    if tm.vol.glaive_rush > 0 { dmg *= 2.0 }
     let c = &b.sides[ts].cond;
-    if (c.aurora_veil > 0 || (a.phys && c.reflect > 0) || (!a.phys && c.light_screen > 0)) && am.ability != k.a_infiltrator && !dex().mv(a.id).will_crit { dmg *= 0.667 }
+    if (c.aurora_veil > 0 || (a.phys && c.reflect > 0) || (!a.phys && c.light_screen > 0)) && am.ability != k.a_infiltrator && !a.crit { dmg *= 0.667 }
+    if tm.active && !a.ignores_ability {
+        let guard = b.sides[ts].active.iter().any(|i| *i != NONE && { let x = &b.sides[ts].mons[*i as usize]; x.alive() && x.ability == k.a_friendguard && !x.vol.ability_suppressed && !std::ptr::eq(x, tm) && x.species != tm.species });
+        if guard { dmg *= 0.75 }
+    }
     dmg / tm.maxhp as f32
 }
 

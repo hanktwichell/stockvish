@@ -1,12 +1,12 @@
 //! Logged human games to training records: `node engine/tools/logs/ingest_random.js GAMES /dev/stdout | human OUT.rec`.
-//! What each Pokémon did is the policy's target where it can be told; who won is the value's.
+//! Positions where no act is known teach the win chance alone and go to OUT.rec.v. What each Pokémon did is the policy's target where it can be told; who won is the value's.
 use ditto::rec;
 use std::io::{BufRead, Write};
 use vgc::logmatch::match_act;
 use vgc::state::*;
 fn main() {
     let out = std::env::args().nth(1).unwrap();
-    let mut w = std::io::BufWriter::with_capacity(1 << 20, std::fs::File::create(&out).unwrap());
+    let mut w = [out.clone(), format!("{out}.v")].map(|f| std::io::BufWriter::with_capacity(1 << 20, std::fs::File::create(f).unwrap()));
     let (mut n, mut bad, mut seen, mut miss) = (0u64, 0u64, 0u64, 0u64);
     for line in std::io::stdin().lock().lines() {
         let line = line.unwrap();
@@ -24,8 +24,9 @@ fn main() {
         let g = v["g"].as_str().unwrap_or("").bytes().fold(2166136261u32, |h, c| (h ^ c as u32).wrapping_mul(16777619));
         let y = 1.0 - win as f32;
         let t = rec::Target { mix: [None, None], single, value: y, raw: y, step: 0, outcome: y, group: g, turn: v["turn"].as_u64().unwrap_or(0).min(255) as u8, weight: 1.0, alive: [255; 2 * ditto::enc::N] };
-        if rec::write(&b, &t, &mut w).unwrap() { n += 1 } else { bad += 1 }
+        let bare = single.iter().flatten().all(|c| c.is_none());
+        if rec::write(&b, &t, &mut w[bare as usize]).unwrap() { n += 1 } else { bad += 1 }
     }
-    w.flush().unwrap();
+    for f in &mut w { f.flush().unwrap() }
     println!("{n} records, {bad} left out; {miss} of {seen} acts not matched");
 }
