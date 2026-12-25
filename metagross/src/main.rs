@@ -47,7 +47,7 @@ impl Table {
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
-        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
+        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| p.next().map_or(false, |x| (l.len() == 1 && l[0] == "pass") || l.iter().any(|y| y == x))) };
         let legal = b.legal_choices(me, true);
         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
         // what we would choose from and what Showdown offers disagree: say so, and choose among ours
@@ -78,6 +78,7 @@ fn main() {
     let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 3));
     let rest: String = set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=") && !x.starts_with("pworlds=")).map(|x| format!(":{x}")).collect();
     let mut t = Table { s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds };
+    let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };
@@ -96,7 +97,7 @@ fn main() {
             "go" => t.go(arg(&words, "movetime", 1000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
             _ => format!("info error unknown command {cmd}"),
         };
-        if say.contains(" odd") || say.contains("info error") { eprintln!("{say}"); }
+        if say.contains(" odd") || say.contains("info error") || log { eprintln!("{say}"); }
         writeln!(out, "{say}").ok();
         out.flush().ok();
     }
