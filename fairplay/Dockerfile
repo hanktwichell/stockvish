@@ -21,6 +21,7 @@ FROM node:22-bookworm-slim
 LABEL org.opencontainers.image.source="https://github.com/hanktwichell/stockvish" \
       org.opencontainers.image.title="Stockvish Fair Play" \
       org.opencontainers.image.description="Fair play review for Pokémon VGC tournaments and battle sites. A flag is a reason for a person to look, never a verdict." \
+      org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.documentation="https://github.com/hanktwichell/stockvish/blob/main/fairplay/README.md"
 WORKDIR /stockvish
 COPY --from=build /out/app/node_modules app/node_modules
@@ -33,6 +34,7 @@ COPY app/web/brand.css app/web/
 COPY app/web/fonts app/web/fonts
 COPY app/web/img/dracovish.png app/web/img/icon-32.png app/web/img/
 COPY fairplay/package.json fairplay/README.md fairplay/
+COPY LICENSE ./
 COPY fairplay/src fairplay/src
 COPY fairplay/web fairplay/web
 COPY fairplay/demo fairplay/demo

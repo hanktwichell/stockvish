@@ -1,5 +1,6 @@
 # Nothing goes to the build but what the Dockerfile names: no data folder, keys or other projects by accident.
 *
+!LICENSE
 !app/package.json
 !app/package-lock.json
 !app/scripts/build-showdown.mjs
