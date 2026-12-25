@@ -1,0 +1,150 @@
+|t:|1798200778
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1767
+|player|p2|Opponent|1|1840
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798200786
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798200788
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Farigiraf|Grassy Seed
+|-boost|p2b: Farigiraf|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|44/100
+|move|p1a: Basculegion|Liquidation|p2b: Farigiraf
+|-damage|p2b: Farigiraf|69/100
+|-unboost|p2b: Farigiraf|def|1
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|75/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798200791
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|196/207
+|move|p2b: Farigiraf|Psychic|p1b: Kingambit
+|-immune|p1b: Kingambit
+|
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|81/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|56/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798200795
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|82/100
+|move|p2a: Rillaboom|U-turn|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|177/210
+|
+|t:|1798200795
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100|[from] U-turn
+|move|p1a: Basculegion|Liquidation|p2a: Camerupt
+|-supereffective|p2a: Camerupt|2
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|
+|-heal|p2b: Kingambit|88/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|190/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798200795
+|switch|p2a: Farigiraf|Farigiraf, L50, F|81/100
+|turn|4
+|
+|t:|1798200798
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|157/207
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|34/100
+|
+|-heal|p1b: Kingambit|169/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|40/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|203/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798200798
+|switch|p2b: Rillaboom|Rillaboom, L50, F|56/100
+|turn|5
+|
+|t:|1798200800
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|6/100
+|move|p2a: Farigiraf|Psychic|p1a: Farigiraf
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|189/224
+|
+|-heal|p1b: Kingambit|181/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|47/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|203/224|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|12/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798200802
+|move|p2b: Rillaboom|Wood Hammer|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|119/207
+|-damage|p2b: Rillaboom|2/100|[from] Recoil
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Farigiraf|Psychic|p1a: Farigiraf
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|170/224
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|StockvishSalamence
