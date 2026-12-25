@@ -1,0 +1,214 @@
+|t:|1798196563
+|gametype|doubles
+|player|p1|Opponent|169|1980
+|player|p2|Stockvishy|266|2003
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798196571
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798196573
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Sneasler|Fake Out|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Psychic Terrain
+|move|p1b: Sneasler|Acrobatics|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/155
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798196576
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Delphox|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|28/100
+|-damage|p1b: Sneasler|21/100
+|
+|upkeep
+|
+|t:|1798196578
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|3
+|
+|t:|1798196581
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798196583
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Indeedee|Psychic|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|130/160
+|move|p2a: Delphox|Heat Wave|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798196583
+|switch|p1a: Rhyperior|Rhyperior, L50, M|100/100
+|turn|5
+|
+|t:|1798196585
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Rhyperior|High Horsepower|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|55/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798196587
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Rhyperior|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Rhyperior|90/100|[from] item: Life Orb
+|move|p1b: Regidrago|Draco Meteor|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798196588
+|switch|p2a: Delphox|Delphox-Mega, L50, M|130/160
+|turn|7
+|
+|t:|1798196591
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Rhyperior|High Horsepower|p2b: Farigiraf
+|-damage|p2b: Farigiraf|88/226
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|144/226|[from] item: Sitrus Berry
+|-damage|p1a: Rhyperior|80/100|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1a: Rhyperior
+|-damage|p1a: Rhyperior|36/100
+|move|p1b: Regidrago|Draco Meteor|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Farigiraf
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798196593
+|switch|p1b: Sneasler|Sneasler, L50, M|21/100
+|move|p1a: Rhyperior|Protect|p1a: Rhyperior
+|-singleturn|p1a: Rhyperior|Protect
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|
+|upkeep
+|turn|9
+|
+|t:|1798196595
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Rhyperior|1
+|-damage|p1a: Rhyperior|0 fnt
+|faint|p1a: Rhyperior
+|
+|upkeep
+|
+|t:|1798196596
+|switch|p1a: Regidrago|Regidrago, L50|55/100
+|turn|10
+|
+|t:|1798196598
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Regidrago|Draco Meteor|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798196600
+|move|p2a: Delphox|Psyshock|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Sneasler|Dire Claw|p2a: Delphox
+|-damage|p2a: Delphox|30/160
+|
+|upkeep
+|turn|12
+|
+|t:|1798196602
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Delphox|Psyshock|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798196604
+|move|p2a: Delphox|Psyshock|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy
