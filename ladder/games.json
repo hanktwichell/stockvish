@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:19:02.949Z",
+ "updated": "2026-12-25T08:20:56.551Z",
  "versions": [
   {
    "version": "1.0",
@@ -990,6 +990,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734175235",
+   "date": "2026-12-25T08:19:36.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "1.8",
+   "arm": "ace3",
+   "bot": "StockvishDragonite",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1964,
+   "ratingAfter": 1932,
+   "oppRating": 1725,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Basculegion-F",
+    "Pelipper",
+    "Archaludon"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734175235",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734175235.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734175235.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734175084",
+   "date": "2026-12-25T08:18:50.000Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "tyranitar-1.8",
+   "arm": "ace3",
+   "bot": "StockvishTyranitar",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
+   "teamId": null,
+   "rating": 2107,
+   "ratingAfter": 2073,
+   "oppRating": 1804,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Annihilape",
+    "Rillaboom",
+    "Arcanine-Hisui",
+    "Salamence"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Basculegion",
+    "Salamence",
+    "Sneasler"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734175084",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734175084.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734175084.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734174889",
    "date": "2026-12-25T08:17:56.000Z",
