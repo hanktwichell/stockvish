@@ -1,7 +1,87 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-25T05:57:26.941Z",
+ "updated": "2026-12-25T06:02:37.600Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734141737",
+   "date": "2026-12-25T05:54:48.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1632,
+   "ratingAfter": 1639,
+   "oppRating": 1368,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Meganium",
+    "Sneasler",
+    "Kingambit",
+    "Registeel",
+    "Salamence",
+    "Basculegion"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Salamence",
+      "Registeel",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734141738"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Salamence",
+      "Meganium",
+      "Registeel"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734141999"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Registeel",
+      "Salamence",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734142173"
+    }
+   ]
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734140468",
    "date": "2026-12-25T05:49:48.000Z",
