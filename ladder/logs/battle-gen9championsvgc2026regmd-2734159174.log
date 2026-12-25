@@ -1,0 +1,217 @@
+|t:|1798182299
+|gametype|doubles
+|player|p1|Opponent|170|1833
+|player|p2|StockvishDragonite|170|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798182307
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798182314
+|move|p1b: Pelipper|Rain Dance|p1b: Pelipper
+|-weather|RainDance
+|move|p2a: Ninetales|Blizzard|p1a: Garchomp|[spread] 
+|-miss|p2a: Ninetales|p1a: Garchomp
+|-miss|p2a: Ninetales|p1b: Pelipper
+|move|p1a: Garchomp|Power Gem|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|76/150
+|move|p2b: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798182314
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|2
+|
+|t:|1798182320
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Garchomp|Power Gem|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|175/207
+|move|p2b: Glimmora|Sludge Bomb|p1a: Garchomp
+|-damage|p1a: Garchomp|44/100
+|-status|p1a: Garchomp|psn
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Glimmora
+|-damage|p2b: Glimmora|50/160
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Garchomp|31/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798182326
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|41/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|25/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|47/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798182333
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-crit|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p1b: Archaludon|Flash Cannon|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|53/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798182335
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|5
+|
+|t:|1798182341
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, M|31/100 psn
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|76/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Archaludon|59/100|[from] item: Leftovers
+|-damage|p1a: Garchomp|19/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798182347
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-status|p1b: Basculegion|psn
+|move|p1a: Garchomp|Power Gem|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|7/100 psn|[from] psn
+|-damage|p1b: Basculegion|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798182347
+|switch|p2a: Kingambit|Kingambit, L50, F|25/207
+|turn|7
+|
+|t:|1798182353
+|switch|p1a: Archaludon|Archaludon, L50, M|59/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|65/100|[from] item: Leftovers
+|-damage|p1b: Basculegion|75/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798182359
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Archaludon
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Basculegion|63/100 psn|[from] psn
+|upkeep
+|
+|t:|1798182360
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, M|7/100 psn
+|turn|9
+|
+|t:|1798182366
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Garchomp|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|none
+|-damage|p1a: Garchomp|0 fnt|[from] psn
+|faint|p1a: Garchomp
+|-damage|p1b: Basculegion|51/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798182368
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|156/189
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|123/189|[from] Recoil
+|
+|win|StockvishDragonite

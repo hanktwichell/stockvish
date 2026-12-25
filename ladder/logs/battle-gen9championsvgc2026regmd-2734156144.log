@@ -1,0 +1,165 @@
+|t:|1798181506
+|gametype|doubles
+|player|p1|Opponent|2|1711
+|player|p2|StockvishTyranitar|170|2005
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798181514
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|1
+|
+|t:|1798181519
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2b: Arcanine|Head Smash|p1b: Floette|[miss]
+|-miss|p2b: Arcanine|p1b: Floette
+|move|p1b: Floette|Dazzling Gleam|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Arcanine|1
+|-crit|p2b: Arcanine
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Arcanine|102/171
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798181522
+|switch|p2a: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798181525
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-damage|p2a: Rillaboom|126/195
+|move|p2a: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|8/100
+|-damage|p2a: Rillaboom|102/195|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2a: Rillaboom|47/195|[from] Recoil
+|
+|-heal|p1a: Garchomp|14/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|112/171|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|59/195|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798181529
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|90/100
+|move|p2b: Arcanine|Head Smash|p1b: Floette
+|-damage|p1b: Floette|30/100
+|move|p1b: Floette|Dazzling Gleam|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Arcanine|65/171
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Arcanine|75/171|[from] Grassy Terrain
+|-heal|p1b: Floette|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181529
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798181532
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Arcanine|Head Smash|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-heal|p2b: Arcanine|85/171|[from] Grassy Terrain
+|-heal|p1b: Floette|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181532
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798181535
+|move|p2b: Arcanine|Extreme Speed|p1b: Floette
+|-damage|p1b: Floette|14/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Arcanine|95/171|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181536
+|switch|p1b: Garchomp|Garchomp, L50, M|14/100
+|turn|6
+|
+|t:|1798181538
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p1b: Garchomp|20/100y|[from] Grassy Terrain
+|-heal|p2b: Arcanine|105/171|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798181540
+|move|p1b: Garchomp|Protect||[still]
+|-fail|p1b: Garchomp
+|move|p2b: Arcanine|Extreme Speed|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Arcanine|84/171|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|win|StockvishTyranitar

@@ -1,0 +1,216 @@
+|t:|1798183294
+|gametype|doubles
+|player|p1|Stockvishy|266|1753
+|player|p2|Opponent|266|1694
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798183303
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1798183306
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798183307
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798183309
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Annihilape|Rage Fist|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798183312
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Raichu|[spread] 
+|-activate|p1a: Annihilape|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798183315
+|move|p2b: Salamence|Hyper Voice|p1a: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Annihilape|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Annihilape|55/187
+|-damage|p1b: Raichu|95/137
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|101/187|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|12/100
+|-status|p2b: Salamence|par
+|
+|upkeep
+|
+|t:|1798183317
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798183320
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|76/204
+|
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Raichu|103/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|88/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798183322
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|91/100
+|move|p1b: Raichu|Zap Cannon|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1b: Raichu|111/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|97/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798183325
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Rillaboom|High Horsepower|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1b: Raichu|119/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|112/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798183326
+|switch|p2b: Basculegion|Basculegion, L50, M|6/100
+|turn|8
+|
+|t:|1798183328
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|20/100y
+|-status|p2a: Heatran|par
+|move|p2a: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Raichu|38/137
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Raichu|46/137|[from] Grassy Terrain
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|26/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798183329
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|9
+|
+|t:|1798183332
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Heatran|Flash Cannon|p1a: Arcanine
+|-damage|p1a: Arcanine|99/202
+|
+|-heal|p1b: Raichu|54/137|[from] Grassy Terrain
+|-heal|p1a: Arcanine|111/202|[from] Grassy Terrain
+|-heal|p2a: Heatran|32/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798183334
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Stockvishy

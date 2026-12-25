@@ -19,20 +19,24 @@ pub fn net(path: &str) -> &'static Net {
     let mut m = N.get_or_init(Default::default).lock().unwrap();
     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{e}")))))
 }
+/// Habits learned in this process, by the learner's name.
+pub fn habits() -> &'static Mutex<HashMap<String, crate::habit::Habit>> { static H: OnceLock<Mutex<HashMap<String, crate::habit::Habit>>> = OnceLock::new(); H.get_or_init(Default::default) }
 /// The judge a name stands for.
 pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::new(Rules { n: 0 }) } else { Box::new(NetJudge::new(net(name))) } }
 
-pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub policy: bool, r: Xoshiro, last: Option<f32> }
+pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
+    /// `habit=CAP`: learn the opponent's habits (`habit.rs`), kept for the whole run under this player's own settings, and let them weigh at most CAP.
+    pub cap: f32, key: String }
 impl Mg {
     pub fn new(spec: &str, seed: u64) -> Mg {
         let mut it = spec.split(':'); it.next();
-        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 1.0, pfloor: 1.0, pv: 0, psteps: 24, policy: false, r: Xoshiro::new(seed), last: None };
+        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 1.0, pfloor: 1.0, pv: 0, psteps: 24, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, _ => panic!("unknown setting {kv}") }
+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), _ => panic!("unknown setting {kv}") }
         }
         s
     }
@@ -44,7 +48,9 @@ impl Player for Mg {
         if l.len() == 1 { return l[0]; }
         if self.policy { let s = self.judge.see(b, true); let m: Vec<(Choice, f32)> = s.legal[side].iter().copied().zip(s.prior[side].iter().copied()).collect(); return take(&m, self.floor, &mut self.r); }
         let seed = self.r.next_u64();
-        let f = Search::new(self.judge.as_mut(), self.p.clone(), seed).run(&[(1.0, *b)], side, None);
+        let mut se = Search::new(self.judge.as_mut(), self.p.clone(), seed);
+        if self.cap > 0.0 { se.habit = Some(habits().lock().unwrap().entry(self.key.clone()).or_default().clone()); se.cap = self.cap; }
+        let f = se.run(&[(1.0, *b)], side, None);
         self.last = Some(f.value);
         take(&f.mix, self.floor, &mut self.r)
     }
@@ -53,6 +59,15 @@ impl Player for Mg {
         let seed = self.r.next_u64();
         let f = preview::preview(self.judge.as_mut(), &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, 0, seed);
         preview::take(&f.mix, self.pfloor, &mut self.r)
+    }
+    fn observe(&mut self, b: &Battle, side: usize, opp: Choice) {
+        if self.cap <= 0.0 || b.request != RequestKind::Move { return; }
+        let foe = 1 - side;
+        let s = self.judge.see(b, true);
+        let (legal, of) = crate::habit::facts(b, foe);
+        if legal != s.legal[foe] { return; }
+        let hit: Vec<bool> = legal.iter().map(|c| *c == opp).collect();
+        habits().lock().unwrap().entry(self.key.clone()).or_default().learn(&s.prior[foe], &of, &hit);
     }
     fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
     fn last_value(&self) -> Option<f32> { self.last }

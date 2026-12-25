@@ -75,7 +75,7 @@ if os.path.exists(os.path.join(a.data, f'live{T}.opt')):
     try: opt.load_state_dict(torch.load(os.path.join(a.data, f'live{T}.opt')))
     except Exception as e: say(f'optimiser state not loaded: {e}')
 say(f'live training starts from n{k}')
-for j in (k - 1, 0):   # opponents of the first arena
+for j in (k, k - 1, 0):   # opponents of the first arenas
     f = os.path.join(a.data, f'{N}{j}.bin')
     if j >= 0 and not os.path.exists(f) and os.path.exists(os.path.join(a.share, NETS, f'{N}{j}.bin')): shutil.copy(os.path.join(a.share, NETS, f'{N}{j}.bin'), f)
 seen = set()

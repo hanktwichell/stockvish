@@ -414,4 +414,13 @@ The ladder team itself rates 50.5 ± 3.5 at full strength on the ladder field in
 
 That is +6.8 ± 2.9 on the ladder field, all of it with the fast player, and -8.7 ± 2.8 on the held-out lists.
 
-Torkoal sun follows.
+**Torkoal sun (Dec 25): the search liked a change, fresh games barely did, so the ladder team stays.** Run: `results/forge/weather-torkoal-sun/`. `best.txt` has Assault Vest Rillaboom for Mega Delphox, White Herb Sneasler with Fake Out and Dire Claw, and Heat Wave for Eruption on Torkoal. It gained 8.7 ± 2.8 when it was chosen from three finalists. On fresh games:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) | All 1,160 |
+|---|---|---|---|---|---|---|
+| On the ladder | 48.3 | 50.0 | 55.0 | 51.5 | 50.6 | |
+| Changed | 50.5 | 50.5 | 56.0 | 54.5 | 52.5 | +1.8 ± 2.1 |
+
+It is a little ahead in all five sets, but within the noise, and it still wins only about half its games. The forge's own rule kept the change, because it asks only that the held-out lists agree.
+
+**All four runs together:** each found gains of about 5 to 12 points in its search, and none proved itself in the final games. Only dual weather's change kept its gain against the ladder's teams, and it lost more than that against tournament teams. One round of 9,000 games is good at throwing out bad ideas and poor at measuring small gains.

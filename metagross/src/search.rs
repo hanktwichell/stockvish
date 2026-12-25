@@ -102,10 +102,20 @@ pub struct Found {
     pub evals: u64,
 }
 
-pub struct Search<'a> { pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node> }
+pub struct Search<'a> {
+    pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>,
+    /// For closed sheets. For each world, the same position as the other side may imagine it: its own sets as in the world, ours
+    /// drawn again from what it can know. From these comes a guess at how a side that cannot see our sets will play (the average
+    /// of its strategies in the imagined games), and our strategy answers a mixture: `trust` of that guess, the rest an opponent
+    /// who sees everything and answers us as well as it can. So what we gain from surprise is used, and what we can lose by
+    /// leaning on the guess is bounded.
+    pub blind: Vec<Vec<Battle>>, pub trust: f32,
+    /// This opponent's habits (`habit.rs`) and the most they may weigh.
+    pub habit: Option<crate::habit::Habit>, pub cap: f32,
+}
 
 impl<'a> Search<'a> {
-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![] } }
+    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0 } }
 
     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
     fn worth(&mut self, t: &Battle) -> f32 { if t.ended { terminal(t) } else { self.judge.see(t, false).value } }
@@ -200,9 +210,50 @@ impl<'a> Search<'a> {
             let nd = self.fill(w.1, a, pr, 1);
             ws.push((w.0 / tot, nd));
         }
+        // the other side's play when it cannot see our sets: its strategies in the games it may imagine, averaged
+        let mut model: Vec<Option<Vec<f32>>> = vec![None; ws.len()];
+        if self.trust > 0.0 && !self.blind.is_empty() {
+            let blind = std::mem::take(&mut self.blind);
+            for (z, alts) in blind.iter().enumerate().take(ws.len()) {
+                let o = ws[z].1.a[foe].clone();
+                let mut sum = vec![0f32; o.len()];
+                let mut cnt = 0;
+                for t in alts {
+                    let s = self.judge.see(t, true);
+                    // its menu must be the world's; a position where that fails is not one it could imagine from here
+                    if !o.iter().all(|c| s.legal[foe].contains(c)) { continue; }
+                    let po: Vec<f32> = o.iter().map(|c| s.prior[foe][s.legal[foe].iter().position(|x| x == c).unwrap()]).collect();
+                    let (m2, p2) = cut(&s.legal[me], &s.prior[me], self.p.mine.min(8), 0, &mut self.r);
+                    let (a, pr) = if me == 0 { ([m2, o.clone()], [p2, po]) } else { ([o.clone(), m2], [po, p2]) };
+                    let nd = self.fill(*t, a, pr, 120);
+                    for (x, y) in sum.iter_mut().zip(&nd.mix[foe]) { *x += y }
+                    cnt += 1;
+                }
+                if cnt > 0 { for x in sum.iter_mut() { *x /= cnt as f32 } model[z] = Some(sum); }
+            }
+            self.blind = blind;
+        }
+        let mut trust = self.trust;
+        // this opponent's habits: the network's probabilities of its choices, tilted; mixed with the blind guess where both exist
+        if let Some(h) = self.habit.clone() {
+            let th = h.trust(self.cap);
+            if th > 0.0 {
+                for (z, w) in worlds.iter().enumerate() {
+                    let (legal, of) = crate::habit::facts(&w.1, foe);
+                    if legal != seen[z].legal[foe] { continue; }
+                    let q = h.probs(&seen[z].prior[foe], &of);
+                    let o = &ws[z].1.a[foe];
+                    let mut m: Vec<f32> = o.iter().map(|c| q[legal.iter().position(|x| x == c).unwrap()]).collect();
+                    let t: f32 = m.iter().sum::<f32>().max(1e-9);
+                    for x in m.iter_mut() { *x /= t }
+                    model[z] = Some(match model[z].take() { Some(bl) if trust > 0.0 => bl.iter().zip(&m).map(|(a, b)| (trust * a + th * b) / (trust + th)).collect(), _ => m });
+                }
+                trust = (trust + th).min(self.cap.max(self.trust));
+            }
+        }
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
-        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300);
+        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
         let (mut steps, mut deep) = (0usize, 0usize);
         let alone = n == 1 && self.p.steps == 0;
         let wt: Vec<f32> = ws.iter().map(|x| x.0).collect();
@@ -223,13 +274,13 @@ impl<'a> Search<'a> {
             if steps % 8 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 }
                 for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.5 } }
-                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60);
+                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust);
             }
         }
         if steps > 0 {
             for r in reg.iter_mut() { *r *= 0.2 }
             for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
-            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300);
+            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
@@ -241,7 +292,7 @@ impl<'a> Search<'a> {
 }
 
 /// Several games (worlds with weights) in which side `me` must play one strategy. Leaves the strategies in the nodes and returns side 0's value.
-fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize) -> f32 {
+fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32) -> f32 {
     let n = reg.len();
     let foe = 1 - me;
     let sign = if me == 0 { 1.0 } else { -1.0 };
@@ -258,7 +309,14 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
             let (m, y) = (&ms[q], &mut ys[q]);
             strategy(&z.1.reg[foe], y);
             let mut uy = vec![0f32; k];
-            for i in 0..n { let r = &m[i * k..(i + 1) * k]; u[i] += z.0 * r.iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>(); if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } } }
+            // what we meet in this world: the answering opponent, and with `trust` the one who cannot see our sets
+            let (wa, md) = match &model[q] { Some(md) => (1.0 - trust, Some(md)), None => (1.0, None) };
+            for i in 0..n {
+                let r = &m[i * k..(i + 1) * k];
+                u[i] += z.0 * wa * r.iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>();
+                if let Some(md) = md { u[i] += z.0 * trust * r.iter().zip(md.iter()).map(|(a, b)| a * b).sum::<f32>() }
+                if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } }
+            }
             let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
             // the other side wants side 0's value low when we are side 0, high when we are side 1
             let r = &mut z.1.reg[foe];
@@ -275,6 +333,8 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
         let k = z.1.a[foe].len();
         for j in 0..k { z.1.mix[foe][j] = sy[q][j] / tot }
         z.1.mix[me].copy_from_slice(mix);
+        // from here on the other side's strategy in the node is what we expect to meet
+        if let Some(md) = &model[q] { for j in 0..k { z.1.mix[foe][j] = (1.0 - trust) * z.1.mix[foe][j] + trust * md[j] } }
         for i in 0..n { v += z.0 * mix[i] * ms[q][i * k..(i + 1) * k].iter().zip(&z.1.mix[foe]).map(|(a, b)| a * b).sum::<f32>() }
     }
     v

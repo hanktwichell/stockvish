@@ -1,0 +1,158 @@
+|t:|1798184361
+|gametype|doubles
+|player|p1|Stockvishy|266|1664
+|player|p2|Opponent|1|1665
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798184370
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798184375
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Raichu|Volt Tackle|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2b: Garchomp|90/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798184377
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|turn|2
+|
+|t:|1798184382
+|move|p1b: Golisopod|Iron Head|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|84/100
+|move|p1a: Farigiraf|Psychic|p2a: Charizard
+|-damage|p2a: Charizard|55/100
+|move|p2a: Charizard|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|112/224
+|-damage|p1b: Golisopod|44/182
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|168/224|[from] item: Sitrus Berry
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798184383
+|switch|p1b: Archaludon|Archaludon, L50, F|196/196
+|move|p2b: Garchomp|Rock Slide|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Farigiraf|108/224
+|-damage|p1b: Archaludon|179/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2b: Garchomp|80/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798184387
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|44/100
+|move|p1b: Archaludon|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798184387
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798184392
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|73/100
+|-unboost|p2a: Floette|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Archaludon|Dragon Pulse|p2a: Floette
+|-immune|p2a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798184392
+|switch|p1a: Golisopod|Golisopod, L50, F|44/182
+|turn|5
+|
+|t:|1798184395
+|move|p2b: Kingambit|Sucker Punch|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Floette|Dazzling Gleam|p1b: Archaludon
+|-damage|p1b: Archaludon|131/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|-fieldend|move: Electric Terrain
+|upkeep
+|turn|6
+|
+|t:|1798184396
+|move|p2a: Floette|Light of Ruin|p1b: Archaludon
+|-damage|p1b: Archaludon|32/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Floette|45/100|[from] Recoil
+|move|p1b: Archaludon|Electro Shot|p2a: Floette|[from] lockedmove
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Kingambit|Low Kick|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Opponent
