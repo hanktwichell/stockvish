@@ -1,0 +1,109 @@
+|t:|1798198088
+|gametype|doubles
+|player|p1|Opponent|102|1973
+|player|p2|Stockvishy|266|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|teampreview|4
+|
+|t:|1798198097
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798198100
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Golisopod|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|54/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Garchomp|[spread] p2a,p2b
+|-supereffective|p2a: Garchomp|1
+|-enditem|p2a: Garchomp|Haban Berry|[eat]
+|-enditem|p2a: Garchomp|Haban Berry|[weaken]
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Garchomp|71/185
+|-damage|p2b: Golisopod|135/182
+|-damage|p1a: Regidrago|45/100|[from] item: Life Orb
+|move|p2a: Garchomp|Rock Slide|p1b: Talonflame|[spread] p1a,p1b
+|-supereffective|p1b: Talonflame|2
+|-damage|p1a: Regidrago|22/100
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|
+|upkeep
+|
+|t:|1798198101
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p1b: Gardevoir|Tough Claws|Trace|[from] ability: Trace|[of] p2b: Golisopod
+|turn|2
+|
+|t:|1798198103
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Gardevoir|Hyper Voice|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Farigiraf|140/224
+|-damage|p2b: Golisopod|97/182
+|move|p1a: Regidrago|Draco Meteor|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|1/182
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|12/100|[from] item: Life Orb
+|move|p2b: Golisopod|Iron Head|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|upkeep
+|
+|t:|1798198105
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798198107
+|move|p2b: Golisopod|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|16/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|72/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798198109
+|move|p2b: Golisopod|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|5/100
+|move|p2a: Farigiraf|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy
