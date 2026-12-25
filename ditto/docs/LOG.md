@@ -67,3 +67,8 @@
 - Dec 25, **the owner's goal: 2700 on random battles' ladder.** What stands in the way besides strength (the integrator's count from Showdown's public lists, 09:12 UTC): first place on this ladder is 1828 and Ditto, at about
   1860, already above it; its opponents average 1471, the best 1702. Holding 2700 against a pool of 1700 takes about 99.7% wins by the Elo formula. Ditto won 85% so far (131-23), so the aim in practice is as strong as possible:
   win rate at equal time against the version before, and fewer of the losses to people. Four of the 12 losses saved from v1.0 were read turn by turn: close games, no mistake in common.
+- **Rounds 5 and 6 with the larger network** (24,000 games each), against round 4's, sets open, 0.25 s a turn each: 54.0% ±4.6 and 51.5% ±4.2 (400 games each). Together a small lead that does not show; more
+  self-play alone adds next to nothing now. Round 7 was stopped for the settings below.
+- **Where the time goes** (one thread, 0.25 s a turn): with round 4's network about half on the network and its facts, a quarter on the simulator, a tenth on the menus, the rest on solving; with the larger one the
+  network takes 70%. Both are already written for the processor, so the next gain is sought in what the search looks at: menu sizes, share of exploring steps, samples of a turn's chance. These came from Salamence
+  and were not tuned for six a side.
