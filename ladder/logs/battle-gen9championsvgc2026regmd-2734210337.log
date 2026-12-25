@@ -1,0 +1,147 @@
+|t:|1798196946
+|gametype|doubles
+|player|p1|Opponent|102|1772
+|player|p2|Stockvishy|266|1965
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798196954
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798196956
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|84/100
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|119/155
+|move|p2a: Delphox|Psyshock|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p1a: Regidrago|flinch
+|
+|upkeep
+|
+|t:|1798196957
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798196959
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|49/155
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Delphox|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798196961
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798196964
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Delphox|Heat Wave|p1a: Heatran|[spread] 
+|-activate|p1b: Basculegion|move: Protect
+|-start|p1a: Heatran|ability: Flash Fire
+|
+|upkeep
+|turn|4
+|
+|t:|1798196966
+|move|p1b: Basculegion|Aqua Jet|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|60/160
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Delphox|Psyshock|p1b: Basculegion
+|-damage|p1b: Basculegion|42/100
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a
+|-miss|p1a: Heatran|p2b: Kingambit
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|17/160
+|
+|upkeep
+|turn|5
+|
+|t:|1798196968
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Delphox|[spread] 
+|-activate|p2a: Delphox|move: Protect
+|-miss|p1a: Heatran|p2b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|46/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|6
+|
+|t:|1798196971
+|switch|p2a: Torkoal|Torkoal, L50, M|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Basculegion|Aqua Jet|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|145/177
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|1/100
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Torkoal|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Torkoal|46/177
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798196971
+|switch|p2b: Delphox|Delphox-Mega, L50, M|17/160
+|turn|7
+|
+|t:|1798196974
+|move|p1b: Basculegion|Aqua Jet|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|move|p1a: Heatran|Earth Power|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|Opponent
