@@ -22,6 +22,11 @@ const CLIENT = { 'user-agent': 'stockvish-fairplay' };
 
 export const STATUSES = { new: 'To review', reviewing: 'Being reviewed', none: 'Closed: no concern', passed: 'Closed: passed on' } as const;
 export type Status = keyof typeof STATUSES;
+/**
+ * Only what the present detector found counts (or the demo's ready answers): another version measures on another scale,
+ * so its numbers can't be added to these. Older results wait here until their match is checked again.
+ */
+export const COUNTS = `m.version IN (?,'demo')`;
 export const OPEN = `('new','reviewing')`;
 
 export interface BattleIn { log: string; id?: string; format?: string; match?: string; last?: boolean; event?: string; link?: string; source: string; batch?: number }
@@ -50,6 +55,7 @@ export class Service extends EventEmitter {
     this.study = h.study; this.version = h.version; this.formats = h.formats; this.trouble = '';
     // A newer detector: check again what still has its log, so that everyone is measured the same way.
     const old = this.db.run("UPDATE matches SET state='waiting', due=0, tries=0 WHERE state='done' AND version NOT IN (?,'demo')", this.version).changes;
+    if (old) this.db.run('UPDATE accounts SET z=NULL, corrected=NULL, one_in=NULL, matches=0, decisions=0 WHERE id IN (SELECT r.account FROM results r JOIN matches m ON m.id=r.match WHERE m.version NOT IN (?,\'demo\'))', this.version);
     if (old) this.db.audit('system', `The detector changed to ${this.version}: checking ${old} matches again`);
   }
   stop() { this.stopped = true; this.timers.forEach(clearInterval); this.checkers.forEach(c => c.stop()); }
@@ -202,7 +208,7 @@ export class Service extends EventEmitter {
   looks(account: string): Look[] {
     const out: Look[] = [], sum = { decisions: 0, excess: 0, variance: 0 };
     let last: number | null | undefined;
-    for (const r of this.db.all('SELECT r.decisions, r.excess, r.variance, m.batch FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? ORDER BY m.turn', account)) {
+    for (const r of this.db.all(`SELECT r.decisions, r.excess, r.variance, m.batch FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? AND ${COUNTS} ORDER BY m.turn`, account, this.version)) {
       sum.decisions += r.decisions; sum.excess += r.excess; sum.variance += r.variance;
       if (last !== undefined && last !== null && last === r.batch) out[out.length - 1] = { ...sum }; else out.push({ ...sum });
       last = r.batch;
@@ -227,10 +233,10 @@ export class Service extends EventEmitter {
     if (s.corrected === null || s.corrected < REVIEW_AT) return;
     if (!a.status) this.open(id, 'system', 'The score passed the line for a review');
     // Decided once: only clearly more evidence than there was then brings it back.
-    else if ((a.status === 'none' || a.status === 'passed') && s.corrected >= (a.decided ?? 0) + 0.5) this.open(id, 'system', 'New matches raised the score well above where it was when this was closed');
+    else if ((a.status === 'none' || a.status === 'passed') && s.corrected >= (a.decided ?? 0) + 0.5) this.open(id, 'system', 'The score is now well above where it was when this was closed');
   }
   private totals(id: string) {
-    const t = this.db.get('SELECT COUNT(*) AS n, COALESCE(SUM(decisions),0) AS d FROM results WHERE account=?', id)!;
+    const t = this.db.get(`SELECT COUNT(*) AS n, COALESCE(SUM(r.decisions),0) AS d FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? AND ${COUNTS}`, id, this.version)!;
     this.db.run('UPDATE accounts SET matches=?, decisions=? WHERE id=?', t.n, t.d, id);
   }
   private open(id: string, by: string, why: string) {

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { Auth, token, type User } from './auth.ts';
 import { exportData, exportPage } from './export.ts';
 import { line, toId } from './log.ts';
-import { OPEN, STATUSES, type Service, type Status } from './service.ts';
+import { COUNTS, OPEN, STATUSES, type Service, type Status } from './service.ts';
 import type { Db, Row } from './db.ts';
 import type { Webhooks } from './webhooks.ts';
 
@@ -43,7 +43,7 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
   const admin = (u: User | null): User => { if (need(u).role !== 'admin') throw new Refuse(403, 'Only an admin can do this.'); return u!; };
 
   function matchesOf(id: string) {
-    return db.all('SELECT m.id, m.event, m.format, m.played, m.checked, m.version, m.why, r.opponent, r.decisions, r.excess, r.variance, r.open, r.given_up, r.picks, r.skipped, r.turns FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? ORDER BY m.played DESC, m.id DESC', id)
+    return db.all(`SELECT m.id, m.event, m.format, m.played, m.checked, m.version, m.why, r.opponent, r.decisions, r.excess, r.variance, r.open, r.given_up, r.picks, r.skipped, r.turns FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? AND ${COUNTS} ORDER BY m.played DESC, m.id DESC`, id, service.version)
       .map(m => ({ ...m, skipped: JSON.parse(m.skipped), turns: JSON.parse(m.turns), games: db.all('SELECT id, link, source, turns, winner FROM games WHERE match=? ORDER BY played, id', m.id) }));
   }
   const queue = () => ({
