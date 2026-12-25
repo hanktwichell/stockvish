@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:29:08.736Z",
+ "updated": "2026-12-25T00:29:59.790Z",
  "versions": [
   {
    "version": "1.0",
@@ -920,6 +920,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734044344",
+   "date": "2026-12-25T00:28:48.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1712,
+   "ratingAfter": 1729,
+   "oppRating": 1658,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Raichu",
+    "Staraptor",
+    "Gholdengo",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Arcanine-Hisui",
+    "Gholdengo",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734044344",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734044344.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734044344.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734044106",
    "date": "2026-12-25T00:28:07.000Z",
