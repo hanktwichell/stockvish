@@ -37,11 +37,11 @@ Commit messages from before that day use other numbers for some versions; the li
 
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
-games are played that way, and open sheets change who wins (Salamence v1.0 does 7 to 10 points better with them).
+games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
 ## Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1
 
-Running since December 25, 2026: the newest version of each engine, Dragonite `47d7aeb9`, Tyranitar `a47ea9f0` and Salamence `58886938`, played exactly like
+Played December 25, 2026: the newest version of each engine, Dragonite `47d7aeb9`, Tyranitar `a47ea9f0` and Salamence `58886938`, played exactly like
 the two rounds below. Open sheets: 675 sets of three, 2,025 games a match. Closed sheets: 10 games of every pairing, 2,250 games a match.
 
 Tyranitar v1.9 judges positions with a new network, taught largely by Salamence's. Salamence v1.1 corrects the length of sleep and four damage
@@ -52,6 +52,7 @@ estimates; its own tests show no gain in strength over v1.0.
 - **Salamence v1.1 beat Dragonite v1.8 1,130-895 (55.8% ± 2.5) with open sheets**, 393-282 in sets (58.2% ± 3.8), about the same as v1.0's 57.2%. See `results/salamence7/RESULTS.md`.
 - **Tyranitar v1.9 beat Dragonite v1.8 1,189-1,061 (52.8% ± 2.3) with closed sheets**. Dragonite did 5.6 points worse (± 2.8) than against v1.8. See `results/tyranitar10/RESULTS.md`.
 - **Tyranitar v1.9 beat Salamence v1.1 1,176-1,074 (52.3% ± 2.9) with closed sheets**, just within the error. They were level in rounds 1 to 5; Tyranitar's memory made the difference after that. See `results/salamence10/RESULTS.md`.
+- **Dragonite v1.8 beat Salamence v1.1 1,172-1,078 (52.1% ± 2.8) with closed sheets**, inside the error and about the same as against v1.0 (53.1%). See `results/salamence9/RESULTS.md`.
 
 ## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 with closed team sheets
 
