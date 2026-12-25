@@ -1,0 +1,184 @@
+|t:|1798224056
+|gametype|doubles
+|player|p1|Opponent|1|1836
+|player|p2|StockvishDragonite|170|1999
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798224064
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798224069
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|131/207
+|-unboost|p2a: Kingambit|spa|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Occa Berry|[eat]
+|-enditem|p1a: Whimsicott|Occa Berry|[weaken]
+|-damage|p1a: Whimsicott|27/100
+|move|p2a: Kingambit|Iron Head|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishDragonite|move: Toxic Spikes
+|
+|upkeep
+|turn|2
+|
+|t:|1798224073
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|30/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798224078
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798224082
+|switch|p2b: Glimmora|Glimmora, L50, F|159/159
+|-sideend|p2: StockvishDragonite|move: Toxic Spikes|[of] p2b: Glimmora
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|20/100y|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798224084
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|5
+|
+|t:|1798224088
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798224089
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|6
+|
+|t:|1798224093
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Whimsicott|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1b: Metagross|Psychic Fangs|p2b: Ceruledge
+|-damage|p2b: Ceruledge|31/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|75/178|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|44/100
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798224096
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Psychic Fangs|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Glimmora|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1798224097
+|switch|p1b: Glimmora|Glimmora, L50, F|1/100
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|8
+|
+|t:|1798224099
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|54/192
+|move|p1b: Glimmora|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/159
+|-unboost|p2b: Glimmora|spd|1
+|move|p2a: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Whimsicott
+|move|p2b: Glimmora|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|win|StockvishDragonite

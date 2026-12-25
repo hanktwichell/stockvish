@@ -45,6 +45,8 @@ Principles:
   - Green is for actions, blue is you (player 1), red is the opponent or a loss, buff marks the engine's answer. Use the tokens, not new hex values.
   - Headings are Besley, everything else Source Sans 3. Both are self-hosted in `web/fonts/` (SIL Open Font License), so the app still works offline.
   - Headings, buttons, labels and placeholders take no full stop.
+- **Licence**: the project's, GNU AGPL 3 (the owner's choice, Dec 25). Packages bundled into the web build keep theirs: `build:web` writes their notices to
+  `site/LICENSES.txt` and stops if one has none.
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
 
@@ -69,7 +71,14 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
   - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
   - It is sticky except on a phone, so `app.js` keeps its height in `--bar` and `scroll-padding-top` uses it: a jump to a card lands below the bar, whatever height it has wrapped to.
-- **Engine names.** People see "Stockvish Dragonite" (the Engine project's Rust simulator; the owner names the models) and "built-in search" (this app's TypeScript search). "Dragonite" alone only appears where it can't be the Pokémon: the Engine menu, the progress bar, the review header. Ids and stored values stay `rust` and `ts`, which the desktop app relies on; these docs and the code say Rust and TS.
+- **Engine names.** People see "Stockvish Dragonite" (the Engine project's Rust simulator), "Stockvish Salamence" (the owner names the models) and "built-in search" (this app's TypeScript search). "Dragonite" or "Salamence" alone only appears where it can't be the Pokémon: the Engine menu, the progress bar, the review header, the tags in Compare engines. Ids and stored values are `rust` (Dragonite), `salamence` and `ts`; the desktop app relies on the first and the last. These docs and the code say Rust and TS.
+- **Who finds the best move.** Dragonite, unless somebody picks Salamence in the Engine menu.
+  - Salamence wins their matches on open sheets, so the first plan was to have it answer there by itself. But the app's users play people, and against people's real replies its plays are worse than Dragonite's ([BENCHMARKS.md](BENCHMARKS.md#salamence-in-the-browser)). An engine match alone can't pick the engine that advises a player.
+  - Only Best move and Compare engines ask Salamence. The marks, the fair play check and the eval bar are fitted to Dragonite's win chances, and team preview's quick games did better than an engine's own preview.
+  - Salamence runs in a copy of the Engine's worker with one function swapped (`salamence-worker.ts`), so it takes the same questions and the page treats both alike. `salamence/` is the few lines around it.
+  - `npm run build:salamence` works on a copy of `../salamence` (`salamence/vendor/`, not committed) and changes what WebAssembly needs: the clock, the network inside the module, no `mul_add` (a slow library call there; without it Salamence simulates about 1.5 times as much), and plays to value on request. It stops if one of those places has changed.
+  - It loads with its first question (2 MB) and isn't in the offline list. If it can't load, Dragonite answers and the card says so.
+  - The desktop app has its own Dragonite, native and on several threads, so there the server doesn't offer Salamence (`VGC_ENGINE_DIST`).
 - **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
   - Best move: the play, the "why" lines, and the win chance as a large number.

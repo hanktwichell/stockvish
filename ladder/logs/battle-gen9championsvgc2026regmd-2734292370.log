@@ -1,0 +1,130 @@
+|t:|1798215487
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2036
+|player|p2|Opponent|1|1943
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798215501
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798215507
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Charizard|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Raichu|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798215512
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Sneasler|Gunk Shot|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798215513
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|turn|3
+|
+|t:|1798215519
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|90/100
+|-damage|p1b: Raichu|120/137|[from] ability: Rough Skin|[of] p2a: Garchomp
+|cant|p2a: Garchomp|flinch
+|move|p2b: Charizard|Heat Wave|p1b: Raichu|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Ceruledge|Bitter Blade|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|32/100
+|-damage|p1a: Ceruledge|132/150|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798215519
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1798215525
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Garchomp|Earthquake|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-immune|p2b: Charizard
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798215530
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

@@ -1,0 +1,161 @@
+|t:|1798236742
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1979
+|player|p2|Opponent|266|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798236750
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798236753
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1a: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Froslass|73/100
+|-damage|p2b: Heatran|91/100
+|move|p2b: Heatran|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798236755
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|2
+|
+|t:|1798236757
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|32/100
+|move|p2a: Froslass|Blizzard|p1b: Ceruledge|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|145/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798236759
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2b: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|58/192
+|-damage|p2b: Basculegion|77/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798236760
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798236762
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|10/192
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|44/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1b: Ceruledge|178/178|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798236764
+|switch|p2a: Heatran|Heatran, L50, M|91/100
+|turn|5
+|
+|t:|1798236767
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Heatran
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1798236767
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798236769
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798236771
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|101/207
+|-damage|p2b: Basculegion|59/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishDragonite

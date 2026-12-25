@@ -3,7 +3,7 @@ name = "versus"
 version = "0.1.0"
 edition = "2021"
 description = "Internal matches between the repository's two engines, refereed by engine/'s simulator"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [dependencies]
 vgc = { path = "../engine" }

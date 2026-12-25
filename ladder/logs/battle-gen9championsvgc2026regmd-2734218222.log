@@ -1,0 +1,164 @@
+|t:|1798199143
+|gametype|doubles
+|player|p1|Opponent|169|2027
+|player|p2|StockvishDragonite|170|2115
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798199152
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798199154
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|72/192
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798199155
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1798199157
+|switch|p2b: Glimmora|Glimmora, L50, F|159/159
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Whimsicott|Moonblast|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|132/159
+|move|p1b: Tyranitar|Rock Slide|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|16/178
+|-damage|p2b: Glimmora|71/159
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|60/178|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2a: Ceruledge|49/178|[from] Sandstorm
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798199157
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|-status|p1a: Farigiraf|psn
+|turn|3
+|
+|t:|1798199159
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Tyranitar|Rock Slide|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|93/100 psn|[from] Sandstorm
+|-damage|p1a: Farigiraf|81/100 psn|[from] psn
+|upkeep
+|
+|t:|1798199162
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|72/192
+|turn|4
+|
+|t:|1798199165
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Glimmora|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|28/100 psn
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|52/100 psn|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2a: Ninetales
+|-damage|p2a: Ninetales|95/149
+|move|p1b: Tyranitar|Knock Off|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2b: Glimmora|Focus Sash|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|40/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798199165
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|72/192
+|turn|5
+|
+|t:|1798199168
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ninetales
+|-damage|p2a: Ninetales|32/149
+|-start|p2a: Ninetales|move: Heal Block
+|move|p1b: Tyranitar|Rock Slide|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|28/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798199170
+|move|p1a: Farigiraf|Psychic Noise|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

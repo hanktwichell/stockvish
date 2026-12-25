@@ -1,5 +1,16 @@
 # For the integrator: Stockvish Salamence
 
+## v1.2
+- **Build it from commit `975289046`**: that source made the program that was tested (sha256 `dcfd8849e737b556f9725fb92c1e84cea39365a975119d687753002d3e2ffe28` on the machine it was tested on). Later commits on the branch change documents and results only. The network is v1.0's.
+- **It needs new settings, or it plays without what makes it stronger:**
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1"`
+  - player: `eng:2000:cts:pv=7200:ad:mem=FILE:mw=0.9/4:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: one memory file for the account, kept between sessions, started empty. **It holds players' names: never in the repository.** It should be Salamence's own: `own` is about how its plans did, not another engine's.
+- `pv=7200`: at `pv=8000` the slowest preview in 1,200 games was 8.7 s. 7200 was not played in a match.
+- Against v1.1 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 719 wins against 660, +4.9 [+1.3, +8.5] points. v1.1 played those without memory. Where the same two teams met 60 times: 153 of 240 against 112.
+- Not tested: people, the older four engines, Dragonite v1.8 and Tyranitar v1.9, several games at once on one memory file.
+- The licence line in `Cargo.toml` and `panel/Cargo.toml` is now AGPL-3.0-only.
+
 ## v1.1
 - **Build it from commit `58886938b`, "Salamence 1.1"**, not from a later one or from main: that source made the program that was tested (sha256 `0b6be9ec2d2f8b853d8aa00d0aa88bffbf8873f26adb9d3140267c70944a3956` on the machine it was tested on). Network and settings are v1.0's.
 - Against v1.0 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 660 wins against 653, +0.6 ± 3.6 points. **Not shown to be stronger.** The reason to take it is the corrections: sleep, four damage estimates, and both faults below.
@@ -18,7 +29,7 @@
 ## Build and run
 1. `cd salamence && RUSTFLAGS="-C target-cpu=native" cargo build --release`, **on the machine that will play**. The program picks up the
    processor's matrix tiles (AMX) by itself, but the rest is fixed at build time.
-2. Harness player: `eng:2000:cts:pv=8000:ad:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`. No `mem=` (see above): it keeps nothing between games.
+2. Harness player: `eng:2000:cts:pv=8000:ad:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`. That is v1.0 and v1.1, which keep nothing between games; v1.2's is above.
 3. One core a game, about 60 MB. No GPU. At 2,000 ms a move the slowest answer in the matches here was about 2.2 s, and 8.5 s at the preview:
    for a hard limit of 8 s at the preview use `pv=7400`.
 
