@@ -1,0 +1,157 @@
+|t:|1798192165
+|gametype|doubles
+|player|p1|Opponent|169|1922
+|player|p2|StockvishTyranitar|170|2124
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798192173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|217/217
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|1
+|
+|t:|1798192176
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|73/172
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Charizard|62/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798192178
+|move|p1b: Charizard|Weather Ball|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|134/171
+|move|p2b: Arcanine|Flare Blitz|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798192179
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798192181
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2b: Arcanine
+|-damage|p2a: Kingambit|116/207
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798192182
+|switch|p2b: Annihilape|Annihilape, L50, M|217/217
+|turn|4
+|
+|t:|1798192184
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Annihilape|[spread] p2a
+|-activate|p2b: Annihilape|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/207
+|move|p1a: Farigiraf|Psychic Noise|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798192185
+|switch|p1a: Whimsicott|Whimsicott, L50, M|1/100
+|turn|5
+|
+|t:|1798192188
+|move|p2b: Annihilape|Protect||[still]
+|-fail|p2b: Annihilape
+|move|p1a: Whimsicott|Encore|p2b: Annihilape
+|-start|p2b: Annihilape|Encore
+|move|p1b: Regidrago|Dragon Energy|p2b: Annihilape
+|-damage|p2b: Annihilape|48/217
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|102/217|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798192188
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798192189
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Annihilape|Protect||[still]
+|-fail|p2b: Annihilape
+|move|p1b: Regidrago|Dragon Energy|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|win|Opponent
