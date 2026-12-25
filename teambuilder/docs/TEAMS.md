@@ -44,7 +44,7 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 | `../../teams/added/weather-charizard-sun.txt` | Charizard, Indeedee-F, Metagross, Regidrago, Sneasler, Whimsicott | 55.6 ± 3.0 | 54.6 |
 | `../../teams/added/weather-torkoal-sun.txt` | Delphox, Farigiraf, Kingambit, Sneasler, Staraptor, Torkoal | 49.5 ± 2.9 | 45.7 |
 
-- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 447-348 in real matches.
+- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 477-366 in real matches.
 - **Charizard was the closest pick.** The version with Garchomp and Kingambit won 70% against our bots on the ladder, but that came from the games against v1.3 (110-22). Against v1.4 it won 66 of 116, just what the ratings expect. It rates 54.0 in the simulator and 47.6 by real matches.
 - **Torkoal is weak on every measure**, and this is the best of eight Torkoal teams. Opponents with these six won 36% against our bots.
 - The best teams of a large test are partly lucky, so expect a little less than these numbers. Spreads are guesses.
@@ -85,7 +85,7 @@ The first three are level within the noise.
 
 The first test had the fast spreads about 3 points ahead; the second did not repeat it. All three are level within the noise. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon.
 
-**Against people the order is different.** By 18,609 real matches at 146 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (62 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 3%, and the Froslass teams are last (44% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
+**Against people the order is different.** By 20,003 real matches at 150 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (61 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 2%, and the Froslass teams are last (43% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
 
 The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
 
