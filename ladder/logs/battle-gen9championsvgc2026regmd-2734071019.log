@@ -1,0 +1,112 @@
+|t:|1798163593
+|gametype|doubles
+|player|p1|Opponent|102|1619
+|player|p2|StockvishSalamence|1|1622
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798163601
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|turn|1
+|
+|t:|1798163603
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p2a: Gardevoir|Liquid Voice|Trace|[from] ability: Trace|[of] p1b: Primarina
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1798163604
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Gengar|atk|1
+|turn|2
+|
+|t:|1798163607
+|move|p2b: Gengar|Sludge Bomb|p1b: Incineroar
+|-damage|p1b: Incineroar|41/100
+|-status|p1b: Incineroar|psn
+|move|p2a: Gardevoir|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Farigiraf|83/100
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798163608
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798163611
+|move|p1a: Farigiraf|Psyshock|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|13/135
+|move|p2a: Gardevoir|Expanding Force|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Gengar|Shadow Ball|p1a: Farigiraf
+|-immune|p1a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798163614
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|move|p1a: Farigiraf|Psyshock|p2b: Incineroar
+|-immune|p2b: Incineroar
+|move|p2a: Gardevoir|Hyper Voice|p1a: Farigiraf
+|-damage|p1a: Farigiraf|59/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798163616
+|move|p1a: Farigiraf|Psyshock|p2b: Incineroar
+|-immune|p2b: Incineroar
+|move|p2a: Gardevoir|Hyper Voice|p1a: Farigiraf
+|-damage|p1a: Farigiraf|35/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|60/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishSalamence

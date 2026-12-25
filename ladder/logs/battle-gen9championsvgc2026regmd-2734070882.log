@@ -1,0 +1,105 @@
+|t:|1798163568
+|gametype|doubles
+|player|p1|Opponent|1|1713
+|player|p2|StockvishDragonite|170|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798163577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798163581
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Archaludon
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|43/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798163581
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|turn|2
+|
+|t:|1798163584
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Basculegion|Wave Crash|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|122/168
+|-damage|p1a: Basculegion|35/100|[from] Recoil
+|move|p2b: Sneasler|Dire Claw|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798163585
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|turn|3
+|
+|t:|1798163587
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Sneasler|110/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1b: Pelipper
+|-damage|p1b: Pelipper|42/100
+|move|p1b: Pelipper|Muddy Water|p2a: Dragonite|[spread] p2a
+|-miss|p1b: Pelipper|p2b: Sneasler
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|95/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798163589
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Dragonite|Dragon Pulse|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|StockvishDragonite

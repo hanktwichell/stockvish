@@ -1,0 +1,192 @@
+|t:|1798163281
+|gametype|doubles
+|player|p1|Opponent|1|1696
+|player|p2|Stockvishy|266|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798163289
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798163291
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Salamence|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Pelipper|59/100
+|-damage|p1b: Golisopod|68/100
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|137/207
+|-heal|p1b: Golisopod|87/100|[from] drain|[of] p2b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|47/100
+|-damage|p2b: Kingambit|117/207|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798163294
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Pelipper|Hurricane|p2a: Salamence
+|-damage|p2a: Salamence|97/172
+|-start|p2a: Salamence|confusion
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|55/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2b: Kingambit|97/207|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|61/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798163298
+|-activate|p2a: Salamence|confusion
+|move|p2a: Salamence|Draco Meteor|p1b: Archaludon|[miss]
+|-miss|p2a: Salamence|p1b: Archaludon
+|move|p1b: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Pelipper|Hurricane|p2a: Salamence
+|-damage|p2a: Salamence|24/172
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798163300
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798163303
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|-activate|p2a: Salamence|confusion
+|move|p2a: Salamence|Draco Meteor|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Pelipper
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|73/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798163304
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798163306
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Basculegion|Aqua Jet|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|159/204
+|
+|-weather|none
+|-heal|p2b: Rillaboom|171/204|[from] Grassy Terrain
+|-heal|p1b: Archaludon|80/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|86/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798163307
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|6
+|
+|t:|1798163309
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Archaludon|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|80/204
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|15/204|[from] Recoil
+|
+|-heal|p1b: Archaludon|92/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|98/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|27/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798163310
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|47/100
+|turn|7
+|
+|t:|1798163312
+|move|p2b: Rillaboom|Grassy Glide|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|41/100
+|move|p1b: Archaludon|Aura Sphere|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|60/202
+|move|p2a: Arcanine|Head Smash|p1a: Golisopod|[miss]
+|-miss|p2a: Arcanine|p1a: Golisopod
+|move|p1a: Golisopod|Iron Head|p2a: Arcanine
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|39/204|[from] Grassy Terrain
+|-heal|p1a: Golisopod|47/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798163314
+|move|p2b: Rillaboom|Grassy Glide|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|40/100
+|move|p1b: Archaludon|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

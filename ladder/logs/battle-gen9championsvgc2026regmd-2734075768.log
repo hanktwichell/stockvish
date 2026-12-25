@@ -1,0 +1,147 @@
+|t:|1798164481
+|gametype|doubles
+|player|p1|Opponent|102|1660
+|player|p2|StockvishTyranitar|170|1903
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798164489
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798164492
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|90/100
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|166/178
+|cant|p1a: Regidrago|flinch
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798164495
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|10/151
+|-unboost|p1a: Regidrago|spa|2
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|44/100
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|55/178
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798164495
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798164498
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|151/182
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|move|p2a: Ninetales|Encore|p1a: Primarina
+|-start|p1a: Primarina|Encore
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|66/178 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798164500
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|45/100
+|-damage|p2b: Staraptor|119/182|[from] Recoil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|128/182
+|-damage|p1b: Rillaboom|91/100|[from] Recoil
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|139/182|[from] Grassy Terrain
+|-heal|p1a: Primarina|51/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|57/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798164502
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|2/100
+|-damage|p2b: Staraptor|87/182|[from] Recoil
+|move|p1b: Rillaboom|High Horsepower|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|41/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|86/182|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-heal|p2a: Ceruledge|89/182|[from] drain|[of] p1a: Primarina
+|faint|p1a: Primarina
+|
+|-weather|none
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|100/182|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798164504
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Rillaboom
+|-damage|p1b: Rillaboom|79/100
+|move|p2b: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Staraptor|33/182|[from] Recoil
+|
+|win|StockvishTyranitar

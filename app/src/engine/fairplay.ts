@@ -3,9 +3,11 @@
  *
  * After Ken Regan's method for chess. Playing well isn't evidence by itself: some positions play themselves, and good
  * people find good moves. So there are two models of how likely each legal play is in a position, one fitted to
- * tournament and top ladder players, one to engines (scripts/fairplay, fairplay-model.json). A decision's evidence is
- * how much likelier the play is for the engine, in bits. The human model also says how much evidence a person would
- * give by chance in the very same positions, which turns the sum into "how unusual is this for a person".
+ * tournament and top ladder players, one to engines, other people's bots and simulated people who follow Stockvish
+ * (scripts/fairplay, fairplay-model.json). A decision's evidence is how much likelier the play is from
+ * somebody who asks an engine on some turns, in bits, and turns on which people often go wrong count more. The human
+ * model also says how much evidence a person would give by chance in the very same positions, which turns the sum into
+ * "how unusual is this for a person".
  *
  * It says how unusual, never that somebody cheated. How often it's wrong is in docs/BENCHMARKS.md, "Fair play".
  */
@@ -18,6 +20,8 @@ import model from './fairplay-model.json' with { type: 'json' };
 const EPS = 3e-4;
 /** No turn counts for more than 8 to 1, whatever the models say: a rebuilt position can be wrong. */
 const CAP = 3;
+/** Somebody with an engine at hand asks it on this share of the turns, for all we know; `stake` is what people give up on an average turn (scripts/fairplay/model.py). */
+const { help: HELP, stake: STAKE } = model;
 const capped = (bits: number) => Math.max(-CAP, Math.min(CAP, bits));
 const PROTECTS = /: (Mega Evolve \+ )?(Protect|Detect|Spiky Shield|King's Shield|Baneful Bunker|Silk Trap|Burning Bulwark)\b/;
 const odds = (p: number) => { const x = Math.min(0.98, Math.max(0.02, p)); return Math.log(x / (1 - x)); };
@@ -47,14 +51,24 @@ function chances(x: number[][], w: number[]): number[] {
 /** What the page shows about the study: everything in the model file but the plays' weights. */
 export const fairStudy = (({ weights: _, ...rest }) => rest)(model);
 
+/**
+ * How much a turn counts: more where people typically give up more, by the engine's values. That's where help pays.
+ * It goes by the position alone, not by what was played.
+ */
+export function stakes(x: number[][]): number {
+  const usual = x.reduce((t, f) => t + (Math.exp(f[0]) - EPS) * f[1] / 10, 0);
+  return Math.max(0.4, Math.min(1.6, Math.sqrt(Math.max(usual, 0) / STAKE)));
+}
+
 export interface Evidence { bits: number; mean: number; variance: number }
 /**
- * A decision's evidence for an engine in bits, and what a strong person would give there: the mean and the variance.
+ * A decision's evidence for an engine's help in bits, and what a strong person would give there: the mean and the variance.
  * Only for a decision whose one play is known (clear()): the chances of several plays added up would count against the player.
+ * Somebody who asks on some turns plays like a person on the others. So a human play says little against help, and an engine's play much for it.
  */
 export function evidenceOf(d: Decision, weights: { people: number[]; engines: number[] } = model.weights): Evidence {
   const x = facts(d), person = chances(x, weights.people), engine = chances(x, weights.engines), did = d.played[0];
-  const each = person.map((p, i) => capped(Math.log2(Math.max(engine[i], 1e-300) / Math.max(p, 1e-300)))), mean = person.reduce((t, p, i) => t + p * each[i], 0);
+  const weight = stakes(x), each = person.map((p, i) => weight * Math.log2(1 - HELP + HELP * 2 ** capped(Math.log2(Math.max(engine[i], 1e-300) / Math.max(p, 1e-300))))), mean = person.reduce((t, p, i) => t + p * each[i], 0);
   return { bits: each[did], mean, variance: person.reduce((t, p, i) => t + p * each[i] ** 2, 0) - mean ** 2 };
 }
 
@@ -115,7 +129,10 @@ export function scoreOf(excess: number, variance: number, decisions: number) {
   return { z, oneIn: Math.min(1 / tail(z), (count + 1) / (highest.filter(x => x >= z).length + 1)), caught: between(model.caught as [number, number][], decisions), followed: between(model.followed as [number, number][], decisions) };
 }
 
-/** Check one player's games (`player`), or both players of every game. Only open team sheets: that's what was measured. */
+/** Was the check measured on this regulation? A best-of-three format is the same regulation. */
+export const measured = (formatId: string) => model.formats.includes(formatId.replace(/bo\d$/, ''));
+
+/** Check one player's games (`player`), or both players of every game. Only open team sheets and the regulations in the model file: that's what was measured. */
 export async function checkFairPlay(engine: RustEngine, games: { id: string; load: () => Promise<{ replay: ReplayData; factory: SetFactory }> }[], player: string | undefined,
   onProgress?: (msg: string, frac: number) => void, o: DecisionOptions = {}): Promise<FairReport> {
   const t0 = Date.now(), people = new Map<string, FairPerson>(), left: FairReport['left'] = [];
@@ -135,6 +152,7 @@ export async function checkFairPlay(engine: RustEngine, games: { id: string; loa
       const loaded = read[g];
       if ('error' in loaded) throw new Error(loaded.error);
       const { r, factory } = loaded, id = r.id || game.id;
+      if (!measured(r.formatId)) throw new Error('not checked: the check was only measured on Champions Reg M-C and M-D');
       if (!r.sets[0] || !r.sets[1]) throw new Error('closed team sheets: the check was only measured on open ones');
       const sides = ([0, 1] as const).filter(s => !player || toId(r.players[s]) === toId(player));
       if (!sides.length) throw new Error(`${player} didn't play in it`);

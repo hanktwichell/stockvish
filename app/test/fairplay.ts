@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory } from '../src/data/sets.ts';
 import { parseReplay } from '../src/data/replay.ts';
-import { checkFairPlay, clear, evidenceOf, fairStudy, scoreOf, tail } from '../src/engine/fairplay.ts';
+import { checkFairPlay, clear, evidenceOf, facts, fairStudy, measured, scoreOf, stakes, tail } from '../src/engine/fairplay.ts';
 import { MatchGuesses, type Decision } from '../src/engine/decisions.ts';
 import type { RustEngine } from '../src/engine/rust-search.ts';
 
@@ -15,10 +15,13 @@ const d: Decision = {
 // From scripts/fairplay/model.py: evidence() on the same decision with these weights.
 const weights = { people: [0.7, -0.3, -0.8, -0.6, -0.6, 0.9, 0.7, 0.6, -0.5, -0.1], engines: [0.4, -0.7, -0.4, -1, 0.4, 0.3, 0.4, 0.8, 0.4, 0.1] };
 const near = (a: number, b: number, what: string) => assert.ok(Math.abs(a - b) < 1e-4, `${what}: ${a}, expected ${b}`);
-const PYTHON = { bits: [0.86666, -1.34604, -2.4733], mean: -0.46314, variance: 1.43722 };
+const PYTHON = { bits: [0.24512, -0.21536, -0.30037], mean: -0.02117, variance: 0.05495 };
 for (const [i, want] of PYTHON.bits.entries()) near(evidenceOf({ ...d, played: [i] }, weights).bits, want, `evidence of play ${i}`);
 near(evidenceOf(d, weights).mean, PYTHON.mean, 'mean'); near(evidenceOf(d, weights).variance, PYTHON.variance, 'variance');
 assert.ok(PYTHON.mean < 0, "a person's own plays speak against an engine on average");
+// Help on some turns: a human play says little against it. And a turn where people go wrong counts for more.
+assert.ok(PYTHON.bits.every(b => b > 1.6 * Math.log2(0.75))); const easy = { ...d, plays: d.plays.map((p, i) => ({ ...p, human: i ? 0 : 1 })) };
+assert.ok(stakes(facts(easy)) < stakes(facts(d)) && stakes(facts(d)) <= 1.6);
 
 // Several plays that fit the log, or a Pokémon that never acted: not judged.
 assert.deepEqual([[[0], true], [[0, 2], true], [[0], false]].map(([played, whole]) => clear({ played, whole } as Decision)), [true, false, false]);
@@ -29,7 +32,7 @@ const v = fairStudy.variance;
 assert.ok(scoreOf(40, 60 * v, 60).oneIn <= fairStudy.people.count + 1, 'no rarer than one in the people tested');
 assert.equal(scoreOf(0, 0, 0).z, 0);
 assert.ok(scoreOf(10, 20 * v, 20).z > scoreOf(10, 80 * v, 80).z, 'the same excess over more turns is less unusual');
-assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 12 * v, 12).followed < fairStudy.least, 'one match is too little');
+assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 12 * v, 12).followed < fairStudy.least, 'one match is too little to call it usual');
 
 // A whole check with a stand-in engine that likes the first legal play best.
 const LOG = (sheets: boolean) => ['|gametype|doubles', '|player|p1|Ann|1|', '|player|p2|Ben|2|', '|gen|9', '|tier|[Gen 9 Champions] VGC 2026 Reg M-D', '|poke|p1|Garchomp, L50|', '|poke|p1|Sneasler, L50|', '|poke|p2|Heatran, L50|', '|poke|p2|Rillaboom, L50|', '|teampreview|4',
@@ -49,6 +52,9 @@ const game = (id: string, sheets = true) => ({ id, load: async () => ({ replay: 
 const both = await checkFairPlay(engine, [game('one'), game('two'), game('shut', false)], undefined);
 assert.deepEqual(both.people.map(p => [p.name, p.games.length, p.decisions, p.skipped]).sort(), [['Ann', 2, 4, { 'nothing in the log': 2 }], ['Ben', 2, 2, { 'a Pokémon never got to act': 2, 'nothing in the log': 2 }]], 'a match adds up; a flinch hides a choice');
 assert.deepEqual(both.left.map(x => x.id), ['shut'], 'closed sheets were not measured');
+assert.deepEqual(['gen9championsvgc2026regmd', 'gen9championsvgc2026regmcbo3', 'gen9championsvgc2026regmb', 'gen9vgc2025regi'].map(measured), [true, true, false, false]);
+const older = await checkFairPlay(engine, [{ id: 'older', load: async () => ({ replay: parseReplay(LOG(true), { formatId: 'gen9championsvgc2026regmb' }), factory }) }], undefined);
+assert.ok(!older.people.length && /not checked/.test(older.left[0].why), 'nor were other regulations');
 const best = asked.filter(m => m.op === 'best');
 assert.ok(best.every(m => m.sheets === 'open' && m.plays.length > 5), 'every legal play gets a value');
 assert.ok(new Set(best.slice(0, 2).map(m => m.teams.join())).size === 2 && new Set(best.slice(0, 2).map(m => m.seed)).size === 2, 'a second look with other stat points');

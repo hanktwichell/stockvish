@@ -18,7 +18,7 @@ import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
-import { checkFairPlay, fairStudy } from './engine/fairplay.ts';
+import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
@@ -324,6 +324,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const format = getFormat(String(body.format || '')).id, count = Math.min(60, Math.max(1, Number(body.count) || 30));
     const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (!sources.length && !user) throw new Error('Paste replay links, or type a Showdown username.');
+    if (!sources.length && !measured(format)) throw new Error(`The check was only measured on Champions Reg M-C and M-D, not on ${getFormat(format).name}. Pick one of those at the top.`);
     const job = startJob('fair-play', async prog => {
       let list = sources;
       if (!list.length) {

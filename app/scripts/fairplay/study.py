@@ -1,12 +1,12 @@
 """Fair play study, step 2: how well do the best people play, how do engines differ, and how often is the check wrong?
 
-    python3 scripts/fairplay/study.py [--write]     reads cache/fairplay (extract.ts, people.py, advice.ts); --write makes src/engine/fairplay-model.json
+    python3 scripts/fairplay/study.py [--write]     reads cache/fairplay (extract.ts, people.py, advice.ts, play.ts); --write makes src/engine/fairplay-model.json
 
 Only turns where the log shows exactly one play count. If several fit (Follow Me drew it, a Pokémon fainted before it
 could act), adding their chances up would count as evidence against the player.
 
 Every number about a person comes from models and thresholds made without that person, every number about an engine
-from an engine model that never saw that engine. The same team in two events is taken as one person.
+or a bot from an engine model that never saw it, every number about a simulated match from one without that match. The same team in two events is taken as one person.
 """
 import collections, datetime, glob, json, sys
 import numpy as np
@@ -20,7 +20,8 @@ seen = collections.Counter('one play' if r['w'] and len(r['y']) == 1 else 'sever
 rows = [r for r in rows if r['w'] and len(r['y']) == 1]
 def who(r):
     g = games[r['g']]
-    return g['kind'][r['s']] if g['src'] == 'bots' else 'top ladder' if g['src'] == 'ladder' else 'tournament'
+    if g['src'] == 'closed': return 'closed, person' if g['kind'][r['s']] == 'person' else 'closed, bot'
+    return g['kind'][r['s']] if g['src'] in ('bots', 'external', 'sim') else 'top ladder' if g['src'] == 'ladder' else 'tournament'
 def match(r):
     g = games[r['g']]
     return (g.get('match') or links[r['g']]['match'] or g['g'], g['players'][r['s']])
@@ -53,7 +54,7 @@ def of(name, default=None): return np.array([games[r['g']].get(name, default) fo
 place = np.array([(games[r['g']].get('place') or [999, 999])[r['s']] or 999 for r in rows])
 won = of('won') == np.array([r['s'] for r in rows]); bracket = of('phase', '') == 'bracket'; game = of('game', 0); reg = np.array([r['g'].split('-')[0].replace('gen9championsvgc2026', '').replace('bo3', '') for r in rows])
 # Whom to draw when working out an error: people; for the few engines, their matches.
-units = np.array([str(p) if k not in ENGINES + ['otherbot', 'unknown'] else str(match(r)) for p, k, r in zip(person, kind, rows)])
+units = np.array([str(p) if k not in ENGINES + ['otherbot', 'unknown', 'outside', 'closed, bot', 'follower', 'half follower', 'simulated person'] else str(match(r)) for p, k, r in zip(person, kind, rows)])
 def boot(a, u, n=300):
     """The error of a mean over turns, drawing whole people."""
     _, k = np.unique(u, return_inverse=True); s = np.bincount(k, a); c = np.bincount(k); g = np.random.default_rng(1)
@@ -71,7 +72,12 @@ line('best rated, best of three', kind == 'top ladder')
 line('engines, all', E)
 for e in ENGINES: line('  ' + e, kind == e); line('    games won', (kind == e) & won); line('    games lost', (kind == e) & ~won)
 for k in (1, 2, 3): line(f'  engines, game {k}', E & (game == k))
-line("other people's bots", kind == 'otherbot'); line("our bots' other opponents", kind == 'unknown')
+line("other people's bots, met by ours", kind == 'otherbot'); O = kind == 'outside'; line("bots we didn't write", O)
+# Each outside bot by a letter, the most points kept first.
+bot = np.array([games[r['g']].get('version') if k in ('outside', 'closed, bot') else None for r, k in zip(rows, kind)], object)
+outside = sorted({b for b in bot if b}, key=lambda b: np.nanmean(V[bot == b])); letter = {b: 'ABCDEFGHIJ'[i] for i, b in enumerate(outside)}; rated = np.array([(games[r['g']].get('ratings') or [0, 0])[r['s']] or 0 for r in rows])
+for b in outside: line(f"  bot {letter[b]}, rated about {np.median(rated[bot == b]):.0f}{', closed sheets' if 'closed, bot' in kind[bot == b] else ''}", bot == b)
+line('follows Stockvish, whole games played', kind == 'follower'); line('  on half the turns', kind == 'half follower'); line('  their opponents, from the human model', kind == 'simulated person'); line('best rated people, closed sheets', kind == 'closed, person'); line("our bots' other opponents", kind == 'unknown')
 
 # How much people truly differ, luck taken out, and where the best of them would be.
 def truly(sel, least=25):
@@ -85,17 +91,27 @@ if skill: print('\nTournament players with 25+ open turns: %d; mean %.2f given u
 
 # ---- 2. the two models, held out ----
 def sub(sel): return M.Data([rows[i] for i in np.flatnonzero(sel)])
-human_all = M.fit(sub(people)); engine_all = M.fit(sub(E))
+human_all = M.fit(sub(people)); M.STAKE = round(float(d.stake[people].mean()), 4)
+keys = [match(r)[0] for r in rows]; part = np.array([int(k.split('-')[-1]) % 5 if k.startswith('sim') else -1 for k in keys])
+def engines_without(name=None, fold_=None):
+    """The engine model. Our engines, people following Stockvish through whole simulated matches, and the bots we didn't
+    write (open sheets) taken together count the same. Leaves out one engine or bot, or the simulated matches of one fold."""
+    lots = [kind == e for e in ENGINES if e != name] + [(kind == 'follower') & (part != fold_)]
+    others = [(kind == 'outside') & (bot == b) for b in outside if b != name and ((kind == 'outside') & (bot == b)).any()]
+    lots = [(l, 300) for l in lots] + [(l, 300 / len(others)) for l in others]
+    i = np.concatenate([np.flatnonzero(l) for l, _ in lots]); w = np.concatenate([np.full(l.sum(), n / max(l.sum(), 1)) for l, n in lots])
+    return M.fit(M.Data([rows[x] for x in i]), weight=w)
+engine_all = engines_without()
 print(f"\n{'what a play is weighed by':28}{'people':>9}{'engines':>9}")
 for n, a, b in zip(M.FEATURES, human_all, engine_all): print(f'{n:28}{a:9.2f}{b:9.2f}')
 bits = np.zeros(len(rows)); mean = bits.copy(); var = bits.copy()
 def judge(sel, hw, ew, X=None):
     if sel.any(): bits[sel], mean[sel], var[sel] = M.evidence(sub(sel), hw, ew)
 for k in range(5): judge(people & (fold == k), M.fit(sub(people & (fold != k))), engine_all)
-for e in ENGINES:
-    rest = np.isin(kind, [x for x in ENGINES if x != e])
-    if (kind == e).any() and rest.any(): judge(kind == e, human_all, M.fit(sub(rest)))
-judge(np.isin(kind, ['otherbot', 'unknown']), human_all, engine_all)
+for e in ENGINES: judge(kind == e, human_all, engines_without(e))
+for b in outside: judge((kind == 'outside') & (bot == b), human_all, engines_without(b))
+for k in range(5): judge(np.isin(kind, ['follower', 'half follower', 'simulated person']) & (part == k), human_all, engines_without(fold_=k))
+judge(np.isin(kind, ['otherbot', 'unknown', 'closed, person', 'closed, bot']), human_all, engine_all)
 print('\nIs the human model at home here? Its chance for the play made, against an even guess (bits a turn):')
 lp = np.log2(np.maximum(d.sum(np.exp(d.X[:, 0]) * d.y), 1e-9) * np.bincount(d.of)); date = of('date', '')
 for name, s in [('M-C', T & (reg == 'regmc')), ('M-D to 16 December', T & (reg == 'regmd') & (date < '2026-12-20')), ('M-D 23 December (after its training)', T & (date >= '2026-12-20')), ('ladder', kind == 'top ladder'), ('engines', E)]:
@@ -136,39 +152,57 @@ alarms('  matches mostly won', held(by_match, [k for k in hm_keys if np.mean(win
 alarms('  finished in the top 16', held(by_match, [k for k in hm_keys if lead[k][1] <= 16]))
 for g in ('regmc', 'regmd'): alarms('  ' + g, held(by_match, [k for k in hm_keys if lead[k][2] == g]))
 alarms('  top ladder', held(by_match, [k for k in hm_keys if k[0] == 'top ladder']))
+for name, t in (('closed sheets, all their games', by_person), ('closed sheets, single games', by_match)):
+    t = table(t, 'closed, person')
+    if len(t) > 9: alarms(name, z(t)); print(f'{"":48} excess a turn {t[:, 0].sum() / t[:, 2].sum():.3f}')
 print('  highest:', np.round(np.sort(zp)[::-1][:8], 2))
 
 rng = np.random.default_rng(2)
 def caught(t, n, level=2.33): return 100 * float((z(t[rng.integers(0, len(t), (20000, n))].sum(1)) > level).mean())
-COUNTS = (1, 2, 3, 5, 8, 12, 20); tables = {k: table(by_match, k) for k in ENGINES + ['otherbot']}; helped = []
+COUNTS = (1, 2, 3, 5, 8, 12, 20); tables = {k: table(by_match, k) for k in ENGINES + ['otherbot']}
 print(f"\n{'Noticed at 2.33, by matches':34}{'matches':>8}{'excess a turn':>15}" + ''.join(f'{n:>6}' for n in COUNTS))
 def power(name, t):
     if len(t) < 4: return None
     by = [[n, round(caught(t, n))] for n in COUNTS]
     print(f'{name:34}{len(t):8}{t[:, 0].sum() / t[:, 2].sum():15.3f}' + ''.join(f'{p:5}%' for _, p in by)); return by
 for k, t in tables.items(): power(k, t)
+def of_bot(b, bb=None): return np.array(list(add(match_keys, bot == b, b=bb).values())).reshape(-1, 3)
+for k in ('follower', 'half follower', 'simulated person'): power(k, table(by_match, k))
+for b in outside: power(f'outside bot {letter[b]}', of_bot(b))
 
 # ---- 4. a person who follows an engine's advice on some of the turns ----
-advice = {}; follow = None
-for f in glob.glob('cache/fairplay/advice-*.jsonl'):
+# When they ask goes by what the advice itself says (its own look, its own seed), never by the judge's values.
+follow = table(by_match, 'follower'); level = {'Follows Stockvish every turn': follow}
+advice = {}
+for f in sorted(glob.glob('cache/fairplay/advice-1500-*.jsonl')):
     for l in open(f):
-        if l.strip(): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x['y']
-told = np.array([advice.get((r['g'], r['t'], r['s']), -1) for r in rows]); has = T & (told >= 0)
+        if l.strip() and l.endswith('\n'): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x
+has = T & np.array([(r['g'], r['t'], r['s']) in advice for r in rows]); told = np.full(len(rows), -1); slip = np.zeros(len(rows)); hard = slip.copy(); close = slip.copy(); gain = slip.copy()
+filled = lambda v: np.where(np.array(v) >= 0, v, min([x for x in v if x >= 0], default=0)) / 100
+for i in np.flatnonzero(has):
+    r = rows[i]; x = advice[r['g'], r['t'], r['s']]; told[i] = x['y']; v = filled(x['v']); j = filled(r['v']); h = np.array(r['h'], float); y = r['y'][0]
+    slip[i] = v.max() - v[y]; hard[i] = (h * (v.max() - v)).sum() / max(h.sum(), 1); close[i] = abs(v.max() - 50); gain[i] = j[told[i]] - j[y]
 if has.sum() > 500:
-    dd = sub(has); y = dd.y.copy(); dd.y[:] = False; dd.y[dd.start + told[has]] = True; dd.rows = None
+    dd = sub(has); dd.y[:] = False; dd.y[dd.start + told[has]] = True
     ab = np.zeros(len(rows)); idx = np.flatnonzero(has); fo = fold[has]
-    for k in range(5):
-        hw = M.fit(sub(people & (fold != k))); b, _, _ = M.evidence(dd, hw, engine_all); ab[idx[fo == k]] = b[fo == k]
-    same = np.mean([told[i] == rows[i]['y'][0] for i in idx]); print(f'\nThe advice is what the player did anyway in {100 * same:.0f}% of {len(idx)} turns; it is the judge\'s first choice in {100 * np.mean([rows[i]["v"][told[i]] == max(rows[i]["v"]) for i in idx]):.0f}%')
-    for share, name in ((1, 'follows it every turn'), (.5, 'follows it on half the turns'), (.25, 'follows it on a quarter')):
-        use = has & (rng.random(len(rows)) < share)
-        t = table(add(match_keys, has, b=np.where(use, ab, bits)), 'tournament'); by = power(name, t)
-        if share == 1: follow = t
-        helped.append({'name': {1: 'Follows Stockvish every turn', .5: '... on half the turns', .25: '... on a quarter'}[share], 'by': by})
+    for k in range(5): ab[idx[fo == k]] = M.evidence(dd, M.fit(sub(people & (fold != k))), engine_all)[0][fo == k]
+    sat = np.array([f"{r['g']} {r['s']}" for r in rows]); own = told == np.array([r['y'][0] for r in rows]); seats = len(set(sat[idx]))
+    def biggest(n):
+        m = np.zeros(len(rows), bool)
+        for g in set(sat[idx]): ii = idx[sat[idx] == g]; m[ii[np.argsort(-slip[ii])][:n]] = True
+        return m & (slip > 0)
+    chance = rng.random(len(rows)); q = lambda share: has & (hard >= np.quantile(hard[idx], 1 - share))
+    print(f"\nThe advice is what the player did anyway in {100 * own[idx].mean():.0f}% of {len(idx)} turns ({seats} times a player in a game); it is the judge's first choice in {100 * np.mean([rows[i]['v'][told[i]] == max(rows[i]['v']) for i in idx]):.0f}%")
+    print(f"{'who asks when':34}{'follows':>8}{'changes':>9}{'points gained a game':>22}" + ''.join(f'{n:>6}' for n in COUNTS))
+    for name, use in (('no help', has & False), ('every turn', has), ('half the turns, any', has & (chance < .5)), ('a quarter of the turns, any', has & (chance < .25)), ('the hardest half', q(.5)), ('the hardest quarter', q(.25)), ('the hardest tenth', q(.1)), ('while the game is close (35-65%)', has & (close <= 15)),
+                      *[(f'only to stop slips of {k}+ points', has & (slip >= k)) for k in (5, 10, 15, 25)], ('the biggest slip of each game', biggest(1)), ('the two biggest of each game', biggest(2))):
+        t = level[name] = table(add(match_keys, has, b=np.where(use, ab, bits)), 'tournament')
+        print(f'  {name:32}{100 * use[idx].mean():7.0f}%{100 * (use & ~own)[idx].mean():8.0f}%{gain[use].sum() / seats:22.1f}' + ''.join(f'{caught(t, n):5.0f}%' for n in COUNTS))
+helped = [{'name': n, 'by': [[k, round(caught(level[w], k))] for k in COUNTS]} for w, n in (('Follows Stockvish every turn',) * 2, ('half the turns, any', '... on half the turns'), ('the hardest quarter', '... on the hardest quarter'), ('only to stop slips of 15+ points', '... only to stop big slips')) if w in level]
 
 fa = float((zp > 2.33).mean()); right = lambda c: 100 * .01 * c / (.01 * c + .99 * max(fa, .01))
 print('\nIf 1 player in 100 has help, a flag at 2.33 is right this often:')
-if follow is not None: print('  following Stockvish every turn: ' + ', '.join(f'{right(caught(follow, n) / 100):.0f}% after {n}' for n in (1, 2, 3, 5)))
+print('  following Stockvish every turn: ' + ', '.join(f'{right(caught(follow, n) / 100):.0f}% after {n}' for n in (1, 2, 3, 5)))
 for n in (5, 12, 20): c = np.mean([caught(t, n) for k, t in tables.items() if k in ENGINES]) / 100; print(f'  after {n} matches: {right(c):.0f}%')
 
 # ---- 5. the file the app reads ----
@@ -181,16 +215,17 @@ if '--write' in sys.argv:
         return {'mean': round(float(t[:, 0].sum() / t[:, 2].sum()), 4), 'variance': round(float(t[:, 1].sum() / t[:, 2].sum()), 4), 'phi': round(float(phi_), 3), 'tau': round(float(tau_), 4)}
     NS = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30); te = np.concatenate([tables[k] for k in ENGINES])
     out = {
-        'made': datetime.date.today().isoformat(), 'features': M.FEATURES,
+        'made': datetime.date.today().isoformat(), 'formats': ['gen9championsvgc2026regmc', 'gen9championsvgc2026regmd'], 'features': M.FEATURES,
         'weights': {'people': [round(float(w), 4) for w in human_all], 'engines': [round(float(w), 4) for w in engine_all]},
         'people': {'phi': round(float(phi), 3), 'tau': round(float(tau), 4), 'count': len(hp), 'highest': [round(float(x), 2) for x in np.sort(zp)[::-1][:max(20, len(zp) // 10)]]},
+        'help': M.HELP, 'stake': M.STAKE,
         'variance': round(float(hp[:, 1].sum() / hp[:, 2].sum()), 4),
         'engines': like(te), 'followers': like(follow),
         'caught': [[round(n * te[:, 2].mean(), 1), round(float(np.mean([caught(tables[k], n) for k in ENGINES])), 1)] for n in NS],
-        'followed': [[round(n * follow[:, 2].mean(), 1), round(caught(follow, n), 1)] for n in NS], 'least': 50,
-        'power': helped + [{'name': k.capitalize() + ' itself', 'by': [[n, round(caught(tables[k], n))] for n in COUNTS]} for k in ENGINES],
+        'followed': [[round(n * follow[:, 2].mean(), 1), round(caught(follow, n), 1)] for n in NS], 'least': 90,
+        'power': helped + [{'name': k.capitalize() + ' itself', 'by': [[n, round(caught(tables[k], n))] for n in COUNTS]} for k in ENGINES[:2]] + [{'name': 'Bots we didn’t write', 'by': [[n, round(float(np.mean([caught(of_bot(b), n) for b in outside if ((kind == 'outside') & (bot == b)).any() and len(of_bot(b)) > 3])))] for n in COUNTS]}],
         'groups': [group('top', 'Tournament players, finished in the top 16', T & (place <= 16)), group('all', 'Tournament players, all', T)] + ([group('ladder', 'Best rated on the best-of-three ladder', kind == 'top ladder')] if (kind == 'top ladder').sum() > 300 else [])
-            + [group('engines', 'Engines, all three', E, True)] + [group(k, 'Stockvish ' + k.capitalize(), kind == k, True) for k in ENGINES],
+            + [group('follower', 'Following Stockvish every turn (simulated)', kind == 'follower', True), group('engines', 'Our engines on the ladder, all three', E, True)] + [group(k, 'Stockvish ' + k.capitalize(), kind == k, True) for k in ENGINES] + [group('outside', 'Bots we didn’t write, eight of them', kind == 'outside', True)],
         'text': json.load(open('scripts/fairplay/text.json')),
     }
     json.dump(out, open('src/engine/fairplay-model.json', 'w'), indent=1, ensure_ascii=False)
