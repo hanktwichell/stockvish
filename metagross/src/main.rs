@@ -106,6 +106,7 @@ impl Table {
                     for _ in 0..c.min(4) { m.mem.games.push(Past { leads: [a.min(b), a.max(b)], back: back.clone() }) }
                 }
             }
+            if std::env::var("MG_LOG").is_ok() { eprintln!("met {key:x} n {n} games {:?}", m.mem.games.iter().map(|g| (g.leads, g.back.clone())).collect::<Vec<_>>()) }
             if self.set > 0.0 { lean = m.mem.repeat(&preview::options(6)).map(|(q, s)| (q, (s * self.set).min(0.95))) }
         }
         let f = preview::preview_with(self.s.judge.as_mut(), &w, me, left, &p, 0, seed, lean.as_ref().map(|l| (&l.0[..], l.1)));
