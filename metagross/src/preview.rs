@@ -1,0 +1,64 @@
+//! Team preview: which four to bring and which two to lead. Every plan against every plan is a 90 × 90 game on the
+//! judge's value of the position once the leads are in; the cells the strategies lean on are then searched for real.
+use crate::judge::*;
+use crate::search::*;
+use std::time::{Duration, Instant};
+use vgc::rng::{Rng, Xoshiro};
+use vgc::sim::choice::TeamChoice;
+use vgc::sim::Ctx;
+use vgc::state::*;
+
+/// Every (leads, back) of `n` Pokémon; the order inside a pair doesn't matter.
+pub fn options(n: usize) -> Vec<TeamChoice> {
+    let mut v = vec![];
+    for a in 0..n { for b in a + 1..n { for c in 0..n { for d in c + 1..n { if c != a && c != b && d != a && d != b { v.push(TeamChoice([a as u8, b as u8, c as u8, d as u8])) } } } } }
+    if v.is_empty() { let mut x = [0u8; 4]; for i in 0..4 { x[i] = i.min(n - 1) as u8 } v.push(TeamChoice(x)) }
+    v
+}
+pub fn start(b: &Battle, picks: [TeamChoice; 2], seed: u64) -> Battle { let mut t = *b; t.team_preview(&mut Ctx::new(&mut Xoshiro::new(seed)), picks); t }
+
+pub struct Picked { pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub searched: usize }
+
+/// Solves the preview for `me` over weighted worlds. `subset`: only this many random plans a side (self-play). `p`: the search of a cell.
+pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64) -> Picked {
+    let t0 = Instant::now();
+    let mut r = Xoshiro::new(seed);
+    let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
+    let a = [sub(worlds[0].1.sides[0].n as usize), sub(worlds[0].1.sides[1].n as usize)];
+    let (n, k) = (a[0].len(), a[1].len());
+    let tot: f32 = worlds.iter().map(|w| w.0).sum();
+    let mut m = vec![0f32; n * k];
+    let s0 = r.next_u64();
+    for (w, b) in worlds { for i in 0..n { for j in 0..k { let t = start(b, [a[0][i], a[1][j]], s0); m[i * k + j] += w / tot * if t.ended { terminal(&t) } else { judge.see(&t, false).value } } } }
+    let mut reg = [vec![0f32; n], vec![0f32; k]];
+    let mut mix = [vec![0f32; n], vec![0f32; k]];
+    let mut v = solve(&m, n, k, &mut reg, &mut mix, 400);
+    let raw = m.clone();
+    let (mut sum, mut done) = (vec![0f32; n * k], vec![0u32; n * k]);
+    let mut searched = 0;
+    let wt: Vec<f32> = worlds.iter().map(|w| w.0).collect();
+    while time > Duration::ZERO && t0.elapsed() < time {
+        // the cell that carries the most weight for the looks it has had
+        let (mut bq, mut bw) = (0, -1.0);
+        for i in 0..n { if mix[0][i] <= 0.0 { continue; } for j in 0..k { let q = i * k + j; let z = (mix[0][i] + 0.02) * (mix[1][j] + 0.02) / (1.0 + done[q] as f32 * 3.0); if z > bw { bw = z; bq = q } } }
+        let (i, j) = (bq / k, bq % k);
+        let w = &worlds[draw(&wt, &mut r)];
+        let t = start(&w.1, [a[0][i], a[1][j]], r.next_u64());
+        if t.ended { break; }
+        let f = Search::new(judge, p.clone(), r.next_u64()).run(&[(1.0, t)], 0, None);
+        sum[bq] += f.value; done[bq] += 1; searched += 1;
+        // a search counts as much as the first guess
+        m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0);
+        if searched % 4 == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = solve(&m, n, k, &mut reg, &mut mix, 150); }
+    }
+    if searched > 0 { v = solve(&m, n, k, &mut reg, &mut mix, 400) }
+    let list = |s: usize| a[s].iter().copied().zip(mix[s].iter().copied()).collect::<Vec<_>>();
+    Picked { mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, searched }
+}
+
+pub fn take(mix: &[(TeamChoice, f32)], floor: f32, r: &mut Xoshiro) -> TeamChoice {
+    let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
+    if floor >= 1.0 { return top.0; }
+    let l: Vec<f32> = mix.iter().map(|x| if x.1 >= floor.min(top.1) { x.1 } else { 0.0 }).collect();
+    mix[draw(&l, r)].0
+}

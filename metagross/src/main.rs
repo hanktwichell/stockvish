@@ -1,0 +1,103 @@
+//! Metagross behind the command protocol of `engine/docs/ARCHITECTURE.md`, so that the shared Showdown harness can play it
+//! (`harness/engine_player.js` with `path=.../metagross-engine`). The harness follows the battle and hands over a state;
+//! the shared position reader (`vgc::position`) turns it into full positions with what is hidden drawn from what is
+//! known; Metagross decides.
+//!
+//! $MG_NET: the network (default `nets/metagross.bin` beside this crate). $MG_SET: `key=value:...` as in `player.rs`,
+//! and `worlds=` / `pworlds=` (guesses at the hidden sets in a move and at the preview). $MG_SEED fixes the dice.
+use metagross::{player::Mg, preview, search::*};
+use serde_json::Value;
+use std::io::{BufRead, Write};
+use std::time::{Duration, Instant};
+use vgc::position::{determinizations, team_choice_string, Position};
+use vgc::rng::Xoshiro;
+use vgc::sim::choice::Choice;
+use vgc::state::*;
+
+struct Table { s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize }
+fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
+
+impl Table {
+    /// Full positions for what the state leaves open, with weights; those asking for another kind of choice than the first are dropped.
+    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
+        let v = determinizations(&self.state, n.max(1), self.r.next_u64())?;
+        let k = v[0].battle.request;
+        Ok(v.into_iter().filter(|p| p.battle.request == k).map(|p| (1.0, p)).collect())
+    }
+    fn preview(&mut self, ms: u64) -> Result<String, String> {
+        let t0 = Instant::now();
+        let v = self.guesses(self.pworlds)?;
+        let me = v[0].1.side;
+        let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
+        let mut p = self.s.p.clone(); p.steps = self.s.psteps; p.mine = 10; p.theirs = 10; p.time = Duration::from_secs(60);
+        let left = Duration::from_millis(ms.saturating_sub(150)).saturating_sub(t0.elapsed());
+        let seed = self.r.next_u64();
+        let f = preview::preview(self.s.judge.as_mut(), &w, me, left, &p, 0, seed);
+        let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
+        let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect();
+        l.sort_by(|a, b| b.1.total_cmp(&a.1));
+        let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
+        Ok(format!("info worlds {} searches {} value {:.3}\nbestmove {}\npolicy [{}]", w.len(), f.searched, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+    }
+    /// The slots' choices Showdown's request allows, when the state says.
+    fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
+    fn go(&mut self, ms: u64) -> Result<String, String> {
+        let t0 = Instant::now();
+        let v = self.guesses(self.worlds)?;
+        let (me, b) = (v[0].1.side, v[0].1.battle);
+        let text = |c: &Choice| b.choice_string(me, c);
+        let opts = self.allowed();
+        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
+        let legal = b.legal_choices(me, true);
+        let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
+        // what we would choose from and what Showdown offers disagree: say so, and choose among ours
+        let odd = open.is_empty();
+        let open = if odd { legal } else { open };
+        if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+        let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
+        let mut p = self.s.p.clone(); p.steps = 0;
+        // a replacement is a smaller choice: a quarter of the time
+        let ms = if b.request == RequestKind::Move { ms } else { ms / 4 };
+        p.time = Duration::from_millis(ms.saturating_sub(40)).saturating_sub(t0.elapsed()).max(Duration::from_millis(5));
+        let ok = |c: &Choice| open.contains(c);
+        let seed = self.r.next_u64();
+        let f = Search::new(self.s.judge.as_mut(), p, seed).run(&w, me, Some(&ok));
+        let c = take(&f.mix, self.s.floor, &mut self.r);
+        let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
+        l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
+        let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else { "" }, text(&c), pol.join(",")))
+    }
+}
+
+fn main() {
+    let path = std::env::var("MG_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/metagross.bin").into());
+    let set = std::env::var("MG_SET").unwrap_or_default();
+    let seed = std::env::var("MG_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
+    let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
+    let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 3));
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=") && !x.starts_with("pworlds=")).map(|x| format!(":{x}")).collect();
+    let mut t = Table { s: Mg::new(&format!("mg:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds };
+    let mut out = std::io::stdout();
+    for line in std::io::stdin().lock().lines() {
+        let Ok(line) = line else { break };
+        let line = line.trim();
+        let (cmd, rest) = line.split_once(' ').unwrap_or((line, ""));
+        let words: Vec<&str> = rest.rsplit('}').next().unwrap_or("").split_whitespace().collect();
+        let say = match cmd {
+            "vgc" => "id name Stockvish Metagross\nvgcok".to_string(),
+            "isready" => "readyok".into(),
+            "quit" => break,
+            "" | "oppdid" | "endgame" | "newgame" => continue,
+            "position" | "teampreview" => match serde_json::from_str::<Value>(&rest[..rest.rfind('}').map_or(rest.len(), |i| i + 1)]) {
+                Ok(v) => { t.state = v; if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
+                Err(e) => { t.state = Value::Null; format!("info error {e}") }
+            },
+            "go" => t.go(arg(&words, "movetime", 1000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
+            _ => format!("info error unknown command {cmd}"),
+        };
+        if say.contains(" odd") || say.contains("info error") { eprintln!("{say}"); }
+        writeln!(out, "{say}").ok();
+        out.flush().ok();
+    }
+}
