@@ -64,3 +64,6 @@
   smaller one's last: 0.441, 0.437, 0.417, 0.435), policy alike. Against round 4's at 0.25 s a turn each: 51.0% ±3.2 (800 games): no better yet at equal time. The next rounds are played with it, as self-play goes by
   search steps, not by time, and it has room to learn more; it is checked against v1.1's network at equal time after each.
 - v1.0's ladder record when v1.1 took over (07:34 UTC): 119-21, last rating 1827, highest 1862.
+- Dec 25, **the owner's goal: 2700 on random battles' ladder.** What stands in the way besides strength (the integrator's count from Showdown's public lists, 09:12 UTC): first place on this ladder is 1828 and Ditto, at about
+  1860, already above it; its opponents average 1471, the best 1702. Holding 2700 against a pool of 1700 takes about 99.7% wins by the Elo formula. Ditto won 85% so far (131-23), so the aim in practice is as strong as possible:
+  win rate at equal time against the version before, and fewer of the losses to people. Four of the 12 losses saved from v1.0 were read turn by turn: close games, no mistake in common.
