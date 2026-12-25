@@ -1,0 +1,117 @@
+|t:|1798189923
+|gametype|doubles
+|player|p1|Opponent|169|1904
+|player|p2|Stockvishy|266|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798189931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, M|167/167
+|turn|1
+|
+|t:|1798189934
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798189936
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798189939
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|58/100
+|move|p1b: Golisopod|Leech Life|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|116/195
+|-heal|p1b: Golisopod|83/100|[from] drain|[of] p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798189940
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798189942
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|39/207
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798189944
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798189947
+|switch|p2a: Basculegion|Basculegion, L50, M|116/195
+|turn|5
+|
+|t:|1798189950
+|move|p1a: Dondozo|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Dondozo|83/100|[from] Recoil
+|
+|win|Opponent
