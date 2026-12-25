@@ -1657,6 +1657,7 @@ See the log at the end of this file.
 - Dec 25, **Salamence's network in Dragonite's search: dropped.** v1.8's settings with Salamence's self-play network as the win chance (`tools/experiments/salamence_value.patch`) against v1.8's own network, closed sheets, 1 s a
   move, our 11 teams: 94-106 and 90-110, **184-216 of 400 (46.0% ± 4.9)**. So Salamence's edge with open sheets isn't its judgement of positions alone: the networks it was trained with choose what to search, and Dragonite's
   search fits its own network (three times faster, taught what two turns of play-on show).
+  The two networks averaged (their log-odds, 57 us a look instead of 19): 99-101 and 96-104, **195-205 (48.8% ± 4.9)**, closed sheets: dropped too.
 - Dec 25, **v1.8 with closed sheets** (Versus, 2,250 games each, 15 teams, no fallbacks): against Salamence v1.0 **1,195-1,055** (53.1% ± 2.8), against Tyranitar v1.8 **1,186-1,064** (52.7% ± 2.1).
   With open sheets the same pair of Dragonite and Salamence came to 42.8% ± 2.3 (next entry): seeing the sheets is worth some 10 points more to Salamence than to us. Largest gap by team: Perish Trap, 34-116 closed.
 - Dec 25, **v1.8 in sets of three, open sheets** (the Versus project, 2,025 games each, no fallback on either side): against **Salamence v1.0 867-1,158** (42.8% ± 2.3; 40.0% ± 3.4 of the sets),
