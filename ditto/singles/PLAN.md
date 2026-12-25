@@ -16,3 +16,9 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 4. **Networks**: people's games first (public replays), then self-play.
 5. **The harness**: protocol, tracker and ladder client for singles (`engine/harness` belongs to the Dragonite session).
 6. **Tests** against simple players, then foul-play or another public bot if its licence allows, then the ladder, when the owner agrees.
+
+## Log
+- **Dec 25, first test of `pikapro` 0.3.0 against our Showdown (54ec6f0)**, 400 random battles from the same seeds, teams and choices. 95,098 log lines equal before each battle's first difference. The generators gave another
+  team in 5 of 400 (cause not looked at). In the other 395 the first difference was never a rule: 231 times the players' names in a hazard's line and 158 times in the winner's (the test named them
+  differently), 6 times a missing "shiny". So 158 battles were equal to the last line; the other 237 are **not checked past that point**. The test has to be repeated with the same names before anything rests on it.
+- Speed, with other work on the machine: 4.7 us a step of a random battle, 2.1 us to copy a battle and play a turn. A battle's state is 6.8 KB.
