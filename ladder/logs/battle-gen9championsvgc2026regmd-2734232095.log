@@ -1,0 +1,147 @@
+|t:|1798202832
+|gametype|doubles
+|player|p1|Opponent|102|1857
+|player|p2|StockvishTyranitar|170|2013
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798202840
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798202842
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|89/100
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|166/178
+|cant|p1a: Regidrago|flinch
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798202844
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|6/151
+|-unboost|p1a: Regidrago|spa|2
+|move|p2b: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|45/100
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|58/178
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202845
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798202847
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|cant|p2a: Ninetales|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|69/178 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798202849
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|4
+|
+|t:|1798202852
+|move|p1b: Rillaboom|High Horsepower|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|38/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|83/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|10/100
+|-heal|p2b: Ceruledge|176/182|[from] drain|[of] p1b: Rillaboom
+|move|p1a: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|14/182
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|25/182|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798202852
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|turn|5
+|
+|t:|1798202854
+|move|p1b: Rillaboom|Grassy Glide|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|34/100
+|move|p1a: Primarina|Hyper Voice|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/184
+|
+|-weather|none
+|-heal|p1b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|12/184|[from] Grassy Terrain
+|-heal|p1a: Primarina|40/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|46/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798202856
+|move|p1b: Rillaboom|Grassy Glide|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent
