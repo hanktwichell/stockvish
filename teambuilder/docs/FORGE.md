@@ -424,3 +424,22 @@ That is +6.8 ± 2.9 on the ladder field, all of it with the fast player, and -8.
 It is a little ahead in all five sets, but within the noise, and it still wins only about half its games. The forge's own rule kept the change, because it asks only that the held-out lists agree.
 
 **All four runs together:** each found gains of about 5 to 12 points in its search, and none proved itself in the final games. Only dual weather's change kept its gain against the ladder's teams, and it lost more than that against tournament teams. One round of 9,000 games is good at throwing out bad ideas and poor at measuring small gains.
+
+## The tournament pick: Mega Salamence / Kingambit / Arcanine-Hisui (Dec 25)
+
+One finished round of 14,784 search games against 50 real top-8 lists (`tour-field`), then 1,500 fresh games per team. Salamence, Kingambit and Arcanine-Hisui were locked. Run: `results/forge/salamence-kingambit-arcanine/` (`seed.txt` is the current team, `best.txt` the new one).
+
+**The gain held on fresh games, as Team A's did and the weather teams' did not.** `best.txt` has two changes: Sneasler (White Herb; Close Combat, Dire Claw, Fake Out, Protect) for Annihilape, and Dragon Pulse for Draco Meteor on Salamence.
+
+| Team | Tournament field, fast (400) | Tournament field, full strength (300) | December lists, fast (200) | December lists, full strength (200) | Official events, fast (200) | Official events, full strength (200) | All 1,500 |
+|---|---|---|---|---|---|---|---|
+| Current | 59.0 | 60.7 | 63.0 | 71.0 | 56.0 | 54.0 | 60.4 |
+| Changed | 63.0 | 62.3 | 78.0 | 79.5 | 70.5 | 59.0 | 67.5 |
+
+It is ahead in all six sets, by 7.1 ± 1.7 points over all games. The gain is larger on the lists the search never saw (+10.8 ± 2.2) than on the field it was fitted to (+3.0 ± 2.6).
+
+**The finalist that looked best did not last.** Dragon Pulse with Black Glasses on Kingambit was 7.5 ± 2.9 ahead in 480 fast games, then 1.0 ± 3.7 behind in 300 at full strength.
+
+**People play the Sneasler version, and nobody plays ours.** In 20,003 real matches the same six with Sneasler is 132-54. One player has 93-30 of that; the other ten are 39-24. Theirs carries Grassy Seed and Acrobatics, not White Herb and Fake Out. No team with Mega Salamence, Kingambit and Annihilape appears at all, so our Annihilape rests on the simulator alone. The model of real matches can't separate the two: Sneasler is 2.5 ± 1.8 points worse, or 1.4 ± 2.5 better if the exact six gets a weight of its own. There is no support from people for Dragon Pulse: Mega Salamence is 100-103 with it and 1,995-1,723 with Draco Meteor, though those are different teams and players.
+
+**Not adopted yet.** A side-by-side test of the two changes, apart and together, with the list people play, is running (`results/candidates/salamence-sneasler`).

@@ -64,6 +64,20 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 
 Compare the ratings, not the win rates: Team A's account restarted at 1000, so its early opponents were weaker. The rounds were also played one after the other, not at the same time. Team A rated 1857 ± 24 on v1.7 too, so the newer engine made no visible difference for it. See [FORGE.md](FORGE.md).
 
+**With our other engines (Dec 25, 250 games each).** The team and the engine both matter, and no pair of engines has played the same set of teams, so read each row on its own:
+
+| Engine | Team | Record | Rating |
+|---|---|---|---|
+| Tyranitar v1.8 | Mega Salamence / Kingambit / Arcanine-Hisui, Tyranitar's spreads | 161-89 | 1991 ± 23 |
+| Dragonite v1.8 | Team A with Fake Out | 182-68 | 1972 ± 25 |
+| Dragonite v1.8 | Team S | 154-96 | 1926 ± 23 |
+| Tyranitar v1.8 | Team S, Tyranitar's spreads | 167-83 | 1891 ± 24 |
+| Dragonite v1.8 | Team A | 178-73 | 1858 ± 26 |
+| Salamence v1.1 | Team A with Fake Out | 128-122 | 1847 ± 23 |
+| Salamence v1.0 | Mega Salamence / Kingambit / Arcanine-Hisui | 150-100 | 1821 ± 23 |
+
+The first two are level. With Team A with Fake Out, Dragonite v1.8 rated 125 ± 34 points higher than Salamence v1.1.
+
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 
 | Basculegion | Speed | Win rate |

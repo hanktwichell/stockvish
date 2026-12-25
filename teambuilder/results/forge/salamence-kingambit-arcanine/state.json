@@ -1,0 +1,447 @@
+{
+ "name": "salamence-kingambit-arcanine",
+ "started": "2026-12-25T11:44:02.991Z",
+ "seed": "64a5759c28",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "64a5759c28",
+   "singles": 42,
+   "confirm": {
+    "incumbent": {
+     "id": "64a5759c28",
+     "w": 296,
+     "n": 480,
+     "p": 0.6166666666666667,
+     "se": 0.022191819480426832
+    },
+    "finalists": [
+     {
+      "id": "67668ce248",
+      "label": "Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+      "w": 309,
+      "n": 480,
+      "p": 0.64375,
+      "se": 0.023448265220791648,
+      "diff": 0.04854166666666667,
+      "fast": {
+       "n": 480,
+       "diff": 0.027083333333333334,
+       "se": 0.029196305848399638
+      },
+      "guard": {
+       "n": 300,
+       "diff": 0.07,
+       "se": 0.03669959526023487
+      },
+      "guardRate": 0.6866666666666666
+     },
+     {
+      "id": "f81f50f009",
+      "label": "Annihilape: Adamant:2/32/4/0/28/0 → Adamant:2/32/0/0/0/32 + Kingambit: Life Orb → Black Glasses",
+      "w": 313,
+      "n": 480,
+      "p": 0.6520833333333333,
+      "se": 0.0236017724273413,
+      "diff": 0.034375,
+      "fast": {
+       "n": 480,
+       "diff": 0.035416666666666666,
+       "se": 0.029583670745693135
+      },
+      "guard": {
+       "n": 300,
+       "diff": 0.03333333333333333,
+       "se": 0.03678289102366007
+      },
+      "guardRate": 0.65
+     },
+     {
+      "id": "b7ed935f8f",
+      "label": "Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Kingambit: Life Orb → Black Glasses",
+      "w": 332,
+      "n": 480,
+      "p": 0.6916666666666667,
+      "se": 0.02360569784504051,
+      "diff": 0.0325,
+      "fast": {
+       "n": 480,
+       "diff": 0.075,
+       "se": 0.029109960055173835
+      },
+      "guard": {
+       "n": 300,
+       "diff": -0.01,
+       "se": 0.0371688862974341
+      },
+      "guardRate": 0.6066666666666667
+     }
+    ]
+   },
+   "adopted": "67668ce248"
+  }
+ ],
+ "chain": [
+  {
+   "id": "64a5759c28",
+   "label": "seed",
+   "changes": []
+  },
+  {
+   "id": "67668ce248",
+   "label": "Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+   "changes": [
+    "Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind",
+    "Annihilape → Sneasler @ White Herb"
+   ],
+   "round": 1,
+   "confirm": {
+    "diff": 0.04854166666666667,
+    "se": 0.023448265220791648,
+    "p": 0.64375,
+    "n": 480
+   }
+  }
+ ],
+ "searchGames": 14784,
+ "heldOut": {
+  "67668ce248": {
+   "ok": true,
+   "mean": {
+    "diff": 0.1075,
+    "se": 0.022353805046049294
+   }
+  }
+ },
+ "best": "67668ce248",
+ "finalGames": 3000,
+ "finals": {
+  "fit": {
+   "sets": [
+    "tour-field"
+   ],
+   "games": 400,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 1100006,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 236,
+     "n": 400,
+     "p": 0.59,
+     "se": 0.024591665254715876,
+     "bySet": {
+      "tour-field": {
+       "w": 236,
+       "n": 400,
+       "p": 0.59,
+       "se": 0.024591665254715876
+      }
+     },
+     "vsFinal": {
+      "n": 400,
+      "diff": -0.04,
+      "se": 0.03192047110408446
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 252,
+     "n": 400,
+     "p": 0.63,
+     "se": 0.024140215409146622,
+     "bySet": {
+      "tour-field": {
+       "w": 252,
+       "n": 400,
+       "p": 0.63,
+       "se": 0.024140215409146622
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 400,
+      "diff": 0.04,
+      "se": 0.03192047110408446
+     }
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "tour-field"
+   ],
+   "games": 300,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 1100007,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 182,
+     "n": 300,
+     "p": 0.6066666666666667,
+     "se": 0.028202968060248683,
+     "bySet": {
+      "tour-field": {
+       "w": 182,
+       "n": 300,
+       "p": 0.6066666666666667,
+       "se": 0.028202968060248683
+      }
+     },
+     "vsFinal": {
+      "n": 300,
+      "diff": -0.016666666666666666,
+      "se": 0.03766240385513304
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 187,
+     "n": 300,
+     "p": 0.6233333333333333,
+     "se": 0.027975518397871192,
+     "bySet": {
+      "tour-field": {
+       "w": 187,
+       "n": 300,
+       "p": 0.6233333333333333,
+       "se": 0.027975518397871192
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 300,
+      "diff": 0.016666666666666666,
+      "se": 0.03766240385513304
+     }
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 1100008,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 126,
+     "n": 200,
+     "p": 0.63,
+     "se": 0.034139420030223126,
+     "bySet": {
+      "holdout-dec": {
+       "w": 126,
+       "n": 200,
+       "p": 0.63,
+       "se": 0.034139420030223126
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.15,
+      "se": 0.04380539729583864
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 156,
+     "n": 200,
+     "p": 0.78,
+     "se": 0.029291637031753616,
+     "bySet": {
+      "holdout-dec": {
+       "w": 156,
+       "n": 200,
+       "p": 0.78,
+       "se": 0.029291637031753616
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.15,
+      "se": 0.04380539729583864
+     }
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 1100009,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 112,
+     "n": 200,
+     "p": 0.56,
+     "se": 0.035099857549568486,
+     "bySet": {
+      "holdout-official": {
+       "w": 112,
+       "n": 200,
+       "p": 0.56,
+       "se": 0.035099857549568486
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.145,
+      "se": 0.04570621392403926
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 141,
+     "n": 200,
+     "p": 0.705,
+     "se": 0.03224709289222828,
+     "bySet": {
+      "holdout-official": {
+       "w": 141,
+       "n": 200,
+       "p": 0.705,
+       "se": 0.03224709289222828
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.145,
+      "se": 0.04570621392403926
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 1100010,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 142,
+     "n": 200,
+     "p": 0.71,
+     "se": 0.03208582241426889,
+     "bySet": {
+      "holdout-dec": {
+       "w": 142,
+       "n": 200,
+       "p": 0.71,
+       "se": 0.03208582241426889
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.085,
+      "se": 0.04244214075132377
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 159,
+     "n": 200,
+     "p": 0.795,
+     "se": 0.028546015483776364,
+     "bySet": {
+      "holdout-dec": {
+       "w": 159,
+       "n": 200,
+       "p": 0.795,
+       "se": 0.028546015483776364
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.085,
+      "se": 0.04244214075132377
+     }
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 1100011,
+   "rows": [
+    {
+     "id": "64a5759c28",
+     "label": "seed",
+     "w": 108,
+     "n": 200,
+     "p": 0.54,
+     "se": 0.035242020373412196,
+     "bySet": {
+      "holdout-official": {
+       "w": 108,
+       "n": 200,
+       "p": 0.54,
+       "se": 0.035242020373412196
+      }
+     },
+     "vsFinal": {
+      "n": 200,
+      "diff": -0.05,
+      "se": 0.046752277650580584
+     },
+     "vsSeed": null
+    },
+    {
+     "id": "67668ce248",
+     "label": "forge r1: Salamence set: Salamencite, Dragon Pulse / Hyper Voice / Protect / Tailwind + Annihilape → Sneasler @ White Herb",
+     "w": 118,
+     "n": 200,
+     "p": 0.59,
+     "se": 0.0347778665245584,
+     "bySet": {
+      "holdout-official": {
+       "w": 118,
+       "n": 200,
+       "p": 0.59,
+       "se": 0.0347778665245584
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": {
+      "n": 200,
+      "diff": 0.05,
+      "se": 0.046752277650580584
+     }
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-25T13:11:04.646Z",
+ "gamesUsed": 14784,
+ "finalGamesUsed": 3000
+}
