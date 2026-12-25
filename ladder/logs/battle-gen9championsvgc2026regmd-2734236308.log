@@ -1,0 +1,174 @@
+|t:|1798203874
+|gametype|doubles
+|player|p1|Stockvishy|266|1835
+|player|p2|Opponent|169|1905
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798203886
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|switch|p2a: Annihilape|Annihilape, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|1
+|
+|t:|1798203893
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|75/100
+|-status|p2b: Rillaboom|par
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2b: Rillaboom|81/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798203899
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Rillaboom|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Raichu|Zap Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|53/100
+|-status|p2a: Annihilape|par
+|move|p2a: Annihilape|Drain Punch|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|-heal|p2a: Annihilape|60/100 par|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|87/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798203905
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|move|p1b: Raichu|Zap Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|12/100 par
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|37/100 par|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|2/100 par
+|move|p2a: Annihilape|Drain Punch|p1b: Raichu
+|-damage|p1b: Raichu|53/167
+|-heal|p2a: Annihilape|29/100 par|[from] drain|[of] p1b: Raichu
+|
+|-heal|p1b: Raichu|63/167|[from] Grassy Terrain
+|-heal|p1a: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p2a: Annihilape|36/100 par|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|93/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798203911
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Last Respects|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-heal|p1a: Basculegion|25/195|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|99/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798203913
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|turn|5
+|
+|t:|1798203917
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Dragapult|Phantom Force||[still]
+|-prepare|p2a: Dragapult|Phantom Force
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult|[miss]
+|-miss|p1b: Kingambit|p2a: Dragapult
+|
+|-heal|p1a: Basculegion|37/195|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|100/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798203921
+|move|p2a: Dragapult|Phantom Force|p1a: Basculegion|[from] lockedmove
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|139/207
+|-damage|p2b: Rillaboom|91/100 par|[from] Recoil
+|
+|upkeep
+|
+|t:|1798203921
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798203925
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|30/100 par
+|-damage|p1b: Kingambit|119/207|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|66/155
+|-damage|p2b: Rillaboom|16/100 par|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798203929
+|move|p1b: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Kingambit|99/207|[from] item: Life Orb
+|
+|win|Stockvishy
