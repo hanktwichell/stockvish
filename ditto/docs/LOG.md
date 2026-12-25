@@ -92,4 +92,9 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
 - **Ratings don't help the people network**: given both players' ratings it names choices no better on 640 held-out games (+0.004 ±0.007 log loss; players above 1500 +0.012 ±0.011, worse).
 - **A leak found**: `ingest_random.js` gives a `rating` that mostly lacks the loser's, so a missing one tells who lost. `tools/rated.js` takes both from the log's player lines. Reported to the Dragonite session.
 - Not done: play against other engines with these settings, sets hidden, equal time, a match against v1.1 in Showdown. No version comes of this before that.
-- **The owner, late on Dec 25: Ditto should be playing random singles.** Doubles work paused here.
+- **What trusting people costs against engines** (32 steps, luck out; person 1,200 games, Ditto with v1.1's settings 1,000 games): v1.1's settings 88.4% and 50%; `habit=1` with v1.1's belief 89.2% and
+  52.1%; belief from 0.5/0.15/0.15/0.2 with `cap` 0.85 90.6% and 47.3%; from 0.7/0.1/0.1/0.1 with `cap` 0.95 91.6% and 46.0% (all ±1.2 and ±2.3).
+- **Rule for 1.2, set before its Showdown matches**: the last of these, since the ladder's opponents are people. It has to score more than v1.1 against the human-like player in Showdown with sets hidden
+  ($DITTO_PERSON, 800 games each, 0.5 s a move). 200 games against v1.1 at 2 s a move are played too, and a small loss there is expected. (A first rule asked for no significant loss to v1.1; it was changed when the arena showed
+  the trade above, before any Showdown game.)
+- **The owner, late on Dec 25**: two engines under Ditto, random doubles and random singles (the main [Gen 9] Random Battle ladder), developed side by side; 1.2 for doubles is finished first.

@@ -3,8 +3,8 @@
 //! and `search` plays one mix of ours across all of them.
 //!
 //! The network, and the one that says how people play ("" for none), are `main.rs`'s to name; $DITTO_SET:
-//! `key=value:...` as in `player.rs`, and `worlds=N`.
-use crate::player::Dit;
+//! `key=value:...` as in `player.rs`, and `worlds=N`. $DITTO_PERSON=NET: plays like a person with that network's habits (`Hum`), as a test opponent.
+use crate::player::{Dit, Hum};
 use crate::search::*;
 use serde_json::Value;
 use std::collections::HashMap;
@@ -18,7 +18,8 @@ use vgc::state::*;
 
 /// What is kept of one battle: which type of player this looks like, and the last search's view of their choices.
 struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)> }
-struct Table { s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<String, Game> }
+/// `person`: plays like the ladder's people instead (a test opponent, $DITTO_PERSON).
+struct Table { person: Option<Hum>, s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<String, Game> }
 
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
@@ -56,7 +57,7 @@ impl Table {
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
     fn go(&mut self, ms: u64, threads: Option<usize>, game: &str) -> Result<String, String> {
         let t0 = Instant::now();
-        let v = guesses(&self.state, self.worlds, &mut self.r)?;
+        let v = guesses(&self.state, if self.person.is_some() { 1 } else { self.worlds }, &mut self.r)?;
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
@@ -66,6 +67,7 @@ impl Table {
         let odd = open.is_empty();
         let open = if odd { legal } else { open };
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+        if let Some(h) = self.person.as_mut() { let c = h.among(&b, me, open); return Ok(format!("bestmove {}", text(&c))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone();
         p.steps = 0;
@@ -99,7 +101,8 @@ pub fn serve(name: &str, net: &str, people: &str, set: &str) {
     let mut spec = format!("dit:{net}");
     if !people.is_empty() { spec += &format!(":people={people}") }
     for x in set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=")) { spec += &format!(":{x}") }
-    let mut t = Table { s: Dit::new(&spec, seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, games: HashMap::new() };
+    let person = std::env::var("DITTO_PERSON").ok().map(|p| Hum::new(&format!("hum:{p}:net={net}"), seed ^ 99));
+    let mut t = Table { person, s: Dit::new(&spec, seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, games: HashMap::new() };
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };

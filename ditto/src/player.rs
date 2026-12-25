@@ -79,9 +79,14 @@ impl Hum {
 }
 impl Player for Hum {
     fn name(&self) -> String { "person".into() }
-    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice { let l = b.legal_choices(side, false); self.among(b, side, l) }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice { let mut t = [0u8; 4]; for i in 0..4.min(b.sides[side].n as usize) { t[i] = i as u8 } TeamChoice(t) }
+    fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
+}
+impl Hum {
+    /// A choice among these.
+    pub fn among(&mut self, b: &Battle, side: usize, l: Vec<Choice>) -> Choice {
         const LOOK: usize = 8;
-        let l = b.legal_choices(side, false);
         if l.len() == 1 { return l[0]; }
         if self.st.full() { self.st = Store::new() } if self.sp.full() { self.sp = Store::new() }
         let z = self.people.see(b, &mut self.sp); let p = self.people.policy(b, &z, &self.sp, side, &l);
@@ -99,7 +104,5 @@ impl Player for Hum {
         }
         let c = take(&m, 0.0, &mut self.r); DRAWN.set(m); c
     }
-    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice { let mut t = [0u8; 4]; for i in 0..4.min(b.sides[side].n as usize) { t[i] = i as u8 } TeamChoice(t) }
-    fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
 }
 pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("dit:") { Box::new(Dit::new(spec, seed)) } else if spec.starts_with("hum:") { Box::new(Hum::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }
