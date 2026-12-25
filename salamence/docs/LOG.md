@@ -141,3 +141,23 @@ Reading: past ~40 ms the search has got what this evaluation can give. A better 
 
 - **Preparing gained nothing**: 736 of 1,200 against 738 of the same 1,200 unprepared, -0.2 ± 3.4 points. The target isn't met prepared either.
 - **The last round against Dragonite v1.5 was disturbed by our own work.** While pairs 100 to 126 were played (from 19:46 UTC), the study for v1.1 ran on the same four cores, at the lowest priority but not for free: 24 of those games had a move above 2.65 s on one side or the other, up to 6.7 s, and one preview took 11.5 s. Dragonite's answers slowed more than Salamence's. The games stay in; without those pairs it is 166 of 246 (67.5%), against 159 unprepared in the same games. No conclusion changes.
+
+## Version 1.1 (Dec 24-25)
+What the study of 4,500 games on our 15 teams and the ladder games pointed to, cheapest first. The network, the search and the preview are v1.0's.
+- **Sleep** lasts two turns one time in three, else three; the shared code took it always to last three. Now a third of the worlds get one turn less, except for a Pokémon that knows Rest. On set positions the win chance with one turn of sleep lost lies between those with two and with none, as it should: 0.533 / 0.568 / 0.664 (v1.0 gave 0.613 for the middle one).
+- **Damage estimates**: Final Gambit, Supreme Overlord, Freeze-Dry on Water types, Friend Guard. `bin/dmgcheck` on our 15 teams (1,500 games, 275,240 hits): mean error 0.0135 to 0.0111 of the target's HP, estimates more than 0.08 off 0.86% to 0.39%. No team there has Friend Guard.
+- From main: an unknown item in a guessed set (Figy Berry) and Revival Blessing no longer end in the harness's fallback.
+- **Memory of the opponent** (the harness's, `mem=FILE`), development teams, Dragonite v1.7, 1 s a move and 4 s of preview, 600 games each: 355 (59.2%) with, 339 (56.5%) without, on the same games: **+2.7 [-2.4, +7.8]**. Halfway it was +5.3. The rule set beforehand was +3 to keep it, so it's **off**; it can be turned on, unproven.
+
+### The final match again: v1.1 on v1.0's games (Dec 25, 04:48 UTC; 300 pairs each, 2 s, 8 s, no memory)
+| Opponent | Won-lost | Score | 95% interval | v1.0 on the same games | Difference |
+|---|---|---|---|---|---|
+| Dragonite v1.7 | 331-269 | 55.2% | 51.4-59.0 | 329 | +0.3 [-4.8, +5.5] |
+| Tyranitar v1.6 | 329-271 | 54.8% | 51.0-58.6 | 324 | +0.8 [-4.3, +5.9] |
+
+- **No gain that shows**: 660 of 1,200 against 653, +0.6 ± 3.6 points. The corrections are right, but what they touch is rare. A gain under about 4 points can't be seen here.
+- These teams have now been played by two versions. They have still not been used to choose anything.
+- By hundred pairs: Dragonite 58.5 / 54.0 / 53.0, Tyranitar 51.5 / 56.5 / 56.5.
+- In 12,624 decisions no fallback; slowest move 2.4 s, slowest preview 8.3 s. One answer was corrected by the harness (pair 161 against Tyranitar): a Primarina held to Hyper Voice by Encore while Imprison forbids it has one legal choice, and the engine named another move. It came back in one of eight replays. Nothing is lost by it.
+- Not played: the four older versions (v1.0's numbers stand), and prepared games.
+- Reported by the Versus session, on our 15 teams with **open** sheets, v1.0 in sets of three, 2,025 games each: 57.2% ± 2.3 against Dragonite v1.8, 59.4% ± 2.3 against Tyranitar v1.8; with closed sheets it had 49.6% and 54.2% against their v1.7. Guessing the hidden sets is where the most is to be had.
