@@ -1,0 +1,168 @@
+|t:|1798171368
+|gametype|doubles
+|player|p1|Opponent|169|1829
+|player|p2|StockvishDragonite|170|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798171377
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798171380
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Trick|p2b: Farigiraf
+|-activate|p1a: Indeedee|move: Trick|[of] p2b: Farigiraf
+|-item|p2b: Farigiraf|Choice Scarf|[from] move: Trick
+|-item|p1a: Indeedee|Sitrus Berry|[from] move: Trick
+|move|p1b: Metagross|Body Press|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|61/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|14/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798171382
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|3
+|
+|t:|1798171385
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Metagross|Psychic Fangs|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798171388
+|switch|p2b: Kingambit|Kingambit, L50, F|61/207
+|move|p1b: Metagross|Steel Roller|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-fieldend|move: Psychic Terrain
+|faint|p2a: Farigiraf
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|1/207
+|
+|upkeep
+|
+|t:|1798171390
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798171392
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Milotic|Icy Wind|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|137/155
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|spe|1
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798171393
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798171396
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798171396
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|7
+|
+|t:|1798171400
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Arcanine|Head Smash|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798171402
+|move|p1b: Metagross|Steel Roller|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|88/210
+|-fieldend|move: Psychic Terrain
+|move|p1a: Arcanine|Flare Blitz|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|23/210
+|move|p2b: Basculegion|Last Respects|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798171404
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Metagross|Psychic Fangs|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
