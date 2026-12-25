@@ -155,7 +155,7 @@ impl Card {
             c.eff[t as usize] = x * k;
         }
         c.ground = !m.has_type(Type::Flying) && !matches!(ab, "levitate" | "eelevate") && it != "airballoon";
-        if ab == "fluffy" { c.contact_mult = 0.5 }
+        if ab == "fluffy" || ab == "auraguard" { c.contact_mult = 0.5 }
         if ab == "furcoat" { c.def_mult[0] *= 2.0 }
         if ab == "icescales" { c.def_mult[1] *= 2.0 }
         if it == "assaultvest" { c.def_mult[1] *= 1.5 }
@@ -266,8 +266,9 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
         Var::RageFist => p = 50.0 * (1.0 + am.times_attacked as f32).min(7.0),
         Var::Terrain(_) => if l.terrain == Terrain::Electric && tc.ground { p *= 2.0 },
         Var::Weather => {
-            let t = match l.weather { Weather::Sun => Type::Fire, Weather::Rain => Type::Water, Weather::Sand => Type::Rock, Weather::Snow => Type::Ice, Weather::None => Type::Normal };
-            if t != Type::Normal { p *= 2.0 }
+            let w = if am.ability == ids().a_megasol { Weather::Sun } else { l.weather };
+            let t = match w { Weather::Sun => Type::Fire, Weather::Rain => Type::Water, Weather::Sand => Type::Rock, Weather::Snow => Type::Ice, Weather::None => Type::Normal };
+            if t != Type::Normal { p *= 2.0; if type_boost_item(am.item) == Some(t) { p *= 1.2 } }
             typ = t as usize;
             if am.has_type(t) { fin = fin.max(1.5) }
         }
@@ -294,12 +295,15 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     if a.var == Var::FoulPlay { s = tm.stats[ATK] as f32; sb = tm.boosts[0] }
     if a.var == Var::BodyPress { s = am.stats[DEF] as f32; sb = am.boosts[1] }
     if tc.unaware && !a.ignores_ability { sb = 0 }
-    let mut s = boosted(s, sb);
+    // a critical hit looks past what helps the target
+    let crit = dex().mv(a.id).will_crit;
+    let mut s = boosted(s, if crit { sb.max(0) } else { sb });
     s *= ac.atk_mult[if a.phys { 0 } else { 1 }];
     if ac.guts && a.phys && am.status != Status::None { s *= 1.5 }
-    if a.phys { if am.vol.slow_start > 0 { s *= 0.5 } if am.ability == ids().a_toxicboost && matches!(am.status, Status::Psn | Status::Tox) { p *= 1.5 } }
+    if a.phys { if am.vol.slow_start > 0 { s *= 0.5 } if am.ability == ids().a_toxicboost && matches!(am.status, Status::Psn | Status::Tox) { p *= 2.0 } }
     let (di, dbi) = if a.vs_def { (DEF, 1) } else { (SPD, 3) };
     let db = if ac.unaware || a.var == Var::Darkest { 0 } else { tm.boosts[dbi] };
+    let db = if crit { db.min(0) } else { db };
     let mut d = boosted(tm.stats[di] as f32, db) * if a.ignores_ability { 1.0 } else { tc.def_mult[if a.vs_def { 0 } else { 1 }] };
     if l.weather == Weather::Sand && !a.vs_def && tc.sand_spd { d *= 1.5 }
     if l.weather == Weather::Snow && a.vs_def && tc.snow_def { d *= 1.5 }
@@ -338,7 +342,8 @@ pub fn damage(b: &Battle, l: &Live, a: &Atk, ac: &Card, am: &Mon, tc: &Card, tm:
     if tc.full_half && tm.hp == tm.maxhp && !a.ignores_ability { dmg *= 0.5 }
     if a.contact && !a.ignores_ability { dmg *= tc.contact_mult }
     let c = &b.sides[ts].cond;
-    if (c.aurora_veil > 0 || (a.phys && c.reflect > 0) || (!a.phys && c.light_screen > 0)) && am.ability != k.a_infiltrator && !dex().mv(a.id).will_crit { dmg *= 0.667 }
+    if (c.aurora_veil > 0 || (a.phys && c.reflect > 0) || (!a.phys && c.light_screen > 0)) && am.ability != k.a_infiltrator && !crit { dmg *= 0.667 }
+    if tm.vol.glaive_rush > 0 { dmg *= 2.0 }
     if tm.active && !a.ignores_ability {
         let guard = b.sides[ts].active.iter().any(|i| *i != NONE && { let x = &b.sides[ts].mons[*i as usize]; x.alive() && x.ability == k.a_friendguard && !x.vol.ability_suppressed && !std::ptr::eq(x, tm) && x.species != tm.species });
         if guard { dmg *= 0.75 }

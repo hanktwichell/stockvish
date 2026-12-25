@@ -8,7 +8,8 @@
 use crate::net::*;
 use std::time::{Duration, Instant};
 use vgc::rng::{Rng, Xoshiro};
-use vgc::sim::choice::Choice;
+use vgc::search::human::Openings;
+use vgc::sim::choice::{Choice, SlotChoice};
 use vgc::sim::Ctx;
 use vgc::state::*;
 
@@ -42,9 +43,11 @@ pub struct Params {
     pub sway: f32,
     /// Team preview: how far to expect inexact picks (0: the game's solution).
     pub plean: f32,
+    /// Team preview: what a search finds out also moves the plans like the one searched.
+    pub learn: bool,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -131,6 +134,18 @@ fn solve_worlds(w: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f3
     v
 }
 
+/// The chances of `side`'s joint choices, moved by what each of its two did on the first turn of earlier games.
+fn opened(o: &Openings, b: &Battle, side: usize, ch: &[Choice], p: &[f32]) -> Vec<f32> {
+    let mut q = p.to_vec();
+    for s in 0..2 {
+        let mut opts: Vec<SlotChoice> = vec![]; let mut m: Vec<f32> = vec![];
+        let at: Vec<usize> = ch.iter().zip(p).map(|(c, p)| { let i = opts.iter().position(|x| *x == c.slots[s]).unwrap_or_else(|| { opts.push(c.slots[s]); m.push(0.0); opts.len() - 1 }); m[i] += p; i }).collect();
+        if opts.len() < 2 { continue; }
+        let was = m.clone(); o.apply(b, Pos::new(side, s), &opts, &mut m);
+        for (x, i) in q.iter_mut().zip(at) { *x *= m[i] / was[i].max(1e-9) }
+    }
+    norm(&mut q); q
+}
 fn norm(x: &mut [f32]) { let t: f32 = x.iter().sum(); for v in x.iter_mut() { *v /= t.max(1e-9) } }
 fn draw(p: &[f32], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 * p.iter().sum::<f32>(); for (i, x) in p.iter().enumerate() { u -= x; if u < 0.0 { return i; } } p.len() - 1 }
 
@@ -172,6 +187,8 @@ pub struct Search<'a> {
     /// How people play: a policy trained on human games, with its own cache. It gives two general types of opponent,
     /// neither fitted to anyone in particular: one that plays like people, and an engine that expects us to.
     pub people: Option<(&'a Net, &'a mut Store)>,
+    /// What this opponent did on the first turn of earlier games.
+    pub past: Option<&'a Openings>,
 }
 
 pub struct Found {
@@ -192,7 +209,7 @@ pub struct Found {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None } }
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None } }
 
     fn leaf(&mut self, b: &Battle) -> f32 {
         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
@@ -308,7 +325,10 @@ impl<'a> Search<'a> {
         if worlds.len() > 1 { let ls: Vec<Vec<Choice>> = worlds[1..].iter().map(|w| w.1.legal_choices(me, false)).collect(); let all: Vec<Choice> = mine.iter().filter(|c| ls.iter().all(|l| l.contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
         let mut pm = vec![0f32; mine.len()];
         let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut strong: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
-        let ty = if self.people.is_some() { self.p.types } else { [0.0; 3] }; let lean = ty[0] + ty[1] + ty[2]; let known = self.people.is_some();
+        let ty = if self.people.is_some() { self.p.types } else { [0.0; 3] }; let known = self.people.is_some();
+        // on turn 1, an opponent met with these leads before is expected to open as it did then, the more the oftener
+        let met = self.past.filter(|_| !known && worlds[0].1.turn == 1).map_or(0, |o| o.seen(&worlds[0].1, 1 - me)); let mut told: Vec<Vec<f32>> = vec![];
+        let lean = if met > 0 { 0.9 * met as f32 / (met as f32 + 8.0) } else { ty[0] + ty[1] + ty[2] };
         for (w, b) in worlds {
             let z = self.net.see(b, self.st);
             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
@@ -324,6 +344,12 @@ impl<'a> Search<'a> {
                 let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
                 let on = |q: &[f32]| { let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m); m };
                 person.push(on(&q)); strong.push(on(&own)); opp.push((c, r)); continue;
+            }
+            if met > 0 {
+                let q = opened(self.past.unwrap(), b, 1 - me, &ch, &p); let menu = p.iter().zip(&q).map(|(a, b)| 0.5 * a + 0.5 * b).collect();
+                let (c, _) = self.cut(ch.clone(), menu, self.p.theirs);
+                let on = |q: &[f32]| -> Vec<f32> { c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect() };
+                let (r, mut t) = (on(&p), on(&q)); norm(&mut t); told.push(t); opp.push((c, r)); continue;
             }
             opp.push(match HINT.get() { Some(c) if self.p.oracle => (vec![c], vec![1.0]), _ => self.cut(ch, p, self.p.theirs) });
         }
@@ -342,7 +368,7 @@ impl<'a> Search<'a> {
         let (temp, sway) = (self.p.temp, self.p.sway);
         // the engine type, as the values stand: near its best answer to a person in our place
         let engine = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { w.iter().zip(&strong).map(|((_, nd), s)| { let k = nd.g.n[1 - me]; let mut q: Vec<f32> = (0..k).map(|j| (0..n).map(|i| ours[i] * if me == 0 { 1.0 - nd.g.m[i * k + j] } else { nd.g.m[j * n + i] }).sum::<f32>() / temp + sway * s[j].max(1e-4).ln()).collect(); softmax(&mut q); q }).collect() };
-        let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } let e = engine(w); (0..w.len()).map(|q| (0..e[q].len()).map(|j| (ty[0] * person[q][j] + ty[1] * e[q][j] + ty[2] * strong[q][j]) / lean).collect()).collect() };
+        let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } if met > 0 { return told.clone(); } let e = engine(w); (0..w.len()).map(|q| (0..e[q].len()).map(|j| (ty[0] * person[q][j] + ty[1] * e[q][j] + ty[2] * strong[q][j]) / lean).collect()).collect() };
         let mut model = blend(&w);
         let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
         let (mut steps, mut deep) = (0usize, 0usize);

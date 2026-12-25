@@ -3,7 +3,7 @@ name = "salamence"
 version = "0.1.0"
 edition = "2021"
 description = "Stockvish Salamence: a VGC doubles player built on a policy-value network and a growing search tree"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [lib]
 name = "salamence"

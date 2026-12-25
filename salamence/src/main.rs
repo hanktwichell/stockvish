@@ -3,7 +3,7 @@
 //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
 //!
 //! $SAL_NET: the network (default: `nets/salamence.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
-use salamence::{player::Sal, preview, search::*};
+use salamence::{past::{self, Past}, player::Sal, preview, search::*};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::io::{BufRead, Write};
@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use vgc::dex::{dex, Status};
 use vgc::position::{determinizations, team_choice_string, Position};
 use vgc::rng::Xoshiro;
-use vgc::search::player::slot_keys;
+use vgc::search::{human::Openings, player::slot_keys};
 use vgc::sim::choice::Choice;
 use vgc::state::*;
 
@@ -19,7 +19,7 @@ use vgc::state::*;
 struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)>, leads: Option<Vec<usize>> }
 /// A preview kept until its battle: their six, and how likely each (leads, back) is.
 struct Theirs { six: Vec<String>, guess: Vec<([u8; 4], f32)> }
-struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, games: HashMap<String, Game>, theirs: Vec<Theirs> }
+struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, past: bool, mend: bool, games: HashMap<String, Game>, theirs: Vec<Theirs> }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
 fn list(v: &Value, side: usize) -> &[Value] { v["sides"][side]["pokemon"].as_array().map_or(&[], |x| x) }
@@ -84,6 +84,7 @@ impl Table {
     }
     /// Positions with the hidden sets filled in, equal ones merged.
     fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
+        if self.mend { let foe = 1 - self.state["side"].as_i64().unwrap_or(0).clamp(0, 1) as usize; for p in self.state["sides"][foe]["pokemon"].as_array_mut().into_iter().flatten() { past::mend(p) } }
         let mut v = determinizations(&self.state, n, self.r.next_u64())?;
         self.naps(&mut v);
         let k = v[0].battle.request;
@@ -92,13 +93,16 @@ impl Table {
         for p in v { if p.battle.request != k { continue; } match out.iter_mut().find(|q| same(&q.1.battle, &p.battle)) { Some(q) => q.0 += 1.0, None => out.push((1.0, p)) } }
         Ok(out)
     }
+    /// The memory of this opponent, for a preview. The state's own order is the battle's there.
+    fn earlier(&self) -> Past { Past::read(&self.state) }
     fn preview(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
+        let past = if self.past { Some(self.earlier()) } else { None };
         let v = self.guesses(self.pworlds)?; let me = v[0].1.side;
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64());
+        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref());
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }
@@ -132,6 +136,7 @@ impl Table {
         let g = self.games.entry(game.into()).or_insert(new); p.types = g.belief.types();
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
         let f = z.run(&w, me, Some(&ok));
         // only a turn's own choice is reported back
         g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
@@ -147,8 +152,8 @@ fn main() {
     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
     let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 4));
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=") && !x.starts_with("pworlds=")).map(|x| format!(":{x}")).collect();
-    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, games: HashMap::new(), theirs: vec![] };
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "past=", "mend="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, past: num("past=", 1) > 0, mend: num("mend=", 1) > 0, games: HashMap::new(), theirs: vec![] };
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };
@@ -176,7 +181,7 @@ mod tests {
     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
     #[test]
     fn a_third_of_the_worlds_wake_a_turn_early() {
-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, games: HashMap::new(), theirs: vec![] };
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
         for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
             let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
