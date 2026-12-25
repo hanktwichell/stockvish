@@ -44,6 +44,8 @@ Principles:
 - **Theme:** a chess book and the green and buff roll-up tournament board, in Dracovish's colours. Light or dark follows the system. Tokens and fonts are in `web/brand.css`, which every page shares.
   - Green is for actions, blue is you (player 1), red is the opponent or a loss, buff marks the engine's answer. Use the tokens, not new hex values.
   - Headings are Besley, everything else Source Sans 3. Both are self-hosted in `web/fonts/` (SIL Open Font License), so the app still works offline.
+- **Licence**: the project's, GNU AGPL 3 (the owner's choice, Dec 25). Packages bundled into the web build keep theirs: `build:web` writes their notices to
+  `site/LICENSES.txt` and stops if one has none.
   - Headings, buttons, labels and placeholders take no full stop.
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
