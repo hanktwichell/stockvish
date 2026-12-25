@@ -1,0 +1,125 @@
+|t:|1798176249
+|gametype|doubles
+|player|p1|Opponent|2|1603
+|player|p2|Stockvishy|266|1748
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798176257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798176261
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Garchomp|Rock Slide|p2b: Golisopod|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|164/224
+|-damage|p2b: Golisopod|153/182
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Golisopod|Leech Life|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798176264
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Golisopod|Leech Life|p1b: Garchomp
+|-damage|p1b: Garchomp|25/100
+|-heal|p2b: Golisopod|182/182|[from] drain|[of] p1b: Garchomp
+|-damage|p2b: Golisopod|160/182|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|40/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Golisopod
+|-damage|p2b: Golisopod|102/182
+|-damage|p1b: Garchomp|15/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798176267
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Golisopod|Leech Life|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798176270
+|move|p2b: Golisopod|Leech Life|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2b: Golisopod|129/182|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|move|p2a: Farigiraf|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798176271
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798176274
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Golisopod|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/100
+|move|p2a: Farigiraf|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798176278
+|move|p1a: Floette|Light of Ruin|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Floette|54/100|[from] Recoil
+|move|p2b: Golisopod|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|Stockvishy
