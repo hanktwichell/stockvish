@@ -199,8 +199,8 @@ Development matches meet one opponent for 300 games, but with changing teams, so
 | v1.2 | 372 (62.0% [58.3, 65.7]) | +5.5 [+0.1, +10.9] | +2.8 [-2.3, +8.0] |
 | v1.2 without `learn` | 363 (60.5% [56.6, 64.4]) | +4.0 [-1.3, +9.3] | +1.3 [-4.0, +6.7] |
 
-The rule asked for 357, so v1.2 goes on; `learn` is not behind (+1.5 [-3.9, +6.9]) and stays. Most of the gain is memory; the rest
-is not shown apart from it.
+The rule asked for 357, so v1.2 goes on; `learn` is not behind (+1.5 [-3.9, +6.9]) and stays. About half of the gain is memory
+(355 against 339 with v1.1's program); the rest is not shown apart from it.
 
 **Next, before the final match: the ladder's situation.** The same two development teams meet 60 times with one memory (four
 matchups, 240 games each arm, against `dragonite17`, which remembers too). Rule set beforehand: v1.2 goes to the final match unless
@@ -221,3 +221,23 @@ matchups (v1.2 is ahead in all four, by 22, 5, 9 and 5 games), so the true uncer
 
 **The final match** started 14:16 UTC: the locked teams, 2 s a move, 8 s preview, 300 pairs each against `dragonite17` and
 `tyranitar16`, the games v1.1 played. v1.2 remembers its opponent through the match, as both of them do and v1.1 did not.
+
+**Result (19:03 UTC):** no fallbacks or trouble on Salamence's side.
+
+| Opponent | v1.2 | v1.1, same games | Difference |
+|---|---|---|---|
+| Dragonite v1.7 | 359-241, 59.8% [56.4, 63.3] | 331-269 | +4.7 [-0.2, +9.5] |
+| Tyranitar v1.6 | 360-240, 60.0% [56.4, 63.6] | 329-271 | +5.2 [-0.1, +10.5] |
+| Together | 719-481, 59.9% [57.4, 62.4] | 660-540 | **+4.9 [+1.3, +8.5]** |
+
+By thirds of the match v1.2 won 238, 238 and 243 of 400 and v1.1 220, 221 and 219: ahead from the first third, not only once the memory is full.
+**So v1.2 is stronger than v1.1 over a match of 300 games; it is still short of 65%**, and the target's four engines are older ones it has
+not played. Against v1.0 on the same games: +5.5 points (719 against 653).
+
+This was the third time these 79 teams were played in a final match (v1.0, v1.1, v1.2). Nothing was tuned on them.
+
+### Versus and the ladder on v1.1 (Dec 25, 17:50 UTC), for v1.3
+- Versus, our 15 teams, 2,025 games open and 2,250 closed each: Dragonite v1.8 55.8% ± 2.5 open, **47.9%** ± 2.8 closed; Tyranitar v1.9 53.4% ± 2.4 open,
+  **47.7%** ± 2.9 closed, falling from 50.0% in rounds 1-5 to 45.5% in 6-10 as Tyranitar's memory fills.
+- The integrator, against the unchanged Dragonite v1.5 in the same hours (ratings rose by about 110 that night): v1.1 with Team A Fake Out +30 ± 52,
+  Dragonite v1.8 with the same team +300 ± 57. Memory explains some of that, not all: v1.1 won 56% even without the opponent that beat it 38 times.
