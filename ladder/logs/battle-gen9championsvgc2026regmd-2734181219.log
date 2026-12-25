@@ -1,0 +1,180 @@
+|t:|1798188575
+|gametype|doubles
+|player|p1|Opponent|169|1849
+|player|p2|StockvishTyranitar|170|2124
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798188583
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|217/217
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|turn|1
+|
+|t:|1798188585
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Arcanine
+|-damage|p2b: Arcanine|65/171
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798188588
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Farigiraf
+|-damage|p1b: Farigiraf|53/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798188590
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-damage|p2a: Annihilape|34/217
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|88/217|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1a: Regidrago
+|-damage|p1a: Regidrago|42/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798188592
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Regidrago|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798188594
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|5
+|
+|t:|1798188596
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Kingambit|Brick Break|p1b: Farigiraf
+|-damage|p1b: Farigiraf|11/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|35/100|[from] item: Sitrus Berry
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic Noise|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798188598
+|switch|p2b: Annihilape|Annihilape, L50, F|88/217
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Farigiraf|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|128/207
+|-status|p2a: Kingambit|par
+|move|p2a: Kingambit|Brick Break|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Kingambit|108/207 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798188599
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798188601
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|88/207 par|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798188601
+|switch|p2a: Salamence|Salamence-Mega, L50, F|172/172
+|switch|p1b: Whimsicott|Whimsicott, L50, F|1/100
+|turn|8
+|
+|t:|1798188603
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Annihilape
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Regidrago|4/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798188606
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Salamence
+|
+|win|Opponent
