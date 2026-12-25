@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:26:35.551Z",
+ "updated": "2026-12-25T00:27:06.609Z",
  "versions": [
   {
    "version": "1.0",
@@ -920,6 +920,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734043317",
+   "date": "2026-12-25T00:25:45.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1677,
+   "ratingAfter": 1701,
+   "oppRating": 1741,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Dragonite",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Golisopod",
+    "Farigiraf",
+    "Primarina",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Regidrago",
+    "Farigiraf",
+    "Golisopod"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734043317",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734043317.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734043317.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734042972",
    "date": "2026-12-25T00:24:38.000Z",
