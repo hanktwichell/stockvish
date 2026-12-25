@@ -1,0 +1,116 @@
+|t:|1798217903
+|gametype|doubles
+|player|p1|Stockvishy|266|1893
+|player|p2|Opponent|169|1874
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, F|
+|teampreview|4
+|
+|t:|1798217911
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Gardevoir|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798217914
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798217916
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gardevoir|atk|1
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Incineroar
+|-damage|p1b: Incineroar|142/202
+|move|p2b: Gardevoir|Hyper Voice|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Incineroar|76/202
+|
+|upkeep
+|turn|3
+|
+|t:|1798217918
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p2b: Gardevoir|Hyper Voice|p1a: Basculegion
+|-damage|p1a: Basculegion|36/195
+|
+|upkeep
+|
+|t:|1798217920
+|switch|p1b: Salamence|Salamence-Mega, L50, F|172/172
+|turn|4
+|
+|t:|1798217923
+|move|p2a: Sneasler|Acrobatics|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Gardevoir|Hyper Voice|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798217925
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798217927
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,153 @@
+|t:|1798185064
+|gametype|doubles
+|player|p1|Stockvishy|266|1675
+|player|p2|Opponent|2|1805
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798185074
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798185079
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Garchomp|Rock Slide|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|89/100
+|move|p2b: Garchomp|Dragon Claw|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-enditem|p1a: Garchomp|Haban Berry|[eat]
+|-enditem|p1a: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Garchomp|101/185
+|-damage|p2b: Garchomp|77/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798185085
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Garchomp|Rock Slide|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Kingambit|92/100
+|-damage|p2b: Garchomp|67/100
+|move|p1b: Pelipper|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|16/100
+|cant|p2b: Garchomp|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798185091
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|31/185
+|-damage|p2a: Kingambit|4/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Dragon Claw|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Garchomp|8/185|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798185092
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798185098
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1a: Garchomp|Dragon Claw|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798185103
+|move|p1b: Farigiraf|Helping Hand|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Garchomp|Dragon Claw|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Kingambit|Iron Head|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Kingambit|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2a: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798185105
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|6
+|
+|t:|1798185111
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Pelipper|Weather Ball|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798185116
+|move|p2a: Charizard|Weather Ball|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|97/166
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy

@@ -48,7 +48,8 @@ pub const H: usize = 48; pub const E: usize = 8;
 pub struct Reader { mean: [f32; F], scale: [f32; F], w0: Vec<[f32; H]>, b0: [f32; H], w1: Vec<[f32; H]>, b1: [f32; H], w2: [f32; H], moves: Vec<[f32; E + 1]> }
 impl Reader {
     pub fn load(raw: &[u8]) -> Reader { let mut it = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])); fn row<const N: usize>(it: &mut dyn Iterator<Item = f32>) -> [f32; N] { std::array::from_fn(|_| it.next().expect("file too short")) }
-        let r = Reader { mean: row(&mut it), scale: row(&mut it), w0: (0..2 * F + E).map(|_| row(&mut it)).collect(), b0: row(&mut it), w1: (0..H).map(|_| row(&mut it)).collect(), b1: row(&mut it), w2: row(&mut it), moves: (0..dex().moves.len() + 1).map(|_| row(&mut it)).collect() }; assert!(it.next().is_none(), "file too long: fitted with another list of moves?"); r }
+        let mut r = Reader { mean: row(&mut it), scale: row(&mut it), w0: (0..2 * F + E).map(|_| row(&mut it)).collect(), b0: row(&mut it), w1: (0..H).map(|_| row(&mut it)).collect(), b1: row(&mut it), w2: row(&mut it), moves: (0..dex().moves.len() + 1).map(|_| row(&mut it)).collect() }; // what never changed in the games it learned from says nothing
+        for i in 0..F { if r.scale[i] >= 99.0 { r.scale[i] = 0.0; } } assert!(it.next().is_none(), "file too long: fitted with another list of moves?"); r }
     pub fn read(&self, f: &[Row]) -> Vec<f32> {
         let z: Vec<[f32; F]> = f.iter().map(|x| std::array::from_fn(|i| (x[i] - self.mean[i]) * self.scale[i])).collect(); let mid: [f32; F] = std::array::from_fn(|i| z.iter().map(|x| x[i]).sum::<f32>() / z.len() as f32);
         let mut base = self.b0; for i in 0..F { for k in 0..H { base[k] += mid[i] * self.w0[F + i][k]; } }

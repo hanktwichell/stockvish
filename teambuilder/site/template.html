@@ -306,11 +306,15 @@ const date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(
 
 const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
-$('title').textContent = `${best.team} is our best team on the ladder`.replace(/-/g, '-\u2060');
-$('lede').textContent = `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${best.now.rating}\u00a0±\u00a0${best.now.se}. ` +
-	(L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${L.rows[1].now.rating}\u00a0±\u00a0${L.rows[1].now.se}.` : '') +
+// a team that finished its trial and rates above the rotation's best takes the headline, next to the best other finished trial on its version
+const done = L.trials.filter(t => t.now && t.plan && t.w + t.l >= t.plan).sort((a, b) => b.now.rating - a.now.rating);
+const lead = done[0]?.now.rating > best.now.rating ? done[0] : null, rival = lead && done.find(t => t !== lead && t.version === lead.version);
+const rate = r => `${r.now.rating}\u00a0±\u00a0${r.now.se}`;
+$('title').textContent = `${(lead ?? best).team} is our best team on the ladder`.replace(/-/g, '-\u2060');
+$('lede').textContent = (lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on Dragonite v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
+	: `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${rate(best)}. ` + (L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${rate(L.rows[1])}.` : '')) +
 	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
-$('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
+$('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games in the rotation and its qualifier up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
 $('board-note').textContent = `${T.length} teams played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles. ${top.name} wins most, at ${pct(top.wr)}%. Our simulators have been a weak guide to which of our teams does best on the ladder, so trust the table above first.`;
 $('pp').textContent = D.perPair;
 $('val').textContent = `Spearman ρ = ${D.validation.spearman}, where 1 would be a perfect match`;

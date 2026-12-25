@@ -44,16 +44,25 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 | `../../teams/added/weather-charizard-sun.txt` | Charizard, Indeedee-F, Metagross, Regidrago, Sneasler, Whimsicott | 55.6 ± 3.0 | 54.6 |
 | `../../teams/added/weather-torkoal-sun.txt` | Delphox, Farigiraf, Kingambit, Sneasler, Staraptor, Torkoal | 49.5 ± 2.9 | 45.7 |
 
-- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 447-348 in real matches.
+- The last column is the match model's expected win rate against `meta/tour-field`. The Charizard six is the one with a long record there: 477-366 in real matches.
 - **Charizard was the closest pick.** The version with Garchomp and Kingambit won 70% against our bots on the ladder, but that came from the games against v1.3 (110-22). Against v1.4 it won 66 of 116, just what the ratings expect. It rates 54.0 in the simulator and 47.6 by real matches.
 - **Torkoal is weak on every measure**, and this is the best of eight Torkoal teams. Opponents with these six won 36% against our bots.
 - The best teams of a large test are partly lucky, so expect a little less than these numbers. Spreads are guesses.
 
-## On the real ladder (Dec 23)
+## On the real ladder (Dec 25)
 
-**Team A is our best team on the ladder**: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
+**Team A with Fake Out is our best team on the ladder** (next paragraph). In the rotation of six it was Team A itself: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
 
-**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A had 1857 ± 24 on v1.7, but that round had an older engine; on v1.7 the new version had 1919 ± 41 before its trial moved to v1.8, which is within the noise. Plain Team A now plays 250 games on v1.8 for the fair comparison. See [FORGE.md](FORGE.md).
+**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A then played the same number of games on the same engine: 178-73, 1858 ± 26. The Fake Out version is **114 ± 36 points better**, and the lead holds however the games are split:
+
+| Games on Dragonite v1.8 | Team A with Fake Out | Team A |
+|---|---|---|
+| All | 182-68, 1972 ± 25 | 178-73, 1858 ± 26 |
+| Opponents rated 1600 or more | 182-67, 1976 ± 25 | 134-66, 1874 ± 27 |
+| Opponents both teams met | 174-66, 1972 ± 26 | 118-60, 1855 ± 29 |
+| Opposing sixes both teams met | 136-44, 1987 ± 31 | 114-56, 1865 ± 29 |
+
+Compare the ratings, not the win rates: Team A's account restarted at 1000, so its early opponents were weaker. The rounds were also played one after the other, not at the same time. Team A rated 1857 ± 24 on v1.7 too, so the newer engine made no visible difference for it. See [FORGE.md](FORGE.md).
 
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 
@@ -66,17 +75,17 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 
 The first three are level within the noise.
 
-**Arcanine-Hisui on the Salamence team: a faster spread looks better, not settled yet.** Our tournament pick (`../teams/salamence-kingambit-arcanine.txt`) gives its Focus Sash Arcanine bulk instead of Speed. The first test, 506 full-strength games each against the 50 top-8 lists (`../results/engine/arcanine-sash.md`, seed 8811):
+**Arcanine-Hisui's spread on the Salamence team (32 HP / 32 Atk / 2 Def) stays.** Our tournament pick (`../teams/salamence-kingambit-arcanine.txt`) gives its Focus Sash Arcanine bulk instead of Speed. Two tests at full strength against the 50 top-8 lists (`../results/engine/arcanine-sash.md`, seed 8811, and `arcanine-sash-confirm.md`, seed 8812):
 
-| Arcanine-Hisui | Win rate |
-|---|---|
-| Adamant 2 HP / 32 Atk / 32 Spe | 62.6 ± 2.0 |
-| Jolly 2 HP / 32 Atk / 32 Spe | 62.0 ± 2.0 |
-| Adamant 32 HP / 32 Atk / 2 Def (ours) | 59.5 ± 2.0 |
+| Arcanine-Hisui | First, 506 games | Second, 990 games | Both |
+|---|---|---|---|
+| Adamant 2 HP / 32 Atk / 32 Spe | 62.6 ± 2.0 | 64.0 ± 1.4 | 63.5 ± 1.3 |
+| **Adamant 32 HP / 32 Atk / 2 Def (ours)** | 59.5 ± 2.0 | 64.0 ± 1.4 | 62.5 ± 1.3 |
+| Jolly 2 HP / 32 Atk / 32 Spe | 62.0 ± 2.0 | 62.4 ± 1.4 | 62.3 ± 1.3 |
 
-The gap of about 3 points has an error of about 3, so a fresh seed with 1,000 games each comes next. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon. The team stays as it is until then.
+The first test had the fast spreads about 3 points ahead; the second did not repeat it. All three are level within the noise. Real team lists can't settle it: none of our sources publish Stat Points for this Pokémon.
 
-**Against people the order is different.** By 18,609 real matches at 146 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (62 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 3%, and the Froslass teams are last (44% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
+**Against people the order is different.** By 20,003 real matches at 150 online tournaments, and between two equally good players, Mega Salamence / Kingambit / Arcanine-Hisui (61 ± 3% against recent top-8 teams) and Mega Floette / Kingambit (59 ± 2%) are our best teams; Team A is at 49 ± 2%, and the Froslass teams are last (43% and 38%). Eight new teams built from those matches are in `../meta/match-teams`. See [PEOPLE.md](PEOPLE.md).
 
 The [web page](../site/index.html) lists all 17 team and pilot-style pairs with their records and pastes. Pastes: `../teams/showdown-teams.txt` and `../teams/added/`. The ranking below is by tournament results and simulators, and the simulators have been a weak guide to our ladder results ([FORGE.md](FORGE.md)).
 

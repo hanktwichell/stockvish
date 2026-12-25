@@ -1,0 +1,165 @@
+|t:|1798179268
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1780
+|player|p2|Opponent|169|1609
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798179275
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798179277
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798179280
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Froslass
+|-damage|p2a: Froslass|18/100
+|-status|p2a: Froslass|par
+|move|p2b: Rillaboom|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798179282
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798179284
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|71/100
+|cant|p2a: Sneasler|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|130/204
+|-damage|p2b: Rillaboom|87/100|[from] Recoil
+|move|p1a: Annihilape|Rage Fist|p2b: Rillaboom
+|-damage|p2b: Rillaboom|50/100g
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|142/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798179287
+|move|p1b: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|36/100
+|move|p2a: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Rillaboom|High Horsepower|p1a: Annihilape
+|-damage|p1a: Annihilape|140/187
+|move|p1a: Annihilape|Drain Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Annihilape|176/187|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|83/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798179288
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1798179290
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|6/100
+|move|p2b: Heatran|Flash Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|114/187
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|89/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|125/187|[from] Grassy Terrain
+|-heal|p2b: Heatran|12/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798179292
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Annihilape|Drain Punch|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798179294
+|move|p1b: Arcanine|Flare Blitz|p2b: Heatran
+|-start|p2b: Heatran|ability: Flash Fire
+|move|p1a: Annihilape|Rage Fist|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|StockvishSalamence

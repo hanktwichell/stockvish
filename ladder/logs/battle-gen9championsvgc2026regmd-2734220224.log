@@ -1,0 +1,142 @@
+|t:|1798199649
+|gametype|doubles
+|player|p1|Stockvishy|266|1864
+|player|p2|Opponent|102|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798199657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798199659
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|85/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|43/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798199661
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798199664
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798199666
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798199667
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798199669
+|move|p1a: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|58/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/195
+|cant|p2b: Sneasler|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798199671
+|switch|p2b: Regidrago|Regidrago, L50|43/100
+|turn|5
+|
+|t:|1798199675
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Incineroar
+|-damage|p1a: Incineroar|88/202
+|-unboost|p2b: Regidrago|spa|2
+|move|p1a: Incineroar|Throat Chop|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|19/202
+|
+|upkeep
+|
+|t:|1798199676
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|6
+|
+|t:|1798199678
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Incineroar
+|faint|p1b: Basculegion
+|
+|win|Opponent

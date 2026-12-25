@@ -1,0 +1,193 @@
+|t:|1798185816
+|gametype|doubles
+|player|p1|Opponent|169|1808
+|player|p2|StockvishDragonite|170|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798185824
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798185827
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|2/100
+|-status|p1a: Sneasler|par
+|move|p1a: Sneasler|Dire Claw|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|101/150
+|-status|p2a: Ceruledge|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ceruledge|83/150 psn|[from] psn
+|upkeep
+|
+|t:|1798185829
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|2
+|
+|t:|1798185832
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p1b: Golisopod|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|42/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798185832
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798185834
+|move|p2b: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1b: Golisopod|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|177/207
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|95/207
+|-damage|p2b: Ninetales|84/150
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|56/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|54/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798185837
+|move|p1b: Golisopod|Sucker Punch|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|53/150
+|move|p2b: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798185837
+|switch|p1a: Sneasler|Sneasler, L50, M|2/100 par
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798185839
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Regidrago|Ancient Power|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|cant|p1a: Sneasler|par
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798185841
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Regidrago|Ancient Power|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1a: Sneasler|Coaching|p1b: Regidrago
+|-boost|p1b: Regidrago|atk|1
+|-boost|p1b: Regidrago|def|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798185843
+|move|p1b: Regidrago|Ancient Power|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|76/207
+|cant|p1a: Sneasler|par
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|turn|8
+|
+|t:|1798185846
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Regidrago|Ancient Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798185848
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|59/100
+|move|p1b: Regidrago|Ancient Power|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|57/207
+|
+|upkeep
+|turn|10
+|
+|t:|1798185850
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|17/100
+|move|p1b: Regidrago|Ancient Power|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|39/207
+|
+|upkeep
+|turn|11
+|
+|t:|1798185853
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|StockvishDragonite

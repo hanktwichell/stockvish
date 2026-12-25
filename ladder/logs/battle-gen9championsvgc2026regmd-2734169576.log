@@ -1,0 +1,155 @@
+|t:|1798185104
+|gametype|doubles
+|player|p1|Opponent|102|1553
+|player|p2|Stockvishy|266|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798185133
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798185146
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|25/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798185157
+|move|p2a: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|30/100
+|-damage|p2a: Basculegion|153/197|[from] Recoil
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Staraptor|6/189|[from] Recoil
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|84/197
+|-status|p2a: Basculegion|brn
+|
+|-damage|p2a: Basculegion|72/197 brn|[from] brn
+|upkeep
+|
+|t:|1798185157
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798185167
+|move|p2a: Basculegion|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|64/100
+|-damage|p2a: Basculegion|50/197 brn|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|65/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|55/100|[from] item: Life Orb
+|move|p1a: Milotic|Scald|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798185169
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798185177
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p2a: Heatran|Earth Power|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-heal|p1b: Gholdengo|60/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798185178
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|5
+|
+|t:|1798185186
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-damage|p2b: Rillaboom|78/199
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|51/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-heal|p2b: Rillaboom|90/199|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798185189
+|move|p2b: Rillaboom|Grassy Glide|p1a: Excadrill
+|-damage|p1a: Excadrill|36/100
+|move|p1a: Excadrill|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Stockvishy

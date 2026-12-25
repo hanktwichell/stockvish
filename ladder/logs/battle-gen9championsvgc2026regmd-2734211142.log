@@ -1,0 +1,157 @@
+|t:|1798197178
+|gametype|doubles
+|player|p1|Opponent|102|2023
+|player|p2|StockvishTyranitar|170|1937
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798197188
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Arcanine|atk|1
+|turn|1
+|
+|t:|1798197197
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|55/100
+|-status|p1b: Sylveon|par
+|move|p1a: Salamence|Hyper Voice|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Raichu|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|126/162
+|-damage|p2b: Arcanine|129/171
+|move|p2b: Arcanine|Head Smash|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798197205
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798197213
+|move|p1b: Sneasler|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|84/162
+|cant|p2a: Raichu|flinch
+|move|p1a: Salamence|Draco Meteor|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Arcanine
+|
+|upkeep
+|
+|t:|1798197215
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798197217
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|76/100
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2a: Raichu|94/162|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798197220
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798197225
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|189/207
+|-damage|p2b: Rillaboom|139/195
+|
+|-heal|p2b: Rillaboom|151/195|[from] Grassy Terrain
+|-heal|p2a: Kingambit|201/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798197229
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|181/207|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|160/207
+|-damage|p2b: Rillaboom|91/195
+|
+|-heal|p2b: Rillaboom|103/195|[from] Grassy Terrain
+|-heal|p2a: Kingambit|172/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798197233
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|94/162
+|move|p1a: Salamence|Draco Meteor|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|139/207
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|50/100y
+|-damage|p2a: Kingambit|119/207|[from] item: Life Orb
+|
+|-heal|p2b: Raichu|104/162|[from] Grassy Terrain
+|-heal|p2a: Kingambit|131/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798197235
+|move|p2b: Raichu|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|43/100
+|cant|p1a: Salamence|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2a: Kingambit|111/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

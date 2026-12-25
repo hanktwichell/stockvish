@@ -1,0 +1,141 @@
+|t:|1798202220
+|gametype|doubles
+|player|p1|Stockvishy|266|1905
+|player|p2|Opponent|102|1833
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798202229
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1798202232
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Annihilape|75/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|121/187|[from] item: Sitrus Berry
+|move|p2b: Raichu|Zap Cannon|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Regidrago
+|-damage|p2a: Regidrago|41/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798202235
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|78/187
+|-damage|p1b: Arcanine|139/202
+|move|p2b: Raichu|Focus Blast|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1a: Annihilape|135/187|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798202237
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798202240
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|155/204
+|-status|p1b: Rillaboom|par
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|35/187
+|-damage|p2a: Rillaboom|84/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|19/100
+|-heal|p1a: Annihilape|100/187|[from] drain|[of] p2b: Raichu
+|
+|-heal|p2b: Raichu|25/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|111/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|167/204 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798202243
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Rillaboom|71/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|77/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|179/204 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798202243
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798202245
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Staraptor|44/100
+|faint|p2a: Rillaboom
+|move|p2b: Staraptor|Brave Bird|p1a: Salamence
+|-damage|p1a: Salamence|126/172
+|-damage|p2b: Staraptor|36/100|[from] Recoil
+|move|p1b: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Rillaboom|156/204 par|[from] Recoil
+|
+|win|Stockvishy

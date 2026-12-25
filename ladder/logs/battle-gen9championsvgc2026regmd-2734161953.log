@@ -1,0 +1,161 @@
+|t:|1798183019
+|gametype|doubles
+|player|p1|Opponent|169|1786
+|player|p2|StockvishDragonite|170|1901
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798183027
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1798183030
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Froslass|Blizzard|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Glimmora|67/160
+|-damage|p2b: Staraptor|25/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|2/100
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798183032
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|2
+|
+|t:|1798183034
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798183036
+|move|p1b: Froslass|Protect||[still]
+|-fail|p1b: Froslass
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|33/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Froslass|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798183037
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|-status|p1b: Tatsugiri|psn
+|-status|p1a: Dondozo|psn
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|4
+|
+|t:|1798183039
+|move|p2b: Staraptor|Brave Bird|p1a: Dondozo
+|-damage|p1a: Dondozo|78/100 psn
+|-damage|p2b: Staraptor|9/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|43/100 psn
+|move|p1a: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-boost|p1a: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|49/100 psn|[from] item: Leftovers
+|-damage|p1a: Dondozo|37/100 psn|[from] psn
+|-damage|p1b: Tatsugiri|87/100 psn|[from] psn
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798183040
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798183042
+|move|p2b: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|18/100 psn
+|move|p2a: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|-weather|none
+|-heal|p1a: Dondozo|25/100 psn|[from] item: Leftovers
+|-damage|p1a: Dondozo|12/100 psn|[from] psn
+|-damage|p1b: Tatsugiri|75/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798183044
+|move|p2b: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2a: Ninetales|Freeze-Dry|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|2
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|StockvishDragonite

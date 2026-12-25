@@ -1,0 +1,172 @@
+|t:|1798182063
+|gametype|doubles
+|player|p1|Opponent|2|1693
+|player|p2|StockvishSalamence|1|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798182070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798182076
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-status|p1a: Whimsicott|brn
+|
+|-damage|p1a: Whimsicott|0 fnt|[from] brn
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798182078
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798182083
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Garchomp|Earthquake|p2a: Rillaboom|[spread] p2a,p2b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|183/204
+|-damage|p2b: Kingambit|135/207
+|
+|-heal|p2a: Rillaboom|195/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|147/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798182089
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|80/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|19/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798182090
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|4
+|
+|t:|1798182096
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Garchomp|Rock Slide|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|138/202
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Regidrago|96/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798182096
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1798182102
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Salamence|Draco Meteor|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Garchomp|Dragon Claw|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|88/172
+|
+|-heal|p1a: Regidrago|100/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798182107
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|62/100
+|-damage|p2a: Rillaboom|179/204|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Salamence|Draco Meteor|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Garchomp|Dragon Claw|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|2/172
+|
+|-heal|p1b: Garchomp|68/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|191/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798182113
+|move|p2b: Salamence|Draco Meteor|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Regidrago
+|move|p1b: Garchomp|Rock Slide|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Rillaboom|162/204
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|137/204|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2a: Rillaboom|95/204|[from] Recoil
+|
+|win|StockvishSalamence

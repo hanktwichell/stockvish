@@ -42,3 +42,11 @@ pub fn scout(a: &[Mon], b: &[Mon], games: usize, seed: u64) -> Matchup {
     });
     Matchup { cum, plans: ps }
 }
+/// Who may be in the back: the pairs that go with the plans `all` once the leads and everyone shown (places in the team) are known.
+/// `open` is the share left to pairs nobody expects
+pub fn backs(all: &[(Plan, f32)], leads: Option<[u8; 2]>, shown: &[u8], open: f32) -> Vec<(Vec<u8>, f32)> {
+    let mut out: Vec<(Vec<u8>, f32)> = vec![];
+    for (p, w) in all { if !shown.iter().all(|i| p.contains(i)) { continue; } if let Some(l) = leads { if !(l.contains(&p[0]) && l.contains(&p[1])) { continue; } }
+        let mut b: Vec<u8> = p.iter().copied().filter(|i| !shown.contains(i)).collect(); b.sort(); match out.iter_mut().find(|x| x.0 == b) { Some(x) => x.1 += w, None => out.push((b, *w)) } }
+    let (n, t) = (out.len() as f32, out.iter().map(|x| x.1).sum::<f32>()); for x in &mut out { x.1 = if t > 1e-9 { (1.0 - open) * x.1 / t + open / n } else { 1.0 / n }; } out
+}

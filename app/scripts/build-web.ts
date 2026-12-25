@@ -166,6 +166,20 @@ async function main() {
     metafile: true,
   });
 
+  // Packages bundled into the scripts (Showdown's simulator above all) keep their own licences: their notices go along.
+  const bundled = new Set(Object.keys(result.metafile!.inputs).flatMap(f => f.match(/.*node_modules\/(?:@[^/]+\/)?[^/]+/)?.[0] ?? []));
+  if (![...bundled].some(d => d.endsWith('/pokemon-showdown'))) throw new Error('build-web: Showdown is not among the bundled packages; the licence notices would miss it');
+  writeFileSync(path.join(OUT, 'LICENSES.txt'), 'Stockvish is under the GNU AGPL, version 3: https://github.com/hanktwichell/stockvish\n'
+    + 'Its scripts here include the packages below, under their own licences. The fonts and the text recognition have theirs in fonts/ and ocr/.\n'
+    + [...bundled].sort().map(d => {
+      const dir = path.resolve(d);
+      const file = readdirSync(dir).find(f => /^licen[cs]e/i.test(f));
+      if (!file) throw new Error(`build-web: ${d} has no licence file`);
+      return `\n== ${path.basename(d)} ==\n\n${readFileSync(path.join(dir, file), 'utf8').trim()}\n`;
+    }).join('')
+    // The Rust programs' packages; the list is by hand (cargo tree --target wasm32-unknown-unknown -e normal).
+    + `\n${readFileSync(path.join(WEB_SRC, 'licences-rust.txt'), 'utf8')}`);
+
   // The browser build has its own ps.ts, so a change to the simulator can miss it: this one did, at half the speed.
   if (!listFiles(OUT).some(f => f.endsWith('.js') && readFileSync(path.join(OUT, f), 'utf8').includes('slowFindEventHandlers'))) throw new Error('build-web: the faster event lookup (src/ps-fast.ts) is missing');
 

@@ -1,0 +1,120 @@
+|t:|1798198691
+|gametype|doubles
+|player|p1|Opponent|169|1974
+|player|p2|StockvishSalamence|1|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798198698
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798198701
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|132/207
+|move|p1b: Gardevoir|Hyper Voice|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Kingambit|32/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-damage|p1b: Gardevoir|15/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798198704
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Gardevoir|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|95/168
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|
+|t:|1798198704
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798198706
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|52/100
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|1/100
+|-damage|p2a: Basculegion|175/210|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2b: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Basculegion|9/210
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798198707
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798198709
+|switch|p1a: Rhyperior|Rhyperior, L50, F|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Gardevoir|Expanding Force|p2b: Sneasler|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798198711
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p2a: Basculegion|Aqua Jet|p1a: Rhyperior
+|-activate|p1a: Rhyperior|move: Psychic Terrain
+|move|p1a: Rhyperior|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Rhyperior|90/100|[from] item: Life Orb
+|move|p1b: Gardevoir|Expanding Force|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

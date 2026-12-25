@@ -1,0 +1,154 @@
+|t:|1798184587
+|gametype|doubles
+|player|p1|Opponent|102|1619
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798184595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798184600
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|17/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Rage Fist|p1a: Rillaboom
+|-damage|p1a: Rillaboom|76/100
+|
+|-heal|p1b: Raichu|23/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184602
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798184604
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|60/172
+|-status|p2b: Salamence|par
+|move|p1a: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|76/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|122/187|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|64/100|[from] Recoil
+|move|p2a: Annihilape|Rage Fist|p1a: Rillaboom
+|-damage|p1a: Rillaboom|14/100
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Raichu
+|
+|-heal|p2a: Annihilape|133/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184605
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|3
+|
+|t:|1798184608
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Annihilape|16/187
+|move|p1b: Staraptor|Brave Bird|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p2a: Annihilape|27/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798184611
+|move|p1b: Staraptor|Brave Bird|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1b: Staraptor|89/100|[from] Recoil
+|move|p2a: Annihilape|Drain Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|21/100
+|-heal|p2a: Annihilape|92/187|[from] drain|[of] p1b: Staraptor
+|
+|-heal|p2a: Annihilape|103/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184611
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1798184614
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Annihilape|114/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798184616
+|move|p1b: Staraptor|Brave Bird|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Staraptor|1/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Rillaboom|203/204|[from] Recoil
+|
+|win|Stockvishy

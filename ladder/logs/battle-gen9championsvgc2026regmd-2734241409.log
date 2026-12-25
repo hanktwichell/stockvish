@@ -1,0 +1,152 @@
+|t:|1798205074
+|gametype|doubles
+|player|p1|Stockvishy|266|1890
+|player|p2|Opponent|169|1915
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798205086
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798205095
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Farigiraf|151/224
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798205097
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|2
+|
+|t:|1798205105
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1b: Pelipper|Hurricane|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798205111
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p1a: Farigiraf|Psychic|p2b: Froslass
+|-crit|p2b: Froslass
+|-damage|p2b: Froslass|38/100
+|move|p2a: Primarina|Moonblast|p1b: Pelipper
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|25/166
+|move|p2b: Froslass|Shadow Ball|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798205111
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|turn|4
+|
+|t:|1798205114
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Primarina|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798205118
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798205121
+|move|p2b: Heatran|Heat Wave|p1a: Farigiraf
+|-damage|p1a: Farigiraf|108/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|164/224|[from] item: Sitrus Berry
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf
+|-damage|p1a: Farigiraf|58/224
+|move|p1a: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|86/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798205125
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Heatran|Heat Wave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798205129
+|move|p2b: Heatran|Heat Wave|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Opponent

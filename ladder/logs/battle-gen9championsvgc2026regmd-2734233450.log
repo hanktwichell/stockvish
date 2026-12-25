@@ -1,0 +1,173 @@
+|t:|1798203168
+|gametype|doubles
+|player|p1|Stockvishy|266|1853
+|player|p2|Opponent|102|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798203176
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798203178
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|197/207
+|move|p2a: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|127/207
+|cant|p1a: Kingambit|flinch
+|
+|-heal|p1a: Kingambit|139/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798203180
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|41/207
+|
+|-heal|p1a: Kingambit|53/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798203183
+|move|p1b: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|59/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|11/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|96/168
+|
+|-heal|p2b: Rillaboom|17/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798203185
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798203187
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Dire Claw|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|4/100
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|25/100
+|move|p2a: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-heal|p2a: Primarina|10/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|17/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798203188
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798203191
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p2a: Primarina|23/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|29/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798203193
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798203193
+|switch|p2b: Rillaboom|Rillaboom, L50, M|17/100
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798203196
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|18/210
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p2b: Rillaboom|23/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798203198
+|move|p1a: Sneasler|Dire Claw|p2a: Regidrago
+|-damage|p2a: Regidrago|47/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler
+|-damage|p1a: Sneasler|59/155
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

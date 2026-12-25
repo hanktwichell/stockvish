@@ -28,7 +28,7 @@ const teamIndex = +(opt('--team-index') || 3);
 /** The player's settings as published: today's version numbers (they changed on Dec 23, 2026) and no folders of the ladder machine. */
 const named = p => p && String(p).replace(/path=[^:|]*\/(salamence-v[\d.]+)\/[^:|]*/g, 'path=$1/salamence-engine').replace(/tp=[^:|]*\/(teams_md\.json)/g, 'tp=$1').replace(/path=[^:|]*\/tyranitar-v([\d.]+)\//g, (_, v) => `path=tyranitar-v${v === '0.1' ? '1.2' : v}/`)
   .replace(/(path|rh|rp|w|h)=[^:|]*\/(v[\d.]+)\/engine\/([^:|]*)/g, (_, k, v, f) => k === 'path' ? `path=${v}/engine` : `${k}=${f}`)
-  .replace(/mem=[^:|]*\/(mem-(?:tyranitar-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
+  .replace(/mem=[^:|]*\/(mem-(?:(?:tyranitar|salamence)-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const species = details => details.split(',')[0].trim();

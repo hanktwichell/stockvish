@@ -1,0 +1,148 @@
+|t:|1798213452
+|gametype|doubles
+|player|p1|Stockvishy|266|1726
+|player|p2|Opponent|1|1636
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798213460
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798213463
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Dragonite|Heat Wave|p2a: Whimsicott|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Occa Berry|[eat]
+|-enditem|p2a: Whimsicott|Occa Berry|[weaken]
+|-damage|p2a: Whimsicott|27/100
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798213463
+|switch|p2a: Glimmora|Glimmora, L50, F|100/100
+|turn|2
+|
+|t:|1798213465
+|move|p2b: Charizard|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Basculegion|130/210
+|-damage|p1b: Dragonite|141/168
+|move|p2a: Glimmora|Power Gem|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|13/168
+|move|p1b: Dragonite|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-resisted|p2b: Charizard|1
+|-damage|p2a: Glimmora|71/100
+|-damage|p2b: Charizard|78/100
+|move|p1a: Basculegion|Liquidation|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798213466
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|3
+|
+|t:|1798213469
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Kingambit
+|-immune|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798213471
+|move|p2b: Garchomp|Dragon Claw|p1a: Basculegion
+|-damage|p1a: Basculegion|24/210
+|move|p2a: Glimmora|Sludge Bomb|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798213473
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|13/168
+|turn|5
+|
+|t:|1798213475
+|move|p2b: Garchomp|Dragon Claw|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Kingambit|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|52/100
+|-damage|p1b: Kingambit|182/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|-weather|none
+|upkeep
+|
+|t:|1798213476
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|-status|p1a: Farigiraf|psn
+|turn|6
+|
+|t:|1798213478
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Kingambit|157/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|
+|win|Stockvishy

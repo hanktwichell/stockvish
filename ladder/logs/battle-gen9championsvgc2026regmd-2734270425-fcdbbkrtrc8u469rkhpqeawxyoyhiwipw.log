@@ -1,0 +1,162 @@
+|t:|1798211278
+|gametype|doubles
+|player|p1|Opponent|1|1546
+|player|p2|Stockvishy|266|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798211287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798211289
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|195/207
+|move|p2b: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|3/155
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p2b: Sneasler|12/155|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798211291
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|63/207
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p1a: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|75/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798211294
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1798211296
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1b: Garchomp|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Incineroar|Flare Blitz|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|70/100
+|-damage|p2b: Incineroar|184/202|[from] Recoil
+|
+|-heal|p1b: Garchomp|76/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|196/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798211296
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798211298
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|116/195
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|35/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|59/100|[from] item: Sitrus Berry
+|
+|-heal|p1b: Garchomp|82/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|128/195|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|65/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|202/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798211300
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Farigiraf|Helping Hand|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Incineroar|Throat Chop|p1b: Garchomp
+|-damage|p1b: Garchomp|39/100
+|-start|p1b: Garchomp|Throat Chop|[silent]
+|
+|-heal|p1a: Farigiraf|71/100|[from] Grassy Terrain
+|-end|p1a: Farigiraf|Throat Chop|[silent]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798211303
+|move|p1a: Farigiraf|Helping Hand|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Garchomp|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|62/202
+|move|p2b: Incineroar|Flare Blitz|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|2/100
+|-damage|p2b: Incineroar|39/202|[from] Recoil
+|
+|-end|p1b: Garchomp|Throat Chop|[silent]
+|upkeep
+|turn|7
+|
+|t:|1798211305
+|move|p1a: Farigiraf|Helping Hand|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Garchomp|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

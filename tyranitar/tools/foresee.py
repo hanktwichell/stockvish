@@ -34,6 +34,8 @@ if init:
     z = np.fromfile(init, np.float32); mean, scale = z[:F].copy(), z[F:2 * F].copy(); at = 2 * F
     with torch.no_grad():
         for q in (net.a.weight, net.a.bias, net.b.weight, net.b.bias, net.c.weight, net.m.weight.T): k = q.numel(); w = torch.from_numpy(z[at:at + k].copy()); q.copy_(w.reshape(q.shape[1], q.shape[0]).T if q.dim() == 2 else w); at += k
+        # something that never changed in what `init` learned from: start it at no weight, scaled for these games
+        for i in np.where(scale >= 99)[0]: mean[i], scale[i] = allx[:, i].mean(), 1 / max(allx[:, i].std(), 1e-2); net.a.weight[:, [i, F + i]] = 0
 o = torch.optim.AdamW([{"params": [p for n, p in net.named_parameters() if n != "m.weight"], "weight_decay": 1e-3}, {"params": [net.m.weight], "weight_decay": 0.1}], 2e-3); steps = max(1, epochs * (len(tr) // bs + 1)); sch = torch.optim.lr_scheduler.OneCycleLR(o, 4e-3, total_steps=steps); rng = np.random.default_rng(1)
 def score(p):   # log loss and how often the likeliest action was the one taken
     l = c = 0

@@ -1,0 +1,227 @@
+|t:|1798184804
+|gametype|doubles
+|player|p1|Opponent|266|1804
+|player|p2|StockvishSalamence|1|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798184812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798184815
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Arcanine|[spread] 
+|-activate|p2a: Arcanine|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798184817
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|75/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Arcanine|Head Smash|p1b: Primarina
+|-damage|p1b: Primarina|4/100
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|-damage|p2b: Kingambit|120/207
+|
+|-heal|p1b: Primarina|10/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798184820
+|move|p2a: Arcanine|Extreme Speed|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|60/100
+|-damage|p2b: Kingambit|100/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798184821
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798184823
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Arcanine|Extreme Speed|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798184826
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|4/207
+|-heal|p1a: Golisopod|87/100|[from] drain|[of] p2b: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1798184829
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Salamence
+|-damage|p2a: Salamence|79/172
+|
+|upkeep
+|turn|7
+|
+|t:|1798184832
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|99/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798184832
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|1/202
+|turn|8
+|
+|t:|1798184835
+|move|p2b: Arcanine|Extreme Speed|p1b: Incineroar
+|-damage|p1b: Incineroar|75/100
+|move|p2a: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Golisopod|57/100
+|-damage|p1b: Incineroar|42/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Parting Shot|p2a: Salamence
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2a: Salamence|spa|1
+|
+|t:|1798184836
+|switch|p1b: Regidrago|Regidrago, L50|100/100|[from] Parting Shot
+|move|p1a: Golisopod|Iron Head|p2a: Salamence
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798184836
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798184838
+|move|p2a: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|84/100
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|55/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p1b: Regidrago|62/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p1a: Golisopod|63/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798184841
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|32/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|12/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|185/204
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|-damage|p1b: Regidrago|2/100|[from] item: Life Orb
+|move|p1a: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|21/204
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Rillaboom
+|
+|-heal|p1b: Regidrago|8/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|33/204|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798184843
+|move|p1b: Regidrago|Earth Power|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|8/204
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|move|p2a: Rillaboom|Wood Hammer|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|85/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|win|Opponent

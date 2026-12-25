@@ -1,0 +1,180 @@
+|t:|1798183710
+|gametype|doubles
+|player|p1|Stockvishy|266|1716
+|player|p2|Opponent|102|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798183718
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798183721
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Regidrago|Dragon Pulse|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798183723
+|switch|p1b: Charizard|Charizard, L50, F|155/155
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Charizard|atk|1
+|move|p1a: Garchomp|Rock Slide|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|72/100
+|-damage|p2b: Regidrago|83/100
+|move|p2b: Regidrago|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-enditem|p1a: Garchomp|Haban Berry|[eat]
+|-enditem|p1a: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Garchomp|64/185
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798183725
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|move|p2a: Incineroar|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|126/155
+|move|p1a: Garchomp|Dragon Claw|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|17/100
+|cant|p1b: Charizard|flinch
+|move|p2b: Regidrago|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798183728
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|4
+|
+|t:|1798183730
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1b: Charizard|Weather Ball|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|69/100
+|move|p1a: Pelipper|Weather Ball|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|43/100
+|move|p2a: Incineroar|Darkest Lariat|p1b: Charizard
+|-damage|p1b: Charizard|27/155
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798183732
+|move|p1b: Charizard|Weather Ball|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Hyper Voice|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-supereffective|p1b: Charizard|1
+|-damage|p1a: Pelipper|100/166
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2b: Primarina|34/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798183733
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|6
+|
+|t:|1798183736
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p1a: Pelipper|Hurricane|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798183738
+|switch|p2a: Regidrago|Regidrago, L50|17/100
+|move|p1b: Archaludon|Electro Shot|p2a: Regidrago|[from] lockedmove
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Pelipper|Hurricane|p2b: Primarina|[miss]
+|-miss|p1a: Pelipper|p2b: Primarina
+|move|p2b: Primarina|Moonblast|p1a: Pelipper
+|-crit|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Primarina|24/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798183739
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|8
+|
+|t:|1798183742
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Charizard|Weather Ball|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|Opponent

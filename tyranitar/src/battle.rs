@@ -33,13 +33,15 @@ pub struct Vol {
     pub throat: u8, pub healblock: u8, pub roost: bool, pub hits_taken: u8, pub last: u8, pub failed: bool, pub failed_now: bool, pub hurt: u16, pub hurt_by: (u8, bool, u16),
     pub flash: bool, pub unburden: bool, pub commanding: bool, pub commanded: bool, pub glaive: bool, pub charge: bool, pub rampage: (u8, u8), pub slow: u8,
     pub protean: bool, pub curse: bool, pub aswitch: (u8, u8), pub trapped: bool, pub salt: bool, pub endure: bool,
+    /// allies that had fainted as it came in, for Supreme Overlord
+    pub fallen: u8,
 }
 const FRESH: Vol = Vol {
     boosts: [0; 7], types: [NOTYPE; 2], ab: Ab::None, acts: 0, fresh: true, protect: Fx::None, stall: 1, stall_turn: 0, flinch: false, lock: NONE, encore: (0, 0),
     disable: (0, 0), taunt: 0, sub: 0, conf: 0, seed: NONE, yawn: 0, perish: 0, trap: (0, 0), charging: (NONE, 0), hidden: false, recharge: false, help: 0, follow: Fx::None,
     dbond: false, imprison: false, throat: 0, healblock: 0, roost: false, hits_taken: 0, last: NONE, failed: false, failed_now: false, hurt: 0, hurt_by: (NONE, false, 0), flash: false,
     unburden: false, commanding: false, commanded: false, glaive: false, charge: false, rampage: (NONE, 0), slow: 0, protean: false, curse: false, aswitch: (1, 0),
-    trapped: false, salt: false, endure: false,
+    trapped: false, salt: false, endure: false, fallen: 0,
 };
 #[derive(Clone, Copy, Debug)]
 pub struct Mon {
@@ -339,6 +341,7 @@ impl Battle {
             return;
         }
         match ab {
+            Ab::SupremeOverlord => { let n = self.sides[side(p)].fainted.min(5); self.mm(p).v.fallen = n; }
             Ab::Intimidate => for f in foes(p) {
                 if !self.up(f) || self.m(f).v.sub > 0 { continue; }
                 match self.ab(f) {
@@ -456,7 +459,7 @@ impl Battle {
             Ab::PunkRock if m.has(flag::SOUND) => c = chain(c, 5325), Ab::MegaLauncher if m.has(flag::PULSE) => c = chain(c, 6144), Ab::Reckless if m.recoil.is_some() || m.crash => c = chain(c, 4915),
             Ab::SandForce if self.weather() == Weather::Sand && matches!(h.ty, ROCK | GROUND | STEEL) => c = chain(c, 5325),
             Ab::ToxicBoost if matches!(u.status, PSN | TOX) && m.cat == Cat::Physical => c = chain(c, 8192),
-            Ab::SupremeOverlord => c = chain(c, [4096, 4506, 4915, 5325, 5734, 6144][self.sides[side(p)].fainted.min(5) as usize]),
+            Ab::SupremeOverlord => c = chain(c, [4096, 4506, 4915, 5325, 5734, 6144][self.m(p).v.fallen.min(5) as usize]),
             Ab::Analytic if self.done.iter().enumerate().all(|(q, &x)| x || q == p) => c = chain(c, 5325), _ => {}
         }
         if h.ty == FAIRY && self.on_field(Ab::FairyAura) { c = chain(c, 5448); }
