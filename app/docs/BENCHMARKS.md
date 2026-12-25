@@ -781,7 +781,7 @@ Every score here comes from a model and thresholds made without that person.
 
 - Winning, or finishing high, doesn't set it off by more than luck explains. The top of the ladder is over the promise (4 of 78 matches), but with so few that may be luck too.
 - Over all of a person's games 6 of 249 passed 2.33, more than the 2 or 3 the curve promises. So the app never says "1 in N" with a rarer N than was seen among these people: a score of 2.33 reads "1 in about 36", not "1 in 100". The highest were 4.25, 3.88, 3.34 and 3.16: the score has a longer upper tail than the curve, since rare engine-like plays count for much and human ones for little. So the page calls nothing "very unusual" by the curve alone; it says when somebody scored over everyone tested.
-- **Looking again after every match adds up.** These rates are for one look. Whoever checks the same player after each new match has to allow for that. The Fair Play service does (`fairplay/src/looks.ts`): over 20 looks it brings false flags from 5.0% down to 1.1%, in its own simulation.
+- **Looking again after every match adds up.** These rates are for one look. Whoever checks the same player after each new match has to allow for that. The Fair Play service does (`fairplay/src/looks.ts`): in its simulation of 3,000 honest accounts, looked at after each of 20 matches, 6.3% reach 2.33 at least once, and 1.0% after the correction. The simulated turns have the longer upper tail people's really have, but whole records don't quite, so this isn't a measured rate.
 - We can't know that none of them had help. If some did, the true false alarm rate is lower.
 
 ### What it notices
