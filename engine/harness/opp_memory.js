@@ -17,7 +17,10 @@
 //                                                            (each with {opponent, side, result, log}); with
 //                                                            --belief=OLD.json, the beliefs of an earlier memory
 //                                                            (the game files don't hold them)
+//   node harness/opp_memory.js fix-items MEM.json GAME.json|DIR... [--dry]   corrects items taken for the opponent's own
+//                                                            that it only got in the game (Trick), prints each change
 const fs = require('fs');
+const path = require('path');
 const {Tracker} = require('./tracker');
 const {toID} = require('./lib/sd');
 
@@ -50,9 +53,8 @@ function factsFromLog(lines, foe) {
   for (const mon of side.mons) {
     if (!mon.revealed) continue;
     const id = baseId(mon.baseSpecies || mon.species);
-    const item = mon.itemKnown ? (mon.item || mon.lostItem || '') : null;
     sets[id] = {
-      item: item || null,
+      item: mon.firstItem || null,   // the one it came with: after a Trick it holds ours
       ability: mon.baseAbility || null,
       mega: mon.megaEvolved ? toID(mon.species) : null,
       moves: [...new Set(mon.moves)],
@@ -327,8 +329,58 @@ class OppMemory {
   }
 }
 
+/**
+ * Corrects a memory written before the fix of Dec 25, 2026: items the opponent only got during a game, mostly from
+ * us by a Trick, stored as its own. `games`: the ladder's game files ({side, opponent, log}), oldest first. An item
+ * that is such a one becomes the last one the games show it really came with, or unknown. Returns what changed.
+ */
+function fixSwapped(mem, games) {
+  const swapped = new Map(), real = new Map();   // "key|species" -> items got in a game; -> the last one it came with
+  for (const g of games) {
+    if (!g.log || !g.side) continue;
+    const foe = g.side === 'p1' ? 'p2' : 'p1';
+    const lines = Array.isArray(g.log) ? g.log : String(g.log).split('\n');
+    const facts = factsFromLog(lines, foe);
+    if (!facts || !facts.preview.length) continue;
+    const k = keyOf(g.opponent || '', facts.preview);
+    if (!mem.data[k]) continue;
+    for (const [id, s] of Object.entries(facts.sets)) {
+      if (s.item) real.set(`${k}|${id}`, s.item);
+    }
+    if (!lines.some(l => l.startsWith('|-item|') && l.includes('|[from] '))) continue;
+    const t = new Tracker({});
+    for (const l of lines) t.feed(l);
+    for (const m of t.sides[foe].mons) {
+      const last = m.itemKnown && (m.item || m.lostItem);
+      if (!last || last === m.firstItem) continue;
+      const at = `${k}|${baseId(m.baseSpecies || m.species)}`;
+      if (!swapped.has(at)) swapped.set(at, new Set());
+      swapped.get(at).add(last);
+    }
+  }
+  const out = [];
+  for (const [at, items] of swapped) {
+    const cut = at.lastIndexOf('|'), id = at.slice(cut + 1), e = mem.data[at.slice(0, cut)];
+    const set = e.sets[id], now = real.get(at) || null;
+    if (!set || !items.has(set.item) || set.item === now) continue;
+    out.push({six: at.slice(at.indexOf('|') + 1, cut), games: e.n, species: id, was: set.item, now});
+    set.item = now;
+  }
+  return out;
+}
+
 function main() {
   const args = process.argv.slice(2);
+  if (args[0] === 'fix-items' && args[1]) {   // fix-items MEMORY.json GAME.json|DIR...: corrects the file in place
+    const files = args.slice(2).filter(f => f !== '--dry').flatMap(f => fs.statSync(f).isDirectory()
+      ? fs.readdirSync(f).filter(x => x.endsWith('.json')).sort().map(x => path.join(f, x)) : [f]);
+    const mem = new OppMemory(args[1]);
+    const games = (function* () { for (const f of files) yield JSON.parse(fs.readFileSync(f, 'utf8')); })();
+    const out = fixSwapped(mem, games);
+    if (out.length && !args.includes('--dry')) mem.save();
+    for (const x of out) console.log(JSON.stringify(x));
+    return;
+  }
   const old = args.find(a => a.startsWith('--belief='));
   const [cmd, out, ...files] = args.filter(a => a !== old);
   if (cmd !== 'build' || !out) {
@@ -357,4 +409,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults, ownOpenings, dexId};
+module.exports = {OppMemory, factsFromLog, keyOf, baseId, sixKey, weighted, openingFromLog, openings, turnFromLog, habits, backs, ownResults, ownOpenings, dexId, fixSwapped};

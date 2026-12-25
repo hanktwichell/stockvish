@@ -762,6 +762,11 @@ class Tracker {
       m.protectedThisTurn = false;
       for (const v of STALL_MOVES) delete m.volatiles[v];
     }
+    if (m && /^(trick|switcheroo)$/.test(effectId(eff)) && kw.of) {
+      // the two swap items: each -item line that follows shows what the other one came with, unless that was known
+      const o = this.mon(kw.of);
+      this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+    }
     if (m && effectId(eff) === 'commander' && kw.of) {
       // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints
       const ally = this.mon(kw.of);
@@ -794,7 +799,8 @@ class Tracker {
     if (!m) return;
     const item = toID(args[1]);
     // Frisk / Trick / Thief: the mon now holds `item`
-    if (!m.itemKnown && /ability: Frisk/i.test(String(kw.from))) m.firstItem = item;
+    if (!m.itemKnown && (!kw.from || /ability: Frisk/i.test(String(kw.from)))) m.firstItem = item;
+    if (/move: (Trick|Switcheroo)/i.test(String(kw.from)) && this.swapped && this.swapped.get(m)) this.swapped.get(m).firstItem = item;
     m.item = item;
     m.itemKnown = true;
     if (kw.from) {

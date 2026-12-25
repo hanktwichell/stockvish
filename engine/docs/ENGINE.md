@@ -1700,3 +1700,15 @@ See the log at the end of this file.
   pass took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 against the build before, no timeout in 4,168 decisions.
   - Players of this format aren't the players of Reg M-D: v1.6's human model scores 1.759 a choice on 372 held-out games (its guesses too sure of themselves), adapted on 1,600 other games 1.603;
     the exact joint choice named first 21.3% of the time instead of 18.1%.
+- Dec 25, **the team's members, tuned by games** (`spreadtune what=members`; running). Changes to Dragonite's search have stopped paying, changes to
+  its teams have not, and so far only spreads, items and moves were tuned. Now every common set of people's teams (141 sets of the species on at
+  least 1% of field A's teams) is tried in every place, about 540 teams one Pokémon away: 256 quick games each, then 320, 960 and 3,200
+  in Dragonite's style (`lite`) for the best 120, 40 and 12, all on the same opponents and dice, then 6,000 new games for the best three. The best is
+  taken if it is ahead by a point and by more than its error, and the next round starts from the new team. The evolution runs of Dec 19 gave a team 192
+  to 240 games, too few to see a gain of a few points. First Team S and the five best teams with tuned items and moves, then a check on field B's
+  teams and with the real search.
+- Dec 25, the tuned items and moves with the real search, 400 of 600 games a version and team: the ten together +3.6 +-2.0 points.
+- Dec 25, **more hands on Dragonite** (the owner: "mega swarm"). Nothing in the search has paid since v1.8, teams have, so other machines now share the team work
+  (`tools/swarm/`): all 8,981 ladder teams ranked for a better base than Team S (successive halving, `rank.py`), and the members of the six best teams tuned
+  side by side. Here: an audit of the engine and the harness part by part, each finding checked by a second reader; the 57 losses of Team S with tuned spreads read
+  turn by turn; what the ladder's regulars do and what we don't use of it. A change is kept only if it beats v1.8 in a test whose rule is set beforehand.
