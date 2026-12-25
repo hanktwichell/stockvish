@@ -36,12 +36,21 @@ Not tried: Windows, macOS, Caddy in front, a slow connection.
 
 ## The correction for repeated looks
 
-1,500 honest accounts drawn from the detector's model of people, looked at after each of 20 matches of 13 turns: 5.0% come up at least once
-at 2.33 without the correction, 1.1% with it. One look: 1.0%. (`test/looks.test.ts`) That is the model's own 1%. On real people the detector's
-study saw 2.4%, and the numbers on the page use that.
+3,000 honest accounts, drawn turn by turn with the lopsided luck, match effect and personal style that the App project measured on 249 real people
+(`test/looks.test.ts`, with the detector of 25 December 2026). Share at 2.33 or more:
+
+| | |
+|---|---|
+| One look, after 1 match | 1.6% |
+| One look, after 20 matches | 1.1% |
+| Any of 20 looks, uncorrected | 6.3% |
+| Any of 20 looks, corrected | 1.0% |
+
+The first version drew luck from a bell curve and claimed 5.0% down to 1.1%, which was too rosy. Still, this is a simulation. Among the real people, 2.4% passed
+2.33 in one look, and the numbers on the page use that.
 
 ## What the tests cover
 
 `npm test`: the correction; cleaning of logs (chat, sizes, forged pages, links); grouping games into matches; opening, closing and
 reopening cases; every page refusing visitors who aren't signed in; one-time links; roles; keys; signed webhooks and their second try; the export (nothing
-internal in it, everything escaped); retention and deletion (the name is searched for in every table); and one real check with the engine.
+internal in it, everything escaped); a change of detector (old and new numbers never add up); retention and deletion (the name is searched for in every table); and one real check with the engine.

@@ -9,6 +9,8 @@
  * play counts for much and a human one for little, so high scores come more often than a bell curve says, most of all
  * after few turns. The draws have that skew too.
  */
+/** Of the extra spread phi, this much belongs to single turns, which are skewed; the rest is shared by a match and isn't (the App project's figures: 1.38 a turn, 1.81 a match). */
+export const TURN_SPREAD = 1.38;
 export interface Look { decisions: number; excess: number; variance: number }
 /** Below this many judged turns there is nothing to score (the app draws the same line). */
 export const LEAST_TURNS = 8;
@@ -20,6 +22,8 @@ export function skewed(normal: number, skew: number): number {
   const g = Math.min(skew, 4) / 6, x = (Math.max(1 + g * normal - g * g, 0) ** 3 - 1) / (3 * g);
   return x;
 }
+/** The other way round: the normal value that this one came from. */
+const unskewed = (x: number, skew: number) => { if (skew < 0.01) return x; const g = Math.min(skew, 4) / 6; return (Math.cbrt(Math.max(0, 3 * g * x + 1)) - 1 + g * g) / g; };
 
 function rng(seed: string) {
   let a = 2166136261;
@@ -41,16 +45,15 @@ export function corrected(looks: Look[], o: { phi: number; tau: number; seed: st
   if (use.length === 1) return top;
   const once = o.tail(top), most = Math.min(1, use.length * once), next = rng(o.seed), draws = Math.min(DRAWS, Math.ceil(5e6 / use.length));
   const normal = () => Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next());
-  const steps = use.map((l, i) => { const b = use[i - 1]; return { turns: l.decisions - (b?.decisions ?? 0), skew: (o.skew ?? 0) / Math.sqrt(Math.max(1, l.decisions - (b?.decisions ?? 0))), luck: Math.sqrt(o.phi * Math.max(0, l.variance - (b?.variance ?? 0))), line: top * spread(l) }; });
-  let hits = 0, last = 0;
+  const steps = use.map((l, i) => { const b = use[i - 1]; return { turns: l.decisions - (b?.decisions ?? 0), skew: (o.skew ?? 0) * Math.min(1, TURN_SPREAD / o.phi) ** 1.5 / Math.sqrt(Math.max(1, l.decisions - (b?.decisions ?? 0))), luck: Math.sqrt(o.phi * Math.max(0, l.variance - (b?.variance ?? 0))), line: top * spread(l) }; });
+  let hits = 0;
   for (let k = 0; k < draws; k++) {
     const style = o.tau * normal();
-    let sum = 0, hit = false;
-    for (const s of steps) { sum += style * s.turns + s.luck * skewed(normal(), s.skew); if (sum >= s.line) hit = true; }
-    if (hit) hits++;
-    if (sum >= steps.at(-1)!.line) last++;
+    let sum = 0;
+    for (const s of steps) { sum += style * s.turns + s.luck * skewed(normal(), s.skew); if (sum >= s.line) { hits++; break; } }
   }
   // How many times likelier the looks together are than the last one alone. Too few hits to count on: as if each look were a new chance.
-  const p = last >= 20 ? Math.min(1, once * Math.max(1, hits / last)) : most;
+  const end = use.at(-1)!, lean = (o.skew ?? 0) * Math.min(1, TURN_SPREAD / o.phi) ** 1.5 / Math.sqrt(end.decisions) * (Math.sqrt(o.phi * end.variance) / spread(end)) ** 3;
+  const p = hits >= 20 ? Math.min(most, once * Math.max(1, hits / draws / o.tail(unskewed(top, lean)))) : most;
   return scoreFor(p, o.tail);
 }
