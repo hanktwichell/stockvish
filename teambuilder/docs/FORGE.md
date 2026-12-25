@@ -477,7 +477,7 @@ Tyranitar's spreads are 6.1 ± 2.1 ahead of the current ones.
 
 Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1890 ± 27, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
 
-The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `results/candidates/salamence-final/g-tyranitar-spreads.txt`.
+The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `teams/salamence-kingambit-arcanine-spreads.txt`.
 
 **All four changes together make the gain.** With one Pokémon put back to its old spread, on the 44 lists and seed of the deciding test (`salamence-one-spread.md`, 904 games each), the new version's 68.1 becomes:
 
@@ -493,4 +493,4 @@ No single one is proven, but none is better undone, and all four of these versio
 
 **Dragonite's spreads for the same team are not as good.** On the same opponents and seeds they won 64.7 ± 1.5 on the second tournament field and 59.9 ± 2.0 on the first (`salamence-dragonite-2.md`, `salamence-dragonite-1.md`): 4.4 ± 1.7 behind Tyranitar's over both, and level with the current spreads (+1.2 ± 1.7). In the engine's own tests over nine teams the two sets of spreads were level, so this says something about this team, not about the two tuners.
 
-**Recommended: Tyranitar's spreads. Waiting for the owner's approval.**
+**Adopted (Dec 25, approved by the owner): Tyranitar's spreads, as `teams/salamence-kingambit-arcanine-spreads.txt`, are our tournament pick.** The older file is unchanged.
