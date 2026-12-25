@@ -19,11 +19,19 @@ export function finding(a, few = 50) {
   if (a.corrected >= 1.64) return { key: 'some', short: 'Slightly unusual', head: 'A little more engine-like than usual', text: `${about}. On its own that means nothing.` };
   return { key: 'usual', short: 'Nothing unusual', head: 'Nothing unusual for a strong player', text: `That isn’t a clean bill of health. ${reach(a)}` };
 }
-export const LIMITS = [
-  'A score says how unusual someone’s choices are for a strong player. It can’t say why they made them.',
-  'Of 249 strong tournament and ladder players the check was tried on, 6 scored 2.33 or more over all their games. Nothing suggests they had help.',
-  'If 1 player in 100 copied an engine on every move, only about 1 flag in 4 would be right after two or three matches.',
-  'People who follow Stockvish on every turn are noticed about 34% of the time after one match and 92% after three. That is simulated, and the best case. Help on half the turns: 17% after three matches, 65% after twelve. Other engines: 14 to 46% after twelve.',
-  'It was measured on strong players in Pokémon Champions regulations with open team sheets, and on nothing else. Nobody knows yet how often it is wrong for beginners.',
-  'Look for other evidence before any decision, hear the player, and never use the score alone.',
-];
+/** What the check can't do, with the numbers of the detector's own study, so that they stay right when it is fitted again. */
+export function limits(study) {
+  const first = 'A score says how unusual someone’s choices are for a strong player. It can’t say why they made them.';
+  const last = [
+    'It was measured on strong players in Pokémon Champions Reg M-C and M-D with open team sheets, and on nothing else. Nobody knows yet how often it is wrong for beginners.',
+    'Look for other evidence before any decision, hear the player, and never use the score alone.',
+  ];
+  if (!study) return [first, ...last];
+  const at = (p, m) => p?.by.find(x => x[0] === m)?.[1] ?? 0, [every, half] = study.power, engines = study.power.filter(p => / itself$/.test(p.name)).map(p => at(p, 12));
+  const high = study.people.highest.filter(z => z >= REVIEW_AT).length, right = at(every, 3) / (at(every, 3) + 99 * 100 * high / study.people.count), pc = x => x >= 99.5 ? 'over 99%' : `${Math.round(x)}%`;
+  return [first,
+    `Of ${study.people.count} strong tournament and ladder players the check was tried on, ${high} scored ${REVIEW_AT} or more over all their games. Nothing suggests they had help.`,
+    `If 1 player in 100 copied Stockvish on every move, only about 1 flag in ${Math.max(1, Math.round(1 / right))} would be right after three matches.`,
+    `People who follow Stockvish on every turn are noticed about ${pc(at(every, 1))} of the time after one match and ${pc(at(every, 3))} after three. That is simulated, and the best case. Help on half the turns: ${pc(at(half, 3))} after three matches, ${pc(at(half, 12))} after twelve.${engines.length ? ` Other engines: ${pc(Math.min(...engines))} to ${pc(Math.max(...engines))} after twelve.` : ''}`,
+    ...last];
+}

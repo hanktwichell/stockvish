@@ -189,7 +189,7 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
       const known = e instanceof Refuse || (e?.constructor === Error && !(e as any).code);
       if (!known) console.error(e);
       if (e?.status === 413) res.setHeader('connection', 'close');
-      send(e instanceof Refuse ? e.status : known ? 400 : 500, { error: known ? e.message : 'Something went wrong here. The terminal has the details.' });
+      send(e instanceof Refuse ? e.status : e?.crashed ? 503 : known ? 400 : 500, { error: known ? e.message : 'Something went wrong here. The terminal has the details.' });
     }
   });
   server.requestTimeout = 120_000; server.headersTimeout = 20_000;

@@ -1,10 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import type { Db } from './db.ts';
 import type { Service } from './service.ts';
-/** Fills an empty database with the made-up tournament in demo/. */
+/** The made-up tournament in demo/: real checks of bots' matches under made-up names (demo/make.mjs). */
+export const demoData = () => { const f = new URL('../demo/demo.json.gz', import.meta.url); return existsSync(f) ? JSON.parse(gunzipSync(readFileSync(f)).toString()) : null; };
+/** Fills an empty database with it. */
 export async function seedDemo(db: Db, service: Service) {
   if (db.get('SELECT 1 FROM users')) return;
-  db.run("INSERT INTO users (name,pass,role,created) VALUES ('Demo','x:x','admin',?)", Date.now());
-  const file = new URL('../demo/demo.json', import.meta.url);
-  if (existsSync(file)) await service.seed(JSON.parse(readFileSync(file, 'utf8')));
+  // No password fits this: the only way in is the link in the terminal.
+  db.run("INSERT INTO users (name,pass,role,created) VALUES ('Demo','','admin',?)", Date.now());
+  const d = demoData();
+  if (d) await service.seed(d);
 }

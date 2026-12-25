@@ -33,7 +33,7 @@ replay files work too, but anyone can edit a file, so ask for the link before yo
 
 Add every game of every match you have. One match is almost never enough to tell anything.
 
-A match takes about half a minute to check. Downloads from Showdown's replay site go one a second.
+A match takes about 40 seconds to check, and a computer with four cores checks two at a time: 50 matches are done in under 20 minutes. Downloads from Showdown's replay site go one a second.
 
 ## 3. Invite your reviewers
 

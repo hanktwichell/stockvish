@@ -12,7 +12,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .site-head nav button { font: inherit; background: none; border: 0; color: var(--head-muted); cursor: pointer; min-height: 44px; padding: 0; }
 .site-head nav button:hover { color: var(--head-text); }
 .site-head nav b { font-variant-numeric: tabular-nums; margin-left: 5px; }
-.banner { max-width: none; margin: 0; padding: 8px max(24px, 4vw); background: var(--mark); border-bottom: 1px solid var(--mark-line); }
+.banner { max-width: none; margin: 0; padding: 8px max(24px, 4vw, calc((100vw - 1240px) / 2 + 4vw)); background: var(--mark); border-bottom: 1px solid var(--mark-line); }
 input, select, textarea, button, .button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid color-mix(in srgb, var(--muted) 65%, var(--line)); border-radius: 4px; padding: 8px 12px; }
 input[type=file] { width: 100%; } textarea { width: 100%; min-height: 130px; resize: vertical; }
 label { display: block; font-weight: 600; margin: 16px 0 4px; } label small, .hint { font-weight: 400; color: var(--muted); font-size: 14px; } label small { display: block; }

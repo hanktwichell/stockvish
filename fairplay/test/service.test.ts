@@ -28,7 +28,7 @@ assert.equal(toId('Ann! <b>'), 'annb');
 const evidence = new Map<string, number>(); let checks = 0;
 const fake: any = {
   async ask(op: string, m: any) {
-    if (op === 'hello') return { version: 'v1', formats: ['M-D'], study: { least: 50, made: 'now', people: { phi: 1.7, tau: 0.035, count: 249, highest: [2.87, 2.71, 2.68, 2.66, 2.49, 2.42, 2.1] }, groups: [], power: [{ name: 'x', by: [[1, 2]] }] } };
+    if (op === 'hello') return { version: 'v1', formats: ['M-D'], study: { least: 50, made: 'now', people: { phi: 1.7, tau: 0.035, count: 249, highest: [2.87, 2.71, 2.68, 2.66, 2.49, 2.42, 2.1] }, groups: [], power: [{ name: 'x', by: [[1, 34], [3, 92]] }, { name: 'half', by: [[3, 17], [12, 65]] }] } };
     const names = (l: string) => [...l.matchAll(/^\|player\|p\d\|([^|]*)/gm)].map(x => x[1]);
     if (op === 'read') { const p = names(m.log); return { format: 'Reg M-D (Bo3)', formatId: 'mdbo3', players: p, winner: /\|win\|(.*)/.exec(m.log)?.[1], playedAt: Number(/\|t:\|(\d+)/.exec(m.log)![1]) * 1000, turns: 1, best: 3, key: matchKey(p, [['a'], ['b']]), why: m.log.includes('showteam') ? '' : 'closed team sheets' }; }
     if (op === 'check') { checks++; const p = names(m.games[0].log); return { left: [], people: p.map((name, s) => ({ name, games: m.games.map((g: any) => ({ id: g.id, side: s, opponent: p[1 - s], decisions: 12 })), decisions: 12, excess: evidence.get(toId(name)) ?? 0, variance: 3.7, open: 10, givenUp: 8, picks: 20, skipped: {}, turns: [{ gameId: m.games[0].id, side: s, opponent: p[1 - s], turn: 1, played: ['<img src=x>'], engine: ['B'], cost: 1, human: 5, bits: 1 }] })) }; }

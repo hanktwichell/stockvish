@@ -1,6 +1,6 @@
 # Build from the project's top folder, because the detector lives in app/:  docker compose -f fairplay/compose.yml up
-FROM node:22-bookworm-slim AS build
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates python3 make g++ && rm -rf /var/lib/apt/lists/*
+# The full image has Git and the compilers that the install needs.
+FROM node:22-bookworm AS build
 WORKDIR /stockvish/app
 COPY app/package.json app/package-lock.json ./
 COPY app/scripts/build-showdown.mjs scripts/

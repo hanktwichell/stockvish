@@ -44,6 +44,8 @@ function read({ log, format }: { log: string; format?: string }) {
 
 async function check(id: number, { games }: { games: GameIn[] }) {
   engine ||= new RustHost(ENGINE);
+  // Usage statistics are downloaded once. Without them nothing can be checked, so this fails as a whole and is tried again.
+  for (const g of games) { const f = formatOf(parseReplay(g.log, { formatId: g.format }).formatId); if (f && MEASURED.includes(f.id)) await factoryFor(f.id); }
   const load = (g: GameIn) => async () => {
     const replay = parseReplay(g.log, { id: g.id, formatId: g.format }), f = formatOf(replay.formatId);
     if (!f || !MEASURED.includes(f.id)) throw new Error('this format was never measured');

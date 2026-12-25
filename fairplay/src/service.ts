@@ -161,8 +161,8 @@ export class Service extends EventEmitter {
       this.keep(m, report, this.version);
     } catch (e: any) {
       if (this.stopped) return;
-      const over = m.tries + 1 >= 3;
-      this.db.run('UPDATE matches SET state=?, why=?, due=? WHERE id=? AND state=?', over ? 'failed' : 'waiting', line(e.message), Date.now() + 30_000, m.id, 'checking');
+      const over = m.tries + 1 >= 5;
+      this.db.run('UPDATE matches SET state=?, why=?, due=? WHERE id=? AND state=?', over ? 'failed' : 'waiting', line(e.message), Date.now() + 15_000 * 4 ** m.tries, m.id, 'checking');
     }
     // However it ended: these may have been the last matches an import still owed its players.
     const end = this.db.get('SELECT state FROM matches WHERE id=?', m.id)?.state;
@@ -281,6 +281,8 @@ export class Service extends EventEmitter {
     this.db.tx(() => {
       for (const id of old) { for (const r of this.db.all('SELECT account FROM results WHERE match=?', id)) touched.add(r.account); this.db.run('DELETE FROM matches WHERE id=?', id); }
       this.db.run("DELETE FROM accounts WHERE status IN ('none','passed') AND status_at<? AND NOT EXISTS (SELECT 1 FROM results WHERE account=accounts.id)", before);
+      // Registered names of people who never played a battle here.
+      this.db.run("DELETE FROM accounts WHERE status='' AND updated<? AND NOT EXISTS (SELECT 1 FROM results WHERE account=accounts.id)", before);
       this.db.run('DELETE FROM batches WHERE created<? AND NOT EXISTS (SELECT 1 FROM matches WHERE batch=batches.id)', before);
       this.db.run('DELETE FROM audit WHERE at<?', now - Math.max(days, 365) * DAY);
       this.db.run('DELETE FROM sessions WHERE expires<?', now); this.db.run('DELETE FROM invites WHERE expires<?', now);
@@ -310,6 +312,7 @@ export class Service extends EventEmitter {
         this.db.run('DELETE FROM links WHERE replay=?', g.id);
       }
       this.db.run('UPDATE audit SET account=NULL WHERE account=?', id);
+      this.db.run("DELETE FROM deliveries WHERE json_extract(body,'$.account')=?", id);
       this.db.audit(by, 'A player\'s data was deleted');
     });
     this.db.sql.exec('PRAGMA wal_checkpoint(TRUNCATE)');

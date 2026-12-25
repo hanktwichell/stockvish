@@ -1,5 +1,5 @@
 /* The dashboard. Everything that came from a battle or a person goes through esc() before it becomes HTML. */
-import { LEAST, LIMITS, REVIEW_AT, STATUS, finding, n, reach } from './words.js';
+import { LEAST, REVIEW_AT, STATUS, finding, limits, n, reach } from './words.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -137,7 +137,7 @@ async function account(id) {
       <ul class="log">${d.notes.map(x => `<li><span class="sub">${esc(x.by === 'system' ? 'Automatic' : x.by)}, ${when(x.at)}</span>${esc(x.text)}</li>`).join('')}</ul>
       <h2>For the player</h2><p>Everything the check used about them, how it works and how often it’s wrong. Give it to them if they ask or appeal.</p>
       <p><a class="button" href="/api/accounts/${a.id}/export" download>Record as a page</a> <a class="button" href="/api/accounts/${a.id}/export?as=json" download>With battle logs</a></p>
-      <h2>Before you decide</h2><ul class="small">${LIMITS.slice(2).map(l => `<li>${l}</li>`).join('')}</ul>
+      <h2>Before you decide</h2><ul class="small">${limits(d.study).slice(2).map(l => `<li>${l}</li>`).join('')}</ul>
       ${me.role === 'admin' ? '<p><button id="remove">Delete this player’s data</button></p>' : ''}</aside></div>`;
     const again = () => route(true);
     onSubmit($('#status'), async v => { await api(`/api/accounts/${id}/status`, v); say('Saved'); again(); });
@@ -156,8 +156,11 @@ async function account(id) {
 
 const left = (k, v) => v ? `${k} (${n(v, 'turn')} left)` : '';
 const FIELD = { raindance: 'Rain', sunnyday: 'Sun', sandstorm: 'Sandstorm', snowscape: 'Snow', snow: 'Snow', electricterrain: 'Electric Terrain', grassyterrain: 'Grassy Terrain', mistyterrain: 'Misty Terrain', psychicterrain: 'Psychic Terrain' };
-async function position(game, turn, side, match) {
-  const v = await api(`/api/turn?game=${encodeURIComponent(game)}&turn=${turn}`), judged = match.turns.find(t => t.gameId === game && t.turn === turn && t.side === side), f = v.field;
+async function position(game, turn, side, match, stepping) {
+  const v = await api(`/api/turn?game=${encodeURIComponent(game)}&turn=${turn}`);
+  // Closed while the next turn was still loading: leave it closed.
+  if (stepping && !dialog.open) return;
+  const judged = match.turns.find(t => t.gameId === game && t.turn === turn && t.side === side), f = v.field;
   const mon = m => m.slot === null ? '' : `<div class="mon"><b>${esc(m.forme)}</b>${m.status ? ` · ${esc(m.status)}` : ''} <span class="muted">${m.hp}% HP</span><div class="hp"><i style="width:${Math.max(0, Math.min(100, m.hp))}%"></i></div><span class="small">${[m.item, m.ability, m.lastMove && `last used ${m.lastMove}`].filter(Boolean).map(esc).join(' · ')}<br>${m.moves.map(esc).join(', ')}${Object.entries(m.boosts).filter(b => b[1]).map(([s, b]) => ` · ${esc(s)} ${b > 0 ? '+' : ''}${b}`).join('')}</span></div>`;
   const half = i => { const s = v.sides[i]; return `<div><h3>${esc(v.players[i])}</h3>${s.mons.filter(m => m.slot !== null && !m.fainted).sort((p, q) => p.slot - q.slot).map(mon).join('')}<div class="mon back small">${s.mons.filter(m => m.slot === null || m.fainted).map(m => `${esc(m.species)} ${m.fainted ? '(fainted)' : m.brought ? `${m.hp}%` : '(not brought)'}`).join(', ')}</div><p class="small">${[left('Tailwind', s.tailwind), left('Reflect', s.reflect), left('Light Screen', s.lightScreen), left('Aurora Veil', s.auroraVeil)].filter(Boolean).join(', ')}</p></div>`; };
   for (const k of ['weather', 'terrain']) f[k] = FIELD[String(f[k]).toLowerCase().replace(/[^a-z]/g, '')] || f[k];
@@ -166,7 +169,7 @@ async function position(game, turn, side, match) {
     ${judged ? `<div class="scroll"><table><tr><th>${esc(v.players[side])} played</th><th>Engine’s best</th><th class="num">Gave up</th><th class="num">People play it</th><th class="num">Evidence</th></tr><tr><td>${plays(judged.played)}</td><td>${plays(judged.engine)}</td><td class="num">${judged.cost.toFixed(1)}</td><td class="num">${judged.human < 1 ? 'under 1' : judged.human}%</td><td class="num">${bits(judged.bits)}</td></tr></table></div>` : '<p class="muted">This turn wasn’t judged.</p>'}
     <h3>What happened</h3><ul>${v.events.map(e => `<li>${esc(e)}</li>`).join('')}</ul>
     <div class="bar"><button data-to="${turn - 1}"${turn <= 1 ? ' disabled' : ''}>Turn before</button><button data-to="${turn + 1}"${turn >= v.turns ? ' disabled' : ''}>Next turn</button><button class="main" data-close>Close</button></div>`);
-  $$('[data-to]', dialog).forEach(b => b.addEventListener('click', () => position(game, Number(b.dataset.to), side, match).catch(e => say(e.message))));
+  $$('[data-to]', dialog).forEach(b => b.addEventListener('click', () => position(game, Number(b.dataset.to), side, match, true).catch(e => say(e.message))));
 }
 
 /* ---------- adding battles ---------- */
@@ -241,7 +244,7 @@ async function help() {
     <h2>What the score is</h2><p>For each turn the check asks: would an engine make this choice more often than a strong person would, here? Good moves that everyone finds count for nothing. The score adds this up over an account’s matches. A usual strong player scores 0, and two out of three are between −1 and 1. From ${REVIEW_AT} an account comes up for review.</p>
     <p>Under ${LEAST} judged turns there is no score. A turn isn’t judged when the log doesn’t show the whole choice, for example when a Pokémon fainted before it acted.</p>
     <h2>Two corrections</h2><p><b>Looking again and again.</b> An account checked after every match gets many chances to be unlucky, so its score is brought down to what would be as unusual in a single look.</p><p><b>Many accounts.</b> Check enough people and some honest ones score high. The list always says how many to expect.</p>
-    <h2>What it can’t tell you</h2><ul>${LIMITS.map(l => `<li>${l}</li>`).join('')}</ul>
+    <h2>What it can’t tell you</h2><ul>${limits(study).map(l => `<li>${l}</li>`).join('')}</ul>
     ${study ? `<h2>How often it notices help</h2><div class="scroll"><table><tr><th>After</th>${study.power.map(p => `<th class="num">${esc(p.name)}</th>`).join('')}</tr>${study.power[0].by.map(([m], i) => `<tr><td>${n(m, 'match', 'matches')}</td>${study.power.map(p => `<td class="num">${p.by[i][1] >= 99.5 ? 'over 99%' : `${Math.round(p.by[i][1])}%`}</td>`).join('')}</tr>`).join('')}</table></div><p class="small muted">With one look. The correction for repeated looks makes these a little lower.</p>` : ''}
     <h2>A fair review</h2><ol><li>Open the matches and look at the turns with the most evidence. Is there a human reason for them?</li><li>Check more of the player’s matches. If the score came from luck, it usually falls.</li><li>Look for other evidence: reports, video, how they explain their choices.</li><li>Hear the player. Give them the record from their page.</li><li>Let a second person decide with you, and write down why.</li></ol>`; };
 }

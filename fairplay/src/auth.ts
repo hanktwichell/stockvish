@@ -15,6 +15,8 @@ const DUMMY = lock(token());
 export class Auth {
   private readonly db: Db;
   private readonly misses = new Map<string, number[]>();
+  /** All wrong passwords of the last minute: checking one costs a tenth of a second, so guessing can't be allowed to fill the machine. */
+  private wrong: number[] = [];
   /** Only while nobody has an account: the terminal shows it, so only whoever runs the service can be the first admin. */
   setup = '';
   constructor(db: Db) { this.db = db; if (!db.get('SELECT 1 FROM users')) this.setup = token(); }
@@ -47,8 +49,10 @@ export class Auth {
   login(name: unknown, password: unknown): User {
     const key = String(name ?? '').toLowerCase().slice(0, 60), now = Date.now(), recent = (this.misses.get(key) || []).filter(t => t > now - 5 * 60_000);
     if (recent.length >= 8) throw new Error('Too many tries. Wait five minutes.');
-    const u = this.db.get('SELECT * FROM users WHERE name=?', line(name, 40)), ok = fits(String(password ?? '').slice(0, 200), u?.pass || DUMMY);
-    if (!u || !ok) { if (this.misses.size > 10_000) this.misses.clear(); this.misses.set(key, [...recent, now]); throw new Error('That name and password don’t match.'); }
+    this.wrong = this.wrong.filter(t => t > now - 60_000);
+    if (this.wrong.length >= 60) throw new Error('Too many wrong passwords just now. Wait a minute.');
+    const u = this.db.get('SELECT * FROM users WHERE name=?', line(name, 40)), ok = fits(String(password ?? '').slice(0, 200), u?.pass || DUMMY) && !!u?.pass;
+    if (!u || !ok) { if (this.misses.size > 10_000) this.misses.clear(); this.misses.set(key, [...recent, now]); this.wrong.push(now); throw new Error('That name and password don’t match.'); }
     this.misses.delete(key); return { id: u.id, name: u.name, role: u.role };
   }
   session(u: User): string { const t = token(); this.db.run('INSERT INTO sessions VALUES (?,?,?)', hash(t), u.id, Date.now() + SESSION); return t; }
