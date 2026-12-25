@@ -1,0 +1,124 @@
+|t:|1798190807
+|gametype|doubles
+|player|p1|Opponent|102|1928
+|player|p2|StockvishDragonite|170|1951
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798190816
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798190818
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1b: Indeedee
+|-damage|p1b: Indeedee|32/100
+|-status|p1b: Indeedee|par
+|move|p1a: Armarouge|Expanding Force|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Raichu|17/137
+|
+|upkeep
+|turn|2
+|
+|t:|1798190821
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Armarouge
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2a: Glimmora|Power Gem|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|
+|t:|1798190822
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798190825
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|119/189
+|move|p2a: Glimmora|Sludge Bomb|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798190826
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798190829
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|52/189
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|50/100g
+|-damage|p2b: Staraptor|21/189|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|turn|5
+|
+|t:|1798190831
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|44/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798190833
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|17/137
+|move|p1a: Sneasler|Dire Claw|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishDragonite
