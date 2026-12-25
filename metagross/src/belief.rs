@@ -30,6 +30,12 @@
 //!    ability chances (`harness_abilities`) and the natures and points of its listed sets (`harness_points`).
 //! `Belief::weigh` stays for any other likelihood a caller computes.
 //!
+//! **What their choices show** (`Record`, `choices=T`, off by default). The engine is told what each of their Pokémon did
+//! on the turn it last chose for. A set that held a move the network thinks was clearly the one to click there, and did
+//! not click it, becomes less likely; a Pokémon that repeats a move makes a Choice item likelier. `Record::observe` asks
+//! the caller's network how likely each candidate move was against the one chosen, in the position as it stood, and
+//! `Belief::read` weighs every set by the chance that it would have chosen as it did, to the power T.
+//!
 //! Use: `belief::worlds(&state, n, seed)` in place of `vgc::position::determinizations`: positions with weights, the book
 //! named by `$MG_BOOK`. `belief::mirror` gives the same worlds as the other side sees them, our own sets drawn again from
 //! what we have shown. Or hold a `Beliefs` yourself. Underneath, `Belief::new(&state, &book, &params)` is the belief and
@@ -42,6 +48,9 @@ use std::sync::{Arc, Mutex, OnceLock};
 use vgc::position::{determinizations, from_json, Position};
 use vgc::dex::{dex, to_id};
 use vgc::rng::Xoshiro;
+use vgc::search::player::slot_keys;
+use vgc::sim::choice::Choice;
+use vgc::state::{Battle, RequestKind, NONE};
 use vgc::usage::{parse_spread, usage, SpeciesUsage};
 
 /// The knobs, set on the development teams (`results/belief/README.md` has the measurements).
@@ -96,11 +105,16 @@ pub struct Params {
     pub ev_abilities: f64,
     pub ev_items: f64,
     pub ev_floor: f64,
+    /// What their choices show (`Record`): the power on the chance that a set would have chosen as its Pokémon did.
+    /// 0 leaves the choices unread.
+    pub choices: f64,
+    /// The least that chance can be for one choice: players do not choose as the network expects.
+    pub choice_floor: f64,
 }
 
 impl Default for Params {
     fn default() -> Params {
-        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.2, mega_spreads: 0.0, keep: 400, sharpen: 2.0, harness: 0.0, harness_items: 1.0, harness_abilities: 0.0, harness_points: 1.0, points_eps: 0.08, ev_points: 0.0, ev_abilities: 1.0, ev_items: 0.0, ev_floor: 1e-4 }
+        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.2, mega_spreads: 0.0, keep: 400, sharpen: 2.0, harness: 0.0, harness_items: 1.0, harness_abilities: 0.0, harness_points: 1.0, points_eps: 0.08, ev_points: 0.0, ev_abilities: 1.0, ev_items: 0.0, ev_floor: 1e-4, choices: 0.0, choice_floor: 0.05 }
     }
 }
 
@@ -136,6 +150,8 @@ impl Params {
                 "ev_abilities" => p.ev_abilities = x,
                 "ev_items" => p.ev_items = x,
                 "ev_floor" => p.ev_floor = x,
+                "choices" => p.choices = x,
+                "choice_floor" => p.choice_floor = x,
                 _ => {}
             }
         }
@@ -824,6 +840,20 @@ impl Belief {
         }
     }
 
+    /// Weighs every set by the chance that it would have chosen as its Pokémon did (`Record`), to the power `choices`.
+    pub fn read(&mut self, rec: &Record) {
+        if !(self.p.choices > 0.0) || rec.seen.is_empty() {
+            return;
+        }
+        let p = self.p.clone();
+        for i in 0..self.mons.len() {
+            let species = self.mons[i].species.clone();
+            if rec.seen.iter().any(|c| c.species == species) {
+                self.weigh(i, |g| rec.likelihood(&species, g, &p));
+            }
+        }
+    }
+
     /// How much of entry `i`'s belief the harness's guesses get: `Params::harness` where the state has them (all of it when
     /// this module knows nothing of the Pokémon).
     fn lean(&self, i: usize) -> f64 {
@@ -962,6 +992,133 @@ impl Belief {
     }
 }
 
+/// One choice of one of their Pokémon: the move it used, and what the network made of its alternatives in the position
+/// as it stood.
+#[derive(Clone, Debug)]
+pub struct Chose {
+    pub species: String,
+    pub mv: String,
+    /// Other moves it may know, each with the network's chance of it there over the chance of the move chosen.
+    pub odds: Vec<(String, f64)>,
+    /// The same for everything that is not a move (switching out).
+    pub other: f64,
+    /// It used the same move the last time it moved, and has not left the field since.
+    pub repeat: bool,
+}
+
+/// What their Pokémon have chosen this game, for `Belief::read`. One per game.
+#[derive(Clone, Debug, Default)]
+pub struct Record {
+    pub seen: Vec<Chose>,
+    /// The last move of each of theirs that has stayed on the field.
+    last: HashMap<String, String>,
+}
+
+impl Record {
+    /// Takes in what their two field slots did (`move:<id>`, `switch:<id>` or `-`, as the harness's `oppdid` gives them)
+    /// on the turn chosen in this position: `battle` is one world of the state the belief was made from, `foe` their side
+    /// in it and `source` its team members' entries in the state (`Position::source_index` of their side). `see` gives
+    /// their legal joint choices in a battle with the network's chance of each.
+    pub fn observe(&mut self, belief: &Belief, battle: &Battle, foe: usize, source: &[usize], obs: [&str; 2], see: &mut dyn FnMut(&Battle) -> (Vec<Choice>, Vec<f32>)) {
+        let d = dex();
+        let mut last: HashMap<String, String> = HashMap::new();
+        if battle.request != RequestKind::Move || foe > 1 {
+            self.last = last;
+            return;
+        }
+        for q in 0..2 {
+            let at = battle.sides[foe].active[q];
+            let Some(&entry) = (at != NONE).then(|| source.get(at as usize)).flatten() else { continue };
+            let Some(m) = belief.mons.get(entry) else { continue };
+            let species = m.species.clone();
+            let Some(mv) = obs[q].strip_prefix("move:").map(to_id) else {
+                // no move seen: it keeps its last one unless it left
+                if obs[q] == "-" {
+                    if let Some(x) = self.last.get(&species) {
+                        last.insert(species, x.clone());
+                    }
+                }
+                continue;
+            };
+            let repeat = self.last.get(&species) == Some(&mv);
+            last.insert(species.clone(), mv.clone());
+            let mon = &battle.sides[foe].mons[at as usize];
+            let Some(chosen) = d.move_id(&mv) else { continue };
+            // no freedom, nothing shown: a move it was held to
+            if mon.vol.encore_turns > 0 || mon.vol.locked_move.is_some() || mv == "struggle" {
+                continue;
+            }
+            let mut others: Vec<(String, f64)> = vec![];
+            for g in &m.guesses {
+                for x in &g.moves {
+                    if *x != mv {
+                        match others.iter_mut().find(|o| o.0 == *x) {
+                            Some(o) => o.1 += g.w,
+                            None => others.push((x.clone(), g.w)),
+                        }
+                    }
+                }
+            }
+            others.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+            others.truncate(15);
+            let (mut odds, mut other, mut n): (Vec<(String, f64)>, f64, f64) = (vec![], 0.0, 0.0);
+            for chunk in others.chunks(3) {
+                let mut b = *battle;
+                let me = &mut b.sides[foe].mons[at as usize];
+                let ids: Vec<_> = std::iter::once(chosen).chain(chunk.iter().filter_map(|x| d.move_id(&x.0))).collect();
+                me.nmoves = ids.len() as u8;
+                for (k, id) in ids.iter().enumerate() {
+                    me.moves[k] = *id;
+                    me.pp[k] = vgc::dex::max_pp(d.mv(*id));
+                }
+                // what only some sets would be held to must not hide the alternatives: a Choice item's lock, an Assault Vest
+                me.vol.choice_lock = None;
+                if d.item(me.item).is_choice || d.item(me.item).id == "assaultvest" {
+                    me.item = Default::default();
+                }
+                let (legal, prior) = see(&b);
+                let mut by: HashMap<String, f64> = HashMap::new();
+                let mut tot = 0.0;
+                for (c, p) in legal.iter().zip(&prior) {
+                    tot += *p as f64;
+                    if let Some(k) = slot_keys(&b, foe, c)[q].as_ref().and_then(|k| k.strip_prefix("move:")) {
+                        *by.entry(k.to_string()).or_default() += *p as f64;
+                    }
+                }
+                let Some(&mine) = by.get(&mv).filter(|x| **x > 0.0 && tot > 0.0) else { continue };
+                let mine = mine.max(1e-4 * tot);
+                for x in chunk {
+                    odds.push((x.0.clone(), by.get(&x.0).copied().unwrap_or(0.0) / mine));
+                }
+                other += (tot - by.values().sum::<f64>()).max(0.0) / mine;
+                n += 1.0;
+            }
+            if n > 0.0 {
+                self.seen.push(Chose { species, mv, odds, other: other / n, repeat });
+            }
+        }
+        self.last = last;
+    }
+
+    /// The chance that a Pokémon with this set would have chosen as it did, each choice at least `choice_floor`, to the
+    /// power `choices`.
+    pub fn likelihood(&self, species: &str, g: &Guess, p: &Params) -> f64 {
+        let d = dex();
+        let choice = d.item_id(&g.item).is_some_and(|i| d.item(i).is_choice);
+        let mut l = 1.0;
+        for c in self.seen.iter().filter(|c| c.species == species) {
+            if !g.moves.contains(&c.mv) {
+                continue;
+            }
+            // a move the network was not asked about: as likely as its middle one
+            let mid = middle(c.odds.iter().map(|x| x.1));
+            let rest: f64 = if choice && c.repeat { 0.0 } else { g.moves.iter().filter(|m| **m != c.mv).map(|m| c.odds.iter().find(|x| x.0 == *m).map_or(mid, |x| x.1)).sum() };
+            l *= (1.0 / (1.0 + c.other + rest)).max(p.choice_floor).powf(p.choices);
+        }
+        l
+    }
+}
+
 /// The state as the other side sees it: the chairs swapped, and of our own sets only what a state shows of a hidden one.
 /// The state does not say what they have seen of us, so it is read off our own entries: a move with PP gone was used, an
 /// item that is gone or a Mega on the field was shown, and one that is on the field, hurt, statused or fainted was seen.
@@ -1020,7 +1177,13 @@ impl Beliefs {
     /// `n` draws of the other side's hidden sets and back two as positions, equal draws joined, weights summing to 1. In
     /// place of `vgc::position::determinizations`; should no world make a position, its draws are returned instead.
     pub fn worlds(&self, state: &Value, n: usize, seed: u64) -> Result<Vec<(f32, Position)>, String> {
-        let b = Belief::new(state, &self.book, &self.p)?;
+        self.worlds_after(state, n, seed, &Record::default())
+    }
+
+    /// `worlds` with their choices so far read as well (`Record`; nothing changes while `choices` is 0).
+    pub fn worlds_after(&self, state: &Value, n: usize, seed: u64, rec: &Record) -> Result<Vec<(f32, Position)>, String> {
+        let mut b = Belief::new(state, &self.book, &self.p)?;
+        b.read(rec);
         let mut out: Vec<(f32, Position)> = b.worlds(state, n, seed).into_iter().filter_map(|(w, s)| from_json(&s).ok().map(|p| (w, p))).collect();
         if out.is_empty() {
             let v = determinizations(state, n.max(1), seed)?;
@@ -1074,6 +1237,26 @@ fn shared() -> &'static Beliefs {
 /// `Beliefs::worlds` with the book and knobs of the environment (`Beliefs::from_env`, read once).
 pub fn worlds(state: &Value, n: usize, seed: u64) -> Result<Vec<(f32, Position)>, String> {
     shared().worlds(state, n, seed)
+}
+
+/// `Beliefs::worlds_after` with the book and knobs of the environment.
+pub fn worlds_after(state: &Value, n: usize, seed: u64, rec: &Record) -> Result<Vec<(f32, Position)>, String> {
+    shared().worlds_after(state, n, seed, rec)
+}
+
+/// Whether the environment's knobs have their choices read (`choices` above 0).
+pub fn reads_choices() -> bool {
+    shared().p.choices > 0.0
+}
+
+/// `Record::observe` with the book and knobs of the environment: the belief is made from `state`, the position it was
+/// asked in.
+pub fn observe(rec: &mut Record, state: &Value, pos: &Position, obs: [&str; 2], see: &mut dyn FnMut(&Battle) -> (Vec<Choice>, Vec<f32>)) {
+    let foe = 1 - pos.side.min(1);
+    if let Ok(mut b) = Belief::new(state, &shared().book, &shared().p) {
+        b.read(rec);
+        rec.observe(&b, &pos.battle, foe, &pos.source_index[foe], obs, see);
+    }
 }
 
 /// `Beliefs::mirror` with the book and knobs of the environment.
