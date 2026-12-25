@@ -10,7 +10,7 @@ const { people: model, variance } = JSON.parse(readFileSync(new URL('../../app/s
 const phi = Number(process.argv[2]) || model.phi, tau = Number(process.argv[3]) || model.tau;
 let a = 12345; const u = () => { a = (Math.imul(a, 1103515245) + 12345) & 0x7fffffff; return (a + 0.5) / 0x7fffffff; };
 const normal = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u());
-const SKEW = model.skew, TURN_SPREAD = model.turn_phi, o = { phi, tau, tail, skew: SKEW, turn_phi: TURN_SPREAD };
+const SKEW = model.skew ?? 1.49, TURN_SPREAD = model.turn_phi ?? 1.38, o = { phi, tau, tail, skew: SKEW, turn_phi: TURN_SPREAD };
 
 assert.ok(Math.abs(scoreFor(tail(2.33), tail) - 2.33) < 1e-3);
 assert.equal(corrected([], { ...o, seed: 'x' }), null); assert.equal(corrected([{ decisions: 7, excess: 9, variance: 2 }], { ...o, seed: 'x' }), null, 'too few turns');
