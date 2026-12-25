@@ -1,0 +1,8 @@
+# Tuning teams on several machines
+
+`setup.sh DIR` builds the tools and the opponents from this repository alone. `rank.py DIR HALF` looks for the best base among the 8,981 ladder teams;
+`tune.sh DIR TEAMS N spreads|sets|members` tunes team N of a file (`spreadtune`). Both check against field B, which the tuning never met.
+
+What counts as a gain: new games on field B, ahead by more than the error. A fast check isn't enough to recommend a team: the real search plays it too
+(`teameval` with the player of `docs/ENGINE.md`, Dec 25), and the owner decides before a tuned team plays on the ladder. `data/teams_dragonite_sets.txt`
+holds teams in testing (Team S with its tuned spreads, then ten teams with tuned items and moves), not recommendations.

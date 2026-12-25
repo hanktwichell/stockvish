@@ -1708,3 +1708,7 @@ See the log at the end of this file.
   to 240 games, too few to see a gain of a few points. First Team S and the five best teams with tuned items and moves, then a check on field B's
   teams and with the real search.
 - Dec 25, the tuned items and moves with the real search, 400 of 600 games a version and team: the ten together +3.6 +-2.0 points.
+- Dec 25, **more hands on Dragonite** (the owner: "mega swarm"). Nothing in the search has paid since v1.8, teams have, so other machines now share the team work
+  (`tools/swarm/`): all 8,981 ladder teams ranked for a better base than Team S (successive halving, `rank.py`), and the members of the six best teams tuned
+  side by side. Here: an audit of the engine and the harness part by part, each finding checked by a second reader; the 57 losses of Team S with tuned spreads read
+  turn by turn; what the ladder's regulars do and what we don't use of it. A change is kept only if it beats v1.8 in a test whose rule is set beforehand.
