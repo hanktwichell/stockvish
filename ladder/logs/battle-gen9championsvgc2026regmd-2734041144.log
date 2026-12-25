@@ -1,0 +1,134 @@
+|t:|1798157943
+|gametype|doubles
+|player|p1|Opponent|102|1676
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798157952
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798157955
+|move|p1b: Raichu|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|191/202
+|cant|p2a: Incineroar|flinch
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Incineroar|91/202
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798157958
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798157961
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|16/167
+|-damage|p2b: Basculegion|38/195
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2b: Basculegion|Liquidation|p1b: Raichu
+|-damage|p1b: Raichu|19/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798157963
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|90/100
+|cant|p1a: Regidrago|flinch
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|25/100
+|
+|-heal|p1a: Regidrago|32/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|26/167|[from] Grassy Terrain
+|-heal|p2b: Basculegion|50/195|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798157965
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1a: Regidrago|38/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|36/167|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798157965
+|switch|p2b: Incineroar|Incineroar, L50, M|91/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798157968
+|move|p2b: Incineroar|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|22/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|cant|p1a: Regidrago|flinch
+|
+|-heal|p1a: Regidrago|28/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|103/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798157970
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|13/202
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|win|Opponent

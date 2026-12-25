@@ -1,0 +1,118 @@
+|t:|1798153920
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1769
+|player|p2|Opponent|102|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798153928
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Armor Tail|Trace|[from] ability: Trace|[of] p2a: Farigiraf
+|turn|1
+|
+|t:|1798153930
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|45/100
+|-damage|p2b: Primarina|36/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|70/100|[from] item: Sitrus Berry
+|move|p2b: Primarina|Hyper Voice|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|109/171
+|-damage|p1b: Indeedee|90/154
+|-damage|p2b: Primarina|27/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798153933
+|move|p2a: Farigiraf|Helping Hand|p2b: Primarina
+|-singleturn|p2b: Primarina|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Primarina|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|4/171
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2b: Primarina|17/100|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/100
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798153934
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798153937
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|move|p2b: Incineroar|Darkest Lariat|p1b: Regidrago
+|-damage|p1b: Regidrago|193/275
+|move|p2a: Farigiraf|Psyshock|p1a: Incineroar
+|-immune|p1a: Incineroar
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Incineroar|27/100
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|166/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798153938
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798153941
+|move|p2b: Incineroar|Darkest Lariat|p1b: Regidrago
+|-damage|p1b: Regidrago|72/275
+|move|p1b: Regidrago|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Regidrago|45/275|[from] item: Life Orb
+|move|p1a: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Incineroar|120/172|[from] Recoil
+|
+|win|StockvishSalamence

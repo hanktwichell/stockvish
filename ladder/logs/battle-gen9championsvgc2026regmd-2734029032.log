@@ -1,0 +1,131 @@
+|t:|1798155703
+|gametype|doubles
+|player|p1|Stockvishy|266|1710
+|player|p2|Opponent|169|1670
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sinistcha, L50|
+|teampreview|4
+|
+|t:|1798155711
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798155719
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Sneasler|Gunk Shot|p1b: Annihilape|[miss]
+|-miss|p2a: Sneasler|p1b: Annihilape
+|move|p2b: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Annihilape|76/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|122/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Drain Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|58/100
+|-heal|p1b: Annihilape|179/187|[from] drain|[of] p2b: Regidrago
+|
+|upkeep
+|turn|2
+|
+|t:|1798155726
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|move|p2a: Sneasler|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|121/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Salamence|Hyper Voice|p2b: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-supereffective|p2b: Golisopod|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Golisopod|23/100
+|faint|p2a: Sneasler
+|-activate|p2b: Golisopod|ability: Emergency Exit
+|
+|t:|1798155727
+|switch|p2b: Regidrago|Regidrago, L50|58/100
+|move|p1b: Annihilape|Drain Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|15/100
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798155727
+|switch|p2a: Golisopod|Golisopod, L50, F|23/100
+|turn|3
+|
+|t:|1798155735
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Regidrago|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2a: Golisopod|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|91/187
+|
+|upkeep
+|
+|t:|1798155737
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798155745
+|move|p1a: Arcanine|Extreme Speed|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Golisopod|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|40/187
+|move|p1b: Annihilape|Drain Punch|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|-heal|p1b: Annihilape|61/187|[from] drain|[of] p2a: Golisopod
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1798155745
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1798155753
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Annihilape|Drain Punch|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-heal|p1b: Annihilape|160/187|[from] drain|[of] p2a: Heatran
+|faint|p2a: Heatran
+|
+|win|Stockvishy

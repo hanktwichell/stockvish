@@ -1,0 +1,194 @@
+|t:|1798153048
+|gametype|doubles
+|player|p1|Opponent|169|1533
+|player|p2|Stockvishy|266|1651
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798153056
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798153059
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|70/100
+|move|p1a: Dondozo|Order Up|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|136/187
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Excadrill|High Horsepower|p1a: Dondozo
+|-damage|p1a: Dondozo|51/100
+|
+|-heal|p1a: Dondozo|57/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798153062
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Excadrill|High Horsepower|p1a: Dondozo
+|-damage|p1a: Dondozo|36/100
+|move|p1a: Dondozo|Order Up|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|22/172
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798153065
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798153068
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|17/100
+|move|p2b: Excadrill|High Horsepower|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798153068
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|5
+|
+|t:|1798153070
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod|[spread] p1a
+|-activate|p1b: Tatsugiri|move: Protect
+|-damage|p1a: Golisopod|61/100
+|move|p2b: Excadrill|High Horsepower|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|43/187
+|-heal|p1a: Golisopod|89/100|[from] drain|[of] p2b: Excadrill
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798153072
+|move|p1a: Golisopod|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Salamence|Draco Meteor|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798153075
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|7
+|
+|t:|1798153077
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p1a: Golisopod|Iron Head|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|125/183
+|
+|upkeep
+|turn|8
+|
+|t:|1798153079
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2a: Gholdengo|Power Gem|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798153081
+|move|p1a: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|45/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|upkeep
+|
+|t:|1798153081
+|switch|p2a: Salamence|Salamence-Mega, L50, F|22/172
+|turn|10
+|
+|t:|1798153084
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798153086
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy

@@ -1,0 +1,168 @@
+|t:|1798158963
+|gametype|doubles
+|player|p1|Opponent|102|1715
+|player|p2|Stockvishy|266|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798158971
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|1
+|
+|t:|1798158974
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Charizard|Heat Wave|p1a: Froslass|[spread] 
+|-activate|p1a: Froslass|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798158979
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|47/155
+|move|p2b: Whimsicott|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|63/100
+|move|p2a: Charizard|Heat Wave|p1a: Froslass|[spread] p1b
+|-miss|p2a: Charizard|p1a: Froslass
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|9/100
+|move|p1a: Froslass|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Charizard|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|faint|p2a: Charizard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798158981
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798158983
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|71/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Rillaboom|3/100
+|-damage|p2a: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Whimsicott|9/137|[from] Grassy Terrain
+|-heal|p2a: Regidrago|267/277|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|9/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|14/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798158986
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|113/277
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Kingambit
+|-damage|p2a: Regidrago|86/277|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Whimsicott|17/137|[from] Grassy Terrain
+|-heal|p2a: Regidrago|103/277|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798158986
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass-Mega, L50, F|63/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798158988
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2a: Regidrago|Draco Meteor|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Froslass
+|-damage|p2a: Regidrago|76/277|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Whimsicott|25/137|[from] Grassy Terrain
+|-heal|p2a: Regidrago|93/277|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798158990
+|move|p2b: Whimsicott|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2a: Regidrago|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|28/100
+|-unboost|p2a: Regidrago|spa|2
+|-damage|p2a: Regidrago|66/277|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p2b: Whimsicott|33/137|[from] Grassy Terrain
+|-heal|p1a: Sneasler|33/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|83/277|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798158993
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

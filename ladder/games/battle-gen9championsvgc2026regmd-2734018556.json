@@ -1,0 +1,257 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734018556",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T23:10:59.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734018556",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+  "ratingBefore": 1506,
+  "ratingAfter": 1532,
+  "preview": [
+   "Basculegion",
+   "Kingambit",
+   "Raichu",
+   "Incineroar",
+   "Salamence",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Salamence",
+   "Basculegion"
+  ],
+  "leads": [
+   "Kingambit",
+   "Salamence"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1615,
+  "preview": [
+   "Salamence",
+   "Garchomp",
+   "Primarina",
+   "Gholdengo",
+   "Baxcalibur",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Garchomp",
+   "Gholdengo",
+   "Baxcalibur"
+  ],
+  "leads": [
+   "Salamence",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Dragon Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Baxcalibur",
+    "moves": [
+     "Glaive Rush",
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2516",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.792",
+    "oppbring {\"mons\":[{\"name\":\"Salamence\",\"lead\":0.408,\"bring\":0.718},{\"name\":\"Garchomp\",\"lead\":0.313,\"bring\":0.772},{\"name\":\"Primarina\",\"lead\":0.207,\"bring\":0.531},{\"name\":\"Gholdengo\",\"lead\":0.257,\"bring\":0.542},{\"name\":\"Baxcalibur\",\"lead\":0.408,\"bring\":0.718},{\"name\":\"Rillaboom\",\"lead\":0.408,\"bring\":0.718}],\"leads\":[{\"lead\":[\"Salamence\",\"Baxcalibur\"],\"p\":0.100},{\"lead\":[\"Salamence\",\"Rillaboom\"],\"p\":0.100},{\"lead\":[\"Baxcalibur\",\"Rillaboom\"],\"p\":0.100},{\"lead\":[\"Garchomp\",\"Baxcalibur\"],\"p\":0.084},{\"lead\":[\"Salamence\",\"Garchomp\"],\"p\":0.084}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2516",
+     "p": 0.526
+    },
+    {
+     "choice": "team 5612",
+     "p": 0.249
+    },
+    {
+     "choice": "team 2615",
+     "p": 0.145
+    },
+    {
+     "choice": "team 3612",
+     "p": 0.077
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 47336 rows 54 cols 47 dets 4 value 0.830 time 2064 human 0.854"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1 mega",
+     "p": 0.355
+    },
+    {
+     "choice": "move 1 2, move 1 1 mega",
+     "p": 0.295
+    },
+    {
+     "choice": "move 3, move 1 1 mega",
+     "p": 0.178
+    },
+    {
+     "choice": "move 1 1, move 1 2 mega",
+     "p": 0.17
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 25306 rows 54 cols 48 dets 4 value 0.963 time 2013 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3",
+     "p": 0.918
+    },
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.077
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 57980 rows 2 cols 1 dets 4 value 0.998 time 2000 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 102868 rows 24 cols 7 dets 4 value 1.000 time 2000 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
