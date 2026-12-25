@@ -52,6 +52,7 @@ items, moves and natures, and remembers the earlier games of the set (Salamence 
 - Every ordered pairing of the 15 teams, 3 sets each: 675 sets, 2,025 games. All three games of a set are played, whatever the score.
 - Both players have a new name each set, so nothing is remembered from one set to the next.
 - `ladder/match.js` with `SETS=3`; the settings are in each match's `run.sh`.
+- **Dragonite v1.8 beat Tyranitar v1.8 1,076-949 (53.1% ± 2.1), 373-302 in sets (55.3% ± 3.8)**; see `results/tyranitar7/RESULTS.md`.
 
 ## Salamence v1.0 against Tyranitar v1.7
 
