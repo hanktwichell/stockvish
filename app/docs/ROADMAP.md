@@ -66,10 +66,12 @@ This is a living plan. Move items between sections as they land or get repriorit
 ## Next up
 
 0. **Fair play, next steps.**
-   - More engines, above all ones we didn't write, and people known to have had help. It has only been checked on three engines of ours with a team each.
+   - People known to have had help. The followers it learned from are simulated.
+   - More strong bots written by others: nine were tested, and only one plays clearly better than people do.
+   - Closed sheets: the guessed sets make honest people look engine-like too often.
    - Show what a match gave away about stat points in the Battle Assistant's best-of-three mode: `spread-evidence.ts` already works it out.
    - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
-   - Somebody who asks an engine only on the big decisions: `advice.ts` must save the advised values first, so the turns aren't picked by the judge's own.
+   - Somebody who asks an engine only on the big decisions: `advice.ts` now saves the advised values, so the turns can be picked by those and not by the judge's own. It needs a new run.
    - Scarlet/Violet would need a stronger judge: the built-in search hardly tells people from engines.
    - Learn from more games: a season of tournament logs would tell the best players from the rest more surely.
 

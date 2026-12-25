@@ -1,12 +1,12 @@
 """Fair play study, step 2: how well do the best people play, how do engines differ, and how often is the check wrong?
 
-    python3 scripts/fairplay/study.py [--write]     reads cache/fairplay (extract.ts, people.py, advice.ts); --write makes src/engine/fairplay-model.json
+    python3 scripts/fairplay/study.py [--write]     reads cache/fairplay (extract.ts, people.py, advice.ts, play.ts); --write makes src/engine/fairplay-model.json
 
 Only turns where the log shows exactly one play count. If several fit (Follow Me drew it, a Pokémon fainted before it
 could act), adding their chances up would count as evidence against the player.
 
 Every number about a person comes from models and thresholds made without that person, every number about an engine
-from an engine model that never saw that engine. The same team in two events is taken as one person.
+or a bot from an engine model that never saw it, every number about a simulated match from one without that match. The same team in two events is taken as one person.
 """
 import collections, datetime, glob, json, sys
 import numpy as np
@@ -91,17 +91,27 @@ if skill: print('\nTournament players with 25+ open turns: %d; mean %.2f given u
 
 # ---- 2. the two models, held out ----
 def sub(sel): return M.Data([rows[i] for i in np.flatnonzero(sel)])
-human_all = M.fit(sub(people)); engine_all = M.fit(sub(E))
+human_all = M.fit(sub(people))
+keys = [match(r)[0] for r in rows]; part = np.array([int(k.split('-')[-1]) % 5 if k.startswith('sim') else -1 for k in keys])
+def engines_without(name=None, fold_=None):
+    """The engine model. Our engines, people following Stockvish through whole simulated matches, and the bots we didn't
+    write (open sheets) taken together count the same. Leaves out one engine or bot, or the simulated matches of one fold."""
+    lots = [kind == e for e in ENGINES if e != name] + [(kind == 'follower') & (part != fold_)]
+    others = [(kind == 'outside') & (bot == b) for b in outside if b != name and ((kind == 'outside') & (bot == b)).any()]
+    lots = [(l, 300) for l in lots] + [(l, 300 / len(others)) for l in others]
+    i = np.concatenate([np.flatnonzero(l) for l, _ in lots]); w = np.concatenate([np.full(l.sum(), n / max(l.sum(), 1)) for l, n in lots])
+    return M.fit(M.Data([rows[x] for x in i]), weight=w)
+engine_all = engines_without()
 print(f"\n{'what a play is weighed by':28}{'people':>9}{'engines':>9}")
 for n, a, b in zip(M.FEATURES, human_all, engine_all): print(f'{n:28}{a:9.2f}{b:9.2f}')
 bits = np.zeros(len(rows)); mean = bits.copy(); var = bits.copy()
 def judge(sel, hw, ew, X=None):
     if sel.any(): bits[sel], mean[sel], var[sel] = M.evidence(sub(sel), hw, ew)
 for k in range(5): judge(people & (fold == k), M.fit(sub(people & (fold != k))), engine_all)
-for e in ENGINES:
-    rest = np.isin(kind, [x for x in ENGINES if x != e])
-    if (kind == e).any() and rest.any(): judge(kind == e, human_all, M.fit(sub(rest)))
-judge(np.isin(kind, ['otherbot', 'unknown', 'outside', 'closed, person', 'closed, bot', 'follower', 'half follower', 'simulated person']), human_all, engine_all)
+for e in ENGINES: judge(kind == e, human_all, engines_without(e))
+for b in outside: judge((kind == 'outside') & (bot == b), human_all, engines_without(b))
+for k in range(5): judge(np.isin(kind, ['follower', 'half follower', 'simulated person']) & (part == k), human_all, engines_without(fold_=k))
+judge(np.isin(kind, ['otherbot', 'unknown', 'closed, person', 'closed, bot']), human_all, engine_all)
 print('\nIs the human model at home here? Its chance for the play made, against an even guess (bits a turn):')
 lp = np.log2(np.maximum(d.sum(np.exp(d.X[:, 0]) * d.y), 1e-9) * np.bincount(d.of)); date = of('date', '')
 for name, s in [('M-C', T & (reg == 'regmc')), ('M-D to 16 December', T & (reg == 'regmd') & (date < '2026-12-20')), ('M-D 23 December (after its training)', T & (date >= '2026-12-20')), ('ladder', kind == 'top ladder'), ('engines', E)]:
@@ -161,7 +171,8 @@ for k in ('follower', 'half follower', 'simulated person'): power(k, table(by_ma
 for b in outside: power(f'outside bot {letter[b]}', of_bot(b))
 
 # ---- 4. a person who follows an engine's advice on some of the turns ----
-advice = {}; follow = None
+advice = {}; follow = table(by_match, 'follower')
+helped.append({'name': 'Follows Stockvish every turn', 'by': [[n, round(caught(follow, n))] for n in COUNTS]})
 for f in glob.glob('cache/fairplay/advice-1000-*.jsonl'):
     for l in open(f):
         if l.strip(): x = json.loads(l); advice[x['g'], x['t'], x['s']] = x['y']
@@ -175,12 +186,11 @@ if has.sum() > 500:
     for share, name in ((1, 'follows it every turn'), (.5, 'follows it on half the turns'), (.25, 'follows it on a quarter')):
         use = has & (rng.random(len(rows)) < share)
         t = table(add(match_keys, has, b=np.where(use, ab, bits)), 'tournament'); by = power(name, t)
-        if share == 1: follow = t
-        helped.append({'name': {1: 'Follows Stockvish every turn', .5: '... on half the turns', .25: '... on a quarter'}[share], 'by': by})
+        if share < 1: helped.append({'name': {.5: '... on half the turns', .25: '... on a quarter'}[share], 'by': by})
 
 fa = float((zp > 2.33).mean()); right = lambda c: 100 * .01 * c / (.01 * c + .99 * max(fa, .01))
 print('\nIf 1 player in 100 has help, a flag at 2.33 is right this often:')
-if follow is not None: print('  following Stockvish every turn: ' + ', '.join(f'{right(caught(follow, n) / 100):.0f}% after {n}' for n in (1, 2, 3, 5)))
+print('  following Stockvish every turn: ' + ', '.join(f'{right(caught(follow, n) / 100):.0f}% after {n}' for n in (1, 2, 3, 5)))
 for n in (5, 12, 20): c = np.mean([caught(t, n) for k, t in tables.items() if k in ENGINES]) / 100; print(f'  after {n} matches: {right(c):.0f}%')
 
 # ---- 5. the file the app reads ----
@@ -193,16 +203,16 @@ if '--write' in sys.argv:
         return {'mean': round(float(t[:, 0].sum() / t[:, 2].sum()), 4), 'variance': round(float(t[:, 1].sum() / t[:, 2].sum()), 4), 'phi': round(float(phi_), 3), 'tau': round(float(tau_), 4)}
     NS = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30); te = np.concatenate([tables[k] for k in ENGINES])
     out = {
-        'made': datetime.date.today().isoformat(), 'features': M.FEATURES,
+        'made': datetime.date.today().isoformat(), 'formats': ['gen9championsvgc2026regmc', 'gen9championsvgc2026regmd'], 'features': M.FEATURES,
         'weights': {'people': [round(float(w), 4) for w in human_all], 'engines': [round(float(w), 4) for w in engine_all]},
         'people': {'phi': round(float(phi), 3), 'tau': round(float(tau), 4), 'count': len(hp), 'highest': [round(float(x), 2) for x in np.sort(zp)[::-1][:max(20, len(zp) // 10)]]},
         'variance': round(float(hp[:, 1].sum() / hp[:, 2].sum()), 4),
         'engines': like(te), 'followers': like(follow),
         'caught': [[round(n * te[:, 2].mean(), 1), round(float(np.mean([caught(tables[k], n) for k in ENGINES])), 1)] for n in NS],
-        'followed': [[round(n * follow[:, 2].mean(), 1), round(caught(follow, n), 1)] for n in NS], 'least': 50,
-        'power': helped + [{'name': k.capitalize() + ' itself', 'by': [[n, round(caught(tables[k], n))] for n in COUNTS]} for k in ENGINES],
+        'followed': [[round(n * follow[:, 2].mean(), 1), round(caught(follow, n), 1)] for n in NS], 'least': 90,
+        'power': helped + [{'name': k.capitalize() + ' itself', 'by': [[n, round(caught(tables[k], n))] for n in COUNTS]} for k in ENGINES[:2]] + [{'name': 'Bots we didn’t write', 'by': [[n, round(float(np.mean([caught(of_bot(b), n) for b in outside if ((kind == 'outside') & (bot == b)).any() and len(of_bot(b)) > 3])))] for n in COUNTS]}],
         'groups': [group('top', 'Tournament players, finished in the top 16', T & (place <= 16)), group('all', 'Tournament players, all', T)] + ([group('ladder', 'Best rated on the best-of-three ladder', kind == 'top ladder')] if (kind == 'top ladder').sum() > 300 else [])
-            + [group('engines', 'Engines, all three', E, True)] + [group(k, 'Stockvish ' + k.capitalize(), kind == k, True) for k in ENGINES],
+            + [group('follower', 'Following Stockvish every turn (simulated)', kind == 'follower', True), group('engines', 'Our engines on the ladder, all three', E, True)] + [group(k, 'Stockvish ' + k.capitalize(), kind == k, True) for k in ENGINES] + [group('outside', 'Bots we didn’t write, eight of them', kind == 'outside', True)],
         'text': json.load(open('scripts/fairplay/text.json')),
     }
     json.dump(out, open('src/engine/fairplay-model.json', 'w'), indent=1, ensure_ascii=False)

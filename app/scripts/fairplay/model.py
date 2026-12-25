@@ -20,6 +20,7 @@ def load(pattern='cache/fairplay/out/*.jsonl'):
         for line in open(f):
             if not line.endswith('\n'): continue  # being written
             x = json.loads(line)
+            if '/external-' in f: x['g'] += '#outside'  # the same game can be in our own bots' set too
             if x.get('end'):
                 if not x.get('error'): games[x['g']] = x
             else: rows.append(x)

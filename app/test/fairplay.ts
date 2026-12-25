@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory } from '../src/data/sets.ts';
 import { parseReplay } from '../src/data/replay.ts';
-import { checkFairPlay, clear, evidenceOf, fairStudy, scoreOf, tail } from '../src/engine/fairplay.ts';
+import { checkFairPlay, clear, evidenceOf, fairStudy, measured, scoreOf, tail } from '../src/engine/fairplay.ts';
 import { MatchGuesses, type Decision } from '../src/engine/decisions.ts';
 import type { RustEngine } from '../src/engine/rust-search.ts';
 
@@ -29,7 +29,7 @@ const v = fairStudy.variance;
 assert.ok(scoreOf(40, 60 * v, 60).oneIn <= fairStudy.people.count + 1, 'no rarer than one in the people tested');
 assert.equal(scoreOf(0, 0, 0).z, 0);
 assert.ok(scoreOf(10, 20 * v, 20).z > scoreOf(10, 80 * v, 80).z, 'the same excess over more turns is less unusual');
-assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 12 * v, 12).followed < fairStudy.least, 'one match is too little');
+assert.ok(scoreOf(0, 200 * v, 200).caught > scoreOf(0, 15 * v, 15).caught && scoreOf(0, 12 * v, 12).followed < fairStudy.least, 'one match is too little to call it usual');
 
 // A whole check with a stand-in engine that likes the first legal play best.
 const LOG = (sheets: boolean) => ['|gametype|doubles', '|player|p1|Ann|1|', '|player|p2|Ben|2|', '|gen|9', '|tier|[Gen 9 Champions] VGC 2026 Reg M-D', '|poke|p1|Garchomp, L50|', '|poke|p1|Sneasler, L50|', '|poke|p2|Heatran, L50|', '|poke|p2|Rillaboom, L50|', '|teampreview|4',
@@ -49,6 +49,9 @@ const game = (id: string, sheets = true) => ({ id, load: async () => ({ replay: 
 const both = await checkFairPlay(engine, [game('one'), game('two'), game('shut', false)], undefined);
 assert.deepEqual(both.people.map(p => [p.name, p.games.length, p.decisions, p.skipped]).sort(), [['Ann', 2, 4, { 'nothing in the log': 2 }], ['Ben', 2, 2, { 'a Pokémon never got to act': 2, 'nothing in the log': 2 }]], 'a match adds up; a flinch hides a choice');
 assert.deepEqual(both.left.map(x => x.id), ['shut'], 'closed sheets were not measured');
+assert.deepEqual(['gen9championsvgc2026regmd', 'gen9championsvgc2026regmcbo3', 'gen9championsvgc2026regmb', 'gen9vgc2025regi'].map(measured), [true, true, false, false]);
+const older = await checkFairPlay(engine, [{ id: 'older', load: async () => ({ replay: parseReplay(LOG(true), { formatId: 'gen9championsvgc2026regmb' }), factory }) }], undefined);
+assert.ok(!older.people.length && /not checked/.test(older.left[0].why), 'nor were other regulations');
 const best = asked.filter(m => m.op === 'best');
 assert.ok(best.every(m => m.sheets === 'open' && m.plays.length > 5), 'every legal play gets a value');
 assert.ok(new Set(best.slice(0, 2).map(m => m.teams.join())).size === 2 && new Set(best.slice(0, 2).map(m => m.seed)).size === 2, 'a second look with other stat points');

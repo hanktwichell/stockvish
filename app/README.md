@@ -100,7 +100,7 @@ Paste the replay links of a match (or name a player, and it looks up their lates
 - **How well they played:** win chance given up a turn, and how often it was the engine's pick, against tournament players and engines.
 - **The turns that weigh most,** for and against. **Open** loads one on the board.
 
-It says how unusual the choices are, never that somebody cheated: don't accuse anyone over it. Champions regulations with open team sheets only. Everything runs on your device. How often it's wrong: [docs/BENCHMARKS.md](docs/BENCHMARKS.md#fair-play).
+It says how unusual the choices are, never that somebody cheated: don't accuse anyone over it. Champions Reg M-C and M-D with open team sheets only. Everything runs on your device. How often it's wrong: [docs/BENCHMARKS.md](docs/BENCHMARKS.md#fair-play).
 
 ### Battle Assistant
 
