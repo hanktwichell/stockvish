@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T07:39:42.048Z",
+ "updated": "2026-12-25T07:40:27.606Z",
  "versions": [
   {
    "version": "1.0",
@@ -960,6 +960,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734166816",
+   "date": "2026-12-25T07:38:46.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "salamence-1.0",
+   "arm": "ace4",
+   "bot": "StockvishSalamence",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1856,
+   "ratingAfter": 1873,
+   "oppRating": 1800,
+   "opp": "91ce701a2d",
+   "oppBot": true,
+   "ourBrought": [
+    "Arcanine-Hisui",
+    "Kingambit",
+    "Annihilape",
+    "Salamence"
+   ],
+   "oppTeam": [
+    "Gengar",
+    "Dragonite",
+    "Kingambit",
+    "Rillaboom",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Dragonite",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "archetype": "Mega Dragonite / Mega Golisopod / Basculegion / Delphox",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734166816",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734166816.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734166816.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734166805",
+   "date": "2026-12-25T07:38:43.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.8",
+   "arm": "ace3",
+   "bot": "StockvishDragonite",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1962,
+   "ratingAfter": 1980,
+   "oppRating": 1924,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Golisopod",
+    "Heatran",
+    "Cobalion",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Golisopod",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Heatran / Mega Froslass / Dondozo / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734166805",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734166805.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734166805.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734166780",
    "date": "2026-12-25T07:38:36.000Z",
