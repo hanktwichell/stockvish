@@ -1,0 +1,212 @@
+|t:|1798218804
+|gametype|doubles
+|player|p1|Opponent|1|1928
+|player|p2|StockvishDragonite|170|2001
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798218812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798218818
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|94/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798218823
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|198/207
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Rillaboom|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Raichu|perish3|[silent]
+|-start|p2b: Kingambit|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2a: Raichu|Zap Cannon|p1b: Gengar
+|-damage|p1b: Gengar|28/100
+|-status|p1b: Gengar|par
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1b: Gengar|34/100 par|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-start|p2a: Raichu|perish3
+|-start|p1a: Rillaboom|perish3
+|-start|p1b: Gengar|perish3
+|-start|p2b: Kingambit|perish3
+|upkeep
+|turn|3
+|
+|t:|1798218826
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Raichu|Focus Blast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|64/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|21/165
+|-damage|p1a: Rillaboom|39/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Raichu|31/165|[from] Grassy Terrain
+|-heal|p1b: Gengar|40/100 par|[from] Grassy Terrain
+|-start|p2a: Raichu|perish2
+|-start|p1b: Gengar|perish2
+|-start|p2b: Kingambit|perish2
+|upkeep
+|
+|t:|1798218827
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798218832
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Incineroar
+|-damage|p1b: Incineroar|53/100
+|-status|p1b: Incineroar|par
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|2/100 par
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|27/100 par|[from] item: Sitrus Berry
+|
+|-heal|p2a: Raichu|41/165|[from] Grassy Terrain
+|-heal|p1b: Incineroar|33/100 par|[from] Grassy Terrain
+|-start|p2a: Raichu|perish1
+|-start|p2b: Kingambit|perish1
+|upkeep
+|turn|5
+|
+|t:|1798218837
+|move|p1b: Incineroar|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|16/165
+|cant|p2a: Raichu|flinch
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|move|p2b: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|15/100
+|
+|-heal|p2a: Raichu|26/165|[from] Grassy Terrain
+|-heal|p1a: Primarina|21/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|28/100|[from] item: Leftovers
+|-heal|p1b: Incineroar|39/100 par|[from] Grassy Terrain
+|-start|p2a: Raichu|perish0
+|-start|p2b: Kingambit|perish0
+|-fieldend|move: Grassy Terrain
+|upkeep
+|faint|p2a: Raichu
+|faint|p2b: Kingambit
+|
+|t:|1798218839
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Glimmora|Glimmora, L50, M|159/159
+|turn|6
+|
+|t:|1798218844
+|switch|p1b: Gengar|Gengar-Mega, L50, F|40/100 par
+|move|p2b: Glimmora|Power Gem|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p2a: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|2/100
+|move|p1a: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Ceruledge|2/178
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/159
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|46/178|[from] item: Sitrus Berry
+|
+|-heal|p1a: Primarina|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798218845
+|switch|p1b: Incineroar|Incineroar, L50, M|39/100 par
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Glimmora|atk|1
+|turn|7
+|
+|t:|1798218848
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-heal|p1a: Primarina|14/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798218851
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Primarina
+|-damage|p1a: Primarina|1/100
+|move|p2b: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Primarina|Hyper Voice|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2a: Ceruledge
+|faint|p2b: Glimmora
+|
+|win|Opponent

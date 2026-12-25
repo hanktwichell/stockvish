@@ -1,4 +1,8 @@
 {
+ "drift": {
+  "up": 138,
+  "at": "2026-12-25T18"
+ },
  "updated": "2026-12-23T05:51:18.000Z",
  "version": "1.5",
  "games": 2900,
@@ -123,6 +127,61 @@
     }
    ],
    "hardest": [],
+   "foes": {
+    "games": 1553,
+    "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 46,
+      "l": 46,
+      "pts": -13
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 47,
+      "l": 46,
+      "pts": -12
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 69,
+      "l": 46,
+      "pts": -10
+     },
+     {
+      "mon": "Latios",
+      "w": 40,
+      "l": 28,
+      "pts": -9
+     }
+    ],
+    "good": [
+     {
+      "mon": "Gardevoir",
+      "w": 54,
+      "l": 16,
+      "pts": 11
+     },
+     {
+      "mon": "Pikachu",
+      "w": 24,
+      "l": 6,
+      "pts": 9
+     },
+     {
+      "mon": "Torkoal",
+      "w": 95,
+      "l": 21,
+      "pts": 9
+     },
+     {
+      "mon": "Talonflame",
+      "w": 27,
+      "l": 9,
+      "pts": 7
+     }
+    ]
+   },
    "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
   },
   {
@@ -260,6 +319,61 @@
      "l": 8
     }
    ],
+   "foes": {
+    "games": 2037,
+    "weak": [
+     {
+      "mon": "Armarouge",
+      "w": 23,
+      "l": 43,
+      "pts": -15
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 25,
+      "l": 31,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee",
+      "w": 5,
+      "l": 15,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 73,
+      "l": 95,
+      "pts": -10
+     }
+    ],
+    "good": [
+     {
+      "mon": "Floette-Eternal",
+      "w": 146,
+      "l": 41,
+      "pts": 11
+     },
+     {
+      "mon": "Basculegion-F",
+      "w": 86,
+      "l": 39,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 166,
+      "l": 58,
+      "pts": 9
+     },
+     {
+      "mon": "Archaludon",
+      "w": 193,
+      "l": 96,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
@@ -397,6 +511,61 @@
      "l": 8
     }
    ],
+   "foes": {
+    "games": 2037,
+    "weak": [
+     {
+      "mon": "Armarouge",
+      "w": 23,
+      "l": 43,
+      "pts": -15
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 25,
+      "l": 31,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee",
+      "w": 5,
+      "l": 15,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 73,
+      "l": 95,
+      "pts": -10
+     }
+    ],
+    "good": [
+     {
+      "mon": "Floette-Eternal",
+      "w": 146,
+      "l": 41,
+      "pts": 11
+     },
+     {
+      "mon": "Basculegion-F",
+      "w": 86,
+      "l": 39,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 166,
+      "l": 58,
+      "pts": 9
+     },
+     {
+      "mon": "Archaludon",
+      "w": 193,
+      "l": 96,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
@@ -532,6 +701,61 @@
      "l": 5
     }
    ],
+   "foes": {
+    "games": 547,
+    "weak": [
+     {
+      "mon": "Tyranitar",
+      "w": 42,
+      "l": 41,
+      "pts": -10
+     },
+     {
+      "mon": "Excadrill",
+      "w": 40,
+      "l": 39,
+      "pts": -10
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 42,
+      "l": 42,
+      "pts": -10
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 52,
+      "l": 48,
+      "pts": -10
+     }
+    ],
+    "good": [
+     {
+      "mon": "Raichu",
+      "w": 45,
+      "l": 12,
+      "pts": 9
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 54,
+      "l": 26,
+      "pts": 8
+     },
+     {
+      "mon": "Torkoal",
+      "w": 28,
+      "l": 12,
+      "pts": 7
+     },
+     {
+      "mon": "Primarina",
+      "w": 52,
+      "l": 27,
+      "pts": 6
+     }
+    ]
+   },
    "paste": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 24 HP / 10 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nDragapult @ Life Orb\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Draco Meteor\n- Will-O-Wisp\n- Protect\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe\nTimid Nature\n- Dragon Pulse\n- Earth Power\n- Power Gem\n- Protect\n"
   },
   {
@@ -669,6 +893,61 @@
      "l": 8
     }
    ],
+   "foes": {
+    "games": 2037,
+    "weak": [
+     {
+      "mon": "Armarouge",
+      "w": 23,
+      "l": 43,
+      "pts": -15
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 25,
+      "l": 31,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee",
+      "w": 5,
+      "l": 15,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 73,
+      "l": 95,
+      "pts": -10
+     }
+    ],
+    "good": [
+     {
+      "mon": "Floette-Eternal",
+      "w": 146,
+      "l": 41,
+      "pts": 11
+     },
+     {
+      "mon": "Basculegion-F",
+      "w": 86,
+      "l": 39,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 166,
+      "l": 58,
+      "pts": 9
+     },
+     {
+      "mon": "Archaludon",
+      "w": 193,
+      "l": 96,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
@@ -806,6 +1085,61 @@
      "l": 7
     }
    ],
+   "foes": {
+    "games": 703,
+    "weak": [
+     {
+      "mon": "Excadrill",
+      "w": 32,
+      "l": 66,
+      "pts": -22
+     },
+     {
+      "mon": "Milotic",
+      "w": 40,
+      "l": 77,
+      "pts": -21
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 42,
+      "l": 80,
+      "pts": -21
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 36,
+      "l": 67,
+      "pts": -19
+     }
+    ],
+    "good": [
+     {
+      "mon": "Latios",
+      "w": 24,
+      "l": 6,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
+      "pts": 11
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
+      "pts": 10
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 53,
+      "l": 26,
+      "pts": 10
+     }
+    ]
+   },
    "paste": "Gardevoir @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 28 HP / 30 Def / 8 SpA\nQuiet Nature\n- Hyper Voice\n- Expanding Force\n- Trick Room\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 9 HP / 32 Def / 25 SpD\nSassy Nature\n- Follow Me\n- Helping Hand\n- Trick Room\n- Protect\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 SpD\nQuiet Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nAdamant Nature\n- Fake Out\n- Close Combat\n- Dire Claw\n- Protect\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 31 SpA / 3 SpD / 32 Spe\nTimid Nature\n- Shadow Ball\n- Sludge Bomb\n- Icy Wind\n- Protect\n"
   },
   {
@@ -938,6 +1272,61 @@
      "l": 8
     }
    ],
+   "foes": {
+    "games": 2037,
+    "weak": [
+     {
+      "mon": "Armarouge",
+      "w": 23,
+      "l": 43,
+      "pts": -15
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 25,
+      "l": 31,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee",
+      "w": 5,
+      "l": 15,
+      "pts": -13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 73,
+      "l": 95,
+      "pts": -10
+     }
+    ],
+    "good": [
+     {
+      "mon": "Floette-Eternal",
+      "w": 146,
+      "l": 41,
+      "pts": 11
+     },
+     {
+      "mon": "Basculegion-F",
+      "w": 86,
+      "l": 39,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 166,
+      "l": 58,
+      "pts": 9
+     },
+     {
+      "mon": "Archaludon",
+      "w": 193,
+      "l": 96,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 16 Def / 21 SpA / 3 SpD / 24 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 Atk / 22 SpD / 12 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
@@ -1065,6 +1454,61 @@
      "l": 6
     }
    ],
+   "foes": {
+    "games": 519,
+    "weak": [
+     {
+      "mon": "Sinistcha",
+      "w": 34,
+      "l": 31,
+      "pts": -7
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 38,
+      "l": 32,
+      "pts": -7
+     },
+     {
+      "mon": "Golisopod",
+      "w": 35,
+      "l": 48,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 10,
+      "l": 16,
+      "pts": -7
+     }
+    ],
+    "good": [
+     {
+      "mon": "Indeedee-F",
+      "w": 25,
+      "l": 11,
+      "pts": 11
+     },
+     {
+      "mon": "Gardevoir",
+      "w": 18,
+      "l": 6,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 49,
+      "l": 18,
+      "pts": 9
+     },
+     {
+      "mon": "Primarina",
+      "w": 53,
+      "l": 26,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Tyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Knock Off\n- Dragon Dance\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nExcadrill @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- High Horsepower\n- Iron Head\n- Rock Slide\n- Protect\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\nLevel: 50\nEVs: 21 HP / 8 Def / 32 SpA / 3 SpD / 2 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Power Gem\n- Trick\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n"
   },
   {
@@ -1182,6 +1626,43 @@
     }
    ],
    "hardest": [],
+   "foes": {
+    "games": 266,
+    "weak": [
+     {
+      "mon": "Farigiraf",
+      "w": 15,
+      "l": 25,
+      "pts": -10
+     },
+     {
+      "mon": "Golisopod",
+      "w": 23,
+      "l": 29,
+      "pts": -5
+     }
+    ],
+    "good": [
+     {
+      "mon": "Raichu",
+      "w": 29,
+      "l": 9,
+      "pts": 7
+     },
+     {
+      "mon": "Salamence",
+      "w": 45,
+      "l": 20,
+      "pts": 6
+     },
+     {
+      "mon": "Kingambit",
+      "w": 80,
+      "l": 39,
+      "pts": 5
+     }
+    ]
+   },
    "paste": "Volcarona @ Rocky Helmet\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 4 Def / 5 SpA / 1 SpD / 24 Spe\nModest Nature\n- Protect\n- Struggle Bug\n- Rage Powder\n- Quiver Dance\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 31 HP / 21 Def / 14 SpD\nBold Nature\n- Helping Hand\n- Psychic\n- Thunderbolt\n- Trick Room\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nDragonite @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dragon Pulse\n- Heat Wave\n- Tailwind\n- Protect\n\nSneasler @ Psychic Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Close Combat\n- Rock Slide\n- Protect\n"
   },
   {
@@ -1304,6 +1785,55 @@
      "l": 4
     }
    ],
+   "foes": {
+    "games": 272,
+    "weak": [
+     {
+      "mon": "Charizard",
+      "w": 19,
+      "l": 39,
+      "pts": -12
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 8,
+      "l": 20,
+      "pts": -10
+     },
+     {
+      "mon": "Garchomp",
+      "w": 13,
+      "l": 24,
+      "pts": -9
+     },
+     {
+      "mon": "Pelipper",
+      "w": 12,
+      "l": 21,
+      "pts": -6
+     }
+    ],
+    "good": [
+     {
+      "mon": "Froslass",
+      "w": 35,
+      "l": 15,
+      "pts": 10
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 62,
+      "l": 35,
+      "pts": 7
+     },
+     {
+      "mon": "Raichu",
+      "w": 18,
+      "l": 7,
+      "pts": 6
+     }
+    ]
+   },
    "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 Spe\nTimid Nature\n- Aurora Veil\n- Blizzard\n- Protect\n- Shadow Ball\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Earth Power\n- Flash Cannon\n- Heat Wave\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 24 HP / 32 Atk / 4 SpD / 6 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- High Horsepower\n- Wood Hammer\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Aqua Jet\n- Flip Turn\n- Last Respects\n- Wave Crash\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Brave Bird\n- Close Combat\n- Protect\n- Tailwind\n\nKingambit @ Assault Vest\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 25 Atk / 9 Def\nAdamant Nature\n- Iron Head\n- Kowtow Cleave\n- Low Kick\n- Sucker Punch\n"
   },
   {
@@ -1424,6 +1954,61 @@
      "l": 6
     }
    ],
+   "foes": {
+    "games": 516,
+    "weak": [
+     {
+      "mon": "Charizard",
+      "w": 49,
+      "l": 67,
+      "pts": -8
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 95,
+      "l": 105,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 11,
+      "l": 16,
+      "pts": -6
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 33,
+      "l": 39,
+      "pts": -5
+     }
+    ],
+    "good": [
+     {
+      "mon": "Milotic",
+      "w": 43,
+      "l": 12,
+      "pts": 13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 32,
+      "l": 18,
+      "pts": 12
+     },
+     {
+      "mon": "Staraptor",
+      "w": 58,
+      "l": 21,
+      "pts": 10
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 32,
+      "l": 8,
+      "pts": 10
+     }
+    ]
+   },
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Brave Bird\n- Tailwind\n- Protect\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flare Blitz\n- Head Smash\n- Extreme Speed\n- Protect\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n- Protect\n\nMilotic @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n- Muddy Water\n- Hypnosis\n- Coil\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n"
   },
   {
@@ -1545,6 +2130,43 @@
      "l": 7
     }
    ],
+   "foes": {
+    "games": 243,
+    "weak": [
+     {
+      "mon": "Whimsicott",
+      "w": 15,
+      "l": 32,
+      "pts": -7
+     },
+     {
+      "mon": "Froslass",
+      "w": 12,
+      "l": 24,
+      "pts": -6
+     }
+    ],
+    "good": [
+     {
+      "mon": "Farigiraf",
+      "w": 20,
+      "l": 11,
+      "pts": 11
+     },
+     {
+      "mon": "Milotic",
+      "w": 15,
+      "l": 5,
+      "pts": 8
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 14,
+      "l": 7,
+      "pts": 5
+     }
+    ]
+   },
    "paste": "Gengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Sludge Bomb\n- Perish Song\n- Protect\n\nSwampert @ Swampertite\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- High Horsepower\n- Ice Punch\n- Protect\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Weather Ball\n- Perish Song\n- Hypnosis\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 32 HP / 2 SpA / 32 SpD\nCalm Nature\n- Draco Meteor\n- Electro Shot\n- Snarl\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Flare Blitz\n- Parting Shot\n- Fake Out\n- Protect\n\nRillaboom @ Occa Berry\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 2 Atk / 32 Def\nRelaxed Nature\n- Grassy Glide\n- U-turn\n- Fake Out\n- Protect\n"
   },
   {
@@ -1671,6 +2293,61 @@
      "l": 7
     }
    ],
+   "foes": {
+    "games": 699,
+    "weak": [
+     {
+      "mon": "Regidrago",
+      "w": 81,
+      "l": 123,
+      "pts": -12
+     },
+     {
+      "mon": "Charizard",
+      "w": 66,
+      "l": 82,
+      "pts": -11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 26,
+      "l": 32,
+      "pts": -10
+     },
+     {
+      "mon": "Pelipper",
+      "w": 28,
+      "l": 39,
+      "pts": -8
+     }
+    ],
+    "good": [
+     {
+      "mon": "Tyranitar",
+      "w": 65,
+      "l": 20,
+      "pts": 10
+     },
+     {
+      "mon": "Froslass",
+      "w": 88,
+      "l": 40,
+      "pts": 10
+     },
+     {
+      "mon": "Milotic",
+      "w": 74,
+      "l": 24,
+      "pts": 9
+     },
+     {
+      "mon": "Excadrill",
+      "w": 59,
+      "l": 17,
+      "pts": 9
+     }
+    ]
+   },
    "paste": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nAnnihilape @ Sitrus Berry\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 4 Def / 28 SpD\nAdamant Nature\n- Rage Fist\n- Drain Punch\n- Bulk Up\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Extreme Speed\n- Head Smash\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Brick Break\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n"
   },
   {
@@ -1797,6 +2474,37 @@
      "l": 5
     }
    ],
+   "foes": {
+    "games": 272,
+    "weak": [
+     {
+      "mon": "Froslass",
+      "w": 14,
+      "l": 29,
+      "pts": -11
+     },
+     {
+      "mon": "Garchomp",
+      "w": 11,
+      "l": 22,
+      "pts": -8
+     }
+    ],
+    "good": [
+     {
+      "mon": "Incineroar",
+      "w": 26,
+      "l": 10,
+      "pts": 8
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 27,
+      "l": 10,
+      "pts": 6
+     }
+    ]
+   },
    "paste": "Milotic @ Sitrus Berry\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 21 Def / 11 SpA / 2 Spe\nModest Nature\n- Ice Beam\n- Scald\n- Icy Wind\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nRillaboom @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- U-turn\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
   },
   {
@@ -1923,6 +2631,61 @@
      "l": 4
     }
    ],
+   "foes": {
+    "games": 270,
+    "weak": [
+     {
+      "mon": "Heatran",
+      "w": 31,
+      "l": 43,
+      "pts": -8
+     },
+     {
+      "mon": "Froslass",
+      "w": 21,
+      "l": 26,
+      "pts": -6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 55,
+      "l": 59,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 8,
+      "l": 13,
+      "pts": -6
+     }
+    ],
+    "good": [
+     {
+      "mon": "Primarina",
+      "w": 23,
+      "l": 6,
+      "pts": 12
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 19,
+      "l": 9,
+      "pts": 7
+     },
+     {
+      "mon": "Pelipper",
+      "w": 16,
+      "l": 9,
+      "pts": 7
+     },
+     {
+      "mon": "Regidrago",
+      "w": 35,
+      "l": 27,
+      "pts": 7
+     }
+    ]
+   },
    "paste": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 24 HP / 10 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Throat Chop\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 29 HP / 32 Atk / 5 Def\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Rock Slide\n- Protect\n\nBasculegion @ Choice Scarf\nAbility: Adaptability\nLevel: 50\nEVs: 10 HP / 32 Atk / 24 Spe\nJolly Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Flip Turn\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect\n"
   },
   {
@@ -2049,6 +2812,31 @@
      "l": 5
     }
    ],
+   "foes": {
+    "games": 274,
+    "weak": [
+     {
+      "mon": "Garchomp",
+      "w": 11,
+      "l": 21,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 10,
+      "l": 14,
+      "pts": -5
+     }
+    ],
+    "good": [
+     {
+      "mon": "Gholdengo",
+      "w": 22,
+      "l": 10,
+      "pts": 6
+     }
+    ]
+   },
    "paste": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nRegieleki @ Focus Sash\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electroweb\n- Volt Switch\n- Thunderbolt\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   },
   {
@@ -2175,10 +2963,35 @@
      "l": 6
     }
    ],
+   "foes": {
+    "games": 272,
+    "weak": [
+     {
+      "mon": "Basculegion",
+      "w": 39,
+      "l": 65,
+      "pts": -10
+     },
+     {
+      "mon": "Incineroar",
+      "w": 12,
+      "l": 21,
+      "pts": -8
+     }
+    ],
+    "good": [
+     {
+      "mon": "Archaludon",
+      "w": 23,
+      "l": 18,
+      "pts": 6
+     }
+    ]
+   },
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-25T07:09:05.000Z",
+ "trialsTo": "2026-12-25T19:19:40.000Z",
  "trials": [
   {
    "team": "Team A with Fake Out",
@@ -2195,6 +3008,61 @@
     "l": 68
    },
    "sim": null,
+   "foes": {
+    "games": 785,
+    "weak": [
+     {
+      "mon": "Incineroar",
+      "w": 40,
+      "l": 31,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 26,
+      "l": 29,
+      "pts": -8
+     },
+     {
+      "mon": "Dondozo",
+      "w": 26,
+      "l": 29,
+      "pts": -8
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 53,
+      "l": 43,
+      "pts": -7
+     }
+    ],
+    "good": [
+     {
+      "mon": "Milotic",
+      "w": 72,
+      "l": 19,
+      "pts": 9
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 31,
+      "l": 5,
+      "pts": 8
+     },
+     {
+      "mon": "Salamence",
+      "w": 102,
+      "l": 40,
+      "pts": 8
+     },
+     {
+      "mon": "Metagross",
+      "w": 28,
+      "l": 7,
+      "pts": 7
+     }
+    ]
+   },
    "members": [
     {
      "species": "Kingambit",
@@ -2310,12 +3178,67 @@
    "w": 178,
    "l": 73,
    "now": {
-    "rating": 1858,
+    "rating": 1831,
     "se": 26,
     "w": 178,
     "l": 73
    },
    "sim": null,
+   "foes": {
+    "games": 1553,
+    "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 46,
+      "l": 46,
+      "pts": -13
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 47,
+      "l": 46,
+      "pts": -12
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 69,
+      "l": 46,
+      "pts": -10
+     },
+     {
+      "mon": "Latios",
+      "w": 40,
+      "l": 28,
+      "pts": -9
+     }
+    ],
+    "good": [
+     {
+      "mon": "Gardevoir",
+      "w": 54,
+      "l": 16,
+      "pts": 11
+     },
+     {
+      "mon": "Pikachu",
+      "w": 24,
+      "l": 6,
+      "pts": 9
+     },
+     {
+      "mon": "Torkoal",
+      "w": 95,
+      "l": 21,
+      "pts": 9
+     },
+     {
+      "mon": "Talonflame",
+      "w": 27,
+      "l": 9,
+      "pts": 7
+     }
+    ]
+   },
    "members": [
     {
      "species": "Kingambit",
@@ -2437,6 +3360,61 @@
     "l": 28
    },
    "sim": null,
+   "foes": {
+    "games": 785,
+    "weak": [
+     {
+      "mon": "Incineroar",
+      "w": 40,
+      "l": 31,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 26,
+      "l": 29,
+      "pts": -8
+     },
+     {
+      "mon": "Dondozo",
+      "w": 26,
+      "l": 29,
+      "pts": -8
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 53,
+      "l": 43,
+      "pts": -7
+     }
+    ],
+    "good": [
+     {
+      "mon": "Milotic",
+      "w": 72,
+      "l": 19,
+      "pts": 9
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 31,
+      "l": 5,
+      "pts": 8
+     },
+     {
+      "mon": "Salamence",
+      "w": 102,
+      "l": 40,
+      "pts": 8
+     },
+     {
+      "mon": "Metagross",
+      "w": 28,
+      "l": 7,
+      "pts": 7
+     }
+    ]
+   },
    "members": [
     {
      "species": "Kingambit",
@@ -2558,6 +3536,61 @@
     "l": 77
    },
    "sim": null,
+   "foes": {
+    "games": 1553,
+    "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 46,
+      "l": 46,
+      "pts": -13
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 47,
+      "l": 46,
+      "pts": -12
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 69,
+      "l": 46,
+      "pts": -10
+     },
+     {
+      "mon": "Latios",
+      "w": 40,
+      "l": 28,
+      "pts": -9
+     }
+    ],
+    "good": [
+     {
+      "mon": "Gardevoir",
+      "w": 54,
+      "l": 16,
+      "pts": 11
+     },
+     {
+      "mon": "Pikachu",
+      "w": 24,
+      "l": 6,
+      "pts": 9
+     },
+     {
+      "mon": "Torkoal",
+      "w": 95,
+      "l": 21,
+      "pts": 9
+     },
+     {
+      "mon": "Talonflame",
+      "w": 27,
+      "l": 9,
+      "pts": 7
+     }
+    ]
+   },
    "members": [
     {
      "species": "Kingambit",
@@ -2670,15 +3703,70 @@
    "styles": true,
    "plan": null,
    "ended": null,
-   "w": 137,
-   "l": 82,
+   "w": 214,
+   "l": 144,
    "now": {
-    "rating": 1746,
-    "se": 25,
-    "w": 137,
-    "l": 82
+    "rating": 1715,
+    "se": 20,
+    "w": 214,
+    "l": 144
    },
    "sim": null,
+   "foes": {
+    "games": 358,
+    "weak": [
+     {
+      "mon": "Floette-Eternal",
+      "w": 20,
+      "l": 24,
+      "pts": -12
+     },
+     {
+      "mon": "Garchomp",
+      "w": 28,
+      "l": 32,
+      "pts": -10
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 21,
+      "l": 28,
+      "pts": -10
+     },
+     {
+      "mon": "Charizard",
+      "w": 43,
+      "l": 46,
+      "pts": -7
+     }
+    ],
+    "good": [
+     {
+      "mon": "Sinistcha",
+      "w": 42,
+      "l": 9,
+      "pts": 11
+     },
+     {
+      "mon": "Excadrill",
+      "w": 37,
+      "l": 8,
+      "pts": 9
+     },
+     {
+      "mon": "Staraptor",
+      "w": 62,
+      "l": 22,
+      "pts": 8
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 41,
+      "l": 13,
+      "pts": 8
+     }
+    ]
+   },
    "members": [
     {
      "species": "Basculegion",
@@ -2790,15 +3878,52 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 33,
-   "l": 35,
+   "w": 59,
+   "l": 73,
    "now": {
-    "rating": 1657,
-    "se": 43,
-    "w": 33,
-    "l": 35
+    "rating": 1620,
+    "se": 32,
+    "w": 59,
+    "l": 73
    },
    "sim": null,
+   "foes": {
+    "games": 132,
+    "weak": [
+     {
+      "mon": "Golisopod",
+      "w": 4,
+      "l": 18,
+      "pts": -9
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 8,
+      "l": 17,
+      "pts": -7
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 8,
+      "l": 16,
+      "pts": -7
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 8,
+      "l": 15,
+      "pts": -6
+     }
+    ],
+    "good": [
+     {
+      "mon": "Rillaboom",
+      "w": 26,
+      "l": 18,
+      "pts": 8
+     }
+    ]
+   },
    "members": [
     {
      "species": "Archaludon",
@@ -2910,15 +4035,33 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 26,
-   "l": 39,
+   "w": 58,
+   "l": 74,
    "now": {
-    "rating": 1600,
-    "se": 45,
-    "w": 26,
-    "l": 39
+    "rating": 1621,
+    "se": 32,
+    "w": 58,
+    "l": 74
    },
    "sim": null,
+   "foes": {
+    "games": 132,
+    "weak": [],
+    "good": [
+     {
+      "mon": "Garchomp",
+      "w": 20,
+      "l": 7,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 19,
+      "l": 17,
+      "pts": 7
+     }
+    ]
+   },
    "members": [
     {
      "species": "Archaludon",
@@ -3031,15 +4174,64 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 50,
-   "l": 32,
+   "w": 83,
+   "l": 54,
    "now": {
-    "rating": 1773,
-    "se": 41,
-    "w": 50,
-    "l": 32
+    "rating": 1749,
+    "se": 32,
+    "w": 83,
+    "l": 54
    },
    "sim": null,
+   "foes": {
+    "games": 137,
+    "weak": [
+     {
+      "mon": "Froslass",
+      "w": 9,
+      "l": 14,
+      "pts": -9
+     },
+     {
+      "mon": "Primarina",
+      "w": 9,
+      "l": 13,
+      "pts": -7
+     },
+     {
+      "mon": "Golisopod",
+      "w": 9,
+      "l": 15,
+      "pts": -6
+     }
+    ],
+    "good": [
+     {
+      "mon": "Charizard",
+      "w": 22,
+      "l": 7,
+      "pts": 7
+     },
+     {
+      "mon": "Staraptor",
+      "w": 27,
+      "l": 6,
+      "pts": 7
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 21,
+      "l": 5,
+      "pts": 7
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 19,
+      "l": 4,
+      "pts": 6
+     }
+    ]
+   },
    "members": [
     {
      "species": "Metagross",
@@ -3151,15 +4343,33 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 35,
-   "l": 38,
+   "w": 62,
+   "l": 68,
    "now": {
-    "rating": 1659,
-    "se": 42,
-    "w": 35,
-    "l": 38
+    "rating": 1651,
+    "se": 32,
+    "w": 62,
+    "l": 68
    },
    "sim": null,
+   "foes": {
+    "games": 130,
+    "weak": [
+     {
+      "mon": "Raichu",
+      "w": 6,
+      "l": 15,
+      "pts": -7
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 18,
+      "l": 33,
+      "pts": -7
+     }
+    ],
+    "good": []
+   },
    "members": [
     {
      "species": "Delphox",

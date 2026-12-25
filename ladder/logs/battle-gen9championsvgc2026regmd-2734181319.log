@@ -1,0 +1,149 @@
+|t:|1798188603
+|gametype|doubles
+|player|p1|Opponent|1|1797
+|player|p2|StockvishDragonite|170|1909
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798188611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|1
+|
+|t:|1798188616
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|40/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|166/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798188619
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Floette|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|16/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798188623
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|77/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798188628
+|switch|p1b: Garchomp|Garchomp, L50, M|40/100
+|move|p2b: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|143/189|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Charizard|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/207
+|-damage|p2b: Staraptor|110/189
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Charizard
+|-damage|p1a: Charizard|12/100
+|
+|upkeep
+|
+|t:|1798188629
+|switch|p1b: Floette|Floette-Mega, L50, F|16/100
+|-ability|p1b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798188633
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Staraptor|102/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798188633
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798188636
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|83/189
+|move|p2b: Staraptor|Close Combat|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Floette
+|
+|upkeep
+|turn|7
+|
+|t:|1798188638
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishDragonite

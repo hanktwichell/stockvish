@@ -1,0 +1,129 @@
+|t:|1798203912
+|gametype|doubles
+|player|p1|Opponent|102|1743
+|player|p2|Stockvishy|266|1859
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798203920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798203922
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|62/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Sneasler|Gunk Shot|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798203924
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|2
+|
+|t:|1798203926
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|14/100
+|-damage|p2a: Kingambit|167/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|20/100y|[from] Grassy Terrain
+|-heal|p2a: Kingambit|179/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798203929
+|move|p1a: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|134/167
+|cant|p2b: Raichu|flinch
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p2b: Raichu|144/167|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798203931
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Kingambit|171/207|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|28/100
+|-status|p1b: Primarina|par
+|cant|p1b: Primarina|par
+|
+|-heal|p2b: Raichu|154/167|[from] Grassy Terrain
+|-heal|p2a: Kingambit|183/207|[from] Grassy Terrain
+|-heal|p1b: Primarina|34/100 par|[from] Grassy Terrain
+|-heal|p1b: Primarina|40/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798203931
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798203933
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Kingambit|163/207|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

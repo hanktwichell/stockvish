@@ -1,0 +1,171 @@
+|t:|1798186252
+|gametype|doubles
+|player|p1|Opponent|1|1782
+|player|p2|StockvishTyranitar|170|2094
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798186260
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Rillaboom|Rillaboom, L50, F|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798186262
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Rillaboom
+|-status|p2b: Rillaboom|brn
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|74/100
+|move|p2a: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|183/195 brn|[from] brn
+|upkeep
+|
+|t:|1798186263
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798186265
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Kingambit|[miss]
+|-miss|p1a: Dragapult|p2a: Kingambit
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|78/100
+|-damage|p2b: Rillaboom|167/195 brn|[from] Recoil
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|118/195 brn
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|8/100
+|-damage|p2a: Kingambit|179/207|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|130/195 brn|[from] Grassy Terrain
+|-heal|p2a: Kingambit|191/207|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|14/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|118/195 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798186267
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Kingambit
+|-status|p2a: Kingambit|brn
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|107/195 brn|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|9/100
+|-damage|p2a: Kingambit|171/207 brn|[from] item: Life Orb
+|
+|-heal|p1a: Dragapult|15/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|119/195 brn|[from] Grassy Terrain
+|-heal|p2a: Kingambit|183/207 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|107/195 brn|[from] brn
+|-damage|p2a: Kingambit|171/207 brn|[from] brn
+|upkeep
+|
+|t:|1798186267
+|switch|p1b: Camerupt|Camerupt, L50, M|100/100
+|turn|4
+|
+|t:|1798186269
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Camerupt
+|-damage|p1b: Camerupt|57/100
+|-damage|p2b: Rillaboom|82/195 brn|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Camerupt
+|-damage|p1b: Camerupt|25/100
+|-damage|p2a: Kingambit|151/207 brn|[from] item: Life Orb
+|move|p1b: Camerupt|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Dragapult|21/100|[from] Grassy Terrain
+|-heal|p1b: Camerupt|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798186272
+|switch|p2b: Annihilape|Annihilape, L50, F|217/217
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Dragapult|atk|1
+|-unboost|p1b: Camerupt|atk|1
+|turn|5
+|
+|t:|1798186275
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Dragapult|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1a: Dragapult|spa|2
+|faint|p2a: Salamence
+|-damage|p1a: Dragapult|12/100|[from] item: Life Orb
+|move|p2b: Annihilape|Rage Fist|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p1b: Camerupt|Earth Power|p2b: Annihilape
+|-damage|p2b: Annihilape|112/217
+|
+|-heal|p2b: Annihilape|125/217|[from] Grassy Terrain
+|-heal|p1b: Camerupt|38/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798186277
+|move|p2b: Annihilape|Drain Punch|p1b: Camerupt
+|-damage|p1b: Camerupt|6/100
+|-heal|p2b: Annihilape|154/217|[from] drain|[of] p1b: Camerupt
+|move|p1b: Camerupt|Earth Power|p2b: Annihilape
+|-damage|p2b: Annihilape|54/217
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|108/217|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798186279
+|move|p2b: Annihilape|Rage Fist|p1b: Camerupt
+|-damage|p1b: Camerupt|0 fnt
+|faint|p1b: Camerupt
+|
+|win|StockvishTyranitar

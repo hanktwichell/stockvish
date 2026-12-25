@@ -1,0 +1,180 @@
+|t:|1798215304
+|gametype|doubles
+|player|p1|Opponent|1|1965
+|player|p2|StockvishSalamence|1|2003
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798215318
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798215324
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Sneasler|Gunk Shot|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|129/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|19/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798215329
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|-status|p1a: Garchomp|psn
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Glimmora|Power Gem|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|84/100 psn
+|move|p2b: Ceruledge|Bitter Blade|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|60/100 psn
+|-damage|p2b: Ceruledge|132/150|[from] ability: Rough Skin|[of] p1a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|47/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798215335
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Garchomp|Earthquake|p2b: Ceruledge|[spread] p2b
+|-immune|p2a: Staraptor
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|16/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|53/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|35/100 psn|[from] psn
+|upkeep
+|
+|t:|1798215336
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798215342
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|-status|p1a: Whimsicott|psn
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Whimsicott|87/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798215347
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2a: Ceruledge
+|-start|p2a: Ceruledge|ability: Flash Fire
+|move|p2b: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|14/100
+|-damage|p2b: Staraptor|145/189|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Whimsicott|75/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798215353
+|switch|p1b: Garchomp|Garchomp, L50, F|35/100 psn
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Garchomp
+|-damage|p1b: Garchomp|10/100 psn
+|-damage|p2a: Ceruledge|35/150|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|17/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Whimsicott|62/100 psn|[from] psn
+|-damage|p1b: Garchomp|0 fnt|[from] psn
+|faint|p1b: Garchomp
+|upkeep
+|
+|t:|1798215354
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|14/100
+|turn|7
+|
+|t:|1798215359
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Whimsicott|50/100g psn|[from] psn
+|upkeep
+|
+|t:|1798215360
+|switch|p2b: Glimmora|Glimmora, L50, F|129/160
+|turn|8
+|
+|t:|1798215365
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1a: Whimsicott|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|92/150
+|move|p2b: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|StockvishSalamence

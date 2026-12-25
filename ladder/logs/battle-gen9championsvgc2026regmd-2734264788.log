@@ -1,0 +1,195 @@
+|t:|1798210145
+|gametype|doubles
+|player|p1|Opponent|102|1790
+|player|p2|Stockvishy|266|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798210154
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Golisopod|Golisopod, L50, F|182/182
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798210156
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Regidrago|Draco Meteor|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Pelipper
+|move|p1b: Staraptor|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|119/182
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Golisopod|Leech Life|p1a: Regidrago
+|-damage|p1a: Regidrago|51/100
+|-heal|p2a: Golisopod|182/182|[from] drain|[of] p1a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798210158
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798210160
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|18/100
+|-damage|p2b: Basculegion|144/195|[from] Recoil
+|move|p1a: Regidrago|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|54/195
+|-unboost|p1a: Regidrago|spa|2
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|8/100|[from] Recoil
+|move|p2a: Golisopod|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798210161
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, F|196/196
+|turn|3
+|
+|t:|1798210163
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Heat Wave|p2a: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|10/182
+|-damage|p2b: Archaludon|165/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Heatran
+|-damage|p1b: Heatran|33/100
+|move|p2a: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|18/100
+|-heal|p2a: Golisopod|94/182|[from] drain|[of] p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Heatran|39/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|24/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|177/196|[from] Grassy Terrain
+|-heal|p2a: Golisopod|105/182|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798210165
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|171/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Heatran|Heat Wave|p2b: Archaludon|[spread] 
+|-activate|p2a: Golisopod|move: Protect
+|-miss|p1b: Heatran|p2b: Archaludon
+|cant|p2b: Archaludon|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Heatran|45/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|30/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|183/196|[from] Grassy Terrain
+|-heal|p2a: Golisopod|116/182|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798210167
+|move|p1b: Heatran|Heat Wave|p2a: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|-damage|p2b: Archaludon|151/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Golisopod
+|-damage|p1b: Heatran|36/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Archaludon
+|-resisted|p2b: Archaludon|2
+|-damage|p2b: Archaludon|141/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1a: Rillaboom|28/100|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|153/196|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798210167
+|switch|p1b: Regidrago|Regidrago, L50|51/100
+|turn|6
+|
+|t:|1798210169
+|move|p1b: Regidrago|Draco Meteor|p2b: Archaludon|[miss]
+|-miss|p1b: Regidrago|p2b: Archaludon
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|125/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|40/100|[from] Grassy Terrain
+|-heal|p2b: Archaludon|137/196|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798210171
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|113/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

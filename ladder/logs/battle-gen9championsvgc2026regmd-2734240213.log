@@ -1,0 +1,123 @@
+|t:|1798204797
+|gametype|doubles
+|player|p1|Opponent|102|1709
+|player|p2|Stockvishy|266|1849
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798204806
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Golisopod|Golisopod, L50, M|182/182
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798204808
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Raichu|Fake Out|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Golisopod|[spread] p2b
+|-activate|p2a: Golisopod|move: Protect
+|-damage|p2b: Pelipper|31/166
+|move|p2b: Pelipper|Weather Ball|p1b: Raichu
+|-damage|p1b: Raichu|29/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798204810
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p2a: Golisopod|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Regidrago|Dragon Energy|p2b: Pelipper|[spread] 
+|-activate|p2a: Golisopod|move: Wide Guard
+|-activate|p2b: Pelipper|move: Wide Guard
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798204811
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798204813
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p1a: Regidrago|Dragon Energy|p2a: Golisopod|[spread] 
+|-activate|p2a: Golisopod|move: Wide Guard
+|-activate|p2b: Pelipper|move: Wide Guard
+|move|p1b: Heatran|Heat Wave|p2b: Pelipper|[spread] 
+|-activate|p2a: Golisopod|move: Wide Guard
+|-activate|p2b: Pelipper|move: Wide Guard
+|move|p2a: Golisopod|Leech Life|p1a: Regidrago
+|-damage|p1a: Regidrago|31/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798204815
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p1b: Heatran|Heat Wave|p2a: Golisopod|[spread] 
+|-activate|p2a: Golisopod|move: Wide Guard
+|-activate|p2b: Pelipper|move: Wide Guard
+|move|p2a: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798204815
+|switch|p1a: Regidrago|Regidrago, L50|31/100
+|turn|5
+|
+|t:|1798204817
+|move|p2a: Golisopod|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2b: Pelipper|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-resisted|p2b: Pelipper|1
+|-damage|p2a: Golisopod|21/182
+|-damage|p2b: Pelipper|6/166
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Pelipper|Weather Ball|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|Stockvishy

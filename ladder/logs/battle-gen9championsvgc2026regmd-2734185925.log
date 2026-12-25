@@ -1,0 +1,216 @@
+|t:|1798189960
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1973
+|player|p2|Opponent|102|1893
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798189968
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798189976
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Basculegion|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|upkeep
+|turn|2
+|
+|t:|1798189978
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Basculegion|Liquidation|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Glimmora|Earth Power|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|30/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798189981
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798189983
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|109/207
+|move|p1a: Glimmora|Power Gem|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798189987
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] 
+|-activate|p1a: Glimmora|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798189992
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Salamence|atk|1
+|move|p2b: Salamence|Hyper Voice|p1a: Staraptor|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Staraptor|80/189
+|-damage|p1b: Kingambit|73/207
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|13/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798189998
+|switch|p2a: Delphox|Delphox, L50, M|30/100
+|-status|p2a: Delphox|psn
+|turn|7
+|
+|t:|1798190002
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|54/100
+|move|p2b: Salamence|Hyper Voice|p1a: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Ceruledge|90/150
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Delphox|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|35/150
+|-unboost|p1a: Ceruledge|spd|1
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|72/150|[from] item: Sitrus Berry
+|
+|-damage|p2a: Delphox|18/100 psn|[from] psn
+|upkeep
+|
+|t:|1798190004
+|switch|p1b: Staraptor|Staraptor, L50, F|80/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|8
+|
+|t:|1798190007
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Delphox|Heat Wave|p1b: Staraptor|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|
+|-damage|p2a: Delphox|6/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798190009
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Salamence
+|-damage|p2b: Salamence|37/100
+|move|p2b: Salamence|Hyper Voice|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Ceruledge|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Ceruledge
+|faint|p1b: Staraptor
+|move|p2a: Delphox|Heat Wave|p1: Ceruledge|[notarget]
+|-fail|p2a: Delphox
+|
+|-damage|p2a: Delphox|0 fnt|[from] psn
+|faint|p2a: Delphox
+|upkeep
+|
+|t:|1798190011
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1a: Glimmora|Glimmora, L50, F|1/160
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|10
+|
+|t:|1798190015
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Sneasler|Fake Out|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Sneasler|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|upkeep
+|turn|11
+|
+|t:|1798190017
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

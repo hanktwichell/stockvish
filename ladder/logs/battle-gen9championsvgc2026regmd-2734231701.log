@@ -1,0 +1,158 @@
+|t:|1798202734
+|gametype|doubles
+|player|p1|Stockvishy|266|1827
+|player|p2|Opponent|102|1878
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798202742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798202744
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Annihilape|69/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|115/187|[from] item: Sitrus Berry
+|move|p2b: Raichu|Zap Cannon|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Raichu
+|-damage|p2b: Raichu|45/100
+|-heal|p1a: Annihilape|159/187|[from] drain|[of] p2b: Raichu
+|
+|upkeep
+|turn|2
+|
+|t:|1798202747
+|move|p1b: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|70/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|86/187
+|-damage|p1b: Arcanine|96/202
+|move|p2b: Raichu|Zap Cannon|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|26/100
+|-heal|p1a: Annihilape|147/187|[from] drain|[of] p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798202749
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798202751
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|60/100
+|-heal|p1a: Annihilape|187/187|[from] drain|[of] p2a: Rillaboom
+|
+|-heal|p2b: Raichu|51/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798202753
+|move|p2a: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|179/204
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Raichu|Zap Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|96/187
+|-status|p1a: Annihilape|par
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2b: Raichu|57/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|191/204|[from] Grassy Terrain
+|-heal|p1a: Annihilape|107/187 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798202755
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|5/187 par
+|-damage|p2a: Rillaboom|55/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1a: Annihilape|63/187 par|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Raichu|63/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|203/204|[from] Grassy Terrain
+|-heal|p1a: Annihilape|74/187 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798202756
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1798202758
+|move|p2b: Raichu|Zap Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Heatran|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Raichu|70/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798202761
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798202763
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Heatran|86/100|[from] item: Life Orb
+|
+|win|Opponent

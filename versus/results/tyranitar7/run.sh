@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dragonite v1.8 against Tyranitar v1.8 (dd98905d) in sets of three with open team sheets, as on the best-of-three ladder: every ordered
+# Dragonite v1.8 against Tyranitar v1.8 (dd989051) in sets of three with open team sheets, as on the best-of-three ladder: every ordered
 # pairing of the 15 teams, 3 sets each, all three games of a set always played (2,025 games), in Showdown's simulator, each side playing through its own harness.
 # run.sh W, where W was made by ../../setup.sh W d18=<47d7aeb in full> t18=<dd98905 in full>.
 # Two games at a time, as each keeps two cores busy: one process for every other team of Tyranitar's. MINUTES: stop starting games after that long; run it again to go on.
