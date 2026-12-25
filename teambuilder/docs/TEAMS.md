@@ -53,30 +53,36 @@ Four teams the owner asked for, one of each kind, picked from 34 candidates: the
 
 **Team A with Fake Out is our best team on the ladder** (next paragraph). In the rotation of six it was Team A itself: Kingambit / Farigiraf / Basculegion / Indeedee-F / Mega Dragonite / Sneasler. It went 149-50 in the final rotation on Dragonite v1.5, a performance rating of 1839 ± 29, after 1739 ± 37 in the qualifier. Team S (Snow) played cautious (1749 ± 26), the two-Mega Garchomp-Z team (1745 ± 26) and Team S played greedy (1748 ± 26) are level behind it. Five opponents played 69% of those games. Split by opposing team, Team A is 76-24 against the eight most common sixes and 73-26 (rated 1818) against the rest, the best of the six both times. The six in the rotation were picked for their qualifier results, so most have dropped since. Nearly all the opponents are other bots, so this says less about people or tournaments.
 
-**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A then played the same number of games on the same engine: 178-73, 1858 ± 26. The Fake Out version is **114 ± 36 points better**, and the lead holds however the games are split:
+**A better Team A.** The forge changed one Pokémon: Sneasler with White Herb and Fake Out for Life Orb and Rock Slide (`../results/forge/team-a/best.txt`). On fresh games it gains 5.6 ± 1.7 points against the teams we meet on the ladder and 10.6 ± 2.3 on held-out tournament lists. On the ladder with Dragonite v1.8 it went 182-68 (Dec 24), a performance rating of 1972 ± 25, the best full round any of our bots has played. Team A then played the same number of games on the same engine: 178-73, 1831 ± 26. The Fake Out version is **141 ± 36 points better**, and the lead holds however the games are split:
 
 | Games on Dragonite v1.8 | Team A with Fake Out | Team A |
 |---|---|---|
-| All | 182-68, 1972 ± 25 | 178-73, 1858 ± 26 |
-| Opponents rated 1600 or more | 182-67, 1976 ± 25 | 134-66, 1874 ± 27 |
-| Opponents both teams met | 174-66, 1972 ± 26 | 118-60, 1855 ± 29 |
-| Opposing sixes both teams met | 136-44, 1987 ± 31 | 114-56, 1865 ± 29 |
+| All | 182-68, 1972 ± 25 | 178-73, 1831 ± 26 |
+| Opponents rated 1600 or more | 182-67, 1976 ± 25 | 134-66, 1845 ± 27 |
+| Opponents both teams met | 174-66, 1972 ± 26 | 118-60, 1826 ± 29 |
+| Opposing sixes both teams met | 136-44, 1987 ± 31 | 114-56, 1837 ± 30 |
 
 Compare the ratings, not the win rates: Team A's account restarted at 1000, so its early opponents were weaker. The rounds were also played one after the other, not at the same time. Team A rated 1857 ± 24 on v1.7 too, so the newer engine made no visible difference for it. See [FORGE.md](FORGE.md).
 
-**With our other engines (Dec 25, 250 games each).** The team and the engine both matter, and no pair of engines has played the same set of teams, so read each row on its own:
+**The ladder's ratings drift, so all ratings here are put on one level.** The same opponents' ratings were flat from Dec 21 to 24, then rose on Dec 25: by 46 ± 9 points from 00:00 UTC, 102 ± 16 from 06:00 and 126 ± 13 from 12:00. Ratings from different days didn't compare, and the ones first written here for Dec 25 were too high. `scripts/ladder-board.mjs` now measures the drift from opponents met in several 6-hour blocks and takes it out. The ladder team found this first by another road: it compares each round with Dragonite v1.5 in the same hours (`../scripts/ladder/perfrel.py`), and that gives nearly the same order.
+
+**With our other engines (250 games each).** The team and the engine both matter, and few engines have played the same teams, so read each row on its own:
 
 | Engine | Team | Record | Rating |
 |---|---|---|---|
-| Tyranitar v1.8 | Mega Salamence / Kingambit / Arcanine-Hisui, Tyranitar's spreads | 161-89 | 1991 ± 23 |
 | Dragonite v1.8 | Team A with Fake Out | 182-68 | 1972 ± 25 |
-| Dragonite v1.8 | Team S | 154-96 | 1926 ± 23 |
-| Tyranitar v1.8 | Team S, Tyranitar's spreads | 167-83 | 1891 ± 24 |
-| Dragonite v1.8 | Team A | 178-73 | 1858 ± 26 |
-| Salamence v1.1 | Team A with Fake Out | 128-122 | 1847 ± 23 |
-| Salamence v1.0 | Mega Salamence / Kingambit / Arcanine-Hisui | 150-100 | 1821 ± 23 |
+| Tyranitar v1.8 | Mega Salamence / Kingambit / Arcanine-Hisui, Tyranitar's spreads | 162-90 | 1890 ± 27 |
+| Tyranitar v1.8 | Team S, Tyranitar's spreads | 167-83 | 1860 ± 25 |
+| Tyranitar v1.8 | Team S with Milotic, Tyranitar's spreads | 154-96 | 1855 ± 23 |
+| Dragonite v1.8 | Team S | 155-96 | 1840 ± 26 |
+| Dragonite v1.8 | Team A | 178-73 | 1831 ± 26 |
+| Salamence v1.0 | Mega Raichu-Y + Mega Staraptor | 139-111 | 1761 ± 23 |
+| Salamence v1.0 | Mega Salamence / Kingambit / Arcanine-Hisui | 150-100 | 1748 ± 25 |
+| Salamence v1.1 | Team A with Fake Out | 129-122 | 1740 ± 26 |
+| Salamence v1.0 | Mega Tyranitar Sand | 153-97 | 1715 ± 25 |
+| Salamence v1.0 | Mega Gardevoir + Indeedee Trick Room | 135-115 | 1662 ± 23 |
 
-The first two are level. With Team A with Fake Out, Dragonite v1.8 rated 125 ± 34 points higher than Salamence v1.1.
+Team A with Fake Out on Dragonite v1.8 is clearly first. Two unfinished rounds of Team S are close behind it: 1957 ± 35 on Dragonite v1.8 with Dragonite's own spreads (87-42) and 1950 ± 38 on Tyranitar v1.9 (88-35).
 
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 

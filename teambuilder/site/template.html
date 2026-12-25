@@ -374,7 +374,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<button class="copy" data-trycopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
-	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
+	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. ${L.drift?.up > 20 ? `The whole ladder’s ratings have risen by about ${L.drift.up} points since December 24, measured on opponents we met before and after; the ratings here have that rise taken out. ` : ''}Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
 	$('lad').innerHTML = L.rows.map((r, i) => { const x = r.now ?? r.before; return `<li class="row ours">
 		<button aria-expanded="false" aria-controls="l-${i}" data-lad="${i}">
 			<span class="rk">${i + 1}</span>
