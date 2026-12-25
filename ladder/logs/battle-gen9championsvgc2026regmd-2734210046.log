@@ -1,0 +1,144 @@
+|t:|1798196869
+|gametype|doubles
+|player|p1|Stockvishy|266|1940
+|player|p2|Opponent|102|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798196877
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798196879
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Farigiraf|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Regidrago
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|41/155
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1798196880
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798196882
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|15/100
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|65/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|121/224|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p1a: Farigiraf|135/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798196884
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798196887
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798196889
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|82/100
+|-status|p2a: Primarina|brn
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|7/100 brn
+|move|p2a: Primarina|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|102/210
+|
+|-heal|p1b: Basculegion|115/210|[from] Grassy Terrain
+|-heal|p2a: Primarina|13/100 brn|[from] Grassy Terrain
+|-heal|p2a: Primarina|19/100 brn|[from] item: Leftovers
+|-damage|p2a: Primarina|13/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798196891
+|switch|p1a: Farigiraf|Farigiraf, L50, F|135/224
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p1b: Basculegion|128/210|[from] Grassy Terrain
+|-heal|p2a: Primarina|19/100 brn|[from] Grassy Terrain
+|-heal|p2a: Primarina|26/100 brn|[from] item: Leftovers
+|-heal|p1a: Farigiraf|149/224|[from] Grassy Terrain
+|-damage|p2a: Primarina|19/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798196893
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|Stockvishy
