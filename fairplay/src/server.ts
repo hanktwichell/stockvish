@@ -28,7 +28,7 @@ const PAGE = 50;
 
 export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Webhooks; demo?: string }) {
   const { db, service, auth, hooks } = o;
-  let demo = o.demo || '';
+  const demo = o.demo || '';
 
   async function body(req: http.IncomingMessage, max: number): Promise<any> {
     if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Refuse(415, 'Send JSON (content-type: application/json).');
@@ -71,7 +71,7 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
     if (is('POST', '/api/login')) return enter(auth.login(b.name, b.password));
     if (is('POST', '/api/invited')) { const i = auth.invited(b.token); if (!i) throw new Refuse(404, 'This link was used already or is too old. Ask your admin for a new one.'); return { name: i.name, role: i.role }; }
     if (is('POST', '/api/accept')) return enter(auth.accept(b.token, b.name, b.password));
-    if (is('POST', '/api/demo') && demo && b.token === demo) { demo = ''; return enter(db.get("SELECT id,name,role FROM users WHERE name='Demo'") as unknown as User); }
+    if (is('POST', '/api/demo') && demo && b.token === demo) return enter(db.get("SELECT id,name,role FROM users WHERE name='Demo'") as unknown as User);
     if (is('POST', '/api/logout')) { auth.logout(cookie(req)); res.setHeader('set-cookie', 'fairplay=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); return {}; }
 
     const me = need(u);

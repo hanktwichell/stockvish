@@ -117,5 +117,12 @@ const back = await call('/api/login', { body: { name: 'Ada', password: 'long eno
 assert.equal((await call('/api/accounts/gus', { cookie: back.cookie, method: 'DELETE', body: {} })).status, 200);
 const all = JSON.stringify(['accounts', 'results', 'games', 'matches', 'notes', 'audit', 'links'].map(x => db.all(`SELECT * FROM ${x}`))); assert.ok(!/gus/i.test(all), 'nothing keeps the name'); assert.match(all, /Removed player/); assert.ok(db.get("SELECT 1 FROM results WHERE account='hal'"), 'the opponent keeps their result');
 db.run("UPDATE matches SET state='waiting', due=0"); await until(() => !db.get("SELECT 1 FROM matches WHERE state<>'done' AND state<>'not checked'"), 'checked again'); assert.ok(!db.get("SELECT 1 FROM accounts WHERE id LIKE 'removed%'"), 'a removed player gets no new account');
+/* The demo's link opens it as often as needed, and only the demo's */
+db.run("INSERT INTO users (name,pass,role,created) VALUES ('Demo','','admin',0)");
+const demo = makeServer({ db, service, auth, hooks, demo: 'link' }); await new Promise<void>(r => demo.listen(0, '127.0.0.1', r));
+const open = async (to: string, token: string) => (await fetch(`${to}/api/demo`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })).status, there = `http://127.0.0.1:${(demo.address() as AddressInfo).port}`;
+assert.deepEqual([await open(there, 'link'), await open(there, 'link'), await open(there, 'guess'), await open(there, ''), await open(base, 'link'), await open(base, '')], [200, 200, 401, 401, 401, 401]);
+assert.equal((await call('/api/login', { body: { name: 'Demo', password: '' } })).status, 400, 'no password fits the demo account'); demo.close(); demo.closeAllConnections();
+
 service.stop(); hooks.stop(); server.close(); server.closeAllConnections(); ear.close(); ear.closeAllConnections();
 console.log('Logs, matches, cases, access, API, webhooks, export and deletion passed.');
