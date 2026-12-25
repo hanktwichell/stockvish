@@ -19,7 +19,7 @@ const [K, M] = (args.part ?? '0/1').split('/').map(Number);
 const get = url => { execFileSync('sleep', ['0.4']); return JSON.parse(execFileSync('curl', ['-sSf', '-m', '60', '--retry', '3', url], { encoding: 'utf8', maxBuffer: 1 << 28 })); };
 const clean = s => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 80);
 const pid = s => parseInt(crypto.createHash('sha256').update(`md:${s}`).digest('hex').slice(0, 10), 16);
-const OTHER = /mono ?type|off meta|rookidee|underdog|beaniest|ban ?list|draft|theory|no mega|little cup|single|\bM-?[ABC]\b/i;
+const OTHER = /mono ?(type|colou?r)|off meta|rookidee|underdog|beaniest|ban ?list|draft|theory|no mega|little cup|single|\bM-?[ABC]\b/i;
 const NEW = new Set(['Heatran', 'Regidrago', 'Regieleki', 'Rillaboom', 'Regice', 'Registeel', 'Regirock', 'Latias', 'Latios']);
 
 fs.mkdirSync(OUT, { recursive: true });
