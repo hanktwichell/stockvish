@@ -13,7 +13,7 @@ import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
-import { parseReplay, loadReplaySource } from './data/replay.ts';
+import { battleLines, loadReplaySource, logOf, parseReplay } from './data/replay.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
@@ -116,7 +116,7 @@ function setSummary(s: PokemonSet, dex: any) {
   const item = s.item ? dex.items.get(s.item) : null;
   const megaForme = item?.megaStone ? (item.megaStone[sp.name] || Object.values(item.megaStone)[0]) : null;
   return {
-    species: sp.name, item: s.item, ability: s.ability, moves: s.moves, teraType: s.teraType, nature: s.nature, evs: s.evs,
+    species: sp.name, item: s.item, ability: s.ability, moves: s.moves, attacks: s.moves.filter(m => dex.moves.get(m).category !== 'Status'), teraType: s.teraType, nature: s.nature, evs: s.evs,
     types: sp.types, megaForme, canMega: !!megaForme, spriteId: sp.spriteid,
   };
 }
@@ -215,6 +215,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
+  if (method === 'POST' && p === '/api/match-points') {
+    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand) say about the opponent's stat points.
+    const { matchPoints } = await import('./engine/match-points.ts');
+    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || []));
+  }
   if (method === 'POST' && p === '/api/speed-tiers') {
     // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).
     const format = getFormat(String(body.format || ''));
@@ -289,7 +294,8 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/import-replay') {
         const { replay, formatId, factory } = await loadReplay(String(body.source || ''));
     const pastes = inferReplaySets(replay, factory).map(exportTeam);
-    return send(200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]] });
+    // `log`: what the stat points are read from, without the chat. It stays with the page, for the games of a best-of-three.
+    return send(200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]], log: battleLines(logOf(replay)) });
   }
   if (method === 'POST' && p === '/api/jobs/review') {
         const { replay, factory } = await loadReplay(String(body.source || ''));

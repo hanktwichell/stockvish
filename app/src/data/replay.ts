@@ -118,6 +118,9 @@ export function logUntil(r: ReplayData, turn: number): string[] | undefined {
 /** The whole log it was parsed from. */
 export const logOf = (r: ReplayData): string => sources.get(r)?.lines.join('\n') || '';
 
+/** A log without the chat, timers and join messages: a third of the size, and nothing a battle is read from is gone. */
+export const battleLines = (log: string): string => log.split('\n').map(l => l.trimEnd()).filter(l => l.startsWith('|') && !/^\|(c|c:|chat|j|J|join|l|L|leave|n|N|name|raw|html|uhtml|uhtmlchange|inactive|inactiveoff|debug|t:|bigerror|error|expire|request|rated|rule|gametype|seed)(\||$)/.test(l)).join('\n');
+
 interface Mon extends ReplayMonState { lastMove: string; acted: boolean; encoredNow: boolean; usedProtect: boolean; throatChopUntil: number; nick: string }
 
 function parseHp(s: string | undefined): { hp: number; status?: string; fainted: boolean } | null {

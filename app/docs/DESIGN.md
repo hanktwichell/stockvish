@@ -520,7 +520,7 @@ The question is whether somebody had an engine's help in a match. The method fol
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
   - `test/think.cjs` (browser): the slider, the early answer and its updates, Stop, a board that changes meanwhile.
-  - `test/fairplay.ts`: the fair play check gives the same numbers as the study's Python, counts only clear turns, and is told of Choice locks. `test/spread-evidence.ts`: in random games with known points, every hit and order read from the log is possible with the true ones. `test/fair.cjs` (browser) checks a made-up game with the real engine.
+  - `test/fairplay.ts`: the fair play check gives the same numbers as the study's Python, counts only clear turns, and is told of Choice locks. `test/spread-evidence.ts`: in random games with known points, every hit and order read from the log is possible with the true ones. It checks what is typed in by hand the same way, first turns and Mega Evolutions included. `test/points.cjs` (browser) goes through a set of two made-up games. `test/fair.cjs` (browser) checks a made-up game with the real engine.
   - `test/revive.ts`: Revival Blessing on the board, in real games (also with nobody left on the bench) and in the replay reader, and that it works once. `test/revive.cjs` does it in the browser.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
 - `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
@@ -633,6 +633,20 @@ A game's last turn has no screen of choice after it, so nothing is read there bu
 - **Position links.** `#pos=` + base64url of the deflate-compressed JSON `{v: 1, format, sheets, my, opp | species + hints, board}`. The board is the page's own board object, so a link restores exactly what was on screen. A typical link is about 1.7 KB, well within what browsers and chat apps accept. Opening one replaces the current pastes (saved teams are untouched), then clears the hash so a reload doesn't bring it back over later edits. Nothing goes to a server: the web build has none, and the link only needs the page.
 - **Compare engines.** The Rust worker (slot 0) and the TS move job run at once, after the quick human-policy call the TS search uses as a prior. Plays are matched by their labels, so "both #3" means the other engine ranks the same play third. The two scales differ (win chance vs position score), so the card compares orderings, not numbers.
 - **Opponent notes.** Keyed by regulation plus the opponent's six base species, sorted. A team with a different Mega or set still matches, which is the point for closed sheets. Notes open by themselves when the team has some.
+
+## Their stat points
+
+Best-of-three on open sheets: what the games so far give away about the opponent's points. `web/points.js`, `POST /api/match-points`, `src/engine/match-points.ts`, on top of `spread-evidence.ts` (the fair play check's reader, [above](#fair-play)).
+
+- **Two sources, one method.** A saved replay brings its whole log. For games on a console or cartridge there is no log, so hits and turn orders are typed in, each with the board as it was right before (`Sight`). Both become the same facts and are weighed together.
+- **Your own points count.** They're known if your team has them, which makes every hit tell more about theirs. Points equal to the usual ones for the set count as unknown: the app fills those in itself when a sheet has none.
+- **On the first turn** the board leaves Intimidate and weather to the engine. The reader lets the leads set them off, then puts what was entered on top.
+- **What can't be is left out, out loud.** If no usual spread comes near a hit, something on the board is likely wrong (a Mega not ticked, old weather), and a wrong fact does more harm than ten right ones do good. The page says what to check.
+- **Ranges, not one answer.** The page shows where 90% of the weight lies, two points wider on both sides, since real spreads are often a little off the usual ones. Only stats that the match has narrowed by a fifth or more of the scale are listed. How often the ranges are right is written under the table ([measured](BENCHMARKS.md#stat-points-in-the-battle-assistant)).
+- **One spread for the engines:** the usual one with the fewest points between it and all that's likely. It was a little nearer the truth than the likeliest one. A Pokémon without a single fact keeps the usual points.
+- **One sitting.** Only games within three hours of each other count, as for the score. Another player may bring the same six with other points.
+- **Open sheets only.** On closed ones the item and nature are guesses too, and a wrong Choice Scarf would be read as Speed.
+- **Storage:** `vgc.oppSeen` holds the last 12 games over all opponents (logs without the chat, or what was typed in), beside the notes and not in them, so `vgc.oppNotes` stays small. Deleting a game from the notes deletes it here. `vgc.usePoints` is the tick box.
 
 ## Who really wins
 
