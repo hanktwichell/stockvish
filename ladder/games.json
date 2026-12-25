@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:55:35.870Z",
+ "updated": "2026-12-25T23:55:59.290Z",
  "versions": [
   {
    "version": "1.0",
@@ -898,8 +898,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-25T12:28:42Z",
-      "end": null,
+      "end": "2026-12-25T23:55:45Z",
       "why": "v1.8 went 167-83 with this team, a performance of 1891 ± 47, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-25T23:55:45Z",
+      "end": null,
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
      }
     ]
    }
@@ -1096,6 +1104,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734451132",
+   "date": "2026-12-25T23:54:49.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "metagross-0.1",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1725,
+   "ratingAfter": 1699,
+   "oppRating": 1623,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Basculegion",
+    "Dragonite",
+    "Sneasler",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Whimsicott",
+    "Glimmora",
+    "Kingambit",
+    "Garchomp",
+    "Charizard",
+    "Metagross"
+   ],
+   "oppBrought": [
+    "Garchomp",
+    "Charizard",
+    "Kingambit",
+    "Whimsicott"
+   ],
+   "archetype": "Mega Charizard Y / Mega Glimmora / Floette-Eternal / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734451132",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734451132.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734451132.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734450966",
+   "date": "2026-12-25T23:54:22.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.1",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1710,
+   "ratingAfter": 1725,
+   "oppRating": 1640,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Milotic",
+    "Gholdengo",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734450966",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734450966.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734450966.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734450932",
    "date": "2026-12-25T23:54:16.000Z",

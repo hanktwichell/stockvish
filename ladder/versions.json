@@ -898,8 +898,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-25T12:28:42Z",
-      "end": null,
+      "end": "2026-12-25T23:55:45Z",
       "why": "v1.8 went 167-83 with this team, a performance of 1891 ± 47, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-25T23:55:45Z",
+      "end": null,
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
      }
     ]
    }
@@ -1370,6 +1378,11 @@
    "date": "2026-12-25T23:51:26Z",
    "takes_effect": "now",
    "change": "StockvishDragonite, round 5: Mega Floette + Mega Garchomp-Z (Dragapult), greedy, for 250 games (123-74 on the ladder, and the best of v1.5's six away from our most common opponents)."
+  },
+  {
+   "date": "2026-12-25T23:55:45Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team A (run5 built-02), mixed, for 250 games (89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse)."
   }
  ]
 }
