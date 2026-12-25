@@ -1,0 +1,148 @@
+|t:|1798239923
+|gametype|doubles
+|player|p1|Opponent|266|2073
+|player|p2|StockvishTyranitar|170|2131
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798239931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798239943
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|26/100
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|56/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|101/182|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798239958
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|78/100
+|move|p1a: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|107/207
+|move|p2a: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|42/100
+|
+|-heal|p1a: Primarina|48/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798239972
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|54/100
+|
+|-heal|p1a: Primarina|54/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798239987
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-end|p1b: Heatran|Substitute
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|25/100
+|-heal|p2b: Ceruledge|128/182|[from] drain|[of] p1a: Primarina
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-heal|p1a: Primarina|31/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798239988
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1798240002
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-crit|p2b: Staraptor
+|-damage|p2a: Ninetales|32/178
+|-damage|p2b: Staraptor|73/182
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240003
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|26/100
+|turn|6
+|
+|t:|1798240016
+|move|p1a: Raichu|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|59/182
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Heatran|44/100
+|faint|p1a: Raichu
+|move|p1b: Heatran|Heat Wave|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Staraptor
+|
+|win|Opponent
