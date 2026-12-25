@@ -1,0 +1,132 @@
+|t:|1798174183
+|gametype|doubles
+|player|p1|Opponent|1|1775
+|player|p2|Stockvishy|266|1725
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798174191
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1798174195
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|51/100
+|-status|p1b: Dragapult|par
+|move|p2a: Annihilape|Rage Fist|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|52/100
+|move|p1a: Annihilape|Rage Fist|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|19/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|65/187|[from] item: Sitrus Berry
+|cant|p1b: Dragapult|par
+|
+|upkeep
+|turn|2
+|
+|t:|1798174198
+|move|p2b: Raichu|Zap Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|6/100
+|-status|p1a: Annihilape|par
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|31/100 par|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p1a: Annihilape|Drain Punch|p2b: Raichu
+|-damage|p2b: Raichu|58/137
+|-heal|p1a: Annihilape|50/100g par|[from] drain|[of] p2b: Raichu
+|
+|upkeep
+|
+|t:|1798174198
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798174201
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|cant|p1a: Annihilape|par
+|
+|upkeep
+|
+|t:|1798174203
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798174205
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Annihilape|Rage Fist|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p2b: Arcanine|Flare Blitz|p1b: Archaludon
+|-damage|p1b: Archaludon|50/100g
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1b: Archaludon|56/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798174206
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798174208
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-heal|p2a: Annihilape|121/187|[from] drain|[of] p1b: Archaludon
+|faint|p1b: Archaludon
+|
+|upkeep
+|turn|6
+|
+|t:|1798174210
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy
