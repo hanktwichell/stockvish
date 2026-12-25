@@ -3,7 +3,7 @@ name = "vgc"
 version = "0.1.0"
 edition = "2021"
 description = "A Pokémon Doubles VGC engine: fast simulator, simultaneous-move search, team building"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
