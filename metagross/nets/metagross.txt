@@ -1,0 +1,4 @@
+nets/metagross.bin: network n76 of the self-play run of Dec 25, 2026 (sha256 18508c494433755a...), the engine's default network.
+64 wide, 3 layers. Trained only on Metagross's own self-play games (openings varied with the human-like network of panel2).
+Measured with build 72846b081 and MG_SET="belief=1:blind=0.3" in real Showdown at 2 s a move, closed sheets, dev teams:
+223-177 against Tyranitar v1.8 (55.8% [51.0, 60.5], 200 pairs), clean. A candidate, not a release: see docs/LOG.md and docs/FINAL_TEST.md.

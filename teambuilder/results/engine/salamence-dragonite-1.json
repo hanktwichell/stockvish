@@ -1,0 +1,79 @@
+{
+ "player": "search:200:hp=0.9:max:p=480:te=5",
+ "games": 500,
+ "seed": 9101,
+ "weights": "meta/tour-field/weights.json",
+ "against": [
+  "tour-field"
+ ],
+ "candidates": [
+  "p-dragonite-spreads"
+ ],
+ "seconds": 769,
+ "engineStdout": [
+  ""
+ ],
+ "rows": [
+  {
+   "id": "p-dragonite-spreads",
+   "wr": 59.9,
+   "sd": 2,
+   "games": 506,
+   "bySet": {
+    "tour-field": 59.7
+   },
+   "per": {
+    "d01-excadril-gholdeng-milotic": "16/30",
+    "d02-charizar-indeedee-metagros": "4/18",
+    "d03-basculeg-heatran-indeedee": "11/18",
+    "d04-excadril-primarin-rillaboo": "14/14",
+    "d05-basculeg-charizar-incinero": "6/14",
+    "d06-charizar-kecleon-regidrag": "10/14",
+    "d07-basculeg-charizar-floettee": "2/12",
+    "d08-basculeg-charizar-floettee": "9/12",
+    "d09-basculeg-heatran-kingambi": "9/12",
+    "d10-basculeg-kingambi-regielek": "9/12",
+    "d11-floettee-froslass-gliscor": "6/12",
+    "d12-archalud-basculeg-golisopo": "3/12",
+    "d13-floettee-garchomp-incinero": "10/12",
+    "d14-basculeg-floettee-garchomp": "4/12",
+    "d15-basculeg-floettee-incinero": "9/12",
+    "d16-dondozo-floettee-incinero": "10/12",
+    "d17-incinero-mimikyu-raichu": "6/10",
+    "d18-basculeg-incinero-metagros": "6/10",
+    "d19-camerupt-farigira-incinero": "10/10",
+    "d20-froslass-heatran-primarin": "7/10",
+    "d21-froslass-garchomp-heatran": "9/10",
+    "d22-dragapul-froslass-heatran": "7/10",
+    "d23-blaziken-farigira-froslass": "8/10",
+    "d24-basculeg-floettee-incinero": "8/10",
+    "d25-basculeg-floettee-incinero": "4/10",
+    "d26-dondozo-floettee-incinero": "6/10",
+    "d27-archalud-floettee-incinero": "8/10",
+    "d28-heatran-primarin-raichu": "10/10",
+    "d29-arcanine-kingambi-raichu": "4/10",
+    "d30-heatran-kingambi-ninetale": "8/10",
+    "d31-basculeg-heatran-ninetale": "2/10",
+    "d32-annihila-arcanine-grimmsna": "4/10",
+    "d33-dragapul-metagros-primarin": "7/10",
+    "d34-dragapul-glimmora-heatran": "1/10",
+    "d35-gengar-kingambi-ninetale": "7/8",
+    "d36-archalud-charizar-grimmsna": "4/8",
+    "d37-archalud-basculeg-kingambi": "4/8",
+    "d38-delphox-floettee-incinero": "5/8",
+    "d39-camerupt-dondozo-farigira": "5/6",
+    "d40-basculeg-froslass-heatran": "4/6",
+    "d41-gholdeng-raichu-regidrag": "3/6",
+    "d42-charizar-garchomp-incinero": "1/6",
+    "d43-annihila-basculeg-heatran": "3/6",
+    "d44-charizar-farigira-flamigo": "4/6",
+    "d45-basculeg-heatran-porygonz": "3/6",
+    "d46-basculeg-gardevoi-heatran": "5/6",
+    "d47-archalud-gengar-golisopo": "3/6",
+    "d48-farigira-gardevoi-incinero": "1/4",
+    "d49-archalud-charizar-garchomp": "2/4",
+    "d50-farigira-flamigo-gengar": "1/4"
+   }
+  }
+ ]
+}

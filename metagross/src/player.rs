@@ -1,7 +1,8 @@
 //! Metagross as a player inside the simulator (both sides' sets open), for self-play checks and quick matches:
 //! `mg:NET:key=value:...`. NET is a network file, or `rules` for the rules of thumb that start the first round.
 //! Keys: ms, steps, mine, theirs, inner, explore, widen, depth, floor (default 0.15: drawn from the strategy's choices of at least that share; 1: always the likeliest, which an opponent with a copy of us can read), pv (preview ms),
-//! pfloor, psteps (steps of a preview cell's search), policy (no search: the priors alone).
+//! pfloor, psteps (steps of a preview cell's search), policy (no search: the priors alone), nokeep (a new node's choices from a
+//! network pass of their own, as before the batch kept its tokens), nomemo (features without the memory of damage numbers).
 use crate::judge::*;
 use crate::net::Net;
 use crate::preview;
@@ -36,7 +37,7 @@ impl Mg {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "exact" => s.judge.exact(true), "lean" => s.p.lean = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
+                "explore" => s.p.explore = f(), "exact" => s.judge.exact(true), "nokeep" => s.judge.keep(false), "nomemo" => s.judge.memo(false), "lean" => s.p.lean = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
         }
         s
     }

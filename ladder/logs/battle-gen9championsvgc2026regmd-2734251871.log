@@ -1,0 +1,195 @@
+|t:|1798207427
+|gametype|doubles
+|player|p1|Opponent|169|1822
+|player|p2|StockvishSalamence|1|1866
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798207438
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798207445
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|91/100
+|move|p1b: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|34/137
+|-damage|p2b: Kingambit|161/207
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|42/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|173/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207445
+|switch|p1b: Annihilape|Annihilape, L50, M|100/100
+|turn|2
+|
+|t:|1798207451
+|move|p1a: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Annihilape
+|-damage|p1b: Annihilape|66/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Annihilape|72/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|185/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207451
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|3
+|
+|t:|1798207456
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|5/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|30/100|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|143/189|[from] Recoil
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|94/189
+|-heal|p1b: Annihilape|42/100|[from] drain|[of] p2a: Staraptor
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|46/189
+|-damage|p1a: Rillaboom|91/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Annihilape|48/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798207460
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Rillaboom
+|-damage|p1a: Rillaboom|74/100
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Rillaboom|67/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Annihilape|54/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207460
+|switch|p2a: Kingambit|Kingambit, L50, F|185/207
+|turn|5
+|
+|t:|1798207463
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|165/207
+|move|p1b: Annihilape|Rage Fist|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|74/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Annihilape
+|-damage|p1b: Annihilape|19/100
+|
+|-weather|none
+|-heal|p1b: Annihilape|25/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|79/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|86/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798207467
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|45/100
+|
+|upkeep
+|
+|t:|1798207467
+|switch|p1b: Rillaboom|Rillaboom, L50, F|79/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|7
+|
+|t:|1798207470
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Heat Wave|p2a: Ceruledge|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-heal|p1a: Heatran|51/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|98/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798207475
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|32/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|StockvishSalamence

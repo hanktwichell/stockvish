@@ -1,0 +1,147 @@
+|t:|1798190452
+|gametype|doubles
+|player|p1|Opponent|1|1662
+|player|p2|Stockvishy|266|1788
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798190460
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|1
+|
+|t:|1798190465
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798190469
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|24/100
+|move|p2a: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|136/155|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|76/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798190471
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798190476
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Whimsicott|[spread] 
+|-immune|p1a: Whimsicott
+|-immune|p1b: Floette
+|
+|upkeep
+|turn|4
+|
+|t:|1798190480
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Whimsicott|Encore|p1a: Whimsicott
+|-start|p1a: Whimsicott|Encore
+|move|p1a: Whimsicott|Tailwind||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Floette|Dazzling Gleam|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|103/155
+|-damage|p2b: Whimsicott|22/137
+|
+|upkeep
+|turn|5
+|
+|t:|1798190485
+|switch|p1a: Basculegion|Basculegion, L50, M|76/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Whimsicott|Moonblast|p1b: Floette
+|-damage|p1b: Floette|66/100
+|move|p2a: Charizard|Weather Ball|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798190485
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|6
+|
+|t:|1798190490
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798190492
+|move|p2b: Whimsicott|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|35/100
+|move|p1b: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Charizard|Weather Ball|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy

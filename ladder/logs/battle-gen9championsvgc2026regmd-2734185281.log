@@ -1,0 +1,188 @@
+|t:|1798189770
+|gametype|doubles
+|player|p1|Opponent|169|1856
+|player|p2|Stockvishy|266|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798189778
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|-ability|p1a: Salamence|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798189781
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|57/165
+|
+|-damage|p1b: Kingambit|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798189783
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Garchomp|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-damage|p1b: Kingambit|87/100 brn|[from] brn
+|upkeep
+|
+|t:|1798189784
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798189786
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Garchomp|Dragon Pulse|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798189788
+|switch|p2b: Dragapult|Dragapult, L50, F|57/165
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1798189790
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798189793
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|1/100
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|26/100|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2a: Floette
+|-damage|p2a: Floette|17/173
+|move|p1b: Heatran|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Rillaboom|84/204
+|-status|p2b: Rillaboom|brn
+|faint|p2a: Floette
+|
+|-heal|p1a: Basculegion|32/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|96/204 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|84/204 brn|[from] brn
+|upkeep
+|
+|t:|1798189793
+|switch|p2a: Garchomp|Garchomp-Mega-Z, L50, M|183/183
+|turn|6
+|
+|t:|1798189796
+|switch|p1a: Kingambit|Kingambit, L50, M|87/100 brn
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Garchomp|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2b: Rillaboom|96/204 brn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|93/100 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|84/204 brn|[from] brn
+|-damage|p1a: Kingambit|87/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798189798
+|move|p2a: Garchomp|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|32/100
+|move|p1b: Heatran|Heat Wave|p2a: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Garchomp|141/183
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|90/183
+|
+|-heal|p1b: Heatran|38/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|93/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|87/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798189800
+|move|p2a: Garchomp|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|35/183
+|
+|-heal|p1a: Kingambit|93/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|87/100 brn|[from] brn
+|upkeep
+|
+|t:|1798189801
+|switch|p1b: Basculegion|Basculegion, L50, M|32/100
+|turn|9
+|
+|t:|1798189803
+|move|p1b: Basculegion|Aqua Jet|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|7/183
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

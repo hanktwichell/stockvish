@@ -1,0 +1,177 @@
+|t:|1798201052
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1974
+|player|p2|Opponent|169|2064
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798201060
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|195/195
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798201063
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|93/100
+|move|p1a: Salamence|Hyper Voice|p2a: Golisopod|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|1
+|-resisted|p2b: Heatran|1
+|-crit|p2b: Heatran
+|-damage|p2a: Golisopod|1/100
+|-damage|p2b: Heatran|65/100
+|-activate|p2a: Golisopod|ability: Emergency Exit
+|
+|t:|1798201064
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|cant|p2b: Heatran|flinch
+|
+|-heal|p2b: Heatran|71/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798201067
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Heatran|[spread] p2b
+|-activate|p2a: Dondozo|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|55/100
+|move|p2b: Heatran|Flamethrower|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|67/195
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2b: Heatran|61/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/195|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798201070
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|move|p1a: Salamence|Hyper Voice|p2a: Dondozo
+|-damage|p2a: Dondozo|70/100
+|move|p2a: Dondozo|Order Up|p1b: Arcanine
+|-damage|p1b: Arcanine|61/171
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p2a: Dondozo|77/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|83/100|[from] item: Leftovers
+|-heal|p1b: Arcanine|71/171|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798201072
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Arcanine|Head Smash|p2a: Dondozo
+|-damage|p2a: Dondozo|52/100
+|move|p2a: Dondozo|Order Up|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p1b: Arcanine|81/171|[from] Grassy Terrain
+|-heal|p2a: Dondozo|59/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|65/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798201074
+|switch|p1a: Rillaboom|Rillaboom, L50, F|79/195
+|turn|5
+|
+|t:|1798201076
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Arcanine|Head Smash|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p1b: Arcanine|91/171|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|91/195|[from] Grassy Terrain
+|-heal|p2a: Dondozo|71/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|77/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798201079
+|move|p1b: Arcanine|Head Smash|p2a: Dondozo
+|-damage|p2a: Dondozo|48/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|2/100
+|-damage|p1a: Rillaboom|57/195|[from] Recoil
+|move|p2a: Dondozo|Earthquake|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Arcanine
+|
+|-heal|p2a: Dondozo|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798201081
+|switch|p1a: Annihilape|Annihilape, L50, F|217/217
+|turn|7
+|
+|t:|1798201083
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|14/100|[from] item: Leftovers
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798201086
+|move|p2a: Dondozo|Wave Crash|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Dondozo|0 fnt|[from] Recoil
+|faint|p2a: Dondozo
+|
+|win|Opponent

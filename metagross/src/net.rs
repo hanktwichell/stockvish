@@ -17,6 +17,8 @@ pub const FF: usize = 2 * D;
 pub const PH: usize = 128;
 pub const VH: usize = 64;
 pub const AUX: usize = 3;
+/// Numbers `Net::values_kept` keeps of a position: its nine tokens.
+pub const TRUNK: usize = 9 * D;
 
 struct Layer { ln1: (Vec<f32>, Vec<f32>), qkv: (Vec<f32>, Vec<f32>), o: (Vec<f32>, Vec<f32>), ln2: (Vec<f32>, Vec<f32>), ff1: (Vec<f32>, Vec<f32>), ff2: (Vec<f32>, Vec<f32>) }
 pub struct Net {
@@ -270,14 +272,20 @@ impl Net {
 
     /// The viewer's chance of winning in each of many positions at once. With matrix tiles the linear layers of the whole batch go
     /// through `tile.rs` (16-bit floats: values differ from `eval`'s in the third decimal at most); without, one `eval` each.
-    pub fn values(&self, fs: &[Feat]) -> Vec<f32> {
+    pub fn values(&self, fs: &[Feat]) -> Vec<f32> { self.values_kept(fs, None) }
+
+    /// `values`, and if `kept` is given each position's tokens as the heads read them (`TRUNK` numbers a position, appended):
+    /// with them `options` scores the position's choices later without a second pass.
+    pub fn values_kept(&self, fs: &[Feat], mut kept: Option<&mut Vec<f32>>) -> Vec<f32> {
         use crate::tile::{halves, Mat};
         let tl = self.tl.get_or_init(|| {
             if !crate::tile::have() || D % 32 != 0 || F % 32 != 0 { return None; }
             Some(Tl { inp: Mat::new(&self.inp.0, &self.inp.1, F, D), layers: self.layers.iter().map(|l| [Mat::new(&l.qkv.0, &l.qkv.1, D, 3 * D), Mat::new(&l.o.0, &l.o.1, D, D), Mat::new(&l.ff1.0, &l.ff1.1, D, FF), Mat::new(&l.ff2.0, &l.ff2.1, FF, D)]).collect() })
         });
-        let Some(tl) = tl else { return fs.iter().map(|f| self.eval(f, false).value).collect() };
-        if fs.len() < 3 { return fs.iter().map(|f| self.eval(f, false).value).collect(); }
+        if tl.is_none() || fs.len() < 3 {
+            return fs.iter().map(|f| { let h = self.trunk(f); if let Some(k) = kept.as_mut() { k.extend_from_slice(h.as_flattened()) } self.value(&h).0 }).collect();
+        }
+        let tl = tl.as_ref().unwrap();
         const T: usize = 9;
         let rows = fs.len() * T;
         let pad = (rows + 15) / 16 * 16;
@@ -326,19 +334,18 @@ impl Net {
         let mut n = [[0f32; D]; T];
         for p in 0..fs.len() {
             for t in 0..T { layer_norm(&h[(p * T + t) * D..(p * T + t + 1) * D], &self.lnf, &mut n[t]) }
-            let mut vin = [0f32; 3 * D];
-            vin[..D].copy_from_slice(&n[8]);
-            for t in 0..4 { for i in 0..D { vin[D + i] += n[t][i] * 0.25; vin[2 * D + i] += n[4 + t][i] * 0.25 } }
-            let mut vh = [0f32; VH];
-            lin(&vin, &self.v1.0, &self.v1.1, &mut vh);
-            for v in vh.iter_mut() { if *v < 0.0 { *v = 0.0 } }
-            let mut vo = [0f32; 1 + AUX];
-            lin(&vh, &self.v2.0, &self.v2.1, &mut vo);
-            res.push(1.0 / (1.0 + (-vo[0]).exp()));
+            if let Some(k) = kept.as_mut() { k.extend_from_slice(n.as_flattened()) }
+            res.push(self.value(&n).0);
         }
         res
     }
     pub fn eval(&self, f: &Feat, policy: bool) -> Out {
+        let h = self.trunk(f);
+        let (value, aux) = self.value(&h);
+        Out { value, aux, logits: if policy { self.options(f, h.as_flattened()) } else { Default::default() } }
+    }
+    /// The nine tokens after the layers and the last normalisation.
+    fn trunk(&self, f: &Feat) -> [[f32; D]; 9] {
         const T: usize = 9;
         let mut h = [[0f32; D]; T];
         for t in 0..8 {
@@ -373,6 +380,10 @@ impl Net {
             for t in 0..T { for i in 0..D { h[t][i] += o[t][i] } }
         }
         for t in 0..T { let c = h[t]; layer_norm(&c, &self.lnf, &mut h[t]) }
+        h
+    }
+    /// The value head: the viewer's chance of winning and the side guesses.
+    fn value(&self, h: &[[f32; D]; 9]) -> (f32, [f32; AUX]) {
         // value: the field token and each side's mean
         let mut vin = [0f32; 3 * D];
         vin[..D].copy_from_slice(&h[8]);
@@ -382,8 +393,13 @@ impl Net {
         for v in vh.iter_mut() { if *v < 0.0 { *v = 0.0 } }
         let mut vo = [0f32; 1 + AUX];
         lin(&vh, &self.v2.0, &self.v2.1, &mut vo);
-        let mut out = Out { value: 1.0 / (1.0 + (-vo[0]).exp()), aux: [vo[1], vo[2], vo[3]], logits: Default::default() };
-        if !policy { return out; }
+        (1.0 / (1.0 + (-vo[0]).exp()), [vo[1], vo[2], vo[3]])
+    }
+    /// The option head: scores of each slot's options from the position's tokens (`TRUNK` numbers, from `values_kept` or the trunk).
+    pub fn options(&self, f: &Feat, h: &[f32]) -> [Vec<f32>; 4] {
+        const T: usize = 9;
+        let h = |t: usize| &h[t * D..(t + 1) * D];
+        let mut logits: [Vec<f32>; 4] = Default::default();
         let mut tg = [[0f32; PH]; T];
         let mut have = [false; T];
         let mut ph = [0f32; PH];
@@ -391,11 +407,11 @@ impl Net {
             if f.opt[s].is_empty() { continue; }
             let own = (if s < 2 { s } else { 2 + s }) as usize;   // slots 0,1 are tokens 0,1; slots 2,3 are tokens 4,5
             let mut base = [0f32; PH];
-            lin(&h[own], &self.ps, &self.pb, &mut base);
+            lin(h(own), &self.ps, &self.pb, &mut base);
             let mut v = Vec::with_capacity(f.opt[s].len());
             for e in &f.opt[s] {
                 let t = e.tgt as usize;
-                if !have[t] { tg[t] = [0.0; PH]; add_lin(&h[t], &self.pt, &mut tg[t]); have[t] = true }
+                if !have[t] { tg[t] = [0.0; PH]; add_lin(h(t), &self.pt, &mut tg[t]); have[t] = true }
                 let m = &self.pm[e.mv as usize * PH..(e.mv as usize + 1) * PH];
                 for i in 0..PH { ph[i] = base[i] + tg[t][i] + m[i] }
                 add_lin(&e.f, &self.pf, &mut ph);
@@ -403,8 +419,8 @@ impl Net {
                 for i in 0..PH { if ph[i] > 0.0 { z += ph[i] * self.p2.0[i] } }
                 v.push(z);
             }
-            out.logits[s] = v;
+            logits[s] = v;
         }
-        out
+        logits
     }
 }

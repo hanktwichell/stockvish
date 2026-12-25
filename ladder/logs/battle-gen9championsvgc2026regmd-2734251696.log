@@ -1,0 +1,189 @@
+|t:|1798207389
+|gametype|doubles
+|player|p1|Opponent|102|1939
+|player|p2|StockvishDragonite|170|2091
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798207398
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Glimmora|Glimmora, L50, F|159/159
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798207400
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|135/149
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/159
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|15/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798207402
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|81/165
+|move|p2a: Ninetales|Blizzard|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|82/100
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798207403
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798207406
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|79/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|20/100y
+|cant|p1a: Primarina|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|144/149|[from] Grassy Terrain
+|-heal|p1a: Primarina|26/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798207408
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|4
+|
+|t:|1798207410
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|70/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|76/100|[from] Grassy Terrain
+|-heal|p2a: Ninetales|149/149|[from] Grassy Terrain
+|-heal|p1a: Primarina|39/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|45/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798207412
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p1b: Regidrago|Draco Meteor|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-weather|none
+|-heal|p1b: Regidrago|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207413
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|6
+|
+|t:|1798207415
+|switch|p2a: Glimmora|Glimmora, L50, F|1/159
+|move|p1a: Rillaboom|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1b: Regidrago|Draco Meteor|p2b: Ceruledge
+|-damage|p2b: Ceruledge|24/178
+|-unboost|p1b: Regidrago|spa|2
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|68/178|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100
+|-heal|p2b: Ceruledge|170/178|[from] drain|[of] p1a: Rillaboom
+|
+|-heal|p1b: Regidrago|88/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|7/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|178/178|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798207416
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|7
+|
+|t:|1798207418
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ninetales
+|-damage|p2a: Ninetales|97/149
+|move|p1b: Regidrago|Draco Meteor|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Regidrago|2/100
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|8/100|[from] Grassy Terrain
+|-heal|p2a: Ninetales|106/149|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798207420
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|StockvishDragonite

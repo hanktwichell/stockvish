@@ -11,6 +11,7 @@ Copies of the scripts that run on the ladder machine, so that they outlive it. T
 | `grid.sh` | Every team with every play style, on Stockvishy. |
 | `bo3.sh` | The best-of-three ladder, next to an account's normal games. |
 | `combo-count.js` | Games and losses for each version, team and style. |
+| `perfrel.py` | Each round against Dragonite v1.5 in the same hours. Use this to compare rounds from different days: the shown ratings of the whole pool drift. |
 | `publish-now.sh` | Records the finished games and publishes the page. |
 
 An account can play both ladders at once, one process each. A process only touches the games of its own format, and the two take turns setting the account's team (`--utm-lock`). Showdown stops all of an account's searches whenever one of its games starts, so the client searches again after each start. Two more things follow from it:

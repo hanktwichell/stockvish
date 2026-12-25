@@ -1,0 +1,154 @@
+|t:|1798201108
+|gametype|doubles
+|player|p1|Opponent|102|1850
+|player|p2|StockvishTyranitar|170|1973
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798201116
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|162/162
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798201118
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|96/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|35/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|104/162
+|-damage|p2b: Kingambit|157/207
+|cant|p1b: Heatran|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798201120
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, F|217/217
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|10/100
+|-status|p1a: Sneasler|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798201122
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1b: Heatran|Heat Wave|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Annihilape|165/217
+|
+|upkeep
+|turn|4
+|
+|t:|1798201125
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Annihilape|Drain Punch|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798201126
+|switch|p1a: Regidrago|Regidrago, L50|35/100
+|turn|5
+|
+|t:|1798201129
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|move|p2a: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Annihilape|Drain Punch|p1b: Froslass
+|-immune|p1b: Froslass
+|
+|upkeep
+|
+|t:|1798201129
+|switch|p1a: Heatran|Heatran, L50, M|96/100
+|turn|6
+|
+|t:|1798201131
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|34/100
+|-status|p1b: Froslass|par
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798201134
+|move|p2a: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|49/100
+|-heal|p2b: Annihilape|212/217|[from] drain|[of] p1a: Heatran
+|move|p1a: Heatran|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798201135
+|switch|p2a: Kingambit|Kingambit, L50, M|157/207
+|turn|8
+|
+|t:|1798201137
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-heal|p2b: Annihilape|217/217|[from] drain|[of] p1a: Heatran
+|faint|p1a: Heatran
+|
+|win|StockvishTyranitar

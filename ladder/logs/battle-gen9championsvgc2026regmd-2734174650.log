@@ -1,0 +1,154 @@
+|t:|1798186611
+|gametype|doubles
+|player|p1|Opponent|1|1842
+|player|p2|StockvishTyranitar|170|2100
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798186618
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|217/217
+|switch|p2b: Raichu|Raichu, L50, F|162/162
+|turn|1
+|
+|t:|1798186620
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798186623
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Wave Crash|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2a: Annihilape|Rage Fist|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798186625
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798186627
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Archaludon|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|141/195
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon|[miss]
+|-miss|p2b: Rillaboom|p1b: Archaludon
+|
+|-heal|p2b: Rillaboom|153/195|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798186630
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|41/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|65/100|[from] item: Sitrus Berry
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon|[miss]
+|-miss|p2b: Rillaboom|p1b: Archaludon
+|move|p1b: Archaludon|Dragon Pulse|p2a: Annihilape
+|-damage|p2a: Annihilape|165/217
+|
+|-heal|p2a: Annihilape|178/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|165/195|[from] Grassy Terrain
+|-heal|p1b: Archaludon|72/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798186632
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|32/100
+|-heal|p2a: Annihilape|217/217|[from] drain|[of] p1b: Archaludon
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2a: Annihilape
+|-damage|p2a: Annihilape|168/217
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|5/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p2a: Annihilape|181/217|[from] Grassy Terrain
+|-heal|p1b: Archaludon|11/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|177/195|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798186634
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-heal|p2a: Annihilape|192/217|[from] drain|[of] p1b: Archaludon
+|faint|p1b: Archaludon
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Annihilape
+|-damage|p2a: Annihilape|99/217
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|153/217|[from] item: Sitrus Berry
+|
+|-heal|p2a: Annihilape|166/217|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798186636
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2a: Annihilape|217/217|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar
