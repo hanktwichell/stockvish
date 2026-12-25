@@ -24,4 +24,6 @@ To limit it to some formats, list them: `{url, key, formats: ['gen9championsvgc2
 
 If Fair Play is off, the plugin tries again for about seven hours. Battles waiting then are lost if you restart the Showdown server.
 
+The plugin file is under the MIT licence, like Showdown itself, so your server's own code stays yours to share or not. Fair Play, the program it sends to, is AGPL.
+
 It never tells players anything and never acts on anyone. Please don't make it: see [REVIEWING.md](REVIEWING.md).
