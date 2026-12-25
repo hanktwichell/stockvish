@@ -58,3 +58,9 @@
 - **People's network trained again** with these numbers: held-out log loss 1.511 against 1.509 for the old one on the same new numbers: the old one stays.
 - **v1.1's network on people's games it never saw** (372 ladder games): win chance log loss 0.576, as good as the network trained on people's games (0.576), though it learned from self-play alone; on turn 1 0.683
   (a coin toss: 0.693). Dealt teams say little about who wins. Late in games it is too sure: 93% said, 83% won; 8% said, 14% won.
+- **Does thinking longer still help?** Round 4's network against itself, sets open: 0.4 s a turn against 0.1 s 61.3% ±3.6 (600 games), 1.6 s against 0.4 s 56.0% ±6.1 (200). Yes, unlike in Reg M-D, where Salamence
+  gained nothing past half a second: there is more to look at with six a side. With hidden sets the 2 s are shared by up to eight guesses.
+- **A larger network** (`big:128:3:4`, 659,000 parameters, 1.6 times the time a turn), from scratch on rounds 1 to 4, 5,000 steps in 53 minutes. Held-out win chance log loss 0.433, 0.430, 0.412, 0.428 on rounds 1 to 4 (the
+  smaller one's last: 0.441, 0.437, 0.417, 0.435), policy alike. Against round 4's at 0.25 s a turn each: 51.0% ±3.2 (800 games): no better yet at equal time. The next rounds are played with it, as self-play goes by
+  search steps, not by time, and it has room to learn more; it is checked against v1.1's network at equal time after each.
+- v1.0's ladder record when v1.1 took over (07:34 UTC): 119-21, last rating 1827, highest 1862.
