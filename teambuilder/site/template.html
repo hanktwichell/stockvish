@@ -314,7 +314,7 @@ const rate = r => `${r.now.rating}\u00a0±\u00a0${r.now.se}`;
 $('title').textContent = `${(lead ?? best).team} is our best team on the ladder`.replace(/-/g, '-\u2060');
 $('lede').textContent = (lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on Dragonite v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
 	: `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${rate(best)}. ` + (L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${rate(L.rows[1])}.` : '')) +
-	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
+	` The ladder is mostly bots, though. For a tournament, our pick is ${D.people.pick}, marked in the second table.`.replace(/-(?=Hisui)/, '\u2011');
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games in the rotation and its qualifier up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
 $('board-note').textContent = `${T.length} teams played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles. ${top.name} wins most, at ${pct(top.wr)}%. Our simulators have been a weak guide to which of our teams does best on the ladder, so trust the table above first.`;
 $('pp').textContent = D.perPair;
@@ -410,11 +410,11 @@ $('lad').addEventListener('click', async e => {
 });
 {
 	const P = D.people;
-	$('ppl-note').textContent = `How each team should do between two equally good players, worked out from ${P.matches.toLocaleString('en-US')} real matches at ${P.events} online Reg M-D tournaments. The teams marked “Built from matches” are new: they start from the best teams people brought and swap in up to two Pokémon that win more. Nobody has played them yet.`;
+	$('ppl-note').textContent = `How each team should do between two equally good players, worked out from ${P.matches.toLocaleString('en-US')} real matches at ${P.events} online Reg M-D tournaments. The teams marked “Built from matches” are new: they start from the best teams people brought and swap in up to two Pokémon that win more. Nobody has played them yet. Our tournament pick is the best of the teams we have played ourselves. Its stat points come from our Tyranitar engine: in the simulator they won 5.5 ± 1.7 points more than the ones we used before, against 94 recent top-8 teams. The expected rate here doesn’t count stat points.`;
 	$('ppl').innerHTML = P.rows.map((r, i) => `<li class="row${r.built ? ' ours' : ''}">
 		<button aria-expanded="false" aria-controls="p-${i}" data-ppl="${i}">
 			<span class="rk">${i + 1}</span>
-			<span><span class="nm">${esc(r.name)}</span>${r.built ? '<span class="tag">Built from matches</span>' : ''}<span class="mons">${mons(r)}</span></span>
+			<span><span class="nm">${esc(r.name)}</span>${r.built ? '<span class="tag">Built from matches</span>' : r.pick ? '<span class="tag">Our tournament pick</span>' : ''}<span class="mons">${mons(r)}</span></span>
 			<span class="bars">${bar('Expected', { wr: r.wr, ci: [r.wr - r.se, r.wr + r.se] })}</span>
 			<span class="avg">${pct(r.wr)}<small>± ${pct(r.se)}</small></span>
 		</button>

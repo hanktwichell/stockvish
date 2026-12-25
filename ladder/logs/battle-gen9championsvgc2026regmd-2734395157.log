@@ -1,0 +1,163 @@
+|t:|1798233262
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1781
+|player|p2|Opponent|101|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798233270
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1798233274
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|9/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|33/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798233278
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kangaskhan|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|186/207
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|181/207
+|-hitcount|p1a: Kingambit|2
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|50/100g
+|move|p2b: Farigiraf|Psychic Noise|p1a: Kingambit
+|-immune|p1a: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798233283
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|move|p2b: Farigiraf|Psychic Noise|p1b: Ceruledge
+|-damage|p1b: Ceruledge|104/150
+|-start|p1b: Ceruledge|move: Heal Block
+|
+|upkeep
+|
+|t:|1798233283
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798233287
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Torkoal|Eruption|p1b: Kingambit|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Farigiraf|Psychic Noise|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Ceruledge|move: Heal Block
+|upkeep
+|turn|5
+|
+|t:|1798233291
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|move|p2a: Torkoal|Eruption|p1b: Glimmora|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|39/160
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-damage|p1a: Ceruledge|64/150
+|-start|p1a: Ceruledge|move: Heal Block
+|cant|p1a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798233295
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Ceruledge|move: Heal Block
+|upkeep
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|101/150|[from] item: Sitrus Berry
+|
+|t:|1798233296
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|turn|7
+|
+|t:|1798233300
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Glimmora|Power Gem|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798233302
+|move|p1b: Glimmora|Sludge Bomb|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|65/150
+|-status|p1a: Ceruledge|psn
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|-heal|p1a: Ceruledge|150/150 psn|[from] drain|[of] p2a: Sylveon
+|faint|p2a: Sylveon
+|
+|win|StockvishSalamence
