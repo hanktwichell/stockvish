@@ -10,6 +10,7 @@ Stockvish itself is under the [GNU AGPL, version 3](LICENSE). These parts come f
 | ts-chacha20, by Mykola Bubelich | The built browser app | MIT, the same terms. Copyright (c) 2017 Mykola Bubelich |
 | Rust packages itoa, serde, serde_json and zmij, and Rust's standard library | The compiled programs `app/site/games.wasm`, `app/site/engine/vgc.wasm`, `review/vgc.wasm` | MIT, the same terms (zmij: MIT only; the others also Apache 2.0) |
 | Rust package memchr | The same programs | MIT, the same terms. Copyright (c) 2015 Andrew Gallant |
+| hashbrown, dlmalloc and Unicode's tables, inside Rust's standard library | The same programs | MIT (Copyright (c) 2016 Amanieu d'Antras; Copyright (c) 2014 Alex Crichton) and the Unicode licence. Full texts: `app/site/LICENSES.txt` |
 | Besley and Source Sans 3 (fonts) | `app/web/fonts/`, `app/site/fonts/` | SIL Open Font License, next to the fonts |
 | Tesseract.js (reads text in pictures) | `app/web/ocr/`, `app/site/ocr/` | Apache 2.0, next to the files |
 
