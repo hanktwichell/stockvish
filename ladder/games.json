@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:59:43.579Z",
+ "updated": "2026-12-25T20:00:07.957Z",
  "versions": [
   {
    "version": "1.0",
@@ -1019,7 +1019,21 @@
    "team": "one team at a time, 250 games each",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
    "evidence": "In Showdown matches between our engines with closed sheets: 223-177 against Tyranitar v1.8 with this build, 210-190 against Dragonite v1.8 with an earlier one. With open sheets an earlier build lost 179-221 to Salamence v1.1.",
-   "notes": "Not started yet."
+   "notes": "Not started yet.",
+   "aces": {
+    "account": "StockvishMetagross",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-25T19:59:52Z",
+      "end": null,
+      "why": "Dragonite v1.8, Tyranitar v1.9 and Salamence have all played 250-game rounds with this team, so it shows how the four engines compare"
+     }
+    ]
+   }
   },
   {
    "version": "pilots",
@@ -1052,6 +1066,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734368299",
+   "date": "2026-12-25T19:59:01.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "salamence-1.1",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1886,
+   "ratingAfter": 1868,
+   "oppRating": 1905,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ceruledge",
+    "Staraptor",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Regidrago"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734368299",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734368299.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734368299.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734368183",
+   "date": "2026-12-25T19:58:40.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "1.8",
+   "arm": "ace4",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 1981,
+   "ratingAfter": 1957,
+   "oppRating": 1905,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Staraptor",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Heatran",
+    "Regidrago"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734368183",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734368183.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734368183.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734368003",
    "date": "2026-12-25T19:58:10.000Z",
