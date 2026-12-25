@@ -1606,12 +1606,6 @@ See the log at the end of this file.
   Floette Garchomp-Z +1.5, The Martyrs +5.5, Perish Gengar +2.6, Raichu-Y Salamence Basculegion +1.9, Team A Fake Out +0.7 (level); Team A -0.5 and A-Volcarona -0.7 (both level,
   keep their originals). Each ±0.8 to ±1.2. Next: the 16 that didn't lose, original against tuned, with v1.7's search at 50 ms a move.
 - Dec 24, **the same spreads with the real search: +3.5 ±1.2 points over 16 teams; ten teams are recommended** (`data/teams_dragonite_spreads.txt`, all legal in Showdown's validator).
-- Dec 25: the owner said yes to playing the ten on the ladder in place of the originals; the integrator has been asked. Results against people to follow here.
-  - Team S so far (14:15 UTC, StockvishDragonite, v1.8, cautious): **52-22, performance 2124 ± 88** against opponents of 1969 on average, rating 2113. With its original spreads right before: 154-96, 1926 ± 45, opponents 1840.
-    To be judged at 250 games.
-- Dec 25, **items and moves tuned by games** (`spreadtune what=sets`, from the tuned spreads where recommended; 460,000 games a team, then 12,000 new ones each against other people's teams and the regulars, fast players):
-  A-Volcarona **+8.4 ± 1.2**, B **+3.2 ± 0.9**, A **+1.5 ± 1.2**; S +0.4 ± 1.2, Raichu-Y Salamence 0.0 ± 0.8, Gardevoir -0.7 ± 1.2, Floette Goodstuff -0.8 ± 1.0, Froslass Veil -1.7 ± 1.2 keep theirs. So the teams people brought
-  hold good sets already, and those this engine built in its first week didn't. Ten more to come; then those that gained play base against tuned with the real search on both sides.
   Original against tuned, same opponents and dice, 600 games a version and team, v1.7's search at 50 ms a move; the opponents are the fast players of the first check, so this says
   nothing yet about strong opponents or people on the ladder. A single team's result is only good to ±4 to ±5 points, so both checks are read together (the rematch regressed on
   the fast check, correlation 0.72, with room for a team of its own). Rematch, then the combined estimate:
@@ -1622,6 +1616,16 @@ See the log at the end of this file.
   - What changes most in the ten: Mega Raichu-Y gives up nearly all its Sp. Atk points for bulk (four teams), Mega Floette most of them, Incineroar its speed; Sneasler and
     Milotic run just a few speed points; Regieleki in The Martyrs turns special. Three teams passed the fast check but not both together (Garchomp-Z, Floette Kingambit,
     Raichu-Y Salamence Basculegion): keep both steps.
+- Dec 25: the owner said yes to playing the ten on the ladder in place of the originals; the integrator has been asked. Results against people to follow here.
+  - Team S so far (14:15 UTC, StockvishDragonite, v1.8, cautious): **52-22, performance 2124 ± 88** against opponents of 1969 on average, rating 2113. With its original spreads right before: 154-96, 1926 ± 45, opponents 1840.
+    To be judged at 250 games.
+- Dec 25, **items and moves tuned by games** (`spreadtune what=sets`, from the tuned spreads where recommended; 460,000 games a team, then 12,000 new ones each against other people's teams and the regulars, fast players):
+  A-Volcarona **+8.4 ± 1.2**, B **+3.2 ± 0.9**, A **+1.5 ± 1.2**; S +0.4 ± 1.2, Raichu-Y Salamence 0.0 ± 0.8, Gardevoir -0.7 ± 1.2, Floette Goodstuff -0.8 ± 1.0, Froslass Veil -1.7 ± 1.2 keep theirs. So the teams people brought
+  hold good sets already, and those this engine built in its first week didn't.
+  The other ten: The Martyrs **+7.9 ± 1.4**, Raichu-Y Salamence Basculegion **+2.6 ± 1.1**, Froslass Staraptor **+2.3 ± 1.3**, Team A Fake Out +1.6 ± 1.2, Floette Kingambit +1.3 ± 1.1, Floette Garchomp-Z +1.3 ± 1.0,
+  Salamence Kingambit +1.2 ± 1.1; Raichu-Y Staraptor +0.5 ± 1.0, Tyranitar Sand -0.6 ± 0.8 and Perish Gengar -0.7 ± 1.7 keep theirs. Against people's teams alone, which the tuning never saw, five clearly gain:
+  A-Volcarona +6.3, The Martyrs +5.8, A +2.9, B +2.8, Raichu-Y Salamence Basculegion +1.8. The Martyrs: Whimsicott Protect for Memento, Kingambit Low Kick for Iron Head, Basculegion Mystic Water.
+  Next, running: the ten that gained, old sets against new, the real search on both sides, 600 games a version and team. After the first 100 each (all ten together +0.7 ± 4.0) nothing can be said yet.
 - Dec 24, **v1.7 and Salamence v1.0 are level** (Versus, 2,250 games, ladder conditions): 1,135-1,115, 50.4% ± 2.7, no fallbacks (`versus/results/salamence1/`). Same strength, different
   play. With the same team Salamence got more from Raichu-Y Staraptor (61% to our 40%), Perish Gengar (51 to 31), Salamence Kingambit (59 to 45), Raichu-Y Salamence (45 to 31) and
   Froslass Veil (41 to 29); we got more from The Martyrs (49 to 26), A-Volcarona (55 to 37), Team A (65 to 49), B (53 to 40) and Gardevoir (66 to 55). Each share is good to ±8.
@@ -1680,6 +1684,9 @@ See the log at the end of this file.
 - Dec 25, **engine matches aren't the ladder.** Best-of-three sets on Showdown (open sheets, `ladder/bo3.json` as of 09:30 UTC): Dragonite v1.8 **257-135** (65.6% ± 4.7; opponents 1445 on average), Tyranitar v1.8 189-117 (61.8% ± 5.4; 1460),
   Salamence v1.0 224-155 (59.1% ± 4.9; 1413). So against the ladder's players the order is the reverse of the engine matches', where Salamence beats Dragonite 57-43: Dragonite plays to people's habits, which another engine doesn't have.
   A change that only wins against engines with nothing hidden isn't yet a better ladder player: judge it on people's replies too (`offeval`).
+- Dec 25, **v1.8 against the newest of the other two** (Versus, no fallbacks). Open sheets: Tyranitar v1.9 936-1,089 (46.2% ± 2.2; v1.8 of it 53.1%), Salamence v1.1 895-1,130 (44.2% ± 2.5; v1.0 42.8%).
+  Closed: Tyranitar v1.9 1,061-1,189 (47.2% ± 2.3; v1.8 52.7%), Salamence v1.1 1,172-1,078 (52.1% ± 2.8). Versus's Elo: 1840 ± 19, second to Tyranitar v1.9 (1852 ± 22), within the errors. Our memory of an
+  opponent shows no clear gain in any of the four. So Tyranitar v1.9 is now ahead of v1.8 in engine matches, open and closed; on the ladder see `ladder/games.json`.
 - Dec 25, **v1.8 with closed sheets** (Versus, 2,250 games each, 15 teams, no fallbacks): against Salamence v1.0 **1,195-1,055** (53.1% ± 2.8), against Tyranitar v1.8 **1,186-1,064** (52.7% ± 2.1).
   With open sheets the same pair of Dragonite and Salamence came to 42.8% ± 2.3 (next entry): seeing the sheets is worth some 10 points more to Salamence than to us. Largest gap by team: Perish Trap, 34-116 closed.
 - Dec 25, **v1.8 in sets of three, open sheets** (the Versus project, 2,025 games each, no fallback on either side): against **Salamence v1.0 867-1,158** (42.8% ± 2.3; 40.0% ± 3.4 of the sets),
