@@ -4,7 +4,7 @@
 Runs for ever, in cycles. A cycle: unpack the farms' newest game files (SHARE/data/*/*.rec.gz) into DATA/pool until the newest POOL
 are there, and drop older ones; train STEPS steps from the last network at a constant rate; save DATA/nK.pt and .bin; publish the
 .bin to SHARE/nets and name it in SHARE/nets/latest, which the farms read; play it against the one before (and, every REF cycles,
-against fixed opponents) and append everything to runs/live.log. Settings are read again every cycle from DATA/live.json, so they
+against fixed opponents) and append everything to runs/live.log. Settings are read again every cycle from SHARE/live.json (then DATA/live.json), so they
 can be changed while it runs: {"steps":1500,"pool":120,"lr":0.001,"lam":0.6,"batch":1024,"ref":4,"min_new":8}.
 Stopped and started again it carries on from the highest nK it finds (the optimiser's state is in DATA/live.opt)."""
 import argparse, glob, gzip, json, os, re, shutil, subprocess, sys, time
@@ -17,14 +17,18 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--share', default='/mnt/project-files/metagross'); ap.add_argument('--data', default=os.path.join(root, 'data'))
 ap.add_argument('--layers', type=int, default=3); ap.add_argument('--d', type=int, default=64)
 a = ap.parse_args()
-pool = os.path.join(a.data, 'pool'); os.makedirs(pool, exist_ok=True); os.makedirs(os.path.join(a.share, 'nets'), exist_ok=True)
+pool = os.path.join(a.data, 'pool'); os.makedirs(pool, exist_ok=True); os.makedirs(os.path.join(root, 'runs'), exist_ok=True); os.makedirs(os.path.join(a.share, 'nets'), exist_ok=True)
 log = open(os.path.join(root, 'runs', 'live.log'), 'a')
 def say(s):
     log.write(time.strftime('%H:%M ', time.gmtime()) + s + '\n'); log.flush()
+    try:
+        with open(os.path.join(a.share, 'live.log'), 'a') as f: f.write(time.strftime('%H:%M ', time.gmtime()) + s + '\n')
+    except Exception: pass
 def cfg():
     c = {'steps': 1500, 'pool': 120, 'lr': 1e-3, 'lam': 0.6, 'batch': 1024, 'ref': 4, 'min_new': 8}
-    try: c.update(json.load(open(os.path.join(a.data, 'live.json'))))
-    except Exception: pass
+    for d in (a.share, a.data):
+        try: c.update(json.load(open(os.path.join(d, 'live.json'))))
+        except Exception: pass
     return c
 def sync(n):
     """The newest n farm files, unpacked; returns their local paths, newest first."""
@@ -56,6 +60,9 @@ def arena(x, y, pairs, seed, prog='target/release/arena'):
 
 torch.manual_seed(1); rng = np.random.default_rng(int(time.time())); torch.set_num_threads(4)
 net = Net(tables(os.path.join(here, 'tables.bin')), d=a.d, layers=a.layers)
+st = os.path.join(a.share, 'state')
+for f in glob.glob(os.path.join(st, 'n*.pt')) + glob.glob(os.path.join(st, 'live.opt')):   # a fresh machine takes the shared state
+    if not os.path.exists(os.path.join(a.data, os.path.basename(f))): shutil.copy(f, a.data)
 have = sorted(int(m.group(1)) for f in glob.glob(os.path.join(a.data, 'n*.pt')) if (m := re.fullmatch(r'n(\d+)\.pt', os.path.basename(f))))
 k = have[-1]
 net.load_state_dict(torch.load(os.path.join(a.data, f'n{k}.pt')))
@@ -64,6 +71,9 @@ if os.path.exists(os.path.join(a.data, 'live.opt')):
     try: opt.load_state_dict(torch.load(os.path.join(a.data, 'live.opt')))
     except Exception as e: say(f'optimiser state not loaded: {e}')
 say(f'live training starts from n{k}')
+for j in (k - 1, 0):   # opponents of the first arena
+    f = os.path.join(a.data, f'n{j}.bin')
+    if j >= 0 and not os.path.exists(f) and os.path.exists(os.path.join(a.share, 'nets', f'n{j}.bin')): shutil.copy(os.path.join(a.share, 'nets', f'n{j}.bin'), f)
 seen = set()
 while True:
     c = cfg()
@@ -88,6 +98,10 @@ while True:
     torch.save(net.state_dict(), os.path.join(a.data, f'n{k}.pt')); net.save(os.path.join(a.data, f'n{k}.bin')); torch.save(opt.state_dict(), os.path.join(a.data, 'live.opt'))
     shutil.copy(os.path.join(a.data, f'n{k}.bin'), os.path.join(a.share, 'nets', f'.n{k}.tmp')); os.replace(os.path.join(a.share, 'nets', f'.n{k}.tmp'), os.path.join(a.share, 'nets', f'n{k}.bin'))
     with open(os.path.join(a.share, 'nets', 'latest'), 'w') as f: f.write(f'n{k}\n')
+    # the trainer's whole state, so that another machine can carry on: the newest .pt and the optimiser
+    st = os.path.join(a.share, 'state'); os.makedirs(st, exist_ok=True)
+    for f in glob.glob(os.path.join(st, 'n*.pt')): os.remove(f)
+    shutil.copy(os.path.join(a.data, f'n{k}.pt'), st); shutil.copy(os.path.join(a.data, 'live.opt'), st)
     made = sorted({re.match(r'.*-(n\d+)-', os.path.basename(f)).group(1) for f in files}, key=lambda s: int(s[1:]))
     say(f'n{k}: {c["steps"]} steps in {time.time() - t0:.0f} s on {len(maps)} files ({int(sizes.sum())} positions, {new} files new, from {made[0]}..{made[-1]}), lr {c["lr"]}: value {run[0]:.4f} guesses {run[1]:.4f} choices {run[2]:.4f}')
     del maps
