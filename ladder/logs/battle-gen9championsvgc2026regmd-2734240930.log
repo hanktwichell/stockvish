@@ -1,0 +1,176 @@
+|t:|1798204964
+|gametype|doubles
+|player|p1|Stockvishy|266|1866
+|player|p2|Opponent|169|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798204972
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798204974
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Sneasler|Fake Out|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|73/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798204975
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1798204977
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|44/100
+|move|p2b: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|169/207
+|-damage|p1b: Sneasler|65/155
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|18/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Heatran|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|5/207
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798204979
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798204981
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Heatran|Flash Cannon|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798204982
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798204984
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|62/100
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|38/100
+|move|p2a: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Basculegion|150/210
+|-damage|p1b: Dragonite|148/168
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798204986
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Heatran|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798204988
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Basculegion|Aqua Jet|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Kingambit|Sucker Punch|p1b: Dragonite
+|-damage|p1b: Dragonite|78/168
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798204989
+|switch|p2a: Froslass|Froslass-Mega, L50, F|44/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|7
+|
+|t:|1798204991
+|move|p2a: Froslass|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Basculegion|105/210
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy
