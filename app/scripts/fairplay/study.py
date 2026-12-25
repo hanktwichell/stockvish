@@ -213,11 +213,12 @@ if '--write' in sys.argv:
     def like(t):
         phi_, tau_ = M.spread(t[:, 0] - t[:, 0].sum() / t[:, 2].sum() * t[:, 2], t[:, 1], t[:, 2])
         return {'mean': round(float(t[:, 0].sum() / t[:, 2].sum()), 4), 'variance': round(float(t[:, 1].sum() / t[:, 2].sum()), 4), 'phi': round(float(phi_), 3), 'tau': round(float(tau_), 4)}
+    off = (bits - mean)[people]; off = off - off.mean()  # a turn's own luck and its long upper tail, for simulating honest people (fairplay/src/looks.ts)
     NS = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30); te = np.concatenate([tables[k] for k in ENGINES])
     out = {
         'made': datetime.date.today().isoformat(), 'formats': ['gen9championsvgc2026regmc', 'gen9championsvgc2026regmd'], 'features': M.FEATURES,
         'weights': {'people': [round(float(w), 4) for w in human_all], 'engines': [round(float(w), 4) for w in engine_all]},
-        'people': {'phi': round(float(phi), 3), 'tau': round(float(tau), 4), 'count': len(hp), 'highest': [round(float(x), 2) for x in np.sort(zp)[::-1][:max(20, len(zp) // 10)]]},
+        'people': {'phi': round(float(phi), 3), 'tau': round(float(tau), 4), 'turn_phi': round(float((off ** 2).mean() / var[people].mean()), 3), 'skew': round(float((off ** 3).mean() / (off ** 2).mean() ** 1.5), 2), 'count': len(hp), 'highest': [round(float(x), 2) for x in np.sort(zp)[::-1][:max(20, len(zp) // 10)]]},
         'help': M.HELP, 'stake': M.STAKE,
         'variance': round(float(hp[:, 1].sum() / hp[:, 2].sum()), 4),
         'engines': like(te), 'followers': like(follow),
