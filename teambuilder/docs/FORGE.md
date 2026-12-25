@@ -503,4 +503,12 @@ No single one is proven, but none is better undone, and all four of these versio
 | Mega Raichu-Y / Mega Staraptor | 49.2 ± 2.1 | 59.3 ± 2.1 | +10.1 ± 3.0 |
 | Mega Raichu-Y / Mega Salamence | 58.5 ± 2.1 | 54.6 ± 2.1 | −3.9 ± 3.0 |
 
-So tuned spreads need a test per team before anyone takes them. Mega Floette / Kingambit comes close to our pick (68.1 ± 1.4 on the same lists, other games). The two are being played on the same fresh games against `tour-field` (`pick-vs-floette`, seed 9105).
+So tuned spreads need a test per team before anyone takes them. Mega Floette / Kingambit comes close to our pick (68.1 ± 1.4 on the same lists, other games). So both played the same kind of fresh games against `tour-field` (`pick-vs-floette.md`, seed 9105, about 700 each):
+
+| Team | Win rate |
+|---|---|
+| **Our pick** | **65.3 ± 1.7** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 58.8 ± 1.7 |
+| Mega Floette / Kingambit, original spreads | 56.6 ± 1.8 |
+
+**The pick stays, 6.5 ± 2.4 ahead**, and its 66.0 from the first test on these lists held (65.3). Floette's gain from the new spreads shrank to 2.2 ± 2.5; over both fields it is 4.6 ± 1.9.
