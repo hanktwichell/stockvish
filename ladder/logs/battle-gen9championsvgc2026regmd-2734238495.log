@@ -1,0 +1,200 @@
+|t:|1798204391
+|gametype|doubles
+|player|p1|Opponent|169|1934
+|player|p2|StockvishDragonite|170|2077
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798204400
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798204403
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Staraptor|20/192
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-supereffective|p1b: Regidrago|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Regidrago|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798204406
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Tyranitar|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Tyranitar|74/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|8/192|[from] Sandstorm
+|-damage|p2a: Ninetales|140/149|[from] Sandstorm
+|-damage|p1b: Regidrago|20/100y|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798204408
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|14/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798204410
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|140/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1798204413
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2b: Ninetales|Encore|p1a: Tyranitar
+|-start|p1a: Tyranitar|Encore
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|131/149|[from] Sandstorm
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798204415
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p1a: Whimsicott|Whimsicott, L50, F|1/100
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2b: Ceruledge|167/178|[from] Sandstorm
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798204415
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|74/100
+|turn|6
+|
+|t:|1798204417
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Tyranitar|Rock Slide|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|27/178
+|-damage|p2b: Kingambit|181/207
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|71/178|[from] item: Sitrus Berry
+|move|p1b: Kingambit|Low Kick|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|cant|p2b: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ceruledge|60/178|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798204419
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Tyranitar|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Kingambit|155/207
+|faint|p2a: Ceruledge
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798204421
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|131/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|8
+|
+|t:|1798204423
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798204425
+|move|p2a: Ninetales|Freeze-Dry|p1a: Tyranitar
+|-damage|p1a: Tyranitar|45/100
+|move|p1a: Tyranitar|Knock Off|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|86/149
+|-enditem|p2a: Ninetales|Never-Melt Ice|[from] move: Knock Off|[of] p1a: Tyranitar
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent
