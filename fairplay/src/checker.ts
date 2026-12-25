@@ -68,12 +68,10 @@ function view({ log, format, turn }: { log: string; format?: string; turn: numbe
   };
 }
 
-/** How lopsided a turn's evidence is for honest people (looks.ts): 1.49 over 4,915 turns of 249 people, measured by the App project on 25 December 2026. */
-const SKEW = (fairStudy.people as { skew?: number }).skew ?? 1.49;
 /** An account's score over all its matches: as it stands, and corrected for having looked after every match. */
 function account({ looks, seed }: { looks: Look[]; seed: string }) {
-  const { phi, tau } = fairStudy.people, last = looks.at(-1), now = scoreOf(last?.excess ?? 0, last?.variance ?? 0, last?.decisions ?? 0);
-  const z = corrected(looks, { phi, tau, seed, tail, skew: SKEW });
+  const { phi, tau, turn_phi, skew } = fairStudy.people, last = looks.at(-1), now = scoreOf(last?.excess ?? 0, last?.variance ?? 0, last?.decisions ?? 0);
+  const z = corrected(looks, { phi, tau, seed, tail, turn_phi, skew });
   // scoreOf() on a player whose score is exactly z gives the "one in" that goes with it.
   const oneIn = z === null ? 1 : scoreOf(z, 1 / phi, 1e-9).oneIn;
   return { z: now.z, corrected: z, oneIn, caught: now.caught, followed: now.followed };
