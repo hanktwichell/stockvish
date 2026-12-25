@@ -1,0 +1,308 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734122429",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T04:42:47.000Z",
+ "version": "tyranitar-1.8",
+ "arm": "ace2",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734122429",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Team S (ladder Snow); Tyranitar spreads",
+  "ratingBefore": 1865,
+  "ratingAfter": 1882,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Tailwind",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1816,
+  "preview": [
+   "Charizard",
+   "Gardevoir",
+   "Sneasler",
+   "Regidrago",
+   "Indeedee-F",
+   "Rhyperior"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Gardevoir",
+   "Sneasler",
+   "Regidrago"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Gardevoir"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Hyper Voice",
+     "Expanding Force"
+    ],
+    "item": "Gardevoirite",
+    "ability": null,
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Acrobatics"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.8/tyranitar-engine",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1456",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.589 met 18 results 4"
+   ],
+   "policy": [
+    {
+     "choice": "team 1456",
+     "p": 1
+    }
+   ],
+   "memory": 23
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 358676 nodes 2156 worlds 8 depth 2.8 value 0.545 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.813",
+    "sims 376828 nodes 2342 worlds 8 depth 2.8 value 0.622 trust 0.81 ladder 0.56"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 mega",
+   "engine": true,
+   "info": [
+    "belief 0.577",
+    "sims 458471 nodes 4594 worlds 8 depth 3.0 value 0.715 trust 0.58 ladder 0.40"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.552",
+    "sims 430617 nodes 12121 worlds 8 depth 2.9 value 0.993 trust 0.55 ladder 0.43"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.491",
+    "sims 26584 nodes 6298 worlds 8 depth 2.0 value 1.000 trust 0.49 ladder 0.35"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 1, move 1",
+     "p": 0.125
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 4, move 1",
+     "p": 0.125
+    },
+    {
+     "choice": "move 3 2, move 2 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.125
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.125
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

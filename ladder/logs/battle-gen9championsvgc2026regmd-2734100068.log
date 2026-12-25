@@ -1,0 +1,204 @@
+|t:|1798169155
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1832
+|player|p2|Opponent|1|1686
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798169162
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798169166
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|move|p2b: Sneasler|Dire Claw|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|133/182
+|move|p2a: Froslass|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|74/100
+|-damage|p2b: Sneasler|42/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798169168
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798169171
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Ninetales|Encore|p2a: Froslass
+|-start|p2a: Froslass|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798169174
+|switch|p1a: Staraptor|Staraptor, L50, F|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Froslass|Aurora Veil||[still]
+|-fail|p2a: Froslass
+|move|p1b: Kingambit|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|4/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798169174
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|178/178
+|turn|4
+|
+|t:|1798169176
+|move|p2a: Froslass|Aurora Veil||[still]
+|-fail|p2a: Froslass
+|move|p1a: Ninetales|Freeze-Dry|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|88/100
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798169176
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798169179
+|move|p1a: Ninetales|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|119/207
+|-unboost|p1b: Kingambit|def|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798169181
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|53/207
+|move|p1a: Ninetales|Blizzard|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Kingambit|75/100
+|faint|p2a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|44/100
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|1
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798169182
+|switch|p2a: Sneasler|Sneasler, L50, F|42/100
+|turn|7
+|
+|t:|1798169184
+|move|p2a: Sneasler|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|144/178
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Ninetales|flinch
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|0
+|
+|-end|p2b: Kingambit|Encore
+|upkeep
+|turn|8
+|
+|t:|1798169186
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|0
+|
+|upkeep
+|turn|9
+|
+|t:|1798169190
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|18/100
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|0
+|
+|upkeep
+|turn|10
+|
+|t:|1798169192
+|move|p1a: Ninetales|Encore||[still]
+|-fail|p1a: Ninetales
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishTyranitar

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { Auth, token, type User } from './auth.ts';
 import { exportData, exportPage } from './export.ts';
 import { line, toId } from './log.ts';
-import { OPEN, STATUSES, type Service, type Status } from './service.ts';
+import { COUNTS, OPEN, STATUSES, type Service, type Status } from './service.ts';
 import type { Db, Row } from './db.ts';
 import type { Webhooks } from './webhooks.ts';
 
@@ -28,7 +28,7 @@ const PAGE = 50;
 
 export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Webhooks; demo?: string }) {
   const { db, service, auth, hooks } = o;
-  let demo = o.demo || '';
+  const demo = o.demo || '';
 
   async function body(req: http.IncomingMessage, max: number): Promise<any> {
     if (!/^application\/json\b/.test(req.headers['content-type'] || '')) throw new Refuse(415, 'Send JSON (content-type: application/json).');
@@ -43,7 +43,7 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
   const admin = (u: User | null): User => { if (need(u).role !== 'admin') throw new Refuse(403, 'Only an admin can do this.'); return u!; };
 
   function matchesOf(id: string) {
-    return db.all('SELECT m.id, m.event, m.format, m.played, m.checked, m.version, m.why, r.opponent, r.decisions, r.excess, r.variance, r.open, r.given_up, r.picks, r.skipped, r.turns FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? ORDER BY m.played DESC, m.id DESC', id)
+    return db.all(`SELECT m.id, m.event, m.format, m.played, m.checked, m.version, m.why, r.opponent, r.decisions, r.excess, r.variance, r.open, r.given_up, r.picks, r.skipped, r.turns FROM results r JOIN matches m ON m.id=r.match WHERE r.account=? AND ${COUNTS} ORDER BY m.played DESC, m.id DESC`, id, service.version)
       .map(m => ({ ...m, skipped: JSON.parse(m.skipped), turns: JSON.parse(m.turns), games: db.all('SELECT id, link, source, turns, winner FROM games WHERE match=? ORDER BY played, id', m.id) }));
   }
   const queue = () => ({
@@ -71,7 +71,7 @@ export function makeServer(o: { db: Db; service: Service; auth: Auth; hooks: Web
     if (is('POST', '/api/login')) return enter(auth.login(b.name, b.password));
     if (is('POST', '/api/invited')) { const i = auth.invited(b.token); if (!i) throw new Refuse(404, 'This link was used already or is too old. Ask your admin for a new one.'); return { name: i.name, role: i.role }; }
     if (is('POST', '/api/accept')) return enter(auth.accept(b.token, b.name, b.password));
-    if (is('POST', '/api/demo') && demo && b.token === demo) { demo = ''; return enter(db.get("SELECT id,name,role FROM users WHERE name='Demo'") as unknown as User); }
+    if (is('POST', '/api/demo') && demo && b.token === demo) return enter(db.get("SELECT id,name,role FROM users WHERE name='Demo'") as unknown as User);
     if (is('POST', '/api/logout')) { auth.logout(cookie(req)); res.setHeader('set-cookie', 'fairplay=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); return {}; }
 
     const me = need(u);

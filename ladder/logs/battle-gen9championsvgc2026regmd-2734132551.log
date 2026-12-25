@@ -1,0 +1,162 @@
+|t:|1798175979
+|gametype|doubles
+|player|p1|Opponent|1|1726
+|player|p2|StockvishSalamence|1|1847
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798175987
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798175990
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Raichu|Fake Out|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798175992
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798175993
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798175995
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|
+|t:|1798175996
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798175999
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Arcanine|Head Smash|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798176001
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|26/100
+|-damage|p2a: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Arcanine|Head Smash|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|
+|upkeep
+|turn|6
+|
+|t:|1798176003
+|move|p1a: Arcanine|Extreme Speed|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|147/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798176004
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|7
+|
+|t:|1798176006
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Arcanine|Extreme Speed|p2b: Raichu
+|-damage|p2b: Raichu|58/137
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|turn|8
+|
+|t:|1798176008
+|move|p1a: Arcanine|Extreme Speed|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2a: Kingambit|127/207|[from] item: Life Orb
+|
+|win|StockvishSalamence

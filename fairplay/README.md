@@ -33,9 +33,9 @@ Then, for whoever reviews: [docs/REVIEWING.md](docs/REVIEWING.md).
 ## What it can and can't do
 
 - **It was measured only on Champions Reg M-C and M-D with open team sheets.** Everything else is listed as "not checked", which says nothing about the players.
-- **Somebody who plays Stockvish's own move every turn** is noticed about 34% of the time after one match, 92% after three. That is simulated, and the best case.
-- **Less than that is hard to see.** Help on half the turns: 17% after three matches, 65% after twelve. Other engines: 14 to 46% after twelve.
-- **It flags honest people.** 6 of 249 strong players passed the line over all their games. If 1 player in 100 copies every move, only about 1 flag in 4 is right after two or three matches. The dashboard always says how many honest players to expect among your flags.
+- **Somebody who plays Stockvish's own move every turn** is noticed about 3 times in 4 after one match, and nearly always after three. That is simulated, and the best case.
+- **Less than that is harder to see.** Help on only the hardest quarter of the turns: 27% after three matches, 78% after twelve. Stopping only the worst blunders rarely shows at all, and most bots go unnoticed.
+- **It flags honest people.** 6 of 249 strong players passed the line over all their games. If 1 player in 100 copies every move, only about 3 flags in 10 are right after two or three matches. The dashboard always says how many honest players to expect among your flags.
 - **It was measured on strong players.** How often it's wrong for beginners isn't known.
 
 The method and all numbers: [app/docs/BENCHMARKS.md](../app/docs/BENCHMARKS.md#fair-play).

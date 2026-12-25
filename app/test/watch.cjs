@@ -134,9 +134,16 @@ async function videoFile(page, errors) {
   // A busy computer can leave a screen out of the recording, or be stuck on the last picture after a jump. That says
   // nothing about the page, so the test makes sure that the video shows what was drawn.
   await page.evaluate(([source, match, L, R]) => {
-    const small = () => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; return c.getContext('2d', { willReadFrequently: true }); }, seen = small(), meant = small(), draw = eval(source)(match, L, R);
-    // Only the lower part: nothing moves there.
-    window.shows = (v, t) => { seen.drawImage(v, 0, 0, 320, 180); draw(meant, t); const [a, b] = [seen, meant].map(g => g.getImageData(0, 125, 320, 55).data); let off = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 60) off++; return off < 0.01 * a.length; };
+    const W = 640, H = 110, small = () => { const c = document.createElement('canvas'); c.width = W; c.height = 360; return c.getContext('2d', { willReadFrequently: true }); }, draw = eval(source)(match, L, R);
+    // Only the lower part: nothing moves there. Lines of text differ by few pixels, some by one word, so it isn't enough
+    // to look like the screen that is meant: it must look more like it than like any other of the match.
+    const low = g => g.getImageData(0, 250, W, H).data, seen = small(), starts = match.map((_, i) => match.slice(0, i).reduce((a, [s]) => a + s, 0));
+    const screens = starts.map((s, i) => { const g = small(); draw(g, s + match[i][0] / 2); return low(g); });
+    window.shows = (v, t) => {
+      seen.drawImage(v, 0, 0, W, 360);
+      const a = low(seen), off = screens.map(b => { let n = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 60) n++; return n; }), is = starts.findLastIndex(s => s <= t);
+      return off[is] < 0.01 * a.length && off.every((n, i) => i === is || n > off[is]);
+    };
     window.jump = async (v, t) => { for (let k = 0; k < 4; k++) { v.pause(); v.currentTime = t + k / 50; for (let i = 0; i < 40; i++) { await new Promise(ok => { setTimeout(ok, 50); }); if (!v.seeking && shows(v, t)) return true; } } return false; };
   }, [drawer, MATCH, LEFT, RIGHT]);
   const record = async () => Buffer.from(await page.evaluate(async ([source, match, L, R, length]) => {

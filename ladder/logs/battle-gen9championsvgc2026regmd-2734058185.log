@@ -1,0 +1,219 @@
+|t:|1798161139
+|gametype|doubles
+|player|p1|Opponent|265|1618
+|player|p2|StockvishSalamence|1|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798161147
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798161178
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Sneasler|Fake Out|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|91/100
+|cant|p1b: Excadrill|flinch
+|move|p1a: Tyranitar|Knock Off|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|136/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[from] move: Knock Off|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p2b: Incineroar|126/172|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798161192
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|move|p1b: Excadrill|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|30/187
+|move|p2a: Sneasler|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Gengar|127/135|[from] Sandstorm
+|-damage|p2a: Sneasler|19/187|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798161220
+|switch|p2a: Incineroar|Incineroar, L50, M|126/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Excadrill|Iron Head|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|102/172
+|move|p1a: Gholdengo|Shadow Ball|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Gengar|119/135|[from] Sandstorm
+|-damage|p2a: Incineroar|92/172|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798161250
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Incineroar|Fake Out|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|81/100
+|cant|p1b: Excadrill|flinch
+|move|p2b: Gengar|Shadow Ball|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|3/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Incineroar|82/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798161251
+|switch|p2b: Sneasler|Sneasler, L50, M|19/187
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798161282
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Excadrill|High Horsepower|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|none
+|upkeep
+|
+|t:|1798161282
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|6
+|
+|t:|1798161300
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Excadrill|High Horsepower|p2a: Indeedee
+|-damage|p2a: Indeedee|97/154
+|-damage|p1b: Excadrill|65/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Sneasler|Close Combat|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798161323
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1a: Staraptor
+|-damage|p1a: Staraptor|28/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798161357
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tyranitar
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|22/100|[from] Sandstorm
+|-damage|p2b: Sneasler|8/187|[from] Sandstorm
+|-damage|p2a: Indeedee|88/154|[from] Sandstorm
+|upkeep
+|
+|t:|1798161370
+|switch|p1b: Excadrill|Excadrill, L50, F|65/100
+|turn|9
+|
+|t:|1798161393
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1b: Excadrill|Rock Slide|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Indeedee|move: Protect
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Staraptor|Tailwind||[still]
+|-fail|p1a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|16/100|[from] Sandstorm
+|-damage|p2a: Indeedee|79/154|[from] Sandstorm
+|upkeep
+|turn|10
+|
+|t:|1798161418
+|move|p2a: Indeedee|Protect||[still]
+|-fail|p2a: Indeedee
+|move|p1b: Excadrill|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Excadrill|48/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|win|Opponent

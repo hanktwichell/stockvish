@@ -1,0 +1,280 @@
+|t:|1798167227
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1793
+|player|p2|Opponent|169|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798167235
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798167238
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798167240
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798167244
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|82/100
+|cant|p2a: Sneasler|flinch
+|move|p1b: Annihilape|Rage Fist|p2a: Sneasler
+|-damage|p2a: Sneasler|33/100
+|
+|-heal|p2a: Sneasler|39/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798167246
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p2b: Dondozo|Order Up|p1a: Arcanine
+|-damage|p1a: Arcanine|93/202
+|-boost|p2b: Dondozo|atk|1
+|move|p1b: Annihilape|Rage Fist|p2b: Dondozo
+|-damage|p2b: Dondozo|90/100
+|
+|-heal|p2b: Dondozo|96/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|100/100|[from] item: Leftovers
+|-heal|p1a: Arcanine|105/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798167249
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Dondozo|Order Up|p1a: Rillaboom
+|-damage|p1a: Rillaboom|92/204
+|-boost|p2b: Dondozo|atk|1
+|
+|-heal|p1a: Rillaboom|104/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798167252
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p1a: Rillaboom|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|95/100
+|cant|p2b: Dondozo|flinch
+|
+|-heal|p2b: Dondozo|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|116/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798167254
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Raichu|Fake Out|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798167256
+|move|p1b: Raichu|Zap Cannon|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|15/100
+|-status|p2b: Dondozo|par
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|-damage|p1a: Rillaboom|104/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1798167257
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|9
+|
+|t:|1798167259
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|17/204
+|move|p2a: Tatsugiri|Muddy Water|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1798167259
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|turn|10
+|
+|t:|1798167262
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798167262
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|105/202
+|switch|p2b: Sneasler|Sneasler, L50, M|39/100
+|turn|11
+|
+|t:|1798167265
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|141/187
+|move|p2a: Tatsugiri|Muddy Water|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Annihilape|56/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|102/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|45/100
+|-heal|p1a: Annihilape|142/187|[from] drain|[of] p2a: Tatsugiri
+|
+|upkeep
+|turn|12
+|
+|t:|1798167268
+|move|p1b: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|-unboost|p2a: Tatsugiri|spa|2
+|faint|p1a: Annihilape
+|
+|upkeep
+|turn|13
+|
+|t:|1798167270
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|
+|upkeep
+|turn|14
+|
+|t:|1798167272
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Tatsugiri|Muddy Water|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798167274
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798167277
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Tatsugiri|Muddy Water|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798167279
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|5/100
+|move|p2a: Tatsugiri|Draco Meteor|p1b: Arcanine
+|-damage|p1b: Arcanine|12/202
+|-unboost|p2a: Tatsugiri|spa|2
+|
+|upkeep
+|turn|18
+|
+|t:|1798167281
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|19
+|
+|t:|1798167283
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|win|StockvishSalamence

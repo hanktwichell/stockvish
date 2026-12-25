@@ -1,0 +1,183 @@
+|t:|1798176082
+|gametype|doubles
+|player|p1|Opponent|1|1725
+|player|p2|StockvishSalamence|1|1858
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798176090
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798176092
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Kingambit
+|-status|p2b: Kingambit|brn
+|move|p2a: Arcanine|Head Smash|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p1b: Kingambit|Low Kick|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|32/202
+|
+|-damage|p2b: Kingambit|195/207 brn|[from] brn
+|upkeep
+|
+|t:|1798176092
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798176095
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p1a: Farigiraf|Grassy Seed
+|-boost|p1a: Farigiraf|def|1|[from] item: Grassy Seed
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|move|p1b: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|114/204
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2a: Rillaboom|126/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798176098
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|42/100
+|
+|-heal|p1b: Kingambit|48/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|138/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798176100
+|switch|p2a: Kingambit|Kingambit, L50, F|195/207 brn
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Annihilape
+|-damage|p2b: Annihilape|79/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|125/187|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|-heal|p2a: Kingambit|207/207 brn|[from] Grassy Terrain
+|-heal|p1b: Kingambit|54/100|[from] Grassy Terrain
+|-damage|p2a: Kingambit|195/207 brn|[from] brn
+|upkeep
+|
+|t:|1798176101
+|switch|p2b: Rillaboom|Rillaboom, L50, M|138/204
+|turn|5
+|
+|t:|1798176104
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1b: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|54/204
+|move|p2a: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|175/207 brn|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Kingambit|187/207 brn|[from] Grassy Terrain
+|-damage|p2a: Kingambit|175/207 brn|[from] brn
+|upkeep
+|
+|t:|1798176104
+|switch|p1b: Camerupt|Camerupt, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|32/202
+|turn|6
+|
+|t:|1798176106
+|detailschange|p1b: Camerupt|Camerupt-Mega, L50, F
+|-mega|p1b: Camerupt|Camerupt|Cameruptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Camerupt|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-heal|p2a: Kingambit|187/207 brn|[from] Grassy Terrain
+|-heal|p2b: Arcanine|44/202|[from] Grassy Terrain
+|-damage|p2a: Kingambit|175/207 brn|[from] brn
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798176108
+|move|p1b: Camerupt|Protect|p1b: Camerupt
+|-singleturn|p1b: Camerupt|Protect
+|move|p2b: Arcanine|Head Smash|p1b: Camerupt
+|-activate|p1b: Camerupt|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Camerupt
+|-activate|p1b: Camerupt|move: Protect
+|
+|-damage|p2a: Kingambit|163/207 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798176111
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Camerupt|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-damage|p2a: Kingambit|151/207 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798176113
+|move|p1a: Farigiraf|Helping Hand|p1b: Camerupt
+|-singleturn|p1b: Camerupt|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Camerupt|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

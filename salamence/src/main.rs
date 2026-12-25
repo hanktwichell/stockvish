@@ -8,6 +8,7 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
+use vgc::dex::{dex, Status};
 use vgc::position::{determinizations, team_choice_string, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::player::slot_keys;
@@ -24,6 +25,9 @@ fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().posit
 fn list(v: &Value, side: usize) -> &[Value] { v["sides"][side]["pokemon"].as_array().map_or(&[], |x| x) }
 fn name(p: &Value) -> String { p["baseSpecies"].as_str().or(p["species"].as_str()).unwrap_or("").to_string() }
 fn shown(p: &Value) -> bool { p["revealed"].as_bool().unwrap_or(true) || !p["active"].is_null() || p["fainted"].as_bool().unwrap_or(false) }
+
+/// Every third world, starting at `at`.
+fn short(w: usize, at: usize) -> bool { w % 3 == at }
 
 impl Table {
     /// Which two they have in the back, from what the preview made of their options, given the leads and who has shown up.
@@ -62,12 +66,29 @@ impl Table {
         }
         g.belief.odds[0]
     }
+    /// How long a sleeper still sleeps isn't known: Champions draws 2, 3 or 3 turns. Whatever `vgc::position` took, a third
+    /// of the worlds take 2 here, spread evenly, so that both cases are searched. After two turns it wakes for certain. Rest is
+    /// always 3 turns, so one that knows it is left alone.
+    fn naps(&mut self, v: &mut [Position]) {
+        for s in 0..2 {
+            let l = list(&self.state, s).iter().map(|p| (p["status"] == "slp").then(|| p["statusTurns"].as_i64().unwrap_or(0).max(0) as u8).filter(|t| *t <= 1)).collect::<Vec<_>>();
+            for (i, _) in l.iter().enumerate().filter(|x| x.1.is_some()) {
+                let at = self.r.next_u64() as usize % 3;
+                for (w, p) in v.iter_mut().enumerate() {
+                    let Some(k) = p.source_index[s].iter().position(|x| *x as usize == i) else { continue };
+                    let m = &mut p.battle.sides[s].mons[k];
+                    if m.status == Status::Slp && !m.moves[..m.nmoves as usize].iter().any(|x| dex().mv(*x).id == "rest") { m.status_turns = 3 - l[i].unwrap_or(0) - short(w, at) as u8; }
+                }
+            }
+        }
+    }
     /// Positions with the hidden sets filled in, equal ones merged.
     fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
-        let v = determinizations(&self.state, n, self.r.next_u64())?;
+        let mut v = determinizations(&self.state, n, self.r.next_u64())?;
+        self.naps(&mut v);
         let k = v[0].battle.request;
         let mut out: Vec<(f32, Position)> = vec![];
-        let same = |a: &Battle, b: &Battle| (0..2).all(|s| a.sides[s].n == b.sides[s].n && (0..a.sides[s].n as usize).all(|i| salamence::facts::key(&a.sides[s].mons[i]) == salamence::facts::key(&b.sides[s].mons[i])));
+        let same = |a: &Battle, b: &Battle| (0..2).all(|s| a.sides[s].n == b.sides[s].n && (0..a.sides[s].n as usize).all(|i| salamence::facts::key(&a.sides[s].mons[i]) == salamence::facts::key(&b.sides[s].mons[i]) && a.sides[s].mons[i].status_turns == b.sides[s].mons[i].status_turns));
         for p in v { if p.battle.request != k { continue; } match out.iter_mut().find(|q| same(&q.1.battle, &p.battle)) { Some(q) => q.0 += 1.0, None => out.push((1.0, p)) } }
         Ok(out)
     }
@@ -146,5 +167,26 @@ fn main() {
         };
         if say.contains(" odd") || say.contains("info error") { eprintln!("{say}"); }
         writeln!(out, "{say}").ok(); out.flush().ok();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
+    #[test]
+    fn a_third_of_the_worlds_wake_a_turn_early() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, games: HashMap::new(), theirs: vec![] };
+        for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
+            let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Incineroar", "slp"), mon("Garchomp", "")]}, {"pokemon": [mon("Sneasler", "slp"), mon("Kingambit", "")]}]});
+            let (mut all, mut early) = (0.0, [0.0; 2]);
+            for _ in 0..500 { for (w, p) in t.guesses(6).unwrap() {
+                all += w;
+                for s in 0..2 { let m = p.battle.sides[s].mons.iter().find(|m| m.status == Status::Slp).unwrap(); if m.status_turns + 1 == left { early[s] += w } else { assert_eq!(m.status_turns, left) } }
+            } }
+            for e in early { assert!((e / all - share).abs() < 0.03, "{slept} turns asleep, {moves:?}: {} of the worlds, not {share}", e / all) }
+        }
     }
 }

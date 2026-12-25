@@ -2178,7 +2178,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-24T15:34:34.000Z",
+ "trialsTo": "2026-12-25T01:07:54.000Z",
  "trials": [
   {
    "team": "Team A with Fake Out",
@@ -2186,13 +2186,13 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 110,
-   "l": 47,
+   "w": 182,
+   "l": 68,
    "now": {
-    "rating": 1944,
-    "se": 31,
-    "w": 110,
-    "l": 47
+    "rating": 1972,
+    "se": 25,
+    "w": 182,
+    "l": 68
    },
    "sim": null,
    "members": [
@@ -2300,6 +2300,127 @@
     }
    ],
    "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n"
+  },
+  {
+   "team": "Team A",
+   "version": "1.8",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 102,
+   "l": 37,
+   "now": {
+    "rating": 1842,
+    "se": 37,
+    "w": 102,
+    "l": 37
+   },
+   "sim": null,
+   "members": [
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Low Kick"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Sassy",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Liquidation",
+      "Last Respects",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Dragonite",
+     "mega": "Dragonite-Mega",
+     "item": "Dragoninite",
+     "ability": "Inner Focus",
+     "nature": "Modest",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Pulse",
+      "Tailwind",
+      "Heat Wave"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Dire Claw",
+      "Rock Slide",
+      "Close Combat",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
   },
   {
    "team": "Team A with Fake Out",
@@ -2549,13 +2670,13 @@
    "styles": true,
    "plan": null,
    "ended": null,
-   "w": 69,
-   "l": 43,
+   "w": 108,
+   "l": 65,
    "now": {
-    "rating": 1717,
-    "se": 35,
-    "w": 69,
-    "l": 43
+    "rating": 1727,
+    "se": 28,
+    "w": 108,
+    "l": 65
    },
    "sim": null,
    "members": [
@@ -2669,14 +2790,15 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 5,
-   "l": 8,
-   "now": null,
-   "sim": {
-    "wr": 57,
-    "se": 2.8,
-    "base": 62.5
+   "w": 27,
+   "l": 27,
+   "now": {
+    "rating": 1655,
+    "se": 49,
+    "w": 27,
+    "l": 27
    },
+   "sim": null,
    "members": [
     {
      "species": "Archaludon",
@@ -2788,14 +2910,15 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 6,
-   "l": 6,
-   "now": null,
-   "sim": {
-    "wr": 55.6,
-    "se": 2.8,
-    "base": 62.5
+   "w": 18,
+   "l": 33,
+   "now": {
+    "rating": 1568,
+    "se": 52,
+    "w": 18,
+    "l": 33
    },
+   "sim": null,
    "members": [
     {
      "species": "Archaludon",
@@ -2908,14 +3031,15 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 10,
-   "l": 4,
-   "now": null,
-   "sim": {
-    "wr": 55.6,
-    "se": 3,
-    "base": 62.5
+   "w": 35,
+   "l": 27,
+   "now": {
+    "rating": 1722,
+    "se": 46,
+    "w": 35,
+    "l": 27
    },
+   "sim": null,
    "members": [
     {
      "species": "Metagross",
@@ -3027,14 +3151,15 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 6,
-   "l": 6,
-   "now": null,
-   "sim": {
-    "wr": 49.5,
-    "se": 2.9,
-    "base": 62.5
+   "w": 30,
+   "l": 26,
+   "now": {
+    "rating": 1683,
+    "se": 48,
+    "w": 30,
+    "l": 26
    },
+   "sim": null,
    "members": [
     {
      "species": "Delphox",

@@ -6,6 +6,7 @@
 //   ladder/logs/ROOM.log         the battle log, turn by turn (Showdown's protocol, what its replay viewer plays)
 //   ladder/replays/ROOM.html     a replay file like Showdown's "Download replay": open it in a browser
 //   ladder/bo3.json              the best-of-three ladder's matches, from GAMES_DIR/../bo3/games (record-bo3.js)
+//   ladder/random.json           the random doubles ladder's games, from GAMES_DIR/../ditto/games (record-random.js)
 //   ladder/games/ROOM.json       the game's facts as data (teams, what each side revealed, ratings, result)
 // Opponents' user names are replaced with "Opponent": the repository is public. Everything else is as played.
 //
@@ -206,6 +207,8 @@ function main() {
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
   const bo3 = path.join(dir, '..', 'bo3', 'games');   // the best-of-three ladder's matches, if there are any
   if (fs.existsSync(bo3)) require('child_process').execFileSync(process.execPath, [path.join(OUT, 'record-bo3.js'), bo3], {stdio: 'ignore'});
+  const random = path.join(dir, '..', 'ditto', 'games');
+  if (fs.existsSync(random)) require('child_process').execFileSync(process.execPath, [path.join(OUT, 'record-random.js'), random], {stdio: 'ignore'});
   console.log(`recorded ${games.length} games`);
 }
 

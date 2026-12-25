@@ -25,13 +25,13 @@ assert.deepEqual(replayIds('Round 1,"https://replay.pokemonshowdown.com/gen9cham
 assert.equal(toId('Ann! <b>'), 'annb');
 
 /* A checker that finds what the test tells it to */
-const evidence = new Map<string, number>(); let checks = 0;
+const evidence = new Map<string, number>(); let checks = 0, version = 'v1', hold = false;
 const fake: any = {
   async ask(op: string, m: any) {
-    if (op === 'hello') return { version: 'v1', formats: ['M-D'], study: { least: 50, made: 'now', people: { phi: 1.7, tau: 0.035, count: 249, highest: [2.87, 2.71, 2.68, 2.66, 2.49, 2.42, 2.1] }, groups: [], power: [{ name: 'x', by: [[1, 34], [3, 92]] }, { name: 'half', by: [[3, 17], [12, 65]] }] } };
+    if (op === 'hello') return { version, formats: ['M-D'], study: { least: 50, made: 'now', people: { phi: 1.7, tau: 0.035, count: 249, highest: [2.87, 2.71, 2.68, 2.66, 2.49, 2.42, 2.1] }, groups: [], power: [{ name: 'x', by: [[1, 34], [3, 92]] }, { name: 'half', by: [[3, 17], [12, 65]] }] } };
     const names = (l: string) => [...l.matchAll(/^\|player\|p\d\|([^|]*)/gm)].map(x => x[1]);
     if (op === 'read') { const p = names(m.log); return { format: 'Reg M-D (Bo3)', formatId: 'mdbo3', players: p, winner: /\|win\|(.*)/.exec(m.log)?.[1], playedAt: Number(/\|t:\|(\d+)/.exec(m.log)![1]) * 1000, turns: 1, best: 3, key: matchKey(p, [['a'], ['b']]), why: m.log.includes('showteam') ? '' : 'closed team sheets' }; }
-    if (op === 'check') { checks++; const p = names(m.games[0].log); return { left: [], people: p.map((name, s) => ({ name, games: m.games.map((g: any) => ({ id: g.id, side: s, opponent: p[1 - s], decisions: 12 })), decisions: 12, excess: evidence.get(toId(name)) ?? 0, variance: 3.7, open: 10, givenUp: 8, picks: 20, skipped: {}, turns: [{ gameId: m.games[0].id, side: s, opponent: p[1 - s], turn: 1, played: ['<img src=x>'], engine: ['B'], cost: 1, human: 5, bits: 1 }] })) }; }
+    if (op === 'check') { checks++; while (hold) await new Promise(r => setTimeout(r, 20)); const p = names(m.games[0].log); return { left: [], people: p.map((name, s) => ({ name, games: m.games.map((g: any) => ({ id: g.id, side: s, opponent: p[1 - s], decisions: 12 })), decisions: 12, excess: evidence.get(toId(name)) ?? 0, variance: 3.7, open: 10, givenUp: 8, picks: 20, skipped: {}, turns: [{ gameId: m.games[0].id, side: s, opponent: p[1 - s], turn: 1, played: ['<img src=x>'], engine: ['B'], cost: 1, human: 5, bits: 1 }] })) }; }
     if (op === 'account') { const l = m.looks.at(-1), z = l.excess / Math.sqrt(1.7 * l.variance + (0.035 * l.decisions) ** 2); return { z, corrected: z, oneIn: z >= 2.33 ? 36 : 3, caught: 2, followed: 30 }; }
     if (op === 'view') return { turn: m.turn };
   }, stop() {},
@@ -103,11 +103,26 @@ evidence.set('gus', 0.5); const more = await service.add({ log: log('Gus', 'Ivy'
 assert.equal(db.get("SELECT status FROM accounts WHERE id='gus'")!.status, 'none', 'a closed case stays closed without much more evidence');
 evidence.set('gus', 12); const lots = await service.add({ log: log('Gus', 'Jo', { n: 3 }), source: 't', last: true }); await until(() => db.get("SELECT status FROM accounts WHERE id='gus'")!.status === 'new', 'clearly more evidence opens it again'); void lots;
 
+/* A new detector measures on another scale: old and new numbers are never added up */
+version = 'v2'; hold = true; await (service as any).hello();
+const gus = () => db.get("SELECT * FROM accounts WHERE id='gus'")!;
+assert.equal(gus().corrected, null); assert.equal(gus().matches, 0); assert.equal(service.looks('gus').length, 0, 'old results wait for their new check'); assert.equal(gus().status, 'new', 'the case stays');
+assert.equal((await call('/api/accounts/gus', { cookie: rae.cookie })).v.matches.length, 0);
+for (const k of ['gus']) evidence.set(k, 3); hold = false; await until(() => !db.get("SELECT 1 FROM matches WHERE version='v1'"), 'all are checked again'); await until(() => gus().matches === 3, 'and count again');
+assert.ok(Math.abs(service.looks('gus').at(-1)!.excess - 9) < 1e-9, 'only new numbers');
+
 /* Forgetting */
 assert.equal(service.forget(Date.now() + 91 * DAY) > 0, true); assert.ok(db.get("SELECT 1 FROM accounts WHERE id='gus'"), 'an open case stays'); assert.equal(db.get("SELECT 1 FROM matches WHERE id=?", a1.match), undefined, 'the rest goes'); await until(() => !db.get("SELECT 1 FROM accounts WHERE id='cat'"), 'accounts without matches go too');
 const back = await call('/api/login', { body: { name: 'Ada', password: 'long enough password' } });
 assert.equal((await call('/api/accounts/gus', { cookie: back.cookie, method: 'DELETE', body: {} })).status, 200);
 const all = JSON.stringify(['accounts', 'results', 'games', 'matches', 'notes', 'audit', 'links'].map(x => db.all(`SELECT * FROM ${x}`))); assert.ok(!/gus/i.test(all), 'nothing keeps the name'); assert.match(all, /Removed player/); assert.ok(db.get("SELECT 1 FROM results WHERE account='hal'"), 'the opponent keeps their result');
 db.run("UPDATE matches SET state='waiting', due=0"); await until(() => !db.get("SELECT 1 FROM matches WHERE state<>'done' AND state<>'not checked'"), 'checked again'); assert.ok(!db.get("SELECT 1 FROM accounts WHERE id LIKE 'removed%'"), 'a removed player gets no new account');
+/* The demo's link opens it as often as needed, and only the demo's */
+db.run("INSERT INTO users (name,pass,role,created) VALUES ('Demo','','admin',0)");
+const demo = makeServer({ db, service, auth, hooks, demo: 'link' }); await new Promise<void>(r => demo.listen(0, '127.0.0.1', r));
+const open = async (to: string, token: string) => (await fetch(`${to}/api/demo`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })).status, there = `http://127.0.0.1:${(demo.address() as AddressInfo).port}`;
+assert.deepEqual([await open(there, 'link'), await open(there, 'link'), await open(there, 'guess'), await open(there, ''), await open(base, 'link'), await open(base, '')], [200, 200, 401, 401, 401, 401]);
+assert.equal((await call('/api/login', { body: { name: 'Demo', password: '' } })).status, 400, 'no password fits the demo account'); demo.close(); demo.closeAllConnections();
+
 service.stop(); hooks.stop(); server.close(); server.closeAllConnections(); ear.close(); ear.closeAllConnections();
 console.log('Logs, matches, cases, access, API, webhooks, export and deletion passed.');

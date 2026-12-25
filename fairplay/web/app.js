@@ -52,6 +52,7 @@ async function signIn() {
     } catch (e) { main.innerHTML = `<h1>This link doesn’t work</h1><p>${esc(e.message)}</p>`; pending = null; return; }
   }
   if (state.setup) { main.innerHTML = '<h1>Almost there</h1><p>Open the set-up link that the terminal shows. Only whoever started this service can create the first account.</p>'; return; }
+  if (state.demo) { main.innerHTML = '<h1>This is the demo</h1><p>Open the link that the terminal shows. It works for as long as the demo runs, in any browser on this computer.</p>'; return; }
   onSubmit(form('Sign in', 'For the named reviewers of this event or site.', '<label for="name">Name</label><input id="name" name="name" required autocomplete="username"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password">', 'Sign in'), v => enter('/api/login', v));
 }
 
@@ -103,7 +104,7 @@ function curves(a, study, variance) {
     <figcaption><span class="key"><i></i>strong people</span><span class="key"><i class="engines"></i>engines on their own</span><span class="key"><i class="followers"></i>people following Stockvish every turn</span> with ${n(t, 'turn')} like these</figcaption></figure>`;
 }
 const plays = l => l.filter(x => !x.endsWith(': —')).map(x => `<span class="play">${esc(x)}</span>`).join('');
-const bits = b => `${b >= .05 ? '+' : b <= -.05 ? '−' : ''}${Math.abs(b).toFixed(1)}`;
+const bits = b => `${b >= .005 ? '+' : b <= -.005 ? '−' : ''}${Math.abs(b).toFixed(2)}`;
 
 const sorted = m => [...m.turns].sort((p, q) => q.bits - p.bits);
 const turnRow = (m, t) => { const game = m.games.findIndex(g => g.id === t.gameId) + 1; return `<tr><td class="nowrap">Game ${game}, turn ${t.turn}<span class="sub"><button class="plain" data-turn="${t.turn}" data-game="${esc(t.gameId)}" data-side="${t.side}" data-match="${m.id}">See the position</button></span></td><td data-is="Played">${plays(t.played)}${t.frees ? '<span class="sub">leaves a Choice lock</span>' : ''}</td><td data-is="Engine’s best">${plays(t.engine)}</td><td class="num" data-is="Gave up">${t.cost.toFixed(1)}</td><td class="num" data-is="People play it">${t.human < 1 ? 'under 1' : t.human}%</td><td class="num" data-is="Evidence">${bits(t.bits)}</td></tr>`; };
@@ -112,13 +113,13 @@ function matchBlock(m, first) {
   return `<details${first ? ' open' : ''}><summary><b>Against ${esc(m.opponent)}</b> <span class="sub">${[m.event && esc(m.event), day(m.played), n(m.decisions, 'judged turn'), `evidence ${bits(bigger)}`].filter(Boolean).join(' · ')}</span></summary>
     <p class="small">${m.games.map((g, i) => g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">Replay of game ${i + 1}</a>` : `Game ${i + 1}: ${esc(g.source)}`).join(' · ')}</p>
     ${m.games.some(g => g.source === 'uploaded file') ? '<p class="small">Uploaded logs aren’t confirmed by Showdown: anyone could have edited them. Ask for the replay link before you rely on them.</p>' : ''}
-    <div class="scroll"><table class="turns"><tr><th>When</th><th>Played</th><th>Engine’s best</th><th class="num" title="Win chance given up against the engine’s best, in points">Gave up</th><th class="num" title="How likely a strong person is to play it here">People play it</th><th class="num" title="1 = twice as likely from an engine as from a person, beyond what people give by chance">Evidence</th></tr>${by.slice(0, 6).map(t => turnRow(m, t)).join('')}</table></div>
+    <div class="scroll"><table class="turns"><tr><th>When</th><th>Played</th><th>Engine’s best</th><th class="num" title="Win chance given up against the engine’s best, in points">Gave up</th><th class="num" title="How likely a strong person is to play it here">People play it</th><th class="num" title="How much this play speaks for an engine’s help, beyond what people give by chance. It counts more on turns where people often go wrong.">Evidence</th></tr>${by.slice(0, 6).map(t => turnRow(m, t)).join('')}</table></div>
     ${by.length > 6 ? `<button class="plain" data-more="${m.id}">Show the other ${n(by.length - 6, 'turn')}, down to the most human</button>` : ''}
     ${skipped.length ? `<p class="small muted">Not judged: ${skipped.map(([w, k]) => `${n(k, 'turn')} (${esc(w)})`).join(', ')}.</p>` : ''}</details>`;
 }
 
 async function account(id) {
-  const d = await api(`/api/accounts/${id}`), a = d.account, f = finding(a, d.study?.least), sum = k => d.matches.reduce((t, m) => t + m[k], 0), open = sum('open');
+  const d = await api(`/api/accounts/${id}`), a = d.account, f = finding(a, d.study), sum = k => d.matches.reduce((t, m) => t + m[k], 0), open = sum('open');
   const avg = k => open ? d.matches.reduce((t, m) => t + (m[k] ?? 0) * m.open, 0) / open : null, top = d.study?.groups.find(g => g.key === 'top'), given = avg('given_up'), picks = avg('picks');
   return () => {
     main.innerHTML = `<p><a href="#review">All accounts</a></p><div class="account"><section><h1>${esc(a.name)}</h1>
@@ -241,7 +242,7 @@ async function settings() {
 async function help() {
   const { study } = await api('/api/overview');
   return () => { main.innerHTML = `<h1>How to read this</h1>
-    <h2>What the score is</h2><p>For each turn the check asks: would an engine make this choice more often than a strong person would, here? Good moves that everyone finds count for nothing. The score adds this up over an account’s matches. A usual strong player scores 0, and two out of three are between −1 and 1. From ${REVIEW_AT} an account comes up for review.</p>
+    <h2>What the score is</h2><p>For each turn the check asks: does this choice look more like a strong person’s, or like one by somebody who sometimes asks an engine? Good moves that everyone finds count for nothing, human ones say little, and turns where people often go wrong count more. The score adds this up over an account’s matches. A usual strong player scores 0, and two out of three are between −1 and 1. From ${REVIEW_AT} an account comes up for review.</p>
     <p>Under ${LEAST} judged turns there is no score. A turn isn’t judged when the log doesn’t show the whole choice, for example when a Pokémon fainted before it acted.</p>
     <h2>Two corrections</h2><p><b>Looking again and again.</b> An account checked after every match gets many chances to be unlucky, so its score is brought down to what would be as unusual in a single look.</p><p><b>Many accounts.</b> Check enough people and some honest ones score high. The list always says how many to expect.</p>
     <h2>What it can’t tell you</h2><ul>${limits(study).map(l => `<li>${l}</li>`).join('')}</ul>

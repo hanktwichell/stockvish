@@ -1,0 +1,314 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734127147",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T04:59:30.000Z",
+ "version": "1.8",
+ "arm": "ace3",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734127147",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1916,
+  "ratingAfter": 1886,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Glimmora",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1723,
+  "preview": [
+   "Salamence",
+   "Arcanine-Hisui",
+   "Indeedee",
+   "Milotic",
+   "Metagross",
+   "Sneasler"
+  ],
+  "brought": [
+   "Sneasler",
+   "Indeedee",
+   "Salamence"
+  ],
+  "leads": [
+   "Sneasler",
+   "Indeedee"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee",
+    "moves": [
+     "Expanding Force"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=mem-v1.8.json:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1:path=v1.8/engine",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 14572 value 0.462",
+    "oppbring {\"mons\":[{\"name\":\"Salamence\",\"lead\":0.269,\"bring\":0.601},{\"name\":\"Arcanine-Hisui\",\"lead\":0.225,\"bring\":0.570},{\"name\":\"Indeedee\",\"lead\":0.247,\"bring\":0.598},{\"name\":\"Milotic\",\"lead\":0.266,\"bring\":0.580},{\"name\":\"Metagross\",\"lead\":0.482,\"bring\":0.876},{\"name\":\"Sneasler\",\"lead\":0.512,\"bring\":0.775}],\"leads\":[{\"lead\":[\"Metagross\",\"Sneasler\"],\"p\":0.209},{\"lead\":[\"Milotic\",\"Sneasler\"],\"p\":0.086},{\"lead\":[\"Salamence\",\"Sneasler\"],\"p\":0.085},{\"lead\":[\"Milotic\",\"Metagross\"],\"p\":0.080},{\"lead\":[\"Indeedee\",\"Sneasler\"],\"p\":0.069}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2645",
+     "p": 0.362
+    },
+    {
+     "choice": "team 2614",
+     "p": 0.338
+    },
+    {
+     "choice": "team 2346",
+     "p": 0.243
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.026
+    },
+    {
+     "choice": "team 4612",
+     "p": 0.018
+    },
+    {
+     "choice": "team 4625",
+     "p": 0.013
+    }
+   ],
+   "memory": 14
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 50231 rows 79 cols 62 dets 4 value 0.411 time 2004 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 2 1",
+     "p": 0.589
+    },
+    {
+     "choice": "move 1 1 mega, move 4",
+     "p": 0.409
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.970",
+    "sims 44686 rows 54 cols 62 dets 4 value 0.747 time 2004 human 0.873"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.951
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.048
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 121400 rows 2 cols 1 dets 4 value 0.048 time 2012 human 0.873"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.970",
+    "sims 48210 rows 49 cols 79 dets 4 value 0.076 time 2004 human 0.873"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1",
+     "p": 0.669
+    },
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.078
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.074
+    },
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.07
+    },
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.069
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.041
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.967",
+    "sims 89673 rows 30 cols 39 dets 4 value 0.036 time 2001 human 0.871"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.336
+    },
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.253
+    },
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.131
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.126
+    },
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.097
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.057
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

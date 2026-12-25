@@ -28,8 +28,8 @@ const factoryFor = (id: string) => {
   if (!factories.has(id)) { const p = loadUsage(id).then(u => new SetFactory(id, u)); p.catch(() => factories.delete(id)); factories.set(id, p); }
   return factories.get(id)!;
 };
-/** The regulations in the study's data (app/docs/BENCHMARKS.md, "Fair play"). Others are refused until they are measured, even where the engine can play them. */
-const MEASURED: string[] = (fairStudy as { formats?: string[] }).formats || ['gen9championsvgc2026regmc', 'gen9championsvgc2026regmd'];
+/** The regulations in the study's data, as the model file lists them. Others are refused until they are measured, even where the engine can play them. */
+const MEASURED: string[] = fairStudy.formats;
 const formatOf = (id: string) => { try { return getFormat(id.replace(/bo3$/, '')); } catch { return null; } };
 
 export interface GameIn { id: string; log: string; format?: string }
@@ -70,8 +70,9 @@ function view({ log, format, turn }: { log: string; format?: string; turn: numbe
 
 /** An account's score over all its matches: as it stands, and corrected for having looked after every match. */
 function account({ looks, seed }: { looks: Look[]; seed: string }) {
-  const { phi, tau } = fairStudy.people, last = looks.at(-1), now = scoreOf(last?.excess ?? 0, last?.variance ?? 0, last?.decisions ?? 0);
-  const z = corrected(looks, { phi, tau, seed, tail });
+  // The last two are the App project's figures of 25 December 2026, for a model file from before it listed them.
+  const { phi, tau, turn_phi = 1.38, skew = 1.49 } = fairStudy.people as typeof fairStudy.people & { turn_phi?: number; skew?: number }, last = looks.at(-1), now = scoreOf(last?.excess ?? 0, last?.variance ?? 0, last?.decisions ?? 0);
+  const z = corrected(looks, { phi, tau, seed, tail, turn_phi, skew });
   // scoreOf() on a player whose score is exactly z gives the "one in" that goes with it.
   const oneIn = z === null ? 1 : scoreOf(z, 1 / phi, 1e-9).oneIn;
   return { z: now.z, corrected: z, oneIn, caught: now.caught, followed: now.followed };

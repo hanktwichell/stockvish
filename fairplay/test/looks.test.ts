@@ -10,21 +10,31 @@ const { people: model, variance } = JSON.parse(readFileSync(new URL('../../app/s
 const phi = Number(process.argv[2]) || model.phi, tau = Number(process.argv[3]) || model.tau;
 let a = 12345; const u = () => { a = (Math.imul(a, 1103515245) + 12345) & 0x7fffffff; return (a + 0.5) / 0x7fffffff; };
 const normal = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u());
-const o = { phi, tau, tail };
+const SKEW = model.skew ?? 1.49, TURN_SPREAD = model.turn_phi ?? 1.38, o = { phi, tau, tail, skew: SKEW, turn_phi: TURN_SPREAD };
 
 assert.ok(Math.abs(scoreFor(tail(2.33), tail) - 2.33) < 1e-3);
 assert.equal(corrected([], { ...o, seed: 'x' }), null); assert.equal(corrected([{ decisions: 7, excess: 9, variance: 2 }], { ...o, seed: 'x' }), null, 'too few turns');
 const one: Look = { decisions: 40, excess: 8, variance: 12 }, z = 8 / Math.sqrt(phi * 12 + (tau * 40) ** 2);
 assert.ok(Math.abs(corrected([one], { ...o, seed: 'x' })! - z) < 1e-9, 'one look needs no correction');
 
-const N = 1500, MATCHES = 20, TURNS = 13;
-let naive = 0, fixed = 0;
+/**
+ * Honest accounts, turn by turn: each turn's evidence is skewed (a shifted gamma), turns of one match share an effect, and people differ in style.
+ * Not the way looks.ts draws them, so this tests its shortcuts too. The skew and the spreads are the App project's for 249 honest people.
+ */
+const N = 3000, MATCHES = 20, TURNS = 12, shape = 4 / SKEW ** 2;
+const gamma = (): number => { const d = shape - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { const x = normal(), v = (1 + c * x) ** 3; if (v > 0 && Math.log(u()) < x * x / 2 + d - d * v + d * Math.log(v)) return d * v; } };
+const turnSd = Math.sqrt(Math.min(TURN_SPREAD, phi) * variance), matchSd = Math.sqrt(Math.max(0, phi - TURN_SPREAD) * variance * TURNS);
+let naive = 0, fixed = 0, first = 0, last = 0;
 for (let i = 0; i < N; i++) {
-  const style = tau * normal(), looks: Look[] = []; let s = 0;
-  for (let k = 1; k <= MATCHES; k++) { s += style * TURNS + Math.sqrt(phi * variance * TURNS) * normal(); looks.push({ decisions: k * TURNS, excess: s, variance: variance * TURNS * k }); }
-  const top = Math.max(...looks.map(l => l.excess / Math.sqrt(phi * l.variance + (tau * l.decisions) ** 2)));
-  if (top >= 2.33) naive++;
-  if (top >= 2.2 && corrected(looks, { ...o, seed: String(i) })! >= 2.33) fixed++;
+  const style = tau * normal(), looks: Look[] = []; let s = 0, top = -9, z = 0;
+  for (let k = 1; k <= MATCHES; k++) {
+    for (let t = 0; t < TURNS; t++) s += style + turnSd * (gamma() - shape) / Math.sqrt(shape);
+    s += matchSd * normal(); looks.push({ decisions: k * TURNS, excess: s, variance: variance * TURNS * k });
+    z = s / Math.sqrt(phi * variance * TURNS * k + (tau * k * TURNS) ** 2); top = Math.max(top, z); if (k === 1 && z >= 2.33) first++;
+  }
+  if (z >= 2.33) last++; if (top >= 2.33) naive++;
+  if (top >= 2.33 && corrected(looks, { ...o, seed: String(i) })! >= 2.33) fixed++;
 }
-console.log(`Honest accounts that came up over ${MATCHES} matches: ${(100 * naive / N).toFixed(1)}% uncorrected, ${(100 * fixed / N).toFixed(1)}% corrected (one look: 1.0%).`);
-assert.ok(naive > 1.4 * fixed, 'looking often does raise false alarms'); assert.ok(fixed / N < 0.018, 'and the correction brings them back');
+const pc = (x: number) => `${(100 * x / N).toFixed(1)}%`;
+console.log(`Honest accounts at 2.33 or more: ${pc(first)} in one look after 1 match, ${pc(last)} in one look after ${MATCHES}; in any of ${MATCHES} looks ${pc(naive)} uncorrected, ${pc(fixed)} corrected.`);
+assert.ok(naive > 1.4 * fixed, 'looking often does raise false alarms'); assert.ok(fixed / N < 0.022, 'and the correction brings them back to about one look\'s');

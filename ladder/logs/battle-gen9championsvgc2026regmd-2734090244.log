@@ -1,0 +1,190 @@
+|t:|1798167188
+|gametype|doubles
+|player|p1|Opponent|1|1688
+|player|p2|StockvishSalamence|1|1777
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798167196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798167198
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|96/204
+|
+|-heal|p2b: Rillaboom|108/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798167200
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1a: Indeedee|Psyshock|p2b: Raichu
+|-damage|p2b: Raichu|65/137
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-heal|p2b: Raichu|73/137|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798167203
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|96/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Kingambit|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2b: Raichu|81/137|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798167206
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|-heal|p2b: Raichu|89/137|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798167208
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Drain Punch|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Annihilape|156/187|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|-heal|p2a: Annihilape|167/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798167211
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|108/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798167213
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|77/100
+|cant|p1a: Raichu|flinch
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Rillaboom|120/204|[from] Grassy Terrain
+|-heal|p2a: Annihilape|178/187|[from] Grassy Terrain
+|-heal|p1a: Raichu|83/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798167216
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p1b: Kingambit|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|84/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|130/187|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|97/187
+|-status|p2a: Annihilape|par
+|
+|-heal|p2a: Annihilape|108/187 par|[from] Grassy Terrain
+|-heal|p1a: Raichu|89/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798167216
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798167218
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p2a: Annihilape|119/187 par|[from] Grassy Terrain
+|-heal|p1a: Raichu|95/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798167221
+|move|p1a: Raichu|Zap Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|23/187 par
+|move|p1b: Sneasler|Rock Slide|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Annihilape|16/187 par
+|-damage|p2b: Arcanine|112/202
+|move|p2b: Arcanine|Head Smash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishSalamence

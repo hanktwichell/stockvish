@@ -1,0 +1,216 @@
+|t:|1798162641
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1611
+|player|p2|Opponent|265|1598
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798162649
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798162651
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Sneasler|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|90/100
+|cant|p2b: Excadrill|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Incineroar|162/172|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798162655
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|165/187|[from] Sandstorm
+|-damage|p1b: Incineroar|152/172|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798162659
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|33/187
+|move|p1a: Sneasler|Close Combat|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Excadrill
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Incineroar|Throat Chop|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|81/100
+|-start|p2a: Tyranitar|Throat Chop|[silent]
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|22/187|[from] Sandstorm
+|-damage|p1b: Incineroar|142/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798162661
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|4
+|
+|t:|1798162664
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Close Combat|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Incineroar|Flare Blitz|p2b: Staraptor
+|-damage|p2b: Staraptor|62/100
+|-damage|p1b: Incineroar|119/172|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|57/100|[from] Sandstorm
+|-damage|p1a: Sneasler|11/187|[from] Sandstorm
+|-damage|p1b: Incineroar|109/172|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798162667
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|move|p2b: Staraptor|Close Combat|p1b: Gengar
+|-immune|p1b: Gengar
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|33/100
+|-status|p2b: Staraptor|par
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798162670
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|14/100 par
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Gholdengo|Shadow Ball|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798162671
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|7
+|
+|t:|1798162673
+|switch|p1b: Incineroar|Incineroar, L50, F|109/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-boost|p2b: Staraptor|atk|1
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798162675
+|switch|p2b: Tyranitar|Tyranitar, L50, F|81/100
+|switch|p1b: Gengar|Gengar-Mega, L50, F|135/135
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|8
+|
+|t:|1798162678
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Gengar|Shadow Ball|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|move|p1a: Regidrago|Dragon Energy|p2b: Tyranitar|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-damage|p2b: Tyranitar|10/100
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Gengar|127/135|[from] Sandstorm
+|-damage|p1a: Regidrago|231/275|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798162681
+|move|p1b: Gengar|Shadow Ball|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|1/100
+|move|p2b: Tyranitar|Knock Off|p1a: Regidrago
+|-damage|p1a: Regidrago|17/275
+|-enditem|p1a: Regidrago|Life Orb|[from] move: Knock Off|[of] p2b: Tyranitar
+|move|p2a: Gholdengo|Make It Rain|p1b: Gengar|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Gengar|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Regidrago
+|faint|p1b: Gengar
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|win|Opponent

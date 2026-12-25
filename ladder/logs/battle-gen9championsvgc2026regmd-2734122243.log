@@ -1,0 +1,227 @@
+|t:|1798173726
+|gametype|doubles
+|player|p1|Opponent|102|1754
+|player|p2|StockvishSalamence|1|1840
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798173734
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798173738
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|59/137
+|-damage|p2b: Arcanine|162/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798173738
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798173741
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Annihilape
+|-immune|p2b: Annihilape
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798173743
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Dire Claw|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Annihilape|Drain Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|62/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173744
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|4
+|
+|t:|1798173746
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|178/204
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|190/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798173749
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Rillaboom|Wood Hammer|p2b: Annihilape
+|-damage|p2b: Annihilape|69/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|115/187|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|55/100|[from] Recoil
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|none
+|-heal|p1b: Rillaboom|60/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|126/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173749
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|162/202
+|turn|6
+|
+|t:|1798173753
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Annihilape
+|-damage|p2b: Annihilape|41/187
+|-damage|p1b: Rillaboom|47/100|[from] Recoil
+|move|p2b: Annihilape|Drain Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Annihilape|90/187|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Arcanine|174/202|[from] Grassy Terrain
+|-heal|p2b: Annihilape|101/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173753
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|7
+|
+|t:|1798173755
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Arcanine
+|move|p2b: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Annihilape|112/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798173757
+|move|p1b: Kingambit|Sucker Punch|p2b: Annihilape
+|-damage|p2b: Annihilape|60/187
+|move|p1a: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|12/187
+|-status|p2b: Annihilape|psn
+|move|p2b: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2b: Annihilape|116/187 psn|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|-damage|p2b: Annihilape|93/187 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798173760
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Annihilape|Drain Punch|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Annihilape|70/187 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798173762
+|move|p1a: Sneasler|Swords Dance|p1a: Sneasler
+|-boost|p1a: Sneasler|atk|2
+|move|p2b: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|29/100
+|-heal|p2b: Annihilape|125/187 psn|[from] drain|[of] p1a: Sneasler
+|
+|-damage|p2b: Annihilape|102/187 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798173765
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Annihilape|Rage Fist|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Annihilape|79/187 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798173767
+|move|p1a: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|10/187 psn
+|move|p2b: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishSalamence
