@@ -1,0 +1,222 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734088267",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T02:46:46.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734088267",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+  "ratingBefore": 1669,
+  "ratingAfter": 1682,
+  "preview": [
+   "Basculegion",
+   "Kingambit",
+   "Raichu",
+   "Incineroar",
+   "Salamence",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Raichu"
+  ],
+  "leads": [
+   "Kingambit",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Swords Dance",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1539,
+  "preview": [
+   "Charizard",
+   "Garchomp",
+   "Basculegion-F",
+   "Pelipper",
+   "Archaludon",
+   "Golisopod"
+  ],
+  "brought": [
+   "Basculegion-F",
+   "Pelipper",
+   "Garchomp",
+   "Golisopod"
+  ],
+  "leads": [
+   "Basculegion-F",
+   "Pelipper"
+  ],
+  "revealed": [
+   {
+    "species": "Basculegion-F",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "Hurricane"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2316",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.698",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.429,\"bring\":0.736},{\"name\":\"Garchomp\",\"lead\":0.382,\"bring\":0.642},{\"name\":\"Basculegion-F\",\"lead\":0.175,\"bring\":0.528},{\"name\":\"Pelipper\",\"lead\":0.403,\"bring\":0.777},{\"name\":\"Archaludon\",\"lead\":0.267,\"bring\":0.776},{\"name\":\"Golisopod\",\"lead\":0.343,\"bring\":0.541}],\"leads\":[{\"lead\":[\"Charizard\",\"Garchomp\"],\"p\":0.141},{\"lead\":[\"Charizard\",\"Pelipper\"],\"p\":0.116},{\"lead\":[\"Charizard\",\"Golisopod\"],\"p\":0.106},{\"lead\":[\"Garchomp\",\"Golisopod\"],\"p\":0.096},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.093}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2316",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 78683 rows 54 cols 62 dets 4 value 0.827 time 2093 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 1 mega",
+     "p": 0.871
+    },
+    {
+     "choice": "move 1 1, move 1 2 mega",
+     "p": 0.111
+    },
+    {
+     "choice": "move 1 2, move 1 2 mega",
+     "p": 0.017
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 65330 rows 38 cols 61 dets 4 value 0.941 time 2030 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 64772 rows 46 cols 36 dets 4 value 0.999 time 2003 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.998",
+    "sims 116507 rows 46 cols 30 dets 4 value 1.000 time 2007 human 0.898"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.985
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
