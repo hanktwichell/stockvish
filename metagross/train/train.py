@@ -16,7 +16,7 @@ a = ap.parse_args()
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
 torch.set_num_threads(4)
 here = os.path.dirname(os.path.abspath(__file__))
-net = Net(tables(os.path.join(here, 'tables.bin')), d=a.d, layers=a.layers)
+net = Net(tables(os.path.join(here, 'tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
 if a.init: net.load_state_dict(torch.load(a.init))
 maps = [np.memmap(f, dtype=REC, mode='r') for f in a.files]
 train = [m[:int(len(m) * 0.98)] for m in maps]; held = np.concatenate([m[int(len(m) * 0.98):] for m in maps])
