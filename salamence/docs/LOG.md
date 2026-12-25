@@ -309,3 +309,6 @@ The candidate is the middle one, `people=ladder:ph=0.6:pe=0:ps=0:cap=0.5`. What 
 don't play perfectly, and an engine is not one, so here it only has to do no harm: v1.3 goes to the final match with at least 357 wins (2.5 points under v1.2's score).
 The final match on the locked teams then decides against both engines, again beside v1.2's same games: v1.3 is released if it isn't shown to be worse (the
 difference's interval reaches 0 or above, and at most 2.5 points under).
+
+**Development match (23:50 UTC): 374-226 against `dragonite17`, 62.3% [58.6, 66.0]**, v1.2 372 on the same games: +0.3 [-4.8, +5.5]. No harm, as asked
+(357), and no gain against this engine that shows. The final match started 23:51 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`.
