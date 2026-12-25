@@ -1,0 +1,139 @@
+|t:|1798192801
+|gametype|doubles
+|player|p1|Opponent|102|1872
+|player|p2|StockvishDragonite|170|2023
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798192809
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798192812
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Regidrago|Draco Meteor|p2b: Ninetales
+|-immune|p2b: Ninetales
+|move|p2b: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|17/100
+|-damage|p1b: Sneasler|44/100
+|move|p1b: Sneasler|Gunk Shot|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|77/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798192814
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Regidrago|Draco Meteor|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Ceruledge
+|move|p2b: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798192817
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|3
+|
+|t:|1798192819
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|34/160
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798192820
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|-status|p1b: Primarina|psn
+|turn|4
+|
+|t:|1798192823
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|40/100 psn
+|move|p1b: Primarina|Hyper Voice|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|67/207
+|-damage|p1b: Primarina|31/100 psn|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Primarina|18/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798192825
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798192827
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishDragonite

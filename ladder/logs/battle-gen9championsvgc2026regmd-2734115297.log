@@ -1,0 +1,127 @@
+|t:|1798172260
+|gametype|doubles
+|player|p1|Stockvishy|266|1769
+|player|p2|Opponent|102|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798172268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798172271
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Froslass|Shadow Ball|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798172275
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Arcanine|Flare Blitz|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798172276
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798172278
+|move|p2a: Froslass|Blizzard|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Annihilape|133/187
+|-damage|p1b: Arcanine|161/202
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798172280
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798172285
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|28/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|74/187|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|83/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/100
+|-heal|p1a: Annihilape|110/187|[from] drain|[of] p2b: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Annihilape|121/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798172287
+|move|p2a: Froslass|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Annihilape|63/187
+|-damage|p1b: Kingambit|160/207
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy

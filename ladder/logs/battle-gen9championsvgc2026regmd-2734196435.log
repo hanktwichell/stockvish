@@ -1,0 +1,151 @@
+|t:|1798192993
+|gametype|doubles
+|player|p1|Opponent|102|1854
+|player|p2|StockvishTyranitar|170|2108
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798193001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|171/171
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798193004
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Arcanine|23/171
+|-damage|p2b: Rillaboom|99/195
+|move|p2a: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|15/100
+|
+|-heal|p1a: Regidrago|21/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|33/171|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|111/195|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798193007
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|191/207
+|-damage|p2b: Rillaboom|89/195
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Regidrago|27/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|101/195|[from] Grassy Terrain
+|-heal|p2a: Kingambit|203/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798193008
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1798193011
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|6/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|152/172
+|-damage|p2b: Rillaboom|95/195
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Salamence|86/172
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Regidrago|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798193013
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|33/171
+|turn|4
+|
+|t:|1798193015
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|54/172
+|-damage|p2b: Arcanine|14/171
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Arcanine|24/171|[from] Grassy Terrain
+|-heal|p1a: Regidrago|18/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798193016
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798193019
+|switch|p2b: Kingambit|Kingambit, L50, M|203/207
+|move|p2a: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Farigiraf|70/100
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Farigiraf|76/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798193021
+|move|p1b: Farigiraf|Psyshock|p1: Regidrago|[notarget]
+|-fail|p1b: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

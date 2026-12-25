@@ -1,0 +1,162 @@
+|t:|1798152163
+|gametype|doubles
+|player|p1|Stockvishy|266|1631
+|player|p2|Opponent|2|1694
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798152178
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798152183
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Rillaboom|Fake Out|p1b: Regieleki
+|-damage|p1b: Regieleki|109/157
+|cant|p1b: Regieleki|flinch
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|38/100
+|-damage|p2b: Rillaboom|32/100
+|move|p2a: Sneasler|Rock Tomb|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|77/147
+|-unboost|p1a: Froslass|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regieleki|118/157|[from] Grassy Terrain
+|-heal|p2a: Sneasler|43/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|86/147|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|38/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798152189
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regieleki|127/157|[from] Grassy Terrain
+|-heal|p2a: Sneasler|49/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|95/147|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798152190
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798152195
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Sneasler|Close Combat|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Regieleki
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Sneasler|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|104/147|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798152198
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798152203
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1a: Froslass|113/147|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798152208
+|move|p2b: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Rillaboom
+|move|p2a: Charizard|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Froslass
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Whimsicott|18/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798152211
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|6
+|
+|t:|1798152216
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|39/185
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent

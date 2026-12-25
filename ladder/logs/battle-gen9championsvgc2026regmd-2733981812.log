@@ -1,0 +1,124 @@
+|t:|1798147601
+|gametype|doubles
+|player|p1|Opponent|169|1460
+|player|p2|StockvishSalamence|1|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798147627
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798147637
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|92/100
+|cant|p1b: Rillaboom|flinch
+|move|p1a: Froslass|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|26/137
+|-damage|p2b: Arcanine|117/172
+|move|p2b: Arcanine|Head Smash|p1b: Rillaboom|[miss]
+|-miss|p2b: Arcanine|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|34/137|[from] Grassy Terrain
+|-heal|p2b: Arcanine|127/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|98/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798147648
+|move|p1b: Rillaboom|Grassy Glide|p2b: Arcanine
+|-damage|p2b: Arcanine|48/172
+|move|p2a: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|39/100
+|-status|p1a: Froslass|par
+|move|p2b: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Froslass|Blizzard|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Arcanine
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|45/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147648
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1798147658
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|32/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|142/162|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Rock Slide|p2a: Staraptor|[spread] p2b
+|-miss|p1b: Garchomp|p2a: Staraptor
+|-damage|p2b: Rillaboom|175/207
+|-damage|p1b: Garchomp|23/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Garchomp|29/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|187/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147659
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798147669
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|162/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|win|StockvishSalamence

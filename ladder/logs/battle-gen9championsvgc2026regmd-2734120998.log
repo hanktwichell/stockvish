@@ -1,0 +1,129 @@
+|t:|1798173473
+|gametype|doubles
+|player|p1|Opponent|169|1855
+|player|p2|StockvishTyranitar|170|1892
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798173481
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798173484
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|164/182
+|cant|p2b: Staraptor|flinch
+|move|p1b: Heatran|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798173486
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-boost|p2b: Staraptor|atk|1
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798173489
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798173490
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798173492
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Sneasler|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1b: Basculegion|Last Respects|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798173495
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|99/182|[from] Recoil
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798173496
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798173498
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|29/182
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishTyranitar

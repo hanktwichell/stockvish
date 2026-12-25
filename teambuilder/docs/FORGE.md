@@ -38,7 +38,7 @@ Each round starts from the current team (the incumbent) and has four steps.
 1. **Candidates from real data.** These are single changes to the incumbent (`neighborhood`). On the seed team they came to 63.
    - **Moves.** Each member gets its 4 most used moves that it can learn, from `engine/data/usage.json`, using its Mega forme's entry when it holds its stone. Physical attacks are left out for special sets and special attacks for physical sets. A new move replaces a move of its own type (Draco Meteor → Dragon Pulse), and also the set's least used move.
    - **Items.** The 3 most used items that the rest of the team does not already hold (Item Clause). A Mega keeps its stone. Choice items are only offered to sets with no status moves.
-   - **Abilities and spreads.** Abilities with at least 10% usage. The 2 most used spreads that fit the set's attack style. Also `spreadopt`'s best proposal, if it keeps the attacking stat and wins at least 3 more points of its 1v1 races.
+   - **Abilities and spreads.** Abilities with at least 10% usage. The 2 most used spreads that fit the set's attack style. Also `spreadopt`'s best proposal, if it keeps the attacking stat and wins at least 3 more points of its 1v1 races. **Focus Sash (since Dec 24):** usage counts spreads per species, not per item, so an attacker with a Sash used to be able to get a half-bulky spread meant for another item. Basculegion's 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe is one: 112 Speed is 168 with a Choice Scarf, 1 more than max-Speed Charizard, Salamence and Staraptor. Such a member now gets the most used spread that suits a Sash, and so do sets built from tournament lists (`sashMisfit`). No Speed at all is left alone, because that is a choice for Trick Room.
    - **Members.** The 8 species the team's members are most often played with (usage teammates). Each one is tried in two slots: in place of the member it shares the most types with, and in place of the member the rest of the team is least often played with.
    - **Member sets.** A new member's set is the most typical real set in the pool. The pool is the 47 fit lists, `meta/sets-extra.txt`, our `teams/`, and Las Vegas (Dec 6). Nothing comes from `holdout-dec` or ladder lists. If that set's item clashes with the team, the item is swapped for the next most used free one. A species with no real set gets one built from usage data.
    - **Legality.** Every candidate passes `validateTeam` (Reg M-D, Species and Item Clause, 32/66 stat points), with at most two Mega Stones on the team.
@@ -394,4 +394,33 @@ One run for each weather team on the ladder, with a new `--lock` for its weather
 | On the ladder | 56.0 | 60.0 | 54.5 | 52.0 | 45.6 | |
 | Changed | 59.8 | 56.5 | 56.5 | 50.5 | 48.1 | +1.1 ± 2.1 |
 
-Charizard sun, dual weather and Torkoal sun follow.
+**Charizard sun: nothing confirmed, so it stays too.** Run: `results/forge/weather-charizard-sun/`. Single changes looked 11 to 12 points better in the search. That was luck: the best of 18 in only 144 games each. On fresh games (480 fast on the ladder field, 200 at full strength on the tournament field) every finalist was behind:
+
+| Version | Ladder field, fast | Tournament field, full strength | Mean change |
+|---|---|---|---|
+| On the ladder | 54.2 | 60.0 | |
+| Steel Roller for Iron Head on Metagross, Relaxed Indeedee-F | 54.8 | 55.0 | -2.2 ± 2.7 |
+| Steel Roller on Metagross, White Herb Sneasler | 52.9 | 54.0 | -3.6 ± 2.7 |
+| Earth Power Regidrago, Kingambit for Metagross | 51.7 | 46.0 | -8.3 ± 2.7 |
+
+The ladder team itself rates 50.5 ± 3.5 at full strength on the ladder field in 200 fresh games, after 55.6 ± 3.0 when it was picked; both together are about 53.
+
+**Dual weather: better against the ladder's teams, worse against tournament teams, so the forge kept the current one.** Run: `results/forge/weather-dual/`. The finalist has Choice Scarf Garchomp (Dragon Claw / Earthquake / Rock Slide / Stomping Tantrum) and Scorching Sands on Charizard. It gained 4.9 ± 2.8 when it was chosen. On fresh games:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) |
+|---|---|---|---|---|---|
+| On the ladder | 46.3 | 49.5 | 55.5 | 63.5 | 55.6 |
+| Changed | 56.8 | 49.0 | 55.5 | 45.0 | 48.1 |
+
+That is +6.8 ± 2.9 on the ladder field, all of it with the fast player, and -8.7 ± 2.8 on the held-out lists.
+
+**Torkoal sun (Dec 25): the search liked a change, fresh games barely did, so the ladder team stays.** Run: `results/forge/weather-torkoal-sun/`. `best.txt` has Assault Vest Rillaboom for Mega Delphox, White Herb Sneasler with Fake Out and Dire Claw, and Heat Wave for Eruption on Torkoal. It gained 8.7 ± 2.8 when it was chosen from three finalists. On fresh games:
+
+| Team | Ladder field, fast (400) | Ladder field, full strength (200) | December lists, fast (200) | Official events, fast (200) | Official events, full strength (160) | All 1,160 |
+|---|---|---|---|---|---|---|
+| On the ladder | 48.3 | 50.0 | 55.0 | 51.5 | 50.6 | |
+| Changed | 50.5 | 50.5 | 56.0 | 54.5 | 52.5 | +1.8 ± 2.1 |
+
+It is a little ahead in all five sets, but within the noise, and it still wins only about half its games. The forge's own rule kept the change, because it asks only that the held-out lists agree.
+
+**All four runs together:** each found gains of about 5 to 12 points in its search, and none proved itself in the final games. Only dual weather's change kept its gain against the ladder's teams, and it lost more than that against tournament teams. One round of 9,000 games is good at throwing out bad ideas and poor at measuring small gains.

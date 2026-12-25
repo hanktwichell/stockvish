@@ -1,0 +1,153 @@
+|t:|1798176549
+|gametype|doubles
+|player|p1|Stockvishy|266|1695
+|player|p2|Opponent|1|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798176557
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798176560
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Sneasler|63/100
+|-status|p2a: Sneasler|brn
+|
+|-damage|p2a: Sneasler|57/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798176563
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Indeedee
+|-damage|p2b: Indeedee|49/100
+|-damage|p1a: Garchomp|155/185|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Garchomp|137/185|[from] item: Life Orb
+|move|p1b: Heatran|Heat Wave|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Indeedee|11/100
+|
+|-damage|p2a: Sneasler|51/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798176566
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Primarina|Primarina, L50, M|187/187
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1a: Froslass
+|-immune|p1a: Froslass
+|
+|-damage|p2a: Sneasler|45/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798176568
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Sneasler|3/100 brn
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Sneasler|0 fnt|[from] brn
+|faint|p2a: Sneasler
+|upkeep
+|
+|t:|1798176568
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|5
+|
+|t:|1798176571
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|78/100
+|move|p1b: Primarina|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Kingambit|43/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798176574
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|83/187
+|-damage|p2b: Staraptor|82/100|[from] Recoil
+|move|p1b: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|94/187|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798176576
+|switch|p1a: Garchomp|Garchomp, L50, M|137/185
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

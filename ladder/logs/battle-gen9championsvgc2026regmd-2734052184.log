@@ -1,0 +1,177 @@
+|t:|1798160001
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1809
+|player|p2|Opponent|169|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798160008
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798160011
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798160014
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Froslass|atk|1
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Blizzard|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Sneasler|96/187
+|-damage|p1b: Incineroar|129/172
+|-status|p1b: Incineroar|frz
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798160014
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798160017
+|move|p1a: Sneasler|Dire Claw|p2a: Dondozo
+|-damage|p2a: Dondozo|72/100
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|-curestatus|p1b: Incineroar|frz|[from] move: Flare Blitz
+|move|p1b: Incineroar|Flare Blitz|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|1/100
+|-damage|p1b: Incineroar|81/172|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|124/172|[from] item: Sitrus Berry
+|move|p2a: Dondozo|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2a: Dondozo|54/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|60/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798160017
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1798160019
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|66/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798160022
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1a: Sneasler|Dire Claw|p2a: Dondozo
+|-damage|p2a: Dondozo|56/100
+|-status|p2a: Dondozo|psn
+|move|p2a: Dondozo|Order Up|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-boost|p2a: Dondozo|atk|1
+|
+|-weather|none
+|-heal|p2a: Dondozo|62/100 psn|[from] item: Leftovers
+|-damage|p2a: Dondozo|50/100g psn|[from] psn
+|upkeep
+|
+|t:|1798160023
+|switch|p1b: Gengar|Gengar-Mega, L50, M|135/135
+|turn|6
+|
+|t:|1798160025
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Dondozo|Protect||[still]
+|-fail|p2a: Dondozo
+|
+|-heal|p2a: Dondozo|56/100 psn|[from] item: Leftovers
+|-damage|p2a: Dondozo|44/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798160027
+|move|p1b: Gengar|Protect||[still]
+|-fail|p1b: Gengar
+|move|p1a: Sneasler|Dire Claw|p2a: Dondozo
+|-damage|p2a: Dondozo|35/100 psn
+|move|p2a: Dondozo|Earthquake|p1b: Gengar|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-supereffective|p1b: Gengar|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Gengar|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Gengar
+|
+|win|Opponent

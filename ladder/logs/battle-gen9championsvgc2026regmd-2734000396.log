@@ -1,0 +1,164 @@
+|t:|1798150702
+|gametype|doubles
+|player|p1|Opponent|102|1822
+|player|p2|Stockvishy|266|1737
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798150710
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798150713
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Regieleki|Electroweb|p1a: Armarouge|[spread] p1a,p1b
+|-damage|p1a: Armarouge|67/100
+|-damage|p1b: Indeedee|77/100
+|-unboost|p1a: Armarouge|spe|1
+|-unboost|p1b: Indeedee|spe|1
+|move|p1a: Armarouge|Armor Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798150716
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Regieleki|Volt Switch|p1b: Indeedee
+|-damage|p1b: Indeedee|38/100
+|
+|t:|1798150719
+|switch|p2b: Primarina|Primarina, L50, M|187/187|[from] Volt Switch
+|move|p2a: Froslass|Blizzard|p1a: Armarouge|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|40/100
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Armarouge|Armor Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798150721
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798150724
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Regieleki
+|-damage|p2a: Regieleki|13/157
+|move|p2a: Regieleki|Electroweb|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Armarouge|move: Protect
+|-damage|p1b: Sneasler|79/100
+|-unboost|p1b: Sneasler|spe|1
+|move|p2b: Primarina|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|32/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798150726
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regieleki|Volt Switch|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Armarouge|Expanding Force|p2b: Primarina|[spread] p2a,p2b
+|-damage|p2a: Regieleki|0 fnt
+|-damage|p2b: Primarina|100/187
+|faint|p2a: Regieleki
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|111/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798150727
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798150729
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|14/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Armarouge|Armor Cannon|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|31/207
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|move|p2b: Primarina|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|-heal|p2a: Rillaboom|43/207|[from] Grassy Terrain
+|-heal|p1a: Armarouge|46/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|122/187|[from] Grassy Terrain
+|-heal|p2b: Primarina|133/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798150731
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|6
+|
+|t:|1798150735
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Double-Edge|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1b: Salamence|74/100|[from] Recoil
+|move|p2a: Rillaboom|High Horsepower|p1a: Armarouge|[miss]
+|-miss|p2a: Rillaboom|p1a: Armarouge
+|move|p1a: Armarouge|Expanding Force|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

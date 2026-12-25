@@ -1,0 +1,158 @@
+|t:|1798153393
+|gametype|doubles
+|player|p1|Opponent|101|1551
+|player|p2|StockvishSalamence|1|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798153406
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Armor Tail|Trace|[from] ability: Trace|[of] p1b: Farigiraf
+|turn|1
+|
+|t:|1798153439
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Farigiraf|57/100
+|move|p1b: Farigiraf|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|127/154
+|
+|upkeep
+|turn|2
+|
+|t:|1798153471
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|49/154
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Gardevoir|Hyper Voice|p1a: Sneasler|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-damage|p1a: Sneasler|15/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798153503
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Farigiraf|15/100
+|move|p1b: Farigiraf|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|19/154
+|
+|upkeep
+|turn|4
+|
+|t:|1798153536
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|faint|p1a: Sneasler
+|move|p2a: Gardevoir|Expanding Force|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798153568
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|5
+|
+|t:|1798153600
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Farigiraf|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Charizard|Heat Wave|p2a: Gardevoir|[spread] p2b
+|-miss|p1a: Charizard|p2a: Gardevoir
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|77/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|120/172|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1a: Charizard
+|-damage|p1a: Charizard|36/100
+|-start|p1a: Charizard|Throat Chop|[silent]
+|move|p2a: Gardevoir|Expanding Force|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Farigiraf|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Charizard
+|faint|p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798153633
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|6
+|
+|t:|1798153665
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Gardevoir|Hyper Voice|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798153698
+|move|p2b: Incineroar|Flare Blitz|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|45/100
+|-damage|p2b: Incineroar|87/172|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishSalamence

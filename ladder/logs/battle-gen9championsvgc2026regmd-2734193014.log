@@ -1,0 +1,170 @@
+|t:|1798192017
+|gametype|doubles
+|player|p1|Opponent|169|1891
+|player|p2|Stockvishy|266|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798192026
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798192029
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|69/100
+|move|p1a: Dondozo|Wave Crash|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1a: Dondozo|42/100|[from] Recoil
+|
+|-heal|p1a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798192031
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798192034
+|move|p2b: Rillaboom|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|43/100
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|14/100
+|cant|p1a: Dondozo|flinch
+|
+|-heal|p1a: Dondozo|20/100y|[from] Grassy Terrain
+|-heal|p1a: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798192036
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2b: Rillaboom|146/204|[from] Recoil
+|
+|-heal|p2b: Rillaboom|158/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798192036
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1798192038
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Golisopod|64/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798192039
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1798192041
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1b
+|-activate|p1a: Golisopod|move: Protect
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|82/100
+|move|p1b: Heatran|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-heal|p1b: Heatran|88/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798192043
+|move|p1a: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Heatran|Flash Cannon|p2a: Salamence
+|-damage|p2a: Salamence|85/172
+|
+|-heal|p1b: Heatran|94/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798192045
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Heatran|Flamethrower|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798192047
+|move|p2a: Salamence|Draco Meteor|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|69/100
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Heatran|Flamethrower|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|37/172
+|move|p1a: Golisopod|Iron Head|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

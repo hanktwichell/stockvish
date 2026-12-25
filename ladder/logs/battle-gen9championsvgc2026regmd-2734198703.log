@@ -1,0 +1,159 @@
+|t:|1798193632
+|gametype|doubles
+|player|p1|Opponent|1|1790
+|player|p2|StockvishSalamence|1|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798193640
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798193643
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2a: Farigiraf
+|-damage|p2a: Farigiraf|142/224
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798193646
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Farigiraf|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|17/100
+|move|p1b: Glimmora|Power Gem|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|161/207
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|89/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798193649
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|168/168
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798193652
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Glimmora|Power Gem|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|44/207
+|move|p2a: Dragonite|Heat Wave|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|upkeep
+|
+|t:|1798193653
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798193657
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Charizard
+|-damage|p1a: Charizard|26/100
+|move|p1a: Charizard|Heat Wave|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Garchomp|Rock Slide|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798193657
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798193659
+|switch|p2a: Farigiraf|Farigiraf, L50, M|142/224
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Basculegion|Aqua Jet|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Garchomp|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|96/224
+|-damage|p2b: Basculegion|153/210
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|152/224|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798193662
+|move|p1b: Garchomp|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|106/224
+|-damage|p2b: Basculegion|96/210
+|cant|p2b: Basculegion|flinch
+|move|p2a: Farigiraf|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|60/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798193664
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Garchomp|Rock Slide|p2a: Farigiraf|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-damage|p2b: Basculegion|40/210
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|StockvishSalamence

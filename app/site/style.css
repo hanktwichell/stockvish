@@ -10,7 +10,7 @@ h3 { font-size: 16px; margin: 12px 0 6px; }
 .small { font-size: 14px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .hidden { display: none !important; }
-.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 10px 20px; background: var(--head); color: var(--head-text); flex-wrap: wrap; }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 10px 20px; background: var(--head); color: var(--head-text); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; }
 a.brand { text-decoration: none; color: inherit; }
 .brand img { width: 40px; height: 40px; }
@@ -30,10 +30,20 @@ a.brand { text-decoration: none; color: inherit; }
 .topbar option { background: var(--panel); color: var(--text); }
 .topbar :focus-visible { outline: 2px solid var(--square-2); outline-offset: 2px; }
 /* Settings sit on the right of the top bar and wrap as one group. */
-.settings { margin-left: auto; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; justify-content: flex-end; }
+.settings { margin-left: auto; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; justify-content: flex-end; }
 .settings select { padding: 4px 8px; }
+/* Thinking time, from speed to depth; the seconds keep their width so the bar doesn't move as they change. */
+.think { gap: 5px; }
+.think input { width: 100px; accent-color: var(--square-2); }
+.think output { min-width: 2.5em; color: var(--head-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* A search still going, in its own result card: how long so far, and a way to stop. */
+.thinking [role=status]:empty { display: none; }
+.thinking { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.thinking .clock { white-space: nowrap; }
+.thinking .track { flex: 0 1 180px; min-width: 24px; height: 4px; border-radius: 2px; background: var(--panel-2); overflow: hidden; }
+.thinking .track i { display: block; height: 100%; width: 0; background: var(--accent); }
 #format { max-width: 260px; }
-#engine { max-width: 230px; }
+#engine { max-width: 185px; }
 .source { max-width: 135px; line-height: 1.25; font-size: 13px; }
 main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 60px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; }
@@ -284,13 +294,16 @@ select.small { padding: 3px 6px; font-size: 13px; }
 /* Narrow windows and phones */
 .import .row { flex-wrap: wrap; }
 @media (max-width: 640px) {
-  /* The wide engine menu goes last, so the source text fits beside Depth. */
+  /* The wide engine menu goes last, so the source text fits beside the others. */
   #engine-field { order: 1; }
+  .source { order: 2; }
   .topbar { position: static; gap: 8px 12px; padding: 8px 12px; }
   .settings { margin-left: 0; justify-content: flex-start; width: 100%; }
   .tabs { width: 100%; }
   .tabs .tab { flex: 1; }
   #format { max-width: 100%; }
+  .think { flex: 1 1 100%; flex-wrap: nowrap !important; }
+  .think input { flex: 1; width: auto; min-width: 0; min-height: 32px; }
   .source { max-width: none; }
   .heat th.row-head { position: sticky; left: 0; z-index: 1; background: var(--panel); }
   .heat th.row-head .pk span { display: none; }
@@ -519,3 +532,37 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
   .fore { width: 27%; }
   .fore-head .key { display: flex; }
 }
+
+/* Fair play: where strong people and engines end up, and this player between them. */
+.fair-finding { font: 600 20px/1.3 var(--display); margin: 4px 0; }
+.fair-curves { margin: 8px 0 0; }
+.fair-curves svg { width: 100%; height: auto; display: block; }
+.fair-curves text { font: 14px var(--body); fill: var(--muted); }
+.fair-curves text.me { fill: var(--text); font-weight: 600; }
+.fair-curves path.people { fill: color-mix(in srgb, var(--blue) 18%, transparent); }
+.fair-curves path.engines { fill: color-mix(in srgb, var(--warn) 18%, transparent); }
+.fair-curves path.line { fill: none; stroke: var(--blue); stroke-width: 2; }
+.fair-curves path.engines.line { stroke: var(--warn); stroke-dasharray: 6 4; }
+.fair-curves path.followers { fill: color-mix(in srgb, var(--plum) 14%, transparent); }
+.fair-curves path.followers.line { stroke: var(--plum); stroke-dasharray: 2 3; }
+.fair-curves .base { stroke: var(--line); }
+.fair-curves line.me { stroke: var(--text); stroke-width: 2; }
+.fair-curves .key { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
+.fair-curves .key i { width: 18px; border-top: 2px solid var(--blue); }
+.fair-curves .key i.engines { border-top: 2px dashed var(--warn); }
+.fair-curves .key i.followers { border-top: 2px dotted var(--plum); }
+.fair-play tr.me td { background: var(--mark); }
+.fair-person td { vertical-align: top; }
+.fair-groups tr.engine td { background: color-mix(in srgb, var(--warn) 8%, transparent); }
+@media (max-width: 600px) {
+  /* A turn as a small card: what was played over the engine's best, the numbers below. */
+  .fair-turns, .fair-turns tbody { display: block; }
+  .fair-turns tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .fair-turns tr:first-child { display: none; }
+  .fair-turns td { border: 0; padding: 0; text-align: left; }
+  .fair-turns td:first-child { grid-column: 1 / 3; }
+  .fair-turns td:last-child { grid-area: 1 / 3; text-align: right; }
+  .fair-turns td:nth-child(2), .fair-turns td:nth-child(3) { grid-column: 1 / -1; }
+  .fair-turns td[data-is]::before { content: attr(data-is); display: block; font-size: 12px; color: var(--muted); }
+}
+#tab-fair label[for] { display: block; margin: 8px 0 4px; }

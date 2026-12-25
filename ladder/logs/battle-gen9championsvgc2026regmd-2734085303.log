@@ -1,0 +1,143 @@
+|t:|1798166249
+|gametype|doubles
+|player|p1|Opponent|1|1709
+|player|p2|StockvishTyranitar|170|1784
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798166257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|1
+|
+|t:|1798166260
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Raichu|Fake Out|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Raichu|88/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Kingambit|Iron Head|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Kingambit|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|2
+|
+|t:|1798166262
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|58/184
+|-status|p2a: Glimmora|par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|11/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798166264
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1798166266
+|move|p1a: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|53/100
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798166267
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|182/182
+|-status|p1a: Camerupt|psn
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Camerupt|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|4
+|
+|t:|1798166269
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Camerupt|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Staraptor|110/182
+|-damage|p2b: Ninetales|50/178
+|-status|p2a: Staraptor|brn
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ninetales|Blizzard|p1a: Camerupt|[spread] p1a,p1b
+|-damage|p1a: Camerupt|46/100 psn
+|-damage|p1b: Farigiraf|7/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Camerupt|34/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798166271
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Camerupt|Heat Wave|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Camerupt|22/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798166273
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p1a: Camerupt|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

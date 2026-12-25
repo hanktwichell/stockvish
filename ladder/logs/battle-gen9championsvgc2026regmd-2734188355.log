@@ -1,0 +1,162 @@
+|t:|1798190662
+|gametype|doubles
+|player|p1|Stockvishy|266|1843
+|player|p2|Opponent|102|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1798190671
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798190674
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Salamence|Hyper Voice|p2a: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Regidrago|54/100
+|-damage|p2b: Indeedee|61/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|155/207
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|44/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|121/207|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Kingambit|101/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798190676
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p2b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p1a: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Gardevoir
+|turn|2
+|
+|t:|1798190679
+|switch|p2a: Talonflame|Talonflame, L50, M|100/100
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p1b: Kingambit|113/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798190681
+|move|p2a: Talonflame|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Talonflame|56/100|[from] Recoil
+|move|p1b: Kingambit|Sucker Punch|p2b: Gardevoir
+|-damage|p2b: Gardevoir|7/100
+|-damage|p1b: Kingambit|93/207|[from] item: Life Orb
+|move|p2b: Gardevoir|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Gardevoir|13/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798190684
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798190686
+|move|p2a: Talonflame|Protect|p2a: Talonflame
+|-singleturn|p2a: Talonflame|Protect
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1a: Arcanine|Head Smash|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|
+|-heal|p2b: Gardevoir|20/100r|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798190688
+|move|p2a: Talonflame|Tailwind|p2a: Talonflame
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gardevoir|Hyper Voice|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|124/202
+|move|p1a: Arcanine|Head Smash|p2b: Gardevoir
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|
+|-heal|p1a: Arcanine|136/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798190689
+|switch|p2b: Regidrago|Regidrago, L50|44/100
+|turn|6
+|
+|t:|1798190692
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Talonflame|Brave Bird|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|81/202
+|-damage|p2a: Talonflame|45/100|[from] Recoil
+|
+|-heal|p2b: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p1a: Arcanine|93/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798190694
+|move|p1a: Arcanine|Extreme Speed|p2b: Regidrago
+|-damage|p2b: Regidrago|20/100y
+|move|p2a: Talonflame|Brave Bird|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|34/202
+|-damage|p2a: Talonflame|32/100|[from] Recoil
+|move|p2b: Regidrago|Dragon Energy|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2b: Regidrago|11/100|[from] item: Life Orb
+|
+|win|Opponent

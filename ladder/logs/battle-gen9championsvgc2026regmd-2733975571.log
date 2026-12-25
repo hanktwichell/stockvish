@@ -1,0 +1,153 @@
+|t:|1798146546
+|gametype|doubles
+|player|p1|Opponent|2|1645
+|player|p2|Stockvishy|266|1787
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798146555
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798146561
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|90/204
+|-unboost|p1b: Gholdengo|spa|2
+|move|p2b: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|19/100
+|
+|-heal|p1b: Gholdengo|25/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|102/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798146568
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|67/100
+|move|p1a: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|21/204
+|move|p1b: Gholdengo|Make It Rain|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|65/173
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1a: Whimsicott
+|faint|p1b: Gholdengo
+|
+|-heal|p2a: Floette|75/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798146570
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798146576
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Sneasler|30/187
+|move|p1b: Regidrago|Dragon Energy|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p2a: Floette|85/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798146576
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|4
+|
+|t:|1798146582
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Regidrago|100/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798146588
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Dragapult|Draco Meteor|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Charizard|Weather Ball|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|47/165
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Dragapult|57/165|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798146594
+|move|p2b: Dragapult|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Regidrago
+|-damage|p2b: Dragapult|41/165|[from] item: Life Orb
+|move|p1a: Charizard|Weather Ball|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|win|Opponent

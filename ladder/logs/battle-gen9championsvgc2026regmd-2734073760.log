@@ -1,0 +1,145 @@
+|t:|1798164107
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1612
+|player|p2|Opponent|169|1539
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Tsareena, L50, F|
+|teampreview|4
+|
+|t:|1798164134
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Dragon's Maw|Trace|[from] ability: Trace|[of] p2a: Regidrago
+|turn|1
+|
+|t:|1798164144
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Delphox|atk|1
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Delphox|Heat Wave|p1b: Incineroar|[spread] p1b
+|-miss|p2b: Delphox|p1a: Gardevoir
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|133/172
+|move|p2a: Regidrago|Dragon Energy|p1a: Gardevoir|[spread] p1b
+|-immune|p1a: Gardevoir
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798164145
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1798164156
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Delphox|[spread] p2a
+|-activate|p2b: Delphox|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|
+|upkeep
+|
+|t:|1798164156
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798164167
+|move|p1b: Regidrago|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|15/100
+|-damage|p1b: Regidrago|221/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Delphox|1
+|-damage|p2a: Gholdengo|0 fnt
+|-damage|p2b: Delphox|65/100
+|faint|p2a: Gholdengo
+|move|p2b: Delphox|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|110/275
+|
+|upkeep
+|
+|t:|1798164167
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1798164177
+|move|p1b: Regidrago|Earth Power|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|74/100
+|-damage|p1b: Regidrago|83/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2a: Whimsicott|[spread] p2a,p2b
+|-crit|p2a: Whimsicott
+|-resisted|p2b: Delphox|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Delphox|32/100
+|faint|p2a: Whimsicott
+|move|p2b: Delphox|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Gardevoir|113/171
+|-damage|p1b: Regidrago|41/275
+|
+|upkeep
+|turn|5
+|
+|t:|1798164188
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798164198
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Delphox|Heat Wave|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|55/171
+|-damage|p1b: Indeedee|102/154
+|-status|p1b: Indeedee|brn
+|move|p1a: Gardevoir|Hyper Voice|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|
+|win|StockvishSalamence

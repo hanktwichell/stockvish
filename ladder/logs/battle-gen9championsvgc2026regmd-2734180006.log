@@ -1,0 +1,144 @@
+|t:|1798188217
+|gametype|doubles
+|player|p1|Opponent|1|1829
+|player|p2|StockvishTyranitar|170|2099
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798188225
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|1
+|
+|t:|1798188230
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Arcanine|Head Smash|p1b: Floette
+|-damage|p1b: Floette|30/100
+|move|p1b: Floette|Moonblast|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798188234
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Garchomp|55/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/171
+|-damage|p1a: Garchomp|45/100|[from] item: Life Orb
+|move|p2b: Arcanine|Flare Blitz|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798188239
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Arcanine|Flare Blitz|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|upkeep
+|
+|t:|1798188240
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798188244
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|84/100
+|
+|upkeep
+|
+|t:|1798188246
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798188251
+|switch|p1a: Garchomp|Garchomp, L50, M|45/100
+|move|p2a: Salamence|Hyper Voice|p1a: Garchomp|[spread] p1a,p1b
+|-damage|p1a: Garchomp|1/100
+|-damage|p1b: Charizard|53/100
+|move|p2b: Kingambit|Brick Break|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Kingambit|182/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2b: Kingambit|162/207|[from] item: Life Orb
+|move|p1b: Charizard|Heat Wave|p2a: Salamence|[spread] 
+|-miss|p1b: Charizard|p2a: Salamence
+|-miss|p1b: Charizard|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798188251
+|switch|p1a: Kingambit|Kingambit, L50, F|84/100
+|turn|6
+|
+|t:|1798188255
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Salamence|Draco Meteor|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Kingambit|Brick Break|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Kingambit|142/207|[from] item: Life Orb
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798188257
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishTyranitar

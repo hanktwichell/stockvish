@@ -1,0 +1,156 @@
+|t:|1798191583
+|gametype|doubles
+|player|p1|Opponent|102|1880
+|player|p2|Stockvishy|266|1890
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798191592
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, F|160/160
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798191594
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|44/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Delphox|[spread] p2a,p2b
+|-damage|p2a: Delphox|21/160
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798191597
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|2
+|
+|t:|1798191599
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Delphox|Psyshock|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|3/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Delphox|[spread] p2a,p2b
+|-damage|p2a: Delphox|0 fnt
+|-damage|p2b: Farigiraf|24/226
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|80/226|[from] item: Sitrus Berry
+|faint|p2a: Delphox
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798191599
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798191601
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798191603
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Kingambit|153/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|30/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|122/207
+|-damage|p2b: Farigiraf|19/226
+|
+|upkeep
+|
+|t:|1798191605
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|5
+|
+|t:|1798191607
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|12/100
+|-damage|p2a: Kingambit|102/207|[from] item: Life Orb
+|move|p1b: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|39/207
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798191610
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798191612
+|move|p2a: Kingambit|Sucker Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2a: Kingambit|19/207|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,157 @@
+|t:|1798191366
+|gametype|doubles
+|player|p1|Opponent|169|1964
+|player|p2|StockvishSalamence|1|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798191374
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798191377
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|147/168
+|move|p2a: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Dondozo|move: Protect
+|-damage|p1b: Golisopod|63/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798191380
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Earthquake|p2a: Dragonite|[spread] p2b
+|-immune|p2a: Dragonite
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|73/100
+|
+|-heal|p1a: Dondozo|79/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798191382
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798191385
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|85/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798191387
+|move|p1a: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|48/100
+|
+|-heal|p1a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798191387
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|5
+|
+|t:|1798191390
+|move|p2a: Indeedee|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Dondozo|Wave Crash|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Dondozo|38/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1a: Dondozo|12/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798191390
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798191392
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798191394
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|163/210
+|-status|p2b: Basculegion|slp
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|46/210 slp
+|cant|p2b: Basculegion|slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798191397
+|cant|p2b: Basculegion|slp
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|4/210 slp
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

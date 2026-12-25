@@ -1,0 +1,236 @@
+|t:|1798171562
+|gametype|doubles
+|player|p1|Opponent|169|1890
+|player|p2|StockvishSalamence|1|1914
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798171570
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|1
+|
+|t:|1798171573
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|
+|upkeep
+|turn|2
+|
+|t:|1798171576
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Raichu|Zap Cannon|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|25/100
+|-status|p1b: Dondozo|par
+|move|p2b: Arcanine|Flare Blitz|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|14/100 par
+|move|p1b: Dondozo|Earthquake|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Raichu|1
+|-supereffective|p2b: Arcanine|2
+|-damage|p2a: Raichu|0 fnt
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|faint|p2a: Raichu
+|
+|-heal|p1b: Dondozo|20/100y par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798171577
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798171580
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|
+|-heal|p1b: Dondozo|26/100 par|[from] Grassy Terrain
+|-heal|p1b: Dondozo|32/100 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798171582
+|move|p2b: Rillaboom|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|26/100 par
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|cant|p1b: Dondozo|flinch
+|
+|-heal|p1b: Dondozo|33/100 par|[from] Grassy Terrain
+|-heal|p1b: Dondozo|39/100 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798171585
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|-damage|p2b: Rillaboom|175/204|[from] Recoil
+|
+|-heal|p2b: Rillaboom|187/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798171585
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|6
+|
+|t:|1798171587
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|1/204
+|-status|p2b: Rillaboom|psn
+|move|p1a: Tatsugiri|Muddy Water|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|102/187
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Drain Punch|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|-heal|p2a: Annihilape|175/187|[from] drain|[of] p1a: Tatsugiri
+|faint|p1a: Tatsugiri
+|
+|-heal|p2a: Annihilape|186/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798171588
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|1/202
+|turn|7
+|
+|t:|1798171591
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|163/187
+|-status|p2a: Annihilape|par
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p2a: Annihilape|174/187 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798171593
+|move|p1b: Sneasler|Rock Slide|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Annihilape|163/187 par
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1a: Kingambit|Iron Head|p2a: Annihilape
+|-damage|p2a: Annihilape|114/187 par
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2a: Annihilape|187/187 par|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798171595
+|move|p1b: Sneasler|Rock Slide|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|172/187 par
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|10
+|
+|t:|1798171597
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798171599
+|move|p1b: Sneasler|Rock Slide|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|161/187 par
+|move|p2a: Annihilape|Drain Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|41/100
+|-heal|p2a: Annihilape|187/187 par|[from] drain|[of] p1b: Sneasler
+|
+|upkeep
+|turn|12
+|
+|t:|1798171602
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|cant|p2a: Annihilape|par
+|
+|upkeep
+|turn|13
+|
+|t:|1798171604
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2a: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishSalamence

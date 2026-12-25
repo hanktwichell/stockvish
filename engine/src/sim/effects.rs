@@ -568,7 +568,7 @@ impl Battle {
             return;
         }
         // Unnerve on the other side stops berries.
-        if is_berry && self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve) {
+        if is_berry && self.foes_alive(p).any(|q| self.ability(q) == k.a_unnerve && self.not_started >> (q.side * 2 + q.slot) & 1 == 0) {
             return;
         }
         let m = *self.m(p);
@@ -1241,6 +1241,12 @@ impl Battle {
         if blocked {
             return false;
         }
+        if st == Status::Slp && self.sleep_clause && !self.own_doing(p, src) {
+            let own = &self.sides[p.side as usize];
+            if own.mons[..own.n as usize].iter().any(|m| m.alive() && m.status == Status::Slp && !m.own_sleep) {
+                return false;
+            }
+        }
         // terrains (grounded targets, not semi-invulnerable ones; a Mold Breaker move's target loses Levitate)
         let grounded = match (src, mv) {
             (Some(s), Some(m)) => self.is_grounded_vs(p, s, m),
@@ -1273,8 +1279,14 @@ impl Battle {
     }
 
     /// Sets the status unconditionally (Champions durations), then the reactions to it.
+    /// Is this sleep the side's own doing (Rest, or a Yawn from the partner)?
+    fn own_doing(&self, p: Pos, src: Option<Pos>) -> bool {
+        src.map_or(self.m(p).vol.yawn_own, |s| s.side == p.side)
+    }
+
     pub fn set_status(&mut self, cx: &mut Ctx, p: Pos, st: Status, src: Option<Pos>) {
         let k = ids();
+        let own = self.own_doing(p, src);
         let turns = match st {
             // Champions: sleep lasts 2-3 turns: sample([2, 3, 3])
             Status::Slp => [2u8, 3, 3][cx.random(3) as usize],
@@ -1285,6 +1297,7 @@ impl Battle {
             let m = self.mm(p);
             m.status = st;
             m.status_turns = turns;
+            m.own_sleep = own;
         }
         cx.add(|| format!("|-status|{}|{}", self.ident(p), st.id()));
         // Synchronize (Showdown: any other source, the same status, never from Toxic Spikes)

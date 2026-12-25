@@ -2902,6 +2902,10 @@ impl Battle {
         for &(t, _, _, _) in &damaged {
             self.after_hit(cx, p, t, am);
         }
+        // (the user's Emergency Exit comes before a berry can bring it back over half)
+        if !damaged.is_empty() {
+            self.emergency_exit(cx, p, user_hp);
+        }
         self.defer_item_update = false;
         // the hit's Update (eachEvent: by speed): status berries held back above
         if !damaged.is_empty() {
@@ -2912,9 +2916,6 @@ impl Battle {
                     self.update_items(cx, q);
                 }
             }
-        }
-        if !damaged.is_empty() {
-            self.emergency_exit(cx, p, user_hp);
         }
         // Poison Touch (attacker), Rocky Helmet etc. are in on_damaging_hit
         // self-switch (U-turn, Parting Shot...)
@@ -3119,17 +3120,13 @@ impl Battle {
                 true
             }
             "flinch" => {
-                // flinching only works if the target hasn't moved yet
-                if self.queued_move(t).is_some() {
-                    let ta = self.target_ability(t, p, mid);
-                    if ta == k.a_innerfocus || self.m(t).vol.focus_punch {
-                        return false;
-                    }
-                    self.mm(t).vol.flinch = true;
-                    true
-                } else {
-                    false
+                // it stays on one that has moved already: an Instruct or a Dancer's copy later in the turn fails to it
+                let ta = self.target_ability(t, p, mid);
+                if ta == k.a_innerfocus || self.m(t).vol.focus_punch {
+                    return false;
                 }
+                self.mm(t).vol.flinch = true;
+                true
             }
             "confusion" => self.try_confuse(cx, t, Some(p), Some(mid)),
             "protect" => {
@@ -3243,6 +3240,7 @@ impl Battle {
                     return false;
                 }
                 self.mm(t).vol.yawn = 2;
+                self.mm(t).vol.yawn_own = t.side == p.side;
                 true
             }
             "substitute" => {
@@ -4440,6 +4438,18 @@ impl Battle {
         if am.id == k.m_icespinner && self.field.terrain != Terrain::None {
             self.clear_terrain(cx);
         }
+        // Ceaseless Edge / Stone Axe's onAfterHit (not under Sheer Force): the user's foes' side, whoever was hit,
+        // even a target the hit knocked out, and even when Rocky Helmet took the user with it
+        if !am.sheer_force && (am.id == k.m_ceaselessedge || am.id == k.m_stoneaxe) {
+            let c = &mut self.sides[1 - p.side as usize].cond;
+            if am.id == k.m_stoneaxe {
+                c.hazard_added(0);
+                c.stealth_rock = true;
+            } else if c.spikes < 3 {
+                c.hazard_added(1);
+                c.spikes += 1;
+            }
+        }
         if !self.is_active_alive(p) {
             return;
         }
@@ -4455,18 +4465,6 @@ impl Battle {
             mm.item_lost = false;
             cx.add(|| format!("|-enditem|{}|{}|[silent]|[from] move: {}|[of] {}", self.ident(t), dex().item(it).name, am.data().name, self.ident(p)));
             self.item_gained(cx, p);
-        }
-        // Ceaseless Edge / Stone Axe's onAfterHit (not under Sheer Force): the user's foes' side, whoever was hit,
-        // even a target the hit knocked out
-        if !am.sheer_force && (am.id == k.m_ceaselessedge || am.id == k.m_stoneaxe) {
-            let c = &mut self.sides[1 - p.side as usize].cond;
-            if am.id == k.m_stoneaxe {
-                c.hazard_added(0);
-                c.stealth_rock = true;
-            } else if c.spikes < 3 {
-                c.hazard_added(1);
-                c.spikes += 1;
-            }
         }
         if (am.id == k.m_rapidspin || am.id == k.m_mortalspin) && self.is_active_alive(p) && !am.sheer_force {
             // (Mortal Spin's poison is a secondary in data)

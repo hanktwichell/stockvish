@@ -33,7 +33,7 @@ Team-building engine for **Pokémon Champions VGC — Regulation M-D** (doubles,
 | `scripts/collect-events.mjs` | Collects finished tournaments from Limitless and Victory Road: every team and record into `meta/events/`, the top 8's full sets into `meta/events-sets/`. `--list` shows what is new |
 | `scripts/record-cuts.mjs`, `meta/record-cuts/` | Real teams to test next, picked by their tournament records: the sixes with the best win-loss records and the big events' winners |
 | `scripts/tour-field.mjs`, `meta/tour-field/` | The tournament field: 50 real top-8 lists weighted by what recent events played. The forge tests every change against it |
-| `scripts/collect-matches.mjs`, `meta/matches/` | Every match of 146 Limitless Reg M-D events with both full teams (players only as numbers) |
+| `scripts/collect-matches.mjs`, `meta/matches/` | Every match of 150 Limitless Reg M-D events with both full teams (players only as numbers) |
 | `scripts/match_model.py`, `scripts/match-model.py` | A model of those matches between people: rates a team against the tournament field at equal skill ([`docs/PEOPLE.md`](docs/PEOPLE.md)). Needs Python with numpy |
 | `scripts/match-search.py`, `scripts/match-teams.mjs`, `meta/match-teams/` | Builds teams from it: the best real teams with up to two swaps, checked on events the search did not see |
 | `scripts/match-core.py` | How often a group of Pokemon is brought together, how it does, and what beats it, in those matches |

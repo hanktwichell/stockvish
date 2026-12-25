@@ -1,0 +1,205 @@
+|t:|1798163339
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1616
+|player|p2|Opponent|102|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798163347
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798163352
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|95/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Gengar|Shadow Ball|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798163352
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798163355
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|169/187
+|cant|p1a: Sneasler|flinch
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|180/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798163360
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|187/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798163364
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Psychic Terrain
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|36/154
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798163364
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798163368
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|155/172
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Sneasler|66/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|none
+|-heal|p2a: Sneasler|72/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|165/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798163369
+|switch|p1b: Gengar|Gengar-Mega, L50, M|135/135
+|turn|6
+|
+|t:|1798163372
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|move|p2a: Sneasler|Swords Dance|p2a: Sneasler
+|-boost|p2a: Sneasler|atk|2
+|move|p1b: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|39/135
+|
+|-heal|p1b: Gengar|47/135|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798163374
+|move|p1a: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|87/100
+|move|p1b: Gengar|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/100
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1b: Gengar|55/135|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|55/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798163377
+|move|p1b: Gengar|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|72/187
+|move|p1a: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|1/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Gengar|63/135|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798163377
+|switch|p1a: Incineroar|Incineroar, L50, F|165/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Rillaboom|atk|1
+|turn|9
+|
+|t:|1798163379
+|move|p1b: Gengar|Shadow Ball|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|120/172
+|move|p2b: Rillaboom|High Horsepower|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-crit|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p1a: Incineroar|Throat Chop|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|StockvishSalamence

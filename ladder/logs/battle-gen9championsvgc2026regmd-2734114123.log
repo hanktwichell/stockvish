@@ -1,0 +1,139 @@
+|t:|1798172009
+|gametype|doubles
+|player|p1|Opponent|102|1672
+|player|p2|StockvishTyranitar|170|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798172017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Glimmora|Glimmora, L50, F|184/184
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798172019
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|165/178
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/184
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798172020
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798172025
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Regidrago|4/100
+|-damage|p1b: Primarina|82/100
+|-status|p1b: Primarina|frz
+|cant|p1b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|88/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1798172028
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|3
+|
+|t:|1798172031
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|45/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|29/100 frz
+|cant|p1b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|176/178|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|51/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|35/100 frz|[from] Grassy Terrain
+|-heal|p1b: Primarina|42/100 frz|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798172034
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|166/182
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|178/178|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798172035
+|switch|p1b: Regidrago|Regidrago, L50|4/100
+|turn|5
+|
+|t:|1798172037
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Rillaboom|1/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Rillaboom|Wood Hammer|p2a: Ninetales
+|-damage|p2a: Ninetales|55/178
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|win|StockvishTyranitar

@@ -104,7 +104,14 @@ async function init() {
 
   sel.addEventListener('change', () => { S.format = sel.value; localStorage.setItem('vgc.format', S.format); loadSpecies(); parseMine(); parseOpp(); renderSavedTeams($('#my-saved').value); });
   $('#quality').addEventListener('change', e => localStorage.setItem('vgc.quality', e.target.value));
+  // The slider starts where the old Fast / Normal / Deep setting was.
+  const think = THINK.indexOf(Number(localStorage.getItem('vgc.think')) || { fast: 1.5, deep: 10 }[$('#quality').value]);
+  if (think >= 0) $('#think').value = think;
+  $('#think').addEventListener('input', () => { localStorage.setItem('vgc.think', THINK[$('#think').value]); renderThink(); });
+  $('#engine').addEventListener('change', renderThink);
+  renderThink();
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  Fair.start();
   $$('input[name=sheets]').forEach(r => r.addEventListener('change', () => { S.sheets = r.value; localStorage.setItem('vgc.sheets', S.sheets); renderSheetsMode(); parseOpp(); }));
   Picture.init({
     api, format: () => S.format,
@@ -187,7 +194,9 @@ function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTi
 function showTab(name) {
   $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+  $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
+  if (name === 'fair') Fair.show();
 }
 
 async function loadSpecies() {
@@ -592,7 +601,7 @@ async function reviewPlayer() {
   box.innerHTML = '';
   let p;
   try {
-    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), quality: $('#quality').value, engine: reviewEngine(S.format) }, $('#player-progress'), $('#player-review'));
+    p = await runJob('/api/jobs/player-review', { player, format: S.format, count: Number($('#player-count').value), ...reviewTime(), engine: reviewEngine(S.format) }, $('#player-progress'), $('#player-review'));
   } catch { return; }
   // Past reviews of this player (this browser only), so progress shows over time.
   const histKey = `vgc.playerHistory.${baseId(p.player)}`;
@@ -802,7 +811,7 @@ async function reviewReplay() {
   box.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, quality: $('#quality').value, engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
+    r = await runJob('/api/jobs/review', { source: $('#replay-source').value.trim(), side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
   } catch { return; }
   S.review = r;
   const rows = r.turns.map(t => t.grade ? `<tr>
@@ -1388,7 +1397,7 @@ async function analysePreview() {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, quality: $('#quality').value }, $('#preview-progress'), $('#analyse-preview'));
+    r = await runJob('/api/jobs/preview', { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, quality: thinkQuality() }, $('#preview-progress'), $('#analyse-preview'));
   } catch { return; }
   const best = r.mine[0];
   const hist = historyForPreview();
@@ -2043,11 +2052,28 @@ async function whyLines(labels) {
   return out;
 }
 
+/* ---------------- thinking time ---------------- */
+
+/** The slider's stops, in seconds. */
+const THINK = [1, 1.5, 2, 3, 4, 6, 8, 10, 15, 20, 30];
+const thinkMs = () => THINK[Number($('#think').value)] * 1000;
+/** The built-in search has three depths instead of a clock; the same cutoffs as src/engine/choose.ts. */
+const thinkQuality = () => (thinkMs() < 2500 ? 'fast' : thinkMs() < 8000 ? 'normal' : 'deep');
+/** A review asks about every turn, so it stops at 10 seconds each. */
+const reviewTime = () => ({ quality: thinkQuality(), ms: Math.min(thinkMs(), 10000) });
+function renderThink() {
+  const text = useRust() ? `${thinkMs() / 1000} s` : { fast: 'Fast', normal: 'Normal', deep: 'Deep' }[thinkQuality()];
+  $('#think-out').textContent = text;
+  $('#think').setAttribute('aria-valuetext', text.replace(/ s$/, thinkMs() === 1000 ? ' second' : ' seconds'));
+  $('#think-field').title = useRust() ? 'How long the engine thinks about each question. Reviews take this long a turn, 10 seconds at most.' : 'How deep the built-in search looks';
+}
+
 /* ---------------- the Engine project's simulator (Rust → WebAssembly) ---------------- */
 
 function renderEngineField() {
   $('#engine-field').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
   $('#compare-engines').classList.toggle('hidden', !S.rustAvailable || !fmt()?.champions);
+  renderThink();
 }
 const useRust = () => S.rustAvailable && fmt()?.champions && $('#engine').value === 'rust';
 /** The engine a game or player review asks for: the engine picker's choice, when it applies to that regulation. */
@@ -2117,24 +2143,44 @@ function replayPlay() {
 const rustWhere = r => r.engine === 'native' ? `Rust, native on ${r.threads} thread${r.threads === 1 ? '' : 's'}`
   : r.engine === 'wasm' ? 'Rust, as WebAssembly' : 'Rust, running in this tab as WebAssembly';
 
+const LOOK_MS = 2000;
 /**
- * The engine's best move for a position from /api/engine-position. On closed sheets it answers several guesses at the
- * opponent's sets, each with a share of the time, and the answers are averaged. The plays whose labels `fits` says yes
- * to get a value even if its search would leave them out.
+ * The engine's best move for a position from /api/engine-position, looked at again and again while `left()` ms remain:
+ * yields every answer so far. It can't be read in the middle of a search and can't carry one on, so the time goes into
+ * looks of about LOOK_MS. Averaged (mergeLooks), they give steadier win chances than one long search
+ * (docs/BENCHMARKS.md, "Thinking time"), if each has its own seed; with one seed they would mostly repeat each other.
+ * On closed sheets the looks take turns at several guesses at the opponent's sets, and every guess gets its turn, even
+ * past the time. A question takes the engine half a second or more, however little it's given. The plays whose labels
+ * `fits` says yes to get a value even if its search would leave them out.
  */
-async function askBest(pos, ms, top, fits) {
-  const plays = playsLike(pos, fits), also = plays.length ? { plays } : {};
-  if (!pos.guesses?.length) return askRust({ op: 'best', id: Date.now(), log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, ms, top, ...also }, 0);
-  const answers = [];
-  // All the choices: the average needs every guess's value for each. `share`: this question's part of the whole search.
-  const share = 1 / pos.guesses.length;
-  for (const g of pos.guesses) answers.push(await askRust({ op: 'best', id: Date.now(), ...g, ms: ms * share, share, top: 300, ...also }, 0));
-  const r = await api('/api/engine-merge', { answers });
-  return { ...r, values: r.values?.filter(([c], i) => i < top || plays.includes(canonicalChoice(c))) };
+async function* looksAt(pos, fits, left) {
+  const plays = playsLike(pos, fits), looks = [];
+  const asks = pos.guesses?.length ? pos.guesses : [{ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams }];
+  for (let i = 0, ms = 0; ; i++) {
+    if (i % asks.length === 0) {
+      const t = left();
+      if (i && t < 500) return;
+      ms = Math.round(Math.max(500, t / Math.max(1, Math.round(t / LOOK_MS / asks.length)) / asks.length));
+    }
+    // A quick one first on open sheets, to have something to show.
+    const given = i || asks.length > 1 ? ms : 500;
+    const r = await askRust({ op: 'best', id: Date.now() + i, ...asks[i % asks.length], ms: given, top: 300, seed: i + 1, ...(plays.length ? { plays } : {}) }, 0);
+    if (r.error) throw new Error(r.error);
+    looks.push({ r, ms: given });
+    yield looks;
+    if (r.forced) return;
+  }
 }
-const guessNote = pos => pos.guesses?.length ? `Closed sheets: the average over ${pos.guesses.length} guesses at their sets, from ${guessedFrom()}.` : pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : '';
-
-const rustMs = () => ({ fast: 1500, normal: 4000, deep: 10000 }[$('#quality').value] || 4000);
+/** Several looks as one answer, averaged by the time each was given. */
+const mergeLooks = async looks => (looks.length < 2 ? looks[0].r : api('/api/engine-merge', { answers: looks.map(l => l.r), weights: looks.map(l => l.ms) }));
+/** The answer after all the thinking time, for what is shown once. */
+async function askBest(pos, fits) {
+  const end = performance.now() + thinkMs();
+  let all;
+  for await (const looks of looksAt(pos, fits, () => end - performance.now())) all = looks;
+  return mergeLooks(all);
+}
+const guessNote = (pos, looks = Infinity) => pos.guesses?.length ? `Closed sheets: the average over ${looks < pos.guesses.length ? `${looks} of ` : ''}${pos.guesses.length} guesses at their sets, from ${guessedFrom()}.` : pos.sheets === 'closed' ? "Closed sheets: the opponent's unseen sets are filled from usage stats." : '';
 
 /**
  * The Engine project's model of human play for both sides of this board (its `policy` op: no
@@ -2211,7 +2257,7 @@ function teamPick(choice, team) {
 async function rustPreview() {
   const out = $('#preview-results');
   out.innerHTML = '';
-  const ms = rustMs();
+  const ms = thinkMs();
   const hist = historyForPreview();
   let pos, theirs, quick;
   const r = await withRustProgress($('#preview-progress'), $('#analyse-preview'), ms * 0.7, async () => {
@@ -2221,7 +2267,7 @@ async function rustPreview() {
     if ((S.rustOps || []).includes('policy')) {
       // They're asked with both teams known, as if they had guessed your sets.
       theirs = await askRust({ op: 'policy', who: 'self', id: Date.now(), log: t.log, request: t.request, sheets: 'open', teams: [t.teams[0], pos.teams[0]], top: 90 }, 1).catch(() => null);
-      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, seen: hist.seen, last: hist.last, quality: $('#quality').value });
+      if (theirs?.policy?.length) quick = await api('/api/quick-preview', { ...teams, policy: theirs.policy, seen: hist.seen, last: hist.last, ms });
       if (quick) return quick;
     }
     // The same preview from the opponent's chair, in a second worker at the same time: their likely
@@ -2278,22 +2324,28 @@ async function rustPreview() {
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
 
+/**
+ * Best move, shown early and kept up to date while the engine thinks. The slider can be moved meanwhile. Stop, a changed
+ * board or another question ends it, and what it has by then stays.
+ */
 async function rustBestMove() {
-  const out = $('#move-results');
+  const out = $('#move-results'), run = S.search = {}, key = boardKey(), turn = S.board.turn;
   out.innerHTML = '';
-  const ms = rustMs();
-  let pos, oppPolicy;
-  const r = await withRustProgress($('#move-progress'), $('#best-move'), ms, async () => {
+  let pos, oppPolicy, search, looks, t0;
+  const spent = () => performance.now() - t0, seconds = ms => (ms / 1000).toFixed(1);
+  const first = await withRustProgress($('#move-progress'), $('#best-move'), 700, async () => {
     pos = await api('/api/engine-position', { board: engineBoard() });
     const msg = { log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams };
     // The opponent's likely plays from the Engine's model of human play, in a second worker meanwhile.
     const opp = (S.rustOps || []).includes('policy')
       ? askRust({ ...msg, op: 'policy', who: 'opp', id: Date.now() + 1, top: 30 }, 1).catch(() => null) : null;
-    const best = await askBest(pos, ms, 30, replayPlay());
+    t0 = performance.now();
+    search = looksAt(pos, replayPlay(), () => thinkMs() - spent());
+    looks = (await search.next()).value;
     oppPolicy = await opp;
-    return best;
+    return {};
   });
-  if (!r) return;
+  if (!first || S.search !== run) return;
   // Merge the model's choices by our labels (several Showdown choices can read the same, e.g. targets).
   const oppPlays = new Map();
   for (const [, p, words] of (oppPolicy && !oppPolicy.error && oppPolicy.policy) || []) {
@@ -2304,6 +2356,37 @@ async function rustBestMove() {
   }
   const oppTotal = [...oppPlays.values()].reduce((a, x) => a + x.p, 0);
   const oppTop = [...oppPlays.values()].sort((a, b) => b.p - a.p).slice(0, 6);
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<div class="thinking"><span class="track" aria-hidden="true"><i></i></span><span class="clock" aria-hidden="true"></span><button class="small" type="button">Stop</button><span role="status"></span></div><div class="answer"></div>`;
+  const [bar, clock, stop, status] = ['.track i', '.clock', 'button', '[role=status]'].map(x => $(x, card));
+  let thought = spent(), error = '';
+  const show = async () => { $('.answer', card).innerHTML = await moveAnswer({ r: await mergeLooks(looks), pos, looks: looks.length, oppTop, oppTotal, key, turn, ms: thought }); };
+  const tick = () => {
+    bar.style.width = `${Math.min(100, 100 * spent() / thinkMs())}%`;
+    clock.textContent = spent() < thinkMs() ? `Thinking: ${seconds(spent())} of ${thinkMs() / 1000} s` : `Thinking: ${seconds(spent())} s`;
+  };
+  stop.addEventListener('click', () => { run.stopped = true; killRust(0); });
+  await show();
+  if (S.search !== run) return;
+  tick();
+  out.replaceChildren(card);
+  out.scrollIntoView({ behavior: 'smooth' });
+  const timer = setInterval(tick, 200), live = () => !run.stopped && S.search === run && card.isConnected && boardKey() === key;
+  try {
+    while (live() && !(await search.next()).done && live()) {
+      thought = spent();
+      await show();
+    }
+  } catch (e) { run.stopped = true; if (!['Stopped', 'Cancelled'].includes(e.message)) error = `: ${e.message}`; }
+  clearInterval(timer);
+  const changed = boardKey() !== key;
+  for (const x of [bar.parentElement, clock, stop]) x.hidden = true;
+  status.textContent = `${run.stopped || changed || S.search !== run ? 'Stopped after' : 'Thought for'} ${seconds(thought)} s${error || (changed ? ': the board changed' : '')}.`;
+}
+
+/** The inside of the Best move card, for the engine's answer `r` so far. */
+async function moveAnswer({ r, pos, looks, oppTop, oppTotal, key, turn, ms }) {
   const labelsOf = c => pos.labels[canonicalChoice(c)] || pos.labels[canonicalChoice(c, false)] || [c];
   const mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), p]));
   const chosen = canonicalChoice(r.choice);
@@ -2312,11 +2395,10 @@ async function rustBestMove() {
     .sort((a, b) => (canonicalChoice(b.c) === chosen) - (canonicalChoice(a.c) === chosen) || b.win - a.win);
   const bestWin = Math.max(...rows.map(a => a.win));
   const top = labelsOf(r.choice);
-  S.lastPlays = { key: boardKey(), mine: top, opp: oppTop[0]?.labels };
+  S.lastPlays = { key, mine: top, opp: oppTop[0]?.labels };
   const why = await whyLines(top);
   const pct = v => `${Math.round(v * 1000) / 10}%`;
-  out.innerHTML = `<div class="card">
-    <h2>Best move — turn ${S.board.turn} <span class="tag la">${DRAGONITE}</span></h2>
+  return `<h2>Best move — turn ${turn} <span class="tag la">${DRAGONITE}</span></h2>
     <div class="callout callout-move">
       <div class="callout-main">
         <div class="callout-label">Play</div>
@@ -2332,7 +2414,7 @@ async function rustBestMove() {
         <table><tr><th>Play</th><th class="num">Win chance</th><th class="num">Mix</th></tr>
         ${rows.slice(0, 10).map((a, i) => `<tr class="${canonicalChoice(a.c) === chosen ? 'best' : ''}"><td>${a.labels.map(l => `<span class="play-line">${esc(l)}</span>`).join('')}</td>${winCell(a.win, bestWin)}${shareCell(a.mix)}</tr>`).join('')}
         </table>
-        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${((r.ms || ms) / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${guessNote(pos)}</p>
+        <p class="muted small">From ${DRAGONITE} (${rustWhere(r)}): ${(r.sims || 0).toLocaleString()} simulations in ${(ms / 1000).toFixed(1)}s. Win chance = against the opponent's predicted play. The small number and red bar = points below the best play here (a review calls 7 a Mistake, 15 a Blunder). Mix = how often its search's strategy picks the play; the recommendation is the likeliest play in that mix. ${guessNote(pos, looks)}</p>
       </div>
       ${oppTop.length ? `<div>
         <h3>Opponent's likely plays</h3>
@@ -2341,9 +2423,7 @@ async function rustBestMove() {
         </table>
         <p class="muted small">How people tend to play here, from Stockvish Dragonite's model of human play (no search).</p>
       </div>` : ''}
-    </div>
-  </div>`;
-  out.scrollIntoView({ behavior: 'smooth' });
+    </div>`;
 }
 
 /* ---------------- puzzles ---------------- */
@@ -2358,11 +2438,11 @@ const puzzleStats = () => { try { return JSON.parse(localStorage.getItem('vgc.pu
 /** The engine's ranking of the board's plays (Rust or TS, whichever is picked), best first; with those `fits` says yes to, whatever they're worth. */
 async function rankBoard(button, fits = null) {
   if (useRust()) {
-    const ms = rustMs();
+    const ms = thinkMs();
     let pos;
     const r = await withRustProgress($('#move-progress'), button, ms, async () => {
       pos = await api('/api/engine-position', { board: engineBoard() });
-      return askBest(pos, ms, 300, fits);
+      return askBest(pos, fits);
     });
     if (!r) return null;
     const human = await humanChances(pos, 0), mix = new Map((r.policy || []).map(([c, p]) => [canonicalChoice(c), 100 * p]));
@@ -2374,7 +2454,7 @@ async function rankBoard(button, fits = null) {
     }
     return { rows, unit: '% to win', engine: DRAGONITE };
   }
-  const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value }, $('#move-progress'), button);
+  const r = await runJob('/api/jobs/move', { board: engineBoard(), quality: thinkQuality() }, $('#move-progress'), button);
   return { rows: r.best.map(a => ({ labels: a.labels, value: a.score })), unit: 'position', engine: BUILT_IN };
 }
 
@@ -2617,15 +2697,15 @@ async function compareEngines() {
   out.innerHTML = '';
   const button = $('#compare-engines');
   button.disabled = true;
-  const ms = rustMs();
+  const ms = thinkMs();
   let rust, ts, pos;
   try {
     const board = engineBoard();
     const policy = await humanPolicy();
     pos = await api('/api/engine-position', { board });
-    const rustRun = askBest(pos, ms, 30)
+    const rustRun = askBest(pos)
       .then(r => { if (r.error) throw new Error(r.error); return r; });
-    [rust, ts] = await Promise.all([rustRun, runJob('/api/jobs/move', { board, quality: $('#quality').value, policy }, $('#move-progress'), null)]);
+    [rust, ts] = await Promise.all([rustRun, runJob('/api/jobs/move', { board, quality: thinkQuality(), policy }, $('#move-progress'), null)]);
   } catch (e) {
     out.innerHTML = `<div class="card error">${esc(e.message)}</div>`;
     return;
@@ -2681,7 +2761,7 @@ async function bestMove() {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: $('#quality').value, policy: await humanPolicy() }, $('#move-progress'), $('#best-move'));
+    r = await runJob('/api/jobs/move', { board: engineBoard(), quality: thinkQuality(), policy: await humanPolicy() }, $('#move-progress'), $('#best-move'));
   } catch { return; }
   const top = r.best[0];
   S.lastPlays = { key: boardKey(), mine: top.labels, opp: r.opponent?.[0]?.labels };

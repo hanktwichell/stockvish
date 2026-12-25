@@ -1,0 +1,145 @@
+|t:|1798181751
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1764
+|player|p2|Opponent|2|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798181759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798181764
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798181770
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Raichu|Zap Cannon|p2b: Golisopod
+|-damage|p2b: Golisopod|33/100
+|-status|p2b: Golisopod|par
+|move|p2a: Archaludon|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|7/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798181771
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798181777
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|9/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|156/204
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|15/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|21/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|168/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798181783
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|6/100
+|-status|p2b: Sneasler|par
+|move|p2a: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|13/137
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Raichu|21/137|[from] Grassy Terrain
+|-heal|p2a: Archaludon|27/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|34/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|180/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798181784
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|turn|5
+|
+|t:|1798181789
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p1b: Rillaboom|High Horsepower|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Raichu|29/137|[from] Grassy Terrain
+|-heal|p2a: Archaludon|40/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|46/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798181795
+|move|p1a: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|win|StockvishSalamence

@@ -1,0 +1,124 @@
+|t:|1798190525
+|gametype|doubles
+|player|p1|Opponent|1|1720
+|player|p2|Stockvishy|266|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798190533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Golisopod|Golisopod, L50, F|182/182
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798190536
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Golisopod
+|-status|p2a: Golisopod|brn
+|move|p2b: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|53/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Pelipper
+|-damage|p2b: Pelipper|81/166
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|31/100
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Golisopod|171/182 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798190540
+|move|p2b: Pelipper|Helping Hand|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Helping Hand|[of] p2b: Pelipper
+|move|p1a: Dragapult|Shadow Ball|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|117/182 brn
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Golisopod|150/182 brn|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Golisopod|139/182 brn|[from] brn
+|upkeep
+|
+|t:|1798190542
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Camerupt|Camerupt, L50, M|100/100
+|turn|3
+|
+|t:|1798190545
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Camerupt
+|-supereffective|p1b: Camerupt|2
+|-damage|p1b: Camerupt|0 fnt
+|faint|p1b: Camerupt
+|
+|t:|1798190545
+|switch|p2b: Archaludon|Archaludon, L50, M|196/196|[from] Flip Turn
+|move|p2a: Golisopod|Leech Life|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Golisopod|128/182 brn|[from] brn
+|upkeep
+|
+|t:|1798190546
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1798190548
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Dragapult|Shadow Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|60/182 brn
+|-damage|p1a: Dragapult|80/100|[from] item: Life Orb
+|move|p1b: Raichu|Zap Cannon|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p2b: Archaludon|Dragon Pulse|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798190550
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798190552
+|move|p2a: Basculegion|Wave Crash|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Basculegion|140/195|[from] Recoil
+|
+|win|Stockvishy

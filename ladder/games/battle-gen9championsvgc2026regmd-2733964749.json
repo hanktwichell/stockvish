@@ -1,0 +1,307 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733964749",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T20:39:34.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733964749",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A-Volcarona (run6 built-04)",
+  "ratingBefore": 1718,
+  "ratingAfter": 1734,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Kingambit"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Thunderbolt",
+     "Helping Hand",
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head",
+     "Low Kick",
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1650,
+  "preview": [
+   "Froslass",
+   "Sneasler",
+   "Rillaboom",
+   "Kingambit",
+   "Latios",
+   "Heatran"
+  ],
+  "brought": [
+   "Froslass",
+   "Latios",
+   "Heatran",
+   "Kingambit"
+  ],
+  "leads": [
+   "Froslass",
+   "Latios"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Latios",
+    "moves": [
+     "Luster Purge",
+     "Protect",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Heat Wave",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2346",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.573",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.409,\"bring\":0.692},{\"name\":\"Sneasler\",\"lead\":0.369,\"bring\":0.635},{\"name\":\"Rillaboom\",\"lead\":0.317,\"bring\":0.633},{\"name\":\"Kingambit\",\"lead\":0.280,\"bring\":0.715},{\"name\":\"Latios\",\"lead\":0.309,\"bring\":0.693},{\"name\":\"Heatran\",\"lead\":0.317,\"bring\":0.633}],\"leads\":[{\"lead\":[\"Froslass\",\"Sneasler\"],\"p\":0.117},{\"lead\":[\"Froslass\",\"Kingambit\"],\"p\":0.082},{\"lead\":[\"Froslass\",\"Latios\"],\"p\":0.072},{\"lead\":[\"Rillaboom\",\"Latios\"],\"p\":0.069},{\"lead\":[\"Latios\",\"Heatran\"],\"p\":0.069}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2346",
+     "p": 0.627
+    },
+    {
+     "choice": "team 3614",
+     "p": 0.219
+    },
+    {
+     "choice": "team 2345",
+     "p": 0.154
+    }
+   ],
+   "memory": 213
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 82600 rows 70 cols 33 dets 4 value 0.820 time 2012 human 0.845"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.997
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.939",
+    "sims 75088 rows 70 cols 38 dets 4 value 0.658 time 2020 human 0.845"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4 2",
+     "p": 0.833
+    },
+    {
+     "choice": "move 1 -2, move 4 2",
+     "p": 0.164
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 -2, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.939",
+    "sims 79566 rows 68 cols 62 dets 4 value 0.661 time 2037 human 0.845"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 -2, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.995",
+    "sims 88343 rows 78 cols 35 dets 4 value 0.977 time 2008 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.272
+    },
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.261
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.251
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.139
+    },
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.038
+    },
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.032
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.995",
+    "sims 83851 rows 70 cols 20 dets 4 value 0.976 time 2004 human 0.895"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.343
+    },
+    {
+     "choice": "move 1 -2, move 1 1",
+     "p": 0.306
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.258
+    },
+    {
+     "choice": "switch 4, move 2 2",
+     "p": 0.059
+    },
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.011
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 2 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.994",
+    "sims 84160 rows 34 cols 4 dets 4 value 1.000 time 2003 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

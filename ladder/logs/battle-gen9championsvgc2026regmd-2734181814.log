@@ -1,0 +1,190 @@
+|t:|1798188752
+|gametype|doubles
+|player|p1|Stockvishy|266|1790
+|player|p2|Opponent|1|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798188760
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798188764
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Floette|Moonblast|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798188768
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|move|p1b: Regieleki|Thunderbolt|p2b: Garchomp
+|-immune|p2b: Garchomp
+|move|p2a: Floette|Moonblast|p1b: Regieleki
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/157
+|move|p1a: Heatran|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Floette|72/100
+|-damage|p2b: Garchomp|78/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798188772
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Regieleki|Thunderbolt|p2a: Floette
+|-damage|p2a: Floette|33/100
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|151/207
+|-damage|p2b: Garchomp|68/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|76/207
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|
+|-heal|p2b: Garchomp|74/100|[from] Grassy Terrain
+|-heal|p2a: Floette|39/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|88/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798188774
+|switch|p1b: Froslass|Froslass, L50, F|147/147
+|turn|4
+|
+|t:|1798188780
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Rillaboom|Grassy Glide|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Froslass|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|79/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|100/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|86/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798188780
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798188785
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Stockvishy|move: Aurora Veil
+|move|p2a: Charizard|Heat Wave|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Rillaboom|27/207
+|-damage|p1b: Froslass|67/147
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|24/100
+|move|p2b: Kingambit|Low Kick|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|76/147|[from] Grassy Terrain
+|-heal|p2b: Kingambit|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798188785
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|turn|6
+|
+|t:|1798188789
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Charizard|Scorching Sands|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|147/198
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Charizard|76/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|85/147|[from] Grassy Terrain
+|-heal|p1a: Heatran|159/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798188791
+|switch|p2b: Garchomp|Garchomp, L50, F|74/100
+|turn|7
+|
+|t:|1798188794
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Froslass|Blizzard|p2b: Garchomp|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-damage|p2a: Charizard|26/100
+|move|p2a: Charizard|Heat Wave|p1b: Froslass|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|80/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|171/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798188797
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Garchomp|71/100|[from] item: Life Orb
+|
+|win|Opponent

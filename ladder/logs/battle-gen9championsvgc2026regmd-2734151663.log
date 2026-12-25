@@ -1,0 +1,258 @@
+|t:|1798180420
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1929
+|player|p2|Opponent|1|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798180427
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|217/217
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798180429
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Farigiraf|64/100
+|move|p1b: Annihilape|Drain Punch|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798180432
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798180434
+|move|p2b: Kingambit|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|81/217
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|135/217|[from] item: Sitrus Berry
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|cant|p1b: Annihilape|flinch
+|
+|upkeep
+|
+|t:|1798180435
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798180437
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Torkoal|Eruption|p1b: Annihilape|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798180440
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Annihilape|Protect||[still]
+|-fail|p1b: Annihilape
+|move|p2a: Torkoal|Eruption|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Annihilape|11/217
+|move|p2b: Kingambit|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Kingambit|80/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798180441
+|switch|p1b: Salamence|Salamence-Mega, L50, M|172/172
+|turn|6
+|
+|t:|1798180444
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Torkoal|Eruption|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Salamence|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Kingambit|Iron Head|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798180444
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|171/171
+|turn|7
+|
+|t:|1798180446
+|move|p2b: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|7/171
+|-damage|p2b: Kingambit|71/100|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2a: Torkoal|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Torkoal|48/100
+|-damage|p2b: Kingambit|52/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Torkoal|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798180447
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|8
+|
+|t:|1798180449
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Torkoal|Eruption|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798180452
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|102/172
+|move|p1b: Salamence|Hyper Voice|p2a: Torkoal|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Torkoal|0 fnt
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|faint|p2a: Torkoal
+|
+|upkeep
+|turn|10
+|
+|t:|1798180454
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798180456
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence|[miss]
+|-miss|p2b: Sneasler|p1b: Salamence
+|
+|upkeep
+|turn|12
+|
+|t:|1798180458
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798180460
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|28/172
+|
+|upkeep
+|turn|14
+|
+|t:|1798180462
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798180464
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798180467
+|move|p2b: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Salamence
+|
+|win|Opponent

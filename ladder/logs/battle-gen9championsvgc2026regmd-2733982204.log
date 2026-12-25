@@ -1,0 +1,207 @@
+|t:|1798147652
+|gametype|doubles
+|player|p1|Opponent|102|1404
+|player|p2|StockvishSalamence|1|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798147659
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798147662
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Raichu
+|-status|p1a: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|2
+|
+|t:|1798147664
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|cant|p1a: Raichu|slp
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|22/100
+|-damage|p2a: Staraptor|112/162|[from] Recoil
+|move|p2b: Milotic|Muddy Water|p1a: Raichu|[spread] p1a
+|-miss|p2b: Milotic|p1b: Basculegion
+|-damage|p1a: Raichu|69/100 slp
+|
+|upkeep
+|turn|3
+|
+|t:|1798147667
+|move|p1b: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Basculegion|3/100|[from] Recoil
+|cant|p1a: Raichu|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798147668
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798147670
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|-curestatus|p1a: Raichu|slp|[msg]
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1a: Raichu|75/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798147672
+|move|p2a: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|15/207
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Rillaboom|27/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147672
+|switch|p1a: Basculegion|Basculegion, L50, M|3/100
+|turn|6
+|
+|t:|1798147675
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|cant|p1b: Sneasler|slp
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-fail|p1b: Sneasler|slp
+|
+|-heal|p2a: Rillaboom|39/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147675
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|7
+|
+|t:|1798147678
+|cant|p1b: Sneasler|slp
+|move|p1a: Heatran|Heat Wave|p2b: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|175/202
+|faint|p2a: Rillaboom
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|44/100
+|-damage|p1b: Sneasler|67/100 slp
+|
+|-heal|p1b: Sneasler|72/100 slp|[from] Grassy Terrain
+|-heal|p1a: Heatran|50/100y|[from] Grassy Terrain
+|-heal|p2b: Milotic|187/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|199/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798147680
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|8
+|
+|t:|1798147682
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|-curestatus|p1b: Sneasler|slp|[msg]
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Milotic|Muddy Water|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p1a: Heatran|55/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798147685
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Arcanine|Head Smash|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798147688
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2a: Arcanine|Flare Blitz|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|169/202
+|move|p2b: Milotic|Muddy Water|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|StockvishSalamence

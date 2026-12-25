@@ -11,7 +11,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('UI test skipped: Playwright is not installed.'); process.exit(0); }
 
 const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8');
-const { base, SITE, start, ready } = require('./serve.cjs');
+const { base, SITE, start, ready, think } = require('./serve.cjs');
 
 (async () => {
   const server = start();
@@ -29,6 +29,7 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
     await page.selectOption('#format', 'gen9championsvgc2026regmc');
     await page.selectOption('#quality', 'fast');
+    await think(page, 1.5);
 
     // 1. Open sheets: teams → preview → board → damage panel → effects → best move.
     await page.click('text=Battle Assistant');
@@ -398,6 +399,8 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.click('#preview-results [data-lead-best]');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .recommend', { timeout: 240000 });
+    // The first answer is from one guess; the others join it as they come in.
+    await page.waitForFunction(() => { const s = document.querySelector('#move-results .thinking [role=status]'); return !s || s.textContent; }, null, { timeout: 60000 });
     const how = await page.locator('#move-results').innerText();
     if (/Dragonite/.test(await page.locator('#move-results h2').first().innerText())) assert.match(how, /average over 4 guesses/, 'the engine answers several guesses');
     else assert.match(how, /guessed from [\d,.]+ teams/, 'the search says so too');

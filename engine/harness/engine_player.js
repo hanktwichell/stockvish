@@ -341,7 +341,7 @@ function enginePlayer(o = {}) {
   const players = require('./players');
   const fb = o.fallback === 'random' ? players.randomPlayer() : players.heuristicPlayer();
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
-    crashes: 0, restarts: 0, ms: 0, lastError: '', lastInfo: ''};
+    crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
   let eng = null;
   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
@@ -422,9 +422,11 @@ function enginePlayer(o = {}) {
     }
     const cmd = pv ? `teampreview ${json} movetime ${budget} threads ${o.threads}\n`
       : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
+    m.lastCmd = cmd;
     const t0 = Date.now();
     const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
     stats.ms += Date.now() - t0;
+    stats.slowest = Math.max(stats.slowest, Date.now() - t0);
     const r = parseResponse(lines);
     if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
@@ -440,7 +442,8 @@ function enginePlayer(o = {}) {
     const m = ctx.memo;
     if (!m.sb) {
       // OTS needs the opponent's sheet; without one (a server game where it was not shared) play CTS
-      m.mode = o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
+      m.random = require('./random_sets').isRandom(ctx.format);
+      m.mode = m.random || o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
       m.sb = new StateBuilder(ctx, m.mode);
       if (o.who) m.who = whoIs(o.who, oppIdentity(ctx));
       // per-opponent memory (mem=FILE): what this player showed with this team in earlier games. Open sheets need it too:
@@ -450,7 +453,7 @@ function enginePlayer(o = {}) {
       if (entry) m.memEntry = entry;
       // a reader of the engine stays one: the adaptive prior starts from where it ended last time
       if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
-      if (m.mode === 'cts' && o.infer) {
+      if (m.mode === 'cts' && o.infer && !m.random) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
         m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
@@ -477,6 +480,8 @@ function enginePlayer(o = {}) {
         why = err.message;
         if (err.code === 'TIMEOUT') stats.timeouts++;
         else stats.crashes++;
+        // (ENGINE_DUMP=DIR keeps the command that got no answer, to run again by hand)
+        if (process.env.ENGINE_DUMP) fs.writeFileSync(path.join(process.env.ENGINE_DUMP, `${process.pid}-${Date.now()}.txt`), m.lastCmd || '');
         stats.lastError = err.message;
       }
     }

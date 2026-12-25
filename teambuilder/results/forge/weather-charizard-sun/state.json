@@ -1,0 +1,239 @@
+{
+ "name": "weather-charizard-sun",
+ "started": "2026-12-24T15:38:34.274Z",
+ "seed": "c5a8cfa3d6",
+ "rounds": [
+  {
+   "round": 1,
+   "incumbent": "c5a8cfa3d6",
+   "singles": 18,
+   "confirm": {
+    "incumbent": {
+     "id": "c5a8cfa3d6",
+     "w": 260,
+     "n": 480,
+     "p": 0.5416666666666666,
+     "se": 0.022742392908073356
+    },
+    "finalists": [
+     {
+      "id": "44778edd99",
+      "label": "Metagross set: Metagrossite, Protect / Psychic Fangs / Steel Roller / Stomping Tantrum + Indeedee-F: Bold:32/0/32/0/2/0 → Relaxed:32/0/32/0/2/0",
+      "w": 263,
+      "n": 480,
+      "p": 0.5479166666666667,
+      "se": 0.027045204749336936,
+      "diff": -0.021875000000000002,
+      "fast": {
+       "n": 480,
+       "diff": 0.00625,
+       "se": 0.030067104307070103
+      },
+      "guard": {
+       "n": 200,
+       "diff": -0.05,
+       "se": 0.04496378140594933
+      },
+      "guardRate": 0.55
+     },
+     {
+      "id": "087af547c0",
+      "label": "Metagross set: Metagrossite, Protect / Psychic Fangs / Steel Roller / Stomping Tantrum + Sneasler: Psychic Seed → White Herb",
+      "w": 254,
+      "n": 480,
+      "p": 0.5291666666666667,
+      "se": 0.02728281215093338,
+      "diff": -0.03625,
+      "fast": {
+       "n": 480,
+       "diff": -0.0125,
+       "se": 0.030511548964149655
+      },
+      "guard": {
+       "n": 200,
+       "diff": -0.06,
+       "se": 0.04523773574418563
+      },
+      "guardRate": 0.54
+     },
+     {
+      "id": "6c7921de9d",
+      "label": "Regidrago set: Dragon Fang, Draco Meteor / Dragon Energy / Earth Power / Protect + Metagross → Kingambit @ Black Glasses (sun-psyterrain-tailwind)",
+      "w": 248,
+      "n": 480,
+      "p": 0.5166666666666667,
+      "se": 0.027301975955454545,
+      "diff": -0.0825,
+      "fast": {
+       "n": 480,
+       "diff": -0.025,
+       "se": 0.03025749068071257
+      },
+      "guard": {
+       "n": 200,
+       "diff": -0.14,
+       "se": 0.04545410676710592
+      },
+      "guardRate": 0.46
+     }
+    ]
+   }
+  }
+ ],
+ "chain": [
+  {
+   "id": "c5a8cfa3d6",
+   "label": "seed",
+   "changes": []
+  }
+ ],
+ "searchGames": 8888,
+ "heldOut": {},
+ "best": "c5a8cfa3d6",
+ "finalGames": 1160,
+ "finals": {
+  "fit": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 400,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 940006,
+   "rows": [
+    {
+     "id": "c5a8cfa3d6",
+     "label": "seed",
+     "w": 206,
+     "n": 400,
+     "p": 0.515,
+     "se": 0.024988747467610296,
+     "bySet": {
+      "ladder-field": {
+       "w": 206,
+       "n": 400,
+       "p": 0.515,
+       "se": 0.024988747467610296
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": null
+    }
+   ]
+  },
+  "fit-strong": {
+   "sets": [
+    "ladder-field"
+   ],
+   "games": 200,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 940007,
+   "rows": [
+    {
+     "id": "c5a8cfa3d6",
+     "label": "seed",
+     "w": 101,
+     "n": 200,
+     "p": 0.505,
+     "se": 0.03535357124817803,
+     "bySet": {
+      "ladder-field": {
+       "w": 101,
+       "n": 200,
+       "p": 0.505,
+       "se": 0.03535357124817803
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": null
+    }
+   ]
+  },
+  "holdout-holdout-dec": {
+   "sets": [
+    "holdout-dec"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 940008,
+   "rows": [
+    {
+     "id": "c5a8cfa3d6",
+     "label": "seed",
+     "w": 97,
+     "n": 200,
+     "p": 0.485,
+     "se": 0.03533942557541082,
+     "bySet": {
+      "holdout-dec": {
+       "w": 97,
+       "n": 200,
+       "p": 0.485,
+       "se": 0.03533942557541082
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": null
+    }
+   ]
+  },
+  "holdout-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 200,
+   "player": "search:20:hp=0.9:max:p=48:te=5",
+   "seed": 940009,
+   "rows": [
+    {
+     "id": "c5a8cfa3d6",
+     "label": "seed",
+     "w": 105,
+     "n": 200,
+     "p": 0.525,
+     "se": 0.035311117229563836,
+     "bySet": {
+      "holdout-official": {
+       "w": 105,
+       "n": 200,
+       "p": 0.525,
+       "se": 0.035311117229563836
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": null
+    }
+   ]
+  },
+  "holdout-strong-holdout-official": {
+   "sets": [
+    "holdout-official"
+   ],
+   "games": 160,
+   "player": "search:200:hp=0.9:max:p=480:te=5",
+   "seed": 940010,
+   "rows": [
+    {
+     "id": "c5a8cfa3d6",
+     "label": "seed",
+     "w": 95,
+     "n": 160,
+     "p": 0.59375,
+     "se": 0.03882741762434118,
+     "bySet": {
+      "holdout-official": {
+       "w": 95,
+       "n": 160,
+       "p": 0.59375,
+       "se": 0.03882741762434118
+      }
+     },
+     "vsFinal": null,
+     "vsSeed": null
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-24T17:13:17.549Z",
+ "gamesUsed": 8888,
+ "finalGamesUsed": 1160
+}

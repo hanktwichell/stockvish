@@ -1,0 +1,133 @@
+|t:|1798148410
+|gametype|doubles
+|player|p1|Opponent|1|1666
+|player|p2|Stockvishy|266|1710
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798148418
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Primarina|Primarina, L50, F|187/187
+|turn|1
+|
+|t:|1798148420
+|move|p1b: Kingambit|Sucker Punch|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Regieleki|Thunderbolt|p1a: Sneasler
+|-damage|p1a: Sneasler|31/100
+|move|p1a: Sneasler|Poison Jab|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798148422
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|turn|2
+|
+|t:|1798148425
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1b: Kingambit|80/100|[from] item: Life Orb
+|move|p1a: Sneasler|Rock Slide|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798148426
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|3
+|
+|t:|1798148429
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|66/198
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler|[spread] p1b
+|-miss|p2a: Heatran|p1a: Sneasler
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|7/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798148431
+|move|p1b: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|33/147
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p2b: Froslass|Blizzard|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798148431
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2b: Froslass|atk|1
+|turn|5
+|
+|t:|1798148434
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Froslass|Blizzard|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Delphox|1
+|-damage|p1a: Staraptor|13/100
+|-damage|p1b: Delphox|73/100
+|-status|p1a: Staraptor|frz
+|cant|p1a: Staraptor|frz
+|move|p1b: Delphox|Heat Wave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|win|Opponent

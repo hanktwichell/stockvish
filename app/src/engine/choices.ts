@@ -59,7 +59,8 @@ export function monOptions(battle: PSBattle, sideIdx: number, opts: { allowSwitc
   for (let pos = 0; pos < side.active.length; pos++) {
     const p: PSPokemon = side.active[pos];
     const r = req?.active?.[pos];
-    if (!p || p.fainted || !r || req.forceSwitch) {
+    // A Tatsugiri inside its Dondozo has nothing to choose.
+    if (!p || p.fainted || p.volatiles.commanding || !r || req.forceSwitch) {
       out.push([{ kind: 'pass', pos }]);
       continue;
     }

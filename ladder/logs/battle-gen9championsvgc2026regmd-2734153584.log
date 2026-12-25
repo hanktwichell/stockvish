@@ -1,0 +1,135 @@
+|t:|1798180878
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1732
+|player|p2|Opponent|102|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1798180886
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798180889
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Arcanine|Head Smash|p2b: Indeedee
+|-damage|p2b: Indeedee|24/100
+|-damage|p1b: Arcanine|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798180889
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798180892
+|switch|p2b: Talonflame|Talonflame, L50, M|100/100
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Talonflame|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Talonflame|32/100
+|
+|-heal|p2a: Regidrago|96/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798180894
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Talonflame|Tailwind|p2b: Talonflame
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Rillaboom|39/204
+|-damage|p2a: Regidrago|86/100|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|42/100
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Regidrago|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180895
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798180897
+|switch|p2b: Indeedee|Indeedee-F, L50, F|24/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|158/207
+|-damage|p2a: Regidrago|38/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Kingambit|138/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798180898
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p2a: Gardevoir|Aerilate|Trace|[from] ability: Trace|[of] p1a: Salamence
+|turn|5
+|
+|t:|1798180901
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2a: Gardevoir|Hyper Voice|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Salamence
+|faint|p1b: Kingambit
+|
+|win|Opponent
