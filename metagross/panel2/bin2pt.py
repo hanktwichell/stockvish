@@ -17,4 +17,4 @@ for _ in range(n):
     sd[name] = torch.tensor(np.frombuffer(raw, '<f4', size, at).reshape(shape).copy()); at += 4 * size
 assert at == len(raw)
 torch.save(sd, sys.argv[2])
-print(f'{n} tensors')
+print(f"{n} tensors, width {sd['pos'].shape[1]}, {len({k.split('.')[1] for k in sd if k.startswith('layers.')})} layers")

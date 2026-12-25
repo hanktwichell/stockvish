@@ -17,7 +17,8 @@ ap.add_argument('out'); ap.add_argument('file'); ap.add_argument('--init', requi
 ap.add_argument('--epochs', type=float, default=3); ap.add_argument('--vw', type=float, default=0.1); ap.add_argument('--lr', type=float, default=1e-3); ap.add_argument('--batch', type=int, default=256); ap.add_argument('--seed', type=int, default=1)
 a = ap.parse_args()
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed); torch.set_num_threads(4)
-net = Net(tables(os.path.join(here, '..', 'train', 'tables.bin'))); net.load_state_dict(torch.load(a.init))
+sd = torch.load(a.init); d = sd['pos'].shape[1]; layers = len({k.split('.')[1] for k in sd if k.startswith('layers.')})   # the starting network's own size
+net = Net(tables(os.path.join(here, '..', 'train', 'tables.bin')), d=d, heads=d // 16, ff=2 * d, layers=layers); net.load_state_dict(sd)
 m = np.memmap(a.file, dtype=REC, mode='r'); cut = int(len(m) * 0.95); train, held = m[:cut], m[cut:]
 steps = int(len(train) * a.epochs / a.batch)
 opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-2)
