@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:36:11.591Z",
+ "updated": "2026-12-25T05:36:32.494Z",
  "versions": [
   {
    "version": "1.0",
@@ -844,8 +844,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-24T19:56:18Z",
-      "end": null,
+      "end": "2026-12-25T05:36:19Z",
       "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-25T05:36:19Z",
+      "end": null,
+      "why": "with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games"
      }
     ]
    }
@@ -936,6 +944,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734136736",
+   "date": "2026-12-25T05:35:28.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "salamence-1.0",
+   "arm": "ace4",
+   "bot": "StockvishSalamence",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1816,
+   "ratingAfter": 1795,
+   "oppRating": 1805,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Salamence",
+    "Kingambit",
+    "Rillaboom",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Charizard",
+    "Whimsicott",
+    "Farigiraf",
+    "Kingambit",
+    "Tyranitar"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Kingambit",
+    "Farigiraf",
+    "Regidrago"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734136736",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734136736.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734136736.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734136725",
    "date": "2026-12-25T05:35:25.000Z",

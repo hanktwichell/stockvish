@@ -844,8 +844,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-24T19:56:18Z",
-      "end": null,
+      "end": "2026-12-25T05:36:19Z",
       "why": "Tyranitar’s own spreads won 3.6 ± 2.2 points more than the original ones in 1,600 simulated games each"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-25T05:36:19Z",
+      "end": null,
+      "why": "with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games"
      }
     ]
    }
@@ -1160,6 +1168,11 @@
    "date": "2026-12-25T04:41:21Z",
    "takes_effect": "now",
    "change": "StockvishDragonite, round 3: Recommended S (ladder Snow), cautious, for 250 games (125-71 on the ladder, second best)."
+  },
+  {
+   "date": "2026-12-25T05:36:19Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 3: Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads, mixed, for 250 games (with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games)."
   }
  ]
 }
