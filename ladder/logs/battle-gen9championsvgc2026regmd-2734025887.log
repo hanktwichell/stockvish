@@ -1,0 +1,125 @@
+|t:|1798155150
+|gametype|doubles
+|player|p1|Stockvishy|266|1592
+|player|p2|Opponent|265|1583
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798155158
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|player|p1|
+|
+|t:|1798155178
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1798155178
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798155193
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|1/100
+|move|p2a: Excadrill|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798155196
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Tyranitar|atk|1
+|turn|3
+|
+|t:|1798155211
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|178/189|[from] Sandstorm
+|upkeep
+|
+|t:|1798155212
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|4
+|
+|t:|1798155224
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|167/189|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798155229
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-crit|p2a: Tyranitar
+|-damage|p2a: Tyranitar|0 fnt
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|faint|p2a: Tyranitar
+|
+|win|Stockvishy
