@@ -64,18 +64,22 @@ pub struct Params {
     pub mega_spreads: f64,
     /// Sets kept per Pokémon after the evidence (the likeliest).
     pub keep: usize,
-    /// Every weight is raised to this power at the end. 1 keeps the chances honest (calibrated); above 1 leans on the likeliest
+    /// Every weight (of a set, and of its stat points) is raised to this power at the end. 1 keeps the chances honest (calibrated); above 1 leans on the likeliest
     /// sets, so a drawn world is the true one more often while the stated chances become overconfident.
     pub sharpen: f64,
     /// The share of the belief given to the harness's own guesses when the state carries them (`sets` on an entry, from
     /// `engine/harness/infer.js`): they have read the damage rolls, the move order and the items that did not trigger, which
     /// this module has not. 0 ignores them.
     pub harness: f64,
+    /// How far this module's own sets are pulled towards the harness's item chances (`itemProbs` on an entry), which carry
+    /// its evidence about items: each set's weight is multiplied by (harness's chance of its item / ours) to this power.
+    /// 0 leaves them alone, 1 takes the harness's item chances over whole.
+    pub harness_items: f64,
 }
 
 impl Default for Params {
     fn default() -> Params {
-        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.1, mega_spreads: 0.5, keep: 400, sharpen: 1.0, harness: 0.0 }
+        Params { shared: 2.0, flat: 0.03, thin: 3.0, other_item: 0.10, other_move: 0.12, other_nature: 0.10, top_sets: 40, top_changes: 8, usage_draws: 300, choice_two_moves: 0.3, top_spreads: 8, loose_spreads: 0.2, mega_spreads: 0.0, keep: 400, sharpen: 2.0, harness: 0.0, harness_items: 1.0 }
     }
 }
 
@@ -103,6 +107,7 @@ impl Params {
                 "mega_spreads" => p.mega_spreads = x,
                 "sharpen" => p.sharpen = x,
                 "harness" => p.harness = x,
+                "harness_items" => p.harness_items = x,
                 _ => {}
             }
         }
@@ -422,6 +427,9 @@ pub fn spreads(species: &str, item: &str, nature: &str, p: &Params) -> Vec<([u8;
     let d = dex();
     let mut all: Vec<(String, [u8; 6], f64)> = vec![];
     let mut add = |u: &SpeciesUsage, share: f64| {
+        if !(share > 0.0) {
+            return;
+        }
         let tot: f64 = u.spreads.iter().map(|x| x.1).sum();
         for (s, w) in &u.spreads {
             if let Some((n, sp)) = parse_spread(s) {
@@ -452,7 +460,7 @@ pub fn spreads(species: &str, item: &str, nature: &str, p: &Params) -> Vec<([u8;
         out.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
         out.truncate(p.top_spreads);
         let tot: f64 = out.iter().map(|x| x.1).sum();
-        out.iter().map(|x| (x.0, x.1 / tot)).collect()
+        out.iter().filter(|_| tot > 0.0).map(|x| (x.0, x.1 / tot)).collect()
     };
     let exact = gather(&|n| n == nature);
     let any = gather(&|_| true);
@@ -470,6 +478,15 @@ pub fn spreads(species: &str, item: &str, nature: &str, p: &Params) -> Vec<([u8;
         // nothing known: a plain fast attacker's points on its better attacking stat
         let physical = d.species_id(species).map_or(true, |s| d.sp(s).base[1] >= d.sp(s).base[3]);
         out.push((if physical { [2, 32, 0, 0, 0, 32] } else { [2, 0, 0, 32, 0, 32] }, 1.0));
+    }
+    // leaning on the likeliest, as for the sets
+    let top = out.iter().map(|x| x.1).fold(0.0, f64::max);
+    for x in out.iter_mut() {
+        x.1 = (x.1 / top).powf(p.sharpen);
+    }
+    let tot: f64 = out.iter().map(|x| x.1).sum();
+    for x in out.iter_mut() {
+        x.1 /= tot;
     }
     out.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
     out
@@ -591,6 +608,18 @@ impl Belief {
                 merge(&mut guesses);
             }
             guesses.truncate(p.keep.max(1));
+            if let Some(theirs) = e.get("itemProbs").and_then(|x| x.as_object()).filter(|_| p.harness_items > 0.0 && item.is_none()) {
+                unit(&mut guesses);
+                let mut ours: HashMap<&str, f64> = HashMap::new();
+                for g in &guesses {
+                    *ours.entry(g.item.as_str()).or_default() += g.w;
+                }
+                let pull: HashMap<String, f64> = ours.iter().map(|(i, w)| (i.to_string(), ((theirs.get(*i).and_then(|x| x.as_f64()).unwrap_or(0.0) + 0.02) / (w + 0.02)).powf(p.harness_items))).collect();
+                for g in guesses.iter_mut() {
+                    g.w *= pull[&g.item];
+                }
+                guesses.sort_by(|a, b| b.w.total_cmp(&a.w));
+            }
             let top = guesses.first().map_or(1.0, |g| g.w);
             for g in guesses.iter_mut() {
                 g.w = (g.w / top).powf(p.sharpen);

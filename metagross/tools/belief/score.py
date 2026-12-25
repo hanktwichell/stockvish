@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """How well a belief over the other side's hidden sets matches the truth.
 
-  score.py DUMP.jsonl [--sets SETS.jsonl] [--json OUT.json] [--half 0|1]
+  score.py DUMP.jsonl [--sets SETS.jsonl] [--json OUT.json] [--half 0|1] [--rows ROWS.tsv]
 
 DUMP.jsonl is dump.js's output (state + truth per decision). Without --sets the belief scored is the harness's own
 (`sets` in the state, what the position reader draws worlds from). With --sets it is another belief's, as the `sets`
 binary writes it: line i holds {"mons": [{"g": [[w, item, ability, nature, moves], ...], "p": {"item|nature": [[points, w], ...]},
 "h": [[w, item, ability, nature, moves, points], ...]} x 6]} for decision i: the sets without stat points, the points that go with
 an item and nature, and whole sets taken over from the harness.
---half: only the decisions against one half of the teams (split by a hash of the six), to set knobs on one half and report on the other.
+--rows: one line per scored Pokémon (the six it is in, chance on its set, on its set with nature and points, the set's log
+loss), for compare.py. --half: only the decisions against one half of the teams (split by a hash of the six), to set knobs on one half and report on the other.
 
 Per Pokémon the other side really brought, and only for what is still hidden at that decision: the probability
 given to the true item, ability, nature, exact stat points, speed stat, each unseen true move, the whole moveset, and
@@ -40,6 +41,7 @@ def main():
     dump = a[0]
     alt = open(a[a.index('--sets') + 1]) if '--sets' in a else None
     half = int(a[a.index('--half') + 1]) if '--half' in a else None
+    rows = open(a[a.index('--rows') + 1], 'w') if '--rows' in a else None
     acc = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0]))   # phase -> metric -> [sum, n]
     cal = collections.defaultdict(lambda: [[0.0, 0.0, 0] for _ in range(10)])           # kind -> bins of [sum p, sum hit, n]
 
@@ -126,13 +128,17 @@ def main():
                 for s in sets: best[(s.get('item'), s.get('ability'), frozenset(s.get('moves') or []))] += s['w']
                 put(phase, 'likeliest set is the true one', float(bool(best) and max(best, key=best.get) == (t['item'], t['ability'], frozenset(tm))))
                 put(phase, 'set (item, ability, moves)', core)
+                put(phase, 'true set given no chance', float(core < 1e-4))
                 put(phase, 'set + nature', mass(lambda s: ok_item(s) and ok_ab(s) and ok_moves(s) and ok_nat(s)))
             put(phase, 'set + nature + points', sum(s['w'] * s['psp'] for s in sets if ok_item(s) and ok_ab(s) and ok_moves(s)))
             put(phase, 'sets listed', len(sets))
+            if rows and (hidden or item_open or abil_open):
+                full = sum(s['w'] * s['psp'] for s in sets if ok_item(s) and ok_ab(s) and ok_moves(s))
+                rows.write(f"{','.join(sorted(x['species'] for x in truth))}\t{core:.6f}\t{full:.6f}\t{-math.log(max(1e-4, core)):.5f}\n")
 
     phases = ['preview', 'turn 1', 'turns 2-3', 'turn 4+', 'all']
     keys = ['item', 'ability', 'nature', 'points exact', 'speed exact', 'unseen move', 'moveset', 'set (item, ability, moves)', 'set + nature',
-            'set + nature + points', 'likeliest set is the true one', 'item log loss', 'moveset log loss', 'set log loss', 'nature log loss', 'points log loss', 'sets listed']
+            'set + nature + points', 'likeliest set is the true one', 'true set given no chance', 'item log loss', 'moveset log loss', 'set log loss', 'nature log loss', 'points log loss', 'sets listed']
     print(f"{'mean probability on the truth':30s}" + ''.join(f'{p:>11s}' for p in phases))
     for k in keys:
         print(f'{k:30s}' + ''.join(f'{acc[p][k][0] / max(1, acc[p][k][1]):11.3f}' for p in phases))
