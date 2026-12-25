@@ -1,0 +1,145 @@
+|t:|1798168755
+|gametype|doubles
+|player|p1|Opponent|1|1769
+|player|p2|StockvishTyranitar|170|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798168762
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798168765
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|45/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishTyranitar|move: Toxic Spikes
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|134/207
+|move|p2b: Staraptor|Brave Bird|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2b: Staraptor|137/182|[from] Recoil
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|6/207
+|
+|upkeep
+|
+|t:|1798168765
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|2
+|
+|t:|1798168767
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Metagross|Bullet Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|61/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1798168769
+|switch|p2a: Ceruledge|Ceruledge, L50, F|182/182
+|-status|p2a: Ceruledge|psn
+|turn|3
+|
+|t:|1798168771
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p1b: Glimmora|Power Gem|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|24/182 psn
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|69/182 psn|[from] item: Sitrus Berry
+|
+|-damage|p2a: Ceruledge|47/182 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798168775
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishTyranitar|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2a: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|29/100
+|-heal|p2a: Ceruledge|120/182 psn|[from] drain|[of] p1a: Kingambit
+|
+|-damage|p2a: Ceruledge|98/182 psn|[from] psn
+|upkeep
+|
+|t:|1798168775
+|switch|p1b: Metagross|Metagross-Mega, L50|61/100
+|turn|5
+|
+|t:|1798168778
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|31/100
+|move|p2b: Staraptor|Close Combat|p1b: Metagross
+|-damage|p1b: Metagross|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Metagross
+|
+|-damage|p2a: Ceruledge|76/182 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798168780
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar
