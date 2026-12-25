@@ -8,7 +8,7 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
-use vgc::dex::dex;
+use vgc::dex::{dex, Status};
 use vgc::position::{determinizations, team_choice_string, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::player::slot_keys;
