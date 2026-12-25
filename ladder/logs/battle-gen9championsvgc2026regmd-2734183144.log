@@ -1,0 +1,172 @@
+|t:|1798189147
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1915
+|player|p2|Opponent|169|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798189156
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798189159
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|165/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|12/100
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|
+|upkeep
+|turn|2
+|
+|t:|1798189162
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Glimmora|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Heatran|Flamethrower|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798189163
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798189165
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1b: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|79/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Dondozo|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Dondozo|55/100|[from] Recoil
+|move|p1a: Glimmora|Sludge Bomb|p2a: Dondozo
+|-damage|p2a: Dondozo|28/100
+|
+|-heal|p2a: Dondozo|34/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798189167
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|4
+|
+|t:|1798189170
+|move|p1b: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|1/100
+|move|p2a: Dondozo|Earthquake|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|2
+|-crit|p1b: Ninetales
+|-damage|p1a: Glimmora|0 fnt
+|-damage|p1b: Ninetales|35/150
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|7/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798189170
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798189173
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1b: Ninetales|Freeze-Dry|p2b: Tatsugiri
+|-supereffective|p2b: Tatsugiri|2
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798189174
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1798189176
+|move|p1b: Ninetales|Blizzard|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|88/100
+|move|p2a: Heatran|Flamethrower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|19/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|29/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798189178
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ninetales|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798189181
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishDragonite
