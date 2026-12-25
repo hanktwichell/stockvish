@@ -454,3 +454,14 @@ It is ahead in all six sets, by 7.1 ± 1.7 points over all games. The gain is la
 | The list people play (spreads are guesses) | 57.5 ± 2.0 | 45.9 ± 3.0 |
 
 So the +7.1 above came from the fast setting and from the older held-out lists. At full strength against recent top-8 teams the two are level over 806 fresh games. Not adopted. The deciding test is on `meta/tour-field-2`: 44 more top-8 lists from the same 22 events (`tour-field.mjs --skip`), none used in any search.
+
+**The deciding test: the spreads matter more than the improver's changes.** 904 fresh games each at full strength against the 44 lists of `tour-field-2` (`results/engine/salamence-final.md`, seed 9103):
+
+| Version | Second tournament field |
+|---|---|
+| Current six with the stat spreads Tyranitar uses on the ladder | 68.1 ± 1.4 |
+| Both changes (`best.txt`) | 65.2 ± 1.5 |
+| Both changes, with Tyranitar's spreads | 64.6 ± 1.5 |
+| Current | 62.0 ± 1.5 |
+
+Tyranitar's spreads are 6.1 ± 2.1 ahead of the current ones. Not adopted yet: the same spreads are being played against `tour-field` and the Regidrago + Charizard lists (`salamence-spreads`, seeds 9101 and 9102).
