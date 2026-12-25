@@ -3,7 +3,7 @@ name = "tyranitar-ladder"
 version = "1.9.0"
 edition = "2021"
 description = "Tyranitar behind the first engine's command protocol, for the Showdown harness"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [[bin]]
 name = "tyranitar-engine"
