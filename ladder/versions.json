@@ -975,8 +975,16 @@
       "team": "Team A Fake Out (forge)",
       "style": "its own",
       "start": "2026-12-25T08:01:43Z",
-      "end": null,
+      "end": "2026-12-25T13:04:43Z",
       "why": "Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams"
+     },
+     {
+      "arm": "ace2",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-25T13:04:43Z",
+      "end": null,
+      "why": "27-21 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -1261,6 +1269,11 @@
    "date": "2026-12-25T12:28:42Z",
    "takes_effect": "now",
    "change": "Tyranitar v1.9 takes over from v1.8, as the owner asked. StockvishTyranitar, round 1: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.8 went 167-83 with this team, a performance of 1891 ± 47, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-25T13:04:43Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Recommended S (ladder Snow), its own, for 250 games (27-21 in its games against Dragonite v1.7 so far)."
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:04:32.610Z",
+ "updated": "2026-12-25T13:05:00.902Z",
  "versions": [
   {
    "version": "1.0",
@@ -975,8 +975,16 @@
       "team": "Team A Fake Out (forge)",
       "style": "its own",
       "start": "2026-12-25T08:01:43Z",
-      "end": null,
+      "end": "2026-12-25T13:04:43Z",
       "why": "Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams"
+     },
+     {
+      "arm": "ace2",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-25T13:04:43Z",
+      "end": null,
+      "why": "27-21 in its games against Dragonite v1.7 so far"
      }
     ]
    }
@@ -1012,6 +1020,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734236162",
+   "date": "2026-12-25T13:03:58.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.9",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2112,
+   "ratingAfter": 2123,
+   "oppRating": 1934,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Heatran",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734236162",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734236162.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734236162.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734236034",
    "date": "2026-12-25T13:03:26.000Z",
