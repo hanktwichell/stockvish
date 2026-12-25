@@ -8,7 +8,7 @@ honest.** Your job is to find out whether there is more to it.
 - **The finding** in words, and how rare it is: "about 1 strong player in 36 scores this high without any help".
 - **The curves:** where strong people, engines, and people copying Stockvish end up with this many turns. If the curves overlap a lot, the check can't tell them apart yet.
 - **How many honest players to expect.** With 500 accounts checked, about 14 honest ones come up. If you have about that many flags, there may be nothing to find.
-- **The turns.** The ones that speak most for an engine come first. "Evidence +1" means twice as likely from an engine as from a person. **See the position** shows the board.
+- **The turns.** The ones that speak most for an engine come first. "Evidence" counts more on turns where people often go wrong. A human move takes away little, because somebody with help needn't use it every turn. **See the position** shows the board.
 
 ## A fair review
 
