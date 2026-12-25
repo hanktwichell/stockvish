@@ -259,6 +259,9 @@ details summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .g-blunder { --g: #cc2222; }
 .replay-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; margin-bottom: 8px; }
 .replay-item { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 6px 10px; }
+.match-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; }
+.match-games { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.match-games [aria-pressed=true] { background: var(--mark); border-color: var(--mark-line); font-weight: 600; }
 
 /* Eval graph (review) */
 .eval-graph { position: relative; margin: 6px 0 12px; }
