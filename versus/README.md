@@ -47,6 +47,8 @@ the two rounds below. Open sheets: 675 sets of three, 2,025 games a match. Close
 Tyranitar v1.9 judges positions with a new network, taught largely by Salamence's. Salamence v1.1 corrects the length of sleep and four damage
 estimates; its own tests show no gain in strength over v1.0.
 
+- **Tyranitar v1.9 beat Dragonite v1.8 1,089-936 (53.8% ± 2.2) with open sheets**, 374-301 in sets (55.4% ± 3.4). Dragonite did 6.9 points worse (± 3.1) than against v1.8. See `results/tyranitar9/RESULTS.md`.
+
 ## Dragonite v1.8, Tyranitar v1.8 and Salamence v1.0 with closed team sheets
 
 Played December 24 and 25, 2026: every ordered pairing of the 15 teams, 10 games each (2,250 games a match), played like the earlier matches under
