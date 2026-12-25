@@ -20,6 +20,7 @@ const {Battle, FORMAT, extractChannelMessages, dex} = require('./lib/sd');
 const {wilson, eloDiff, rng, hashSeed} = require('./lib/stats');
 const {randomChoice, hiddenRejection} = require('./lib/choices');
 const {loadTeams, fixGenders} = require('./lib/teams');
+const {isRandom} = require('./random_sets');
 
 function openSheet(sets) {
   return sets.map(s => ({species: s.species, item: s.item || '', ability: s.ability || '', moves: [...s.moves],
@@ -69,7 +70,8 @@ async function runBattle(opts) {
     sideLogs[1].push(...ch[2]);
   };
   const ctxs = [0, 1].map(i => ({
-    battle, side: `p${i + 1}`, sideIndex: i, format, team: teams[i], oppSheet: openSheet(teams[1 - i]),
+    battle, side: `p${i + 1}`, sideIndex: i, format, team: isRandom(format) ? [] : teams[i],
+    oppSheet: isRandom(format) ? [] : openSheet(teams[1 - i]),
     log: () => { syncLogs(); return sideLogs[i]; }, memo: {}, error: null,
     rng: rng(hashSeed(seed + ':' + i)), request: null,
   }));

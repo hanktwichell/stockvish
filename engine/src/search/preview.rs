@@ -471,7 +471,7 @@ pub fn matchups(b: &Battle, side: usize) -> Vec<Vec<(f32, f32, bool)>> {
     let mega = |m: &mut Mon| {
         if let Some(s) = m.can_mega {
             let sp = crate::dex::dex().sp(s);
-            let st = crate::team::calc_stats(sp, &m.sp, &crate::dex::dex().natures[m.nature as usize]);
+            let st = crate::team::calc_stats_at(sp, &m.sp, &crate::dex::dex().natures[m.nature as usize], m.level);
             m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
             m.species = s;
             m.types = sp.types;

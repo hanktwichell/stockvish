@@ -128,7 +128,7 @@ function runGame(g) {
   let logPos = battle.log.length;
   const fail = (i, what, extra) => ({ok: false, step: i, what, extra, sdLog: publicLines(battle.log.slice(process.env.FULLLOG ? 0 : logPos)), ours: g.steps[i] && g.steps[i].log});
   for (let s = 0; s < 2; s++) {
-    if (!battle.choose(`p${s + 1}`, g.preview[s])) return fail(0, `team preview rejected: ${battle.sides[s].choice.error}`);
+    if (battle.requestState === 'teampreview' && !battle.choose(`p${s + 1}`, g.preview[s])) return fail(0, `team preview rejected: ${battle.sides[s].choice.error}`);
   }
   let firstFail = null, firstLog = 0;
   for (let i = 0; i < g.steps.length; i++) {

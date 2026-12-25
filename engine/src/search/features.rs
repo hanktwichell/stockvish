@@ -53,7 +53,7 @@ fn best_hit(b: &Battle, scratch: &mut Battle, p: Pos, t: Pos) -> (f32, bool) {
         rough[i] = (bp * stab * 2f32.powi(tmod as i32) * spread * a as f32 / df.max(1) as f32, i);
     }
     if ROUGH_ONLY {
-        // level 50 damage formula, mid roll: (22 * bp * A / D / 50 + 2) * modifiers * 0.925
+        // the damage formula, mid roll: (22 at level 50 * bp * A / D / 50 + 2) * modifiers * 0.925
         let mut best = 0f32;
         for &(score, i) in &rough {
             if score < 0.0 {
@@ -62,7 +62,7 @@ fn best_hit(b: &Battle, scratch: &mut Battle, p: Pos, t: Pos) -> (f32, bool) {
             let mv = d.mv(m.moves[i]);
             let bp = if mv.base_power == 0 { 60.0 } else { mv.base_power as f32 };
             let ratio = score / bp; // stab * eff * spread * A / D
-            let mut dmg = (22.0 * bp / 50.0) * ratio + 2.0 * ratio;
+            let mut dmg = ((2 * m.level as u32 / 5 + 2) as f32 * bp / 50.0) * ratio + 2.0 * ratio;
             if m.status == Status::Brn && mv.category == Category::Physical {
                 dmg *= 0.5;
             }
