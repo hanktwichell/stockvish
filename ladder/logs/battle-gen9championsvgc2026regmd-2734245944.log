@@ -1,0 +1,158 @@
+|t:|1798206123
+|gametype|doubles
+|player|p1|Stockvishy|266|1909
+|player|p2|Opponent|102|1777
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798206132
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|182/182
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798206134
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Regidrago|Draco Meteor|p1b: Pelipper
+|-enditem|p1b: Pelipper|Focus Sash
+|-damage|p1b: Pelipper|1/166
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Staraptor|Close Combat|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Leech Life|p2a: Regidrago
+|-damage|p2a: Regidrago|50/100g
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798206136
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|turn|2
+|
+|t:|1798206139
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|47/197
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|46/100
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|26/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|59/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798206141
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|80/185
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|14/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Heatran|Heat Wave|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|53/185
+|-damage|p1b: Archaludon|16/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Heatran|90/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Heatran
+|-damage|p2a: Heatran|15/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|28/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798206144
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|2/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Heatran|Heat Wave|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2a: Heatran|5/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798206146
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|182/182
+|turn|5
+|
+|t:|1798206148
+|move|p1a: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|88/182
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|none
+|upkeep
+|
+|t:|1798206148
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|6
+|
+|t:|1798206150
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|1/182
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Primarina|Hyper Voice|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Opponent
