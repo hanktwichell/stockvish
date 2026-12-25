@@ -1,0 +1,112 @@
+|t:|1798198333
+|gametype|doubles
+|player|p1|Opponent|169|1951
+|player|p2|Stockvishy|266|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798198341
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798198343
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|36/100
+|-status|p1a: Indeedee|par
+|move|p1b: Gardevoir|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Raichu|13/167
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798198345
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Gardevoir|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Kingambit|68/207
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2a: Kingambit|48/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798198347
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798198349
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|26/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798198350
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798198352
+|move|p1a: Sneasler|Acrobatics|p2b: Basculegion
+|-damage|p2b: Basculegion|129/195
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Basculegion
+|
+|win|Opponent
