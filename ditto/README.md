@@ -8,7 +8,11 @@ The simulator, the reading of a battle and the search are `engine/`'s, used as a
 here: its name and version (`src/lib.rs`, the one place either is written), its settings and its networks (`data/`). A frozen version is a commit of this
 repository, so a later change to Dragonite doesn't reach it.
 
-## How it plays
+## Results
+v1.0, in Showdown on fresh generated teams: 142-8 against the harness's heuristic player at 2 s a move with five games at once (1,978 decisions, no fallback,
+1.97 s a decision, 22 MB of memory a game), 83-67 against the first version at 1 s. Not yet played against people.
+
+## How it plays (v1.0)
 - **Their sets** come from Showdown's own team generator: a species at its level has three possible sets on average, and what it
   shows leaves the ones that fit. Pokémon not seen yet are drawn as whole teams the generator could deal
   (`engine/harness/random_sets.js`, table `engine/data/random_doubles.json`).
@@ -36,3 +40,7 @@ then `node --test engine/harness/test/random_sets.test.js` with an engine built 
 the engine), then `engine/tools/difftest.js` on fresh teams.
 
 `docs/LOG.md`: what was tried and measured, failures included.
+
+## The next version's network
+`src/table.rs` plays by a network of Ditto's own (after Salamence's; `DITTO_NET=FILE`), trained by `train/` on people's games and self-play. It replaces the
+search above once it beats it.
