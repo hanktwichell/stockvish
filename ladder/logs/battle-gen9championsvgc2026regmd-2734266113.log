@@ -1,0 +1,126 @@
+|t:|1798210411
+|gametype|doubles
+|player|p1|Stockvishy|266|1859
+|player|p2|Opponent|102|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798210419
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798210421
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Excadrill|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Drain Punch|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|
+|upkeep
+|
+|t:|1798210425
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|2
+|
+|t:|1798210427
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Excadrill|Rock Slide|p1a: Annihilape|[spread] p1b
+|-activate|p1a: Annihilape|move: Protect
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|114/172
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798210430
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|move|p1b: Salamence|Draco Meteor|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|73/100
+|-unboost|p1b: Salamence|spa|2
+|move|p1a: Annihilape|Rage Fist|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798210431
+|switch|p2b: Excadrill|Excadrill, L50, F|1/100
+|turn|4
+|
+|t:|1798210433
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Annihilape|[spread] p1a
+|-miss|p2a: Sinistcha|p1b: Kingambit
+|-damage|p1a: Annihilape|150/187
+|
+|upkeep
+|turn|5
+|
+|t:|1798210436
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Annihilape|Rage Fist|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Annihilape|119/187|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|Stockvishy

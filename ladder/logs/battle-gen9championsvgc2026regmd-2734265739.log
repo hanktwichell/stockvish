@@ -1,0 +1,124 @@
+|t:|1798210333
+|gametype|doubles
+|player|p1|Opponent|169|1744
+|player|p2|Stockvishy|266|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798210342
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798210344
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Charizard|97/155
+|-damage|p2b: Indeedee|107/177
+|move|p2a: Charizard|Heat Wave|p1b: Heatran|[spread] p1a
+|-start|p1b: Heatran|ability: Flash Fire
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|56/100
+|move|p2b: Indeedee|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|12/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798210347
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Heatran|Heat Wave|p2a: Charizard|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798210349
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798210351
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2a: Charizard|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798210352
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798210354
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|4/155
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Charizard|Weather Ball|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798210356
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|win|Stockvishy
