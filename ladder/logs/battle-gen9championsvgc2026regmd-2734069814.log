@@ -1,0 +1,203 @@
+|t:|1798163370
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1593
+|player|p2|Opponent|169|1719
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798163378
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798163381
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798163383
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1b: Incineroar|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|82/100
+|cant|p2a: Whimsicott|flinch
+|move|p1a: Regidrago|Draco Meteor|p2b: Tyranitar
+|-damage|p2b: Tyranitar|11/100
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|76/100|[from] Sandstorm
+|-damage|p1b: Incineroar|162/172|[from] Sandstorm
+|-damage|p1a: Regidrago|231/275|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798163386
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p1a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p2a: Whimsicott
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Tyranitar|Rock Slide|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Gardevoir|116/171
+|-damage|p1b: Sneasler|156/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|70/100|[from] Sandstorm
+|-damage|p1b: Sneasler|145/187|[from] Sandstorm
+|-damage|p1a: Gardevoir|106/171|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798163389
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Tyranitar|High Horsepower|p1a: Gardevoir
+|-damage|p1a: Gardevoir|34/171
+|move|p1b: Sneasler|Dire Claw|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Gardevoir|24/171|[from] Sandstorm
+|-damage|p1b: Sneasler|134/187|[from] Sandstorm
+|-damage|p2a: Farigiraf|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798163389
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798163392
+|move|p1a: Gardevoir|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Charizard|1
+|-damage|p2a: Farigiraf|42/100
+|-damage|p2b: Charizard|69/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|10/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Farigiraf|Psychic Noise|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Charizard|Scorching Sands|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|3/100|[from] Sandstorm
+|-damage|p2b: Charizard|63/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798163393
+|switch|p1a: Incineroar|Incineroar, L50, F|162/172
+|switch|p1b: Regidrago|Regidrago, L50|231/275
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|6
+|
+|t:|1798163395
+|switch|p2b: Whimsicott|Whimsicott, L50, F|70/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Whimsicott|[spread] p2a
+|-immune|p2b: Whimsicott
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|204/275|[from] item: Life Orb
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-damage|p1a: Incineroar|123/172|[from] Recoil
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798163396
+|switch|p2a: Charizard|Charizard, L50, M|63/100
+|turn|7
+|
+|t:|1798163398
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Incineroar|Parting Shot|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798163400
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798163404
+|move|p2a: Charizard|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Incineroar|90/172
+|-damage|p1b: Regidrago|170/275
+|move|p1a: Incineroar|Parting Shot|p2a: Charizard
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2a: Charizard|spa|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1b: Regidrago|143/275|[from] item: Life Orb
+|
+|win|StockvishSalamence
