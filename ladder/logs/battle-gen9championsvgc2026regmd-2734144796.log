@@ -1,0 +1,190 @@
+|t:|1798178808
+|gametype|doubles
+|player|p1|Stockvishy|266|1792
+|player|p2|Opponent|1|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798178817
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798178819
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Basculegion|Ice Beam|p1b: Dragonite
+|-supereffective|p1b: Dragonite|2
+|-damage|p1b: Dragonite|82/168
+|-status|p1b: Dragonite|frz
+|cant|p1b: Dragonite|frz
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|60/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798178823
+|cant|p1b: Dragonite|frz
+|move|p2b: Basculegion|Ice Beam|p1b: Dragonite
+|-supereffective|p1b: Dragonite|2
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Farigiraf
+|-damage|p1a: Farigiraf|134/224
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|23/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178825
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798178828
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Basculegion|Muddy Water|p1b: Sneasler|[spread] p1a
+|-miss|p2b: Basculegion|p1b: Sneasler
+|-damage|p1a: Farigiraf|53/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|109/224|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798178830
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|move|p2b: Basculegion|Muddy Water|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|28/224
+|-damage|p1b: Sneasler|53/155
+|move|p1b: Sneasler|Close Combat|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|56/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Farigiraf|Psychic|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178831
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798178833
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Basculegion|Muddy Water|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p2a: Garchomp|Dragon Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178834
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798178836
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Garchomp|Dragon Claw|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178836
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|7
+|
+|t:|1798178838
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798178840
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798178842
+|move|p1a: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|1/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|25/100|[from] item: Sitrus Berry
+|move|p2a: Archaludon|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent
