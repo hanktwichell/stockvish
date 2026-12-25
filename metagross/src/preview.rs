@@ -51,11 +51,13 @@ pub fn preview(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time:
         let w = &worlds[draw(&wt, &mut r)];
         let t = start(&w.1, [a[0][i], a[1][j]], r.next_u64());
         if t.ended { break; }
-        let f = Search::new(judge, p.clone(), r.next_u64()).run(&[(1.0, t)], 0, None);
+        // steps 0: a one-turn look (the cell's first turn as a game of its own, solved), many cells; else a search of that many steps, few cells
+        let mut q = p.clone(); if q.steps == 0 { q.time = Duration::ZERO }
+        let f = Search::new(judge, q, r.next_u64()).run(&[(1.0, t)], 0, None);
         sum[bq] += f.value; done[bq] += 1; searched += 1;
         // a search counts as much as the first guess
-        m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0);
-        if searched % 4 == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = solve(&m, n, k, &mut reg, &mut mix, 150); }
+        m[bq] = (sum[bq] + p.pblend * raw[bq]) / (done[bq] as f32 + p.pblend);
+        if searched % (if p.steps == 0 { 32 } else { 4 }) == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = solve(&m, n, k, &mut reg, &mut mix, 150); }
     }
     if searched > 0 { v = solve(&m, n, k, &mut reg, &mut mix, 400) }
     let list = |s: usize| a[s].iter().copied().zip(mix[s].iter().copied()).collect::<Vec<_>>();

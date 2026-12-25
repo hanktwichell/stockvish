@@ -1,6 +1,6 @@
 //! Metagross as a player inside the simulator (both sides' sets open), for self-play checks and quick matches:
 //! `mg:NET:key=value:...`. NET is a network file, or `rules` for the rules of thumb that start the first round.
-//! Keys: ms, steps, mine, theirs, inner, explore, widen, depth, floor (1: always the likeliest choice), pv (preview ms),
+//! Keys: ms, steps, mine, theirs, inner, explore, widen, depth, floor (default 0.15: drawn from the strategy's choices of at least that share; 1: always the likeliest, which an opponent with a copy of us can read), pv (preview ms),
 //! pfloor, psteps (steps of a preview cell's search), policy (no search: the priors alone).
 use crate::judge::*;
 use crate::net::Net;
@@ -24,19 +24,19 @@ pub fn habits() -> &'static Mutex<HashMap<String, crate::habit::Habit>> { static
 /// The judge a name stands for.
 pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::new(Rules { n: 0 }) } else { Box::new(NetJudge::new(net(name))) } }
 
-pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
+pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub pm: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
     /// `habit=CAP`: learn the opponent's habits (`habit.rs`), kept for the whole run under this player's own settings, and let them weigh at most CAP.
     pub cap: f32, key: String }
 impl Mg {
     pub fn new(spec: &str, seed: u64) -> Mg {
         let mut it = spec.split(':'); it.next();
-        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 1.0, pfloor: 1.0, pv: 0, psteps: 24, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
+        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 0.15, pfloor: 0.15, pv: 0, psteps: 24, pm: 10, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), _ => panic!("unknown setting {kv}") }
+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
         }
         s
     }
@@ -55,7 +55,8 @@ impl Player for Mg {
         take(&f.mix, self.floor, &mut self.r)
     }
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
-        let mut p = self.p.clone(); p.steps = self.psteps; p.mine = 10; p.theirs = 10;
+        if self.pv == u64::MAX { return vgc::search::player::random_preview(b.sides[side].n as usize, &mut self.r); }
+        let mut p = self.p.clone(); p.steps = self.psteps; p.mine = self.pm; p.theirs = self.pm;
         let seed = self.r.next_u64();
         let f = preview::preview(self.judge.as_mut(), &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, 0, seed);
         preview::take(&f.mix, self.pfloor, &mut self.r)

@@ -21,8 +21,9 @@ fn main() {
     let same = a.get(7).map_or(false, |x| x == "same");
     let next = AtomicUsize::new(0);
     let res = Mutex::new(vec![]);
+    let vq = Mutex::new([[0f64; 3]; 3]);
     let t0 = std::time::Instant::now();
-    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a) = (&next, &res, &teams, &a); sc.spawn(move || {
+    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, vq) = (&next, &res, &teams, &a, &vq); sc.spawn(move || {
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
             if g >= pairs { break; }
@@ -40,14 +41,24 @@ fn main() {
                 let mut gr = Xoshiro::new(r.next_u64());
                 b.team_preview(&mut Ctx::new(&mut gr), picks);
                 let mut n = 0;
+                let mut vals: Vec<(u32, f32, f32)> = vec![];
                 while !b.ended && n < 300 {
                     n += 1;
                     let ch = [pl[0].choose(&b, 0), pl[1].choose(&b, 1)];
+                    // both sides' searched chance that side 0 wins, where both had a real choice
+                    if b.request == RequestKind::Move && b.legal_choices(0, true).len() > 1 && b.legal_choices(1, true).len() > 1 { if let (Some(x), Some(y)) = (pl[0].last_value(), pl[1].last_value()) { vals.push((b.turn as u32, x, 1.0 - y)) } }
                     pl[0].observe(&b, 0, ch[1]); pl[1].observe(&b, 1, ch[0]);
                     b.choose(&mut Ctx::new(&mut gr), ch);
                 }
                 let w0 = match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
                 score += if game == 0 { w0 } else { 1.0 - w0 };
+                if w0 != 0.5 { let mut q = vq.lock().unwrap(); for (t, x, y) in &vals {
+                    let l = |p: f32| { let p = p.clamp(0.01, 0.99) as f64; -(if w0 > 0.5 { p.ln() } else { (1.0 - p).ln() }) };
+                    // index: A's value first. In game 0 A is side 0, in game 1 side 1
+                    let (la, lb) = if game == 0 { (l(*x), l(*y)) } else { (l(*y), l(*x)) };
+                    let k = if *t <= 2 { 0 } else if *t <= 5 { 1 } else { 2 };
+                    q[k][0] += 1.0; q[k][1] += la; q[k][2] += lb;
+                } }
                 turns += b.turn as usize;
             }
             let mut v = res.lock().unwrap();
@@ -55,6 +66,8 @@ fn main() {
             if v.len() % 50 == 0 { eprintln!("{} pairs, {:.1}%, {:.0} s", v.len(), 100.0 * v.iter().map(|x| x.0).sum::<f64>() / v.len() as f64, t0.elapsed().as_secs_f64()) }
         }
     }); });
+    let q = vq.into_inner().unwrap();
+    for (k, name) in ["turns 1-2", "turns 3-5", "turns 6+"].iter().enumerate() { if q[k][0] > 0.0 { println!("searched value, log loss against the result, {name}: A {:.4}  B {:.4}  ({} positions)", q[k][1] / q[k][0], q[k][2] / q[k][0], q[k][0]) } }
     let v = res.into_inner().unwrap();
     let n = v.len() as f64;
     let m = v.iter().map(|x| x.0).sum::<f64>() / n;

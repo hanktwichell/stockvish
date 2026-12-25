@@ -32,3 +32,7 @@ is Salamence at its best in the simulator; its release settings are for the Show
 through to the end, no trouble on Metagross's side. The human-like player's program first fell back to a default
 choice about once a game (it misread which slot a lone "pass" stood for); fixed, then 16 games with no fallback.
 These games were short and few and at 0.3 s a move: they prove the scripts, not a score.
+
+The three older versions were then built from their release commits (`versus/setup.sh W v15=059d7bc36c81a482229018bb58fb8d8dcbb82f7b
+t12=c44e8f9fc3401fd040051a9a829a18ced79efd12 s10=c25e1e54373cc949f29e5ca81c9c45cd1a102a64`; the short ids don't fetch) and
+played as members: 4 short games each, no trouble on either side. All five Showdown members run.
