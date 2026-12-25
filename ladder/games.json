@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T04:02:22.371Z",
+ "updated": "2026-12-25T04:03:05.621Z",
  "versions": [
   {
    "version": "1.0",
@@ -928,6 +928,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734110673",
+   "date": "2026-12-25T04:01:30.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1783,
+   "ratingAfter": 1759,
+   "oppRating": 1717,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Volcarona",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Primarina",
+    "Sneasler",
+    "Armarouge",
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Regidrago",
+    "Indeedee-F",
+    "Sneasler"
+   ],
+   "archetype": "Mega Salamence / Armarouge / Indeedee-F / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734110673",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734110673.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734110673.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734110577",
    "date": "2026-12-25T04:01:11.000Z",
