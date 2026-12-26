@@ -59,6 +59,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
+- **Stat points off a watched match:** hits and turn orders read off the screens narrow down both teams' points, for the page to show and the bar to use ([DESIGN.md](DESIGN.md#hits-and-turn-orders-off-the-screen)).
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
 
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
@@ -70,7 +71,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 0. **Their stat points, next steps.**
    - Ask the Engine project to read `spreads` in its own worker, and the desktop app to pass them to its native engine. Until then the desktop app's best moves use the usual points.
-   - Read the hits off a watched match, so the bar learns the points too.
 
 0. **Fair play, next steps.**
    - People known to have had help. The followers it learned from are simulated.
@@ -89,6 +89,8 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Battle logs of large online tournaments, if enough players' replays are public.
 
 0. **Watching a match, next steps.**
+   - Read more of the hits: 41% count now. The biggest group left out is a Pokémon hit twice in one turn, where only the sum is known.
+   - Take what was learned along to the Battle Assistant with **Open this turn on the board**.
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Put in a turn the page missed. A misread turn can be corrected or taken out, but not added.

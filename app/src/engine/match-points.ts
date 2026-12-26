@@ -9,8 +9,8 @@ import type { SetFactory } from '../data/sets.ts';
 import { samePokemon } from './replay-board.ts';
 import { MatchEvidence, type Sight, type SpreadWeight } from './spread-evidence.ts';
 
-/** A game of the match: its log and which player you were, or what you told of it. */
-export type PlayedGame = { log: string; side?: 0 | 1 } | { sights: Sight[] };
+/** A game of the match: its log and which player you were, or what was told or watched of it (`flipped`: with the sides the other way round). */
+export type PlayedGame = { log: string; side?: 0 | 1 } | { sights: Sight[]; flipped?: boolean };
 export interface StatRange { stat: StatID; /** Points, lowest and highest likely. */ points: [number, number]; /** The same before the match. */ usual: [number, number]; /** The stat at level 50 those points give. */ value: [number, number] }
 export interface MonPoints {
   species: string; nature: string;
@@ -26,7 +26,7 @@ export interface MonPoints {
   /** The same for the search, which can play more than one: a few spreads that stand for all that's likely, with their weights. */
   spreads?: { w: number; evs: StatsTable }[];
 }
-export interface MatchPoints { mons: MonPoints[]; /** Per game: for told games, '' or why a sight doesn't count. */ told: string[][]; /** Hits and orders that counted. */ facts: number; /** Games of other teams, or that can't be read. */ unread: number; ms: number }
+export interface MatchPoints { mons: MonPoints[]; /** The first team's, if asked for: whoever watches a match knows neither side's points. */ mine?: MonPoints[]; /** Per game: for told games, '' or why a sight doesn't count. */ told: string[][]; /** Hits and orders that counted. */ facts: number; /** Games of other teams, or that can't be read. */ unread: number; ms: number }
 
 /** How many spreads of a Pokémon the engines get (docs/BENCHMARKS.md, "What the engine does with them"). */
 const SPREADS = 3;
@@ -72,18 +72,24 @@ export function fewSpreads(all: SpreadWeight[], k: number): { w: number; evs: St
   return picks.map((p, i) => ({ w: Math.round(w[i] * 1000) / 1000, evs: p.evs })).filter(x => x.w > 0).sort((a, b) => b.w - a.w);
 }
 
-/** `mine` and `opp`: the sheets, points or none. `games`: the match so far, in order. */
-export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[], games: PlayedGame[]): MatchPoints {
+/** The same thing seen from the other side of the table. */
+function flip(s: Sight): Sight {
+  const board = { ...s.board, mine: s.board.opp, opp: s.board.mine }, seat = <T extends { side: 0 | 1 }>(x: T): T => ({ ...x, side: (1 - x.side) as 0 | 1 });
+  return s.kind === 'hit' ? { ...s, board, user: seat(s.user), target: seat(s.target) } : { ...s, board, first: seat(s.first), second: seat(s.second) };
+}
+
+/** `mine` and `opp`: the sheets, points or none. `games`: the match so far, in order. `both`: say what's known of the first team, too. */
+export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[], games: PlayedGame[], both = false): MatchPoints {
   const t0 = Date.now(), sets = [mine, opp].map(t => t.map(s => asGiven(s, f))) as [PokemonSet[], PokemonSet[]];
   // Two teams of the same six: only the side you gave tells whose is whose.
   const mirror = mine.length === opp.length && mine.every(a => opp.some(b => samePokemon(a.species, b.species)));
-  const logs = games.map(g => 'sights' in g ? g.sights : mirror && g.side === 1 ? g.log.replace(/(?<=^\|.*)\bp([12])(?=[ab]?\b)/gm, (_, n) => `p${3 - Number(n)}`) : g.log);
-  const ev = new MatchEvidence(logs, sets, f), before = ev.seen({ upTo: { game: 0, turn: 0 } })[1], after = ev.seen()[1];
+  const logs = games.map(g => 'sights' in g ? (g.flipped ? g.sights.map(flip) : g.sights) : mirror && g.side === 1 ? g.log.replace(/(?<=^\|.*)\bp([12])(?=[ab]?\b)/gm, (_, n) => `p${3 - Number(n)}`) : g.log);
+  const ev = new MatchEvidence(logs, sets, f), start = ev.seen({ upTo: { game: 0, turn: 0 } }), end = ev.seen();
   // Usual spreads are often a few points off the real one.
   const slack = f.champions ? 2 : 16, most = f.champions ? 32 : 252, widen = ([lo, hi]: [number, number]): [number, number] => [Math.max(0, lo - slack), Math.min(most, hi + slack)];
   const calc: PSBattle = new Battle({ formatid: f.formatId });
-  const mons = opp.map((set, i): MonPoints => {
-    const id = ev.mons.findIndex(m => m.side === 1 && m.index === i), facts = ev.facts.filter(x => x.a === id || x.b === id), known = after[i].spreads.length === 1 && STATS.some(s => (sets[1][i].evs?.[s] || 0) > 0);
+  const team = (side: 0 | 1) => [mine, opp][side].map((set, i): MonPoints => {
+    const before = start[side], after = end[side], id = ev.mons.findIndex(m => m.side === side && m.index === i), facts = ev.facts.filter(x => x.a === id || x.b === id), known = after[i].spreads.length === 1 && STATS.some(s => (sets[side][i].evs?.[s] || 0) > 0);
     const base = f.dex.species.get(set.species).baseStats, value = (stat: StatID, points: number) => calc.spreadModify(base, { ...set, level: 50, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, [stat]: points } })[stat] as number;
     const ranges = STATS.map((stat): StatRange => {
       const [points, usual] = [after, before].map(w => widen(range(w[i].spreads.map(x => ({ v: x.evs[stat], w: x.weight })))));
@@ -98,7 +104,7 @@ export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[]
   const told: string[][] = [];
   let at = 0;
   for (const g of games) told.push('sights' in g ? ev.told.slice(at, at += g.sights.length).map(plain) : []);
-  return { mons, told, facts: ev.facts.length, unread: (ev.skipped['other teams'] || 0) + (ev.skipped.Illusion || 0), ms: Date.now() - t0 };
+  return { mons: team(1), ...(both ? { mine: team(0) } : {}), told, facts: ev.facts.length, unread: (ev.skipped['other teams'] || 0) + (ev.skipped.Illusion || 0), ms: Date.now() - t0 };
 }
 
 /** Why a sight doesn't count, for the page. */
