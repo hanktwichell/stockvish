@@ -182,3 +182,14 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 
 - As expected on both. The gain doesn't grow with games (+8.0, +1.0, +4.5 over the three hundreds of pairs, all noise), so what is learned may be "people in general" and not this one opponent. `hm_pred`, a general model of people, tells them apart.
 - **Rule for the replay, written before `hm_habit` and `hm_pred` were read:** seed 702 alone, 600 games each. A lever counts as a lead for the plan only if it gains 3 points or more there with the paired interval above 0.
+
+### The shared model of ladder players as opponent (08:55 UTC), 600 games each on the same games
+| | Score | Paired gain |
+|---|---|---|
+| nothing | 90.8% +- 2.2 | |
+| `habit=0.5`, learned from its moves only | 94.0% +- 1.8 | +3.2 +- 2.7 |
+| `pred`, a network that copies people, 60% of the weight, half trusted | 93.8% +- 1.9 | +3.0 +- 2.5 |
+
+- Less than the 5 to 8 points I expected; both intervals are clear of zero. A win rate of 91% leaves little room.
+- The two gains are the same size, so habits may only relearn "people in general". Salamence v1.3 already leans on a general model of people, so what counts is habits **on top of** one.
+- **Test and rule, before it runs:** `hm_both` (that general model, with habits learned as a tilt on it) against `hm_pred` on the same games. New over Salamence v1.3 only if it gains with the interval above 0; I expect 0 to +2, not shown.

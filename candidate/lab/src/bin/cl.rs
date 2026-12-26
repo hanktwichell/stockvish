@@ -63,7 +63,7 @@ impl Judge for Both {
     fn values(&mut self, ts: &[Battle]) -> Vec<f32> { if self.st.full() { self.st = salamence::net::Store::new() } let o = self.net.values(&ts.iter().collect::<Vec<_>>(), &mut self.st); self.own.values(ts).into_iter().zip(o).zip(ts).map(|((a, b), t)| if t.ended { a } else { mean(a, b) }).collect() }
 }
 
-struct Cp { mg: Mg, lv: Option<Level>, blind: f32, tell: Option<f32>, trust: f32, menu: bool, miss: bool, late: usize, left: usize, plan: Option<f32>, look: bool, /** `ask=SPEC` (commas for colons): players asked `asks` times each what they would do in the other seat; the search leans on their answers by `trust` */ ask: Vec<Box<dyn Player>>, /** `pred=NET`: another network's first guess at their move, weighed by `askw` against our own network's */ pred: Option<Box<dyn Judge + Send>>, asks: usize, /** weight of the answers against the network's own first guess */ askw: f32, r: Xoshiro, grid: Vec<f32>, me_top: usize, theirs: Vec<(Choice, f32)>, cols: usize, t: T }
+struct Cp { mg: Mg, lv: Option<Level>, blind: f32, tell: Option<f32>, trust: f32, menu: bool, miss: bool, late: usize, left: usize, plan: Option<f32>, look: bool, /** `ask=SPEC` (commas for colons): players asked `asks` times each what they would do in the other seat; the search leans on their answers by `trust` */ ask: Vec<Box<dyn Player>>, /** `pred=NET`: another network's first guess at their move, weighed by `askw` against our own network's */ pred: Option<Box<dyn Judge + Send>>, /** `hab=CAP`: this opponent's own habits, learned over the whole run as a tilt on that first guess; the lean may grow to CAP */ hab: f32, key: String, seen: Option<(Vec<Choice>, Vec<f32>, Vec<[f32; metagross::feat::OF]>)>, asks: usize, /** weight of the answers against the network's own first guess */ askw: f32, r: Xoshiro, grid: Vec<f32>, me_top: usize, theirs: Vec<(Choice, f32)>, cols: usize, t: T }
 enum P { C(Cp), O(Box<dyn Player>) }
 fn make(spec: &str, seed: u64) -> P {
     if spec.starts_with("sal:") { return P::O(Box::new(salamence::player::Sal::new(spec, seed))); }
@@ -72,9 +72,9 @@ fn make(spec: &str, seed: u64) -> P {
     if let Some(x) = spec.strip_prefix("mgp:") { return P::O(Box::new(Mg::new(&format!("mg:{x}"), seed))); }
     if !spec.starts_with("mg:") { return P::O(vgc::search::player::from_spec(spec, seed)); }
     let mut own = vec![];
-    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "with", "ask", "asks", "askw", "pred"];
+    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "with", "ask", "asks", "askw", "pred", "hab"];
     let rest: Vec<&str> = spec.split(':').filter(|x| { let m = keys.contains(&x.split('=').next().unwrap()); if m { own.push(*x) } !m }).collect();
-    let mut c = Cp { mg: Mg::new(&rest.join(":"), seed), lv: None, blind: 0.0, tell: None, trust: 1.0, menu: false, miss: false, late: 0, left: 0, plan: None, look: false, ask: vec![], pred: None, asks: 1, askw: 0.8, r: Xoshiro::new(seed ^ 0xc1), grid: vec![], me_top: 0, theirs: vec![], cols: 0, t: [0.0; 24] };
+    let mut c = Cp { mg: Mg::new(&rest.join(":"), seed), lv: None, blind: 0.0, tell: None, trust: 1.0, menu: false, miss: false, late: 0, left: 0, plan: None, look: false, ask: vec![], pred: None, hab: 0.0, key: spec.to_string(), seen: None, asks: 1, askw: 0.8, r: Xoshiro::new(seed ^ 0xc1), grid: vec![], me_top: 0, theirs: vec![], cols: 0, t: [0.0; 24] };
     if !spec.contains("floor=") { c.mg.floor = 1.0 }
     let l0 = Level { sets: 0.0, back: 0.0, n: 6 };
     for kv in own { let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
@@ -84,7 +84,7 @@ fn make(spec: &str, seed: u64) -> P {
         if k == "with" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Both { own: j, net: salamence::player::net(v), st: salamence::net::Store::new() }); continue; }
         let f: f32 = v.parse().unwrap();
         match k { "sets" => c.lv.get_or_insert(l0).sets = f, "back" => c.lv.get_or_insert(l0).back = f, "worlds" => c.lv.get_or_insert(l0).n = f as usize, "blind" => c.blind = f, "tell" => c.tell = Some(f), "trust" => c.trust = f, "menu" => c.menu = true, "miss" => c.miss = true,
-            "roll" => { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Roll { j, k: f as usize, r: Xoshiro::new(seed ^ 0x4011) }) } "look" => c.look = true, "late" => c.late = f as usize, "left" => c.left = f as usize, "asks" => c.asks = f as usize, "askw" => c.askw = f, "plan" => c.plan = Some(f), _ => unreachable!() } }
+            "roll" => { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Roll { j, k: f as usize, r: Xoshiro::new(seed ^ 0x4011) }) } "look" => c.look = true, "late" => c.late = f as usize, "left" => c.left = f as usize, "asks" => c.asks = f as usize, "askw" => c.askw = f, "hab" => c.hab = f, "plan" => c.plan = Some(f), _ => unreachable!() } }
     if c.look { c.mg.p.steps = 0; c.mg.p.time = Duration::ZERO }
     P::C(c)
 }
@@ -129,7 +129,17 @@ impl Cp {
                     let top = |v: &[f32]| (0..v.len()).max_by(|&a, &b| v[a].total_cmp(&v[b])).unwrap();
                     self.t[8] += 1.0; self.t[9] += (pr[at].max(1e-3) as f64).ln(); self.t[10] += (post[at].max(1e-3) as f64).ln(); self.t[11] += (top(pr) == at) as u8 as f64; self.t[12] += (top(&post) == at) as u8 as f64;
                 }
-                tell = Some((s.legal[foe].iter().copied().zip(post).collect::<Vec<_>>(), self.trust));
+                let mut lean = self.trust;
+                if self.hab > 0.0 && b.request == RequestKind::Move {
+                    let (legal, of) = metagross::habit::facts(b, foe);
+                    if legal == s.legal[foe] {
+                        let mut h = metagross::player::habits().lock().unwrap(); let h = h.entry(self.key.clone()).or_default();
+                        let new = if h.trust(self.hab) > 0.0 { h.probs(&post, &of) } else { post.clone() };
+                        lean = lean.max(h.trust(self.hab));
+                        self.seen = Some((legal, std::mem::replace(&mut post, new), of));
+                    }
+                }
+                tell = Some((s.legal[foe].iter().copied().zip(post).collect::<Vec<_>>(), lean));
             }
         }
         let seed = self.r.next_u64();
@@ -146,6 +156,7 @@ impl Cp {
     }
     /// After the turn: how much better their choice was against the one we played than what their strategy would get on average, in units of win chance.
     fn read(&mut self, opp: Choice) -> Option<f64> {
+        if let Some((legal, p, of)) = self.seen.take() { let hit: Vec<bool> = legal.iter().map(|c| *c == opp).collect(); metagross::player::habits().lock().unwrap().entry(self.key.clone()).or_default().learn(&p, &of, &hit); }
         if self.grid.is_empty() || self.cols < 2 || self.lv.is_some() { return None; }
         let row = &self.grid[self.me_top * self.cols..(self.me_top + 1) * self.cols];
         let j = self.theirs.iter().position(|x| x.0 == opp)?;
