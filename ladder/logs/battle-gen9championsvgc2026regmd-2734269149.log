@@ -1,0 +1,132 @@
+|t:|1798211023
+|gametype|doubles
+|player|p1|Opponent|169|1595
+|player|p2|Stockvishy|266|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798211031
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798211033
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Zap Cannon|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|55/167
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211034
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798211036
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|82/202
+|-damage|p2b: Kingambit|107/207
+|-unboost|p2a: Incineroar|accuracy|1
+|move|p2a: Incineroar|Snarl|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Basculegion|1
+|-damage|p1a: Golisopod|91/100
+|-damage|p1b: Basculegion|77/100
+|-unboost|p1a: Golisopod|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Incineroar
+|faint|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211039
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|55/167
+|turn|3
+|
+|t:|1798211041
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Raichu|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|97/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p1a: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798211043
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|65/195
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211044
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|55/167
+|turn|5
+|
+|t:|1798211047
+|move|p1a: Golisopod|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|17/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

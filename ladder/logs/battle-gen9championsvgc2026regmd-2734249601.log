@@ -1,0 +1,185 @@
+|t:|1798206916
+|gametype|doubles
+|player|p1|Stockvishy|266|1835
+|player|p2|Opponent|169|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798206928
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798206937
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798206945
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Golisopod|Iron Head|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798206953
+|switch|p1a: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Primarina|Moonblast|p1a: Pelipper
+|-damage|p1a: Pelipper|75/166
+|move|p2b: Heatran|Heat Wave|p1a: Pelipper|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|54/166
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798206960
+|move|p1b: Golisopod|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|51/100
+|move|p2a: Primarina|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|5/166
+|-damage|p1b: Golisopod|107/182
+|move|p1a: Pelipper|Weather Ball|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|31/100
+|move|p2b: Heatran|Heat Wave|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1a: Pelipper
+|faint|p1b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Primarina|57/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798206962
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|5
+|
+|t:|1798206965
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Primarina
+|-damage|p2a: Primarina|38/100
+|move|p2a: Primarina|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|152/224
+|move|p2b: Heatran|Heat Wave|p1a: Garchomp|[spread] p1b
+|-activate|p1a: Garchomp|move: Protect
+|-damage|p1b: Farigiraf|119/224
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Primarina|45/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798206968
+|move|p1b: Farigiraf|Helping Hand|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p2b: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|43/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|99/224|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798206969
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|turn|7
+|
+|t:|1798206973
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Dragapult|U-turn|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|move|p2b: Heatran|Flash Cannon|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798206974
+|switch|p2a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|8
+|
+|t:|1798206977
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Froslass|Blizzard|p1b: Farigiraf|[spread] p1b
+|-activate|p1a: Garchomp|move: Protect
+|-damage|p1b: Farigiraf|27/224
+|move|p2b: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798206981
+|move|p2a: Froslass|Blizzard|p1a: Garchomp
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent

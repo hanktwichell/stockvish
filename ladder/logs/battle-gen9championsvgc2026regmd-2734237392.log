@@ -1,0 +1,116 @@
+|t:|1798204135
+|gametype|doubles
+|player|p1|Opponent|1|1671
+|player|p2|StockvishSalamence|1|1778
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798204143
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798204146
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1b: Basculegion|Muddy Water|p2a: Kingambit|[spread] p2a
+|-miss|p1b: Basculegion|p2b: Staraptor
+|-damage|p2a: Kingambit|114/207
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798204148
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|188/189|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798204150
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798204153
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|23/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|48/100|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|24/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|52/189
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|14/207
+|-heal|p1a: Golisopod|51/100|[from] drain|[of] p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798204155
+|move|p2a: Kingambit|Sucker Punch|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|
+|win|StockvishSalamence

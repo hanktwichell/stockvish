@@ -1,0 +1,171 @@
+|t:|1798189155
+|gametype|doubles
+|player|p1|Opponent|1|1745
+|player|p2|Stockvishy|266|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798189163
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|196/196
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798189165
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p2b: Pelipper|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|53/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Pelipper
+|-damage|p2b: Pelipper|61/166
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798189167
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|move|p1a: Raichu|Fake Out|p2b: Golisopod
+|-damage|p2b: Golisopod|171/182
+|move|p2a: Archaludon|Electro Shot||[still]
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|92/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798189169
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798189172
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|23/182
+|move|p2b: Golisopod|Leech Life|p1a: Raichu
+|-damage|p1a: Raichu|4/100
+|-heal|p2b: Golisopod|103/182|[from] drain|[of] p1a: Raichu
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798189174
+|switch|p2a: Pelipper|Pelipper, L50, M|61/166
+|turn|5
+|
+|t:|1798189176
+|move|p2a: Pelipper|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Focus Blast|p2b: Golisopod
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798189176
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798189179
+|move|p2a: Pelipper|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Basculegion|158/195|[from] Recoil
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798189179
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|7
+|
+|t:|1798189181
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2a: Pelipper|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|37/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798189183
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|4/100
+|move|p2a: Pelipper|Wide Guard|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Wide Guard
+|move|p1b: Gholdengo|Shadow Ball|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|win|Opponent

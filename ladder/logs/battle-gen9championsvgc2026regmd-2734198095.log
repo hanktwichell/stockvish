@@ -1,0 +1,124 @@
+|t:|1798193462
+|gametype|doubles
+|player|p1|Opponent|1|1826
+|player|p2|StockvishTyranitar|170|2105
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798193469
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, F|162/162
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798193473
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Raichu|Fake Out|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798193473
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798193475
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Arcanine
+|-damage|p1a: Arcanine|15/100
+|-status|p1a: Arcanine|par
+|cant|p1a: Arcanine|par
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798193478
+|switch|p2a: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Arcanine|Extreme Speed|p2a: Rillaboom
+|-damage|p2a: Rillaboom|142/195
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|
+|-heal|p2a: Rillaboom|154/195|[from] Grassy Terrain
+|-heal|p1a: Arcanine|21/100 par|[from] Grassy Terrain
+|-heal|p2b: Kingambit|179/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798193478
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798193480
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|90/100
+|cant|p1b: Staraptor|flinch
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Rillaboom|166/195|[from] Grassy Terrain
+|-heal|p1a: Arcanine|27/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798193483
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|162/162
+|turn|5
+|
+|t:|1798193485
+|cant|p1a: Arcanine|par
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Rillaboom|Wood Hammer|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2a: Rillaboom|150/195|[from] Recoil
+|
+|win|StockvishTyranitar

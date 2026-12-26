@@ -36,14 +36,24 @@ pub struct Params {
     pub pblend: f32,
     /// Share of the opponent that is taken to play as the network's first guess says, whatever we do (0: it answers us exactly).
     pub lean: f32,
+    /// Inside the tree: regret matching in which the column side answers first and the row side answers that, with `alt` times the usual rounds (0: both sides at once, the usual rounds).
+    pub alt: f32,
+    /// At the root: the same answering in turn (the other side answers our strategy, we answer that), with `ralt` times the usual rounds (0: as before).
+    pub ralt: f32,
+    /// Every solve, at the root and inside the tree, is held to the network's first guesses: each side pays `anchor` (in win chance) times
+    /// the distance of its strategy from them (0: off). See `solve_anc`.
+    pub anchor: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
+/// No numbers kept for a sample.
+const NONE_KEPT: u32 = u32::MAX;
+/// `h`: where the judge's kept numbers of the sample's position are (`Search::kept`), for growing it without judging it again.
 #[derive(Copy, Clone)]
-struct Samp { v: f32, node: u32, seed: u64, n: u32 }
+struct Samp { v: f32, node: u32, seed: u64, n: u32, h: u32 }
 struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], m: Vec<f32>, cells: Vec<Vec<Samp>>, vis: Vec<u32>, reg: [Vec<f32>; 2], mix: [Vec<f32>; 2], v: f32 }
 
 fn strategy(reg: &[f32], out: &mut [f32]) {
@@ -66,6 +76,68 @@ pub fn solve(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [
         let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
         for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - v).max(0.0) }
         for j in 0..k { reg[1][j] = (reg[1][j] + v - uy[j]).max(0.0) }
+        let w = (t + 1) as f32;
+        for i in 0..n { sx[i] += w * x[i] }
+        for j in 0..k { sy[j] += w * y[j] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { mix[0][i] = sx[i] / tot }
+    for j in 0..k { mix[1][j] = sy[j] / tot }
+    (0..n).map(|i| mix[0][i] * m[i * k..(i + 1) * k].iter().zip(&mix[1]).map(|(a, b)| a * b).sum::<f32>()).sum()
+}
+
+/// What a side gains by choice i beyond its win chance when its strategy is held to the first guesses `p`: `l`·(ln p_i − ln x_i).
+/// With it a choice the first guesses like is worth playing a little more than the game alone says, and one already played more
+/// than they say a little less: the solve settles near x ∝ p·exp(value / l) instead of wherever equal values leave it.
+#[inline]
+fn pull(l: f32, p: f32, x: f32) -> f32 { l * (p.max(1e-6).ln() - x.max(1e-3).ln()) }
+
+/// `solve` with both sides anchored to their first guesses (`prior`) with weight `l`: regret matching on each choice's win chance
+/// plus `pull`. Returns the game's own value under the strategies found (the anchor is not part of what a position is worth).
+pub fn solve_anc(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize, prior: &[Vec<f32>; 2], l: f32) -> f32 {
+    if n == 1 && k == 1 { mix[0][0] = 1.0; mix[1][0] = 1.0; return m[0]; }
+    let (mut x, mut y) = (vec![0f32; n], vec![0f32; k]);
+    let (mut sx, mut sy) = (vec![0f32; n], vec![0f32; k]);
+    let (mut ux, mut uy) = (vec![0f32; n], vec![0f32; k]);
+    for t in 0..iters {
+        strategy(&reg[0], &mut x);
+        strategy(&reg[1], &mut y);
+        uy.fill(0.0);
+        for i in 0..n { let r = &m[i * k..(i + 1) * k]; ux[i] = r.iter().zip(&y).map(|(a, b)| a * b).sum(); if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } } }
+        // each side's own gain: side 0 wants the value high, side 1 low
+        for i in 0..n { ux[i] += pull(l, prior[0][i], x[i]) }
+        for j in 0..k { uy[j] = -uy[j] + pull(l, prior[1][j], y[j]) }
+        let vx: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
+        let vy: f32 = uy.iter().zip(&y).map(|(a, b)| a * b).sum();
+        for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - vx).max(0.0) }
+        for j in 0..k { reg[1][j] = (reg[1][j] + uy[j] - vy).max(0.0) }
+        let w = (t + 1) as f32;
+        for i in 0..n { sx[i] += w * x[i] }
+        for j in 0..k { sy[j] += w * y[j] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { mix[0][i] = sx[i] / tot }
+    for j in 0..k { mix[1][j] = sy[j] / tot }
+    (0..n).map(|i| mix[0][i] * m[i * k..(i + 1) * k].iter().zip(&mix[1]).map(|(a, b)| a * b).sum::<f32>()).sum()
+}
+
+/// `solve` with the sides answering in turn: the column side to the row side's strategy, then the row side to that answer.
+pub fn solve_alt(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize) -> f32 {
+    if n == 1 && k == 1 { mix[0][0] = 1.0; mix[1][0] = 1.0; return m[0]; }
+    let (mut x, mut y) = (vec![0f32; n], vec![0f32; k]);
+    let (mut sx, mut sy) = (vec![0f32; n], vec![0f32; k]);
+    let (mut ux, mut uy) = (vec![0f32; n], vec![0f32; k]);
+    for t in 0..iters {
+        strategy(&reg[0], &mut x);
+        uy.fill(0.0);
+        for i in 0..n { if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * m[i * k + j] } } }
+        strategy(&reg[1], &mut y);
+        let v: f32 = uy.iter().zip(&y).map(|(a, b)| a * b).sum();
+        for j in 0..k { reg[1][j] = (reg[1][j] + v - uy[j]).max(0.0) }
+        strategy(&reg[1], &mut y);
+        for i in 0..n { ux[i] = m[i * k..(i + 1) * k].iter().zip(&y).map(|(a, b)| a * b).sum() }
+        let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
+        for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - v).max(0.0) }
         let w = (t + 1) as f32;
         for i in 0..n { sx[i] += w * x[i] }
         for j in 0..k { sy[j] += w * y[j] }
@@ -104,10 +176,16 @@ pub struct Found {
     pub steps: usize,
     pub depth: f32,
     pub evals: u64,
+    /// Worlds the answer rests on (fewer than given when a deadline came first; 0: none was ready and the answer is the priors).
+    pub worlds: usize,
+    /// With a deadline: the longest the search went without looking at the clock (on a busy machine, the longest it was kept waiting).
+    pub gap: Duration,
 }
 
+fn late(hard: Option<Instant>) -> bool { hard.map_or(false, |d| Instant::now() >= d) }
+
 pub struct Search<'a> {
-    pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>,
+    pub judge: &'a mut dyn Judge, pub p: Params, pub r: Xoshiro, nodes: Vec<Node>, kept: Vec<f32>,
     /// For closed sheets. For each world, the same position as the other side may imagine it: its own sets as in the world, ours
     /// drawn again from what it can know. From these comes a guess at how a side that cannot see our sets will play (the average
     /// of its strategies in the imagined games), and our strategy answers a mixture: `trust` of that guess, the rest an opponent
@@ -116,31 +194,46 @@ pub struct Search<'a> {
     pub blind: Vec<Vec<Battle>>, pub trust: f32,
     /// This opponent's habits (`habit.rs`) and the most they may weigh.
     pub habit: Option<crate::habit::Habit>, pub cap: f32,
+    /// A hard limit: `run` returns by then (give or take one step of a few hundred microseconds and the last solve, for which it
+    /// leaves room), with what it has: fewer worlds, fewer steps, at worst the priors. Without one only `p.time` and `p.steps`
+    /// end the growth, and everything before the growth runs to its end.
+    pub deadline: Option<Instant>,
 }
 
 impl<'a> Search<'a> {
-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0 } }
+    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, deadline: None } }
 
     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
-    fn worth(&mut self, t: &Battle) -> f32 { if t.ended { terminal(t) } else { self.judge.see(t, false).value } }
+    /// Judges positions and keeps the judge's numbers of each; returns the values and where the first one's numbers are.
+    fn judged(&mut self, ts: &[Battle]) -> (Vec<f32>, u32) {
+        let (k, base) = (self.judge.keeps(), self.kept.len());
+        let v = self.judge.values_kept(ts, &mut self.kept);
+        (v, if k > 0 && self.kept.len() == base + ts.len() * k && (base / k + ts.len()) < NONE_KEPT as usize { (base / k) as u32 } else { NONE_KEPT })
+    }
 
     /// A position with given menus: every cell played once (the same dice for all, so that cells differ by the choices) and solved.
-    fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize) -> Node {
+    fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize) -> Node { self.fill_by(b, a, prior, iters, None).unwrap() }
+    /// `fill` that gives up (None) when `hard` passes: the cells are then judged in batches of 64 with a look at the clock before each.
+    fn fill_by(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], iters: usize, hard: Option<Instant>) -> Option<Node> {
         let (n, k) = (a[0].len(), a[1].len());
         let seed = self.r.next_u64();
         let mut m = Vec::with_capacity(n * k);
         let mut cells = Vec::with_capacity(n * k);
         let mut ts = Vec::with_capacity(n * k);
         for i in 0..n { for j in 0..k { ts.push(self.play(&b, [a[0][i], a[1][j]], seed)) } }
-        for v in self.judge.values(&ts) { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0 }]); }
+        for c in ts.chunks(if hard.is_some() { 64 } else { ts.len().max(1) }) {
+            if late(hard) { return None; }
+            let (vs, h0) = self.judged(c);
+            for (q, v) in vs.into_iter().enumerate() { m.push(v); cells.push(vec![Samp { v, node: LEAF, seed, n: 0, h: if h0 == NONE_KEPT { h0 } else { h0 + q as u32 } }]); }
+        }
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
-        let v = solve(&m, n, k, &mut reg, &mut mix, iters);
-        Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v }
+        let v = if self.p.anchor > 0.0 { solve_anc(&m, n, k, &mut reg, &mut mix, iters, &prior, self.p.anchor) } else if self.p.alt > 0.0 { solve_alt(&m, n, k, &mut reg, &mut mix, (iters as f32 * self.p.alt) as usize) } else { solve(&m, n, k, &mut reg, &mut mix, iters) };
+        Some(Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v })
     }
-    fn expand(&mut self, b: Battle) -> u32 {
-        let s = self.judge.see(&b, true);
+    fn expand(&mut self, b: Battle, h: u32) -> u32 {
+        let s = if h == NONE_KEPT { self.judge.see(&b, true) } else { let k = self.judge.keeps(); self.judge.see_kept(&b, &self.kept[h as usize * k..(h as usize + 1) * k]) };
         let k = self.p.inner;
         let (a0, p0) = cut(&s.legal[0], &s.prior[0], k, 0, &mut self.r);
         let (a1, p1) = cut(&s.legal[1], &s.prior[1], k, 0, &mut self.r);
@@ -162,15 +255,15 @@ impl<'a> Search<'a> {
         if cell.len() < want {
             let seed = self.r.next_u64();
             let t = self.play(b, c, seed);
-            let v = self.worth(&t);
-            cell.push(Samp { v, node: LEAF, seed, n: 0 });
+            let (v, h) = if t.ended { (terminal(&t), NONE_KEPT) } else { let (v, h) = self.judged(std::slice::from_ref(&t)); (v[0], h) };
+            cell.push(Samp { v, node: LEAF, seed, n: 0, h });
         }
         let i = (0..cell.len()).min_by_key(|&i| cell[i].n).unwrap();
         cell[i].n += 1;
         let mut deep = 0;
         if cell[i].node == LEAF {
             let t = self.play(b, c, cell[i].seed);
-            if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+            if !t.ended && depth < self.p.depth { let n = self.expand(t, cell[i].h); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
         } else {
             deep = 1 + self.grow(cell[i].node, depth + 1);
             cell[i].v = self.nodes[cell[i].node as usize].v;
@@ -187,21 +280,26 @@ impl<'a> Search<'a> {
         let mut cell = std::mem::take(&mut self.nodes[n].cells[q]);
         let mut vis = self.nodes[n].vis[q];
         let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth);
+        let (alt, anc) = (self.p.alt, self.p.anchor);
         let nd = &mut self.nodes[n];
         nd.cells[q] = cell; nd.vis[q] = vis; nd.m[q] = v;
         for s in 0..2 { for r in nd.reg[s].iter_mut() { *r *= 0.5 } }
         let rows = nd.a[0].len();
-        nd.v = solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30);
+        nd.v = if anc > 0.0 { solve_anc(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30, &prior, anc) } else if alt > 0.0 { solve_alt(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, (30.0 * alt) as usize) } else { solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30) };
         d
     }
 
     /// Searches for side `me` over weighted worlds that differ only in what `me` can't see. `allowed`: which of our choices may be played.
     pub fn run(&mut self, worlds: &[(f32, Battle)], me: usize, allowed: Option<&dyn Fn(&Choice) -> bool>) -> Found {
         let t0 = Instant::now();
-        let tot: f32 = worlds.iter().map(|w| w.0).sum();
+        let hard = self.deadline;
+        let end = hard.map_or(t0 + self.p.time, |d| d.min(t0 + self.p.time));
         let foe = 1 - me;
-        // our menu: the priors' average over the worlds, on the choices legal in all of them
-        let seen: Vec<Seen> = worlds.iter().map(|w| self.judge.see(&w.1, true)).collect();
+        // our menu: the priors' average over the worlds, on the choices legal in all of them (with a deadline: over the worlds there is time to look at)
+        let mut seen: Vec<Seen> = vec![];
+        for w in worlds { if !seen.is_empty() && late(hard) { break; } seen.push(self.judge.see(&w.1, true)) }
+        let worlds = &worlds[..seen.len()];
+        let tot: f32 = worlds.iter().map(|w| w.0).sum();
         let mut mine: Vec<Choice> = seen[0].legal[me].iter().filter(|c| allowed.map_or(true, |f| f(c))).copied().collect();
         if mine.is_empty() { mine = seen[0].legal[me].clone() }
         if seen.len() > 1 { let all: Vec<Choice> = mine.iter().filter(|c| seen[1..].iter().all(|s| s.legal[me].contains(c))).copied().collect(); if !all.is_empty() { mine = all } }
@@ -213,9 +311,18 @@ impl<'a> Search<'a> {
         for (s, w) in seen.iter().zip(worlds) {
             let (o, po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
             let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
-            let nd = self.fill(w.1, a, pr, 1);
-            ws.push((w.0 / tot, nd));
+            match self.fill_by(w.1, a, pr, 1, hard) { Some(nd) => ws.push((w.0, nd)), None => break }
         }
+        if ws.is_empty() {
+            // the deadline came before one world's table was judged: the priors are the answer
+            let v = if me == 0 { seen[0].value } else { 1.0 - seen[0].value };
+            self.nodes.clear(); self.kept.clear();
+            return Found { mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
+        }
+        let worlds = &worlds[..ws.len()];
+        seen.truncate(ws.len());
+        let tw: f32 = ws.iter().map(|x| x.0).sum();
+        for x in ws.iter_mut() { x.0 /= tw }
         // the other side's play when it cannot see our sets: its strategies in the games it may imagine, averaged
         let mut model: Vec<Option<Vec<f32>>> = vec![None; ws.len()];
         if self.trust > 0.0 && !self.blind.is_empty() {
@@ -225,6 +332,7 @@ impl<'a> Search<'a> {
                 let mut sum = vec![0f32; o.len()];
                 let mut cnt = 0;
                 for t in alts {
+                    if late(hard) { break; }
                     let s = self.judge.see(t, true);
                     // its menu must be the world's; a position where that fails is not one it could imagine from here
                     if !o.iter().all(|c| s.legal[foe].contains(c)) { continue; }
@@ -271,12 +379,20 @@ impl<'a> Search<'a> {
         }
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
-        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
+        let ts = Instant::now();
+        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt, self.p.anchor);
+        // with a deadline the growth ends early enough for the last solve, which is this one again: twice what it took just now
+        let room = if hard.is_some() { ts.elapsed() * 2 + Duration::from_micros(300) } else { Duration::ZERO };
+        let (mut last, mut gap) = (Instant::now(), Duration::ZERO);
         let (mut steps, mut deep) = (0usize, 0usize);
         let alone = n == 1 && self.p.steps == 0;
         let wt: Vec<f32> = ws.iter().map(|x| x.0).collect();
         while !alone && (self.p.steps == 0 || steps < self.p.steps) {
-            if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
+            if hard.is_some() {
+                let now = Instant::now();
+                gap = gap.max(now - last); last = now;
+                if now + room >= end { break; }
+            } else if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
             steps += 1;
             let z = draw(&wt, &mut self.r);
             let (i, j) = { let (m, p) = (ws[z].1.mix.clone(), ws[z].1.prior.clone()); self.pick(&m, &p) };
@@ -292,25 +408,29 @@ impl<'a> Search<'a> {
             if steps % 8 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 }
                 for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.5 } }
-                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust);
+                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust, self.p.ralt, self.p.anchor);
             }
         }
         if steps > 0 {
             for r in reg.iter_mut() { *r *= 0.2 }
             for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
-            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
+            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt, self.p.anchor);
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
         let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
-            value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count() };
+            value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count(), worlds: ws.len(), gap };
         self.nodes.clear();
+        self.kept.clear();
         out
     }
 }
 
 /// Several games (worlds with weights) in which side `me` must play one strategy. Leaves the strategies in the nodes and returns side 0's value.
-fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32) -> f32 {
+fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32, alt: f32, anc: f32) -> f32 {
+    // our first guesses are the same in every world
+    let pm: Vec<f32> = if anc > 0.0 { ws[0].1.prior[me].clone() } else { vec![] };
+    let iters = if alt > 0.0 { ((iters as f32 * alt) as usize).max(1) } else { iters };
     let n = reg.len();
     let foe = 1 - me;
     let sign = if me == 0 { 1.0 } else { -1.0 };
@@ -327,19 +447,35 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
             let (m, y) = (&ms[q], &mut ys[q]);
             strategy(&z.1.reg[foe], y);
             let mut uy = vec![0f32; k];
+            for i in 0..n { if x[i] > 0.0 { let r = &m[i * k..(i + 1) * k]; for j in 0..k { uy[j] += x[i] * r[j] } } }
+            let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
+            // the other side wants side 0's value low when we are side 0, high when we are side 1
+            if anc > 0.0 {
+                let g: Vec<f32> = (0..k).map(|j| -sign * uy[j] + pull(anc, z.1.prior[foe][j], y[j])).collect();
+                let vg: f32 = g.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
+                let r = &mut z.1.reg[foe];
+                for j in 0..k { r[j] = (r[j] + g[j] - vg).max(0.0) }
+            } else {
+            let r = &mut z.1.reg[foe];
+            for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
+            }
+            let r = &mut z.1.reg[foe];
+            // in turn: what we answer is its strategy after this round's lesson, not before
+            if alt > 0.0 { strategy(r, y) }
             // what we meet in this world: the answering opponent, and with `trust` the one who cannot see our sets
             let (wa, md) = match &model[q] { Some(md) => (1.0 - trust, Some(md)), None => (1.0, None) };
             for i in 0..n {
                 let r = &m[i * k..(i + 1) * k];
                 u[i] += z.0 * wa * r.iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>();
                 if let Some(md) = md { u[i] += z.0 * trust * r.iter().zip(md.iter()).map(|(a, b)| a * b).sum::<f32>() }
-                if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } }
             }
-            let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
-            // the other side wants side 0's value low when we are side 0, high when we are side 1
-            let r = &mut z.1.reg[foe];
-            for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
             for j in 0..k { sy[q][j] += (t + 1) as f32 * y[j] }
+        }
+        if anc > 0.0 {
+            let g: Vec<f32> = (0..n).map(|i| sign * u[i] + pull(anc, pm[i], x[i])).collect();
+            let vg: f32 = g.iter().zip(&x).map(|(a, b)| a * b).sum();
+            for i in 0..n { reg[i] = (reg[i] + g[i] - vg).max(0.0); sx[i] += (t + 1) as f32 * x[i] }
+            continue;
         }
         let v: f32 = u.iter().zip(&x).map(|(a, b)| a * b).sum();
         for i in 0..n { reg[i] = (reg[i] + sign * (u[i] - v)).max(0.0); sx[i] += (t + 1) as f32 * x[i] }
@@ -356,6 +492,26 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
         for i in 0..n { v += z.0 * mix[i] * ms[q][i * k..(i + 1) * k].iter().zip(&z.1.mix[foe]).map(|(a, b)| a * b).sum::<f32>() }
     }
     v
+}
+
+/// `take_with` drawing by value as well: with `near` > 0 only choices whose win chance against the other side's strategy (`each`)
+/// is within `near` of the best choice's stay, and the likeliest always stays. In an exact equilibrium every choice the strategy
+/// uses is worth the same, so one that is worth less is there by noise.
+pub fn take_near(mix: &[(Choice, f32)], each: &[f32], floor: f32, rel: f32, sharp: f32, near: f32, r: &mut Xoshiro) -> Choice {
+    if near <= 0.0 || each.len() != mix.len() { return take_with(mix, floor, rel, sharp, r); }
+    let best = each.iter().copied().fold(f32::MIN, f32::max);
+    let top = (0..mix.len()).max_by(|&a, &b| mix[a].1.total_cmp(&mix[b].1)).unwrap();
+    let kept: Vec<(Choice, f32)> = mix.iter().enumerate().map(|(i, x)| (x.0, if i == top || each[i] >= best - near { x.1 } else { 0.0 })).collect();
+    take_with(&kept, floor, rel, sharp, r)
+}
+
+/// `take` with two more ways to keep the draw off weakly held choices: only those with at least `rel` times the likeliest's
+/// share stay, and the shares that stay are raised to the power `sharp` (1: as they are).
+pub fn take_with(mix: &[(Choice, f32)], floor: f32, rel: f32, sharp: f32, r: &mut Xoshiro) -> Choice {
+    let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
+    if floor >= 1.0 || rel >= 1.0 { return top.0; }
+    let l: Vec<f32> = mix.iter().map(|x| if x.1 >= floor.min(top.1) && x.1 >= rel * top.1 { if sharp == 1.0 { x.1 } else { (x.1 / top.1).powf(sharp) } } else { 0.0 }).collect();
+    mix[draw(&l, r)].0
 }
 
 /// The choice to play from a strategy: its likeliest (`floor` ≥ 1), or drawn from those with at least `floor`.

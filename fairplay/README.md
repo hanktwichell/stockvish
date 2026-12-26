@@ -43,3 +43,8 @@ The method and all numbers: [app/docs/BENCHMARKS.md](../app/docs/BENCHMARKS.md#f
 ## For developers
 
 `npm test` (or `npm test -- --quick` without the real engine), `npm run typecheck` (needs `npm ci` in `app/`). How it's built and why: [docs/DESIGN.md](docs/DESIGN.md). What was tried: [docs/TESTING.md](docs/TESTING.md). Next: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Licence
+
+[GNU AGPL, version 3](../LICENSE). Anyone may use, change and share it. If you change it and let others use your version, over a network too, give
+them its source: point the "Source code" link in `web/index.html` to yours. The fonts and the packages it uses keep their own licences.

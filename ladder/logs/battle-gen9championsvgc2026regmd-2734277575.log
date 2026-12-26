@@ -1,0 +1,195 @@
+|t:|1798212692
+|gametype|doubles
+|player|p1|Opponent|169|1817
+|player|p2|StockvishTyranitar|170|2140
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798212699
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798212702
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Indeedee|Expanding Force|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Ceruledge|85/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|130/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2b: Ceruledge|182/182|[from] drain|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798212702
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1798212705
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|40/184
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Milotic|Scald|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798212708
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-status|p1a: Arcanine|psn
+|turn|3
+|
+|t:|1798212710
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-damage|p1a: Arcanine|87/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798212712
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Arcanine|Flare Blitz|p2a: Ceruledge
+|-start|p2a: Ceruledge|ability: Flash Fire
+|move|p1b: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|155/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|40/100
+|
+|-heal|p1b: Milotic|46/100|[from] item: Leftovers
+|-damage|p1a: Arcanine|75/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798212714
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Arcanine|Head Smash|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|102/207
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|47/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|5/100 psn
+|
+|-heal|p1b: Milotic|52/100|[from] item: Leftovers
+|-damage|p1a: Arcanine|0 fnt|[from] psn
+|faint|p1a: Arcanine
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798212716
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|58/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798212718
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|64/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798212720
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|26/100
+|
+|-heal|p1b: Milotic|32/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798212723
+|switch|p2a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|38/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798212725
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Milotic
+|
+|win|StockvishTyranitar
