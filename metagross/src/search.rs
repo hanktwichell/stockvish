@@ -36,9 +36,11 @@ pub struct Params {
     pub pblend: f32,
     /// Share of the opponent that is taken to play as the network's first guess says, whatever we do (0: it answers us exactly).
     pub lean: f32,
+    /// Inside the tree: regret matching in which the column side answers first and the row side answers that, with `alt` times the usual rounds (0: both sides at once, the usual rounds).
+    pub alt: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -69,6 +71,33 @@ pub fn solve(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [
         let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
         for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - v).max(0.0) }
         for j in 0..k { reg[1][j] = (reg[1][j] + v - uy[j]).max(0.0) }
+        let w = (t + 1) as f32;
+        for i in 0..n { sx[i] += w * x[i] }
+        for j in 0..k { sy[j] += w * y[j] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { mix[0][i] = sx[i] / tot }
+    for j in 0..k { mix[1][j] = sy[j] / tot }
+    (0..n).map(|i| mix[0][i] * m[i * k..(i + 1) * k].iter().zip(&mix[1]).map(|(a, b)| a * b).sum::<f32>()).sum()
+}
+
+/// `solve` with the sides answering in turn: the column side to the row side's strategy, then the row side to that answer.
+pub fn solve_alt(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize) -> f32 {
+    if n == 1 && k == 1 { mix[0][0] = 1.0; mix[1][0] = 1.0; return m[0]; }
+    let (mut x, mut y) = (vec![0f32; n], vec![0f32; k]);
+    let (mut sx, mut sy) = (vec![0f32; n], vec![0f32; k]);
+    let (mut ux, mut uy) = (vec![0f32; n], vec![0f32; k]);
+    for t in 0..iters {
+        strategy(&reg[0], &mut x);
+        uy.fill(0.0);
+        for i in 0..n { if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * m[i * k + j] } } }
+        strategy(&reg[1], &mut y);
+        let v: f32 = uy.iter().zip(&y).map(|(a, b)| a * b).sum();
+        for j in 0..k { reg[1][j] = (reg[1][j] + v - uy[j]).max(0.0) }
+        strategy(&reg[1], &mut y);
+        for i in 0..n { ux[i] = m[i * k..(i + 1) * k].iter().zip(&y).map(|(a, b)| a * b).sum() }
+        let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
+        for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - v).max(0.0) }
         let w = (t + 1) as f32;
         for i in 0..n { sx[i] += w * x[i] }
         for j in 0..k { sy[j] += w * y[j] }
@@ -160,7 +189,7 @@ impl<'a> Search<'a> {
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
-        let v = solve(&m, n, k, &mut reg, &mut mix, iters);
+        let v = if self.p.alt > 0.0 { solve_alt(&m, n, k, &mut reg, &mut mix, (iters as f32 * self.p.alt) as usize) } else { solve(&m, n, k, &mut reg, &mut mix, iters) };
         Some(Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v })
     }
     fn expand(&mut self, b: Battle, h: u32) -> u32 {
@@ -211,11 +240,12 @@ impl<'a> Search<'a> {
         let mut cell = std::mem::take(&mut self.nodes[n].cells[q]);
         let mut vis = self.nodes[n].vis[q];
         let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth);
+        let alt = self.p.alt;
         let nd = &mut self.nodes[n];
         nd.cells[q] = cell; nd.vis[q] = vis; nd.m[q] = v;
         for s in 0..2 { for r in nd.reg[s].iter_mut() { *r *= 0.5 } }
         let rows = nd.a[0].len();
-        nd.v = solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30);
+        nd.v = if alt > 0.0 { solve_alt(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, (30.0 * alt) as usize) } else { solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30) };
         d
     }
 
