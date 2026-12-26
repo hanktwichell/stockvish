@@ -26,6 +26,7 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | belief3 (fast, closed mirror, lead's head at d68633e06) | n122 | `belief=1:blind=0.3` with the new belief reading against the same with `MG_BELIEF=harness_points=0` | 1,000 | 48.4% [45.5, 51.3] | none |
 | **full_n122_d18_cts** (2 s, 8 s, closed sheets, against Dragonite v1.8; lead's 20d7d371f) | n122 | `belief=1:blind=0.3` | 400 | **51.5% [47.0, 56.0]** | none |
 | **full_n122_d18_cts_floor** (2 s, 8 s, closed sheets, against Dragonite v1.8; lead's 20d7d371f; same pairs as the row above) | n122 | `belief=1:blind=0.3:floor=1` | 400 | **58.8% [54.4, 63.1]**; floor=1 is +7.2 [+1.1, +13.4] points on the same pairs | none |
+| **full_n122_d18_ots_lean** (2 s, 8 s, open sheets, against Dragonite v1.8; lead's 92e8e52af) | n122 | `lean=0.6` | 400 | **54.5% [49.7, 59.3]**; on the same pairs +2.2 [-4.2, +8.7] against the default draw (n114) and -6.2 [-12.5, -0.0] against `floor=1` (machine E) | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
