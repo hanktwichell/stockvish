@@ -31,9 +31,9 @@ const NAME = args.name ?? path.basename(args.seed ?? 'archetype', '.txt');
 const OUT = path.resolve(ROOT, args.out ?? `results/forge/${NAME}`);
 const C = {
 	budget: +(args.budget ?? 20000), // search-stage games (fast player), finals not included
-	fit: (args.fit ?? 'ladder-field').split(','),
+	fit: (args.fit ?? 'ladder-field-2').split(','),
 	// each list's share of the games, for batches whose lists all have one (0 = every list the same)
-	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field/weights.json,meta/tour-field/weights.json',
+	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field-2/weights.json,meta/tour-field/weights.json',
 	// lists the strong player also plays in every confirm: tournament teams, because our ladder opponents are nearly all bots
 	guard: (args.guard ?? 'tour-field').split(',').filter(x => x && x !== '0'),
 	guardGames: +(args['guard-games'] ?? 200),

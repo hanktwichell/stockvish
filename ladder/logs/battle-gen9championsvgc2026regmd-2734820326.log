@@ -1,0 +1,172 @@
+|t:|1798321436
+|gametype|doubles
+|player|p1|Stockvishy|170|1603
+|player|p2|Opponent|170|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798321444
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798321447
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Politoed|Ice Beam|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|99/189
+|move|p1b: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1b: Staraptor|27/189|[from] Recoil
+|move|p1a: Glimmora|Sludge Bomb|p2a: Politoed
+|-crit|p2a: Politoed
+|-damage|p2a: Politoed|27/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798321447
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798321449
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Politoed|Ice Beam|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|133/150
+|move|p1a: Glimmora|Earth Power|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p2b: Golisopod|Leech Life|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|2
+|-damage|p1b: Ceruledge|100/150
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798321449
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1798321453
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Golisopod
+|-damage|p2b: Golisopod|86/100
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Glimmora|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|44/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Glimmora
+|-damage|p1a: Glimmora|48/160
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|50/100g|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798321455
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|56/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798321458
+|move|p2b: Golisopod|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Glimmora|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-weather|none
+|upkeep
+|
+|t:|1798321461
+|switch|p1b: Staraptor|Staraptor-Mega, L50, M|27/189
+|turn|6
+|
+|t:|1798321463
+|move|p2b: Golisopod|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Glimmora|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|48/100
+|
+|upkeep
+|
+|t:|1798321464
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798321467
+|move|p1b: Kingambit|Sucker Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|17/100
+|move|p2b: Golisopod|Sucker Punch|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|turn|8
+|
+|t:|1798321470
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|Stockvishy

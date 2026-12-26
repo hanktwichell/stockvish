@@ -207,6 +207,14 @@ The second part of the coach (`src/engine/guided.ts`, `POST /api/jobs/guided-rev
 
 On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. In a third look, three times as long again, 14 of the 14 stops were still mistakes and the recommended play was still within the limit in 13.
 
+**From a watched match** (`web/watch-coach.js`, `guidedWatch()`, `POST /api/jobs/guided-watch`). The marks the Watch tab gives anyway choose the turns, after any that are still open are worked out. Then it's the same second look, from the boards the video gave.
+
+- **Nothing gives it away.** The win chance, marks, graph and story are hidden from the start until the end. The video is put at the turn and held there. A shared tab can't be moved, so the teams above show the position with what's up on the field.
+- **Nothing is read or judged meanwhile.** Moving the video for a question must not add turns to the match. Afterwards the video goes back to where it was. A live match goes on, so the turns missed count as a gap.
+- **Plays shown in part.** If the video doesn't say whom a move was aimed at, a turn is a stop only when all it can have been comes to one verdict. The likeliest play then stands for what was played, and the page says so.
+- **Learned stat points** go into the second look, as they do into the bar.
+- **Puzzles** keep the position, as there is no replay to load. The key of a game is its teams, leads, length and winner: the same video doesn't count twice, and the games of a match count apart.
+
 ## The Coach tab
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.

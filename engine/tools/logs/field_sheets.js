@@ -115,10 +115,13 @@ function main() {
     const inf = new Inference({side: 'p1', team: out.team, memory: mem.lookup('x', out.preview), book});
     inf.feedAll(['|gametype|doubles', '|clearpoke', ...out.team.map(s => `|poke|p1|${s.species}, L50|`), ...out.preview.map(s => `|poke|p2|${s}, L50|`), '|teampreview|4']);
     const states = inf.forState(), items = new Set(), sets = [];
-    // the surest first, each with its likeliest set whose item nobody has yet (Item Clause)
+    // the surest item first, each with its likeliest set whose item nobody has yet (Item Clause)
     const roster = inf.tracker.sideRoster('p2');
-    for (const i of roster.map((_, k) => k).sort((x, y) => states[y].sets[0].w - states[x].sets[0].w)) {
-      const s = states[i].sets.find(x => x.item && !items.has(x.item)) || states[i].sets[0], base = dex.species.get(s.species);
+    const sure = i => Math.max(0, ...Object.values(states[i].itemProbs || {})) + states[i].sets[0].w / 100;
+    for (const i of roster.map((_, k) => k).sort((x, y) => sure(y) - sure(x))) {
+      const s = {...(states[i].sets.find(x => x.item && !items.has(x.item)) || states[i].sets[0])}, base = dex.species.get(s.species);
+      const before = was.find(x => baseId(x.species) === baseId(s.species));
+      if (items.has(s.item) && before && before.item && !items.has(toID(before.item))) s.item = toID(before.item);   // every guess is taken: the list's own
       if (items.has(s.item)) console.log(`${file}: two ${s.item}`);
       items.add(s.item);
       sets[i] = {...s, species: base.isMega || base.battleOnly ? roster[i].preview.species.replace(/-\*$/, '') : s.species};
