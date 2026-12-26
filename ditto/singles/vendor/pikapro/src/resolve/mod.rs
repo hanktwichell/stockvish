@@ -32,7 +32,7 @@ mod field;
 mod handlers;
 mod moves;
 mod protect;
-mod queue;
+pub(crate) mod queue;
 mod secondaries;
 mod status;
 mod switching;
@@ -230,6 +230,34 @@ fn add_slot_action(battle: &mut Battle, side: SideId, slot: usize, action: SlotA
     };
     let mon = mon_ref(battle, side, slot);
     queue::add_choice(battle, Action::new(kind, Some(mon)));
+}
+
+/// Stockvish: see [`Battle::set_up_mid`].
+pub(crate) fn queue_rest(battle: &mut Battle, rest: [Option<SlotAction>; 2], residual: bool) {
+    update_speed(battle);
+    for side in SideId::BOTH {
+        let Some(action) = rest[side.index()] else { continue };
+        if battle.state.side(side).active(0).is_none() { continue }
+        add_slot_action(battle, side, 0, action, false);
+    }
+    // what comes before a move at the start of a turn (Focus Punch, Terastallization) is over
+    let all = core::mem::take(&mut battle.queue);
+    for &a in all.as_slice() {
+        if matches!(a.kind, ActionKind::Move { .. }) { battle.queue.push(a) }
+    }
+    if residual { queue::add_choice(battle, Action::new(ActionKind::Residual, None)); }
+}
+
+/// Stockvish: see [`Battle::settle`].
+pub(crate) fn settle(battle: &mut Battle) {
+    update_speed(battle);
+    for side in SideId::BOTH {
+        for slot in 0..battle.format.active_per_side() {
+            let pos = Position::new(side, slot as u8);
+            volatiles::disable_moves(battle, pos);
+            if battle.state.at(pos).is_some() { conditions::trap_pokemon_event(battle, pos); }
+        }
+    }
 }
 
 /// Showdown's `turnLoop`.

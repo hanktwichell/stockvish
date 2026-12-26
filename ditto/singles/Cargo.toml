@@ -10,6 +10,7 @@ path = "src/lib.rs"
 [dependencies]
 pikapro = "=0.3.0"
 pikapro-data = "=0.3.0"
+pikapro-view = "=0.3.0"
 pikapro-teams = "=0.3.0"
 pikapro-protocol = "=0.3.0"
 serde_json = "1"

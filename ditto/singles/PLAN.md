@@ -28,3 +28,10 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - `set_up` tested: 16,796 positions of random battles rebuilt from their state alone went on exactly as the original, between turns. Not covered: a replacement in the middle of a turn.
 - **First search and arena** (both teams open, evaluation by hand, pairs with the teams swapped): 200 lines beat random choices 40-0; 1,000 lines beat 200 by 77.5% ±7.8 (80 games). Exploration at 1,000 lines, against 0.4:
   0.8 scores 26.7% ±6.4, 0.2 scores 67.5% ±8.0 (120 games each). Default now 0.2.
+- **A player that sees only what a player sees.** `world.rs` makes a full battle from one player's knowledge (its requests and the log) and a guess at the foe's sets; `guess.rs` guesses them from 40,000 dealt teams, kept to
+  what agrees with all that was shown and with what did not happen (no damage from hazards, no Leftovers, ...). Checked by rebuilding with the true sets: 9,120 positions of 300 games (746 in the middle of a turn, no Zoroark),
+  18 offered other choices: 12 only by a Minior's colour (a flaw of the comparison), 6 around a move the Pokemon is locked into, since then read from our own request (not counted again). The fields still
+  different are hidden ones (turns of sleep, a Substitute's HP) or have little or no effect; Zoroark's Illusion is **not handled yet**.
+- **What the search gained** (1,000 lines, hand evaluation, 160 to 200 games each): knowing the foe's sets scored 57.5% ±6.5 against guessing them. One tree for all guesses against one each: 65.0% ±6.8. Before that worked, the
+  Pokemon not seen yet had to be one choice per slot, not per species: with 64 guesses instead of 16 it had scored 38.5% ±6.4, after it 53.1% ±7.3. A choice not tried yet starts at the average of the others: 57.0% ±5.9.
+  Exploration 0.1 against 0.2: 57.0% ±6.4.

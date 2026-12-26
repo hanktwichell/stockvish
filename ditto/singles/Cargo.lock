@@ -10,6 +10,7 @@ dependencies = [
  "pikapro-data",
  "pikapro-protocol",
  "pikapro-teams",
+ "pikapro-view",
  "serde_json",
 ]
 
@@ -67,6 +68,17 @@ checksum = "a80f4fea133b58bc705e5df0acfa3b086a6c3344047e72edcdc2d972a064810d"
 dependencies = [
  "pikapro",
  "pikapro-data",
+]
+
+[[package]]
+name = "pikapro-view"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b293b891ee6e530ee74aa69e9ce99cabc6cafa46fde37af06f40cc8fb2017c8"
+dependencies = [
+ "pikapro",
+ "pikapro-data",
+ "pikapro-protocol",
 ]
 
 [[package]]

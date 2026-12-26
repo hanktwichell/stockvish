@@ -453,6 +453,42 @@ impl Battle {
         self.refresh_legal();
     }
 
+    /// Stockvish: as `set_up`, in the middle of a turn: replacements are due, after which each side in `rest` still makes the move it
+    /// had chosen (in the order given) and the end of the turn follows if `residual`.
+    pub fn set_up_mid(&mut self, state: BattleState, requests: [Request; 2], last_move: Option<pikapro_data::MoveId>, seed: Seed, rest: [Option<crate::choice::SlotAction>; 2], residual: bool) {
+        self.set_up(state, requests, last_move, seed);
+        self.mid_turn = true;
+        resolve::queue_rest(self, rest, residual);
+        self.refresh_legal();
+    }
+
+    /// Stockvish: what `set_up_mid` takes as `rest` and `residual`: the moves still to come this turn, and whether its end is.
+    pub fn rest(&self) -> ([Option<crate::choice::SlotAction>; 2], bool) {
+        let mut out = [None; 2];
+        let mut residual = false;
+        for a in self.queue.as_slice() {
+            match (a.kind, a.mon) {
+                (resolve::queue::ActionKind::Move { slot, .. }, Some(m)) => out[m.side.index()] = Some(crate::choice::SlotAction::Move { index: slot, target: None, gimmick: None }),
+                (resolve::queue::ActionKind::Residual, _) => residual = true,
+                _ => {}
+            }
+        }
+        (out, residual)
+    }
+
+    /// Stockvish: works out again what the start of a turn does for a state put together by hand: speeds, moves that cannot be chosen, who is trapped.
+    pub fn settle(&mut self) {
+        resolve::settle(self);
+        self.refresh_legal();
+    }
+
+    /// Stockvish: a Pokémon of `set` as it starts a battle.
+    pub fn pokemon(format: &Format, set: &PokemonSet, id: u8) -> PokemonState {
+        let mut p = PokemonState::default();
+        build_pokemon(&mut p, format, set, id, &mut BattleRng::new(Seed::fast(1)));
+        p
+    }
+
     /// Stockvish: the last move anyone used, for `set_up`.
     pub fn last_move(&self) -> Option<pikapro_data::MoveId> { self.order.last_move }
 
