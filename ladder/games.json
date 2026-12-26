@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:04:58.207Z",
+ "updated": "2026-12-26T17:08:07.934Z",
  "versions": [
   {
    "version": "1.0",
@@ -1244,6 +1244,164 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734730707",
+   "date": "2026-12-26T17:06:30.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+   "teamId": null,
+   "rating": 1887,
+   "ratingAfter": 1860,
+   "oppRating": 1758,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Delphox",
+    "Sneasler",
+    "Torkoal",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734730707",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734730707.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734730707.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734730549",
+   "date": "2026-12-26T17:06:00.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "tyranitar-1.10",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1937,
+   "ratingAfter": 1905,
+   "oppRating": 1701,
+   "opp": "a1987454ff",
+   "oppBot": true,
+   "ourBrought": [
+    "Volcarona",
+    "Dragonite",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Golisopod",
+    "Primarina",
+    "Regidrago",
+    "Sneasler",
+    "Torkoal"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Sneasler",
+    "Farigiraf",
+    "Torkoal"
+   ],
+   "archetype": "Mega Golisopod / Mega Dragonite / Farigiraf / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734730549",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734730549.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734730549.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734730173",
+   "date": "2026-12-26T17:04:55.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence Offense",
+   "teamId": "raichu-salamence-offense",
+   "rating": 1914,
+   "ratingAfter": 1887,
+   "oppRating": 1791,
+   "opp": "c8bb12d446",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Heatran",
+    "Rillaboom",
+    "Primarina"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Golisopod",
+    "Grimmsnarl",
+    "Basculegion-F",
+    "Sinistcha",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Basculegion-F",
+    "Archaludon",
+    "Pelipper"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734730173",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734730173.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734730173.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734729949",
+   "date": "2026-12-26T17:04:21.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "tyranitar-1.10",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1963,
+   "ratingAfter": 1937,
+   "oppRating": 1886,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Farigiraf"
+   ],
+   "oppTeam": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom",
+    "Basculegion",
+    "Volcarona",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Volcarona",
+    "Basculegion",
+    "Rillaboom",
+    "Floette-Eternal"
+   ],
+   "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734729949",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734729949.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734729949.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734728726",
    "date": "2026-12-26T17:00:58.000Z",
