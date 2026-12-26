@@ -261,3 +261,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **What it does not show:** that the 14.8 can be learned. r8 was already taught by searched games. Salamence's 300,000 new ones took 0.0045 to 0.005 off its loss, and its wide network 0.007 to 0.010. On our positions lever 2's judge takes off 0.0054 and the three together 0.0093 (my script). Different positions, so only a rough comparison.
 - **Asked of the builder:** score Salamence's newer networks on the same positions if they can be had; for the preview check, choose with one set of games and score with another; a good result of the one-second check must repeat on new positions before any match.
 - **Next:** one second against four, about 01:05. Then what a search repairs, and the preview.
+
+## 2026-12-26 23:51: Salamence's newer networks can be measured
+- **Salamence's session put a64, b64 and a128 on its branch** (commit 5f23bf2da), for measuring only. It wants to be asked before any goes into another engine.
+- **Asked of the builder:** score them on the same 3,000 positions, with its expectation written first. If none cuts r8's squared error by more than about 20%, the known ways of teaching don't reach most of the 14.8 points. At 25% or more, judging is open again. It reopens no rule for lever 3.
+- **Caution:** they were taught on games with ladder teams and our own 22, so overlap with our positions must be stated.
+- **Integrator** asked whether Hank had the report due after two failed levers. Yes: the ceiling report, and he had written "you need to keep cooking".
