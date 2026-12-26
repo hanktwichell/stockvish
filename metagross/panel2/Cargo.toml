@@ -1,0 +1,16 @@
+[package]
+name = "panel2"
+version = "0.1.0"
+edition = "2021"
+description = "A varied panel of opponents (heuristic, human-like, older versions) and the script that scores any engine against it. Measuring only."
+
+[dependencies]
+exploit = { path = "../exploit" }
+metagross = { path = ".." }
+salamence = { path = "../../salamence" }
+vgc = { path = "../../engine" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
