@@ -45,14 +45,15 @@ export function record(all: PokemonSet[][], g: number): { steps: Past[]; /** Wha
   all.forEach((t, s) => battle.setPlayer(s ? 'p2' : 'p1', { name: `P${s}`, team: t.map(x => ({ ...x })) }));
   if (battle.requestState === 'teampreview') battle.makeChoices(...pick.map(p => 'team ' + p.map(i => i + 1).join('')));
   let turn = 0, at = 0, said: Said[] = [];
+  const on = new Map<string, string>();
   for (let guard = 0; guard < 80 && !battle.ended; guard++) {
-    said.push(...linesOf(battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', false));
+    said.push(...linesOf(battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', false, on));
     at = battle.log.length;
     if (battle.requestState === 'move' && battle.turn !== turn) { turn = battle.turn; steps.push({ reading: screen(battle, all, order, 0, false), said, script: 'eng' }); said = []; }
     const choices = [0, 1].map(s => (battle.sides[s].requestState || (battle.sides[s].activeRequest && !battle.sides[s].activeRequest.wait) ? policyChoice(battle, s, rng) : ''));
     battle.log.length = at; // the policy's damage estimates write there too
     battle.makeChoices(...choices);
   }
-  said.push(...linesOf(battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', false));
+  said.push(...linesOf(battle.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', false, on));
   return { steps, rest: said, won: !battle.ended || !battle.winner ? null : battle.winner === 'P0' ? 0 : 1 };
 }

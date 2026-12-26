@@ -10,7 +10,7 @@ export interface Ref { side: 0 | 1; species: string }
 /** One line of the game's, kept with the state. Pokémon by name, so that a changed team doesn't mix them up. */
 export interface Told { kind: string; who?: Ref; other?: Ref; move?: string; n?: number; stats?: Stat[]; why?: string; effect?: string; item?: string; uses?: boolean }
 /** A Pokémon at the start of a turn. */
-export interface Before { hp: number; status: string; fainted: boolean; slot: 0 | 1 | null; mega: boolean; /** For its stat points (watch-hits.ts): stat changes, whether its item was gone, a Substitute, and whether the HP is only as near as the bar shows. */ boosts?: Partial<Record<Stat, number>>; gone?: boolean; substitute?: boolean; rough?: boolean }
+export interface Before { hp: number; status: string; fainted: boolean; slot: 0 | 1 | null; mega: boolean; /** For its stat points (watch-hits.ts): stat changes, whether its item was gone, a Substitute, and whether the HP is only as near as the bar shows. */ boosts?: Partial<Record<Stat, number>>; gone?: boolean; substitute?: boolean; /** Leech Seed, Salt Cure or the like takes HP each turn. */ ails?: boolean; rough?: boolean }
 export interface MonTurn extends Ref { was?: Before; now: Before }
 export interface TimerTurn { key: string; side: 0 | 1 | null; what: string }
 

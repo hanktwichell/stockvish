@@ -21,9 +21,11 @@ interface Now { side: Side; i: number; set: PokemonSet; mon: Mon; key: string; s
 interface Act { who: Now; move: any; board: Board; helped: boolean; up: Now[]; hints: Told[]; last: boolean }
 
 /** These swap or change abilities, items, types or stats for good, which nothing on the screen says: no more facts in that game. */
-const UPSET = new Set(['skillswap', 'entrainment', 'worryseed', 'simplebeam', 'gastroacid', 'doodle', 'roleplay', 'coreenforcer', 'trick', 'switcheroo', 'bestow', 'recycle', 'powertrick', 'powershift', 'guardsplit', 'powersplit', 'guardswap', 'powerswap', 'speedswap', 'heartswap', 'soak', 'magicpowder', 'forestscurse', 'trickortreat', 'burnup', 'doubleshock', 'transform', 'conversion', 'conversion2', 'reflecttype', 'wonderroom', 'magicroom', 'camouflage', 'courtchange', 'autotomize', 'thief', 'covet', 'corrosivegas']);
-/** The same for abilities of anybody on the field. */
-const ODD_ABILITIES = new Set(['illusion', 'imposter', 'trace', 'protean', 'libero', 'colorchange', 'mimicry', 'mummy', 'lingeringaroma', 'wanderingspirit', 'receiver', 'powerofalchemy', 'stancechange', 'disguise', 'iceface', 'schooling', 'shieldsdown', 'hungerswitch', 'zerotohero', 'commander', 'battlebond', 'magician', 'pickpocket', 'symbiosis', 'slowstart', 'truant', 'electromorphosis', 'windpower', 'protosynthesis', 'quarkdrive']);
+export const UPSET = new Set(['skillswap', 'entrainment', 'worryseed', 'simplebeam', 'gastroacid', 'doodle', 'roleplay', 'coreenforcer', 'trick', 'switcheroo', 'bestow', 'recycle', 'powertrick', 'powershift', 'guardsplit', 'powersplit', 'guardswap', 'powerswap', 'speedswap', 'heartswap', 'soak', 'magicpowder', 'forestscurse', 'trickortreat', 'burnup', 'doubleshock', 'transform', 'conversion', 'conversion2', 'reflecttype', 'wonderroom', 'magicroom', 'camouflage', 'courtchange', 'autotomize', 'thief', 'covet', 'corrosivegas']);
+/** These may be anybody, or hand abilities and items round: no facts once they have been out. */
+const SPREADING = new Set(['illusion', 'mummy', 'lingeringaroma', 'wanderingspirit', 'receiver', 'powerofalchemy', 'magician', 'pickpocket', 'symbiosis']);
+/** These change what their owner is, does or hits with: no facts for a turn it's in. */
+const ODD_ABILITIES = new Set(['imposter', 'trace', 'protean', 'libero', 'colorchange', 'mimicry', 'stancechange', 'disguise', 'iceface', 'schooling', 'shieldsdown', 'hungerswitch', 'zerotohero', 'battlebond', 'slowstart', 'truant', 'electromorphosis', 'windpower', 'protosynthesis', 'quarkdrive']);
 /** They give or take HP in ways the screen doesn't tell apart from a hit. */
 const HP_ABILITIES = new Set(['raindish', 'icebody', 'dryskin', 'solarpower', 'poisonheal', 'cheekpouch', 'waterabsorb', 'voltabsorb', 'eartheater', 'sturdy']);
 const HP_ITEMS = new Set(['shellbell', 'stickybarb', 'enigmaberry', 'aguavberry', 'figyberry', 'iapapaberry', 'magoberry', 'wikiberry', 'berryjuice', 'oranberry', 'sitrusberry']);
@@ -61,7 +63,8 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   const at = (r?: { side: Side; species: string }) => all.find(m => m.key === id(r)), field = () => all.filter(m => m.slot !== null && !m.fainted);
   // The start of the turn wasn't on the screen, or a Pokémon on it isn't one of the teams'.
   if (state.astray || !all.length || !field().some(m => !m.side) || !field().some(m => m.side)) return [];
-  if (all.some(m => m.mon.seen && (m.mon.known.moves.some(x => UPSET.has(x)) || ODD_ABILITIES.has(toID(m.set.ability))))) return [];
+  const has = (m: Now, list: Set<string>) => list.has(toID(m.set.ability)), out0 = (m: Now) => m.slot !== null || m.mon.slot !== null || told.some(t => t.kind === 'in' && id(t.who) === m.key);
+  if (state.upset || all.some(m => m.mon.seen && has(m, SPREADING) || out0(m) && (has(m, ODD_ABILITIES) || toID(m.set.ability) === 'commander' && all.some(x => x.side === m.side && out0(x) && toID(x.set.species) === 'dondozo')))) return [];
 
   // A holder of a Mega Stone that nobody saw use it may have done so all the same, which changes its stats.
   const vague = new Set(all.filter(m => megaOf(m.set) && !told.some(t => t.kind === 'mega' && id(t.who) === m.key) && (m.mega ? m.mon.presumed : !m.mon.plain && !all.some(x => x.side === m.side && x !== m && x.mon.mega && !x.mon.presumed))));
@@ -69,7 +72,7 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   // ---- the turn, line by line ----
   const starts = field(), sky = (list: WatchState['timers'], key: string) => list.find(t => t.key === key)?.what || '';
   const was = state.timersWas || [], ends = (key: string) => (was.find(t => t.key === key)?.left ?? 9) <= 1;
-  let weather = sky(was, 'weather'), terrain = sky(was, 'terrain'), newSky = false, newGround = false, late = false, trickRoom = was.some(t => t.key === 'trickRoom'), newRoom = false;
+  let weather = sky(was, 'weather'), terrain = sky(was, 'terrain'), newSky = false, newGround = false, trickRoom = was.some(t => t.key === 'trickRoom'), newRoom = false;
   const gravity = was.some(t => t.key === 'gravity'), walls = [0, 1].map(side => new Set(was.filter(t => t.side === side).map(t => t.key))) as [Set<string>, Set<string>], built = [new Set<string>(), new Set<string>()];
   const sets = (what: string) => { if (SKY[what]) { newSky ||= weather !== SKY[what]; weather = SKY[what]; } if (GROUND[what]) { newGround ||= terrain !== GROUND[what]; terrain = GROUND[what]; } };
   const board = (): Board => {
@@ -82,11 +85,13 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   };
   const evolve = (m: Now) => { m.mega = true; m.ability = toID(megaOf(m.set)?.abilities['0'] || m.ability); sets(m.ability); };
   const acts: Act[] = [], out: Sight[] = [], acted = new Set<string>(), encored = new Set<string>(), leaving: Now[] = [], megas: Now[] = [], first = board();
-  const calm = [true, true];
+  const calm = [true, true], gaps = [0, 0];
+  let closing: { weather: string; terrain: string; newSky: boolean } | null = null;
   let jumbled = false, whole = true, moved = false;
   // A Mega Evolution nobody read came before the first move all the same.
   const quiet = starts.filter(m => !m.mega && m.mon.mega && m.mon.slot !== null && !told.some(t => t.kind === 'mega' && id(t.who) === m.key));
   const begin = () => { if (!moved) for (const m of quiet) evolve(m); moved = true; };
+  const withdraw = (m: Now) => { if (!moved && !megas.length) leaving.push(m); m.slot = null; m.left = true; m.boosts = {}; acted.add(m.key); gaps[m.side]++; };
   for (const [n, t] of told.entries()) {
     const m = at(t.who);
     if (acts.length && t.kind !== 'move' && t.kind !== 'cant') acts[acts.length - 1].hints.push(t);
@@ -111,16 +116,22 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
       case 'cant': begin(); if (m) acted.add(m.key); if (acts.length) acts[acts.length - 1].last = false; break;
       case 'out':
         if (!m) { whole = false; break; }
-        if (!moved && !megas.length) leaving.push(m);
-        m.slot = null; m.left = true; m.boosts = {}; acted.add(m.key);
+        withdraw(m);
         break;
       case 'in': {
         if (!m) { whole = false; break; }
-        const gap = ([0, 1] as const).find(k => !all.some(x => x.side === m.side && x.slot === k && !x.fainted));
+        const free = () => ([0, 1] as const).find(k => !all.some(x => x.side === m.side && x.slot === k && !x.fainted));
+        let gap = free();
+        if (gap === undefined && m.slot === null) {
+          // Who went out for it wasn't read: the one that is on the field no longer, if only one can be.
+          const later = told.slice(n + 1), does = (x: Now, ...kinds: string[]) => later.some(t => kinds.includes(t.kind) && id(t.who) === x.key), here = field().filter(x => x.side === m.side);
+          const went = [here.filter(x => does(x, 'in')), here.filter(x => x.mon.slot === null && !does(x, 'move', 'cant', 'out', 'faint')), here.filter(x => !does(x, 'move', 'cant', 'out', 'faint', 'protect'))].find(l => l.length);
+          if (went?.length === 1) { withdraw(went[0]); gap = free(); }
+        }
         if (m.slot !== null || m.entered || gap === undefined) { whole = false; break; }
         Object.assign(m, { slot: gap, entered: true, boosts: {} });
-        // One that comes in after a faint does so once the turn is over.
-        if (moved && (SKY[m.ability] || GROUND[m.ability])) late = true;
+        // One that comes in after a faint does so once the turn is over, and what it sets off comes too late for it.
+        if (moved && !gaps[m.side]) closing ??= { weather, terrain, newSky }; else gaps[m.side]--;
         sets(m.ability);
         if (m.ability === 'intimidate') calm[1 - m.side] = told.slice(n + 1).some(x => x.kind === 'boost' && x.stats?.includes('atk') && x.who?.side !== m.side);
         break;
@@ -149,7 +160,7 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   }
   begin();
   // The weather and the rest have to have ended up as the next screen shows them, or something went by unread.
-  const now = state.timers, same = (key: string, what: string, fresh: boolean) => sky(now, key) === (ends(key) && !fresh ? '' : what);
+  const now = state.timers, same = (key: string, what: string, fresh: boolean) => sky(now, key) === what || ends(key) && !fresh && !sky(now, key);
   if (screen) {
     if (!same('weather', weather, newSky) || !same('terrain', terrain, newGround)) return [];
     if (now.some(t => t.key === 'trickRoom') !== (trickRoom && (newRoom || !ends('trickRoom')))) return [];
@@ -167,20 +178,24 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   // ---- what a hit took ----
   // Every Pokémon's turn has to be known, and when each that fainted did.
   if (!screen || !whole || !starts.every(m => acted.has(m.key) || m.fainted) || all.some(m => m.mon.fainted !== m.fainted)) return out;
-  if (all.some(m => m.slot !== null && !m.fainted && m.mon.slot === null)) return out;
+  if (all.some(m => !m.fainted && (m.slot === null) !== (m.mon.slot === null))) return out;
   const grounded = (m: Now) => !dex.species.get(m.mega ? megaOf(m.set)?.name || m.set.species : m.set.species).types.includes('Flying') && m.ability !== 'levitate' && m.item !== 'airballoon';
+  // Weather is over before it hurts on its last turn; terrain still heals.
+  const last = closing || { weather, terrain, newSky }, over = { terrain: last.terrain, weather: ends('weather') && !last.newSky ? '' : last.weather };
+  /** Its Life Orb was read to hurt it. */
+  const orb = (m: Now) => told.some(t => t.kind === 'hurt' && t.item === 'lifeorb' && !t.uses && id(t.who) === m.key);
   /** What the end of the turn gave a Pokémon, in per cent of its HP, or null if that can't be told. */
   const rest = (m: Now, down = false): number | null => {
     const f = m.mon.fx, sp = dex.species.get(m.mega ? megaOf(m.set)?.name || m.set.species : m.set.species), max = sp.baseStats.hp + 75 + 16, part = (n: number) => 100 * Math.floor(max / n) / max, hurts = m.ability !== 'magicguard';
     if (f.seeded || f.salted || f.substitute || m.mon.was!.substitute || HP_ABILITIES.has(m.ability) || (HP_ITEMS.has(m.item) && m.gone !== !!m.mon.was!.gone)) return null;
-    if (late) return null;
     let sum = 0;
     const heal = (n: number) => { if (!down) sum += n; };
+    if (orb(m)) sum -= part(10);
     if (m.mon.status === 'brn' && hurts) sum -= part(16);
     // "Poisoned" and "badly poisoned" look the same on the screen.
     if ((m.mon.status === 'psn' || m.mon.status === 'tox') && hurts) return null;
-    if (sky(now, 'weather') === 'sandstorm' && hurts && !['Rock', 'Ground', 'Steel'].some(t => sp.types.includes(t)) && !['sandforce', 'sandrush', 'sandveil', 'overcoat'].includes(m.ability) && m.item !== 'safetygoggles') sum -= part(16);
-    if (terrain === 'grassyterrain' && grounded(m)) heal(part(16));
+    if (over.weather === 'sandstorm' && hurts && !['Rock', 'Ground', 'Steel'].some(t => sp.types.includes(t)) && !['sandforce', 'sandrush', 'sandveil', 'overcoat'].includes(m.ability) && m.item !== 'safetygoggles') sum -= part(16);
+    if (over.terrain === 'grassyterrain' && grounded(m)) heal(part(16));
     if ((m.item === 'leftovers' || (m.item === 'blacksludge' && sp.types.includes('Poison'))) && !m.gone) heal(part(16));
     return sum;
   };
@@ -191,11 +206,13 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
     if (mate && (x.flags.heal || HP_MOVES.has(x.id) && (own || x.id === 'pollenpuff' || x.id === 'wish'))) return true;
     if (x.id === 'matchagotcha' && mate || x.id === 'leechseed' || x.id === 'saltcure' || x.id === 'painsplit') return true;
     if (!own || x.category === 'Status') return false;
-    if (x.recoil || x.drain || x.mindBlownRecoil || x.hasCrashDamage || (m.item === 'lifeorb' && m.ability !== 'sheerforce' && m.ability !== 'magicguard')) return true;
+    if (x.recoil || x.drain || x.mindBlownRecoil || x.hasCrashDamage || (m.item === 'lifeorb' && m.ability !== 'sheerforce' && m.ability !== 'magicguard' && !orb(m) && !a.hints.some(t => t.kind === 'protect'))) return true;
     return contact(a) && a.up.some(o => o.side !== m.side && (o.item === 'rockyhelmet' || o.ability === 'roughskin' || o.ability === 'ironbarbs')) || acts.some(o => o.who.side !== m.side && o.move.id === 'spikyshield');
   }) || all.some(o => o.entered && o.side === m.side && o !== m && o.ability === 'hospitality') || told.some(t => t.kind === 'on' && t.effect === 'confusion' && id(t.who) === m.key);
   const hazards = all.some(m => m.mon.known.moves.some(x => HAZARDS.has(x)));
 
+  /** Poison, a burn or Leech Seed may have finished it. */
+  const ailing = (m: Now) => !!m.mon.was!.status || !!m.mon.was!.ails || told.some(t => id(t.who) === m.key && (t.kind === 'status' || t.kind === 'on'));
   /** What a Pokémon had left after the turn's hits, before the turn ended; null when it can't be told. */
   const left = (m: Now): number | null => {
     const w = m.mon.was!, end = rest(m, m.fainted);
@@ -203,7 +220,7 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
     if (m.entered && (hazards || m.ability === 'regenerator')) return null;
     if (m.item === 'focussash' && end < 0) return null;
     // It may have been the sandstorm that finished it.
-    if (m.fainted) return end < 0 ? null : 0;
+    if (m.fainted) return end < 0 || (ailing(m) && acts.at(-1)?.hints.some(t => t.kind === 'faint' && id(t.who) === m.key)) ? null : 0;
     const v = m.mon.hp - end;
     // Full again: it may have been given less than it could.
     return end > 0 && m.mon.hp >= 100 ? null : Math.min(100, v);
@@ -220,7 +237,7 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
     const one = ONE.has(a.move.target) && !(a.move.id === 'expandingforce' && terrain === 'psychicterrain'), many = a.move.target === 'allAdjacentFoes' || a.move.target === 'allAdjacent';
     let on = one || !many ? foes : a.move.target === 'allAdjacent' ? [...foes, ...mate] : foes;
     if (one && noted.length) { const named = foes.filter(m => noted.includes(m.key)); if (named.length === 1) on = named; }
-    return { act: a, one, sure: one || many, spared, nothing, on: on.filter(m => one || !spared.has(m.key)) };
+    return { act: a, one, sure: (one || many) && a.move.id !== 'dragondarts', spared, nothing, on: on.filter(m => one || !spared.has(m.key)) };
   });
   if (attacks.some(a => !a.sure)) return out;
   // Every way the attacks can have been aimed that fits what was lost.
@@ -237,7 +254,7 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
     if (v == null || !lost(m) || by.length !== 1 || !fits.every(w => { const x = w.get(m) || []; return x.length === 1 && x[0] === by[0]; })) continue;
     const { act: a, one } = by[0], x = a.who, crits = a.hints.filter(t => t.kind === 'crit'), named = crits.some(t => id(t.who) === m.key);
     if (crits.some(t => !t.who) && !one && a.up.filter(o => o !== x).length > 1) continue;
-    if (a.move.flags.charge || (OWN_HP.has(a.move.id) || PINCH.has(x.ability)) && x.mon.was!.hp !== x.mon.hp || x.ability === 'flashfire' && a.move.type === 'Fire') continue;
+    if (x.ability === 'parentalbond' || a.move.flags.charge || (OWN_HP.has(a.move.id) || PINCH.has(x.ability)) && x.mon.was!.hp !== x.mon.hp || x.ability === 'flashfire' && a.move.type === 'Fire') continue;
     if (vague.has(x) || vague.has(m)) continue;
     if (shaken(x) || shaken(m) && STATUS_POWER.has(a.move.id) || x.mon.was!.rough && (OWN_HP.has(a.move.id) || PINCH.has(x.ability))) continue;
     if (!calm[x.side] && a.move.category === 'Physical') continue;

@@ -52,8 +52,9 @@ function game(teams: PokemonSet[][], flipped: boolean, missed: number): Sight[][
   teams.forEach((team, i) => b.setPlayer(i ? 'p2' : 'p1', { name: i ? 'Bob' : 'Alice', team: team.map(x => ({ ...x })) }));
   const order = teams.map(t => t.map((_, i) => i).sort(() => rng() - 0.5)), given = (flipped ? [1, 0] : [0, 1]).map(s => exportTeam(sheets[s])) as [string, string];
   let last: WatchAnswer | null = null, at = 0, turn = 0, said: any[] = [];
+  const out2 = new Map<string, string>();
   for (let n = 0; n < 120 && !b.ended; n++) {
-    said.push(...linesOf(b.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', flipped).filter(() => rng() >= missed));
+    said.push(...linesOf(b.log.slice(at).filter((_: string, i: number, a: string[]) => !a[i - 2]?.startsWith('|split')), dex, 'en', flipped, out2).filter(() => rng() >= missed));
     at = b.log.length;
     if (b.requestState === 'move' && b.turn !== turn) {
       turn = b.turn;

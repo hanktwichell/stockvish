@@ -14,7 +14,7 @@
  */
 import { toID, type PokemonSet } from '../ps.ts';
 import { exportTeam, importTeam, type SetFactory } from '../data/sets.ts';
-import { sightsOf } from './watch-hits.ts';
+import { sightsOf, UPSET } from './watch-hits.ts';
 import type { Sight } from './spread-evidence.ts';
 import { storyOf, type Before, type Did, type Story, type Told } from './watch-story.ts';
 import { amend, asCorrected, correct, missing, stillWrong, tickMisread, timersAsCorrected, withGiven, type Fix, type Kept } from './watch-fix.ts';
@@ -69,6 +69,8 @@ export interface WatchState {
   timersWas?: WatchState['timers'];
   /** Turns for which the speeds can't be told: Trick Room or Tailwind was used, and the screen doesn't show it. */
   astray?: number;
+  /** A move of this game swapped abilities, items or the like, which nothing on the screen shows. */
+  upset?: boolean;
   /** Conditions the viewer has corrected, for as long as they are read the same way; `as` null: there is no such thing. */
   misread?: { read: WatchState['timers'][number]; as: WatchState['timers'][number] | null }[];
   /** What the viewer said was done in the turn that starts here, and in the one that led here. */
@@ -229,7 +231,7 @@ function intimidate(m: Mon, set: PokemonSet) {
   if (a === 'competitive') raise(m, 'spa', 2);
 }
 /** How a Pokémon stands at the start of a turn, for what is worked out about it. */
-const standing = ({ hp, status, fainted, slot, mega, gone, rough, fx }: Mon): Before => ({ hp, status, fainted, slot, mega, ...(Object.keys(fx.boosts).length ? { boosts: { ...fx.boosts } } : {}), ...(gone ? { gone } : {}), ...(fx.substitute ? { substitute: true } : {}), ...(rough ? { rough } : {}) });
+const standing = ({ hp, status, fainted, slot, mega, gone, rough, fx }: Mon): Before => ({ hp, status, fainted, slot, mega, ...(Object.keys(fx.boosts).length ? { boosts: { ...fx.boosts } } : {}), ...(gone ? { gone } : {}), ...(fx.substitute ? { substitute: true } : {}), ...(fx.seeded || fx.salted || fx.perish !== undefined ? { ails: true } : {}), ...(rough ? { rough } : {}) });
 /** The first turn as it really starts: with the leads' Intimidate, where nobody read about it. */
 function scared(state: WatchState, teamAt: (side: 0 | 1) => PokemonSet[]): WatchState {
   const s = clone(state);
@@ -349,6 +351,21 @@ function retold(h: Happened, teamAt: (side: 0 | 1) => PokemonSet[]): Told[] {
 const STORY = new Set(['move', 'in', 'out', 'faint', 'mega', 'fail', 'boost', 'on', 'protect', 'crit', 'miss', 'hit', 'cant', 'hurt']);
 /** Not worth telling, but a hit can't be worked out without them (watch-hits.ts). */
 const ASIDE = new Set(['item', 'itemof', 'steal', 'gets', 'clear', 'clearall', 'copy', 'invert', 'maxatk']);
+/** With the same Pokémon on both teams, "X sent out Rillaboom!" is told apart by the player's name, once that has been seen with another. */
+function byPlayer(lines: Happened[], state: WatchState, names: string[][]): Happened[] {
+  if (!lines.some(h => h.unsure && h.trainer && h.who)) return lines;
+  const known = [...(state.trainers || [])], team = (side: number) => names[state.swapped ? 1 - side : side];
+  for (const h of lines) if (h.kind === 'in' && h.who && !h.unsure && h.trainer) known[h.who.side] = h.trainer;
+  return lines.map(h => {
+    if (!h.unsure || !h.trainer || !h.who) return h;
+    // One name is enough: whoever it isn't is the other.
+    const like = [0, 1].map(side => (known[side] ? likeness(plain(h.trainer!), plain(known[side]!)) : 1 - likeness(plain(h.trainer!), plain(known[1 - side] || h.trainer!)))), side = like[1] > like[0] ? 1 : 0;
+    const i = team(side).indexOf(team(h.who.side)[h.who.i]);
+    if (Math.abs(like[0] - like[1]) < 0.4 || i < 0) return h;
+    const { unsure: _, ...rest } = h;
+    return { ...rest, who: { side, i } };
+  });
+}
 /** Whether the turn's lines tell of a Trick Room or a Tailwind that the screen after it says nothing about. */
 function unshown(state: WatchState, last: WatchState): boolean {
   const told = state.told || [], done = (id: string) => told.filter((t, i) => t.kind === 'move' && t.move === id && t.who && told[i + 1]?.kind !== 'fail');
@@ -431,7 +448,7 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
   const mons = nameables(factory, script, state, teamAt, isSheet, named);
   // Plays the viewer has filled in go before what was read of them.
   const hand = (isNew ? [] : before?.replacing ? state.did : state.given) || [], at = (d: Did) => names[state.swapped ? 1 - d.side : d.side].indexOf(d.species);
-  const lines = amend(readLines(factory, script, said, mons), hand, at), moved = lines.some(h => h.kind === 'move');
+  const lines = amend(byPlayer(readLines(factory, script, said, mons), state, names), hand, at), moved = lines.some(h => h.kind === 'move');
   const cut = isNew ? lines.reduce((at, h, i) => (h.kind === 'move' || h.kind === 'faint' ? i + 1 : at), 0) : 0;
   if (cut) tell(state, lines.slice(0, cut), new Set(), factory, teamAt);
   if (isNew) {
@@ -517,6 +534,8 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
   }
   apply();
   if (passes && unshown(state, last)) state.astray = 6;
+  if (isNew) { delete state.astray; delete state.upset; }
+  if (tale.some(t => t.kind === 'move' && UPSET.has(t.move || ''))) state.upset = true;
 
   const changed = (side: 0 | 1, i: number) => rest.some(h => h.kind === 'boost' && h.stats?.includes('atk') && h.who?.side === side && h.who.i === i);
   if (!isNew) {
@@ -524,7 +543,9 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     const stayed = (side: 0 | 1, i: number) => state.sides[side].mons[i].slot !== null && !entered.some(e => e.side === side && e.i === i);
     const leads = last.turn === 1 && last.fromStart ? ([0, 1] as const).flatMap(side => last.sides[side].mons.flatMap((m, i) => (m.slot !== null ? [{ side, i, lead: true }] : []))) : [];
     for (const e of [...leads, ...entered.map(e => ({ ...e, lead: false }))]) {
-      if (toID(teamAt(e.side)[e.i].ability) !== 'intimidate') continue;
+      // A Mega has its own ability: Salamence's isn't Intimidate any more.
+      const set = teamAt(e.side)[e.i], before = last.sides[e.side].mons[e.i], forme = before.mega && !before.presumed && Object.values((factory.dex.items.get(set.item || '').megaStone || {}) as Record<string, string>)[0];
+      if (toID(forme ? factory.dex.species.get(forme).abilities['0'] : set.ability) !== 'intimidate') continue;
       const other = (1 - e.side) as 0 | 1, told = (i: number) => (e.lead ? !!state.sides[other].mons[i].fx.told : changed(other, i));
       // Only a guess that it has Intimidate, and the turn was read without a word of it: then it doesn't.
       const quiet = !state.sides[other].mons.some((_, i) => told(i)) && !rest.some(h => h.kind === 'ability' && h.ability === 'intimidate' && h.who?.side === e.side);
@@ -569,7 +590,7 @@ export function finish(before: WatchState, { factory, script, teams, named = [],
   if (!before.turn || before.done) return null;
   const state = clone(before), teamAt = (side: 0 | 1) => teamOf(state, teams, side), isSheet = (side: 0 | 1) => sheets?.[state.swapped ? 1 - side : side] ?? true;
   const at = (d: Did) => teamAt(d.side).findIndex(s => s.species === d.species), hand = (before.replacing ? state.did : state.given) || [];
-  let lines = amend(readLines(factory, script, said, nameables(factory, script, state, teamAt, isSheet, named)), hand, at);
+  let lines = amend(byPlayer(readLines(factory, script, said, nameables(factory, script, state, teamAt, isSheet, named)), state, [0, 1].map(k => teamAt((state.swapped ? 1 - k : k) as 0 | 1).map(s => s.species))), hand, at);
   // Who comes in once it's decided, or after the last faint or move, is the next game's.
   const down = state.sides.map(s => new Set(s.mons.flatMap((m, i) => (m.fainted ? [i] : []))));
   let decided = false, cut = lines.findIndex(h => {
