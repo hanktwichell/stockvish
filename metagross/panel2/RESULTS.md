@@ -2,6 +2,27 @@
 
 Newest first. Tables are in `results/`.
 
+## Dec 26: Metagross n122 and Salamence on the simulator panel
+
+`panel ENGINE panel2/panel.txt 100 4 1 teams/dev.txt OUT`, every engine 100 ms a move, sets open, 200 games a member
+(2,000 an engine), build 0e8932ff3. Tables: `results/sim-mg-n122*.md`, `sim-salamence-dec26.md`.
+
+| | Heuristic | Human-like | Older versions | Whole panel |
+|---|---|---|---|---|
+| Metagross n122, default draw (`mg:data/n122.bin:ms=100`) | 91.5% | 89.1% ± 2.1 | 72.0% ± 3.3 | **84.7% ± 1.4** |
+| Metagross n122, always the likeliest (`:floor=1`) | 92.7% ± 2.0 | 89.4% ± 2.0 | 79.2% ± 3.0 | **87.3% ± 1.3** |
+| Salamence (`sal:../salamence/nets/salamence.bin:ms=100`) | 92.8% ± 2.0 | 90.1% ± 2.0 | 71.3% ± 3.4 | **85.3% ± 1.4** |
+
+Over the same pairs:
+
+- **n122 at the default draw is level with Salamence: 0.6 ± 1.9 behind.** (n6 was 4.2 ± 3.2 behind.) No member differs
+  beyond its interval.
+- **`floor=1` is 2.6 ± 1.6 ahead of the default draw and 2.0 ± 1.8 ahead of Salamence.** The gain is in the older
+  versions (79.2% against 72.0%); against the heuristic and human-like players the draw costs about nothing.
+  The exploiter's side of that trade is in `exploit/RESULTS.md`: 58.1% against `floor=1`, 51.4% against the default.
+- Not checked: whether `sal:` with only `ms=100` is Salamence at its best in the simulator. The panel in real Showdown
+  at release settings, which is what the bar is about, has not been run for n122.
+
 ## Dec 25: the human-like player
 
 `nets/human.bin` (see `nets/human.txt`): 63,442 positions from 9,841 public Reg M-D best-of-three replays (8,923 with a
