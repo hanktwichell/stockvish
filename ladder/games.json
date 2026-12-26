@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:29:30.781Z",
+ "updated": "2026-12-26T19:30:41.640Z",
  "versions": [
   {
    "version": "1.0",
@@ -1245,6 +1245,45 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2734781394",
+   "date": "2026-12-26T19:28:51.000Z",
+   "result": "loss",
+   "turns": 4,
+   "version": "metagross-0.2",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1975,
+   "ratingAfter": null,
+   "oppRating": 1801,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Glimmora",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Staraptor",
+    "Heatran",
+    "Rillaboom",
+    "Primarina",
+    "Regidrago",
+    "Farigiraf"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Primarina",
+    "Regidrago"
+   ],
+   "archetype": "Mega Staraptor / Mega Raichu Y / Farigiraf / Heatran",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734781394.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734781394.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2734781157",
    "date": "2026-12-26T19:28:06.000Z",
    "result": "win",
@@ -1283,6 +1322,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734781157",
    "file": "replays/battle-gen9championsvgc2026regmd-2734781157.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2734781157.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734780916",
+   "date": "2026-12-26T19:27:28.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Team B (run3 built-02)",
+   "teamId": "engine/recommended/B",
+   "rating": 1775,
+   "ratingAfter": 1794,
+   "oppRating": 1739,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Milotic",
+    "Dragonite",
+    "Rillaboom",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Staraptor",
+    "Rillaboom",
+    "Primarina",
+    "Gholdengo",
+    "Raichu",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Primarina",
+    "Gholdengo",
+    "Rillaboom",
+    "Staraptor"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734780916",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734780916.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734780916.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2734780723",
