@@ -29,6 +29,8 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | **full_n122_d18_ots_lean** (2 s, 8 s, open sheets, against Dragonite v1.8; lead's 92e8e52af) | n122 | `lean=0.6` | 400 | **54.5% [49.7, 59.3]**; on the same pairs +2.2 [-4.2, +8.7] against the default draw (n114) and -6.2 [-12.5, -0.0] against `floor=1` (machine E) | none |
 | **full_n122_d18_ots_near** (2 s, 8 s, open sheets, against Dragonite v1.8; lead's 45f6d377e) | n122 | `near=0.0002` | 400 | **60.5% [56.4, 64.6]**; on the same pairs +8.2 [+2.5, +14.0] against the default draw (n114), -0.2 [-6.1, +5.6] against `floor=1` (machine E), +6.0 [+0.0, +12.0] against `lean=0.6` | none |
 | **full_n122_s11_ots_theirs** (2 s, 8 s, open sheets, against Salamence v1.1; lead's 5e12f1177, floor=1 by default) | n122 | `theirs=24` | 400 | **46.0% [41.7, 50.3]**; on the same pairs -3.2 [-9.3, +2.8] against plain `floor=1` (machine B) | none |
+| **full_n122_t18_ots_dev2** (2 s, 8 s, open sheets, against Tyranitar v1.8; lead's 12327e971, floor=1 by default; SEED=dev2) | n122 | none | 400 | **64.0% [59.6, 68.4]**; pooled with machine F's SEED=dev match (61.8%): 503-297, 62.9% [59.8, 65.9] over 800 games | none |
+| ref/s11_t18_cts, PARTIAL (reference: Salamence v1.1 against Tyranitar v1.8, closed sheets, SEED=ref; stopped at 95 of 500 pairs when development stopped, 2026-12-26 10:20 UTC) | - | release settings on both sides | 190 | 56.8% [50.2, 63.5] for Salamence | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
@@ -43,3 +45,10 @@ none changed a move); team preview ran up to 2.2 s over a 2 s budget.
 | Reference | Games | Score of Salamence | Trouble |
 |---|---|---|---|
 | s11_d18_cts: closed sheets, full time, against Dragonite v1.8 (stopped early: enough to know) | 174 | 60.9% [53.9, 68.0] | none |
+
+## Where this stood when development stopped (2026-12-26 10:20 UTC)
+
+- Not played: n122 with `belief=1:blind=0.3` against Tyranitar v1.8, closed sheets, SEED=dev2, 200 pairs (stopped after 4 games, not kept). To play it: `MG_SET="belief=1:blind=0.3" MG_BOOK=W/book/book.json MG_NET=n122.bin SHEETS=cts SEED=dev2 bash match/mg.sh W mg t18 200 OUT 2`.
+- Partial: `ref/s11_t18_cts` (95 of 500 pairs). Rerunning `SHEETS=cts SEED=ref bash match/mg.sh W s11 t18 500 results/ref/s11_t18_cts 2` resumes it from its games files.
+- Never started: the open-sheet references in sets of three (`SETS=3 SHEETS=ots`, s11 against d18 and t18).
+- `W` is the folder made by `versus/setup.sh` (full commit ids for d18 and t18).
