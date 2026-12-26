@@ -345,3 +345,6 @@ Released on Dec 26 at 11:01 UTC, commit `a2f16218e` (checked on `main`, in `ladd
 - Settings in `match/base.sh`: its `SAL_SET` with `habit=ladder:wont=0.5:pgames=6:pmost=0.9`, memory `mw=0.9/8@0.8:own:op:bk`, starting empty and lasting 50 pairs. With open sheets I add the 0.35 that Versus uses there (`mw=0.9/8/0.35@0.8`); v1.4 itself names no open-sheet setting.
 - Lever 1's on-against-off match is played with v1.3's settings on both sides, v1.3 being an older version now.
 - A v1.5 that appears after the base match has started changes nothing in it.
+
+### Do both engines read their settings? (11:28 UTC): yes
+Three smoke runs of the match script (2 pairs each: v1.4 against Metagross with closed and with open sheets, Metagross with lever 1 on against off): no trouble. Then both settings broken on purpose: with a wrong `habit=` file v1.4 crashes at once, and with a wrong `MG_BOOK` Metagross says that it goes on with the usage lists alone. With the real script neither happens, so v1.4 has its model of ladder picks and Metagross its book. (Without `MG_BOOK` at all it would have said nothing: that was my bug.)
