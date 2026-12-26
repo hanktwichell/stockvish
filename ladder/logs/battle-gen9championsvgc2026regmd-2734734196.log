@@ -1,0 +1,143 @@
+|t:|1798305378
+|gametype|doubles
+|player|p1|Stockvishy|266|1765
+|player|p2|Opponent|102|1868
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798305387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|165/165
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798305413
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Garchomp|Power Gem|p2b: Indeedee
+|-damage|p2b: Indeedee|71/100
+|move|p2a: Whimsicott|Moonblast|p1a: Floette
+|-damage|p1a: Floette|121/173
+|
+|upkeep
+|turn|2
+|
+|t:|1798305433
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Garchomp|Power Gem|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-damage|p2b: Sneasler|69/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798305459
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Garchomp|Power Gem|p2a: Whimsicott
+|-damage|p2a: Whimsicott|50/100g
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|39/183
+|
+|upkeep
+|
+|t:|1798305461
+|switch|p1a: Dragapult|Dragapult, L50, M|165/165
+|turn|4
+|
+|t:|1798305467
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sneasler|Rock Tomb|p1a: Dragapult
+|-damage|p1a: Dragapult|119/165
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|14/100
+|move|p1a: Dragapult|Shadow Ball|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1a: Dragapult|103/165|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798305467
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|5
+|
+|t:|1798305472
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Metagross|Psychic Fangs|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798305473
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798305479
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Metagross|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798305480
+|switch|p2b: Indeedee|Indeedee-F, L50, F|71/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|7
+|
+|t:|1798305482
+|move|p2b: Indeedee|Helping Hand|p2a: Metagross
+|-singleturn|p2a: Metagross|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Metagross|Psychic Fangs|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

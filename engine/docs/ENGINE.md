@@ -1846,4 +1846,31 @@ See the log at the end of this file.
   - **Who v1.9 meets** (140 games, 90-50, rated about 2,250): 17 different sixes; four of them are 76% of the games and three of those four are bots, against which it is 50-42. Field B (the list of Dec 22) covers 24% of its games. A book against seven teams covers 92% of them. Their sets, rebuilt from our records
     with `teambuilder/scripts/ladder-opponents.py --since 2026-12-26T02:00`, have 27 to 29 of 30 items and moves seen, and their leads repeat (one led the same pair 20 times of 20). Running: that book for the new Team S and The Martyrs version, each tested on 2,000 new games against a race of 32 s.
 - Dec 26, **the ladder client sends an answer again when Showdown drops it** (found by the Ditto agent: with eight games at once at 50 ms a move, 5 of 120 hung). The server takes an ordinary account's messages 0.6 s apart and drops those beyond a queue of six with a `message-throttle-notice` line, which the client ignored: a lost `/choose` left the game waiting until our clock ran out.
-  `ladder.js` `onThrottled` sends the last answer again after a second, with its rqid, so a repeat of one that did arrive is refused. At the ladder's pace it should be rare. Test in `ladder.test.js`.
+  `ladder.js` `onThrottled` sends the last answer again after a second, with its rqid, so a repeat of one that did arrive is refused. Test in `ladder.test.js`.
+  It did cost ladder games (the integrator's count from the saved games): 289 of 20,682 normal-ladder games hold the notice, 282 of them on Dec 21-22 (Dragonite v1.2-v1.4 and the pilots), none in best of three or in v1.9. In 192 the game's next update came 40 s or more after a drop. We won 121 of the 289 (42%), against 51-54% over those two days: roughly 30 games, a comparison and not a controlled test. So the v1.2-v1.4 records are slightly low; the versions since are hardly touched (6 games).
+- Dec 26, **the preview book in the player: `book=FILE`** (off without it; v1.10 material, to be adopted only if the book's gain holds). `previewbook`
+  now writes our sets (`us`) and their six (`them`) with each page. The player looks up the page for the very team it plays (species, items and moves, in any
+  order) and their six, and sends it as `previewBook`; `preview::book_pick` then picks from the book's scores plus what our own earlier games
+  against this opponent say of each plan (`own`), without a race. A plan dropped early in the book's rounds counts a point below the ones kept, whatever its own few games
+  scored; one the book never got to is below them all, and comes up only by winning real games.
+- Dec 26, **one rival plays 99 of v1.9's first 141 ladder games**: a strong bot (about 2260) with four teams. v1.9 is 55-44 against it; every other version of ours that met it
+  has a losing record (v1.5 5-15, tyranitar-1.10 10-29, salamence-1.2 22-32, salamence-1.3 13-26, metagross-0.2 6-29). Against everyone else v1.9 is 36-6.
+  - v1.9's value network is honest about it: it says 56.6% on turn 1 of those 99 games, and we won 55.6%; the two stay within 2 points up to turn 7.
+  - The book's simulated games are not: they give our normal preview 88% against its Metagross/Registeel/Indeedee-F team (really 17-16) and 98% against its
+    Charizard/Garchomp team (13-7). There the other side is played by our own engine, which plays those teams much worse than the rival does. So the book's percentages
+    are no forecast, and its order of the plans is in doubt too until the other side plays like the rival.
+- Dec 26, **who never got to move was the slower one** (`infer.js` `unmovedEvidence`; the player's `um`, off without it, for v1.10). Turn order counted as evidence of Speed only between two Pokémon
+  that both moved, so where whoever is first knocks the other out there was none. That is how Regidrago mirrors go: the rival's moved before our Choice Scarf one on turn 1 in 25
+  of 58, yet single games read it as Dragon Fang or Life Orb. Now a Pokémon that was in when another moved, and fainted or flinched without having acted, counts as slower or tied, as far
+  as what it could have chosen had the same priority. On 400 fresh simulated games (3,145 sets seen): the true item's share 80.1 to 80.2 (+0.13 ±0.08 points), the true spread's
+  45.3 to 45.7 (+0.37 ±0.10), the mean Speed error 6.83 to 6.60 (-0.23 ±0.06). A replay of v1.9's 99 games against the rival, with a memory of those alone: v1.9
+  already holds the Scarf at about 95% after two or three games with three of its teams (from turns where both moved, carried from game to game); with the fourth 53-91%, now 90-96%.
+  - The rival's Regidrago holds a Choice Scarf with all four teams: never two moves in one stay and never Life Orb damage in 99 games. The rebuilt sheets the preview book and its test
+    used say Life Orb or Dragon Fang, so our Scarf one always moved first there: the book was worked out against wrong teams, and has to be made again.
+  - With each opponent's sheet taken from all of v1.9's games against it, the simulator agrees with what happened: after turn 1 against the rival it expects 59.0% where the real
+    next positions are worth 57.5 (-1.5 ±6.3); with the sheets read from single games it was 74.8 against 59.6 (-15.2 ±5.0). Over all turns against the rival -1.2 ±1.2 (was -3.6 ±1.2),
+    against the others +0.3 ±0.8. (`offeval real --judge eval --unseen 1`, one turn simulated, against the value network at the position that came.)
+  - **`tools/logs/field_sheets.js`** makes such sheets for a whole opponent list of `ladder-opponents.py --field`, from its last 60 games. That script only knows the items that were
+    shown, takes the one shown most often (an old one, once a player changes it) and fills the rest and every spread from usage. Field B (`tools/swarm/field`) was made that way, so every
+    team test against it favoured a fast Regidrago of ours. The leading teams have to be compared again on corrected lists.
+
