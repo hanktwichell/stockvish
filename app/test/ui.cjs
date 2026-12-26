@@ -345,7 +345,8 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
       console.log(`  rust engine: ${rec.split('\n').join(' / ')} (${(await page.locator('#move-results .callout-stat').first().innerText()).replace(/\s+/g, ' ')})`);
       await page.selectOption('#engine', 'ts');
       await page.click('#best-move');
-      await page.waitForSelector('#move-results h3:has-text("Opponent")', { timeout: 240000 });
+      // Dragonite's card has that heading too, and stays until this one is ready.
+      await page.waitForFunction(() => { const h = document.querySelector('#move-results h2'); return h && !/Dragonite/.test(h.textContent) && [...document.querySelectorAll('#move-results h3')].some(x => /Opponent/.test(x.textContent)); }, null, { timeout: 240000 });
       assert.ok(!/Dragonite/.test(await page.locator('#move-results h2').innerText()), 'TS engine on request');
       const withPrior = await page.locator('#move-results p:has-text("model of how people play")').count();
       const risk = await page.locator('#move-results .risk').count() ? (await page.locator('#move-results .risk').innerText()) : '(no reply costs 3+ points)';
