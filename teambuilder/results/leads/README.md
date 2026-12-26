@@ -42,3 +42,21 @@ The lists choose their own preview, without knowing our lead. Within a round, ev
 
 - **Kingambit + Rillaboom stays the lead for this matchup.** It was first or level with the first in both tests, and here it beats the default by 12.8 ± 6.6 and the engine's own choice by 17.8 ± 6.1.
 - **Against the two Indeedee-F lists the order changed**, with 40 games per row here and 80 before. Kingambit + Rillaboom (60%, now 80%), Salamence + Rillaboom (76%, now 70%) and Salamence + Arcanine-Hisui (66%, now 82%) can't be told apart.
+
+## The tournament pick against tournament teams in general (Dec 26)
+
+**First pass** (`salamence-general.tsv`): all 90 picks of `teams/salamence-kingambit-arcanine-spreads.txt` against the 50 lists of `meta/tour-field`, 8,959 fast games (stopped at a time limit, 41 short). Bringing Salamence, Annihilape, Kingambit and Rillaboom looked clearly best: 66.7%, 11.5 ± 2.5 more than the other fours, and 72 to 75% with its best two leads.
+
+**Fresh games** (`salamence-general-confirm.tsv`): four openings and the engine's own choice against the 44 other lists of `meta/tour-field-2`, 264 games each at full strength.
+
+| Leads | Back | Win rate |
+|---|---|---|
+| *the engine's own choice* | | **67.0 ± 3.1** |
+| Raichu + Kingambit | Arcanine-Hisui + Rillaboom | 66.3 ± 3.1 |
+| Salamence + Rillaboom | Arcanine-Hisui + Kingambit | 64.8 ± 3.1 |
+| Salamence + Annihilape | Kingambit + Rillaboom | 62.9 ± 3.1 |
+| Salamence + Rillaboom | Annihilape + Kingambit | 62.1 ± 3.1 |
+
+- **The first pass's favorite four did not hold up.** Its two openings came last here, though no gap is larger than its error (4.9 ± 4.7 at most, compared list by list).
+- **There is no best opening against everyone.** Choose for the opponent. The engine does, and it most often brings Raichu and Arcanine-Hisui, the two that the first pass wanted left home.
+- A fixed opening is worth preparing only for a known matchup, like the one above.

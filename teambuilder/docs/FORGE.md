@@ -475,7 +475,7 @@ Tyranitar's spreads are 6.1 ± 2.1 ahead of the current ones.
 | Both changes (`best.txt`) | 61.0 ± 2.0 | 65.2 ± 1.5 | 55.9 ± 3.0 |
 | Current | 61.5 ± 2.0 | 62.0 ± 1.5 | 52.6 ± 3.0 |
 
-Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1890 ± 27, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
+Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1897 ± 28, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
 
 The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `teams/salamence-kingambit-arcanine-spreads.txt`.
 
@@ -512,3 +512,15 @@ So tuned spreads need a test per team before anyone takes them. Mega Floette / K
 | Mega Floette / Kingambit, original spreads | 56.6 ± 1.8 |
 
 **The pick stays, 6.5 ± 2.4 ahead**, and its 66.0 from the first test on these lists held (65.3). Floette's gain from the new spreads shrank to 2.2 ± 2.5; over both fields it is 4.6 ± 1.9.
+
+**Three teams from the Dragonite session (Dec 26): not better against tournament teams.** Dragonite's own test (1,504 games each, half against ladder teams, half against `tour-field-2`) had them 14 to 15 ± 3.4 points ahead of Team A with Fake Out. Our check, full strength against the other 50 tournament lists (`dragonite-members.md`, seed 9107, 506 games each):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 64.4 ± 2.0 | |
+| The Martyrs + Staraptor + Regidrago | 62.5 ± 2.0 | 1.9 ± 2.8 |
+| Our tournament pick | 62.3 ± 2.0 | 2.1 ± 2.8 |
+| Team S + Basculegion + Regidrago | 59.5 ± 2.0 | 4.9 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
+
+The two tests differ in opponents and in the engine's version, so one of those carries the difference. Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.

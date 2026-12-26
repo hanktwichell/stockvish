@@ -5,7 +5,7 @@
 // One row per team and pilot style. "Now" is the newest engine version (the rotation of the best combos), "before" is
 // the qualifier (Dragonite v1.4, 100 games each). Versions are kept apart: they play differently (docs/FORGE.md).
 // The rating is a performance rating: the one at which the expected wins against the opponents met equal the actual
-// wins. ± is one standard error. The ladder's ratings as a whole drift (the same opponents rose about 100 points on Dec 25),
+// wins. ± is one standard error. The ladder's ratings as a whole drift (up about 100 points on Dec 25),
 // so opponents' ratings are first put on the level of Dec 21 to 24: see `level`. The spread test that follows the rotation on Dragonite v1.5 (teams named "...; Tyranitar
 // spreads", and everything from the version's `comboEnd` on) is left out: /ladder/ has its own table for it.
 // Opponents are listed by team only, never by name. Teams with an engine's own spreads: meta/ladder-rounds.txt.
@@ -31,40 +31,55 @@ const shown = n => (/ladder Snow/.test(n) ? 'Team S (Snow)' : n.replace(/ \((run
 
 const expect = (o, r) => 1 / (1 + 10 ** ((o - r) / 400));
 
-// How far the ladder's ratings stood above their level of Dec 21 to 24 in each 6 hours, from opponents met in several
-// of these blocks: rating = account + block, by medians, leaving out our first 10 games against an account (a new one
-// is still climbing). Blocks with fewer than 8 such accounts, or known to
-// no better than ± 25, use the block before.
-const REF = ['2026-12-21T00', '2026-12-25T00'], SETTLED = 10;
+// How far the ladder's ratings stood above their level of Dec 21 to 24 in each 6 hours. All games since Dec 21 are fitted
+// together: every engine and team has one strength, every 6 hours since Dec 25 one level, and a win depends on strength
+// - (opponent's rating - level). What moves the level is therefore mostly Dragonite v1.5, which plays the same teams at
+// all hours. A level may move by about STEP from one block to the next, so a thin block leans on its neighbours.
+// (Until Dec 26 this compared the ratings of accounts met again. A weak bot meets those only on their bad days, which
+// made the ladder look 130 points lower as soon as one started playing.)
+const REF = ['2026-12-21T00', '2026-12-25T00'], STEP = 50, K = Math.LN10 / 400;
 const blockOf = g => `${g.date.slice(0, 11)}${String(Math.floor(+g.date.slice(11, 13) / 6) * 6).padStart(2, '0')}`;
-const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
-const median = a => { const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 const group = (list, key) => { const m = new Map(); for (const x of list) { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
+function inverse(a) {
+	const n = a.length, m = a.map((r, i) => [...r, ...r.map((_, j) => +(i === j))]);
+	for (let i = 0; i < n; i++) {
+		let p = i;
+		for (let r = i + 1; r < n; r++) if (Math.abs(m[r][i]) > Math.abs(m[p][i])) p = r;
+		[m[i], m[p]] = [m[p], m[i]];
+		const d = m[i][i];
+		for (let j = 0; j < 2 * n; j++) m[i][j] /= d;
+		for (let r = 0; r < n; r++) if (r !== i && m[r][i]) { const f = m[r][i]; for (let j = i; j < 2 * n; j++) m[r][j] -= f * m[i][j]; }
+	}
+	return m.map(r => r.slice(n));
+}
 function level(games) {
-	const met = new Map(), settled = [];
-	for (const g of games.filter(g => g.oppRating && g.opp && g.date >= REF[0]).sort((a, b) => (a.date < b.date ? -1 : 1))) {
-		met.set(g.opp, (met.get(g.opp) ?? 0) + 1);
-		if (met.get(g.opp) > SETTLED) settled.push(g);
-	}
-	const cells = [...group(settled, g => `${g.opp}|${blockOf(g)}`)].map(([k, gs]) => ({ opp: k.split('|')[0], block: k.split('|')[1], r: mean(gs.map(g => g.oppRating)) }));
-	const byOpp = group(cells, c => c.opp), byBlock = group(cells.filter(c => byOpp.get(c.opp).length > 1), c => c.block);
-	const lev = new Map([...byBlock.keys()].map(b => [b, 0])), own = new Map();
-	for (let i = 0; i < 200; i++) {
-		for (const [o, cs] of byOpp) own.set(o, mean(cs.map(c => c.r - (lev.get(c.block) ?? 0))));
-		for (const [b, cs] of byBlock) lev.set(b, median(cs.map(c => c.r - own.get(c.opp))));
-	}
-	const zero = mean([...lev].filter(([b]) => b >= REF[0] && b < REF[1]).map(([, v]) => v)), out = new Map();
-	let last = { up: 0, se: 0 };
-	for (const b of [...new Set(games.map(blockOf))].sort()) {
-		const cs = byBlock.get(b);
-		if (cs?.length >= 8) {
-			const d = cs.map(c => c.r - own.get(c.opp)), m = median(d);
-			const se = 1.2533 * 1.4826 * median(d.map(x => Math.abs(x - m))) / Math.sqrt(d.length);
-			if (se <= 25) last = { up: lev.get(b) - zero, se };
+	const use = games.filter(g => g.oppRating && g.date >= REF[0] && ['win', 'loss'].includes(g.result));
+	const blocks = [...new Set(use.map(blockOf))].filter(b => b >= REF[1]).sort(), nb = blocks.length;
+	const bots = [...new Set(use.map(g => `${g.version}|${g.team}`))], n = nb + bots.length;
+	const bi = new Map(blocks.map((b, i) => [b, i])), ti = new Map(bots.map((t, i) => [t, nb + i]));
+	const rows = use.map(g => ({ b: bi.get(blockOf(g)), t: ti.get(`${g.version}|${g.team}`), o: g.oppRating, w: +(g.result === 'win') }));
+	const x = [...blocks.map(() => 0), ...bots.map(() => 1700)];
+	let cov;
+	for (let it = 0; it < 12; it++) {
+		const grad = Array(n).fill(0), hess = Array.from({ length: n }, () => Array(n).fill(0));
+		for (const r of rows) {
+			const p = 1 / (1 + Math.exp(-K * (x[r.t] - r.o + (r.b === undefined ? 0 : x[r.b])))), d = K * (r.w - p), h = K * K * p * (1 - p);
+			grad[r.t] += d; hess[r.t][r.t] += h;
+			if (r.b !== undefined) { grad[r.b] += d; hess[r.b][r.b] += h; hess[r.b][r.t] += h; hess[r.t][r.b] += h; }
 		}
-		// the days the level is measured from stay as they are
-		out.set(b, b < REF[1] ? { up: 0, se: 0 } : last);
+		// a level starts from the one before (the first from 0); a bot with few games is held loosely near 1700
+		for (let i = 0; i < nb; i++) {
+			const v = 1 / STEP ** 2, d = x[i] - (i ? x[i - 1] : 0);
+			grad[i] -= v * d; hess[i][i] += v;
+			if (i) { grad[i - 1] += v * d; hess[i - 1][i - 1] += v; hess[i][i - 1] -= v; hess[i - 1][i] -= v; }
+		}
+		for (let i = nb; i < n; i++) { grad[i] -= (x[i] - 1700) / 300 ** 2; hess[i][i] += 1 / 300 ** 2; }
+		cov = inverse(hess);
+		for (let i = 0; i < n; i++) x[i] += cov[i].reduce((a, c, j) => a + c * grad[j], 0);
 	}
+	const out = new Map([...new Set(games.map(blockOf))].sort().map(b => [b, { up: 0, se: 0 }]));
+	blocks.forEach((b, i) => out.set(b, { up: x[i], se: Math.sqrt(cov[i][i]), i }));
+	out.cov = cov;
 	return out;
 }
 const LEVEL = level(raw.games);
@@ -73,7 +88,8 @@ function perf(games) {
 	let lo = 0, hi = 4000;
 	for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (opp.reduce((a, o) => a + expect(o, m), 0) < w) lo = m; else hi = m; }
 	const info = opp.reduce((a, o) => { const p = expect(o, lo); return a + p * (1 - p); }, 0) * (Math.LN10 / 400) ** 2;
-	const drift = [...group(games, blockOf)].reduce((a, [b, gs]) => a + (gs.length / games.length * LEVEL.get(b).se) ** 2, 0);
+	const parts = [...group(games, blockOf)].map(([b, gs]) => [LEVEL.get(b).i, gs.length / games.length]).filter(([i]) => i !== undefined);
+	const drift = parts.reduce((a, [i, f]) => a + parts.reduce((c, [j, h]) => c + f * h * LEVEL.cov[i][j], 0), 0);
 	return { rating: Math.round(lo), se: Math.round(Math.sqrt(1 / info + drift)), w, l: games.length - w };
 }
 const ver = g => String(g.version).replace(/^v/, '');
@@ -158,7 +174,7 @@ const trials = TRIALS.map(t => {
 		sim: s && { wr: s.wr, se: s.sd, base: simOf('team-a').wr },
 		foes: foes(t.team), members: members(parseTeam(paste)), paste: exportTeam(parseTeam(paste)),
 	};
-}).filter(t => t.w + t.l);
+}).filter(t => t.w + t.l).sort((a, b) => (b.now?.rating ?? 0) - (a.now?.rating ?? 0));
 for (const t of trials) console.log(`trial ${t.team} v${t.version}: ${t.now ? `${t.now.rating} ± ${t.now.se} ${t.now.w}-${t.now.l}` : `${t.w}-${t.l}, simulator ${t.sim?.wr}`}`);
 const out = path.resolve(args.out ?? path.join(ROOT, 'site/ladder.json'));
 const drift = [...LEVEL].at(-1);
