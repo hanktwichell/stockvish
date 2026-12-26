@@ -365,3 +365,14 @@ four changes for the app that leave play as it was (same 200 simulator games, ch
 **Rule for the development match, set beforehand** (04:50 UTC): v1.3's 600 development games against `dragonite17` (v1.3 won 374, v1.2 372), each side with its own memory of the
 match, as there is no shared one for it. As for v1.3 the change is for ladder opponents, so it only has to do no harm: at least 359 wins (2.5 points under v1.3). Then the final
 match on the locked teams against both engines, on v1.3's games: released if the difference is at most 2.5 points under and its interval reaches 0.
+
+### Versus on v1.2 (Dec 26, 05:49 UTC)
+Our 15 teams, 2,250 games closed and 2,025 open (sets of three) against each. v1.1's score on the same pairings in brackets.
+
+| Opponent | Closed | Open |
+|---|---|---|
+| Dragonite v1.8 | 1,354-896, **60.2%** ± 2.3 (47.9; +12.3 ± 3.2) | 1,196-829, **59.1%** ± 2.0 (55.8; +3.3 ± 2.7) |
+| Tyranitar v1.9 | 1,289-961, **57.3%** ± 2.0 (47.7; +9.6 ± 3.2) | 1,188-837, **58.7%** ± 2.1 (53.4; +5.3 ± 2.5) |
+
+No fallbacks. Against Tyranitar 57.2% in rounds 1-5 and 57.3% in 6-10: v1.1's fall as Tyranitar's memory filled (50.0 to 45.5) is gone. In sets of three first games improved
+most; later games against Dragonite stand at 57.0%, so the weights of the memory in sets are worth a look. `versus/results/salamence11` to `14`.
