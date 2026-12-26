@@ -514,6 +514,27 @@ pub fn take_with(mix: &[(Choice, f32)], floor: f32, rel: f32, sharp: f32, r: &mu
     mix[draw(&l, r)].0
 }
 
+/// Which of the side's two Pokémon protect in a choice: bit k for slot k.
+pub fn protects(b: &Battle, side: usize, c: &Choice) -> usize {
+    use vgc::sim::choice::SlotChoice;
+    (0..2).map(|k| match c.slots[k] {
+        SlotChoice::Move { slot, .. } if slot < 4 && b.mon(Pos::new(side, k)).is_some_and(|m| vgc::dex::dex().mv(m.moves[slot as usize]).stalling) => 1 << k,
+        _ => 0 }).sum()
+}
+
+/// `pmix=F` (off by default; a trial of the exploiter study, exploit/RESULTS.md): the likeliest choice, except that who
+/// protects is drawn. The strategy's shares are added up by which of our two protect; one of those four patterns is
+/// drawn among those with at least `floor` (as `take` draws choices), and the likeliest choice of that pattern is played.
+/// So targets and switches stay the likeliest and only protect-or-not is mixed.
+pub fn take_protect(mix: &[(Choice, f32)], b: &Battle, side: usize, floor: f32, r: &mut Xoshiro) -> Choice {
+    let mut sh = [0.0f32; 4];
+    for (c, p) in mix { sh[protects(b, side, c)] += p }
+    let top = sh.iter().copied().fold(0.0, f32::max);
+    let l: Vec<f32> = sh.iter().map(|&x| if x > 0.0 && x >= floor.min(top) { x } else { 0.0 }).collect();
+    let k = draw(&l, r);
+    mix.iter().filter(|x| protects(b, side, &x.0) == k).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0
+}
+
 /// The choice to play from a strategy: its likeliest (`floor` ≥ 1), or drawn from those with at least `floor`.
 pub fn take(mix: &[(Choice, f32)], floor: f32, r: &mut Xoshiro) -> Choice {
     let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
