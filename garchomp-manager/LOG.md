@@ -121,3 +121,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   newest engines (±7 points, can only stop a broken build), a written ladder plan, a handover, and a date. Development games on the ladder never count for the final test.
 - **Estimate given to the integrator:** not before this evening UTC. No firm date.
 - **Second independent check of the plan** found, before any game was played, that the match script left Metagross without its book of known teams. Fixed by the builder (997268881).
+
+## 2026-12-26 10:27: Protect-only mixing, and the odds
+- **Mixing only on Protect turns:** exploiter 59.2% ± 3.3 to 56.2% ± 3.2 over 600 games each, on the same games -3.0 ± 3.9; cost against Salamence -0.8 ± 4.4.
+  Recomputed. **Not shown** either way; it can't meet the 55% bar alone. Its rule is met with nothing to spare, so it stays a lead only.
+- **Lever 1's Showdown rule is now** one look at 4,000 games, 95% interval. Recomputed: keeps a true +1.4 about 46% of the time, a useless lever about 2.5%. Accepted.
+- **Builder's odds for every bar at once:** far below 1 in 1,000. The per-bar odds in its draft multiply to about 1 in 4,400 if the bars were independent.
+- **Next:** four short tests, the setup check, then the plan.
