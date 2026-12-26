@@ -1,0 +1,217 @@
+|t:|1798266194
+|gametype|doubles
+|player|p1|Opponent|102|1810
+|player|p2|Stockvishy|266|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798266206
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798266229
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Power Gem|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|117/168
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798266257
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Gholdengo|100/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|64/100
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Gholdengo|Power Gem|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798266280
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-crit|p1a: Sinistcha
+|-damage|p1a: Sinistcha|14/100
+|-status|p1a: Sinistcha|slp
+|-damage|p2b: Sneasler|105/155|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p2a: Dragonite|Heat Wave|p1b: Gholdengo|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Sinistcha
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|65/100
+|move|p1b: Gholdengo|Power Gem|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|26/168
+|-damage|p1b: Gholdengo|56/100|[from] item: Life Orb
+|cant|p1a: Sinistcha|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798266289
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|-curestatus|p1a: Sinistcha|slp|[msg]
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Dragonite|[spread] 
+|-activate|p2a: Dragonite|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798266302
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Pelipper
+|-damage|p1a: Pelipper|58/100
+|-status|p1a: Pelipper|psn
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Dragonite
+|faint|p2b: Sneasler
+|-damage|p1b: Gholdengo|46/100|[from] item: Life Orb
+|
+|-weather|none
+|-damage|p1a: Pelipper|46/100 psn|[from] psn
+|upkeep
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|71/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798266304
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798266312
+|switch|p1b: Sinistcha|Sinistcha, L50|14/100
+|-heal|p1a: Pelipper|95/100 psn|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Pelipper
+|-damage|p1a: Pelipper|8/100 psn
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-damage|p1a: Pelipper|0 fnt|[from] psn
+|faint|p1a: Pelipper
+|upkeep
+|
+|t:|1798266312
+|switch|p1a: Gholdengo|Gholdengo, L50|46/100
+|turn|7
+|
+|t:|1798266316
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Gholdengo|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-damage|p1a: Gholdengo|37/100|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|upkeep
+|
+|t:|1798266318
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Basculegion|atk|1
+|turn|8
+|
+|t:|1798266321
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|99/100|[from] Recoil
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798266323
+|move|p2a: Kingambit|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|27/207
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798266325
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|win|Opponent
