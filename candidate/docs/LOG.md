@@ -221,3 +221,12 @@ X starts as n122 and learns only against a fixed n122 that always plays its like
 `sets60`: closed sheets, their real set known for 60% of their Pokemon, the back two not known, against the usual six guesses: **53.7% +- 3.3** (600 games).
 - Items right 84%, unseen moves 90%, whole sets 76%, against 60, 73 and 40% for the guesses. Dragonite's log has items at 76% before the first meeting, 90% after one to four, so this is about what one or two earlier meetings give.
 - So sets are worth about 4 of the 11 points of full knowledge to someone who has met the team before; the other half is mostly the back two and the last quarter of the sets. For strangers better guessing can't bring items from 60% beyond about 70 to 76%: by this line 1 to 2 points.
+
+### Endgame time (09:17 UTC): the first positive test between two copies of the same engine
+`late`: 1,600 search steps once five or fewer Pokemon are left on the field and bench together, 100 steps otherwise, against 100 throughout: **54.0% +- 3.2** (600 games). I expected 51 to 52.
+- **It is probably not a gain we can have.** At 2 s a move our engines already make some 2,000 to 4,000 steps, in endgames too. It says that search pays in endgames, which Dragonite's log also found, not that ours is too shallow there.
+- **The question that counts, rule first:** `late8`, 12,800 steps in endgames against 1,600 there, all else equal, 600 games (seeds 711 to 714). 1,600 is about what one second gives, 12,800 four to six seconds.
+  Lead for "exact or longer endgames" at 53% or more with the lower end at 50 or above. Closed if the upper end is under 53. I expect 50 to 51.
+
+### Replay of learned habits on seed 702, first half (09:17 UTC)
+Against the network that copies people: 85.3% +- 2.7 without, 91.5% +- 2.1 with, **+6.2 +- 3.3** on the same games. It holds on new seeds (+4.5 +- 2.9 before).
