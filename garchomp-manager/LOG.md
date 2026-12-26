@@ -89,3 +89,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   Fresh-seed replays running under a rule written first. Salamence v1.3 already leans on such a general model, so only a gain on top of it is new.
 - **Noticing that we are being read:** takes more than 100 games at the median. Dropped by its rule.
 - **To check with the plan:** the raw files of the result-trained exploiter (53.9% ± 0.8), not pushed yet.
+
+## 2026-12-26 09:20: milestone at commit 60fe4a5a8
+- **Learned habits against a network that copies people:** +4.5 ± 2.9, then +6.2 ± 3.3 on new seeds. Holds, but over an engine with no model of people. On top of a
+  general model: +1.2 ± 2.3, **not shown**. Salamence v1.3 already has such a model.
+- **More search in endgames:** 54.0% ± 3.2 at 1,600 against 100 steps. Our engines already search that deep at 2 s; the test at 12,800 against 1,600 decides.
+- **Plan:** now about 10:45. Accepted. Asked for the exploiter's raw files, and for the exploiter to be tuned against the Protect-mixing rule before it is called safe.
