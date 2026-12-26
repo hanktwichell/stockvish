@@ -1776,8 +1776,9 @@ See the log at the end of this file.
   Dragonite's sets -2.0 / -4.4 / **-3.1**; list 188 -5.9 / -4.7 / -5.3; list 1519 -5.0 / -8.0 / -6.4; list 6424 -5.7 / -8.3 / -7.0. The new Team S is again ahead of Team S with Dragonite's spreads: +8.0 / +6.1 / **+7.1**, after +7.8 ±2.0
   in the first round. List 1239 (Raichu Y, Alolan Ninetales, Registeel, Incineroar, Basculegion, Regidrago) is the second-best team: +3.9 ±2.4 over that Team S, while untuned it was at -2.4 ±2.0 in the first round.
 - Dec 26, **is there more to learn from our own results?** (18,470 ladder games of all our engines, walked forward in order.) Learning from them works: v1.8 opened with the lead pair its past results liked best in 64% of the 494 games
-  with at least eight earlier ones of the same two teams, v1.5 (without `own`) in 29%, and v1.8 won 7.7 points more than those pairings had given before, v1.5 3.9. What `own` leaves out is worth little: how a lead pair did in
-  games of another engine, with another six of ours, or against other opponents with the same six each says something, but all of them together improve the forecast by a fraction of what the same pairing's games do (log
-  loss -0.0009 without them all, against -0.0027 for those). So nothing is added.
+  with at least eight earlier ones of the same two teams, v1.5 (without `own`) in 29%, and v1.8 won 7.7 points more than those pairings had given before, v1.5 3.9. Then what it could still
+  gain, forecasts of each game from the ones before it: adding our other engines' results, our other teams' and other opponents' with the same six at reduced weight does nothing (log loss 0.65063 against 0.65066; six
+  sets of weights). Its settings are right: over 10,575 games a point of forecast is worth 1.20 ±0.13 real ones (Dragonite 1.20 ±0.14), and larger plan effects or faster or slower fading all predict worse. (Counting the
+  fours as seen in the game makes that 1.6: games won quickly show fewer of our Pokémon. The check above uses the leads only.) So `own` stays as it is.
 - Dec 26, **not tried again: a model of each regular's choices on every turn.** The network that was told who the opponent is (Dec 24) predicted regulars much better and played no better, and habits after turn 2 were worth +0.1
   [-0.4, +0.6]. Predicting people better isn't where the next points are.
