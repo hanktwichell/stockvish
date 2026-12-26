@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:53:29.032Z",
+ "updated": "2026-12-26T03:54:06.904Z",
  "versions": [
   {
    "version": "1.0",
@@ -1172,6 +1172,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734526091",
+   "date": "2026-12-26T03:52:49.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "metagross-0.1",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1899,
+   "ratingAfter": 1910,
+   "oppRating": 1734,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Salamence",
+    "Kingambit",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Gholdengo",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734526091",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734526091.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734526091.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734525919",
    "date": "2026-12-26T03:52:17.000Z",
