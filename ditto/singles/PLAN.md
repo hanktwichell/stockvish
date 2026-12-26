@@ -35,3 +35,9 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **What the search gained** (1,000 lines, hand evaluation, 160 to 200 games each): knowing the foe's sets scored 57.5% ±6.5 against guessing them. One tree for all guesses against one each: 65.0% ±6.8. Before that worked, the
   Pokemon not seen yet had to be one choice per slot, not per species: with 64 guesses instead of 16 it had scored 38.5% ±6.4, after it 53.1% ±7.3. A choice not tried yet starts at the average of the others: 57.0% ±5.9.
   Exploration 0.1 against 0.2: 57.0% ±6.4.
+- **Plays in Showdown.** `play` reads what the server sends a player and answers; `tools/match.js` runs two of them in Showdown's own simulator, sets hidden. 1,000 lines against 250: 60.0% ±10.1 there (100 games), 61.9% ±6.8 in our
+  arena (160 games). In 7,792 choices 3 were refused, all switches at Revival Blessing, mended since (not played again in Showdown yet). Our own Zoroark's disguise is handled: 2,521 positions rebuilt from games with one, none with other choices.
+  A foe's Zoroark is taken for what it shows.
+- **First networks** (value and policy, from self-play of the hand evaluation at 300 lines). 4,000 games were learnt by heart (held-out loss rising from the first eighth on); a linear part shared by all, dropout and more weight on the
+  search's own win chance stopped that. Rust and the trainer agree to 5 decimals on 500 positions. A look costs 3 us on the busy machine, after keeping unchanged Pokemon and vectorising by hand.
+  From 9,000 games, equal lines (1,000) against the hand evaluation: 58.1% ±9.7 and 51.1% ±10.3 with the policy pulling at 0.25 and 0.5 (86 and 88 games): not shown better yet, and it takes 1.6 times the time. More games are being made.
