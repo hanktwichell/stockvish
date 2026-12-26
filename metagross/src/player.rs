@@ -37,7 +37,7 @@ impl Mg {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "exact" => s.judge.exact(true), "nokeep" => s.judge.keep(false), "nomemo" => s.judge.memo(false), "lean" => s.p.lean = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
+                "explore" => s.p.explore = f(), "exact" => s.judge.exact(true), "nokeep" => s.judge.keep(false), "nomemo" => s.judge.memo(false), "lean" => s.p.lean = f(), "alt" => s.p.alt = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
         }
         s
     }
