@@ -1,0 +1,150 @@
+|t:|1798253168
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1810
+|player|p2|Opponent|266|1799
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798253175
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798253177
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|151/172
+|cant|p1a: Salamence|flinch
+|move|p2b: Basculegion|Last Respects|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|95/187
+|move|p1b: Annihilape|Rage Fist|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798253179
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|97/172
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798253180
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798253183
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|123/207
+|faint|p1a: Salamence
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|30/100
+|-damage|p1b: Kingambit|103/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798253184
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798253186
+|switch|p2a: Basculegion|Basculegion, L50, M|1/100
+|switch|p1b: Annihilape|Annihilape, L50, M|95/187
+|move|p1a: Arcanine|Head Smash|p2b: Heatran
+|-damage|p2b: Heatran|29/100
+|move|p2b: Heatran|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|
+|upkeep
+|turn|5
+|
+|t:|1798253190
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798253190
+|switch|p1a: Kingambit|Kingambit, L50, F|103/207
+|turn|6
+|
+|t:|1798253193
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|83/207|[from] item: Life Orb
+|move|p1b: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-heal|p1b: Annihilape|125/187|[from] drain|[of] p2b: Heatran
+|faint|p2b: Heatran
+|
+|upkeep
+|
+|t:|1798253194
+|switch|p2a: Regidrago|Regidrago, L50|30/100
+|turn|7
+|
+|t:|1798253196
+|move|p2a: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1b: Annihilape|167/187|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|win|StockvishMetagross

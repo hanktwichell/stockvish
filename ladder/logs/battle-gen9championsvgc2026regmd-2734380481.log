@@ -1,0 +1,286 @@
+|t:|1798230777
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1867
+|player|p2|Opponent|266|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798230785
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798230800
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|75/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798230814
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|move|p2a: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|52/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|89/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798230829
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Raichu|[spread] 
+|-activate|p1b: Raichu|move: Protect
+|-immune|p1a: Ninetales
+|move|p2a: Heatran|Heat Wave|p1b: Raichu|[spread] 
+|-activate|p1b: Raichu|move: Protect
+|-miss|p2a: Heatran|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798230843
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Ninetales|[spread] p1b
+|-immune|p1a: Ninetales
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|132/207
+|move|p1a: Ninetales|Blizzard|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|22/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798230858
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Ninetales|Encore|p2a: Heatran
+|-start|p2a: Heatran|Encore
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798230872
+|switch|p2a: Regidrago|Regidrago, L50|22/100
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Primarina|83/100
+|faint|p2a: Regidrago
+|move|p2b: Primarina|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|78/150
+|-damage|p1b: Kingambit|56/207
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|26/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798230873
+|switch|p2a: Heatran|Heatran, L50, M|75/100
+|turn|7
+|
+|t:|1798230887
+|switch|p1b: Ceruledge|Ceruledge, L50, F|89/150
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|50/100g
+|
+|-weather|none
+|upkeep
+|
+|t:|1798230887
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|8
+|
+|t:|1798230902
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Ninetales|Encore|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798230916
+|move|p2b: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Ninetales|Encore|p2a: Heatran
+|-start|p2a: Heatran|Encore
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|
+|upkeep
+|
+|t:|1798230917
+|switch|p1b: Kingambit|Kingambit, L50, F|56/207
+|turn|10
+|
+|t:|1798230931
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|22/100
+|move|p2b: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798230931
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|78/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|11
+|
+|t:|1798230944
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Heatran|2
+|-activate|p2a: Heatran|move: Substitute|[damage]
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Heatran|Encore
+|upkeep
+|turn|12
+|
+|t:|1798230958
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Ninetales|Encore|p2a: Heatran
+|-start|p2a: Heatran|Encore
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798230960
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Ninetales|Blizzard|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Heatran|Encore
+|upkeep
+|turn|14
+|
+|t:|1798230970
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ninetales|Freeze-Dry|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-activate|p2a: Heatran|move: Substitute|[damage]
+|move|p2a: Heatran|Earth Power|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|15
+|
+|t:|1798230980
+|move|p1a: Raichu|Zap Cannon|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|move|p1b: Ninetales|Blizzard|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|39/100
+|move|p2a: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|none
+|upkeep
+|turn|16
+|
+|t:|1798230997
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798231014
+|move|p1b: Ninetales|Blizzard|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|28/100
+|move|p2a: Heatran|Heat Wave|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

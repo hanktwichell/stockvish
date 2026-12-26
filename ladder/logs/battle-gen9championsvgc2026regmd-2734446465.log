@@ -1,0 +1,188 @@
+|t:|1798242031
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1955
+|player|p2|Opponent|170|1882
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798242051
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798242078
+|move|p1b: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|92/100
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|48/100
+|-unboost|p2b: Heatran|spd|1
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|3/137
+|
+|-heal|p1b: Raichu|11/137|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|55/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798242106
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|114/150
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-heal|p1b: Ceruledge|123/150|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|61/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798242132
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Glimmora|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|32/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Staraptor
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Heatran|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798242133
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1798242140
+|move|p2a: Rillaboom|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|148/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|cant|p1a: Glimmora|flinch
+|move|p1b: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|32/100
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-heal|p2a: Rillaboom|38/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798242141
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|5
+|
+|t:|1798242145
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Rillaboom|Grassy Glide|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|125/150
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Heatran
+|move|p1b: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798242146
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|6
+|
+|t:|1798242148
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798242150
+|move|p1a: Staraptor|Brave Bird|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|73/100
+|-damage|p1a: Staraptor|172/189|[from] Recoil
+|move|p1b: Ceruledge|Bitter Blade|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|10/100
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|8
+|
+|t:|1798242152
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1a: Staraptor|Close Combat|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798242154
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|StockvishSalamence

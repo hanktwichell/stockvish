@@ -299,20 +299,7 @@ pub fn serve(name: &str) {
 
 /// The per-opponent preview history in a team preview's JSON (`oppPreview`), if any.
 fn state_hist(v: Option<&Value>) -> Option<crate::search::preview::PreviewHistory> {
-    let h = v?.get("oppPreview")?;
-    let n = h.get("n")?.as_f64()? as f32;
-    let mut out = crate::search::preview::PreviewHistory { n, ..Default::default() };
-    for l in h.get("leads").and_then(|x| x.as_array()).into_iter().flatten() {
-        let a = l.as_array()?;
-        let (i, j, c) = (a.first()?.as_u64()? as u8, a.get(1)?.as_u64()? as u8, a.get(2)?.as_f64()? as f32);
-        if i < 6 && j < 6 {
-            out.leads.push(((i, j), c));
-        }
-    }
-    for (i, c) in h.get("brought").and_then(|x| x.as_array()).into_iter().flatten().enumerate().take(6) {
-        out.brought[i] = c.as_f64().unwrap_or(0.0) as f32;
-    }
-    Some(out)
+    crate::search::preview::PreviewHistory::from_json(v?.get("oppPreview")?)
 }
 
 /// Our own earlier results against this opponent in a team preview's JSON (`ownResults`), if any.
@@ -467,6 +454,7 @@ fn go(
         return None;
     }
     let mut boards = vec![*b];
+    let dets = crate::position::guesses_wanted(b, dets);
     if dets > 1 && !json.is_null() {
         match determinizations(json, dets, rng.next_u64()) {
             Ok(ps) => boards.extend(ps.into_iter().skip(1).filter(|q| q.battle.request == b.request).map(|q| q.battle)),

@@ -1,0 +1,102 @@
+|t:|1798228926
+|gametype|doubles
+|player|p1|Opponent|102|1000
+|player|p2|StockvishMetagross|265|1000
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Overqwil, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Metagross, L50, shiny|
+|poke|p1|Primarina, L50, F, shiny|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798228960
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Overqwil|Overqwil, L50, M|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1a: Overqwil|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798228980
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Latios
+|-resisted|p1b: Latios|1
+|-damage|p1b: Latios|68/100
+|-status|p1b: Latios|par
+|move|p1a: Overqwil|Minimize|p1a: Overqwil
+|-boost|p1a: Overqwil|evasion|2
+|move|p1b: Latios|Simple Beam|p1a: Overqwil
+|-ability|p1a: Overqwil|Simple|Intimidate|[from] move: Simple Beam
+|
+|upkeep
+|turn|2
+|
+|t:|1798229014
+|move|p1b: Latios|Protect|p1b: Latios
+|-singleturn|p1b: Latios|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Overqwil
+|-damage|p1a: Overqwil|22/100
+|-status|p1a: Overqwil|par
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Latios
+|-activate|p1b: Latios|move: Protect
+|move|p1a: Overqwil|Minimize|p1a: Overqwil
+|-boost|p1a: Overqwil|evasion|4
+|
+|-heal|p1a: Overqwil|28/100 par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798229035
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|cant|p1a: Overqwil|par
+|cant|p1b: Latios|par
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|
+|-heal|p1a: Overqwil|35/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798229047
+|switch|p1b: Primarina|Primarina, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1798229060
+|move|p2a: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Overqwil
+|-resisted|p1a: Overqwil|1
+|-damage|p1a: Overqwil|0 fnt
+|faint|p1a: Overqwil
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishMetagross
