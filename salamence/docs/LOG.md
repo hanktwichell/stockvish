@@ -376,3 +376,7 @@ Our 15 teams, 2,250 games closed and 2,025 open (sets of three) against each. v1
 
 No fallbacks. Against Tyranitar 57.2% in rounds 1-5 and 57.3% in 6-10: v1.1's fall as Tyranitar's memory filled (50.0 to 45.5) is gone. In sets of three first games improved
 most; later games against Dragonite stand at 57.0%, so the weights of the memory in sets are worth a look. `versus/results/salamence11` to `14`.
+
+**v1.4's development match (06:02 UTC): 386-214 against `dragonite17`, 64.3% [60.6, 68.0]**, no trouble; v1.3 374 on the same games: +2.0 [-3.2, +7.2]. The rule asked for 359. The final
+match started 06:03 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`, program built from `a2f16218e`,
+`SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9"`, memory `mw=0.9/8@0.8:own:op:bk` of the match itself.
