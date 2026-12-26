@@ -1,0 +1,186 @@
+|t:|1798236040
+|gametype|doubles
+|player|p1|Opponent|169|1639
+|player|p2|StockvishMetagross|265|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798236067
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798236077
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|54/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|17/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|90/189
+|move|p2a: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798236077
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|-status|p1b: Garchomp|psn
+|turn|2
+|
+|t:|1798236088
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p1b: Garchomp|Dragon Claw|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1b: Garchomp|90/100 psn|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Garchomp|78/100 psn|[from] psn
+|upkeep
+|
+|t:|1798236088
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798236099
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|75/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Charizard|38/100
+|-damage|p1b: Sneasler|56/100
+|move|p1a: Charizard|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|4/150
+|-damage|p2b: Staraptor|53/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798236109
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Staraptor|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798236119
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Ninetales|Encore|p1b: Sneasler
+|-start|p1b: Sneasler|Encore
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798236129
+|switch|p1b: Garchomp|Garchomp, L50, M|78/100 psn
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|11/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|2
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1a: Charizard
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798236130
+|switch|p1b: Sneasler|Sneasler, L50, F|56/100
+|turn|7
+|
+|t:|1798236139
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798236145
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|21/189|[from] Recoil
+|
+|win|StockvishMetagross

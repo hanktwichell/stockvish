@@ -27,7 +27,7 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 
 - **Search** (`src/search.rs`). A tree of matrix games. Each new position gets the game between both sides' likely actions, one turn
   ahead with middle rolls; walks down the tree roll real dice, add a position, and solve the games again on the way back.
-- **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v19-a-better-judge). The small one
+- **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v110-a-judge-taught-by-results). The small one
   (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see, and it picks which moves are looked at inside the tree.
 - **Predictions** (`src/foresee.rs`). Three small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
@@ -289,6 +289,8 @@ Ladder checks with open sheets and the tuned teams: 3,377 decisions, no illegal 
 
 ## v1.9: a better judge
 
+*Replaced by v1.10's, below.*
+
 Salamence v1.0 beat v1.7 1,219-1,031. Swapping the two engines' previews and play showed neither half alone to blame, and Salamence's network tells who wins recorded games much better than ours did.
 So `data/judge.net` learned from it, starting from the large network of v1.6: 3 million positions of quick games by Salamence's policy, the target nine parts Salamence's own win chance and one part the result.
 **Its judgement is therefore largely Salamence's, not Tyranitar's own discovery.** Log loss on who won, each scaled to fit:
@@ -325,6 +327,52 @@ the unseen Pokémon behind the leads are guessed from the pick predictions (the 
 telling who wins. The small network taught the same way: 49.5% ± 4.9. No predictions at all, always the likeliest move: no gain.
 
 Ladder checks, closed and open sheets, ten games at once: 3,579 decisions, no illegal move and no fallback; slowest move 2.4 s, slowest preview 7.9 s, largest process 55 MB.
+
+## v1.10: a judge taught by results
+
+v1.9's judge had learned mostly what Salamence thinks of a position. How good is that? 4,000 openings and 4,000 later positions of quick games, on 100 tournament teams
+neither had trained on, were each played out 32 times by Salamence's policy, and the judges asked who would win. Typical error in win chance (root mean square, the luck of 32 games taken off):
+
+| | openings | later positions |
+|---|---|---|
+| `judge.net` (v1.9) | 12.5 points | 10.7 |
+| Salamence's | 11.9 | 9.8 |
+| **`judge.net` (v1.10)** | **10.7** | **9.6** |
+
+So the new one, starting from the old, learned from results alone: 1.8 million positions of 600,000 quick games (an opening and two later ones each), the target being the share of eight more quick games that were won from there
+(`tools/rolls`, then `tools/train.py` with four epochs). It is as fast as before, and nothing else changed. On teams it trained on the error at openings is 9.1.
+
+Against v1.9, 2 s a move, 1.5 s of preview, 100 tournament teams:
+
+| | won-lost | score |
+|---|---|---|
+| open sheets | 427-373 | 53.4% ± 3.5 |
+| hidden sheets | 422-378 | 52.8% ± 3.5 |
+| **together** | **849-751** | **53.1% ± 2.4** |
+
+Against others it isn't shown to be better, only no worse. The same games for both:
+
+| | v1.10 | v1.9 | difference |
+|---|---|---|---|
+| Salamence v1.0, open, 480 games, 0.7 s | 42.5% | 43.3% | -0.8 ± 5.5 |
+| Salamence v1.0, hidden, 480 games, 0.7 s | 47.7% | 48.3% | -0.6 ± 6.0 |
+| Dragonite v1.7, hidden, 1,000 games, 0.5 s | 58.5% | 57.0% | +1.5 ± 4.1 |
+
+**What the search is worth.** v1.9 without any look-ahead (the first turn's game only) scored 45.2% ± 4.0 against itself with it (600 games, 2 s, open sheets): about five points for all of it.
+
+**Tried and left out**, against v1.9, open sheets unless said:
+
+| | 0.5 s a move | 2 s a move |
+|---|---|---|
+| first turn's game filled by the small network, the best of it again by the large one | 55.2% ± 3.4 | 47.8% ± 4.0; hidden sheets 45.3% ± 4.0 |
+| the same with real odds instead of middle rolls | 55.5% ± 3.4 | |
+| the same, always keeping Protect and a switch in later turns | 51.7% ± 3.5 | |
+| four guesses at the sets instead of eight | 54.0% ± 3.5 | |
+| luck of the dice taken out of what a deeper look says, mildly / strongly | | 48.2% ± 4.0 / 51.0% ± 4.0 |
+
+What saves time wins at half a second and loses at two: test at the time it will play with.
+
+Ladder checks, closed and open sheets, ten games at once: 420 games, 3,181 decisions, no illegal move and no fallback; five times Showdown refused a Protect that a hidden Imprison sealed, and the next choice was legal. Slowest move 2.0 s, slowest preview 7.8 s, largest process 54 MB.
 
 ## Predicting people
 

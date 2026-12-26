@@ -48,7 +48,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-== Rust packages in the engines (engine/vgc.wasm and games.wasm) ==
+== Rust packages in the engines (engine/vgc.wasm, salamence/vgc.wasm and games.wasm) ==
 
 itoa 1.0.19, serde and serde_core 1.0.230, serde_json 1.0.157, zmij 1.0.23, and Rust's standard library
 (The Rust Project Developers, https://thanks.rust-lang.org), used under the MIT License:

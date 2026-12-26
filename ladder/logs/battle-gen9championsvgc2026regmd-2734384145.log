@@ -1,0 +1,202 @@
+|t:|1798231384
+|gametype|doubles
+|player|p1|Opponent|101|1726
+|player|p2|StockvishMetagross|265|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798231392
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798231396
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|116/150
+|-damage|p2a: Ninetales|109/150
+|-hitcount|p2a: Ninetales|2
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|45/100
+|-status|p1b: Farigiraf|psn
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|70/100 psn|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Farigiraf|58/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798231400
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Kangaskhan|Double-Edge|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798231405
+|move|p1b: Torkoal|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|move|p2a: Ceruledge|Bitter Blade|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|33/100
+|move|p1a: Kangaskhan|Double-Edge|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|-damage|p1a: Kangaskhan|32/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798231405
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|109/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1798231410
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|90/150
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|85/150
+|-hitcount|p2a: Ninetales|2
+|move|p1b: Torkoal|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|18/150
+|move|p2a: Ninetales|Blizzard|p1a: Kangaskhan|[spread] p1a,p1b
+|-crit|p1a: Kangaskhan
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Kangaskhan|0 fnt
+|-damage|p1b: Torkoal|74/100
+|faint|p1a: Kangaskhan
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798231410
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|-status|p1a: Sylveon|psn
+|turn|5
+|
+|t:|1798231414
+|move|p1b: Torkoal|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|30/150
+|-unboost|p2b: Ceruledge|spd|1
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|67/150|[from] item: Sitrus Berry
+|move|p1a: Sylveon|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|16/150
+|faint|p2a: Ninetales
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|50/100g psn
+|-heal|p2b: Ceruledge|66/150|[from] drain|[of] p1a: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Sylveon|38/100 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798231415
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|turn|6
+|
+|t:|1798231419
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|35/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|-heal|p2b: Ceruledge|104/150|[from] drain|[of] p1a: Sylveon
+|faint|p1a: Sylveon
+|move|p1b: Torkoal|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798231419
+|switch|p1a: Farigiraf|Farigiraf, L50, F|58/100 psn
+|turn|7
+|
+|t:|1798231422
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|18/100 psn
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|5/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798231424
+|move|p1b: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|move|p1a: Farigiraf|Psychic Noise|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|139/189
+|-start|p2a: Staraptor|move: Heal Block
+|move|p2a: Staraptor|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Torkoal
+|
+|-weather|none
+|-damage|p1a: Farigiraf|0 fnt|[from] psn
+|faint|p1a: Farigiraf
+|
+|win|StockvishMetagross

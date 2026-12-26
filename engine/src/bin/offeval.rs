@@ -23,6 +23,10 @@
 //! ones), so that they can be judged again, by another judge or with more games, without searching: first `--judge none --save A`, then
 //! the same records and sides with `c=0 c=1 ... --choices A --judge play:human --k 512 --save B`. Where all chose alike nothing is judged.
 //!
+//! `--unseen 1` also takes the turns on which the opponent was knocked out (or flinched) before it moved, which left no
+//! record of its choice: about one in four. A draw of what it may have been stands for it (`HumanModel::probs_unseen`).
+//! Without them, settings are only judged where the foe lived to move, which flatters hedging against Protect.
+//!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
@@ -39,6 +43,7 @@ use vgc::sim::Ctx;
 
 use vgc::search::human::STALL_SHRINK;
 use vgc::sim::choice::{Choice, SlotChoice};
+use vgc::dex::Status;
 use vgc::state::{Battle, Pos};
 
 #[derive(Clone)]
@@ -290,6 +295,7 @@ fn main() {
     };
     let ms = opt("--ms", 100);
     let replies = opt("--replies", 0) == 1;
+    let unseen = opt("--unseen", 0) == 1;
     let k = opt("--k", 16) as u32;
     let threads = opt("--threads", 4) as usize;
     let seed0 = opt("--seed", 0);
@@ -315,6 +321,7 @@ fn main() {
     let mut names: Vec<String> = vec![];
     let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none());
     let who = who_file();
+    let lost = unseen.then(|| vgc::search::human::load_model(&format!("{}+unseen", std::env::var("VGC_HUMAN").expect("--unseen 1 needs $VGC_HUMAN").trim_end_matches("+unseen"))).expect("$VGC_HUMAN"));
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
@@ -340,7 +347,16 @@ fn main() {
                     }
                     slots[kk] = opts[0];
                     if opts.len() >= 2 && b.is_active_alive(Pos::new(o, kk)) {
-                        slots[kk] = opts[match_act(&b, o, kk, &opts, &v["acts"][o][kk]).ok()?];
+                        let act = &v["acts"][o][kk];
+                        slots[kk] = opts[match lost {
+                            // knocked out or flinched before it moved: a draw of what it may have been
+                            Some(hm) if act.is_null() && !matches!(b.m(Pos::new(o, kk)).status, Status::Slp | Status::Frz) => {
+                                let q = hm.probs_unseen(&b, Pos::new(o, kk), &opts);
+                                let mut x = vgc::rng::Xoshiro::new(seed0 ^ (pos.len() as u64 * 8 + (o * 2 + kk) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)).random(1 << 20) as f32 / (1 << 20) as f32;
+                                q.iter().position(|q| { x -= q; x < 0.0 }).unwrap_or(0)
+                            }
+                            _ => match_act(&b, o, kk, &opts, act).ok()?,
+                        }];
                     }
                 }
                 b.legal_choices(o, false).iter().find(|c| c.slots == slots).copied()

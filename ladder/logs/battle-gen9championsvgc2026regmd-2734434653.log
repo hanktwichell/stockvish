@@ -1,0 +1,199 @@
+|t:|1798239944
+|gametype|doubles
+|player|p1|Opponent|101|1739
+|player|p2|StockvishMetagross|265|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798239951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798239956
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|149/189
+|-damage|p2b: Staraptor|140/189
+|-hitcount|p2b: Staraptor|2
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Kangaskhan|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|67/100
+|-damage|p1b: Farigiraf|62/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798239961
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Kangaskhan|Double-Edge|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|153/207
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|141/207
+|-hitcount|p2b: Kingambit|2
+|-damage|p1a: Kangaskhan|57/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798239965
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p1b: Torkoal|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798239971
+|move|p2b: Kingambit|Sucker Punch|p1b: Torkoal
+|-damage|p1b: Torkoal|63/100
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|28/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|65/150|[from] item: Sitrus Berry
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|37/150
+|-hitcount|p2a: Ceruledge|2
+|move|p1b: Torkoal|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798239971
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1798239976
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|23/100
+|-damage|p1b: Sylveon|70/100
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798239981
+|switch|p1a: Torkoal|Torkoal, L50, M|63/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|move|p2a: Ninetales|Freeze-Dry|p1a: Torkoal
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|42/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-crit|p2b: Kingambit
+|-damage|p2a: Ninetales|77/150
+|-damage|p2b: Kingambit|3/207
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798239982
+|switch|p1b: Kangaskhan|Kangaskhan-Mega, L50, F|23/100
+|turn|7
+|
+|t:|1798239987
+|switch|p1a: Farigiraf|Farigiraf, L50, M|62/100
+|move|p1b: Kangaskhan|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|31/150
+|-damage|p2a: Ninetales|18/150
+|-hitcount|p2a: Ninetales|2
+|cant|p2a: Ninetales|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798239987
+|switch|p1a: Torkoal|Torkoal, L50, M|42/100
+|turn|8
+|
+|t:|1798239992
+|move|p1b: Kangaskhan|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798239992
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|140/189
+|turn|9
+|
+|t:|1798239994
+|move|p1b: Kangaskhan|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Kangaskhan
+|-supereffective|p1b: Kangaskhan|1
+|-damage|p1b: Kangaskhan|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kangaskhan
+|
+|win|StockvishMetagross
