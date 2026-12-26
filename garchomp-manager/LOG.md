@@ -57,3 +57,16 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Final-test draft, faults:** strangers and panel checks would fail a truly equal candidate 2 to 3 times in 4; bar 2's pass rule contradicts itself;
   returning-opponent game count is off by two; hours given for bar 1 only (my count for all: about 26,000 Showdown games, 90 to 120 hours, plus a 24-hour exploiter).
 - **Decision:** base match and predictor tests may run. Final test not accepted; its bars and margins go to the owner with the plan.
+
+## 2026-12-26 08:45: review of commit 7a564030f
+- **My error:** at 08:10 I found no overlap for `metagross/teams/final.txt`. That check left out the event lists and `ladder/bo3.json`. With them, 14 of 125
+  sixes were seen before Dec 23 or are in other stores; the builder finds 20 with more stores. **The list is not untouched.** Decision: a new list from events after the freeze.
+- **Recomputed:** all 31 result files match.
+- **Training on what a player can know:** 49.1% ± 0.9 over 10,000 games (bare networks). Rule written before the result. **Drop.**
+- **Training by results, 480,000 games:** 50.1% ± 0.8 against its start, both playing the likeliest move. **No gain shown.** The log's "more games than any engine" is wrong (Metagross had over 1,142,000).
+- **Made-up move prediction, right 1 in 4, half trust:** 48.8% ± 3.4. **Dropped between engines;** human-like opponents still running.
+- **Knowing all hidden sets:** 60.8% ± 3.4. A ceiling, not a reachable gain.
+- **Copy of Salamence as predictor, against Salamence v1.1:** 55.0% ± 3.6 against a base of 47.3% ± 3.4. **A lead only.** Replay on seed 702, with an equal-time control;
+  told to decide on 702 alone, because 701 is where it was picked. Whether copies count is the owner's question; until answered they don't.
+- **Final test, second version:** contradictions gone, hours stated (about 185 before the ladder). Still open: E2's interval by run, "not shown" when an exploiter is too weak,
+  strangers in the simulator, the base descending from an opponent. **Not accepted yet.**
