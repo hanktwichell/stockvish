@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:47:06.474Z",
+ "updated": "2026-12-26T10:47:41.947Z",
  "versions": [
   {
    "version": "1.0",
@@ -1206,6 +1206,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734623732",
+   "date": "2026-12-26T10:46:17.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1783,
+   "ratingAfter": 1800,
+   "oppRating": 1730,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Salamence",
+    "Annihilape",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Gholdengo",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734623732",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734623732.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734623732.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734623695",
+   "date": "2026-12-26T10:46:02.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1800,
+   "ratingAfter": 1777,
+   "oppRating": 1764,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Arcanine-Hisui",
+    "Kingambit",
+    "Salamence",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Golisopod",
+    "Archaludon",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734623695",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734623695.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734623695.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734623599",
    "date": "2026-12-26T10:45:39.000Z",
