@@ -568,3 +568,14 @@ The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side
 - **For a person, the pick is the safest.** It loses least with an ordinary four and is first then, 3.8 ± 2.9 ahead of the new Team S and 12.3 ± 2.9 ahead of Team A with Fake Out. Real matches between people say the same: 61.6 against 51.6 and 49.3.
 - **The pick's new spreads hold up on the current engine:** 4.4 points better than the old ones (± 2.8; ± 3.7 list by list), after 5.5 ± 1.7 on the older build.
 - Team tests for the ladder should let the engine choose our four.
+
+**On 48 fresh lists the pick is last of four when the engine chooses.** Dragonite v1.9 at full strength (`search:200`, a second for the preview) against `tour-field-3`, which none of these teams was tuned or tested on. The lists bring what people would. 506 games each (`v19-final.md`, seed 9110):
+
+| Team | Win rate | Against the pick |
+|---|---|---|
+| **Team S + Basculegion + Regidrago** | **77.5 ± 1.9** | +6.6 ± 2.8 (± 3.6 list by list) |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | +3.1 ± 2.8 |
+| Team A with Fake Out | 72.4 ± 2.0 | +1.5 ± 2.8 |
+| Our tournament pick | 70.9 ± 2.0 | |
+
+Over both fields on v1.9 the new Team S is about 4 ± 2 points ahead of the pick. So for a bot at a tournament the new Team S is the better choice. The case for the pick is a person playing it: it rests on real matches between people (61.6 against 51.6) and on losing the least with an ordinary four, not on this simulator.
