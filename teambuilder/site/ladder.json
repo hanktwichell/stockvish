@@ -1484,12 +1484,6 @@
     ],
     "good": [
      {
-      "mon": "Incineroar",
-      "w": 58,
-      "l": 19,
-      "pts": 11
-     },
-     {
       "mon": "Gardevoir",
       "w": 19,
       "l": 6,
@@ -1499,6 +1493,12 @@
       "mon": "Indeedee-F",
       "w": 28,
       "l": 12,
+      "pts": 11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 58,
+      "l": 19,
       "pts": 11
      },
      {
@@ -2318,7 +2318,7 @@
     }
    ],
    "foes": {
-    "games": 1199,
+    "games": 1200,
     "weak": [
      {
       "mon": "Incineroar",
@@ -2330,7 +2330,7 @@
       "mon": "Gengar",
       "w": 14,
       "l": 27,
-      "pts": -14
+      "pts": -13
      },
      {
       "mon": "Gardevoir",
@@ -2347,12 +2347,6 @@
     ],
     "good": [
      {
-      "mon": "Milotic",
-      "w": 151,
-      "l": 42,
-      "pts": 13
-     },
-     {
       "mon": "Excadrill",
       "w": 136,
       "l": 36,
@@ -2363,6 +2357,12 @@
       "w": 144,
       "l": 40,
       "pts": 13
+     },
+     {
+      "mon": "Milotic",
+      "w": 151,
+      "l": 42,
+      "pts": 12
      },
      {
       "mon": "Froslass",
@@ -2522,15 +2522,15 @@
     ],
     "good": [
      {
-      "mon": "Incineroar",
-      "w": 33,
-      "l": 16,
-      "pts": 7
-     },
-     {
       "mon": "Raichu",
       "w": 39,
       "l": 18,
+      "pts": 7
+     },
+     {
+      "mon": "Incineroar",
+      "w": 33,
+      "l": 16,
       "pts": 7
      },
      {
@@ -2709,14 +2709,14 @@
       "pts": 10
      },
      {
-      "mon": "Incineroar",
-      "w": 29,
+      "mon": "Farigiraf",
+      "w": 27,
       "l": 14,
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
+      "mon": "Incineroar",
+      "w": 29,
       "l": 14,
       "pts": 8
      },
@@ -3033,7 +3033,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T23:12:54.000Z",
+ "trialsTo": "2026-12-26T23:26:18.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3043,28 +3043,28 @@
    "plan": 250,
    "ended": null,
    "w": 109,
-   "l": 61,
+   "l": 62,
    "now": {
-    "rating": 2159,
+    "rating": 2155,
     "se": 32,
     "w": 109,
-    "l": 61
+    "l": 62
    },
    "sim": null,
    "foes": {
-    "games": 170,
+    "games": 171,
     "weak": [
      {
       "mon": "Delphox",
       "w": 16,
-      "l": 13,
-      "pts": -6
+      "l": 14,
+      "pts": -7
      },
      {
       "mon": "Salamence",
       "w": 19,
-      "l": 13,
-      "pts": -5
+      "l": 14,
+      "pts": -6
      }
     ],
     "good": []
@@ -5080,15 +5080,15 @@
       "pts": 10
      },
      {
-      "mon": "Raichu",
-      "w": 14,
-      "l": 10,
-      "pts": 5
-     },
-     {
       "mon": "Heatran",
       "w": 29,
       "l": 28,
+      "pts": 5
+     },
+     {
+      "mon": "Raichu",
+      "w": 14,
+      "l": 10,
       "pts": 5
      }
     ]
