@@ -440,3 +440,16 @@ Moving the test into the base, own previews, 1,800 games with one look, `J0` aga
 - **Correction:** I wrote that one second is full depth for Salamence. That isn't shown: 50.9 +- 4.2 comes from 340 games of an early version, and 2 s may be worth up to 5 points over 0.5 s. One second is what the hours allow. **A pass must then hold in real Showdown at 2 s and with the 6.8 s preview** before anything is kept.
 - The same limits hold if Metagross takes the base.
 Data, teaching, choice and kill test now run one after the other as soon as the base match is done.
+
+### Base match done: Salamence v1.4 51.9% [49.3, 54.6] over 1,200 games; it stays the base (17:06 UTC)
+| Half | Salamence v1.4 - Metagross v0.2 | Score | Slowest move | Slowest preview | Salamence's previews over 8,000 ms |
+|---|---|---|---|---|---|
+| Closed sheets, 300 pairs | 318 - 282 | 53.0 [49.3, 56.7] | 2,218 / 2,242 ms | 8,222 / 8,113 ms | 434 of 600 |
+| Open sheets, 300 pairs | 305 - 295 | 50.8 [47.1, 54.6] | 2,024 / 1,989 ms | 8,455 / 8,309 ms | 12 of 600 |
+| **Both, 600 pairs** | **623 - 577** | **51.9 [49.3, 54.6]** | | | |
+
+- Expected: Salamence slightly ahead or level. **It is not shown to be the stronger one.** The rule, written before the match, was that Metagross takes the base only if it is ahead over all 1,200 games with the lower end above 50%. It isn't ahead, so **the base is Salamence v1.4**.
+- Commands: `SHEETS=cts SEED=base-1 MINUTES=112 bash match/base.sh W s14 m02 300 OUT`, and the same with `SHEETS=ots`. Raw files: `results/phase1/base_cts/`, `results/phase1/base_ots/`. Totals counted again from the raw games.
+- No illegal move, fallback, timeout or crash in any of the 1,200 games.
+- The machine restarted at 15:54 UTC in the middle of the open half. 152 whole pairs and Salamence's memory files were on disk; the same command went on from there. The two games being played then were played anew; no pair is half old, half new.
+- Previews: up to 8,455 ms, above the 8 seconds of bar 6. The candidate needs the 6.8 s budget, as agreed.
