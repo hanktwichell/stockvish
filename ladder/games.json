@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:21:14.131Z",
+ "updated": "2026-12-26T00:21:46.287Z",
  "versions": [
   {
    "version": "1.0",
@@ -1104,6 +1104,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734459318",
+   "date": "2026-12-26T00:20:44.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1776,
+   "ratingAfter": 1789,
+   "oppRating": 1642,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Farigiraf",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Whimsicott",
+    "Glimmora",
+    "Kingambit",
+    "Garchomp",
+    "Charizard",
+    "Metagross"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Charizard",
+    "Kingambit",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Glimmora / Floette-Eternal / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734459318",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734459318.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734459318.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734459203",
    "date": "2026-12-26T00:20:19.000Z",
