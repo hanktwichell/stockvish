@@ -1,0 +1,60 @@
+//! Salamence in the bench: `sw:NET:key=value:...` plays its own search over guessed worlds, as its engine does (a quarter of the steps for a replacement, its belief about
+//! the kind of opponent moved by what they do), with its own keys (`salamence::player`) and `sets=Q back=Q worlds=N` (`Level`), and `val=NET`: the win chance of another network.
+//! And records of positions for teaching such a network (`bin/srolls.rs`, `train_judge.py --kind sal`).
+use crate::*;
+use salamence::enc::*;
+use salamence::facts::key;
+use salamence::net::{Net, Store};
+use salamence::player::{net, Sal};
+use salamence::search::{take, Search};
+use vgc::sim::choice::Choice;
+
+pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches, growth steps, worlds, seconds */ pub t: [f64; 4] }
+impl Sw {
+    pub fn new(spec: &str, seed: u64) -> Sw {
+        let mut lv = Level { sets: 1.0, back: 1.0, n: 1 }; let mut worth = None;
+        let rest: Vec<&str> = spec.strip_prefix("sw:").unwrap().split(':').filter(|x| match x.split_once('=') {
+            Some(("sets", v)) => { lv.sets = v.parse().unwrap(); false }
+            Some(("back", v)) => { lv.back = v.parse().unwrap(); false }
+            Some(("worlds", v)) => { lv.n = v.parse().unwrap(); false }
+            Some(("val", v)) => { worth = Some((net(v), Store::new())); false }
+            _ => true }).collect();
+        Sw { s: Sal::new(&format!("sal:{}", rest.join(":")), seed), lv, worth, r: Xoshiro::new(seed ^ 0x5a1), seen: vec![], t: [0.0; 4] }
+    }
+    pub fn choose(&mut self, b: &Battle, side: usize, g: &Guess, k: &Known) -> Choice {
+        self.seen.clear();
+        let l = b.legal_choices(side, false);
+        if l.len() == 1 { return l[0]; }
+        let foe = 1 - side;
+        let same = |a: &Battle, b: &Battle| (0..b.sides[foe].n as usize).all(|i| { let (x, y) = (&a.sides[foe].mons[i], &b.sides[foe].mons[i]); key(x) == key(y) && x.status_turns == y.status_turns });
+        let mut w: Vec<(f32, Battle)> = vec![];
+        for (p, x) in g.worlds(b, foe, k, self.lv.n, &mut self.r) { match w.iter_mut().find(|y| same(&y.1, &x)) { Some(y) => y.0 += p, None => w.push((p, x)) } }
+        let t0 = std::time::Instant::now();
+        let mut p = self.s.p.clone(); p.types = self.s.belief.types();
+        if b.request != RequestKind::Move { p.steps = p.steps.div_ceil(4) }
+        let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
+        if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        if let Some((n, st)) = self.worth.as_mut() { z.worth = Some((*n, st)) }
+        let f = z.run(&w, side, None);
+        for (a, x) in self.t.iter_mut().zip([1.0, f.steps as f64, w.len() as f64, t0.elapsed().as_secs_f64()]) { *a += x }
+        if b.request == RequestKind::Move && !f.types.is_empty() { self.seen = w.iter().map(|x| x.0).zip(f.types).collect() }
+        take(&f.mix, self.s.floor, &mut self.r)
+    }
+    pub fn observe(&mut self, c: Choice) { let m = std::mem::take(&mut self.seen); if !m.is_empty() { self.s.belief.saw(&m.iter().map(|x| (x.0, &x.1)).collect::<Vec<_>>(), |x| *x == c) } }
+}
+
+/// Bytes of a position's record.
+pub const SREC: usize = 8 * (7 * 2 + NS + ND) + 2 * NF + 2 + 8;
+/// What Salamence's network sees of a position, as its own training records hold it (`salamence::rec`), then 0 an opening or 1 later, the share of playouts side 0 won and what the network said of side 0.
+pub fn position(b: &Battle, kind: u8, y: f32, v: f32, o: &mut Vec<u8>) {
+    let q = |x: f32| (x * 64.0).round().clamp(-127.0, 127.0) as i8 as u8;
+    let start = o.len();
+    let mut cards: Cards<()> = Cards::new(); let s = snap(b, &mut cards, |_| ());
+    let mon = |sd: usize, i: usize| if s.at[sd][i] == EMPTY { None } else { Some(&b.sides[sd].mons[s.at[sd][i] as usize]) };
+    for sd in 0..2 { for i in 0..4 { let mut x = [0u16; 7]; if let Some(m) = mon(sd, i) { x[0] = m.species + 1; x[1] = m.item; x[2] = m.ability; for k in 0..m.nmoves as usize { x[3 + k] = m.moves[k] + 1 } } for v in x { o.extend(v.to_le_bytes()) } } }
+    for sd in 0..2 { for i in 0..4 { let mut f = [0.0; NS]; if let Some(m) = mon(sd, i) { static_feats(m, &mut f) } o.extend(f.map(q)) } }
+    for sd in 0..2 { for i in 0..4 { o.extend(s.dynf[sd][i].map(q)) } }
+    for sd in 0..2 { let mut f = [0.0; NF]; field_feats(b, sd, &mut f); o.extend(f.map(q)) }
+    o.extend((kind as u16).to_le_bytes()); o.extend(y.to_le_bytes()); o.extend(v.to_le_bytes());
+    assert_eq!(o.len() - start, SREC);
+}
