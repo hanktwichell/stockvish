@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T06:48:23.277Z",
+ "updated": "2026-12-26T06:50:15.475Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734572886",
+   "date": "2026-12-26T06:47:34.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "1.9",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1470,
+   "ratingAfter": 1486,
+   "oppRating": 1406,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Meganium",
+    "Glimmora",
+    "Dondozo",
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Glimmora",
+      "Staraptor",
+      "Ceruledge",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734572887"
+    },
+    {
+     "result": "win",
+     "turns": 10,
+     "ourBrought": [
+      "Indeedee-F",
+      "Dragonite",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit",
+      "Glimmora"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734573101"
+    }
+   ],
+   "archetype": null
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734571991",
    "date": "2026-12-26T06:43:51.000Z",
