@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:00:29.776Z",
+ "updated": "2026-12-26T11:00:57.996Z",
  "versions": [
   {
    "version": "1.0",
@@ -1206,6 +1206,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734626687",
+   "date": "2026-12-26T10:59:24.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1645,
+   "ratingAfter": 1673,
+   "oppRating": 1800,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Raichu",
+    "Basculegion",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Sylveon",
+    "Torkoal"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734626687",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734626687.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734626687.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734626603",
    "date": "2026-12-26T10:59:00.000Z",
