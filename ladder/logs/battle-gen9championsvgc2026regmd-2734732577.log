@@ -1,0 +1,147 @@
+|t:|1798305108
+|gametype|doubles
+|player|p1|Opponent|102|1882
+|player|p2|Stockvishy|266|1840
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798305117
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798305135
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Regidrago|62/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Kingambit|141/207
+|faint|p2a: Salamence
+|-damage|p1b: Regidrago|52/100|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|58/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|153/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798305137
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1798305153
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Regidrago|49/100|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798305153
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1798305171
+|move|p2b: Rillaboom|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|43/100
+|move|p2a: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|17/100
+|move|p1a: Whimsicott|Encore|p2a: Arcanine
+|-start|p2a: Arcanine|Encore
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p1b: Regidrago|24/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798305176
+|move|p2a: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|1/100
+|move|p1a: Whimsicott|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p2b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Rillaboom
+|move|p1b: Regidrago|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798305176
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798305178
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Arcanine|Extreme Speed|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|4/204
+|-activate|p2b: Rillaboom|move: Struggle
+|move|p2b: Rillaboom|Struggle|p1b: Basculegion
+|-damage|p1b: Basculegion|78/100
+|-damage|p2b: Rillaboom|0 fnt|[from] recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Basculegion|84/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|25/202|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798305180
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Arcanine|Extreme Speed|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|86/100
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent
