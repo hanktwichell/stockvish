@@ -1,0 +1,168 @@
+|t:|1798314412
+|gametype|doubles
+|player|p1|Opponent|102|1791
+|player|p2|StockvishTyranitar|170|1960
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798314431
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798314458
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|119/155
+|cant|p2b: Sneasler|flinch
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Primarina|88/100
+|-damage|p1b: Rillaboom|59/100
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p2b: Sneasler|128/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|65/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798314483
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|32/100
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|23/100
+|-damage|p1b: Raichu|60/100
+|move|p1a: Primarina|Hyper Voice|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|156/172
+|-damage|p2b: Sneasler|23/155
+|
+|-heal|p2b: Sneasler|32/155|[from] Grassy Terrain
+|-heal|p1b: Raichu|66/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|30/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798314502
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-heal|p1a: Primarina|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798314504
+|switch|p1b: Rillaboom|Rillaboom, L50, F|65/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|4
+|
+|t:|1798314508
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Kingambit|113/207
+|move|p2b: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|21/100
+|
+|-heal|p1b: Rillaboom|27/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|42/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|125/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798314513
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|3/197
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1b: Rillaboom|33/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|15/197|[from] Grassy Terrain
+|-heal|p1a: Primarina|48/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|137/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798314515
+|switch|p1b: Kommo-o|Kommo-o, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1798314516
+|switch|p1a: Rillaboom|Rillaboom, L50, F|33/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798314518
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kommo-o|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

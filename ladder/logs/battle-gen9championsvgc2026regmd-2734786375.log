@@ -1,0 +1,141 @@
+|t:|1798314151
+|gametype|doubles
+|player|p1|Stockvishy|266|1735
+|player|p2|Opponent|102|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798314171
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|160/160
+|switch|p1b: Torkoal|Torkoal, L50, F|177/177
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798314199
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Psyshock|p2b: Regidrago
+|-damage|p2b: Regidrago|50/100g
+|move|p2b: Regidrago|Dragon Energy|p1b: Torkoal|[spread] p1a,p1b
+|-damage|p1a: Delphox|87/160
+|-damage|p1b: Torkoal|54/177
+|move|p2a: Heatran|Power Gem|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p1b: Torkoal|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|35/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798314201
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798314215
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798314217
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798314229
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Poison Jab|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|40/100
+|-status|p2b: Staraptor|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|47/155
+|-unboost|p1a: Sneasler|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Staraptor|28/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798314236
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|2/100 psn
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Staraptor|0 fnt|[from] psn
+|faint|p2b: Staraptor
+|upkeep
+|
+|t:|1798314237
+|switch|p1a: Torkoal|Torkoal, L50, F|54/177
+|switch|p2b: Regidrago|Regidrago, L50|50/100g
+|turn|5
+|
+|t:|1798314239
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Torkoal|Protect|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Torkoal
+|-activate|p1a: Torkoal|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798314241
+|move|p2b: Regidrago|Dragon Energy|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|win|Opponent
