@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 149,
+  "up": 148,
   "at": "2026-12-26T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1706,
+    "games": 1708,
     "weak": [
      {
       "mon": "Dondozo",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2526,
+    "games": 2527,
     "weak": [
      {
       "mon": "Armarouge",
@@ -337,7 +337,7 @@
      {
       "mon": "Indeedee-F",
       "w": 76,
-      "l": 106,
+      "l": 107,
       "pts": -12
      },
      {
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2526,
+    "games": 2527,
     "weak": [
      {
       "mon": "Armarouge",
@@ -529,7 +529,7 @@
      {
       "mon": "Indeedee-F",
       "w": 76,
-      "l": 106,
+      "l": 107,
       "pts": -12
      },
      {
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2526,
+    "games": 2527,
     "weak": [
      {
       "mon": "Armarouge",
@@ -911,7 +911,7 @@
      {
       "mon": "Indeedee-F",
       "w": 76,
-      "l": 106,
+      "l": 107,
       "pts": -12
      },
      {
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2526,
+    "games": 2527,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1290,7 +1290,7 @@
      {
       "mon": "Indeedee-F",
       "w": 76,
-      "l": 106,
+      "l": 107,
       "pts": -12
      },
      {
@@ -1458,6 +1458,12 @@
     "games": 519,
     "weak": [
      {
+      "mon": "Gholdengo",
+      "w": 38,
+      "l": 32,
+      "pts": -8
+     },
+     {
       "mon": "Sinistcha",
       "w": 34,
       "l": 31,
@@ -1467,12 +1473,6 @@
       "mon": "Torkoal",
       "w": 10,
       "l": 16,
-      "pts": -7
-     },
-     {
-      "mon": "Gholdengo",
-      "w": 38,
-      "l": 32,
       "pts": -7
      },
      {
@@ -1976,15 +1976,15 @@
       "pts": -8
      },
      {
-      "mon": "Rillaboom",
-      "w": 95,
-      "l": 105,
-      "pts": -6
-     },
-     {
       "mon": "Whimsicott",
       "w": 33,
       "l": 39,
+      "pts": -6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 95,
+      "l": 105,
       "pts": -6
      },
      {
@@ -2300,14 +2300,8 @@
     }
    ],
    "foes": {
-    "games": 923,
+    "games": 924,
     "weak": [
-     {
-      "mon": "Incineroar",
-      "w": 32,
-      "l": 39,
-      "pts": -11
-     },
      {
       "mon": "Charizard",
       "w": 79,
@@ -2315,15 +2309,21 @@
       "pts": -11
      },
      {
+      "mon": "Incineroar",
+      "w": 33,
+      "l": 39,
+      "pts": -10
+     },
+     {
       "mon": "Regidrago",
-      "w": 106,
+      "w": 107,
       "l": 148,
       "pts": -9
      },
      {
-      "mon": "Whimsicott",
-      "w": 69,
-      "l": 67,
+      "mon": "Pelipper",
+      "w": 38,
+      "l": 49,
       "pts": -8
      }
     ],
@@ -2997,7 +2997,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T05:30:53.000Z",
+ "trialsTo": "2026-12-26T05:34:11.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Tyranitar’s spreads",
@@ -3207,9 +3207,9 @@
       "pts": -7
      },
      {
-      "mon": "Farigiraf",
-      "w": 80,
-      "l": 65,
+      "mon": "Incineroar",
+      "w": 51,
+      "l": 39,
       "pts": -6
      }
     ],
@@ -3536,9 +3536,9 @@
       "pts": -7
      },
      {
-      "mon": "Farigiraf",
-      "w": 80,
-      "l": 65,
+      "mon": "Incineroar",
+      "w": 51,
+      "l": 39,
       "pts": -6
      }
     ],
@@ -3713,9 +3713,9 @@
       "pts": -9
      },
      {
-      "mon": "Farigiraf",
-      "w": 29,
-      "l": 25,
+      "mon": "Whimsicott",
+      "w": 22,
+      "l": 16,
       "pts": -6
      }
     ],
@@ -3861,7 +3861,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1706,
+    "games": 1708,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4038,7 +4038,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2526,
+    "games": 2527,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4055,7 +4055,7 @@
      {
       "mon": "Indeedee-F",
       "w": 76,
-      "l": 106,
+      "l": 107,
       "pts": -12
      },
      {
@@ -4214,7 +4214,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1706,
+    "games": 1708,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4552,16 +4552,16 @@
    "plan": null,
    "ended": null,
    "w": 245,
-   "l": 175,
+   "l": 176,
    "now": {
     "rating": 1723,
     "se": 20,
     "w": 245,
-    "l": 175
+    "l": 176
    },
    "sim": null,
    "foes": {
-    "games": 420,
+    "games": 421,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4740,15 +4740,15 @@
     "games": 135,
     "weak": [
      {
-      "mon": "Rillaboom",
-      "w": 18,
-      "l": 33,
-      "pts": -7
-     },
-     {
       "mon": "Raichu",
       "w": 6,
       "l": 15,
+      "pts": -7
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 18,
+      "l": 33,
       "pts": -7
      },
      {
