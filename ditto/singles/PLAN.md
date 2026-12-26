@@ -103,3 +103,5 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   have been seen. Four remedies for hidden sets (own results, more guesses, reading choices, hiding ours) gave nothing that shows; so what longer search lacks with hidden sets may be simply what nobody can know.
 - **What this leaves open**: how strong it is against others. Every figure here is against ourselves or a copy of people's habits.
 - **On a Showdown server**: `tools/pilot.cjs` makes it a player of the shared ladder client (`$PILOTS_MODULE`, `--player pilot:SPEC`), nothing changed there. On a local server, found by the ladder's own search, three games at once: 6 games, 207 decisions, none left to chance.
+- **150 games on a local Showdown server** at 50 ms (counted while running): 5,285 choices, none refused by Showdown, one left to it ("default"): our own Ditto, transformed. Its moves were taken from the guess at the foe's set; now from our request. In 16,356 positions of guessed battles, those that offer us
+  other choices than the true one: 9 before, 5 after; the four printed are a foe's ability that traps, not shown yet.

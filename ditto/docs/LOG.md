@@ -117,3 +117,5 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   and that nothing breaks.
 - **Two cores against one, 2 s a move, sets hidden**, 400 games in Showdown, today's Ditto with two threads against v1.1: **199-201, 49.8% [44.9, 54.6]**. No gain shown, and one below 4.6 points would not have been. Slowest move 2.03 s. So nothing speaks for asking for a second core.
   One fallback in 6,681 decisions, not covered by the Last Resort mend: "move 1 1" for a Pokemon whose only move takes no target; the position was not kept. Next, there: 4 and 16 guesses against 8 at 1 s.
+- **4 and 16 guesses against 8**, 1 s a move, sets hidden, 600 games each in Showdown: 4 guesses 295-305, 49.2% [45.2, 53.2]; 16 guesses 313-287, 52.2% [48.2, 56.1]. Neither passes the rule set before (the whole interval above 50%), so 8 stays; the confirming games were not played.
+  No fallback in 40,505 decisions. Five answers of the 4-guess player (and one, "move 3 2", among them) gave a target to a move that takes none and were corrected by the harness; not traced.
