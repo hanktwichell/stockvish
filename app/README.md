@@ -94,7 +94,7 @@ Each result shows:
 
 One thing to do next, and one place to start:
 
-- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better.
+- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better. For a game on video, open it in **Watch** and choose **Guided review** there.
 - **Train:** your own puzzles from those reviews, the daily puzzle, or a turn from a top-rated game.
 - **Prepare:** **Make my opening book** finds your lead against eight teams, hardest first, with the lead of theirs to watch for. The teams are real ones that together look like what the next major should bring ([how](docs/META.md)); a regulation without a forecast has teams from its majors or recent top cuts. It takes about a minute.
 - **Your progress:** reviewed games, and habits once a slip has come up five times over three games. It stays in this browser.
@@ -209,6 +209,8 @@ Under the graph the page tells the story of the match, and adds to it turn by tu
 
 **Who won?** When the game is over, the page says who won, in which turn and with how many Pokémon left, and marks the last turn too. It goes by the faints it read. If the video doesn't tell, as with a forfeit or a cut at the end, it asks you. **Who won?** under the teams says so at any time, and **Not right?** changes it. Over several games it keeps the score.
 
+**Guided review.** Press it under the teams and say which side you were. The win chances and marks disappear, the video goes to your costliest turns one at a time, and you choose a play before seeing what was better. The turns come back later as puzzles in the Coach tab. A turn needs enough of your play on the video, and the review needs Stockvish Dragonite.
+
 **Something misread?** Press **Correct this turn** under the teams. You can put right who's out, HP, status, Mega Evolution, items, stat changes, weather and the like, and what each Pokémon did. Later turns are worked out again from there, and the marks with them. If the page counted a turn that wasn't one, press **This wasn't a new turn**. Where a play is missing from the table, **Fill in** opens the same form. Everything can be undone.
 
 What it reads, in any of the game's languages:
@@ -245,7 +247,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
 | Coach tab | `web/coach.js` | What to do next, the opening book, puzzles and habits. |
-| Guided review | `src/engine/guided.ts` | A review's costliest turns, searched again for longer, as questions with the answer hidden. |
+| Guided review | `src/engine/guided.ts`, `web/watch-coach.js` | A review's costliest turns, or a watched match's, searched again for longer, as questions with the answer hidden. |
 | Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |

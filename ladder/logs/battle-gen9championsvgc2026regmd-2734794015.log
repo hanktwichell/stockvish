@@ -1,0 +1,118 @@
+|t:|1798315502
+|gametype|doubles
+|player|p1|Opponent|102|1826
+|player|p2|Stockvishy|266|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798315511
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798315539
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|74/100
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Gunk Shot|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|upkeep
+|
+|t:|1798315541
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|2
+|
+|t:|1798315562
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|166/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798315578
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|25/187
+|move|p1a: Archaludon|Aura Sphere|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798315580
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1798315585
+|move|p1b: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Basculegion|111/205
+|-damage|p2b: Kingambit|106/207
+|move|p1a: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798315585
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798315587
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|win|Opponent

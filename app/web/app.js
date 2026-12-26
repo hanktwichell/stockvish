@@ -59,7 +59,8 @@ async function api(path, body) {
 }
 
 /** Start a server job and poll it, updating a progress bar. */
-async function runJob(path, body, progressEl, button) {
+/** `gone()`: nobody waits for it any more. */
+async function runJob(path, body, progressEl, button, gone) {
   const bar = $('.bar', progressEl), label = $('.label', progressEl);
   progressEl.classList.remove('hidden');
   bar.style.width = '2%';
@@ -69,6 +70,7 @@ async function runJob(path, body, progressEl, button) {
     const { id } = await api(path, body);
     for (;;) {
       await new Promise(r => setTimeout(r, 400));
+      if (gone?.()) { await api(`/api/jobs/${id}/cancel`, {}); throw new Error('Cancelled'); }
       const job = await api(`/api/jobs/${id}`);
       bar.style.width = `${Math.max(2, Math.round(job.progress * 100))}%`;
       label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${job.message} (${Math.round(job.progress * 100)}%)`;
@@ -902,12 +904,8 @@ async function guidedReview() {
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const finish = () => {
-    const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [];
     box.innerHTML = `<div class="review guided">
-      <h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : 'No clear mistakes in this game'}</h3>
-      ${n ? `<p>To work on, from this game: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')})` : ''}. One game doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
-      ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
-      ${n ? `<p class="muted small">${replay.id ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so these turns aren't kept as puzzles."}</p>` : ''}
+      ${guidedEnd(g, answers, replay.id ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so these turns aren't kept as puzzles.")}
       <div class="row"><button class="primary" id="guided-full">Show the full review</button></div></div>`;
     $('#guided-full').addEventListener('click', () => showReview(review));
     renderMineLabel();
@@ -919,11 +917,23 @@ async function guidedReview() {
   if (g.stops.length) step(0); else finish();
 }
 
-/** One turn to answer. `onAnswer(ok)` runs once; `onNext` when they move on. */
-function askStop(el, stop, { did = [], guessed = false, next, onAnswer, onNext }) {
+/** How a guided review went. `kept`: what became of its turns. */
+function guidedEnd(g, answers, kept) {
+  const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [];
+  return `<h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : 'No clear mistakes in this game'}</h3>
+      ${n ? `<p>To work on, from this game: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')})` : ''}. One game doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
+      ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
+      ${n ? `<p class="muted small">${kept}</p>` : ''}`;
+}
+
+/**
+ * One turn to answer. `onAnswer(ok)` runs once; `onNext` when they move on. `watched`, for a turn from a video: whether
+ * the opponent's sets are guesses (`foes`), and whether the video stands at the turn (`video`) or can't (`live`).
+ */
+function askStop(el, stop, { did = [], guessed = false, watched = null, next, onAnswer, onNext }) {
   const lines = l => l.map(x => `<span class="play-line">${esc(x)}</span>`).join(''), key = l => [...l].sort().join('|');
   el.innerHTML = `<h3>Turn ${stop.turn}: what would you play?</h3>
-    <p class="muted small">The board shows the position. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team above for exact answers.' : ''}</p>
+    <p class="muted small">The ${watched?.video ? 'video stands at this turn' : watched?.live ? 'teams above show the position' : 'board shows the position'}. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team ' + (watched ? 'under Team sheets' : 'above') + ' for exact answers.' : ''}</p>
     <div class="puzzle-options">${stop.options.map((o, i) => `<button class="puzzle-option" data-stop="${i}">${lines(o.labels)}</button>`).join('')}</div>
     <div class="stop-reveal" aria-live="polite"></div>`;
   $$('[data-stop]', el).forEach(b => b.addEventListener('click', () => {
@@ -940,12 +950,13 @@ function askStop(el, stop, { did = [], guessed = false, next, onAnswer, onNext }
       ${[...stop.options].sort((a, c) => c.score - a.score).map(o => `<tr class="${o.ok ? 'best' : ''}"><td>${lines(o.labels)}</td><td class="num">${o.score}</td>
         <td>${o.ok ? '<span class="tag">good</span> ' : ''}${o.played ? '<span class="tag la">played</span> ' : ''}${o === pick ? '<span class="tag both">your pick</span>' : ''}</td></tr>`).join('')}</table>
       <ul class="why">
+        ${stop.unsure ? `<li>The video didn't show all of what was played. Most likely it was ${stop.played.map(esc).join(' and ')}.</li>` : ''}
         ${stop.themes.length ? `<li><b>${stop.themes.map(t => esc(t.text)).join('; ')}.</b>${small ? ` The smallest change that fixes it: ${stop.fix.map(esc).join(' and ')}.` : ''}</li>` : ''}
         ${stop.facts.map(f => `<li>${esc(f)}</li>`).join('')}
         ${stop.likely.length ? `<li>Likeliest from them: ${stop.likely.map(l => `${l.labels.map(esc).join(' and ')} (${l.share}%)`).join('; ')}.</li>` : ''}
         ${did.length ? `<li>What they did: ${did.map(esc).join(' and ')}.</li>` : ''}
       </ul>
-      <p class="muted small">Win chances are the engine's, and it overstates what one play costs. It also knows what their Pokémon showed later in the game. Damage is what the panel shows for this board.</p>
+      <p class="muted small">Win chances are the engine's, and it overstates what one play costs. ${!watched ? 'It also knows what their Pokémon showed later in the game.' : watched.foes ? 'It guesses what the opponent\u2019s Pokémon hadn\u2019t shown.' : ''} Damage is ${watched ? 'worked out for this position' : 'what the panel shows for this board'}.${watched?.video ? ' Play the video from here to see how the turn went.' : ''}</p>
       <div class="row"><button class="primary" data-next>${next}</button></div>`;
     $('[data-next]', el).addEventListener('click', onNext);
   }));
@@ -975,6 +986,21 @@ async function practiseMine() {
   const [p] = duePuzzles(), box = $('#review-box'), btn = $('#puzzle-mine');
   if (!p) return renderMineLabel();
   btn.disabled = true;
+  const pose = did => {
+    box.innerHTML = `<div class="review guided"><div class="muted small">Your puzzles · against ${esc(p.opponent || 'an opponent')}</div><div id="stop"></div></div>`;
+    askStop($('#stop'), p.stop, { did, guessed: p.guessed, watched: p.watched ? {} : null, next: 'Next puzzle', onAnswer: ok => {
+      const step = keepPuzzle(p, ok);
+      $('#stop').insertAdjacentHTML('beforeend', `<p class="muted small">${step >= PUZZLE_DAYS.length ? 'Solved four times: done with this one.' : `Back in ${PUZZLE_DAYS[step]} day${PUZZLE_DAYS[step] === 1 ? '' : 's'}.`}</p>`);
+    }, onNext: () => { if (duePuzzles().length) practiseMine(); else box.innerHTML = '<div class="review guided"><p>No more puzzles due today.</p></div>'; } });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  // A turn from a video keeps its position, as there's no replay to load.
+  if (p.position) {
+    Match.forget();
+    S.replay = null; $('#replay-view').innerHTML = '';
+    await showPosition(structuredClone(p.position), `Turn ${p.stop.turn} of a match you watched.`);
+    return pose(p.did || []);
+  }
   try {
     $('#replay-source').value = `https://replay.pokemonshowdown.com/${p.id}`;
     Match.forget();
@@ -987,12 +1013,7 @@ async function practiseMine() {
     $('#mine-drop').addEventListener('click', () => { saveMine(myPuzzles().filter(x => !(x.id === p.id && x.side === p.side && x.stop.turn === p.stop.turn))); box.innerHTML = ''; });
     return renderMineLabel();
   }
-  box.innerHTML = `<div class="review guided"><div class="muted small">Your puzzles · against ${esc(p.opponent || 'an opponent')}</div><div id="stop"></div></div>`;
-  askStop($('#stop'), p.stop, { did: S.replay.turns[p.stop.turn - 1].actions[1 - p.side].map(actionText), guessed: p.guessed, next: 'Next puzzle', onAnswer: ok => {
-    const step = keepPuzzle(p, ok);
-    $('#stop').insertAdjacentHTML('beforeend', `<p class="muted small">${step >= PUZZLE_DAYS.length ? 'Solved four times: done with this one.' : `Back in ${PUZZLE_DAYS[step]} day${PUZZLE_DAYS[step] === 1 ? '' : 's'}.`}</p>`);
-  }, onNext: () => { if (duePuzzles().length) practiseMine(); else box.innerHTML = '<div class="review guided"><p>No more puzzles due today.</p></div>'; } });
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  pose(S.replay.turns[p.stop.turn - 1].actions[1 - p.side].map(actionText));
 }
 
 /** The replay's teams in the two team boxes, from the chosen side. */
@@ -1996,31 +2017,32 @@ async function coachGrade(ranking, mine, opening) {
     <span class="muted small">Accuracy so far: ${acc}% over ${S.coachTally.length} turn${S.coachTally.length > 1 ? 's' : ''} (${esc(ranking.engine)}).</span></p>`;
 }
 
+/** A Pokémon as an engine's board has it (`x`), as one of the page's. */
+function pageMon(old, x) {
+  const fx = { ...FX_DEFAULTS };
+  if (x.encore) { fx.encoreMove = x.encore.move; fx.encoreTurns = x.encore.turns; }
+  if (x.substituteHp) fx.subHp = x.substituteHp;
+  if (x.perishCount) fx.perish = x.perishCount;
+  if (x.taunted) fx.taunt = typeof x.taunted === 'number' ? x.taunted : 3;
+  if (x.disabled) { fx.disabledMove = x.disabled.move; fx.disabledTurns = x.disabled.turns; }
+  if (x.charging) { fx.chargingMove = x.charging.move; fx.chargingTarget = x.charging.target || 1; }
+  for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
+  const m = {
+    ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
+    itemConsumed: !!x.itemConsumed, revivalUsed: !!x.revivalUsed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
+    fx, showFx: fxCount(fx) > 0,
+    known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
+  };
+  if (x.lockedMove) m.lockedMove = x.lockedMove; else delete m.lockedMove;
+  return m;
+}
 /** Put a board from the engine (play-turn) onto the page. */
 function applyEngineBoard(e) {
   const b = S.board;
   const side = key => {
     const s = b[key], es = e[key];
     for (const k of ['tailwind', 'reflect', 'lightScreen', 'auroraVeil']) s[k] = es[k] || 0;
-    s.mons = s.mons.map((old, i) => {
-      const x = es.mons[i];
-      const fx = { ...FX_DEFAULTS };
-      if (x.encore) { fx.encoreMove = x.encore.move; fx.encoreTurns = x.encore.turns; }
-      if (x.substituteHp) fx.subHp = x.substituteHp;
-      if (x.perishCount) fx.perish = x.perishCount;
-      if (x.taunted) fx.taunt = typeof x.taunted === 'number' ? x.taunted : 3;
-      if (x.disabled) { fx.disabledMove = x.disabled.move; fx.disabledTurns = x.disabled.turns; }
-      if (x.charging) { fx.chargingMove = x.charging.move; fx.chargingTarget = x.charging.target || 1; }
-      for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
-      const m = {
-        ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
-        itemConsumed: !!x.itemConsumed, revivalUsed: !!x.revivalUsed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
-        fx, showFx: fxCount(fx) > 0,
-        known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
-      };
-      if (x.lockedMove) m.lockedMove = x.lockedMove; else delete m.lockedMove;
-      return m;
-    });
+    s.mons = s.mons.map((old, i) => pageMon(old, es.mons[i]));
   };
   side('mine');
   side('opp');

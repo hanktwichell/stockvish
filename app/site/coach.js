@@ -155,6 +155,7 @@ const Coach = (() => {
       await loadReplay();
       $('#replay-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    $('#coach-watch').addEventListener('click', () => { showTab('watch'); $('#watch-link').focus(); });
     render();
   }
   return { init, render, log, habits, trend, field };

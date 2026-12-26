@@ -1,0 +1,139 @@
+|t:|1798316070
+|gametype|doubles
+|player|p1|Opponent|1|1595
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798316078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|1
+|
+|t:|1798316087
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|146/173
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|153/205|[from] Recoil
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|cant|p2a: Floette|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798316087
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798316096
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Floette|82/173
+|-damage|p2b: Kingambit|161/207
+|move|p2a: Floette|Dazzling Gleam|p1a: Froslass|[spread] p1a,p1b
+|-damage|p1a: Froslass|59/100
+|-damage|p1b: Kingambit|64/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798316104
+|move|p1b: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|40/173
+|move|p2b: Kingambit|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2b: Kingambit|141/207|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798316105
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798316113
+|move|p1a: Basculegion|Aqua Jet|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2b: Kingambit|121/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798316115
+|switch|p2a: Basculegion|Basculegion, L50, M|153/205
+|turn|5
+|
+|t:|1798316123
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798316132
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2a: Basculegion|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Basculegion|152/205|[from] Recoil
+|
+|win|Stockvishy

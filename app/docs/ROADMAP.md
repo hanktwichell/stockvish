@@ -63,6 +63,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
 - **Why this lead:** the preview's lead against each of their likely ones, its weak spot, what does better there, and which parts of it matter ([DESIGN.md](DESIGN.md#why-this-lead)). First part of the coach for tournament players.
 - **Guided review:** your costliest turns, one at a time: choose, then see what was better and why. The turns come back as **Your puzzles** ([DESIGN.md](DESIGN.md#guided-review)).
+- **Guided review of a watched match:** the same from a video, with the video standing at each turn ([DESIGN.md](DESIGN.md#guided-review)).
 - **Coach tab:** what to do next, an opening book for your team against the teams the next major should bring, your puzzles, and the habits your reviews keep finding ([DESIGN.md](DESIGN.md#the-coach-tab)).
 - **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
@@ -94,7 +95,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 0. **The coach, next steps.**
    - Use what a best-of-three has shown of their stat points in **Why this lead** too.
-   - A guided review straight from a watched match.
+   - The guided review of a watched match on real recordings: so far it is tested on drawn screens.
+   - A guided review over all the games of a watched best-of-three at once.
 
 0. **Watching a match, next steps.**
    - Read more of the hits: 50% count now, two on the same Pokémon included. The biggest group left out is attacks whose target isn't clear.

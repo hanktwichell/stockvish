@@ -1,0 +1,170 @@
+|t:|1798320813
+|gametype|doubles
+|player|p1|Opponent|101|1617
+|player|p2|Stockvishy|170|1580
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798320822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798320826
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798320836
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Gunk Shot|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798320838
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|3
+|
+|t:|1798320846
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|95/189
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|51/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798320852
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798320855
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798320867
+|move|p2a: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|54/100
+|-damage|p2a: Kingambit|54/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798320869
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|6
+|
+|t:|1798320872
+|move|p2a: Raichu|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|46/100
+|-damage|p2a: Raichu|120/137|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Garchomp|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798320875
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798320878
+|move|p1b: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798320879
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|38/137
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Opponent

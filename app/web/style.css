@@ -453,6 +453,8 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 /* Watching a match (watch.js): blue is the left side, red the right. */
 .watch-video { width: min(100%, calc((100dvh - var(--bar, 0px) - 120px) * 16 / 9)); min-width: min(100%, 640px); margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
 .watch-video > * { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+/* The guided review: nothing that gives the answer away. */
+#watch-stage.coaching > :is(.watch-bar, #watch-heard, #watch-result, .watch-tools, #watch-fix, #watch-graph, #watch-recap, #watch-points, #watch-who, .watch-foot) { display: none; }
 #watch-stage { scroll-margin-top: calc(var(--bar, 0px) + 8px); }
 .watch-ask { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 12px; background: var(--mark); }
 .watch-bar { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 12px; background: var(--red); color: var(--panel); overflow: hidden; font-size: 20px; font-variant-numeric: tabular-nums; }

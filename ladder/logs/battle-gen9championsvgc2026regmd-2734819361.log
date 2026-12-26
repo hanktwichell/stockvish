@@ -1,0 +1,223 @@
+|t:|1798321273
+|gametype|doubles
+|player|p1|Stockvishy|170|1671
+|player|p2|Opponent|101|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798321282
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798321288
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|60/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p2b: Gholdengo|66/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798321295
+|move|p1a: Salamence|Hyper Voice|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|48/100
+|-damage|p2b: Gholdengo|49/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo|[miss]
+|-miss|p1b: Rillaboom|p2b: Gholdengo
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1a: Salamence|[spread] p1a,p1b
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|32/207
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Salamence
+|-damage|p2b: Gholdengo|39/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|45/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|44/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798321298
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798321302
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|70/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|move|p1a: Sneasler|Dire Claw|p2a: Sinistcha
+|-damage|p2a: Sinistcha|64/100
+|-damage|p1a: Sneasler|156/187|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|move|p2b: Gholdengo|Make It Rain|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Sneasler|30/187
+|-damage|p1b: Excadrill|113/187
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|60/100|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|41/187|[from] Grassy Terrain
+|-heal|p1b: Excadrill|124/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|66/100|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|69/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798321306
+|switch|p2b: Staraptor|Staraptor, L50, M|48/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Sinistcha|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|9/100
+|move|p1b: Excadrill|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|
+|-heal|p1a: Sneasler|52/187|[from] Grassy Terrain
+|-heal|p1b: Excadrill|135/187|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|75/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798321312
+|switch|p2b: Gholdengo|Gholdengo, L50|66/100
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Sinistcha|63/100
+|-damage|p2b: Gholdengo|60/100
+|cant|p2a: Sinistcha|flinch
+|
+|-heal|p1a: Sneasler|63/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|66/100|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|69/100|[from] Grassy Terrain
+|-heal|p1b: Excadrill|146/187|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798321318
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-damage|p2a: Sinistcha|58/100
+|move|p1b: Excadrill|High Horsepower|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|38/187
+|-heal|p2a: Sinistcha|66/100|[from] drain|[of] p1a: Sneasler
+|-damage|p1b: Excadrill|85/187
+|-heal|p2a: Sinistcha|84/100|[from] drain|[of] p1b: Excadrill
+|
+|upkeep
+|turn|7
+|
+|t:|1798321325
+|switch|p2b: Staraptor|Staraptor, L50, M|9/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|move|p1a: Sneasler|Rock Slide|p2a: Sinistcha|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Sinistcha|76/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Excadrill|High Horsepower|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|65/100
+|-damage|p1b: Excadrill|54/187|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|14/187
+|-heal|p2a: Sinistcha|72/100|[from] drain|[of] p1a: Sneasler
+|-damage|p1b: Excadrill|0 fnt
+|-heal|p2a: Sinistcha|88/100|[from] drain|[of] p1b: Excadrill
+|faint|p1b: Excadrill
+|
+|upkeep
+|
+|t:|1798321334
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|44/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798321337
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-damage|p2a: Sinistcha|79/100
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Sinistcha|83/100|[from] drain|[of] p1a: Sneasler
+|-damage|p1b: Rillaboom|21/207
+|-heal|p2a: Sinistcha|90/100|[from] drain|[of] p1b: Rillaboom
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Rillaboom|33/207|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|96/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798321341
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Excadrill|Iron Head|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

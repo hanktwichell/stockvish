@@ -1,0 +1,204 @@
+|t:|1798322284
+|gametype|doubles
+|player|p1|Opponent|101|1683
+|player|p2|Stockvishy|170|1572
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798322292
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798322297
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Raichu|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|96/100
+|cant|p1a: Excadrill|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798322301
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Excadrill|High Horsepower|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798322303
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798322309
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|45/207
+|move|p1b: Tyranitar|Knock Off|p2a: Annihilape
+|-damage|p2a: Annihilape|130/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[from] move: Knock Off|[of] p1b: Tyranitar
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Excadrill
+|-damage|p1a: Excadrill|8/100
+|-damage|p2b: Kingambit|25/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|119/187|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798322319
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Annihilape
+|-damage|p2a: Annihilape|68/187
+|move|p2a: Annihilape|Drain Punch|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|57/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Excadrill|14/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|68/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798322328
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|80/100
+|move|p2a: Annihilape|Drain Punch|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|75/100|[from] Sandstorm
+|-damage|p2a: Annihilape|57/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|192/204|[from] Sandstorm
+|-heal|p2a: Annihilape|68/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798322334
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|32/100
+|-damage|p2b: Rillaboom|177/204|[from] Recoil
+|
+|-weather|none
+|-heal|p1b: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|189/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322335
+|switch|p2a: Kingambit|Kingambit, L50, M|25/207
+|turn|7
+|
+|t:|1798322341
+|move|p2a: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|1/100
+|-damage|p2a: Kingambit|5/207|[from] item: Life Orb
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Make It Rain|p2a: Kingambit|[miss]
+|-miss|p1b: Gholdengo|p2a: Kingambit
+|
+|-heal|p1b: Gholdengo|7/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|17/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322345
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|8
+|
+|t:|1798322354
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Tyranitar|Knock Off|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1b: Gholdengo|13/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|29/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798322364
+|move|p2a: Kingambit|Sucker Punch|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|75/100
+|-damage|p2a: Kingambit|9/207|[from] item: Life Orb
+|move|p1a: Tyranitar|Knock Off|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-enditem|p2a: Kingambit|Life Orb|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Kingambit
+|
+|win|Opponent

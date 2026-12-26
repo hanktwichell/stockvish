@@ -91,6 +91,7 @@
             <p class="muted">Play your costliest turns again, then see what was better and why. Paste your team in the Battle Assistant first, so the advice uses your moves.</p>
             <textarea id="coach-source" rows="2" aria-label="Replay link or battle log" placeholder="Paste a Showdown replay link or battle log"></textarea>
             <div class="row"><button id="coach-load">Load the game</button><span class="muted small">Pick your side there, then choose <b>Guided review</b>.</span></div>
+            <p class="small">Played it on video? <button type="button" class="link" id="coach-watch">Watch it here</button>, then choose <b>Guided review</b>.</p>
           </div>
           <div class="card">
             <h2>Train</h2>
@@ -252,7 +253,9 @@
           <div id="watch-sides" class="watch-sides"></div>
           <div id="watch-who" class="watch-who hidden"></div>
           <div id="watch-result" class="watch-result" role="status" tabindex="-1"></div>
-          <div class="row wrap small">
+          <div id="watch-coach"></div>
+          <div class="row wrap small watch-tools">
+            <button type="button" class="small hidden" id="watch-guided" title="Play your costliest turns of this game again before seeing what was better">Guided review</button>
             <button type="button" class="small" id="watch-correct" disabled>Correct this turn</button>
             <button type="button" class="small hidden" id="watch-over">Who won?</button>
             <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
@@ -262,7 +265,7 @@
           <div id="watch-recap" class="watch-recap"></div>
           <details id="watch-points" class="watch-recap hidden"><summary></summary><div></div>
             <label class="checkbox small"><input type="checkbox"> Use what the match shows about stat points for the eval bar</label></details>
-          <div class="row wrap small">
+          <div class="row wrap small watch-foot">
             <button type="button" class="small" id="watch-reset">Start over</button>
             <span id="watch-note" class="muted"></span>
           </div>
@@ -304,6 +307,7 @@
   <script src="picture.js"></script>
   <script src="battle-image.js"></script>
   <script src="watch-fix.js"></script>
+  <script src="watch-coach.js"></script>
   <script src="watch.js"></script>
   <script src="meta.js"></script>
   <script src="points.js"></script>

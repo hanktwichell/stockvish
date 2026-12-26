@@ -386,50 +386,29 @@
       "keep": 8
      }
     ],
-    "round": 2,
+    "round": 3,
     "active": [
-     "Team A (run5 built-02)|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
+     "Team A (run5 built-02)|cautious",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
+     "Team A (run5 built-02)|lookahead",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Team A (run5 built-02)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
+     "Team A (run5 built-02)|greedy",
+     "Recommended S (ladder Snow)|cautious",
      "Team A-Volcarona (run6 built-04)|greedy",
      "Team A-Volcarona (run6 built-04)|cautious",
-     "Team A (run5 built-02)|greedy",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Team A (run5 built-02)|erratic",
-     "Team A-Volcarona (run6 built-04)|lookahead",
-     "Recommended S (ladder Snow)|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
-     "Mega Floette Goodstuff (Kingambit)|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
      "Recommended S (ladder Snow)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
-     "Recommended S (ladder Snow)|lookahead",
-     "Recommended S (ladder Snow)|erratic",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
-     "Team B (run3 built-02)|cautious",
-     "Team B (run3 built-02)|lookahead",
-     "Team B (run3 built-02)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
-     "Mega Floette Goodstuff (Kingambit)|lookahead",
-     "Team B (run3 built-02)|greedy",
-     "Mega Tyranitar Sand|lookahead",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
+     "Team A-Volcarona (run6 built-04)|erratic",
      "Mega Tyranitar Sand|greedy",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
-     "Mega Raichu-Y + Mega Salamence Offense|lookahead",
-     "Mega Floette Goodstuff (Kingambit)|greedy"
+     "Team A-Volcarona (run6 built-04)|lookahead"
     ]
    },
    "duel": {
@@ -1207,8 +1186,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T06:58:01Z",
-      "end": null,
+      "end": "2026-12-26T20:29:42Z",
       "why": "v0.1 went 143-107 with this team, and the other three engines have all played it"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-26T20:29:42Z",
+      "end": null,
+      "why": "v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122"
      }
     ]
    }
@@ -1578,6 +1565,16 @@
    "date": "2026-12-26T17:02:37Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 2: Team A-Volcarona (run6 built-04); Tyranitar spreads, mixed, for 250 games (88% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2026-12-26T20:26:49Z",
+   "takes_effect": "now",
+   "change": "Best team and play style, round 3: the best 21 pairs play on to 120 games each. Leading: Charizard sun: Mega Charizard-Y + Mega Metagross (cautious), Charizard sun: Mega Charizard-Y + Mega Metagross (lookahead), Team A (run5 built-02) (cautious)."
+  },
+  {
+   "date": "2026-12-26T20:29:42Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122)."
   }
  ]
 }

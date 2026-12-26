@@ -1,0 +1,226 @@
+|t:|1798315518
+|gametype|doubles
+|player|p1|Stockvishy|266|1747
+|player|p2|Opponent|265|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|teampreview|4
+|
+|t:|1798315526
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798315534
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Milotic|63/202
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|113/202|[from] item: Sitrus Berry
+|move|p1a: Milotic|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|46/100
+|-status|p2b: Regidrago|frz
+|
+|-heal|p2b: Regidrago|52/100 frz|[from] Grassy Terrain
+|-heal|p1a: Milotic|125/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798315540
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|165/207
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p1a: Rillaboom|177/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798315544
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798315550
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|91/100
+|cant|p2b: Staraptor|flinch
+|move|p1b: Dragonite|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|52/100
+|-damage|p2b: Staraptor|60/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|91/207
+|-damage|p2a: Rillaboom|38/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|44/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|103/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798315554
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Rillaboom|U-turn|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|3/207
+|
+|t:|1798315555
+|switch|p2a: Heatran|Heatran, L50, F|100/100|[from] U-turn
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Rillaboom|U-turn|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|95/100
+|
+|t:|1798315557
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210|[from] U-turn
+|
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798315562
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|74/210
+|-damage|p2b: Staraptor|36/100|[from] Recoil
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798315564
+|switch|p2b: Rillaboom|Rillaboom, L50, F|44/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|3/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798315567
+|move|p2b: Rillaboom|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|157/168
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|30/100
+|cant|p1b: Dragonite|flinch
+|move|p2a: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Dragonite|128/168
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Rillaboom|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798315567
+|switch|p1a: Milotic|Milotic, L50, F|125/202
+|turn|7
+|
+|t:|1798315574
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|62/168
+|
+|-heal|p1a: Milotic|137/202|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798315576
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Milotic|Scald|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Milotic|149/202|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798315579
+|move|p1b: Dragonite|Dragon Pulse|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|73/100
+|move|p2a: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Milotic|Scald|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|7/100
+|
+|-heal|p2a: Heatran|13/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|161/202|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798315582
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Milotic|Scald|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p2a: Heatran|19/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|173/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798315584
+|move|p2a: Heatran|Earth Power|p1a: Milotic
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|100/202
+|move|p1a: Milotic|Scald|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Stockvishy
