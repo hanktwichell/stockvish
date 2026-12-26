@@ -23,9 +23,25 @@ struct Table { person: Option<Hum>, s: Dit, state: Value, r: Xoshiro, worlds: us
 
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
+/// Champions' Last Resort may be chosen once every other move was used since the Pokemon came in, which the state does not carry. Ours: the
+/// request says whether it may. Theirs: the moves whose PP show a use. Without this its user had no move at all, and was given one it does not have.
+fn used(state: &Value, p: &mut Position) {
+    let k = vgc::ids::ids(); let me = p.side;
+    for s in 0..2 { for slot in 0..2 {
+        let w = p.battle.sides[s].active[slot] as usize; if w >= p.battle.sides[s].n as usize { continue }
+        let m = &mut p.battle.sides[s].mons[w]; let Some(at) = m.move_slot(k.m_lastresort) else { continue };
+        let list = state.get("options").and_then(|x| x.get(slot)).and_then(|x| x.as_array()).filter(|_| s == me);
+        let bits = match list {
+            Some(l) => { let name = format!("move {}", at + 1); if l.iter().filter_map(|x| x.as_str()).any(|x| x == name || x.starts_with(&format!("{name} "))) { u8::MAX } else { continue } }
+            None => (0..m.nmoves as usize).filter(|&j| m.pp[j] < vgc::dex::max_pp(vgc::dex::dex().mv(m.moves[j]))).fold(0, |b, j| b | 1 << j),
+        };
+        m.vol.moves_used |= bits;
+    } }
+}
 /// `n` positions with what is hidden filled in, equal ones merged: (how often it came up, the position).
 pub fn guesses(state: &Value, n: usize, r: &mut Xoshiro) -> Result<Vec<(f32, Position)>, String> {
-    let v = determinizations(state, n, r.next_u64())?;
+    let mut v = determinizations(state, n, r.next_u64())?;
+    for p in &mut v { used(state, p) }
     let k = v[0].battle.request;
     // (the turns left asleep are hidden too, and no part of a set's key)
     let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };

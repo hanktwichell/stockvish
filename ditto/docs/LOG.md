@@ -107,3 +107,7 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   **+0.83 ±1.47 points**. The rule set before these games asked for an interval clearly above zero. It is not, and the candidate lost to v1.1 83-117. v1.1 stays the version in play; the number 1.2 is still free.
   What this says: the gain seen in our own arena with sets open (+3.2 ±1.6) did not show with sets hidden in Showdown; a player that wins 92% leaves little room to measure one. Next measures of doubles need a stronger human-like
   opponent, or real ladder games.
+- **Dec 26: why there were fallbacks.** Reproduced with the test opponent and taken down to the position: a Kangaskhan with Fake Out and Last Resort. Champions lets Last Resort be chosen only once every other move was used since coming
+  in; our simulator knows the rule, but the state it is given does not say which moves were used. So its user had no move at all, planned as if so, and was sent "move 1", which Showdown refuses. Mended in `src/table.rs`: for our side
+  from the request's own list, for theirs from the PP spent. On both saved positions the old program answers "move 1", the new one Last Resort. That was the cause of both cases traced; whether it is the only one is checked by the count of
+  fallbacks in the next matches. It is rare (v1.1: 3 in 32,700 decisions) and costs next to nothing in strength. For the engine's own state builder: reported to the Dragonite session.
