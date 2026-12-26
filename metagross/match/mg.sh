@@ -6,13 +6,14 @@
 # SETS=3: sets of three with open sheets through bo3.js, as on the best-of-three ladder (PAIRS is then pairs of sets, six games each; STOP=1 ends a set at two wins).
 # MG_SPEC (extra harness options of mg, e.g. "mem=MEM:"), MG_SET / MG_NET (the engine's settings and network), MG_BIN (another build), MG_SHEETS (mg's own sheet mode), MG_CHEAT (ceiling tests, see match.js), UNTIL.
 # With A2_... the same for a second mg on side B when B is mg2 (MG2_BIN, MG2_SET, MG2_NET, MG2_SPEC): two builds of ours against each other.
+# MG_MS / MG_PV: Metagross's own time for a move and a preview where it differs from the opponent's (MS, PV).
 # Never run anything else heavy while a timed match plays: each game keeps two cores busy, and PARTS (default 2) games run at once.
 SHEETS=${SHEETS:-cts}; W=$1; H=$(cd "$(dirname "$0")" && pwd); E=$(cd "$H/../../engine" && pwd); MS=${MS:-2000}; PV=${PV:-8000}; PT=$((PV<7500?PV:7500)); TP=$W/book/book.json
 grep -q amx_tile /proc/cpuinfo || { echo "no AMX on this machine: Salamence and Metagross would play below strength" >&2; exit 3; }
 spec() {  # name -> engine folder, harness spec, extra environment
   local N
   case $1 in
-  mg)  echo "$E|eng:$MS:${MG_SHEETS:-$SHEETS}:pv=$PV:ad:${MG_SPEC:-}tp=$TP:path=${MG_BIN:-$H/../target/release/metagross-engine}";;
+  mg)  echo "$E|eng:${MG_MS:-$MS}:${MG_SHEETS:-$SHEETS}:pv=${MG_PV:-$PV}:ad:${MG_SPEC:-}tp=$TP:path=${MG_BIN:-$H/../target/release/metagross-engine}";;
   mg2) echo "$E|eng:$MS:${MG2_SHEETS:-$SHEETS}:pv=$PV:ad:${MG2_SPEC:-}tp=$TP:path=${MG2_BIN:?}";;
   s11) echo "$W/s11/engine|eng:$MS:$SHEETS:pv=$PV:ad:$([ "$SHEETS" = cts ] && echo "tp=$TP:")path=$W/s11/salamence/target/release/salamence-engine";;
   d18) N=$W/d18/engine/data/candidates; local mw=0.9/4; [ "$SHEETS" = ots ] && mw=0.9/4/0.35
