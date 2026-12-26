@@ -619,3 +619,13 @@ The Dragonite session's own test with the engine choosing the four has the two l
 | m01 | 69.3 ± 2.0 | −4.4 ± 2.7 |
 
 Over all three tournament fields with the engine choosing the four, Mega Floette / Kingambit is level with the pick: 0.0 ± 2.1. In real matches the two are level as well, so there is no reason to change. m06 is the only one ahead of the pick here and with people's fours (4.5 ± 2.9), and level in real matches (60.5 ± 2.5 against 61.3 ± 2.8). It was the best of several, so it gets fresh games on the two other fields (`m06-check-2`, `m06-check-3`) before we say more.
+
+**m06 on fresh games: level with the pick.** Full strength on v1.9, about 700 games each per field (`m06-check-2.md`, `m06-check-3.md`):
+
+| Field | m06 | Our pick | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-2` | 73.6 ± 1.6 | 73.8 ± 1.6 | −0.3 ± 2.8 |
+| `tour-field-3` | 73.6 ± 1.7 | 71.9 ± 1.7 | +1.7 ± 3.1 |
+| Both | | | **+0.6 ± 2.1** |
+
+So its lead in the review was mostly luck, and the pick stays. m06 still has guessed spreads, which were worth about 5 points to the pick when tuned. Its spreads are being tuned against `tour-field` only (the Dragonite engine's `spreadtune`); the two other fields judge the result, together with a version that borrows tuned spreads from our other teams (`../results/candidates/m06-spreads`).
