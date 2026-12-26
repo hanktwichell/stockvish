@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T09:48:50.414Z",
+ "updated": "2026-12-26T09:49:36.563Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734610948",
@@ -82,6 +82,69 @@
     }
    ],
    "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar"
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734610757",
+   "date": "2026-12-26T09:44:44.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "salamence-1.2",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1498,
+   "ratingAfter": 1509,
+   "oppRating": 1327,
+   "opp": "8af84aa0bf",
+   "oppBot": true,
+   "oppTeam": [
+    "Regidrago",
+    "Indeedee-F",
+    "Gardevoir",
+    "Talonflame",
+    "Terrakion",
+    "Gengar"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Terrakion",
+      "Gengar",
+      "Indeedee-F",
+      "Regidrago"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734610758"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Salamence",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Terrakion",
+      "Gengar",
+      "Indeedee-F",
+      "Regidrago"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734611211"
+    }
+   ],
+   "archetype": "Mega Gardevoir / Gengar / Indeedee-F / Regidrago"
   },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734610301",
