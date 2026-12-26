@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings} = require('../opp_memory');
+const {OppMemory, sixKey, weighted, factsFromLog, openings, habits, backs, ownResults, ownOpenings, engineOf, fixSwapped} = require('../opp_memory');
 
 const SIX = ['Gardevoir', 'Talonflame', 'Basculegion', 'Pikachu', 'Regidrago', 'Indeedee-F'];
 const US = ['Rillaboom', 'Sneasler', 'Garchomp', 'Incineroar', 'Dragapult', 'Floette-Eternal'];
@@ -99,7 +99,7 @@ test('a memory built from game files can take the beliefs of an earlier one', ()
 });
 
 test('later turns: what each Pokémon chose, turn 2 by the leads, and no replacements or Choice repeats', () => {
-  const log = LOG.concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
+  const log = LOG.filter(l => !/mega/i.test(l)).concat(['|-item|p2a: Bird|Choice Band', '|move|p1a: Rilla|Fake Out|p2b: Gardevoir', '|upkeep', '|switch|p2b: Pika|Pikachu, L50, M|100/100',
     '|turn|3', '|move|p2a: Bird|Protect|p2a: Bird', '|switch|p1b: Chomp|Garchomp, L50, M|100/100', '|upkeep', '|turn|4',
     '|move|p2b: Pika|Nuzzle|p1a: Rilla', '|move|p2a: Bird|Brave Bird|p1a: Rilla']);
   const m = new OppMemory(null);
@@ -116,6 +116,40 @@ test('later turns: what each Pokémon chose, turn 2 by the leads, and no replace
   assert.deepEqual(habits(e, 2, ['pikachu', 'talonflame'], []).t2, []);
   assert.deepEqual(habits(e, 3, ['indeedeef', 'talonflame'], []).t2, []);
   assert.equal(habits({n: 1, recent: [{l: 'a+b', b: [], us: ''}]}, 2, [], []), null);
+});
+
+test('an item we swapped onto them is not taken for theirs', () => {
+  const swap = (a, b) => ['|move|p1b: Sneasler|Trick|p2b: Indeedee', '|-activate|p1b: Sneasler|move: Trick|[of] p2b: Indeedee',
+    `|-item|p2b: Indeedee|${a}|[from] move: Trick`, `|-item|p1b: Sneasler|${b}|[from] move: Trick`];
+  const log = LOG.slice(0, LOG.indexOf('|turn|1') + 1);
+  const item = lines => factsFromLog(log.concat(lines), 'p2').sets.indeedeef.item;
+  assert.equal(item([]), null);
+  assert.equal(item(swap('Sitrus Berry', 'Choice Scarf')), 'choicescarf');
+  // swapped back, eaten, knocked off: still the one it came with
+  assert.equal(item([...swap('Sitrus Berry', 'Choice Scarf'), ...swap('Choice Scarf', 'Sitrus Berry')]), 'choicescarf');
+  assert.equal(item([...swap('Sitrus Berry', 'Choice Scarf'), '|-enditem|p2b: Indeedee|Sitrus Berry|[eat]']), 'choicescarf');
+  assert.equal(item(['|-enditem|p2b: Indeedee|Focus Sash', ...swap('Sitrus Berry', 'Choice Scarf').slice(0, 3)]), 'focussash');
+  // it had nothing to give back: we don't know what it came with
+  assert.equal(item(swap('Sitrus Berry', '').slice(0, 3)), null);
+  assert.equal(item(['|-item|p2b: Indeedee|Air Balloon', '|-enditem|p2b: Indeedee|Air Balloon']), 'airballoon');
+  assert.equal(item(['|-enditem|p2b: Indeedee|Leftovers|[from] move: Knock Off|[of] p1b: Sneasler']), 'leftovers');
+  assert.equal(item(['|-item|p2b: Indeedee|Leftovers|[from] ability: Frisk|[of] p1a: Rilla']), 'leftovers');
+});
+
+test('a memory with such an item in it is corrected from the games', () => {
+  const log = LOG.slice(0, LOG.indexOf('|turn|1') + 1);
+  const swap = ['|move|p1b: Sneasler|Trick|p2b: Indeedee', '|-activate|p1b: Sneasler|move: Trick|[of] p2b: Indeedee',
+    '|-item|p2b: Indeedee|Sitrus Berry|[from] move: Trick', '|-item|p1b: Sneasler|Choice Scarf|[from] move: Trick'];
+  const m = new OppMemory(null);
+  for (const [name, item] of [['one', 'sitrusberry'], ['two', 'sitrusberry'], ['three', 'leftovers']]) {
+    m.record(name, {...factsFromLog(log, 'p2'), sets: {indeedeef: {item, moves: []}}}, null, true);
+  }
+  const game = (opponent, lines) => ({opponent, side: 'p1', log: log.concat(lines)});
+  const games = [game('one', swap), game('two', swap.slice(0, 3)), game('three', swap), game('four', swap)];
+  assert.deepEqual(fixSwapped(m, games).map(x => [x.species, x.was, x.now]),
+    [['indeedeef', 'sitrusberry', 'choicescarf'], ['indeedeef', 'sitrusberry', null]]);
+  assert.deepEqual(['one', 'two', 'three'].map(n => m.lookup(n, factsFromLog(log, 'p2').preview).sets.indeedeef.item), ['choicescarf', null, 'leftovers']);
+  assert.deepEqual(fixSwapped(m, games), []);
 });
 
 test('the back follows the leads they show, and what they have shown since', () => {
@@ -168,4 +202,71 @@ test('our own turn 1s, for the games with these two teams', () => {
   assert.deepEqual(o.games.map(g => g.w), [0, 1]);
   assert.deepEqual(o.games[1], {l: ['rillaboom', 'sneasler'], b: them.dexLeads, f: us.brought, a: acts, w: 1});
   assert.equal(ownOpenings(e, 'another team', []), null);
+});
+
+test('two ages: games with our team of now by those since, others by all since; and the back by the lead', () => {
+  const m = new OppMemory(null);
+  const play = (l, b, us) => m.record('someone', {preview: SIX, leads: l, brought: [...l, ...b], sets: {}}, ours(us), true);
+  const them = ['Tyranitar', ...US.slice(1)];
+  play(['gardevoir', 'pikachu'], ['basculegion', 'indeedeef'], US);
+  play(['gardevoir', 'pikachu'], ['basculegion', 'indeedeef'], US);
+  for (let i = 0; i < 3; i++) play(['talonflame', 'regidrago'], ['pikachu', 'gardevoir'], them);
+  const w = weighted(m.lookup('someone', SIX), sixKey(US), {decay: 0.9, same: 8, other: 0.8});
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ${b}`);
+  near(w.leads['gardevoir+pikachu'], 8 * 1.9);
+  near(w.leads['regidrago+talonflame'], 1 + 0.8 + 0.64);
+  near(w.with['gardevoir+pikachu'].basculegion, 8 * 1.9);
+  near(w.with['regidrago+talonflame'].gardevoir, 2.44);
+  assert.equal(w.with['regidrago+talonflame'].basculegion, undefined);
+  near(w.brought.gardevoir, 8 * 1.9 + 2.44);
+  assert.equal(weighted(m.lookup('someone', SIX), sixKey(US)).with, undefined);
+});
+
+test('a memory several engines share: their games of the opponent, our own results', () => {
+  assert.deepEqual(['1.8', 'pilots', 'tyranitar-1.9'].map(engineOf), ['dragonite', 'dragonite', 'tyranitar']);
+  const m = new OppMemory(null);
+  for (const by of ['dragonite', 'tyranitar', undefined]) m.record('someone', facts('basculegion', 'pikachu'), ours(US), by === 'tyranitar', undefined, by);
+  const e = m.lookup('someone', SIX);
+  const us = US.map(x => x.toLowerCase().replace(/\W/g, ''));
+  assert.equal(e.n, 3);
+  assert.deepEqual(ownResults(e, us).map(g => g[2]), [0, 1, 0]);
+  assert.deepEqual(ownResults(e, us, 'dragonite').map(g => g[2]), [0, 0]);
+});
+
+test('several bots can write to one memory at once', async () => {
+  const {spawn} = require('child_process');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mem-')), 'mem.json');
+  const code = `const {OppMemory} = require(${JSON.stringify(require.resolve('../opp_memory'))}); const m = new OppMemory(${JSON.stringify(file)});
+    for (let i = 0; i < 40; i++) m.record('foe', {preview: ['a', 'b', 'c', 'd', 'e', 'f'], brought: ['a', 'b'], leads: ['a', 'b'], sets: {}}, null, false, undefined, 'x');`;
+  const ends = await Promise.all([0, 1, 2, 3].map(() => new Promise(done => spawn(process.execPath, ['-e', code], {stdio: 'inherit'}).on('exit', done))));
+  assert.deepEqual(ends, [0, 0, 0, 0]);
+  const [e] = Object.values(JSON.parse(fs.readFileSync(file, 'utf8')));
+  assert.equal(e.n, 160);
+  assert.deepEqual(fs.readdirSync(path.dirname(file)), ['mem.json']);
+});
+
+test('building onto a memory adds only the games it lacks', () => {
+  const {execFileSync} = require('child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mem-')), file = path.join(dir, 'mem.json');
+  const poke = (s, l) => l.map(x => `|poke|${s}|${x}, L50|`);
+  const log = ['|player|p1|Us|1', '|player|p2|Foe|2', ...poke('p1', ['Rillaboom', 'Incineroar', 'Kingambit', 'Sneasler', 'Milotic', 'Garchomp']),
+    ...poke('p2', ['Pelipper', 'Archaludon', 'Golisopod', 'Sinistcha', 'Heatran', 'Salamence']), '|teampreview|4', '|start',
+    '|switch|p1a: Rillaboom|Rillaboom, L50|100/100', '|switch|p1b: Sneasler|Sneasler, L50|100/100',
+    '|switch|p2a: Pelipper|Pelipper, L50|100/100', '|switch|p2b: Archaludon|Archaludon, L50|100/100', '|turn|1', '|win|Us'];
+  const game = i => { const f = path.join(dir, `g${i}.json`); fs.writeFileSync(f, JSON.stringify({room: `battle-gen9championsvgc2026regmd-${i}`, side: 'p1', opponent: 'Foe', result: 'win', version: '1.8', log})); return f; };
+  const run = (...f) => execFileSync(process.execPath, [require.resolve('../opp_memory'), 'build', file, ...f], {stdio: 'pipe'});
+  const n = () => Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))[0].n;
+  run(game(1), game(2));
+  assert.equal(n(), 2);
+  run(game(2), game(3));
+  assert.equal(n(), 3);
+  run(game(5));
+  run(game(4), game(5));   // another bot's, in late
+  assert.deepEqual(Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))[0].recent.map(g => g.r), ['1', '2', '3', '4', '5']);
+  const many = fs.mkdtempSync(path.join(os.tmpdir(), 'mem-'));   // more than `recent` holds, from a folder, twice
+  for (let i = 100; i < 420; i++) fs.renameSync(game(i), path.join(many, `battle-${i}.json`));
+  run(many);
+  assert.equal(n(), 325);
+  run(many);
+  assert.equal(n(), 325);
 });

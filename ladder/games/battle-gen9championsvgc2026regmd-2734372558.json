@@ -1,0 +1,299 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734372558",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T20:11:01.000Z",
+ "version": "metagross-0.1",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734372558",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1364,
+  "ratingAfter": 1382,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Ninetales-Alola"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out",
+     "Focus Blast",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1329,
+  "preview": [
+   "Gholdengo",
+   "Excadrill",
+   "Tyranitar",
+   "Staraptor",
+   "Sinistcha",
+   "Milotic"
+  ],
+  "brought": [
+   "Excadrill",
+   "Milotic",
+   "Gholdengo",
+   "Staraptor"
+  ],
+  "leads": [
+   "Excadrill",
+   "Milotic"
+  ],
+  "revealed": [
+   {
+    "species": "Excadrill",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Milotic",
+    "moves": [
+     "Ice Beam",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:1500:cts:pv=7000:ad:tp=teams_md.json:path=metagross-v0.1/metagross-engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3416",
+   "engine": true,
+   "info": [
+    "worlds 3 searches 214 value 0.560"
+   ],
+   "policy": [
+    {
+     "choice": "team 3416",
+     "p": 0.714
+    },
+    {
+     "choice": "team 1645",
+     "p": 0.262
+    },
+    {
+     "choice": "team 2614",
+     "p": 0.018
+    },
+    {
+     "choice": "team 4615",
+     "p": 0.006
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 174782 steps 1556 worlds 6 depth 1.4 value 0.739"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.302,
+     "v": 0.74
+    },
+    {
+     "choice": "move 2 1 mega, move 1 1",
+     "p": 0.156,
+     "v": 0.739
+    },
+    {
+     "choice": "move 3 1 mega, move 1 1",
+     "p": 0.146,
+     "v": 0.739
+    },
+    {
+     "choice": "move 1 2 mega, move 1 1",
+     "p": 0.108,
+     "v": 0.739
+    },
+    {
+     "choice": "move 1 2 mega, move 3 1",
+     "p": 0.103,
+     "v": 0.739
+    },
+    {
+     "choice": "move 1 2 mega, move 3 2",
+     "p": 0.089,
+     "v": 0.737
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.084,
+     "v": 0.739
+    },
+    {
+     "choice": "move 3 1 mega, move 3 1",
+     "p": 0.006,
+     "v": 0.733
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 201548 steps 1376 worlds 6 depth 1.6 value 0.786"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 3 1",
+     "p": 0.561,
+     "v": 0.786
+    },
+    {
+     "choice": "move 2 1 mega, move 1 1",
+     "p": 0.361,
+     "v": 0.786
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.071,
+     "v": 0.784
+    },
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.007,
+     "v": 0.774
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 248944 steps 2500 worlds 5 depth 1.9 value 0.996"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.983,
+     "v": 0.996
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.009,
+     "v": 0.995
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.008,
+     "v": 0.996
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, switch 3",
+   "engine": true,
+   "info": [
+    "sims 321304 steps 14976 worlds 5 depth 1.0 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

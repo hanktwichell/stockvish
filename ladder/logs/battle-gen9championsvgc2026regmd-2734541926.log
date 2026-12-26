@@ -1,0 +1,149 @@
+|t:|1798260428
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1799
+|player|p2|Opponent|102|1660
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798260435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798260437
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|134/172
+|-damage|p1b: Rillaboom|178/204
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Rillaboom|114/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|124/172|[from] Sandstorm
+|-damage|p1b: Rillaboom|102/204|[from] Sandstorm
+|-heal|p1b: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798260438
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1798260440
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|114/172|[from] Sandstorm
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798260443
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Staraptor|13/100
+|-damage|p2b: Excadrill|75/100
+|move|p2b: Excadrill|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|68/172
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|58/172|[from] Sandstorm
+|-damage|p2a: Staraptor|7/100|[from] Sandstorm
+|-heal|p2b: Excadrill|81/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798260445
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Excadrill|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|54/100
+|move|p2b: Excadrill|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|12/172
+|move|p1b: Kingambit|Brick Break|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|2/172|[from] Sandstorm
+|-damage|p2a: Staraptor|2/100|[from] Sandstorm
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798260448
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Staraptor|26/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|5
+|
+|t:|1798260450
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1a: Salamence|Hyper Voice|p2b: Sinistcha|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Sinistcha|17/100
+|faint|p2a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1b: Kingambit|165/207|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1b: Kingambit|145/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

@@ -1,0 +1,133 @@
+|t:|1798256607
+|gametype|doubles
+|player|p1|Opponent|101|1929
+|player|p2|StockvishMetagross|265|1878
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798256615
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798256623
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|56/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|16/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-hitcount|p2a: Arcanine|2
+|move|p2a: Arcanine|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|59/100
+|-status|p1b: Farigiraf|brn
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|160/204|[from] Recoil
+|
+|-heal|p2a: Arcanine|28/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|172/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798256623
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|2
+|
+|t:|1798256630
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|32/100
+|-damage|p2b: Rillaboom|124/204|[from] Recoil
+|move|p1b: Torkoal|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|40/202|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|38/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798256630
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798256635
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Arcanine|Extreme Speed|p1b: Torkoal
+|-damage|p1b: Torkoal|78/100
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Raichu|Zap Cannon|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|52/202|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798256635
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|turn|4
+|
+|t:|1798256641
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Raichu|Focus Blast|p1a: Kangaskhan
+|-supereffective|p1a: Kangaskhan|1
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-damage|p2b: Raichu|44/137
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Raichu|52/137|[from] Grassy Terrain
+|-heal|p2a: Arcanine|64/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798256643
+|move|p2b: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|42/100
+|-status|p1b: Sylveon|par
+|move|p2a: Arcanine|Flare Blitz|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|win|StockvishMetagross

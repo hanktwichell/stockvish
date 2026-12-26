@@ -1,0 +1,186 @@
+|t:|1798247477
+|gametype|doubles
+|player|p1|Opponent|169|1873
+|player|p2|StockvishDragonite|170|1967
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798247486
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798247488
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Rillaboom|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|95/100
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Basculegion|Shadow Ball|p2a: Floette
+|-damage|p2a: Floette|134/173
+|-damage|p1b: Basculegion|90/100|[from] item: Life Orb
+|cant|p1a: Golisopod|flinch
+|
+|-heal|p2a: Floette|144/173|[from] Grassy Terrain
+|-heal|p1b: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798247490
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|move|p2a: Floette|Dazzling Gleam|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|71/100
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Drill Run|p2a: Floette
+|-damage|p2a: Floette|91/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|101/173|[from] Grassy Terrain
+|-heal|p1a: Golisopod|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798247490
+|switch|p1b: Basculegion|Basculegion-F, L50, F|96/100
+|turn|3
+|
+|t:|1798247492
+|switch|p2b: Garchomp|Garchomp, L50, M|183/183
+|move|p1b: Basculegion|Muddy Water|p2b: Garchomp|[spread] p2a,p2b
+|-damage|p2a: Floette|49/173
+|-damage|p2b: Garchomp|76/183
+|-damage|p1b: Basculegion|86/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|52/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Golisopod|Drill Run|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Garchomp|87/183|[from] Grassy Terrain
+|-heal|p1a: Golisopod|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798247495
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|4
+|
+|t:|1798247497
+|move|p2b: Garchomp|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|53/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p2a: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2a: Incineroar|137/172|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|59/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|147/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798247497
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|5
+|
+|t:|1798247499
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|45/172
+|move|p2a: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|28/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|35/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|55/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798247501
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|10/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798247504
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p1: Golisopod|[notarget]
+|-fail|p1b: Archaludon
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|StockvishDragonite

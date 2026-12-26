@@ -327,8 +327,9 @@ impl<'a> Search<'a> {
         let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut strong: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
         let ty = if self.people.is_some() { self.p.types } else { [0.0; 3] }; let known = self.people.is_some();
         // on turn 1, an opponent met with these leads before is expected to open as it did then, the more the oftener
-        let met = self.past.filter(|_| !known && worlds[0].1.turn == 1).map_or(0, |o| o.seen(&worlds[0].1, 1 - me)); let mut told: Vec<Vec<f32>> = vec![];
-        let lean = if met > 0 { 0.9 * met as f32 / (met as f32 + 8.0) } else { ty[0] + ty[1] + ty[2] };
+        let met = self.past.filter(|_| worlds[0].1.turn == 1).map_or(0, |o| o.seen(&worlds[0].1, 1 - me)); let mut told: Vec<Vec<f32>> = vec![];
+        let tys = ty[0] + ty[1] + ty[2];
+        let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
         for (w, b) in worlds {
             let z = self.net.see(b, self.st);
             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
@@ -343,6 +344,7 @@ impl<'a> Search<'a> {
                 for (a, b) in p.iter_mut().zip(&q) { *a = 0.5 * *a + 0.5 * b }
                 let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
                 let on = |q: &[f32]| { let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m); m };
+                if met > 0 { told.push(opened(self.past.unwrap(), b, 1 - me, &c, &on(&q))) }
                 person.push(on(&q)); strong.push(on(&own)); opp.push((c, r)); continue;
             }
             if met > 0 {
