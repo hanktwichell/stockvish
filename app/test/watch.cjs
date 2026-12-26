@@ -291,7 +291,7 @@ async function videoFile(page, errors) {
 }
 
 async function youtube(page) {
-  const { middle, mons, paste } = looks(page), marks = await page.evaluate('!!S.rustAvailable');
+  const { middle, mons, paste } = looks(page);
   await page.fill('#watch-left', paste('team-mine')); await page.fill('#watch-right', paste('team-opp'));
   // ---- YouTube: the tab is shared, and only the player is looked at ----
   await page.fill('#watch-link', 'https://youtu.be/abcdefghijk?t=1m'); await page.press('#watch-link', 'Enter');
@@ -315,7 +315,10 @@ async function youtube(page) {
   const result = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('#watch-result').innerText.replace(/\s+/g, ' ')), re, { timeout: 30000 }).catch(async e => { throw new Error(`${await page.innerText('#watch-result') || 'no result'}, not ${re}; ${await page.innerText('.watch-m')}; ${await page.innerText('#watch-note')}`, { cause: e }); });
   const over = async (from, to) => { for (const t of middleOf(s => s?.say, ENDS).filter(t => t > from && t < to)) { await show(t); const w = ENDS.map((x, i) => [x[1], ENDS.slice(0, i + 1).reduce((a, [s]) => a + s, 0)]).find(([, end]) => end > t)[0].say[0].replace(/[^a-z]/gi, ''); await page.waitForFunction(w => document.querySelector('#watch-heard').textContent.replace(/[^a-z]/gi, '').includes(w), w.slice(0, 30), { timeout: 20000 }); } };
   const [one, two, next] = middleOf(s => s?.slots, ENDS), forfeit = middleOf(s => s?.say, ENDS).at(-1);
-  await middle('^Turn 1$'); await over(one, two); await show(two); await middle('^Turn 2$');
+  await middle('^Turn 1$');
+  // Asked only now: right after loading, the page hasn't looked for the engine yet.
+  const marks = await page.evaluate('!!S.rustAvailable');
+  await over(one, two); await show(two); await middle('^Turn 2$');
   assert.equal(await page.innerText('#watch-result'), ''); assert.ok(await page.isVisible('#watch-over'));
   // Both sheets are there, so what hit whom for how much says something about the stat points, and the engine is told.
   const known = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('#watch-points').textContent.replace(/\s+/g, ' ')), re, { timeout: 60000 }).catch(async e => { throw new Error(`stat points: ${await page.textContent('#watch-points') || 'nothing'}, not ${re}`, { cause: e }); });
@@ -337,6 +340,59 @@ async function youtube(page) {
   // The last turn has its marks like the others.
   if (marks) await page.waitForFunction(() => /Wood Hammer/.test(document.querySelector('.watch-plays tr:nth-child(3) td:nth-child(2)')?.textContent || ''), null, { timeout: 90000 }).catch(async e => { throw new Error(`the last turn was never marked: ${await page.innerText('#watch-recap')}`, { cause: e }); });
   if (process.env.KEEP) await page.locator('#tab-watch').screenshot({ path: process.env.KEEP.replace('.png', '-end.png') });
+  // ---- a guided review of it: nothing gives the answer away until one is chosen, and then everything is back ----
+  if (marks) {
+    // By keyboard: a click while the page still scrolls lands elsewhere.
+    const guided = async () => { await page.focus('#watch-guided'); await page.keyboard.press('Enter'); await page.waitForSelector('#watch-coach [data-side]'); };
+    await guided();
+    const hidden = () => page.$$eval('.watch-bar, #watch-graph, #watch-recap, .watch-tools, #watch-result, .watch-last', x => x.every(e => !e.offsetParent));
+    assert.ok(await hidden(), 'no verdict in sight');
+    // Leaving it changes nothing.
+    await page.click('#watch-coach [data-quit]'); await middle('^Left won$'); assert.ok(!await hidden());
+    let stops = 0;
+    for (const side of [0, 1]) {
+      await guided(); await page.click(`#watch-coach [data-side="${side}"]`);
+      await page.waitForSelector('#watch-coach [data-stop], #watch-coach [data-full], #watch-coach .error', { timeout: 180000 });
+      if (side) {
+        // Nothing the right side did is written in this video, so there's nothing to go by.
+        assert.match(await page.innerText('#watch-coach .error'), /didn’t show enough of the right side’s plays/);
+        await page.click('#watch-coach [data-quit]'); await middle('^Left won$');
+        break;
+      }
+      assert.equal(await page.locator('#watch-coach .error').count(), 0, await page.innerText('#watch-coach'));
+      while (await page.locator('#watch-coach [data-stop]').count()) {
+        assert.ok(await hidden()); assert.equal(await page.locator('#watch-coach .stop-reveal table').count(), 0);
+        assert.match(await page.innerText('#watch-coach'), /video stands at this turn/);
+        if (process.env.KEEP && !stops) await page.locator('#watch-stage').screenshot({ path: process.env.KEEP.replace('.png', '-coach.png') });
+        await page.locator('#watch-coach [data-stop]').first().click();
+        assert.ok(await page.locator('#watch-coach .puzzle-option.right').count() >= 1); assert.ok(await hidden());
+        if (process.env.KEEP && !stops) await page.locator('#watch-stage').screenshot({ path: process.env.KEEP.replace('.png', '-coach2.png') });
+        stops++;
+        await page.click('#watch-coach [data-next]');
+        await page.waitForFunction(() => !document.querySelector('#watch-coach .stop-reveal table'));
+      }
+      assert.match(await page.innerText('#watch-coach h3'), /better play on \d of \d|No clear mistakes/);
+      if (process.env.KEEP) await page.locator('#watch-coach').screenshot({ path: process.env.KEEP.replace('.png', `-coach-end${side}.png`) });
+      await page.click('#watch-coach [data-full]'); await middle('^Left won$');
+      assert.ok(!await hidden()); assert.equal(await page.innerText('.watch-l'), '100%');
+    }
+    const kept = await page.evaluate(() => ({ log: JSON.parse(localStorage.getItem('vgc.coachLog')), mine: myPuzzles() }));
+    assert.deepEqual(kept.log.map(g => g.won), [true]);
+    assert.equal(kept.log[0].slips.length, stops);
+    assert.equal(kept.mine.length, stops, 'each turn is a puzzle, with its position');
+    assert.ok(kept.mine.every(p => p.position.board.mine.mons.length === 6));
+    if (stops) {
+      // One that's due again comes with its board, not with a replay.
+      await page.evaluate(() => { saveMine(myPuzzles().map(p => ({ ...p, due: 0 }))); practiseMine(); });
+      await page.waitForSelector('#review-box [data-stop]', { timeout: 20000 });
+      assert.equal(Number(await page.inputValue('#turn')), kept.mine[0].stop.turn);
+      assert.match(await page.innerText('#board-card .notice'), /of a match you watched/);
+      await page.locator('#review-box [data-stop]').first().click();
+      assert.match(await page.innerText('#review-box'), /Back in \d+ days?/);
+      await page.click('[data-tab=watch]');
+    }
+    console.log(`  guided review of a watched match: ${stops} stop${stops === 1 ? '' : 's'}`);
+  }
   // The next game, which a forfeit ends: the page can't know whose, and asks.
   await show(next); await middle('^Turn 1$'); await result('^$');
   await show(forfeit); await middle('^Game over$'); await result('^The game ended by forfeit, .* Who won\\? Left side Right side It isn’t over$');
