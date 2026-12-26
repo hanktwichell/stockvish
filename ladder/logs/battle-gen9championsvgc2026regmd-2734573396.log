@@ -1,0 +1,223 @@
+|t:|1798267788
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1801
+|player|p2|Opponent|101|1870
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798267795
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1798267800
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kangaskhan|Hammer Arm|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|51/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798267804
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|70/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Arcanine|Flare Blitz|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|66/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798267809
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Torkoal|Earth Power|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Arcanine|[spread] 
+|-activate|p1a: Arcanine|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798267812
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p2a: Torkoal|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Torkoal
+|-damage|p2a: Torkoal|15/100
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Sylveon|Hyper Voice|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Kingambit|79/207
+|faint|p1a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798267813
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798267816
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Torkoal|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|32/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|57/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|154/204|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|21/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|91/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|63/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|166/204|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798267819
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|move|p2b: Farigiraf|Psychic Noise|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|43/137
+|-start|p1a: Raichu|move: Heal Block
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1b: Kingambit|71/207|[from] item: Life Orb
+|move|p2a: Torkoal|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|none
+|-heal|p2a: Torkoal|27/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267819
+|switch|p2b: Kangaskhan|Kangaskhan-Mega, L50, F|51/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|166/204
+|turn|7
+|
+|t:|1798267823
+|switch|p2a: Sylveon|Sylveon, L50, F|70/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kangaskhan|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|121/204
+|-damage|p1b: Rillaboom|111/204
+|-hitcount|p1b: Rillaboom|2
+|move|p1a: Raichu|Zap Cannon|p2a: Sylveon
+|-damage|p2a: Sylveon|19/100
+|-status|p2a: Sylveon|par
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p2b: Kangaskhan|57/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|123/204|[from] Grassy Terrain
+|-heal|p2a: Sylveon|25/100 par|[from] Grassy Terrain
+|-end|p1a: Raichu|move: Heal Block
+|upkeep
+|turn|8
+|
+|t:|1798267826
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Kangaskhan|Sucker Punch||[still]
+|-fail|p2b: Kangaskhan
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kangaskhan
+|-damage|p2b: Kangaskhan|0 fnt
+|faint|p2b: Kangaskhan
+|-damage|p1b: Rillaboom|83/204|[from] Recoil
+|move|p2a: Sylveon|Hyper Voice|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Rillaboom|19/204
+|
+|-heal|p1a: Raichu|51/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|31/204|[from] Grassy Terrain
+|-heal|p2a: Sylveon|31/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267826
+|switch|p2b: Torkoal|Torkoal, L50, M|27/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|9
+|
+|t:|1798267827
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Torkoal
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|59/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|43/204|[from] Grassy Terrain
+|-heal|p2a: Sylveon|37/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798267829
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sylveon|Quick Attack|p1b: Rillaboom
+|-damage|p1b: Rillaboom|18/204
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|win|StockvishMetagross
