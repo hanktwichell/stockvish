@@ -138,9 +138,9 @@ Salamence v1.1's network and search, 100 steps, 600 games each, seed 701, half t
 
 - The manager's point holds: **equal accuracy is not equal gain.** The made-up signal that was right 41% of the time gained nothing (48.8%); a copy that is right 42% of the time gains about 6 to 8 points. It is wrong in the ways that matter less, and right where it counts.
 - It is a ceiling, not a plan: nobody has a copy of a stranger. It says what carrying our own older engines as models of the other engines could be worth against those engines, at twice the thinking time.
-- Interval of that gain, corrected 08:50 UTC: 55.0 against 47.3 is +7.7, roughly [+3, +13] if the two runs are independent, and the base had the seats the other way round. "6 to 8" was too tight.
+- Interval of that gain, corrected 08:41 UTC: 55.0 against 47.3 is +7.7, roughly [+3, +13] if the two runs are independent, and the base had the seats the other way round. "6 to 8" was too tight.
 - `ask_own` ran at a quarter of the weight and `ask_copy` at 0.8, so they differ in weight as well as in predictor. `ask_own8` (our own search at 0.8) is added to the list.
-- **Rule, before the replay (rewritten 08:50 UTC on the manager's advice; no game with seed 702 had been played):** seed 702 alone decides, because the copy was picked for looking good on 701. 600 games each, the same team pairs: the base, the copy at 100 steps,
+- **Rule, before the replay (rewritten 08:41 UTC on the manager's advice; no game with seed 702 had been played):** seed 702 alone decides, because the copy was picked for looking good on 701. 600 games each, the same team pairs: the base, the copy at 100 steps,
   the copy at 25 steps, and 200 steps with no copy (the same thinking time as the copy). The copy is a lead only if it beats **both** the base and the 200 steps by 3 points or more, with the paired interval above 0.
   600 games show a true gain of about 7 points four times in five, so 3 to 7 points will probably end "not shown". Then 1,200 more games each on seed 703, once, and all 1,800 decide.
 - **It does not count for now.** Salamence v1.1 to v1.3 share one network, so a copy of v1.1 is nearly a copy of an opponent in the final test, and it says nothing about people. Whether carrying it is allowed is Hank's decision. Until then it is ranked apart and nothing is built on it.
@@ -148,5 +148,14 @@ Salamence v1.1's network and search, 100 steps, 600 games each, seed 701, half t
 ### Twin 3: learning from results, with search on (08:39 UTC)
 O after 240 rounds against n122, 100 steps each, likeliest move: **46.8% +- 3.3** (600 games, seed 701). Upper end 50.1. **Closed**: at this scale training on results makes the network no better inside the search either, and perhaps worse.
 
-*Corrected 08:50 UTC:* this log said the result-trained twin had seen more games than any of our engines. Wrong: Metagross's log has a farm of 1,142,000 games and Tyranitar v1.10's judge used 600,000. The finding stands, the comparison does not.
+*Corrected 08:41 UTC:* this log said the result-trained twin had seen more games than any of our engines. Wrong: Metagross's log has a farm of 1,142,000 games and Tyranitar v1.10's judge used 600,000. The finding stands, the comparison does not.
 *Taken off the list:* `both_nets` (averaging two networks): Metagross's log has tried it twice and found nothing.
+
+### Added to the list, rule first (08:43 UTC): `blind30`
+Answering, with 30% of the weight, an opponent that cannot see our sets, over six guesses at theirs. On record 52.6% [49.8, 55.4] (Metagross, 500 pairs, 0.5 s a move). It is the only idea with a positive record between engines that Salamence does not have, so it gets 1,200 games (seed 701, 100 steps).
+A lead if it scores 52% or more with the lower end at 50% or above; closed if the upper end is under 52%; else not shown. I expect 51 to 52.5%.
+
+### How quickly being read can be noticed: what will be done with it (08:43 UTC)
+`mg_sal` gives a player's "read" values against an ordinary engine, `mg_br` against an exploiter with an exact copy. `lab/reads.py` sets the alarm so that at most 1 in 100 runs of 100 ordinary games raises it, and counts the games until the exploiter is noticed.
+- Worth building if it is noticed within 25 games at the median: over 100 games the exploiter then gets about 57.5% for 25 games and 51.4% after, 52.9% in all, and ordinary matches cost nothing.
+- Dropped if the median is above 60 games (55.1% or more in all: it fails the bar). Between: only with a cheaper mix from the first game.
