@@ -1787,3 +1787,7 @@ See the log at the end of this file.
 - Dec 26, **the last cloud teams, with the fast player only** (fresh dice, field B). 10,000 games a team, points against Team S with Dragonite's spreads (76.5%), each ±1.0 to 1.1: list 9261 +4.3, 1239 +4.3, 4035 +3.9, 1519 +3.8, 3495 +1.7.
   On the other machine 8,000 games a team, each ±1.2: list 6424 +3.0, 10 +2.6, 188 +2.3, 9300 +2.0, 1810 +1.4. Tuned against its own original: 10 +3.5, 6424 +2.0, 9300 +1.5 (±1.1 to 1.2); 188 and 1810 no clear gain. The fast player
   has put teams above Team S that lost to the new Team S with the real search, so 9261 and 10 (`data/teams_dragonite_round3.txt`) now play that.
+- Dec 26, **third round of teams, finished: the new Team S stays the best** (real search, 16 new seeds, 3,008 games a team, two machines). Points against it, field B / tournament lists / both (about ±3.3 / ±3.5 / ±2.4): ladder list 9261 with
+  Dragonite's members (Mega Charizard Y, Whimsicott, Kingambit, Primarina, Basculegion, Garchomp) -2.3 / -2.0 / **-2.1**; list 10 with the same six and other sets -7.1 / -6.9 / **-7.0**. So 9261 can't be told from it and joins 1239 as a
+  second team, with a different Mega. The fast player had both well above Team S (+4.3 and +2.6): it finds candidates, it does not rank them. The search for teams on cloud machines ends here: twelve
+  ladder lists tuned.
