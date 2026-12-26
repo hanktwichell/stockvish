@@ -1846,4 +1846,17 @@ See the log at the end of this file.
   - **Who v1.9 meets** (140 games, 90-50, rated about 2,250): 17 different sixes; four of them are 76% of the games and three of those four are bots, against which it is 50-42. Field B (the list of Dec 22) covers 24% of its games. A book against seven teams covers 92% of them. Their sets, rebuilt from our records
     with `teambuilder/scripts/ladder-opponents.py --since 2026-12-26T02:00`, have 27 to 29 of 30 items and moves seen, and their leads repeat (one led the same pair 20 times of 20). Running: that book for the new Team S and The Martyrs version, each tested on 2,000 new games against a race of 32 s.
 - Dec 26, **the ladder client sends an answer again when Showdown drops it** (found by the Ditto agent: with eight games at once at 50 ms a move, 5 of 120 hung). The server takes an ordinary account's messages 0.6 s apart and drops those beyond a queue of six with a `message-throttle-notice` line, which the client ignored: a lost `/choose` left the game waiting until our clock ran out.
-  `ladder.js` `onThrottled` sends the last answer again after a second, with its rqid, so a repeat of one that did arrive is refused. At the ladder's pace it should be rare. Test in `ladder.test.js`.
+  `ladder.js` `onThrottled` sends the last answer again after a second, with its rqid, so a repeat of one that did arrive is refused. Test in `ladder.test.js`.
+  It did cost ladder games (the integrator's count from the saved games): 289 of 20,682 normal-ladder games hold the notice, 282 of them on Dec 21-22 (Dragonite v1.2-v1.4 and the pilots), none in best of three or in v1.9. In 192 the game's next update came 40 s or more after a drop. We won 121 of the 289 (42%), against 51-54% over those two days: roughly 30 games, a comparison and not a controlled test. So the v1.2-v1.4 records are slightly low; the versions since are hardly touched (6 games).
+- Dec 26, **the preview book in the player: `book=FILE`** (off without it; v1.10 material, to be adopted only if the book's gain holds). `previewbook`
+  now writes our sets (`us`) and their six (`them`) with each page. The player looks up the page for the very team it plays (species, items and moves, in any
+  order) and their six, and sends it as `previewBook`; `preview::book_pick` then picks from the book's scores plus what our own earlier games
+  against this opponent say of each plan (`own`), without a race. A plan dropped early in the book's rounds counts a point below the ones kept, whatever its own few games
+  scored; one the book never got to is below them all, and comes up only by winning real games.
+- Dec 26, **one rival plays 99 of v1.9's first 141 ladder games**: a strong bot (about 2260) with four teams. v1.9 is 55-44 against it; every other version of ours that met it
+  has a losing record (v1.5 5-15, tyranitar-1.10 10-29, salamence-1.2 22-32, salamence-1.3 13-26, metagross-0.2 6-29). Against everyone else v1.9 is 36-6.
+  - v1.9's value network is honest about it: it says 56.6% on turn 1 of those 99 games, and we won 55.6%; the two stay within 2 points up to turn 7.
+  - The book's simulated games are not: they give our normal preview 88% against its Metagross/Registeel/Indeedee-F team (really 17-16) and 98% against its
+    Charizard/Garchomp team (13-7). There the other side is played by our own engine, which plays those teams much worse than the rival does. So the book's percentages
+    are no forecast, and its order of the plans is in doubt too until the other side plays like the rival.
+

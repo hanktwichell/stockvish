@@ -273,6 +273,53 @@ pub fn own_bonus(mine: &[TeamChoice]) -> Option<Vec<f32>> {
 }
 
 thread_local! {
+    /// The preview book's page for these two teams (the player's `book=`, `previewBook` in the state), if it has one: the
+    /// pick is made from its plans, without a race.
+    pub static BOOK: std::cell::RefCell<Vec<BookPlan>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// A plan as `src/bin/previewbook.rs` tried it with the real search: the four, leads first, how often it won and in how many games.
+#[derive(Clone, Copy, Debug)]
+pub struct BookPlan {
+    pub plan: TeamChoice,
+    pub score: f64,
+    pub games: f64,
+}
+
+/// What the book's plans are worth for us: its scores and what our own earlier games against this opponent say (`own_bonus`),
+/// so a plan that keeps losing to them makes way for the next one. None without a page (or with one for other options).
+pub fn book_pick(mine: &[TeamChoice]) -> Option<PreviewResult> {
+    let book = BOOK.with(|x| x.borrow().clone());
+    let mut at: Vec<(usize, BookPlan)> = book
+        .iter()
+        .filter_map(|p| Some((mine.iter().position(|m| m.0[..2].iter().all(|x| p.plan.0[..2].contains(x)) && m.0[2..].iter().all(|x| p.plan.0[2..].contains(x)))?, *p)))
+        .collect();
+    if at.is_empty() {
+        return None;
+    }
+    // a plan dropped early did worse than the ones kept in the same games, whatever those scored in the games after
+    at.sort_by(|a, b| b.1.games.total_cmp(&a.1.games));
+    let mut floor = f64::MAX;
+    for i in 0..at.len() {
+        if i > 0 && at[i].1.games < at[i - 1].1.games {
+            floor = at[..i].iter().map(|x| x.1.score).fold(f64::MAX, f64::min) - 0.01;
+        }
+        at[i].1.score = at[i].1.score.min(floor);
+    }
+    // a plan that never got as far as a search is below them all: only our own results with it can bring it up
+    let mut rate = vec![at.iter().map(|x| x.1.score).fold(f64::MAX, f64::min) - 0.01; mine.len()];
+    at.iter().for_each(|(i, p)| rate[*i] = p.score);
+    if let Some(own) = own_bonus(mine) {
+        rate.iter_mut().zip(own).for_each(|(r, o)| *r += o as f64);
+    }
+    let best = rate.iter().copied().fold(f64::MIN, f64::max);
+    let mut policy: Vec<f32> = rate.iter().map(|r| ((r - best) / 0.01).exp() as f32).collect();
+    let z: f32 = policy.iter().sum();
+    policy.iter_mut().for_each(|p| *p /= z);
+    Some(PreviewResult { options: mine.to_vec(), policy, value: best as f32, playouts: 0 })
+}
+
+thread_local! {
     /// The turn-1 look (`$VGC_PREVIEW_T1=W[:SHARE]`, the player's `t1=`): the last SHARE of the time (default 0.6)
     /// re-scores the pairings that matter with the turn's matrix game (`player::quick_value`), which knows Tailwind,
     /// Trick Room, Fake Out, Protect and redirection where the greedy playouts don't; a pairing's value is then W of
@@ -337,6 +384,9 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
     let (rows, cols) = (mine.len(), theirs.len());
+    if let Some(r) = book_pick(&mine) {
+        return r;
+    }
     let mut q_human: Vec<f32> = match super::human::model() {
         Some(hm) if human > 0.0 => hm.preview_probs_search(b, 1 - side, &theirs),
         _ => vec![],
@@ -725,6 +775,35 @@ mod own_tests {
 #[cfg(test)]
 mod t1_tests {
     use super::*;
+
+    #[test]
+    fn the_book_is_followed_until_its_plan_keeps_losing() {
+        let opts = preview_options(6);
+        assert!(book_pick(&opts).is_none());
+        let page = |p: [u8; 4], score, games| BookPlan { plan: TeamChoice(p), score, games };
+        // the best by its score alone was tried too little to lead; the options' own order of a pair doesn't matter
+        BOOK.with(|x| *x.borrow_mut() = vec![page([5, 2, 4, 3], 0.80, 240.0), page([0, 3, 1, 5], 0.78, 240.0), page([1, 2, 0, 3], 0.82, 16.0)]);
+        let best = || {
+            let r = book_pick(&opts).unwrap();
+            let i = (0..opts.len()).max_by(|&a, &b| r.policy[a].partial_cmp(&r.policy[b]).unwrap()).unwrap();
+            let mut p = r.options[i].0;
+            p[..2].sort();
+            p[2..].sort();
+            p
+        };
+        assert_eq!(best(), [2, 5, 3, 4]);
+        let games = |won: f32| (0..6).map(|_| ([2u8, 5u8], vec![2, 5, 3, 4], won)).collect::<Vec<_>>();
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: games(1.0), hope: 0.3 }));
+        assert_eq!(best(), [2, 5, 3, 4]);
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: games(0.0), hope: 0.3 }));
+        assert_eq!(best(), [0, 3, 1, 5]);
+        // one the book never got to, that keeps winning
+        let new = (0..8).map(|_| ([2u8, 3u8], vec![2, 3, 0, 1], 1.0)).chain((0..4).map(|_| ([2u8, 5u8], vec![2, 5, 3, 4], 0.0)));
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: new.collect(), hope: 0.3 }));
+        assert_eq!(best(), [2, 3, 0, 1]);
+        OWN_RESULTS.with(|x| *x.borrow_mut() = None);
+        BOOK.with(|x| x.borrow_mut().clear());
+    }
 
     #[test]
     fn looks_move_their_row_and_column() {
