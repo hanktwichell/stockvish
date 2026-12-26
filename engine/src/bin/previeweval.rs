@@ -6,8 +6,8 @@
 //!
 //! ROWS: {"g", "state": a `teampreview` state (both sixes, ours side 0), "their": [lead, lead, back, back] (indexes
 //! into the opponent's six), "hist": the opponent's earlier previews ({"n", "leads": [[i, j, count]...], "brought":
-//! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2", another account
-//! of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2` (no history, `hist` (default) or `hist2`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `rh=FILE` (`preview::RACE_HUMAN2`), `hp=X` (the prior's weight, default 0.9). `cl=N`: the preview sees
+//! [6 counts]}, `preview::PreviewHistory`), "seen"}, and optionally "hist2" and "hist3", other
+//! accounts of them. SETTING: colon-separated `ms=N` (default 2400), `h=0|1|2|3` (no history, `hist` (default), `hist2` or `hist3`), `t1=W[/SHARE]` (`preview::PREVIEW_T1`), `rc=TURNS[/PLAYER[/LOOK]]` (`preview::PREVIEW_RACE`), `rh=FILE` (`preview::RACE_HUMAN2`), `hp=X` (the prior's weight, default 0.9). `cl=N`: the preview sees
 //! the row's "closed" state (what the player knew), as N guesses at their sets (the matrix uses the likeliest). Or `our`: the
 //! row's "our", the four we really brought, so the judge can be held against how those games ended; or `any`: a plan of ours at random in each game. The first
 //! is the baseline; the others as their mean difference from it with a 95% interval, in all and by how often the
@@ -80,18 +80,7 @@ fn main() {
         }
         let nums = |x: &serde_json::Value| x.as_array().map(|a| a.iter().map(|y| y.as_f64().unwrap_or(0.0) as f32).collect::<Vec<f32>>()).unwrap_or_default();
         let t = nums(&v["their"]);
-        let hist = ["hist", "hist2"].map(|key| {
-            let h = &v[key];
-            let mut hist = PreviewHistory { n: h["n"].as_f64().unwrap_or(0.0) as f32, ..Default::default() };
-            for x in h["leads"].as_array().into_iter().flatten() {
-                let x = nums(x);
-                hist.leads.push(((x[0] as u8, x[1] as u8), x[2]));
-            }
-            for (i, x) in nums(&h["brought"]).into_iter().enumerate().take(6) {
-                hist.brought[i] = x;
-            }
-            hist
-        });
+        let hist = ["hist", "hist2", "hist3"].map(|key| PreviewHistory::from_json(&v[key]).unwrap_or_default());
         let four = |t: &[f32]| (t.len() == 4).then(|| TeamChoice([t[0] as u8, t[1] as u8, t[2] as u8, t[3] as u8]));
         rows.push((p.battle, four(&t).unwrap(), hist, v["seen"].as_u64().unwrap_or(0), four(&nums(&v["our"])), v["closed"].clone()));
     }
@@ -149,6 +138,7 @@ fn main() {
                                 let h = match get("h=") {
                                     Some("0") => None,
                                     Some("2") => Some(hist[1].clone()),
+                                    Some("3") => Some(hist[2].clone()),
                                     _ => Some(hist[0].clone()),
                                 };
                                 OPP_PREVIEW_HISTORY.with(|c| *c.borrow_mut() = h);

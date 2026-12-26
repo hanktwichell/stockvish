@@ -63,14 +63,19 @@ This is a living plan. Move items between sections as they land or get repriorit
 
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
+- **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and used by the engines for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
+- **A whole best-of-three from one link:** any of its games, or the match room, brings all of them, to switch between and to save to the notes together ([DESIGN.md](DESIGN.md), "Replay import").
 
 ## Next up
+
+0. **Their stat points, next steps.**
+   - Give the engine two or three likely spreads instead of one, as the fair play check does, and measure whether its moves get better.
+   - Read the hits off a watched match, so the bar learns the points too.
 
 0. **Fair play, next steps.**
    - People known to have had help. The followers it learned from are simulated.
    - More strong bots written by others: nine were tested, and only one plays clearly better than people do.
    - Closed sheets: the guessed sets make honest people look engine-like too often.
-   - Show what a match gave away about stat points in the Battle Assistant's best-of-three mode: `spread-evidence.ts` already works it out.
    - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
    - Somebody who only lets an engine stop their worst blunders (1 turn in 12) rarely shows, even after 20 matches. More matches a player, or a judge closer to the truth, might help.
    - A curve for the score with the longer upper tail it really has, so that "1 in N" fits high scores too.

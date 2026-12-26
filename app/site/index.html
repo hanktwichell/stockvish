@@ -88,7 +88,7 @@
       <details id="import-card" class="card import">
         <summary><b>Import a replay or battle log</b> <span class="muted small">to fill in the teams and board from any turn of a Showdown game</span></summary>
         <div class="row">
-          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
+          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (any game of a best-of-three brings the others) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
           <button id="replay-load">Load</button>
         </div>
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
@@ -101,6 +101,7 @@
         <div id="player-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="player-box"></div>
         <div id="replay-list"></div>
+        <div id="match-box" aria-live="polite"></div>
         <div id="replay-view"></div>
         <div id="review-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="review-box"></div>
@@ -140,6 +141,7 @@
             </div>
             <div id="opp-read" class="read-note small" role="status"></div>
             <div id="opp-team" class="team-strip"></div>
+            <div id="opp-points" class="opp-points"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)"></textarea>
               <div id="opp-history"></div>
@@ -172,6 +174,7 @@
         </div>
         <div id="board"></div>
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
+        <details id="points-wrap" class="report hidden"><summary>Their stat points <span id="points-status" class="muted small"></span></summary><div id="points-body"></div></details>
         <div class="row board-actions">
           <button id="best-move" class="primary" title="The engine's best play for this board (shortcut: B)">Find best move</button>
           <button id="compare-engines" class="hidden" title="Ask every engine about this board, side by side">Compare engines</button>
@@ -249,7 +252,7 @@
       <div class="card">
         <h2>Was it played by an engine?</h2>
         <p>Compares each choice with what strong people and engines do in the same position. It can say that somebody’s play is unusual for a person. It can’t say that they cheated, and one match is almost never enough.</p>
-        <label for="fair-source">Replay links, one a line: all games of a match, or of several matches</label>
+        <label for="fair-source">Replay links, one a line: all games of a match, or of several matches. A match room’s own link stands for all its games</label>
         <textarea id="fair-source" rows="4" placeholder="https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-…"></textarea>
         <div class="row wrap">
           <label class="field-inline">Player <input id="fair-player" class="player-name" placeholder="both, if left empty" autocomplete="off"></label>
@@ -271,6 +274,8 @@
   <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
   <script src="meta.js"></script>
+  <script src="points.js"></script>
+  <script src="match.js"></script>
   <script src="fair.js"></script>
   <script src="web-api.js"></script>
   <script src="app.js"></script>

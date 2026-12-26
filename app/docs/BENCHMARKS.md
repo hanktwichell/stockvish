@@ -933,6 +933,19 @@ Those bots play only four teams. On 149 other matches with unknown spreads, earl
 
 People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatever they learn doesn't show here.
 
+### Stat points in the Battle Assistant
+
+The same reader shows the opponent's points over a best-of-three. On 282 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
+
+| | Points off, the spread the engine gets | Ranges that hold the real number |
+|---|---|---|
+| Before the match (the usual spread) | 21.0 | 96% |
+| After 1 game | 19.0 | 92% |
+| After 2 games | 17.7 | 90% |
+| After 3 games | 16.7 | 88% |
+
+Points off are added up over HP, the attacking stat, both defences and Speed, out of 66 a Pokémon has. By stat, the ranges hold for HP and Speed 80 to 85% of the time, for the others 94 to 98%. The player's own points weren't known here. With them, as in the app, hits should tell more; that isn't measured, and neither is how much better the engine's moves get.
+
 ### Scarlet and Violet
 
 Dragonite can't play them, so the built-in search was the judge (`scripts/fairplay/older.ts`), and Reg M-D games were measured the same way to compare. This judge sees fewer plays and another scale, so don't compare these with the table above.
