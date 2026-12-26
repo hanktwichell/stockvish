@@ -1,8 +1,8 @@
 # Session notes: building Stockvish Salamence
 
-State at 04:30 UTC, December 26, 2026. **v1.3** is built, tested and handed to the integrator for the ladder. It won 747 of the 1,200 games in which
-v1.2 won 719: not worse, **not shown to be stronger**. It is made for ladder opponents, so the ladder decides. v1.2 has played there since
-December 25: 73-41 with Team S snow so far, v1.1 142-108. v1.4 has been started. The newest documents and match results are on
+State at 11:00 UTC, December 26, 2026. **v1.4** is built, tested and handed to the integrator for the ladder. It won 744 of the 1,200 games in which
+v1.3 won 747: **level against engines**. Like v1.3 it is made for ladder opponents, so the ladder decides. With Team S snow v1.2 stands at 111-83 there
+and v1.3 at 33-30 (v1.1: 142-108), both rounds unfinished. The newest documents and match results are on
 `claude/determined-brown-qly6k4`, in `salamence/`. The target isn't met.
 
 ## Goal
@@ -64,6 +64,15 @@ v1.2 hasn't played the four older versions, nor Dragonite v1.8 and Tyranitar v1.
 
 Together 747 against 719, **+2.3 [-1.3, +6.0]** points.
 
+**v1.4**, on the same games again:
+
+| Opponent | v1.4 | Score | 95% interval | v1.3 | Difference |
+|---|---|---|---|---|---|
+| Dragonite v1.7 | 370-230 | 61.7% | 58.1-65.3 | 370 wins | +0.0 [-5.2, +5.2] |
+| Tyranitar v1.6 | 374-226 | 62.3% | 58.9-65.8 | 377 wins | -0.5 [-5.3, +4.3] |
+
+Together 744 against 747, **-0.2 [-3.8, +3.3]** points; against v1.2's 719 +2.1 [-1.5, +5.7].
+
 **When the same two teams keep meeting** (four matchups, 60 games each, against Dragonite v1.7): v1.2 153 of 240, v1.1 112. In the last
 14 meetings 41 of 56 against 23.
 
@@ -74,6 +83,16 @@ v1.1 was at +30 ± 52 and Dragonite v1.8 at +300 ± 57. Missing memory explains 
 From the Versus session, on our own 15 teams: v1.1 lost narrowly with closed sheets, 47.9% ± 2.8 against Dragonite v1.8 and 47.7% ± 2.9
 against Tyranitar v1.9, and won with open ones, 55.8% ± 2.5 and 53.4% ± 2.4. Before that, v1.0 beat Tyranitar v1.7 1,219-1,031 with closed sheets. With **open** sheets, in sets of
 three, it took 57.2% ± 2.3 of its games against Dragonite v1.8 and 59.4% ± 2.3 against Tyranitar v1.8.
+
+The same session on v1.2, our own 15 teams: closed 60.2% ± 2.3 against Dragonite v1.8 and 57.3% ± 2.0 against Tyranitar v1.9, open 59.1% ± 2.0 and
+58.7% ± 2.1.
+
+## What v1.4 changes
+- **It expects at team preview what ladder opponents bring:** a small model of their picks (`src/habit.rs`, `nets/habit.json`), fitted to 17,446 public ladder
+  games, counts for half, and the opponent's own earlier games for more. By our network's own judgment that is worth about 2 points a game against
+  them; it would cost 6 to 8 against someone who knew the plan and answered it perfectly.
+- **One memory for all our bots** (approved by the owner): what an opponent did against Dragonite or Tyranitar counts too; only Salamence's own results judge its plans.
+- From `main`: fixes to switches in the middle of a turn and to items swapped by Trick, better stat point guesses. Four changes for the app.
 
 ## What v1.3 changes
 - **It expects ladder opponents, not only best play.** A second network (`nets/ladder.bin`), trained on what opponents chose in 17,446 public ladder
@@ -157,7 +176,7 @@ Worth keeping in mind: knowing the opponent's real move was worth 79.0% ± 5.1 i
 - Under the opponent's Trick Room its win chance falls by 3.5 ± 0.9 points a turn. The cause is unknown.
 - With two Pokémon left on each side its win chances are too extreme. What that costs isn't known.
 - The Rust code has four unit tests. The rest is checked by tools (`bin/dmgcheck`, `bin/netcheck`) and by matches.
-- **Build v1.3 from commit `c281c1019`**, with the settings in `docs/HANDOFF.md`; without them it plays as v1.2 or weaker.
+- **Build v1.4 from commit `a2f16218e`** and v1.3 from `c281c1019`, with the settings in `docs/HANDOFF.md`; without them they play as v1.2 or weaker.
 - **Build v1.2 from commit `975289046`**, with the settings in `docs/HANDOFF.md`; without them it plays without its memory and `learn`.
 - **Build v1.1 from the commit titled "Salamence 1.1"**, not from `main`. The shared code has had its own sleep fix since (`2f5ff905d`);
   the commit after v1.1 lets the two live together.
@@ -173,9 +192,8 @@ Worth keeping in mind: knowing the opponent's real move was worth 79.0% ± 5.1 i
   two fitted networks and the match results are on the branch.
 
 ## Next steps
-1. The integrator puts v1.3 on the ladder; compare it with v1.2 and v1.1 on the same two teams. The memory file holds players' names, so it
+1. The integrator puts v1.4 on the ladder, beside v1.3 with the same team, so that the two are compared in the same hours. The memory file holds players' names, so it
    must stay out of the repository.
-2. v1.4: a model of how ladder opponents pick at team preview, the shared memory of all our engines' games as a starting point (approved by the owner), and the
-   newer fixes to the harness on `main`. Each version goes on the ladder only if it passes its tests.
-3. v1.5: decided by what the ladder says of v1.3 and v1.4. It needs a fresh set of test teams beside the 79 locked ones, which have now been played in four final matches.
-4. The target stays as it is. A GPU and a larger network are the other way to go on; that costs money and the gain is unproven.
+2. v1.5: decided by what the ladder says of v1.3 and v1.4. Ideas: the memory's weights in sets with open sheets, matches against Dragonite v1.9 and Tyranitar v1.10. It
+   needs a fresh set of test teams beside the 79 locked ones, which have now been played in five final matches.
+3. The target stays as it is. A GPU and a larger network are the other way to go on; that costs money and the gain is unproven.
