@@ -61,6 +61,8 @@ Salamence v1.2 is the first Salamence that remembers its opponents: what they le
 and learns more from its search at team preview. In its own test it won 719 of 1,200 games against Dragonite v1.7 and Tyranitar v1.6, v1.1 660 of the same games. Its settings for
 open sheets are untuned: the memory settings the other two use there.
 
+- **Salamence v1.2 beat Tyranitar v1.9 1,188-837 (58.7% ± 2.1) with open sheets**, 416-259 in sets (61.6% ± 3.5). Salamence did 5.3 points better (± 2.5) than v1.1 against the same Tyranitar. See `results/salamence12/RESULTS.md`.
+
 ## Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1
 
 Played December 25, 2026: the newest version of each engine, Dragonite `47d7aeb9`, Tyranitar `a47ea9f0` and Salamence `58886938`, played exactly like
