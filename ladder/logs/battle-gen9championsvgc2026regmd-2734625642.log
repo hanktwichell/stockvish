@@ -1,0 +1,163 @@
+|t:|1798282485
+|gametype|doubles
+|player|p1|Stockvishy|266|1732
+|player|p2|Opponent|102|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798282505
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798282524
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Pelipper|[spread] p2b
+|-activate|p2a: Pelipper|move: Protect
+|-damage|p2b: Staraptor|29/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798282548
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Archaludon|55/100
+|-damage|p2b: Staraptor|0 fnt
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|faint|p2b: Staraptor
+|move|p1b: Regidrago|Dragon Energy|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798282548
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|3
+|
+|t:|1798282558
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Gholdengo|Shadow Ball|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|8/277
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Pelipper|Hurricane|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798282560
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|4
+|
+|t:|1798282564
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Gholdengo|Power Gem|p1a: Indeedee
+|-damage|p1a: Indeedee|120/177
+|-damage|p2a: Gholdengo|81/100|[from] item: Life Orb
+|move|p2b: Pelipper|Hurricane|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Pelipper
+|-damage|p2b: Pelipper|43/100
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|68/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798282568
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Gholdengo|Power Gem|p1a: Indeedee
+|-damage|p1a: Indeedee|65/177
+|-damage|p2a: Gholdengo|71/100|[from] item: Life Orb
+|move|p1b: Whimsicott|Moonblast|p2b: Pelipper
+|-damage|p2b: Pelipper|19/100
+|move|p2b: Pelipper|Hurricane|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798282568
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|155/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|6
+|
+|t:|1798282571
+|move|p2b: Pelipper|Protect|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Gholdengo|[spread] p2a
+|-activate|p2b: Pelipper|move: Protect
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798282574
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Pelipper|Protect||[still]
+|-fail|p2b: Pelipper
+|move|p1b: Whimsicott|Moonblast|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|win|Stockvishy
