@@ -1791,3 +1791,6 @@ See the log at the end of this file.
   Dragonite's members (Mega Charizard Y, Whimsicott, Kingambit, Primarina, Basculegion, Garchomp) -2.3 / -2.0 / **-2.1**; list 10 with the same six and other sets -7.1 / -6.9 / **-7.0**. So 9261 can't be told from it and joins 1239 as a
   second team, with a different Mega. The fast player had both well above Team S (+4.3 and +2.6): it finds candidates, it does not rank them. The search for teams on cloud machines ends here: twelve
   ladder lists tuned.
+- Dec 26, **the new Team S against the Teams agent's 50 tournament lists** (`tour-field`), because that agent's check (506 games a team, an older Dragonite) had Team A Fake Out first, 64.4% to 59.5% (±2.0). With today's search, 600 games a team:
+  The Martyrs + Staraptor + Regidrago 61.5%, new Team S 61.2%, Team S with Dragonite's spreads 60.7%, Team A Fake Out **52.7%** (±3.9 each; the new Team S is +8.5 ±5.6 on it and +0.5 ±5.4 on the old Team S). So Team A's lead doesn't repeat,
+  and on this field the new Team S's gain over the old one doesn't show either; it does on the others (+7.8 and +7.1, ±2.0 and ±2.4).
