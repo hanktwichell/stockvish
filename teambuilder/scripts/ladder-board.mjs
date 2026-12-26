@@ -59,8 +59,11 @@ function level(games) {
 	const bi = new Map(blocks.map((b, i) => [b, i])), ti = new Map(bots.map((t, i) => [t, nb + i]));
 	const rows = use.map(g => ({ b: bi.get(blockOf(g)), t: ti.get(`${g.version}|${g.team}`), o: g.oppRating, w: +(g.result === 'win') }));
 	const x = [...blocks.map(() => 0), ...bots.map(() => 1700)];
-	let cov;
-	for (let it = 0; it < 12; it++) {
+	// what the fit makes small; a step that doesn't lower it is halved (full steps can run off to infinity)
+	const cost = x => rows.reduce((a, r) => { const z = K * (x[r.t] - r.o + (r.b === undefined ? 0 : x[r.b])); return a + Math.max(z, 0) + Math.log1p(Math.exp(-Math.abs(z))) - r.w * z; }, 0)
+		+ x.reduce((a, v, i) => a + (i < nb ? ((v - (i ? x[i - 1] : 0)) / STEP) ** 2 : ((v - 1700) / 300) ** 2) / 2, 0);
+	let cov, done = false;
+	for (let it = 0; it < 100 && !done; it++) {
 		const grad = Array(n).fill(0), hess = Array.from({ length: n }, () => Array(n).fill(0));
 		for (const r of rows) {
 			const p = 1 / (1 + Math.exp(-K * (x[r.t] - r.o + (r.b === undefined ? 0 : x[r.b])))), d = K * (r.w - p), h = K * K * p * (1 - p);
@@ -75,8 +78,13 @@ function level(games) {
 		}
 		for (let i = nb; i < n; i++) { grad[i] -= (x[i] - 1700) / 300 ** 2; hess[i][i] += 1 / 300 ** 2; }
 		cov = inverse(hess);
-		for (let i = 0; i < n; i++) x[i] += cov[i].reduce((a, c, j) => a + c * grad[j], 0);
+		const move = cov.map(c => c.reduce((a, v, j) => a + v * grad[j], 0)), from = cost(x);
+		let f = 1;
+		while (f > 1e-6 && cost(x.map((v, i) => v + f * move[i])) > from + 1e-9) f /= 2;
+		move.forEach((m, i) => { x[i] += f * m; });
+		done = Math.max(...move.map(Math.abs)) < 0.01;
 	}
+	if (!done) throw new Error('the ladder level did not settle');
 	const out = new Map([...new Set(games.map(blockOf))].sort().map(b => [b, { up: 0, se: 0 }]));
 	blocks.forEach((b, i) => out.set(b, { up: x[i], se: Math.sqrt(cov[i][i]), i }));
 	out.cov = cov;
@@ -149,6 +157,7 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 // too few games for a rating shows its simulator result ([file in results/engine, id] there) instead.
 const ENOUGH = 20; // no rating before this many games
 const TRIALS = [
+	{ team: 'Team S + Basculegion + Regidrago; Dragonite members', version: '1.9', name: 'Team S (Snow) with Basculegion and Regidrago', plan: 250 },
 	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
 	{ team: 'Team S (ladder Snow); Tyranitar spreads', version: 'tyranitar-1.9', name: 'Team S (Snow) with Tyranitar’s spreads', plan: 250 },
 	{ team: 'Team S (ladder Snow); Dragonite spreads', version: '1.8', name: 'Team S (Snow) with Dragonite’s spreads', plan: 250 },

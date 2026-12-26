@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 33,
+  "up": 118,
   "at": "2026-12-26T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,16 +128,10 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1774,
+    "games": 1776,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 83,
-      "l": 61,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
       "w": 84,
       "l": 61,
       "pts": -9
@@ -147,6 +141,12 @@
       "w": 41,
       "l": 29,
       "pts": -9
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 85,
+      "l": 61,
+      "pts": -8
      },
      {
       "mon": "Floette-Eternal",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2603,
+    "games": 2608,
     "weak": [
      {
       "mon": "Armarouge",
@@ -336,7 +336,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 78,
+      "w": 79,
       "l": 114,
       "pts": -12
      },
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2603,
+    "games": 2608,
     "weak": [
      {
       "mon": "Armarouge",
@@ -528,7 +528,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 78,
+      "w": 79,
       "l": 114,
       "pts": -12
      },
@@ -731,16 +731,16 @@
     ],
     "good": [
      {
+      "mon": "Raichu",
+      "w": 48,
+      "l": 15,
+      "pts": 8
+     },
+     {
       "mon": "Farigiraf",
       "w": 58,
       "l": 29,
       "pts": 8
-     },
-     {
-      "mon": "Raichu",
-      "w": 48,
-      "l": 15,
-      "pts": 7
      },
      {
       "mon": "Primarina",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2603,
+    "games": 2608,
     "weak": [
      {
       "mon": "Armarouge",
@@ -910,7 +910,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 78,
+      "w": 79,
       "l": 114,
       "pts": -12
      },
@@ -1121,21 +1121,21 @@
       "pts": 11
      },
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
-      "pts": 11
-     },
-     {
       "mon": "Kingambit",
       "w": 168,
       "l": 93,
       "pts": 11
      },
      {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
+      "pts": 11
+     },
+     {
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2603,
+    "games": 2608,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1289,7 +1289,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 78,
+      "w": 79,
       "l": 114,
       "pts": -12
      },
@@ -1470,29 +1470,29 @@
       "pts": -8
      },
      {
-      "mon": "Golisopod",
-      "w": 35,
-      "l": 48,
-      "pts": -7
-     },
-     {
       "mon": "Torkoal",
       "w": 10,
       "l": 16,
+      "pts": -7
+     },
+     {
+      "mon": "Golisopod",
+      "w": 35,
+      "l": 48,
       "pts": -7
      }
     ],
     "good": [
      {
-      "mon": "Gardevoir",
-      "w": 18,
-      "l": 6,
-      "pts": 11
-     },
-     {
       "mon": "Indeedee-F",
       "w": 25,
       "l": 11,
+      "pts": 11
+     },
+     {
+      "mon": "Gardevoir",
+      "w": 18,
+      "l": 6,
       "pts": 11
      },
      {
@@ -1502,9 +1502,9 @@
       "pts": 10
      },
      {
-      "mon": "Primarina",
-      "w": 53,
-      "l": 26,
+      "mon": "Incineroar",
+      "w": 49,
+      "l": 18,
       "pts": 9
      }
     ]
@@ -1659,7 +1659,7 @@
       "mon": "Kingambit",
       "w": 80,
       "l": 39,
-      "pts": 5
+      "pts": 6
      },
      {
       "mon": "Basculegion",
@@ -2670,7 +2670,7 @@
       "mon": "Primarina",
       "w": 23,
       "l": 6,
-      "pts": 12
+      "pts": 13
      },
      {
       "mon": "Regidrago",
@@ -2997,8 +2997,130 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T07:28:59.000Z",
+ "trialsTo": "2026-12-26T07:31:27.000Z",
  "trials": [
+  {
+   "team": "Team S (Snow) with Basculegion and Regidrago",
+   "version": "1.9",
+   "engine": "Dragonite",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 55,
+   "l": 25,
+   "now": {
+    "rating": 2120,
+    "se": 50,
+    "w": 55,
+    "l": 25
+   },
+   "sim": null,
+   "foes": null,
+   "members": [
+    {
+     "species": "Ninetales-Alola",
+     "mega": null,
+     "item": "Never-Melt Ice",
+     "ability": "Snow Warning",
+     "nature": "Timid",
+     "types": [
+      "Ice",
+      "Fairy"
+     ],
+     "moves": [
+      "Blizzard",
+      "Freeze-Dry",
+      "Encore",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Jolly",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Protect",
+      "Last Respects",
+      "Aqua Jet",
+      "Liquidation"
+     ]
+    },
+    {
+     "species": "Regidrago",
+     "mega": null,
+     "item": "Choice Scarf",
+     "ability": "Dragon's Maw",
+     "nature": "Timid",
+     "types": [
+      "Dragon"
+     ],
+     "moves": [
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power",
+      "Dragon Pulse"
+     ]
+    },
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Black Glasses",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Sucker Punch",
+      "Iron Head",
+      "Kowtow Cleave",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Ceruledge",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Flash Fire",
+     "nature": "Adamant",
+     "types": [
+      "Fire",
+      "Ghost"
+     ],
+     "moves": [
+      "Ally Switch",
+      "Bitter Blade",
+      "Shadow Sneak",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Staraptor",
+     "mega": "Staraptor-Mega",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "types": [
+      "Fighting",
+      "Flying"
+     ],
+     "moves": [
+      "Close Combat",
+      "Tailwind",
+      "Brave Bird",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nJolly Nature\n- Protect\n- Last Respects\n- Aqua Jet\n- Liquidation\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Dragon Pulse\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 26 Atk / 6 Def / 2 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 28 HP / 30 Atk / 6 SpD / 2 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
+  },
   {
    "team": "Team S (Snow) with Tyranitar’s spreads",
    "version": "1.9",
@@ -3009,7 +3131,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 2015,
+    "rating": 1983,
     "se": 31,
     "w": 176,
     "l": 75
@@ -3176,158 +3298,6 @@
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 30 HP / 32 SpA / 4 Spe\nModest Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 26 HP / 32 SpA / 8 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 16 HP / 21 SpD / 29 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 22 HP / 8 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
-   "team": "Team S (Snow) with Dragonite’s spreads",
-   "version": "1.8",
-   "engine": "Dragonite",
-   "styles": false,
-   "plan": 250,
-   "ended": null,
-   "w": 165,
-   "l": 86,
-   "now": {
-    "rating": 1988,
-    "se": 29,
-    "w": 165,
-    "l": 86
-   },
-   "sim": null,
-   "foes": {
-    "games": 251,
-    "weak": [
-     {
-      "mon": "Froslass",
-      "w": 59,
-      "l": 45,
-      "pts": -5
-     }
-    ],
-    "good": [
-     {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
-      "pts": 6
-     },
-     {
-      "mon": "Golisopod",
-      "w": 28,
-      "l": 9,
-      "pts": 6
-     },
-     {
-      "mon": "Archaludon",
-      "w": 18,
-      "l": 4,
-      "pts": 6
-     }
-    ]
-   },
-   "members": [
-    {
-     "species": "Ninetales-Alola",
-     "mega": null,
-     "item": "Never-Melt Ice",
-     "ability": "Snow Warning",
-     "nature": "Timid",
-     "types": [
-      "Ice",
-      "Fairy"
-     ],
-     "moves": [
-      "Blizzard",
-      "Freeze-Dry",
-      "Encore",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Glimmora",
-     "mega": null,
-     "item": "Focus Sash",
-     "ability": "Toxic Debris",
-     "nature": "Modest",
-     "types": [
-      "Rock",
-      "Poison"
-     ],
-     "moves": [
-      "Earth Power",
-      "Sludge Bomb",
-      "Power Gem",
-      "Spiky Shield"
-     ]
-    },
-    {
-     "species": "Raichu",
-     "mega": "Raichu-Mega-Y",
-     "item": "Raichunite Y",
-     "ability": "Lightning Rod",
-     "nature": "Timid",
-     "types": [
-      "Electric"
-     ],
-     "moves": [
-      "Zap Cannon",
-      "Focus Blast",
-      "Fake Out",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Kingambit",
-     "mega": null,
-     "item": "Black Glasses",
-     "ability": "Defiant",
-     "nature": "Adamant",
-     "types": [
-      "Dark",
-      "Steel"
-     ],
-     "moves": [
-      "Sucker Punch",
-      "Iron Head",
-      "Kowtow Cleave",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Ceruledge",
-     "mega": null,
-     "item": "Sitrus Berry",
-     "ability": "Flash Fire",
-     "nature": "Adamant",
-     "types": [
-      "Fire",
-      "Ghost"
-     ],
-     "moves": [
-      "Ally Switch",
-      "Bitter Blade",
-      "Shadow Sneak",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Staraptor",
-     "mega": "Staraptor-Mega",
-     "item": "Staraptite",
-     "ability": "Intimidate",
-     "nature": "Jolly",
-     "types": [
-      "Fighting",
-      "Flying"
-     ],
-     "moves": [
-      "Close Combat",
-      "Tailwind",
-      "Brave Bird",
-      "Protect"
-     ]
-    }
-   ],
-   "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 32 SpA / 1 SpD / 32 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 30 HP / 22 Def / 14 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 26 Atk / 6 Def / 2 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 28 HP / 30 Atk / 6 SpD / 2 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
-  },
-  {
    "team": "Team A with Fake Out",
    "version": "1.8",
    "engine": "Dragonite",
@@ -3344,8 +3314,20 @@
    },
    "sim": null,
    "foes": {
-    "games": 1144,
+    "games": 1145,
     "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 48,
+      "l": 50,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 48,
+      "l": 50,
+      "pts": -8
+     },
      {
       "mon": "Froslass",
       "w": 121,
@@ -3353,21 +3335,9 @@
       "pts": -8
      },
      {
-      "mon": "Dondozo",
-      "w": 48,
-      "l": 49,
-      "pts": -7
-     },
-     {
-      "mon": "Tatsugiri",
-      "w": 48,
-      "l": 49,
-      "pts": -7
-     },
-     {
-      "mon": "Incineroar",
-      "w": 56,
-      "l": 42,
+      "mon": "Farigiraf",
+      "w": 85,
+      "l": 72,
       "pts": -6
      }
     ],
@@ -3505,6 +3475,158 @@
    "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n"
   },
   {
+   "team": "Team S (Snow) with Dragonite’s spreads",
+   "version": "1.8",
+   "engine": "Dragonite",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 165,
+   "l": 86,
+   "now": {
+    "rating": 1958,
+    "se": 29,
+    "w": 165,
+    "l": 86
+   },
+   "sim": null,
+   "foes": {
+    "games": 251,
+    "weak": [
+     {
+      "mon": "Froslass",
+      "w": 59,
+      "l": 45,
+      "pts": -5
+     }
+    ],
+    "good": [
+     {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
+      "pts": 6
+     },
+     {
+      "mon": "Archaludon",
+      "w": 18,
+      "l": 4,
+      "pts": 6
+     },
+     {
+      "mon": "Golisopod",
+      "w": 28,
+      "l": 9,
+      "pts": 6
+     }
+    ]
+   },
+   "members": [
+    {
+     "species": "Ninetales-Alola",
+     "mega": null,
+     "item": "Never-Melt Ice",
+     "ability": "Snow Warning",
+     "nature": "Timid",
+     "types": [
+      "Ice",
+      "Fairy"
+     ],
+     "moves": [
+      "Blizzard",
+      "Freeze-Dry",
+      "Encore",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Glimmora",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Toxic Debris",
+     "nature": "Modest",
+     "types": [
+      "Rock",
+      "Poison"
+     ],
+     "moves": [
+      "Earth Power",
+      "Sludge Bomb",
+      "Power Gem",
+      "Spiky Shield"
+     ]
+    },
+    {
+     "species": "Raichu",
+     "mega": "Raichu-Mega-Y",
+     "item": "Raichunite Y",
+     "ability": "Lightning Rod",
+     "nature": "Timid",
+     "types": [
+      "Electric"
+     ],
+     "moves": [
+      "Zap Cannon",
+      "Focus Blast",
+      "Fake Out",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Black Glasses",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Sucker Punch",
+      "Iron Head",
+      "Kowtow Cleave",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Ceruledge",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Flash Fire",
+     "nature": "Adamant",
+     "types": [
+      "Fire",
+      "Ghost"
+     ],
+     "moves": [
+      "Ally Switch",
+      "Bitter Blade",
+      "Shadow Sneak",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Staraptor",
+     "mega": "Staraptor-Mega",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "types": [
+      "Fighting",
+      "Flying"
+     ],
+     "moves": [
+      "Close Combat",
+      "Tailwind",
+      "Brave Bird",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 32 SpA / 1 SpD / 32 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 30 HP / 22 Def / 14 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 26 Atk / 6 Def / 2 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 28 HP / 30 Atk / 6 SpD / 2 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
+  },
+  {
    "team": "Team A with Fake Out",
    "version": "1.7",
    "engine": "Dragonite",
@@ -3521,8 +3643,20 @@
    },
    "sim": null,
    "foes": {
-    "games": 1144,
+    "games": 1145,
     "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 48,
+      "l": 50,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 48,
+      "l": 50,
+      "pts": -8
+     },
      {
       "mon": "Froslass",
       "w": 121,
@@ -3530,21 +3664,9 @@
       "pts": -8
      },
      {
-      "mon": "Dondozo",
-      "w": 48,
-      "l": 49,
-      "pts": -7
-     },
-     {
-      "mon": "Tatsugiri",
-      "w": 48,
-      "l": 49,
-      "pts": -7
-     },
-     {
-      "mon": "Incineroar",
-      "w": 56,
-      "l": 42,
+      "mon": "Farigiraf",
+      "w": 85,
+      "l": 72,
       "pts": -6
      }
     ],
@@ -3691,7 +3813,7 @@
    "w": 162,
    "l": 90,
    "now": {
-    "rating": 1915,
+    "rating": 1899,
     "se": 28,
     "w": 162,
     "l": 90
@@ -3719,9 +3841,9 @@
       "pts": -9
      },
      {
-      "mon": "Whimsicott",
-      "w": 22,
-      "l": 16,
+      "mon": "Farigiraf",
+      "w": 29,
+      "l": 25,
       "pts": -6
      }
     ],
@@ -3733,15 +3855,15 @@
       "pts": 9
      },
      {
-      "mon": "Rillaboom",
-      "w": 50,
-      "l": 17,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 37,
       "l": 15,
+      "pts": 6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 50,
+      "l": 17,
       "pts": 6
      }
     ]
@@ -3851,6 +3973,183 @@
    "paste": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nAnnihilape @ Sitrus Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Rage Fist\n- Drain Punch\n- Bulk Up\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 27 HP / 7 SpD / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nArcanine-Hisui @ Focus Sash\nAbility: Rock Head\nLevel: 50\nEVs: 1 HP / 31 Atk / 3 SpD / 31 Spe\nAdamant Nature\n- Flare Blitz\n- Extreme Speed\n- Head Smash\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 31 Atk / 1 SpD / 2 Spe\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Brick Break\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 20 HP / 32 Atk / 14 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n"
   },
   {
+   "team": "Team A",
+   "version": "1.7",
+   "engine": "Dragonite",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 173,
+   "l": 77,
+   "now": {
+    "rating": 1857,
+    "se": 24,
+    "w": 173,
+    "l": 77
+   },
+   "sim": null,
+   "foes": {
+    "games": 1776,
+    "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 84,
+      "l": 61,
+      "pts": -9
+     },
+     {
+      "mon": "Latios",
+      "w": 41,
+      "l": 29,
+      "pts": -9
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 85,
+      "l": 61,
+      "pts": -8
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 83,
+      "l": 49,
+      "pts": -8
+     }
+    ],
+    "good": [
+     {
+      "mon": "Gardevoir",
+      "w": 54,
+      "l": 16,
+      "pts": 12
+     },
+     {
+      "mon": "Pikachu",
+      "w": 24,
+      "l": 6,
+      "pts": 9
+     },
+     {
+      "mon": "Talonflame",
+      "w": 27,
+      "l": 9,
+      "pts": 7
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 33,
+      "l": 9,
+      "pts": 7
+     }
+    ]
+   },
+   "members": [
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Chople Berry",
+     "ability": "Defiant",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Iron Head",
+      "Sucker Punch",
+      "Low Kick"
+     ]
+    },
+    {
+     "species": "Farigiraf",
+     "mega": null,
+     "item": "Sitrus Berry",
+     "ability": "Armor Tail",
+     "nature": "Sassy",
+     "types": [
+      "Normal",
+      "Psychic"
+     ],
+     "moves": [
+      "Psychic",
+      "Trick Room",
+      "Helping Hand",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Aqua Jet",
+      "Liquidation",
+      "Last Respects",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Indeedee-F",
+     "mega": null,
+     "item": "Rocky Helmet",
+     "ability": "Psychic Surge",
+     "nature": "Relaxed",
+     "types": [
+      "Psychic",
+      "Normal"
+     ],
+     "moves": [
+      "Follow Me",
+      "Psychic",
+      "Trick Room",
+      "Helping Hand"
+     ]
+    },
+    {
+     "species": "Dragonite",
+     "mega": "Dragonite-Mega",
+     "item": "Dragoninite",
+     "ability": "Inner Focus",
+     "nature": "Modest",
+     "types": [
+      "Dragon",
+      "Flying"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Pulse",
+      "Tailwind",
+      "Heat Wave"
+     ]
+    },
+    {
+     "species": "Sneasler",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Unburden",
+     "nature": "Adamant",
+     "types": [
+      "Fighting",
+      "Poison"
+     ],
+     "moves": [
+      "Dire Claw",
+      "Rock Slide",
+      "Close Combat",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
+  },
+  {
    "team": "Team S (Snow)",
    "version": "1.8",
    "engine": "Dragonite",
@@ -3860,14 +4159,14 @@
    "w": 155,
    "l": 96,
    "now": {
-    "rating": 1866,
+    "rating": 1851,
     "se": 28,
     "w": 155,
     "l": 96
    },
    "sim": null,
    "foes": {
-    "games": 2603,
+    "games": 2608,
     "weak": [
      {
       "mon": "Armarouge",
@@ -3883,7 +4182,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 78,
+      "w": 79,
       "l": 114,
       "pts": -12
      },
@@ -4028,183 +4327,6 @@
   },
   {
    "team": "Team A",
-   "version": "1.7",
-   "engine": "Dragonite",
-   "styles": false,
-   "plan": 250,
-   "ended": null,
-   "w": 173,
-   "l": 77,
-   "now": {
-    "rating": 1857,
-    "se": 24,
-    "w": 173,
-    "l": 77
-   },
-   "sim": null,
-   "foes": {
-    "games": 1774,
-    "weak": [
-     {
-      "mon": "Dondozo",
-      "w": 83,
-      "l": 61,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
-      "w": 84,
-      "l": 61,
-      "pts": -9
-     },
-     {
-      "mon": "Latios",
-      "w": 41,
-      "l": 29,
-      "pts": -9
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 83,
-      "l": 49,
-      "pts": -8
-     }
-    ],
-    "good": [
-     {
-      "mon": "Gardevoir",
-      "w": 54,
-      "l": 16,
-      "pts": 12
-     },
-     {
-      "mon": "Pikachu",
-      "w": 24,
-      "l": 6,
-      "pts": 9
-     },
-     {
-      "mon": "Talonflame",
-      "w": 27,
-      "l": 9,
-      "pts": 7
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 33,
-      "l": 9,
-      "pts": 7
-     }
-    ]
-   },
-   "members": [
-    {
-     "species": "Kingambit",
-     "mega": null,
-     "item": "Chople Berry",
-     "ability": "Defiant",
-     "nature": "Adamant",
-     "types": [
-      "Dark",
-      "Steel"
-     ],
-     "moves": [
-      "Kowtow Cleave",
-      "Iron Head",
-      "Sucker Punch",
-      "Low Kick"
-     ]
-    },
-    {
-     "species": "Farigiraf",
-     "mega": null,
-     "item": "Sitrus Berry",
-     "ability": "Armor Tail",
-     "nature": "Sassy",
-     "types": [
-      "Normal",
-      "Psychic"
-     ],
-     "moves": [
-      "Psychic",
-      "Trick Room",
-      "Helping Hand",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Basculegion",
-     "mega": null,
-     "item": "Focus Sash",
-     "ability": "Adaptability",
-     "nature": "Adamant",
-     "types": [
-      "Water",
-      "Ghost"
-     ],
-     "moves": [
-      "Aqua Jet",
-      "Liquidation",
-      "Last Respects",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Indeedee-F",
-     "mega": null,
-     "item": "Rocky Helmet",
-     "ability": "Psychic Surge",
-     "nature": "Relaxed",
-     "types": [
-      "Psychic",
-      "Normal"
-     ],
-     "moves": [
-      "Follow Me",
-      "Psychic",
-      "Trick Room",
-      "Helping Hand"
-     ]
-    },
-    {
-     "species": "Dragonite",
-     "mega": "Dragonite-Mega",
-     "item": "Dragoninite",
-     "ability": "Inner Focus",
-     "nature": "Modest",
-     "types": [
-      "Dragon",
-      "Flying"
-     ],
-     "moves": [
-      "Protect",
-      "Dragon Pulse",
-      "Tailwind",
-      "Heat Wave"
-     ]
-    },
-    {
-     "species": "Sneasler",
-     "mega": null,
-     "item": "Life Orb",
-     "ability": "Unburden",
-     "nature": "Adamant",
-     "types": [
-      "Fighting",
-      "Poison"
-     ],
-     "moves": [
-      "Dire Claw",
-      "Rock Slide",
-      "Close Combat",
-      "Protect"
-     ]
-    }
-   ],
-   "paste": "Kingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Sucker Punch\n- Low Kick\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 12 Def / 25 SpD\nSassy Nature\n- Psychic\n- Trick Room\n- Helping Hand\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Aqua Jet\n- Liquidation\n- Last Respects\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Follow Me\n- Psychic\n- Trick Room\n- Helping Hand\n\nDragonite @ Dragoninite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dragon Pulse\n- Tailwind\n- Heat Wave\n\nSneasler @ Life Orb\nAbility: Unburden\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Dire Claw\n- Rock Slide\n- Close Combat\n- Protect\n"
-  },
-  {
-   "team": "Team A",
    "version": "1.8",
    "engine": "Dragonite",
    "styles": false,
@@ -4213,23 +4335,17 @@
    "w": 178,
    "l": 73,
    "now": {
-    "rating": 1852,
+    "rating": 1847,
     "se": 27,
     "w": 178,
     "l": 73
    },
    "sim": null,
    "foes": {
-    "games": 1774,
+    "games": 1776,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 83,
-      "l": 61,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
       "w": 84,
       "l": 61,
       "pts": -9
@@ -4239,6 +4355,12 @@
       "w": 41,
       "l": 29,
       "pts": -9
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 85,
+      "l": 61,
+      "pts": -8
      },
      {
       "mon": "Floette-Eternal",
@@ -4390,7 +4512,7 @@
    "w": 83,
    "l": 54,
    "now": {
-    "rating": 1773,
+    "rating": 1763,
     "se": 32,
     "w": 83,
     "l": 54
@@ -4560,7 +4682,7 @@
    "w": 264,
    "l": 196,
    "now": {
-    "rating": 1745,
+    "rating": 1721,
     "se": 19,
     "w": 264,
     "l": 196
@@ -4736,7 +4858,7 @@
    "w": 64,
    "l": 71,
    "now": {
-    "rating": 1679,
+    "rating": 1668,
     "se": 33,
     "w": 64,
     "l": 71
@@ -4881,7 +5003,7 @@
    "w": 59,
    "l": 75,
    "now": {
-    "rating": 1653,
+    "rating": 1641,
     "se": 33,
     "w": 59,
     "l": 75
@@ -5027,7 +5149,7 @@
    "w": 59,
    "l": 75,
    "now": {
-    "rating": 1645,
+    "rating": 1634,
     "se": 33,
     "w": 59,
     "l": 75
