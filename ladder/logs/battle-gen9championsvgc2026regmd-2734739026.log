@@ -1,0 +1,175 @@
+|t:|1798306170
+|gametype|doubles
+|player|p1|Stockvishy|266|1731
+|player|p2|Opponent|265|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798306178
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Torkoal|Torkoal, L50, F|177/177
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798306185
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Torkoal|Protect|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Torkoal|[spread] p1a
+|-activate|p1b: Torkoal|move: Protect
+|-damage|p1a: Farigiraf|136/226
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798306191
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Torkoal|Eruption|p2b: Basculegion|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|69/100
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|31/100
+|move|p2b: Basculegion|Flip Turn|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|73/177
+|
+|t:|1798306193
+|switch|p2b: Froslass|Froslass-Mega, L50, F|100/100|[from] Flip Turn
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798306200
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Torkoal|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|44/100
+|move|p2a: Heatran|Earth Power|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798306202
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798306207
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798306212
+|switch|p2b: Basculegion|Basculegion, L50, M|31/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798306213
+|switch|p2b: Froslass|Froslass-Mega, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|6
+|
+|t:|1798306218
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Froslass|Aurora Veil||[still]
+|-fail|p2b: Froslass
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798306221
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Staraptor
+|-damage|p2a: Staraptor|11/100
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|8
+|
+|t:|1798306223
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Froslass|Protect||[still]
+|-fail|p2b: Froslass
+|move|p1b: Kingambit|Iron Head|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Kingambit|147/207|[from] item: Life Orb
+|
+|win|Stockvishy
