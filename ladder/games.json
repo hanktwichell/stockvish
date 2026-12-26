@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:40:18.458Z",
+ "updated": "2026-12-26T07:41:11.777Z",
  "versions": [
   {
    "version": "1.0",
@@ -1232,6 +1232,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734584855",
+   "date": "2026-12-26T07:39:50.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.2",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1823,
+   "ratingAfter": 1837,
+   "oppRating": 1704,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Kingambit",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Sinistcha",
+    "Staraptor",
+    "Tyranitar",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734584855",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734584855.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734584855.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734584756",
+   "date": "2026-12-26T07:39:22.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "metagross-0.2",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1837,
+   "ratingAfter": 1816,
+   "oppRating": 1837,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Ninetales-Alola",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Swampert",
+    "Pelipper",
+    "Archaludon",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Gholdengo",
+    "Swampert",
+    "Archaludon"
+   ],
+   "archetype": "Mega Mawile / Mega Swampert / Archaludon / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734584756",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734584756.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734584756.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734584674",
    "date": "2026-12-26T07:39:00.000Z",
