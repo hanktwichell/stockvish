@@ -98,7 +98,7 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
 |---|---|---|
 | A sees the sheets (items, moves, abilities, natures) against B closed with `belief=1:blind=0.3` | 1,200 | **58.0% [55.4, 60.6]** |
 | A sees the sheets against B closed without beliefs | 1,200 | **56.3% [53.7, 58.9]** |
-| beliefs against no beliefs, both closed | 54 (**partial, stopped**) | 57.4% ± 11.3, no reading |
+| beliefs against no beliefs, both closed (later on Dec 26, build with the Commander fix, `cts/fixed/belief_plain`; the 54 games of the stopped run are not counted) | 1,200 | **51.1% [48.4, 53.7]**, no trouble |
 | beliefs plus one unknown told (items, moves, abilities, back two, stat points) against beliefs | **not played** | |
 
 - Knowing the sets is worth 6 to 8 points against a closed-sheet copy. The side with beliefs did no better against it
@@ -113,9 +113,11 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
   rare moves about 0).
 - The belief side had 2 illegal moves with fallbacks in 1,200 games (one game); the plain sides none.
 
+- Beliefs against no beliefs, played directly: +1.1 points [-1.6, +3.7]. No gain shown, and at most about half of the 6 to 8 points.
+
 To resume: `versus/setup.sh /home/user/w` (fails at its last line without an engine argument: then run `npm ci` in
-`engine/harness` and `node tools/held_book.js ../versus/results/teams.txt W/book/book.json` in `engine/`), copy n122
-to `/home/user/nets/`, build `metagross/`, run `analysis/cts/cts.sh` (finished matches are skipped; a match resumes at
+`engine/harness` and `node tools/held_book.js ../versus/results/teams.txt W/book/book.json` in `engine/`), build
+`metagross/`, run `analysis/cts/cts.sh [NAME...]` (records in `cts/fixed/`; finished matches are skipped; a match resumes at
 its pair). About 35 minutes a match on 4 cores. Then `cts.py DIR...` and `hidden.py`.
 
 Changed outside this folder for these jobs, all off by default: `match/match.js` (MG_CHEAT tokens `items`, `moves`,
