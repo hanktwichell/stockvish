@@ -1,0 +1,153 @@
+|t:|1798281977
+|gametype|doubles
+|player|p1|Stockvishy|266|1782
+|player|p2|Opponent|102|1730
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798281985
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798281987
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|128/172
+|-damage|p1b: Annihilape|172/187
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|cant|p1b: Annihilape|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|118/172|[from] Sandstorm
+|-damage|p1b: Annihilape|161/187|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798281990
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|82/100
+|move|p1b: Annihilape|Rage Fist|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|108/172|[from] Sandstorm
+|-damage|p1b: Annihilape|150/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798281990
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|turn|3
+|
+|t:|1798281993
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Salamence|Hyper Voice|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|90/100
+|-damage|p2b: Excadrill|73/100
+|move|p2b: Excadrill|Rock Slide|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|68/172
+|-damage|p1b: Annihilape|136/187
+|cant|p1b: Annihilape|flinch
+|move|p2a: Tyranitar|Rock Slide|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Annihilape|101/187
+|faint|p1a: Salamence
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Annihilape|90/187|[from] Sandstorm
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|136/187|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1798281995
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798281999
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Annihilape|Drain Punch|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Kingambit|Brick Break|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Annihilape|125/187|[from] Sandstorm
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798282003
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|5
+|
+|t:|1798282007
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2a: Staraptor
+|faint|p2a: Staraptor
+|
+|win|Stockvishy
