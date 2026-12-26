@@ -7,3 +7,6 @@ target-big
 # the engines' opponent memories and error logs of a match: working files
 results/memory/*/mem/
 results/memory/*/err.*.log
+analysis/cts/fixed/*/mem/
+analysis/cts/fixed/*/err.*.log
+analysis/cts/fixed/*/logs.*.jsonl

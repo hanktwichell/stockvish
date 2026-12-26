@@ -19,14 +19,23 @@ an arm, same pairs in both arms. `match/compare_arms.py MEM_DIR BASE_DIR` gives 
 | Tyranitar v1.8, 0.5 s a move, 2 s preview | 55.7% [51.9, 59.5] | 65.8% [62.5, 69.2] | +10.2 [+5.5, +14.9] |
 
 By thirds of the match, without memory against Tyranitar: 60.0 / 58.5 / 48.5 (it learns us); with memory: 63.0 / 68.0 / 66.5.
-## Full time (2 s a move, 8 s preview): partial, stopped when development was halted (Dec 26, 10:20 UTC)
-- Dragonite v1.8, memory arm only: **52.5% [48.5, 56.4] after 264 of 300 pairs** (`full-d18-mem-partial/`), clean. The arm without
-  memory was never played on these six teams, so there is **no full-time comparison**: the fast-time gain is not confirmed at full time.
-  (On the 100 dev teams, without memory, the lead's match gave 58.8% [54.4, 63.1]; other teams, and Dragonite forgetting little there.)
+
+## Full time (2 s a move, 8 s preview) against Dragonite v1.8: gain not confirmed
+Same six teams and pairs, both arms clean. Memory arm stopped at 264 of 300 pairs on Dec 26 (`full-d18-mem-partial/`); the arm without
+memory was played later that day on another machine, to 264 pairs, with the memory branch's build 26f3c1913 (`full-d18-base/`).
+
+| | pairs | score | by thirds of the match |
+|---|---|---|---|
+| with memory | 264 | 52.5% [48.5, 56.4] | 52.8 / 55.7 / 48.9 |
+| without | 264 | 51.3% [47.2, 55.5] | 55.1 / 48.3 / 50.6 |
+| with minus without, shared pairs | 263 | **+1.1 [-4.4, +6.7]** | |
+
+Neither a gain nor its absence is shown: the interval still holds part of the fast-time +7.7 [+2.7, +12.6]. Memory stays off.
+(On the 100 dev teams, without memory, the lead's match gave 58.8% [54.4, 63.1]; other teams, and Dragonite forgetting little there.)
 - Tyranitar v1.8 at full time was being played on matches machine F from commit e635cc4bd; its numbers are with that thread.
 
 ## Not done
-The base arm at full time; the four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
+Tyranitar's arm without memory at full time (its memory arm: 66.3% [62.3, 70.3] after 233 pairs); the four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
 opponents that never return. To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
 then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
 fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
