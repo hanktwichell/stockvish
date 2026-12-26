@@ -81,7 +81,7 @@ Twins with the same small network, start, seeds and hour of training, 480,000 ga
 
 ## 7. A better judge of positions
 The judge is the network that says who is winning.
-- Lab, both sides looking one turn ahead, 200 games: finishing each position 32 times with quick moves beats the network's judgement, **58.0 ± 5.2**@@ROLLREP@@.
+- Lab, both sides looking one turn ahead, 200 games: finishing each position 32 times with quick moves beats the network's judgement, 58.0 ± 5.2. On new seeds **54.5 ± 6.4** (200 games); both together 56.2 ± 4.1.
 - The same against our full search (1,600 steps), 200 games: **37.0 ± 5.5**. Finishing games can't replace the search; only a network taught from finished games could use this.
 - On record: Tyranitar v1.10 taught its judge from 600,000 quick games. Its typical error on openings fell from 12.5 to 10.7 points, and it beat v1.9 53.1 ± 2.4 in Showdown. Against other engines nothing was shown (-0.8 ± 5.5, -0.6 ± 6.0, +1.5 ± 4.1). Its predecessor's judge gained +6.2 ± 5.9 against Salamence v1.0.
 - On record: Salamence's larger networks and averaged networks gained nothing.

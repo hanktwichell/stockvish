@@ -311,3 +311,6 @@ Three new reviewers read the rewritten plan. The mistakes that matter most:
 ### Drawing only on Protect turns, second half (10:23 UTC): on the line, not shown
 `ex_top` and `ex_mix1`, seeds 711 to 714, open sheets, 600 games each: the exploiter with an exact copy scores 59.2% +- 3.3 against always the likeliest move and **56.2% +- 3.2** against `mixp=1`, on the same games -3.0 +- 3.9. The rule said "a lead if it falls by 3 or more and the cost is 2 or less": met by nothing to spare (-3.0, cost 0.8 +- 4.4), and neither number is shown.
 It stays on the list as a lead, but it can't carry bar 2 alone: at a true 56 the exploiter passes no test of 55%. The exploiter was tuned against other ways of drawing, so against this one it may still do better.
+
+### Playouts as a judge, one turn ahead, on new seeds (10:31 UTC): holds by its rule, smaller
+`roll32_731`, `_732`: 59.0% +- 7.8 and 50.0% +- 10.1, together **54.5% +- 6.4** (200 games). With the first run (58.0) 56.2% +- 4.1 over 400. The rule (both sets together with the lower end above 50, the new one alone above 53) is met. Read by the new seeds it is +4.5 +- 6.4, which alone would not be shown. It is the ceiling of a better judge one turn ahead, not what a taught network would reach.

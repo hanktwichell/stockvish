@@ -23,7 +23,7 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 | | Lever | With perfect knowledge | Reachable against engines | Against human-like bots | Hours | Odds I keep it |
 |---|---|---|---|---|---|---|
 | 1 | **Plan for an opponent who can't see our sets** | – | closed sheets +2.8 ± 3.6 over itself@@OPEN@@; nothing shown against Dragonite (-2.5 ± 9) | not measured | 45 | 35% |
-| 2 | **Teach the network that says who is winning from finished games** | +8.0 ± 5.2 | Tyranitar v1.10 in Showdown: +3.1 ± 2.4 over itself, nothing shown against others | not measured | 60 | 15% |
+| 2 | **Teach the network that says who is winning from finished games** | +4.5 ± 6.4 on new seeds | Tyranitar v1.10 in Showdown: +3.1 ± 2.4 over itself, nothing shown against others | not measured | 60 | 15% |
 | 3 | **Draw at random only when our move is a Protect** (for bar 2) | | exploiter 59.2 → 56.2 (-3.0 ± 3.9); cost 0.8 ± 4.4 | not measured | 25 | 15% |
 | 4 | Learn this opponent's habits | +34 | +0.2 ± 4.6 | +1.1 ± 1.5 on top of a general model of people, which v1.3 has (+3 to +6 without one) | 20 | 10% |
 | 5 | Memory: what we learned from our own first turns | | untested in Salamence | +1.0 ± 0.7 a game on replays (Tyranitar) | 25 | 10% |
