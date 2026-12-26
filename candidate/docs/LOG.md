@@ -575,3 +575,6 @@ The run goes on untouched; so far I have only counted its lines. The manager kee
 
 Averaging has failed **four** times on record, not three: Dragonite's two networks scored 48.8 ± 4.9 (`engine/docs/ENGINE.md` line 1669). Report and sources are corrected.
 If the check passes I still owe, before any match: an honest comparison with Salamence's own wider network `a128` as the teacher, and what becomes of lever 3 if v1.5 passes its test and is the new base. If it doesn't pass, lever 3 as an idea is closed without a match and the next one is taken.
+
+### The second check (one second a move): sharper before it starts (written 22:34 UTC, no number seen)
+With 99 positions of open sheets the interval would be about ± 0.3 points a turn, too wide for a rule at 0.3 and 0.5. Changed before the start: about 300 positions with open sheets and 207 with closed ones; long searches of 15 s instead of 30 (at most 100,000 steps, for memory). Searches tested, all on the same positions: 1 s as it is, 1 s with `cheap=8` and `cheap=3`, 0.25 s and 4 s as they are. Seeds: positions 871 to 873, searches 31. The rule stays, judged on the point estimates; the first `cheap` that looks good is only a lead and has to repeat on new positions.
