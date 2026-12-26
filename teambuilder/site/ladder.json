@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 111,
+  "up": 112,
   "at": "2026-12-26T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,18 +128,18 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1779,
+    "games": 1782,
     "weak": [
      {
       "mon": "Dondozo",
       "w": 84,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
       "mon": "Tatsugiri",
       "w": 85,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
@@ -150,7 +150,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 83,
+      "w": 84,
       "l": 49,
       "pts": -8
      }
@@ -175,9 +175,9 @@
       "pts": 7
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 33,
-      "l": 9,
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 22,
       "pts": 7
      }
     ]
@@ -320,19 +320,13 @@
     }
    ],
    "foes": {
-    "games": 2623,
+    "games": 2630,
     "weak": [
      {
       "mon": "Armarouge",
       "w": 23,
       "l": 45,
       "pts": -16
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 27,
-      "l": 33,
-      "pts": -13
      },
      {
       "mon": "Indeedee",
@@ -342,15 +336,21 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 79,
+      "w": 80,
       "l": 115,
+      "pts": -12
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 28,
+      "l": 33,
       "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Floette-Eternal",
-      "w": 201,
+      "w": 202,
       "l": 57,
       "pts": 12
      },
@@ -362,7 +362,7 @@
      },
      {
       "mon": "Incineroar",
-      "w": 196,
+      "w": 197,
       "l": 73,
       "pts": 9
      },
@@ -512,19 +512,13 @@
     }
    ],
    "foes": {
-    "games": 2623,
+    "games": 2630,
     "weak": [
      {
       "mon": "Armarouge",
       "w": 23,
       "l": 45,
       "pts": -16
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 27,
-      "l": 33,
-      "pts": -13
      },
      {
       "mon": "Indeedee",
@@ -534,15 +528,21 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 79,
+      "w": 80,
       "l": 115,
+      "pts": -12
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 28,
+      "l": 33,
       "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Floette-Eternal",
-      "w": 201,
+      "w": 202,
       "l": 57,
       "pts": 12
      },
@@ -554,7 +554,7 @@
      },
      {
       "mon": "Incineroar",
-      "w": 196,
+      "w": 197,
       "l": 73,
       "pts": 9
      },
@@ -723,24 +723,24 @@
       "pts": -11
      },
      {
-      "mon": "Milotic",
+      "mon": "Sinistcha",
       "w": 46,
-      "l": 41,
+      "l": 44,
       "pts": -10
      }
     ],
     "good": [
      {
-      "mon": "Raichu",
-      "w": 48,
-      "l": 15,
-      "pts": 8
-     },
-     {
       "mon": "Farigiraf",
       "w": 58,
       "l": 29,
       "pts": 8
+     },
+     {
+      "mon": "Raichu",
+      "w": 48,
+      "l": 15,
+      "pts": 7
      },
      {
       "mon": "Primarina",
@@ -894,19 +894,13 @@
     }
    ],
    "foes": {
-    "games": 2623,
+    "games": 2630,
     "weak": [
      {
       "mon": "Armarouge",
       "w": 23,
       "l": 45,
       "pts": -16
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 27,
-      "l": 33,
-      "pts": -13
      },
      {
       "mon": "Indeedee",
@@ -916,15 +910,21 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 79,
+      "w": 80,
       "l": 115,
+      "pts": -12
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 28,
+      "l": 33,
       "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Floette-Eternal",
-      "w": 201,
+      "w": 202,
       "l": 57,
       "pts": 12
      },
@@ -936,7 +936,7 @@
      },
      {
       "mon": "Incineroar",
-      "w": 196,
+      "w": 197,
       "l": 73,
       "pts": 9
      },
@@ -1095,15 +1095,15 @@
       "pts": -23
      },
      {
-      "mon": "Milotic",
-      "w": 40,
-      "l": 77,
-      "pts": -22
-     },
-     {
       "mon": "Sinistcha",
       "w": 42,
       "l": 80,
+      "pts": -22
+     },
+     {
+      "mon": "Milotic",
+      "w": 40,
+      "l": 77,
       "pts": -22
      },
      {
@@ -1273,19 +1273,13 @@
     }
    ],
    "foes": {
-    "games": 2623,
+    "games": 2630,
     "weak": [
      {
       "mon": "Armarouge",
       "w": 23,
       "l": 45,
       "pts": -16
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 27,
-      "l": 33,
-      "pts": -13
      },
      {
       "mon": "Indeedee",
@@ -1295,15 +1289,21 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 79,
+      "w": 80,
       "l": 115,
+      "pts": -12
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 28,
+      "l": 33,
       "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Floette-Eternal",
-      "w": 201,
+      "w": 202,
       "l": 57,
       "pts": 12
      },
@@ -1315,7 +1315,7 @@
      },
      {
       "mon": "Incineroar",
-      "w": 196,
+      "w": 197,
       "l": 73,
       "pts": 9
      },
@@ -1470,15 +1470,15 @@
       "pts": -8
      },
      {
-      "mon": "Excadrill",
-      "w": 26,
-      "l": 22,
+      "mon": "Golisopod",
+      "w": 35,
+      "l": 48,
       "pts": -7
      },
      {
-      "mon": "Torkoal",
-      "w": 10,
-      "l": 16,
+      "mon": "Excadrill",
+      "w": 26,
+      "l": 22,
       "pts": -7
      }
     ],
@@ -1976,15 +1976,15 @@
       "pts": -8
      },
      {
-      "mon": "Dragapult",
-      "w": 11,
-      "l": 16,
-      "pts": -6
-     },
-     {
       "mon": "Rillaboom",
       "w": 95,
       "l": 105,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 11,
+      "l": 16,
       "pts": -6
      },
      {
@@ -1996,16 +1996,16 @@
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 32,
-      "l": 18,
-      "pts": 12
-     },
-     {
       "mon": "Milotic",
       "w": 43,
       "l": 12,
       "pts": 12
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 32,
+      "l": 18,
+      "pts": 11
      },
      {
       "mon": "Staraptor",
@@ -2014,9 +2014,9 @@
       "pts": 10
      },
      {
-      "mon": "Sinistcha",
-      "w": 32,
-      "l": 8,
+      "mon": "Excadrill",
+      "w": 27,
+      "l": 5,
       "pts": 9
      }
     ]
@@ -2300,7 +2300,7 @@
     }
    ],
    "foes": {
-    "games": 1063,
+    "games": 1065,
     "weak": [
      {
       "mon": "Incineroar",
@@ -2330,19 +2330,19 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 131,
+      "w": 132,
       "l": 34,
       "pts": 12
      },
      {
       "mon": "Excadrill",
-      "w": 116,
+      "w": 117,
       "l": 27,
       "pts": 12
      },
      {
       "mon": "Tyranitar",
-      "w": 123,
+      "w": 124,
       "l": 31,
       "pts": 12
      },
@@ -2647,15 +2647,15 @@
       "pts": -8
      },
      {
-      "mon": "Dragapult",
-      "w": 8,
-      "l": 13,
-      "pts": -6
-     },
-     {
       "mon": "Rillaboom",
       "w": 55,
       "l": 59,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 8,
+      "l": 13,
       "pts": -6
      },
      {
@@ -2997,7 +2997,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T07:39:50.000Z",
+ "trialsTo": "2026-12-26T07:44:36.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3006,12 +3006,12 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 55,
+   "w": 56,
    "l": 27,
    "now": {
-    "rating": 2115,
-    "se": 49,
-    "w": 55,
+    "rating": 2122,
+    "se": 48,
+    "w": 56,
     "l": 27
    },
    "sim": null,
@@ -3314,7 +3314,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1149,
+    "games": 1152,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3345,7 +3345,7 @@
      {
       "mon": "Milotic",
       "w": 133,
-      "l": 34,
+      "l": 35,
       "pts": 10
      },
      {
@@ -3355,15 +3355,15 @@
       "pts": 9
      },
      {
-      "mon": "Excadrill",
-      "w": 102,
-      "l": 29,
-      "pts": 9
-     },
-     {
       "mon": "Arcanine-Hisui",
       "w": 33,
       "l": 6,
+      "pts": 8
+     },
+     {
+      "mon": "Excadrill",
+      "w": 102,
+      "l": 30,
       "pts": 8
      }
     ]
@@ -3502,9 +3502,9 @@
     ],
     "good": [
      {
-      "mon": "Golisopod",
-      "w": 28,
-      "l": 9,
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
       "pts": 6
      },
      {
@@ -3514,9 +3514,9 @@
       "pts": 6
      },
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
+      "mon": "Golisopod",
+      "w": 28,
+      "l": 9,
       "pts": 6
      }
     ]
@@ -3643,7 +3643,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1149,
+    "games": 1152,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3674,7 +3674,7 @@
      {
       "mon": "Milotic",
       "w": 133,
-      "l": 34,
+      "l": 35,
       "pts": 10
      },
      {
@@ -3684,15 +3684,15 @@
       "pts": 9
      },
      {
-      "mon": "Excadrill",
-      "w": 102,
-      "l": 29,
-      "pts": 9
-     },
-     {
       "mon": "Arcanine-Hisui",
       "w": 33,
       "l": 6,
+      "pts": 8
+     },
+     {
+      "mon": "Excadrill",
+      "w": 102,
+      "l": 30,
       "pts": 8
      }
     ]
@@ -3855,15 +3855,15 @@
       "pts": 9
      },
      {
-      "mon": "Golisopod",
-      "w": 37,
-      "l": 15,
-      "pts": 6
-     },
-     {
       "mon": "Rillaboom",
       "w": 50,
       "l": 17,
+      "pts": 6
+     },
+     {
+      "mon": "Golisopod",
+      "w": 37,
+      "l": 15,
       "pts": 6
      }
     ]
@@ -3989,18 +3989,18 @@
    },
    "sim": null,
    "foes": {
-    "games": 1779,
+    "games": 1782,
     "weak": [
      {
       "mon": "Dondozo",
       "w": 84,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
       "mon": "Tatsugiri",
       "w": 85,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
@@ -4011,7 +4011,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 83,
+      "w": 84,
       "l": 49,
       "pts": -8
      }
@@ -4036,9 +4036,9 @@
       "pts": 7
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 33,
-      "l": 9,
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 22,
       "pts": 7
      }
     ]
@@ -4166,19 +4166,13 @@
    },
    "sim": null,
    "foes": {
-    "games": 2623,
+    "games": 2630,
     "weak": [
      {
       "mon": "Armarouge",
       "w": 23,
       "l": 45,
       "pts": -16
-     },
-     {
-      "mon": "Arcanine-Hisui",
-      "w": 27,
-      "l": 33,
-      "pts": -13
      },
      {
       "mon": "Indeedee",
@@ -4188,15 +4182,21 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 79,
+      "w": 80,
       "l": 115,
+      "pts": -12
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 28,
+      "l": 33,
       "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Floette-Eternal",
-      "w": 201,
+      "w": 202,
       "l": 57,
       "pts": 12
      },
@@ -4208,7 +4208,7 @@
      },
      {
       "mon": "Incineroar",
-      "w": 196,
+      "w": 197,
       "l": 73,
       "pts": 9
      },
@@ -4342,18 +4342,18 @@
    },
    "sim": null,
    "foes": {
-    "games": 1779,
+    "games": 1782,
     "weak": [
      {
       "mon": "Dondozo",
       "w": 84,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
       "mon": "Tatsugiri",
       "w": 85,
-      "l": 62,
+      "l": 63,
       "pts": -9
      },
      {
@@ -4364,7 +4364,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 83,
+      "w": 84,
       "l": 49,
       "pts": -8
      }
@@ -4389,9 +4389,9 @@
       "pts": 7
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 33,
-      "l": 9,
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 22,
       "pts": 7
      }
     ]
@@ -4528,29 +4528,29 @@
       "pts": -9
      },
      {
-      "mon": "Primarina",
-      "w": 9,
-      "l": 13,
-      "pts": -6
-     },
-     {
       "mon": "Golisopod",
       "w": 9,
       "l": 15,
+      "pts": -6
+     },
+     {
+      "mon": "Primarina",
+      "w": 9,
+      "l": 13,
       "pts": -6
      }
     ],
     "good": [
      {
-      "mon": "Charizard",
-      "w": 22,
-      "l": 7,
-      "pts": 7
-     },
-     {
       "mon": "Staraptor",
       "w": 27,
       "l": 6,
+      "pts": 7
+     },
+     {
+      "mon": "Charizard",
+      "w": 22,
+      "l": 7,
       "pts": 7
      },
      {
@@ -4679,17 +4679,17 @@
    "styles": true,
    "plan": null,
    "ended": null,
-   "w": 264,
-   "l": 200,
+   "w": 265,
+   "l": 202,
    "now": {
-    "rating": 1718,
+    "rating": 1717,
     "se": 19,
-    "w": 264,
-    "l": 200
+    "w": 265,
+    "l": 202
    },
    "sim": null,
    "foes": {
-    "games": 464,
+    "games": 467,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4700,45 +4700,45 @@
      {
       "mon": "Farigiraf",
       "w": 30,
-      "l": 52,
+      "l": 53,
       "pts": -14
      },
      {
       "mon": "Torkoal",
       "w": 13,
-      "l": 24,
-      "pts": -12
+      "l": 25,
+      "pts": -13
      },
      {
-      "mon": "Garchomp",
-      "w": 32,
-      "l": 41,
-      "pts": -11
+      "mon": "Kangaskhan",
+      "w": 8,
+      "l": 17,
+      "pts": -12
      }
     ],
     "good": [
      {
       "mon": "Sinistcha",
       "w": 56,
-      "l": 12,
-      "pts": 13
+      "l": 13,
+      "pts": 12
      },
      {
       "mon": "Excadrill",
       "w": 49,
-      "l": 10,
+      "l": 11,
       "pts": 11
+     },
+     {
+      "mon": "Staraptor",
+      "w": 79,
+      "l": 30,
+      "pts": 9
      },
      {
       "mon": "Tyranitar",
       "w": 53,
-      "l": 15,
-      "pts": 10
-     },
-     {
-      "mon": "Staraptor",
-      "w": 78,
-      "l": 29,
+      "l": 16,
       "pts": 9
      }
     ]
