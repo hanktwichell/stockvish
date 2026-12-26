@@ -32,6 +32,8 @@
 //   who=FILE   who the opponent is, for a human model that knows some players by name (`oppWho` in the state,
 //              src/search/human.rs `set_who`): FILE is JSON, from a player's Showdown id to the name in the model (a
 //              hash, so that FILE stays on the machine that plays); a player not in it is "ladder". Read anew each game
+//   um         closed sheets: a Pokémon knocked out or flinched before it could move counts as the slower one (harness/infer.js
+//              `unmovedEvidence`)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -502,7 +504,7 @@ function enginePlayer(o = {}) {
       if (m.mode === 'cts' && o.infer && !m.random) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior), unmoved: o.unmoved});
         m.infFed = 0;
       }
     }
@@ -667,6 +669,7 @@ function single(spec) {
     }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (p === 'um') o.unmoved = true;
     else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
     else if (p.startsWith('book=')) o.book = path.isAbsolute(p.slice(5)) ? p.slice(5) : path.join(REPO, p.slice(5));
     else if (p.startsWith('who=')) o.who = p.slice(4);

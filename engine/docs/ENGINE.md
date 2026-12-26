@@ -1859,4 +1859,18 @@ See the log at the end of this file.
   - The book's simulated games are not: they give our normal preview 88% against its Metagross/Registeel/Indeedee-F team (really 17-16) and 98% against its
     Charizard/Garchomp team (13-7). There the other side is played by our own engine, which plays those teams much worse than the rival does. So the book's percentages
     are no forecast, and its order of the plans is in doubt too until the other side plays like the rival.
+- Dec 26, **who never got to move was the slower one** (`infer.js` `unmovedEvidence`; the player's `um`, off without it, for v1.10). Turn order counted as evidence of Speed only between two Pokémon
+  that both moved, so where whoever is first knocks the other out there was none. That is how Regidrago mirrors go: the rival's moved before our Choice Scarf one on turn 1 in 25
+  of 58, yet single games read it as Dragon Fang or Life Orb. Now a Pokémon that was in when another moved, and fainted or flinched without having acted, counts as slower or tied, as far
+  as what it could have chosen had the same priority. On 400 fresh simulated games (3,145 sets seen): the true item's share 80.1 to 80.2 (+0.13 ±0.08 points), the true spread's
+  45.3 to 45.7 (+0.37 ±0.10), the mean Speed error 6.83 to 6.60 (-0.23 ±0.06). A replay of v1.9's 99 games against the rival, with a memory of those alone: v1.9
+  already holds the Scarf at about 95% after two or three games with three of its teams (from turns where both moved, carried from game to game); with the fourth 53-91%, now 90-96%.
+  - The rival's Regidrago holds a Choice Scarf with all four teams: never two moves in one stay and never Life Orb damage in 99 games. The rebuilt sheets the preview book and its test
+    used say Life Orb or Dragon Fang, so our Scarf one always moved first there: the book was worked out against wrong teams, and has to be made again.
+  - With each opponent's sheet taken from all of v1.9's games against it, the simulator agrees with what happened: after turn 1 against the rival it expects 59.0% where the real
+    next positions are worth 57.5 (-1.5 ±6.3); with the sheets read from single games it was 74.8 against 59.6 (-15.2 ±5.0). Over all turns against the rival -1.2 ±1.2 (was -3.6 ±1.2),
+    against the others +0.3 ±0.8. (`offeval real --judge eval --unseen 1`, one turn simulated, against the value network at the position that came.)
+  - **`tools/logs/field_sheets.js`** makes such sheets for a whole opponent list of `ladder-opponents.py --field`, from its last 60 games. That script only knows the items that were
+    shown, takes the one shown most often (an old one, once a player changes it) and fills the rest and every spread from usage. Field B (`tools/swarm/field`) was made that way, so every
+    team test against it favoured a fast Regidrago of ours. The leading teams have to be compared again on corrected lists.
 
