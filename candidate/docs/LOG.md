@@ -385,3 +385,9 @@ Agreed with the manager, before any game of lever 2:
 | A copy of the opponent's engine (+4.5 +- 4.7) | not tested | open; the owner decides whether copies count at all |
 | Better set guesses (+4.2 +- 3.3, stays open) | knowing all items, moves and abilities was worth about 18 points to Metagross in Showdown (62.3 against 44.6), and 8.1 [0.9, 15.4] to Salamence | a little better than before: what sets are worth does not vanish with depth. How much of it a better guess can get does not follow from that |
 - The Showdown match on record that tested better set guesses and lever 1 together (52.6 [49.8, 55.4]) now speaks for the set guesses alone, if for anything.
+
+### Base match, closed half: Salamence v1.4 53.0% [49.3, 56.7] against Metagross v0.2 (14:43 UTC)
+318 to 282 over 300 pairs, real Showdown at full time, seed base-1, `SHEETS=cts SEED=base-1 MINUTES=112 bash match/base.sh W s14 m02 300 OUT` (stopped by its clock after 247 pairs, then went on with the same command). Raw files: `results/phase1/base_cts/`.
+- No illegal move, fallback, timeout or crash on either side. Slowest move 2,218 ms (Salamence) and 2,242 ms (Metagross); slowest preview 8,222 and 8,113 ms.
+- After 247 pairs the score stood at 54.3 [50.2, 58.3]. I saw that because the script prints it when it stops; nothing was decided on it, and the last 53 pairs brought it down to 53.0, where the interval holds 50 again.
+- The base is decided over both halves together, as written before the match. The open half (300 pairs, same seed) started at 14:43 UTC.
