@@ -32,6 +32,7 @@ impl Sw {
         let t0 = std::time::Instant::now();
         let mut p = self.s.p.clone(); p.types = self.s.belief.types();
         if b.request != RequestKind::Move { p.steps = p.steps.div_ceil(4) }
+        if b.request == RequestKind::Move && w.len() > 1 { if let Some((f, one_in)) = keep() { if self.r.random(*one_in) == 0 { let mut o = vec![]; put(&w, side, p.types, &mut o); std::io::Write::write_all(&mut *f.lock().unwrap(), &o).unwrap() } } }
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
         if let Some((n, st)) = self.worth.as_mut() { z.worth = Some((*n, st)) }
@@ -65,4 +66,26 @@ pub fn position(b: &Battle, kind: u8, y: f32, v: f32, o: &mut Vec<u8>) {
     for sd in 0..2 { let mut f = [0.0; NF]; field_feats(b, sd, &mut f); o.extend(f.map(q)) }
     o.extend((kind as u16).to_le_bytes()); o.extend(y.to_le_bytes()); o.extend(v.to_le_bytes());
     assert_eq!(o.len() - start, SREC);
+}
+
+/// `GAP=file:N`: one in N of the whole turns a `sw:` player searches is kept as it saw them, for `bin/gap.rs`.
+fn keep() -> Option<&'static (std::sync::Mutex<std::fs::File>, u32)> {
+    static F: std::sync::OnceLock<Option<(std::sync::Mutex<std::fs::File>, u32)>> = std::sync::OnceLock::new();
+    F.get_or_init(|| std::env::var("GAP").ok().map(|x| { let (p, n) = x.rsplit_once(':').unwrap(); (std::sync::Mutex::new(std::fs::File::create(p).unwrap()), n.parse().unwrap()) })).as_ref()
+}
+pub struct Kept { pub worlds: Vec<(f32, Battle)>, pub side: usize, pub types: [f32; 3] }
+fn put(w: &[(f32, Battle)], side: usize, types: [f32; 3], o: &mut Vec<u8>) {
+    o.extend((w.len() as u32).to_le_bytes()); o.extend((side as u32).to_le_bytes()); for x in types { o.extend(x.to_le_bytes()) }
+    for (p, b) in w { o.extend(p.to_le_bytes()); o.extend(unsafe { std::slice::from_raw_parts(b as *const Battle as *const u8, std::mem::size_of::<Battle>()) }) }
+}
+/// Reads what the same build wrote.
+pub fn kept(path: &str) -> Vec<Kept> {
+    let d = std::fs::read(path).unwrap(); let mut at = 0; let mut o = vec![];
+    let u = |at: &mut usize| { let x = u32::from_le_bytes(d[*at..*at + 4].try_into().unwrap()); *at += 4; x };
+    while at < d.len() {
+        let (n, side) = (u(&mut at) as usize, u(&mut at) as usize); let types = [0; 3].map(|_| f32::from_bits(u(&mut at)));
+        let worlds = (0..n).map(|_| { let p = f32::from_bits(u(&mut at)); let b = unsafe { std::ptr::read_unaligned(d[at..].as_ptr() as *const Battle) }; at += std::mem::size_of::<Battle>(); (p, b) }).collect();
+        o.push(Kept { worlds, side, types });
+    }
+    o
 }
