@@ -1765,3 +1765,7 @@ See the log at the end of this file.
 - Dec 26, second round (`data/teams_dragonite_round2.txt`, running): the four ladder lists that came out best of `spreadtune` (6424, 1239, 1519, 188, now with Dragonite's sets or members) against the new Team S, new seeds. With the fast
   player they stand at 80.5, 81.6, 80.6 and 79.6%, the new Team S at 81.1.
 - Dec 26, **the shared memory's preview, repeated with other dice**: 808 previews, 96 games a pick: **+1.0 (+0.3 to +1.6)** points for the shared memory with `mw=0.9/8@0.8` over v1.8's own (first run +0.6 ±0.8). It goes into v1.9.
+- Dec 26, **Dragonite's own spreads win on the ladder**: v1.8 with Team S, 250 games each: tuned **164-86** against opponents of 1925 on average (performance 2044 ±47), original 154-96 against 1840 (1926 ±45). +118 ±65 rating
+  points; the two ran one after the other, and the last 40 games had the corrected memory (26-14).
+- Dec 26, **v1.9 is finished.** With the exact spec and a shared memory of 17,671 games (995 opponents and teams, 19 MB: read in 0.3 s, written in 0.2 s) six games against regulars' teams ran without an error,
+  2.0 to 2.1 s a move and 8.1 s at preview. All tests pass (harness 69, 3 skipped; cargo).
