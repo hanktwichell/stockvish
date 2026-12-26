@@ -12,6 +12,8 @@ path = "src/lib.rs"
 [dependencies]
 metagross = { path = ".." }
 vgc = { path = "../../engine" }
+exploit = { path = "../exploit" }
+salamence = { path = "../../salamence" }
 
 [profile.release]
 opt-level = 3
