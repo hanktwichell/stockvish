@@ -1,0 +1,128 @@
+|t:|1798268472
+|gametype|doubles
+|player|p1|Opponent|102|1678
+|player|p2|Stockvishy|266|1887
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798268481
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798268506
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Rock Slide|p1a: Rillaboom|[spread] p1b
+|-miss|p2b: Sneasler|p1a: Rillaboom
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|149/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798268506
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798268524
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|196/207
+|cant|p2a: Kingambit|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798268526
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|3
+|
+|t:|1798268541
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Basculegion|Last Respects|p2b: Dragonite
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|91/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|117/207
+|
+|-heal|p2a: Kingambit|129/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798268542
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798268545
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Dragonite|Heat Wave|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|54/100
+|-damage|p1b: Floette|77/100
+|move|p1b: Floette|Dazzling Gleam|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|42/207
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Rillaboom|47/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798268548
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798268550
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

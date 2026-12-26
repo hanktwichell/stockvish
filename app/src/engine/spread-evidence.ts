@@ -37,16 +37,35 @@ export interface Fact {
   /** Indices into MatchEvidence.mons. */
   a: number; b: number;
   like: Float64Array;
+  /** Two hits on one target of which only the sum is known: who hit it second. `like` then has a number for each of `trio`'s groups. */
+  c?: number; trio?: Trio;
   /** The same order under the same conditions says nothing new the second time. */
   key?: string;
   /** For people: "Garchomp Earthquake Incineroar 100-43". */
   text: string;
 }
+/**
+ * Spreads that come to the same are taken together, or three Pokémon's would be hundreds of thousands: `group` has every
+ * spread's group, for the first attacker, the target and the second attacker, and `n` how many groups there are. `like`
+ * goes by the first's group, then the target's, then the second's.
+ */
+export interface Trio { group: [number[], number[], number[]]; n: [number, number, number] }
+/** The Pokémon a fact is about. */
+export const about = (f: Fact): number[] => (f.c === undefined ? [f.a, f.b] : [f.a, f.b, f.c]);
+/** How likely a fact is when its Pokémon (as in `about`) have these of their spreads. */
+export function likeOf(f: Fact, spreads: number[], cols: number): number {
+  const [x, y, z] = f.trio ? spreads.map((k, i) => f.trio!.group[i][k]) : spreads;
+  return f.like[f.trio ? (x * f.trio.n[1] + y) * f.trio.n[2] + z : x * cols + y];
+}
 /** One thing someone saw at the table, with the board as it stood right before. Side 0 is the match's first team ("mine" on the board). */
-export type Sight = { board: Board } & (
+export type Sight =
+  /** Two hits on one target in a turn, in order, each with its board. What the first one left isn't known, so the target's HP on the second board says nothing. */
+  | { kind: 'double'; hits: [Strike, Strike]; target: Seat; /** After both. */ left: number }
+  | { board: Board } & (
   | { kind: 'hit'; user: Seat; move: string; target: Seat; /** The target's HP afterwards, in per cent. */ left: number; crit?: boolean; helped?: boolean }
-  | { kind: 'order'; first: Seat; second: Seat });
+  | { kind: 'order'; first: Seat; second: Seat; /** What they used, to leave out the ones where priority decided. */ moves?: [string, string] });
 export interface Seat { side: 0 | 1; species: string }
+export interface Strike { board: Board; user: Seat; move: string; crit?: boolean; helped?: boolean }
 interface Candidates { side: 0 | 1; index: number; set: PokemonSet; spreads: SpreadWeight[] }
 
 /**
@@ -97,6 +116,8 @@ const below = (z: number) => 1 / (1 + Math.exp(-1.702 * z));
 interface Stint { nick: string; since: number; odd: boolean; flashFire: boolean; lostItem: boolean; fallen: number; helped: number; encored: number }
 /** A move being carried out, until the next thing happens. */
 interface Act { at: number; user: string; move: string; spread: boolean; crit: Set<string>; type: Map<string, number>; weak: Set<string>; held: Set<string>; hits: { pos: string; left: number; ok: boolean }[]; boost: Record<string, number>; bad: boolean; stints: Record<string, Stint>; /** Told by hand: no word on effectiveness or berries. */ told?: boolean }
+/** A hit's damage: the attack of each of the attacker's spreads, the defence and HP of each of the target's, and the 16 rolls for a pair of the first two. */
+interface Formula { att: number[]; def: number[]; hp: number[]; /** Its berry went on it. */ ate: boolean; rolls: (att: number, def: number) => number[] }
 /** A Pokémon on the rebuilt field, and which of the match's it is. */
 interface Who { p: PSPokemon; id: number; hp: number }
 
@@ -132,8 +153,8 @@ export class MatchEvidence {
     if (upTo && player !== undefined) {
       // The player's own points come from the whole match, but what later hits say about the opponent mustn't leak in:
       // those only pass on their word about the player's own Pokémon.
-      const late = (f: Fact) => !visible(f) && !(own(f.a) && own(f.b)), all = weigh(this.once(() => true), prior);
-      all.facts.forEach((f, k) => { if (late(f)) for (const [i, m] of [[f.a, all.toA[k]], [f.b, all.toB[k]]] as const) if (own(i)) prior[i] = normal(prior[i].map((p, x) => p * m[x])); });
+      const late = (f: Fact) => !visible(f) && !about(f).every(own), all = weigh(this.once(() => true), prior);
+      all.facts.forEach((f, k) => { if (late(f)) about(f).forEach((i, n) => { if (own(i)) prior[i] = normal(prior[i].map((p, x) => p * all.to[k][n][x])); }); });
       beliefs = weigh(this.once(f => !late(f)), prior).beliefs;
     } else beliefs = weigh(this.once(visible), prior).beliefs;
     return [0, 1].map(s => this.mons.flatMap((m, i) => m.side !== s ? [] : [{ species: m.set.species, spreads: m.spreads.map((x, k) => ({ evs: x.evs, weight: beliefs[i][k] })).sort((x, y) => y.weight - x.weight) }])) as [MonSpreads[], MonSpreads[]];
@@ -157,24 +178,36 @@ export function spreadsSeen(logs: string[], sets: [PokemonSet[], PokemonSet[]], 
 const normal = (p: number[]) => { const t = p.reduce((a, b) => a + b, 0); return t > 0 ? p.map(x => x / t) : p.map(() => 1 / p.length); };
 
 /** Sum-product belief propagation. Two teams that keep hitting each other make loops, so it's damped and stops after a few rounds. */
-function weigh(facts: Fact[], prior: number[][]): { facts: Fact[]; beliefs: number[][]; toA: number[][]; toB: number[][] } {
-  const flat = (i: number) => prior[i].map(() => 1 / prior[i].length), toA = facts.map(f => flat(f.a)), toB = facts.map(f => flat(f.b));
+function weigh(facts: Fact[], prior: number[][]): { facts: Fact[]; beliefs: number[][]; /** What each fact says to each of its Pokémon. */ to: number[][][] } {
+  const who = facts.map(about), to = who.map(l => l.map(i => prior[i].map(() => 1 / prior[i].length)));
   // Each Pokémon's log weights with all messages in; a fact is sent them without its own.
   const sum = prior.map(p => p.map(x => Math.log(x)));
-  facts.forEach((f, k) => { toA[k].forEach((m, x) => { sum[f.a][x] += Math.log(m); }); toB[k].forEach((m, x) => { sum[f.b][x] += Math.log(m); }); });
+  who.forEach((l, k) => l.forEach((i, n) => to[k][n].forEach((m, x) => { sum[i][x] += Math.log(m); })));
   const belief = (i: number, but?: number[]) => { const p = but ? sum[i].map((x, k) => x - Math.log(but[k])) : sum[i], top = Math.max(...p); return normal(p.map(x => Math.exp(x - top))); };
   for (let round = 0, moved = 1; round < 25 && moved > 1e-3; round++) {
     moved = 0;
     facts.forEach((f, k) => {
-      const pa = belief(f.a, toA[k]), pb = belief(f.b, toB[k]), a = pa.map(() => 0), b = pb.map(() => 0);
-      for (let x = 0, n = 0; x < a.length; x++) for (let y = 0; y < b.length; y++, n++) { a[x] += f.like[n] * pb[y]; b[y] += f.like[n] * pa[x]; }
-      for (const [i, old, fresh] of [[f.a, toA[k], normal(a)], [f.b, toB[k], normal(b)]] as const) for (let x = 0; x < old.length; x++) {
-        const v = Math.max(1e-12, 0.3 * old[x] + 0.7 * fresh[x]);
+      const fresh = says(f, who[k].map((i, n) => belief(i, to[k][n])));
+      who[k].forEach((i, n) => { const old = to[k][n], now = normal(fresh[n]); for (let x = 0; x < old.length; x++) {
+        const v = Math.max(1e-12, 0.3 * old[x] + 0.7 * now[x]);
         moved = Math.max(moved, Math.abs(v - old[x])); sum[i][x] += Math.log(v) - Math.log(old[x]); old[x] = v;
-      }
+      } });
     });
   }
-  return { facts, beliefs: prior.map((_, i) => belief(i)), toA, toB };
+  return { facts, beliefs: prior.map((_, i) => belief(i)), to };
+}
+/** What a fact says to each of its Pokémon, going by what is believed about the others. */
+function says(f: Fact, p: number[][]): number[][] {
+  if (!f.trio) {
+    const [pa, pb] = p, a = pa.map(() => 0), b = pb.map(() => 0);
+    for (let x = 0, n = 0; x < a.length; x++) for (let y = 0; y < b.length; y++, n++) { a[x] += f.like[n] * pb[y]; b[y] += f.like[n] * pa[x]; }
+    return [a, b];
+  }
+  const { group, n } = f.trio, q = n.map((size, i) => { const g = new Array<number>(size).fill(0); p[i].forEach((v, x) => { g[group[i][x]] += v; }); return g; }), out = n.map(size => new Array<number>(size).fill(0));
+  for (let x = 0, k = 0; x < n[0]; x++) for (let y = 0; y < n[1]; y++) for (let z = 0; z < n[2]; z++, k++) {
+    out[0][x] += f.like[k] * q[1][y] * q[2][z]; out[1][y] += f.like[k] * q[0][x] * q[2][z]; out[2][z] += f.like[k] * q[0][x] * q[1][y];
+  }
+  return group.map((g, i) => g.map(k => out[i][k]));
 }
 
 /** The formulas behind the facts, whatever the source. `turn` and `game` say when. */
@@ -200,12 +233,72 @@ class Measure {
     return fact;
   }
 
+  /** Champions rounds HP down to a whole per cent (1 at least), the other games up (99 at most, unless it's full). */
+  protected span(q: number): [number, number] { return this.ev.factory.champions ? [q > 1 ? q - 1e-9 : 0.01, q + 1 - 1e-9] : [q - 1, q === 99 ? 99.99 : q]; }
+  /** The HP a per cent can stand for, lowest and highest. */
+  protected range(q: number, max: number): [number, number] {
+    const down = this.ev.factory.champions, [from, to] = this.span(q);
+    if (q >= 100) return [max, max];
+    const lo = down ? Math.max(1, Math.ceil(max * from / 100)) : Math.floor(max * from / 100) + 1, hi = Math.min(max - 1, down ? Math.ceil(max * to / 100) - 1 : Math.floor(max * to / 100));
+    return [Math.min(lo, hi), hi];
+  }
+
+  /** How likely the hit is for each pair of spreads. */
+  protected damage(b: PSBattle, x: Who, y: Who, act: Act, pos: string, left: number): Float64Array | string {
+    const t = this.formula(b, x, y, act, pos);
+    if (typeof t === 'string') return t;
+    const { att, def, hp, rolls } = t, [begin, end] = this.span(left);
+    // Focus Sash and Sturdy leave 1 HP of a hit that would have taken it all.
+    const out = act.held.has(pos) || left <= 0, { hp: blur, wrong } = this.ev.trust, like = new Float64Array(att.length * def.length), had = new Map<string, number>();
+    for (let i = 0, n = 0; i < att.length; i++) for (let j = 0; j < def.length; j++, n++) {
+      const max = hp[j], key = `${att[i]} ${def[j]} ${max}`;
+      let p = had.get(key);
+      if (p === undefined) {
+        // Every HP the log's per cent can stand for, each as likely.
+        const ds = rolls(att[i], def[j]), [lo, hi] = this.range(y.hp, max);
+        let sum = 0, count = 0;
+        for (let h = lo; h <= hi; h++) for (const v of ds) {
+          const rest = (h - v) / max * 100;
+          sum += out ? below((0.25 - rest) / blur) : below((end - rest) / blur) - below((begin - rest) / blur);
+          count++;
+        }
+        // Misread: any HP from none to what it had is as good as another.
+        had.set(key, p = (1 - wrong) * sum / count + wrong / Math.max(2, y.hp));
+      }
+      like[n] = p;
+    }
+    return like;
+  }
+
+  /** The same for two hits on one target, `x`'s and then `z`'s, from the HP before both and after both: whatever the first can have left is gone through. */
+  protected both(first: Formula, second: Formula, from: number, left: number): { like: Float64Array; trio: Trio } {
+    const grouped = (keys: (number | string)[]) => { const all = [...new Set(keys)]; return { group: keys.map(k => all.indexOf(k)), all, at: all.map(k => keys.indexOf(k)) }; };
+    const A = grouped(first.att), C = grouped(second.att), T = grouped(first.hp.map((hp, j) => `${hp} ${first.def[j]} ${second.def[j]}`)), { hp: blur, wrong } = this.ev.trust, [begin, end] = this.span(left);
+    const n: Trio['n'] = [A.all.length, T.all.length, C.all.length], like = new Float64Array(n[0] * n[1] * n[2]);
+    T.at.forEach((j, y) => {
+      const max = first.hp[j], [lo, hi] = this.range(from, max);
+      // How well each HP after both fits what was read, and with that how well each HP between them does.
+      const fits = new Map<number, number>(), fit = (h: number) => { let v = fits.get(h); if (v === undefined) { const rest = 100 * h / max; fits.set(h, v = left <= 0 ? below((0.25 - rest) / blur) : below((end - rest) / blur) - below((begin - rest) / blur)); } return v; };
+      const between = C.at.map(k => { const ds = second.rolls(second.att[k], second.def[j]); return Array.from({ length: max + 1 }, (_, h) => h ? ds.reduce((t, d) => t + fit(h - d), 0) / ds.length : 0); });
+      A.at.forEach((i, x) => {
+        const ds = first.rolls(first.att[i], first.def[j]), count = ds.length * (hi - lo + 1);
+        C.at.forEach((_, z) => {
+          let sum = 0;
+          // One that fainted at the first hit takes no second.
+          for (let h = lo; h <= hi; h++) for (const d of ds) if (h > d) sum += between[z][h - d];
+          like[(x * n[1] + y) * n[2] + z] = (1 - wrong) * sum / count + wrong / Math.max(2, from);
+        });
+      });
+    });
+    return { like, trio: { group: [A.group, T.group, C.group], n } };
+  }
+
   /**
-   * How likely the hit is for each pair of spreads. The formula is run once for each attacker's spread (its attack after
+   * What a hit can take for each pair of spreads. The formula is run once for each attacker's spread (its attack after
    * items and abilities), once for each defender's (its defence), and once for each base damage and roll that comes
    * up: a hundred or so runs instead of 16 for every pair.
    */
-  protected damage(b: PSBattle, x: Who, y: Who, act: Act, pos: string, left: number): Float64Array | string {
+  protected formula(b: PSBattle, x: Who, y: Who, act: Act, pos: string): Formula | string {
     const a = x.p, d = y.p, A = this.stats(b, x.id, a), D = this.stats(b, y.id, d);
     let crit = act.crit.has(pos);
     const keep = (p: PSPokemon) => { const was = { storedStats: p.storedStats, maxhp: p.maxhp, hp: p.hp, item: p.item, itemState: p.itemState, lastItem: p.lastItem, usedItemThisTurn: p.usedItemThisTurn, ateBerry: p.ateBerry, volatiles: p.volatiles, boosts: p.boosts, abilityState: p.abilityState }; return () => { Object.assign(p, was, { volatiles: { ...was.volatiles }, boosts: { ...was.boosts } }); }; };
@@ -254,29 +347,10 @@ class Measure {
         }
         return out;
       };
-      // Champions rounds HP down to a whole per cent (1 at least), the other games up (99 at most, unless it's full).
-      const down = this.ev.factory.champions, span = (q: number): [number, number] => down ? [q > 1 ? q - 1e-9 : 0.01, q + 1 - 1e-9] : [q - 1, q === 99 ? 99.99 : q], [begin, end] = span(left);
-      // Focus Sash and Sturdy leave 1 HP of a hit that would have taken it all.
-      const out = act.held.has(pos) || left <= 0, { hp: blur, wrong } = this.ev.trust, like = new Float64Array(att.length * def.length), had = new Map<string, number>();
-      for (let i = 0, n = 0; i < att.length; i++) for (let j = 0; j < def.length; j++, n++) {
-        const max = D[j].hp, key = `${att[i]} ${def[j]} ${max}`;
-        let p = had.get(key);
-        if (p === undefined) {
-          const base = tr(tr(tr(tr(2 * 50 / 5 + 2) * bp * att[i]) / def[j]) / 50), ds = damages(base);
-          // Every HP the log's per cent can stand for, each as likely.
-          const [from, to] = span(y.hp), lo = y.hp >= 100 ? max : down ? Math.max(1, Math.ceil(max * from / 100)) : Math.floor(max * from / 100) + 1, hi = y.hp >= 100 ? max : Math.min(max - 1, down ? Math.ceil(max * to / 100) - 1 : Math.floor(max * to / 100));
-          let sum = 0, count = 0;
-          for (let h = Math.min(lo, hi); h <= hi; h++) for (const v of ds) {
-            const rest = (h - v) / max * 100;
-            sum += out ? below((0.25 - rest) / blur) : below((end - rest) / blur) - below((begin - rest) / blur);
-            count++;
-          }
-          // Misread: any HP from none to what it had is as good as another.
-          had.set(key, p = (1 - wrong) * sum / count + wrong / Math.max(2, y.hp));
-        }
-        like[n] = p;
-      }
-      return like;
+      // All worked out now, while the battle is set up for it.
+      const table = new Map<string, number[]>(), at = (p: number, q: number) => `${p} ${q}`;
+      for (const p of new Set(att)) for (const q of new Set(def)) table.set(at(p, q), damages(tr(tr(tr(tr(2 * 50 / 5 + 2) * bp * p) / q) / 50)));
+      return { att, def, hp: D.map(t => t.hp), ate, rolls: (p, q) => table.get(at(p, q))! };
     } catch (e) {
       if (process.env.VGC_DEBUG) console.error('spread-evidence', act.move, e);
       return 'formula failed';
@@ -288,6 +362,11 @@ class Measure {
     }
   }
 }
+
+/** Focus Sash or Sturdy. */
+const holdsOn = (p: PSPokemon) => p.item === 'focussash' || p.ability === 'sturdy';
+/** A move's priority for this Pokémon as it stands: Prankster, Grassy Glide and the like. */
+const priority = (b: PSBattle, p: PSPokemon, id: string): number => { const m = b.dex.getActiveMove(id); return b.runEvent('ModifyPriority', p, null, m, b.singleEvent('ModifyPriority', m, null, p, null, null, m.priority)); };
 
 /** Reads one game's log into facts. */
 class GameReader extends Measure {
@@ -485,8 +564,7 @@ class GameReader extends Measure {
     if (typeof x === 'string' || typeof y === 'string') return ev.skip(`order: ${typeof x === 'string' ? x : y}`);
     if ([x, y].some(m => ODD_ORDER.has(m.p.item) || ODD_ORDER.has(m.p.ability))) return ev.skip('order: Quick Claw and the like');
     if (move1) {
-      const priority = (p: PSPokemon, id: string) => { const m = b.dex.getActiveMove(id); return b.runEvent('ModifyPriority', p, null, m, b.singleEvent('ModifyPriority', m, null, p, null, null, m.priority)); };
-      if (priority(x.p, move1) !== priority(y.p, move2)) return;
+      if (priority(b, x.p, move1) !== priority(b, y.p, move2)) return;
     }
     this.faster(b, x, y);
   }
@@ -520,16 +598,18 @@ class SightReader extends Measure {
   read(list: Sight[]): void {
     let last = null as { sight: Extract<Sight, { kind: 'hit' }>; spread: boolean } | null;
     for (const s of list) {
-      this.turn = s.board.turn || 1;
+      this.turn = (s.kind === 'double' ? s.hits[0].board : s.board).turn || 1;
       const from: number = this.ev.facts.length;
       let why = '';
       try {
+        if (s.kind === 'double') { this.ev.told.push(this.double(s)); continue; }
         const b = this.battle(s.board);
         if (s.kind === 'order') {
           const x = this.find(b, s.board, s.first), y = this.find(b, s.board, s.second);
           if (typeof x === 'string' || typeof y === 'string') why = typeof x === 'string' ? x : y as string;
           else if (x.id === y.id) why = 'the same Pokémon twice';
           else if ([x, y].some(m => ODD_ORDER.has(m.p.item) || ODD_ORDER.has(m.p.ability))) why = 'an item or ability can change the order';
+          else if (s.moves && priority(b, x.p, s.moves[0]) !== priority(b, y.p, s.moves[1])) why = 'priority';
           // Even the slowest usual points against the fastest wouldn't do it.
           else if (Math.max(...this.faster(b, x, y).like) < 0.2) why = 'unlikely';
         } else {
@@ -545,29 +625,57 @@ class SightReader extends Measure {
     }
   }
 
-  private hit(b: PSBattle, s: Extract<Sight, { kind: 'hit' }>, spread: boolean): string {
+  /** What a move does to its target there, or why that can't be said. */
+  private strike(b: PSBattle, s: Strike & { target: Seat }, spread: boolean, sash = false): { x: Who; y: Who; name: string; act: Act } | string {
     const { ev } = this, x = this.find(b, s.board, s.user), y = this.find(b, s.board, s.target), move = ev.factory.dex.moves.get(s.move);
     if (typeof x === 'string') return x;
     if (typeof y === 'string') return y;
     if (x.id === y.id) return 'the same Pokémon twice';
     if (!move.exists || move.category === 'Status') return 'no damage';
     if (SKIP_MOVES.has(move.id) || move.multihit || move.damage || move.damageCallback || move.ohko) return 'hit: move';
-    if (!(s.left < y.hp)) return 'no HP lost';
     if (y.p.volatiles.substitute) return 'Substitute';
     // It counts whoever had fainted when it came in, which a board doesn't tell.
     if (x.p.ability === 'supremeoverlord' && x.p.side.totalFainted) return 'Supreme Overlord';
     if (s.helped) x.p.volatiles.helpinghand = b.initEffectState({ id: 'helpinghand', target: x.p, multiplier: 1.5 });
-    const sash = s.left > 0 && s.left <= 1 && y.hp >= 100 && (y.p.item === 'focussash' || y.p.ability === 'sturdy');
-    const act: Act = { at: 0, user: 'x', move: move.id, spread, crit: new Set(s.crit ? ['y'] : []), type: new Map(), weak: new Set(), held: new Set(sash ? ['y'] : []), hits: [], boost: {}, bad: false, stints: {}, told: true };
-    const like = this.damage(b, x, y, act, 'y', s.left);
+    return { x, y, name: move.name, act: { at: 0, user: 'x', move: move.id, spread, crit: new Set(s.crit ? ['y'] : []), type: new Map(), weak: new Set(), held: new Set(sash ? ['y'] : []), hits: [], boost: {}, bad: false, stints: {}, told: true } };
+  }
+
+  private hit(b: PSBattle, s: Extract<Sight, { kind: 'hit' }>, spread: boolean): string {
+    const { ev } = this, y = this.find(b, s.board, s.target), sash = typeof y !== 'string' && s.left > 0 && s.left <= 1 && y.hp >= 100 && holdsOn(y.p), t = this.strike(b, s, spread, sash);
+    if (typeof t === 'string') return t;
+    if (!(s.left < t.y.hp)) return 'no HP lost';
+    const like = this.damage(b, t.x, t.y, t.act, 'y', s.left);
     if (typeof like === 'string') return like;
     // Under the right points a hit's exact per cent comes up a few times in a hundred at least.
     if (Math.max(...like) < 0.012) return 'unlikely';
-    ev.facts.push({ kind: 'hit', game: this.game, turn: this.turn, a: x.id, b: y.id, like, text: `${ev.mons[x.id].set.species} ${move.name} ${ev.mons[y.id].set.species} ${y.hp}-${s.left}${s.crit ? ' (critical)' : ''}` });
+    ev.facts.push({ kind: 'hit', game: this.game, turn: this.turn, a: t.x.id, b: t.y.id, like, text: `${ev.mons[t.x.id].set.species} ${t.name} ${ev.mons[t.y.id].set.species} ${t.y.hp}-${s.left}${s.crit ? ' (critical)' : ''}` });
     return '';
   }
 
-  private spreads(b: PSBattle, s: Extract<Sight, { kind: 'hit' }>): boolean {
+  private double(s: Extract<Sight, { kind: 'double' }>): string {
+    const { ev } = this, bs = s.hits.map(h => this.battle(h.board)), ts = s.hits.map((h, k) => this.strike(bs[k], { ...h, target: s.target }, this.spreads(bs[k], h)));
+    const bad = ts.find(t => typeof t === 'string');
+    if (typeof bad === 'string') return bad;
+    const [one, two] = ts as Exclude<typeof ts[number], string>[], from = one.y.hp;
+    if (one.x.id === two.x.id) return 'the same Pokémon twice';
+    if (!(s.left < from)) return 'no HP lost';
+    // Which of the two it held on against isn't known.
+    if (from >= 100 && holdsOn(one.y.p)) return 'it may have held on';
+    // Hurt by then, which is all the formula asks: Multiscale is over.
+    two.y.hp = Math.max(1, Math.min(99, Math.round((from + s.left) / 2)));
+    const f = this.formula(bs[0], one.x, one.y, one.act, 'y');
+    if (typeof f === 'string') return f;
+    if (one.act.move === 'knockoff' && two.y.p.item && !ev.factory.dex.items.get(two.y.p.item).megaStone) return 'Knock Off';
+    if (f.ate) two.y.p.item = '';
+    const g = this.formula(bs[1], two.x, two.y, two.act, 'y');
+    if (typeof g === 'string') return g;
+    const { like, trio } = this.both(f, g, from, s.left);
+    if (like.reduce((a, p) => Math.max(a, p), 0) < 0.006) return 'unlikely';
+    ev.facts.push({ kind: 'hit', game: this.game, turn: this.turn, a: one.x.id, b: one.y.id, c: two.x.id, like, trio, text: `${[one, two].map((t, k) => `${ev.mons[t.x.id].set.species} ${t.name}${s.hits[k].crit ? ' (critical)' : ''}`).join(' + ')} ${ev.mons[one.y.id].set.species} ${from}-${s.left}` });
+    return '';
+  }
+
+  private spreads(b: PSBattle, s: Strike): boolean {
     const t = this.ev.factory.dex.moves.get(s.move).target, up = (side: number) => b.sides[side].active.filter((p: PSPokemon) => p && !p.fainted).length;
     return isSpread(t) && up(1 - s.user.side) + (t === 'allAdjacent' ? up(s.user.side) - 1 : 0) > 1;
   }

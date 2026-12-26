@@ -1,0 +1,189 @@
+|t:|1798266967
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1772
+|player|p2|Opponent|169|1799
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798266992
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798267002
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Garchomp|Earthquake|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-immune|p2a: Charizard
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|181/204
+|-damage|p2b: Garchomp|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|193/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798267013
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|95/100
+|move|p1a: Raichu|Zap Cannon|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798267025
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|move|p1a: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|10/137
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|18/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267025
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798267035
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|7/100
+|-status|p2a: Sneasler|par
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2a: Sneasler|Dire Claw|p1b: Annihilape
+|-resisted|p1b: Annihilape|1
+|-damage|p1b: Annihilape|157/187
+|-status|p1b: Annihilape|par
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Annihilape
+|-damage|p1b: Annihilape|85/187 par
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|131/187 par|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|26/137|[from] Grassy Terrain
+|-heal|p2a: Sneasler|12/100 par|[from] Grassy Terrain
+|-heal|p1b: Annihilape|142/187 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798267046
+|move|p2b: Kingambit|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|85/187 par
+|move|p1a: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|30/100
+|-status|p2b: Kingambit|par
+|move|p2a: Sneasler|Dire Claw|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Annihilape|117/187 par|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|18/100 par|[from] Grassy Terrain
+|-heal|p1b: Annihilape|128/187 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798267046
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Garchomp|Garchomp, L50, M|96/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798267056
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Dragon Claw|p1a: Rillaboom
+|-damage|p1a: Rillaboom|103/204
+|-damage|p2b: Garchomp|86/100|[from] item: Life Orb
+|move|p1b: Annihilape|Drain Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|30/100
+|-heal|p1b: Annihilape|181/187 par|[from] drain|[of] p2b: Garchomp
+|-damage|p1b: Annihilape|158/187 par|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|-weather|none
+|-heal|p2b: Garchomp|36/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|115/204|[from] Grassy Terrain
+|-heal|p1b: Annihilape|169/187 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798267066
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-heal|p2b: Garchomp|42/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|127/204|[from] Grassy Terrain
+|-heal|p1b: Annihilape|180/187 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798267076
+|move|p2b: Garchomp|Dragon Claw|p1a: Rillaboom
+|-damage|p1a: Rillaboom|32/204
+|-damage|p2b: Garchomp|32/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Rillaboom|7/204|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|win|StockvishMetagross

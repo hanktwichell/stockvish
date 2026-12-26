@@ -1,0 +1,125 @@
+|t:|1798270137
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2241
+|player|p2|Opponent|170|2271
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798270155
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798270159
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Charizard|27/100
+|faint|p2a: Regidrago
+|move|p2b: Charizard|Heat Wave|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|184/277
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798270160
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|2
+|
+|t:|1798270162
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Garchomp|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|32/100
+|move|p2a: Garchomp|Earthquake|p1a: Regidrago|[spread] p1a,p1b
+|-activate|p2b: Charizard|move: Protect
+|-damage|p1a: Regidrago|54/277
+|-damage|p1b: Ninetales|88/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798270164
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Ninetales|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|66/100
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798270164
+|switch|p2b: Garchomp|Garchomp, L50, F|32/100
+|turn|4
+|
+|t:|1798270166
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|2
+|-damage|p2a: Farigiraf|32/100
+|-damage|p2b: Garchomp|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|57/100|[from] item: Sitrus Berry
+|faint|p2b: Garchomp
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798270168
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Regidrago|Regidrago, L50|54/277
+|move|p2a: Farigiraf|Roar|p2: Garchomp|[notarget]
+|-fail|p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798270171
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|StockvishDragonite
