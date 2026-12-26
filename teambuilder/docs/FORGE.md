@@ -656,3 +656,18 @@ The ladder version's 77.5 was the best of several, so the first row probably fla
 The new Team S's ladder rating does not rest on that bot alone: against it 55-44 (its average rating 2217), against everyone else 36-6. A plain performance rating is about the same either way (2258 ± 36 and 2264 ± 78, without the correction for the ladder's rise).
 
 **Corrected ladder lists: `meta/ladder-field-2`.** 60 teams met since Dec 26 02:00 UTC (98.8% of 2,074 games), from the Dragonite session (`engine/tools/swarm/now`, commit fd0e23edc). Items that showed are certain; the others are the likeliest from damage, speed and turn order in up to 60 of our games. On these lists the new Team S beats the strong bot's four teams 62.4% of the time in their simulator, against 55.6 ± 9.8% on the ladder, so most of the error is gone. `forge.mjs` now uses these lists by default. Older results on `ladder-field` are not comparable with new ones.
+
+**The leading teams on the corrected ladder lists (Dec 26, the Dragonite session's run).** 2,000 games a team over ten seeds against the 60 lists of `ladder-field-2`, Dragonite choosing our four, the opponents bringing the fours they really brought. Its table is at the end of `engine/docs/ENGINE.md` on its branch. The other side is played by our own engine, so read the order, not the percentages.
+
+| Team | Won | Behind the Martyrs |
+|---|---|---|
+| The Martyrs + Staraptor + Regidrago | 76.0% | |
+| New Team S (Basculegion, Regidrago) | 72.6% | 3.5 ± 2.6 |
+| Ladder list 5438 | 70.2% | 5.8 ± 1.7 |
+| Ladder list 7264 | 69.8% | 6.2 ± 3.2 |
+| Team S, Dragonite's spreads | 68.8% | 7.2 ± 3.1 |
+| Team A with Fake Out | 67.0% | 9.1 ± 4.2 |
+| Floette Goodstuff, retuned sets | 66.2% | 9.9 ± 3.2 |
+| Team A with Fake Out, retuned | 64.1% | 11.9 ± 2.6 |
+
+So the two newest teams stay on top with the hidden items corrected, and the Martyrs' lead over the new Team S is not settled. On tournament teams the two were level (76.7 and 77.5, both ± 2, `tour-field-3`). The tournament pick was not in this run.
