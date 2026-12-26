@@ -312,3 +312,21 @@ difference's interval reaches 0 or above, and at most 2.5 points under).
 
 **Development match (23:50 UTC): 374-226 against `dragonite17`, 62.3% [58.6, 66.0]**, v1.2 372 on the same games: +0.3 [-4.8, +5.5]. No harm, as asked
 (357), and no gain against this engine that shows. The final match started 23:51 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`.
+
+**Final match (04:21 UTC, Dec 26):**
+
+| Opponent | v1.3 | v1.2, same games | Difference |
+|---|---|---|---|
+| Dragonite v1.7 | 370-230, 61.7% [57.7, 65.7] | 359-241 | +1.8 [-3.6, +7.3] |
+| Tyranitar v1.6 | 377-223, 62.8% [59.3, 66.3] | 360-240 | +2.8 [-2.2, +7.8] |
+| Together | 747-453, 62.3% [59.6, 64.9] | 719-481 | **+2.3 [-1.3, +6.0]** |
+
+By the rule set beforehand v1.3 is released: not worse. **It isn't shown to be stronger either**, and it is short of 65%. By thirds of the match v1.3 won 262, 238 and
+247 of 400, v1.2 238, 238 and 243: most of the difference is in the first third, so it may well be chance.
+
+Around the match: some light conversions ran, at low priority, beside its first ten games or so. The machine restarted at 03:38 with 1,018 games played; the
+match went on from there with its memories, and a pair cut in half was played again from its start, so each side may remember one game twice.
+No fallbacks. One choice was refused for a reason the player couldn't see ("trapped"); the harness asks again, and doesn't count it as a fault. The slowest previews
+(9.0 s, 8.5 s) were both the first after a program started. This was the fourth time these 79 teams were played in a final match. Nothing was tuned on them.
+
+**The ladder on v1.2, so far (03:30 UTC):** 73-41 with Team S snow, 64%, where v1.1 won 142 of 250 (57%). It has not played since 02:25.
