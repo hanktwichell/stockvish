@@ -1881,3 +1881,6 @@ See the log at the end of this file.
     shown, takes the one shown most often (an old one, once a player changes it) and fills the rest and every spread from usage. Field B (`tools/swarm/field`) was made that way, so every
     team test against it favoured a fast Regidrago of ours. The leading teams have to be compared again on corrected lists.
 
+- Dec 26, **1.10 candidate: Commander ends when its Dondozo switches out** (found by the Metagross project, passed on by the integrator). `harness/tracker.js` ended it only when the Dondozo fainted, so a Tatsugiri that came in and jumped into
+  a Dondozo already switching out that turn stayed "commanding" for the engine, on either side. The simulator had it right. `tracker.test.js` now compares both marks with Showdown's in every game it checks, and plays 60 games of a
+  team with the pair (two wrong states without the fix, none with it). None of our teams has the pair; about 6% of saved normal-ladder games had one across the table. Always on, unlike `um` and `book=`: it corrects the state.

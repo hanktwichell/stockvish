@@ -427,6 +427,8 @@ class Tracker {
   }
 
   switchOut(m) {
+    // Commander ends when its Dondozo leaves too (it was already switching out the turn its Tatsugiri came in)
+    if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
     m.slot = null;
     m.boosts = {};
     m.volatiles = {};
@@ -832,7 +834,7 @@ class Tracker {
       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
     }
     if (m && effectId(eff) === 'commander' && kw.of) {
-      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints
+      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
       const ally = this.mon(kw.of);
       m.volatiles.commanding = {};
       if (ally) ally.volatiles.commanded = {};
