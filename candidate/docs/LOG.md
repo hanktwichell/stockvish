@@ -105,3 +105,10 @@ I expect: nothing against Salamence from its habits or our own search, 5 to 8 po
 ### Results so far (08:07 UTC)
 - `menu`, their real choice always on our menu: 50.2% +- 3.2 (600 games). Closed by the rule (under +3), but its upper end is +3.4: **not shown**, not "no effect".
 - `sal_mg`, Salamence v1.1's network and search against n122, 100 steps each: 52.7% +- 3.4 (600 games). Not shown.
+
+### Results (08:19 UTC)
+- `tell25_t50`, their move told right 1 time in 4 (+0.21 nats a turn), trusted **half**: **48.8% +- 3.4** (600 games). At full trust it was 49.0%. So partial trust doesn't rescue it: between two searching engines,
+  information as good as our best real predictor's is worth nothing we can see. Upper end +2.2: closed by the rule for engine-like opponents. The human-like opponents come next.
+  `tell10_t50` is taken off the list: it could only show less.
+- `all_known`, closed sheets, their sets and back two known against six guesses at them: **60.8% +- 3.4** (600 games; I expected 60-62). The guesses had the item right 59%, an unseen move 73%, the whole set 39% and a back Pokemon 43% of the time.
+  That is the ceiling of all hidden-set work: about 11 points. How much of it better guessing can reach is what `sets60` and `blind30` ask.
