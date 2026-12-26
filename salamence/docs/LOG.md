@@ -330,3 +330,74 @@ No fallbacks. One choice was refused for a reason the player couldn't see ("trap
 (9.0 s, 8.5 s) were both the first after a program started. This was the fourth time these 79 teams were played in a final match. Nothing was tuned on them.
 
 **The ladder on v1.2, so far (03:30 UTC):** 73-41 with Team S snow, 64%, where v1.1 won 142 of 250 (57%). It has not played since 02:25.
+
+## Version 1.4: what ladder opponents bring (Dec 26)
+
+**A model of their picks** (`src/habit.rs`, `train/habit.py`, `nets/habit.json`). v1.3 expects at preview a strong player who isn't exact, moved by earlier games.
+Fitted instead on 13,673 ladder games: each of the 90 options from its weight in the network's preview game, its win chance against our mix and against a plan at random,
+and small vectors per species (whom it leads with, sits beside, what it makes of the two teams). Mean log chance of what they showed (all four as far as seen / the leads):
+
+| | Late (1,860 games) | New opponents (1,333) |
+|---|---|---|
+| blind | -4.41 / -2.71 | -4.36 / -2.71 |
+| v1.3's idea | -4.07 / -2.46 | -4.14 / -2.55 |
+| **the pick model** | **-3.10 / -1.87** | **-3.65 / -2.28** |
+
+The size and epoch were picked on these two sets, four sizes and 16 epochs.
+
+**With the memory of earlier games** (Salamence's 413 late games, all four): v1.3's way (own games, `mw=0.9/4`) -2.94; games of all our engines and
+`mw=0.9/8@0.8` -2.32; the pick model as well, and earlier games trusted from 6 on (12 before) **-2.17**.
+
+**What that is worth**, by the network's own win chance of our pick against what they did bring (`bin/pick odds=`), points a game more than v1.3's way:
+
+| | Late | Salamence's late games | New | Under 5 own games |
+|---|---|---|---|---|
+| shared memory alone | +1.3 ± 0.3 | +0.7 ± 0.5 | +1.0 ± 0.2 | +0.9 ± 0.4 |
+| pick model and shared memory, lean 0.5 to 0.75 | +1.7 ± 0.3 | +1.0 ± 0.5 | +2.0 ± 0.3 | +2.1 ± 0.6 |
+| **the same, lean 0.5 to 0.9** | **+2.2 ± 0.3** | **+1.4 ± 0.6** | **+2.5 ± 0.3** | **+2.2 ± 0.6** |
+
+Against someone who knew our plan and answered it perfectly the last one would lose 5.6 to 8.0 points to the plain game (v1.3's way 0.9 to 2.3). Judged by our own
+network, like v1.3's numbers: a reason to try it.
+
+Also in v1.4: main's harness as of `1d1c9eba4` and later (a switch in the middle of a turn no longer ends it, items swapped by Trick, likelier stat points from earlier games), and
+four changes for the app that leave play as it was (same 200 simulator games, choice for choice).
+
+**Rule for the development match, set beforehand** (04:50 UTC): v1.3's 600 development games against `dragonite17` (v1.3 won 374, v1.2 372), each side with its own memory of the
+match, as there is no shared one for it. As for v1.3 the change is for ladder opponents, so it only has to do no harm: at least 359 wins (2.5 points under v1.3). Then the final
+match on the locked teams against both engines, on v1.3's games: released if the difference is at most 2.5 points under and its interval reaches 0.
+
+### Versus on v1.2 (Dec 26, 05:49 UTC)
+Our 15 teams, 2,250 games closed and 2,025 open (sets of three) against each. v1.1's score on the same pairings in brackets.
+
+| Opponent | Closed | Open |
+|---|---|---|
+| Dragonite v1.8 | 1,354-896, **60.2%** ± 2.3 (47.9; +12.3 ± 3.2) | 1,196-829, **59.1%** ± 2.0 (55.8; +3.3 ± 2.7) |
+| Tyranitar v1.9 | 1,289-961, **57.3%** ± 2.0 (47.7; +9.6 ± 3.2) | 1,188-837, **58.7%** ± 2.1 (53.4; +5.3 ± 2.5) |
+
+No fallbacks. Against Tyranitar 57.2% in rounds 1-5 and 57.3% in 6-10: v1.1's fall as Tyranitar's memory filled (50.0 to 45.5) is gone. In sets of three first games improved
+most; later games against Dragonite stand at 57.0%, so the weights of the memory in sets are worth a look. `versus/results/salamence11` to `14`.
+
+**v1.4's development match (06:02 UTC): 386-214 against `dragonite17`, 64.3% [60.6, 68.0]**, no trouble; v1.3 374 on the same games: +2.0 [-3.2, +7.2]. The rule asked for 359. The final
+match started 06:03 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`, program built from `a2f16218e`,
+`SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9"`, memory `mw=0.9/8@0.8:own:op:bk` of the match itself.
+
+### v1.4's final match (Dec 26, 06:03 to 10:34 UTC)
+Locked teams, 2 s / 8 s, unprepared, 300 pairs each, the same games as v1.3's and v1.2's.
+
+| Opponent | v1.4 | Score | Interval | v1.3, same games | Difference |
+|---|---|---|---|---|---|
+| Dragonite v1.7 | 370-230 | 61.7% | 58.1-65.3 | 370 | +0.0 [-5.2, +5.2] |
+| Tyranitar v1.6 | 374-226 | 62.3% | 58.9-65.8 | 377 | -0.5 [-5.3, +4.3] |
+| Together | 744-456 | 62.0% | | 747 | **-0.2 [-3.8, +3.3]** |
+
+Against v1.2's 719: +2.1 [-1.5, +5.7]. No trouble in 1,200 games; slowest move 2.36 s, preview 8.6 s. By thirds of the match v1.4 won 243, 239 and 262, v1.3 262, 238 and 247: after 400
+games it was 4.8 points under, after 800 2.2.
+
+By the rule set beforehand v1.4 is released: not worse. **It isn't stronger against engines**, and it is short of 65%. What it learned is what ladder opponents bring; an engine isn't one.
+The locked teams have now been played in five final matches, so v1.5 needs fresh ones beside them.
+
+**The shared memory by itself** (10:45 UTC), with the release's own build from a clean checkout and its ladder settings (`by=salamence:mw=0.9/8@0.8:own:op:bk`, `pv=7200`): a file of 18,764 public ladder games
+(anonymous ids; 1,009 opponents with their teams, 15 MB, built in 11 s). 24 games against stand-ins for the 12 opponents it knows best (their six and the sets they showed, stat points made up, played by
+Dragonite v1.7 without memory), two programs on one file while a third added 300 games: no trouble, all 18,788 games in the file afterwards, slowest move 2.2 s, preview 7.5 s, saving a game 0.4 s. For
+the best known (1,298 games) the engine got their leads from all our bots' games and as its own results only Salamence's with that team, 2 of about 300. The score, 10-14, says nothing: half were with a
+development team that the network itself gives about 30%.

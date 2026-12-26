@@ -7,19 +7,23 @@ simulator, the reading of Showdown's state and the harness are `engine/`'s.
 In real Showdown: closed sheets, 2 s a move, 8 s of preview, 600 paired games against each on 79 teams it was never trained or tuned
 on, not prepared for the opponent. Intervals are 95%, over pairs.
 
-| Opponent | v1.0 won-lost | Score | Interval | v1.2 won-lost | Score | Interval | v1.3 won-lost | Score | Interval |
-|---|---|---|---|---|---|---|---|---|---|
-| Dragonite v1.5 | 393-207 | **65.5%** | 61.9-69.1 | | | | | | |
-| Dragonite v1.6 | 370-230 | **61.7%** | 57.9-65.4 | | | | | | |
-| Dragonite v1.7 | 329-271 | **54.8%** | 51.1-58.5 | 359-241 | **59.8%** | 56.4-63.3 | 370-230 | **61.7%** | 57.7-65.7 |
-| Tyranitar v1.2 | 361-239 | **60.2%** | 56.8-63.5 | | | | | | |
-| Tyranitar v1.3 | 366-234 | **61.0%** | 57.5-64.5 | | | | | | |
-| Tyranitar v1.6 | 324-276 | **54.0%** | 50.2-57.8 | 360-240 | **60.0%** | 56.4-63.6 | 377-223 | **62.8%** | 59.3-66.3 |
+| Opponent | v1.0 won-lost | Score | Interval | v1.2 won-lost | Score | Interval | v1.3 won-lost | Score | Interval | v1.4 won-lost | Score | Interval |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dragonite v1.5 | 393-207 | **65.5%** | 61.9-69.1 | | | | | | | | | |
+| Dragonite v1.6 | 370-230 | **61.7%** | 57.9-65.4 | | | | | | | | | |
+| Dragonite v1.7 | 329-271 | **54.8%** | 51.1-58.5 | 359-241 | **59.8%** | 56.4-63.3 | 370-230 | **61.7%** | 57.7-65.7 | 370-230 | **61.7%** | 58.1-65.3 |
+| Tyranitar v1.2 | 361-239 | **60.2%** | 56.8-63.5 | | | | | | | | | |
+| Tyranitar v1.3 | 366-234 | **61.0%** | 57.5-64.5 | | | | | | | | | |
+| Tyranitar v1.6 | 324-276 | **54.0%** | 50.2-57.8 | 360-240 | **60.0%** | 56.4-63.6 | 377-223 | **62.8%** | 59.3-66.3 | 374-226 | **62.3%** | 58.9-65.8 |
 
 It beat all it played, but **the target isn't met**: 65% against each of Dragonite v1.5 and v1.6 and Tyranitar v1.2 and v1.3, with the
-interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 600 games; v1.2 and v1.3 haven't played those four. Preparing for
+interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 600 games; v1.2 and later haven't played those four. Preparing for
 the opponent didn't help v1.0 (736 of 1,200 against 738 of the same games without). Dragonite v1.7 and Tyranitar v1.6 played their
 ladder settings, with their memory of earlier games.
+
+**v1.4** expects at team preview what ladder opponents bring, from a small model of their picks and from their earlier games, also those against our
+other engines (one memory for all). It too is made for the ladder. On the same 1,200 games it won 744 and v1.3 747: -0.2 [-3.8, +3.3] points, so **level
+with v1.3 against engines**; against v1.2's 719 it is +2.1 [-1.5, +5.7].
 
 **v1.3** no longer expects only best play from the opponent: it leans, up to half, on a network of what ladder opponents choose, trained on
 17,446 public ladder games. It is made for the ladder, not for engines. On the same 1,200 games it won 747 and v1.2 719: +2.3 [-1.3, +6.0]
@@ -46,18 +50,21 @@ expect less of it against someone met for the first time. Where the same two tea
   again by search until the time is up; with `learn=1`, what a search changes also moves the plans like it. What it makes of their
   options is kept, to guess who they have in the back.
 - **Earlier games** (`src/past.rs`): what this opponent led and brought before counts beside the game's own answer, more with every game
-  and never more than three quarters; plans of ours that did well or badly against them gain or lose a little; on turn 1 it leans
+  and never more than three quarters (v1.4: nine tenths); plans of ours that did well or badly against them gain or lose a little; on turn 1 it leans
   toward what they opened with. It also reweighs the guessed sets until they agree with how common each item and move is.
+- **What people bring** (`src/habit.rs`, `habit=ladder`): how ladder opponents pick their four and their leads, fitted to 17,446 public games
+  (`train/habit.py`, `nets/habit.json`). The preview counts on it by half (`wont=0.5`), more with every earlier game.
 - **Opponent model** (`people=NET`): how likely the opponent plays like the people of NET, like an engine that expects people, or like our
-  own policy, from what it does. v1.3 plays with `people=ladder` (`nets/ladder.bin`, what ladder opponents chose), at most half
+  own policy, from what it does. v1.3 and v1.4 play with `people=ladder` (`nets/ladder.bin`, what ladder opponents chose), at most half
   (`cap=0.5`). A network fitted to one opponent goes in the same place.
 
 ## Running it
 Build with the machine's own instructions, or it is several times slower: `RUSTFLAGS="-C target-cpu=native" cargo build --release`.
 `target/release/salamence-engine` speaks the command protocol of `engine/docs/ARCHITECTURE.md`, so the harness plays it with
-`eng:2000:cts:pv=8000:ad:mem=FILE:mw=0.9/4:own:op:bk:tp=TEAMS:path=.../salamence-engine` and `SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5`. `$SAL_NET`: another network than `nets/salamence.bin`; `$SAL_SET`:
+`eng:2000:cts:pv=8000:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=TEAMS:path=.../salamence-engine` and
+`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9` (v1.4). `$SAL_NET`: another network than `nets/salamence.bin`; `$SAL_SET`:
 settings as `key=value:key=value` (`src/player.rs`; also `worlds=`, `pworlds=`). It uses one core.
-`mem=FILE:mw=0.9/4:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness; `past=0` and `mend=0` in `$SAL_SET`
+`mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness and shared with our other engines; `past=0` and `mend=0` in `$SAL_SET`
 turn off the engine's use of it and the mending of guesses. On the ladder the file holds names: never in the repository.
 
 ## Training it (`train/`)

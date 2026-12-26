@@ -1,0 +1,164 @@
+|t:|1798283022
+|gametype|doubles
+|player|p1|Opponent|170|2264
+|player|p2|StockvishDragonite|170|2247
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Registeel, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798283041
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Registeel|Registeel, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798283044
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Regidrago|Earth Power|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|64/100
+|move|p1b: Registeel|Body Press|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1b: Registeel|70/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798283046
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Regidrago|Earth Power|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|36/100
+|move|p1b: Registeel|Body Press|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|3/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|39/100
+|
+|-heal|p1b: Registeel|42/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798283049
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-fail|p1b: Registeel|unboost|[from] ability: Clear Body|[of] p1b: Registeel
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1b: Indeedee|Psychic Seed
+|-boost|p1b: Indeedee|spd|1|[from] item: Psychic Seed
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Psychic Terrain
+|move|p1a: Regidrago|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|50/192
+|
+|upkeep
+|turn|4
+|
+|t:|1798283051
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798283053
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|5
+|
+|t:|1798283055
+|switch|p1a: Registeel|Registeel, L50|42/100
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Registeel|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-resisted|p1a: Registeel|1
+|-damage|p1a: Registeel|19/100
+|move|p2a: Basculegion|Liquidation|p1a: Registeel
+|-damage|p1a: Registeel|0 fnt
+|faint|p1a: Registeel
+|
+|upkeep
+|
+|t:|1798283056
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|6
+|
+|t:|1798283058
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|58/100
+|-damage|p1b: Indeedee|58/100
+|move|p2a: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|upkeep
+|
+|t:|1798283058
+|switch|p1a: Regidrago|Regidrago, L50|39/100
+|turn|7
+|
+|t:|1798283061
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|17/100
+|faint|p1a: Regidrago
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798283063
+|move|p1b: Indeedee|Helping Hand|p1: Regidrago|[notarget]
+|-fail|p1b: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|win|StockvishDragonite

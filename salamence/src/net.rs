@@ -104,9 +104,11 @@ impl Part { #[inline] pub fn at(&self, s: usize, i: usize) -> &[f32] { let k = (
 impl Net {
     pub fn load(path: &str) -> std::io::Result<Net> {
         let mut ones = vec![]; let mut off = 0;
-        for p in path.split('+') { let mut o = One::load(p)?; o.off = off; off += o.dynw.o; ones.push(o) }
+        for p in path.split('+') { let mut o = One::from_bytes(&std::fs::read(p)?); o.off = off; off += o.dynw.o; ones.push(o) }
         Ok(Net { ones })
     }
+    /// A network from the bytes of its file, where there are no files.
+    pub fn from_bytes(d: &[u8]) -> Net { Net { ones: vec![One::from_bytes(d)] } }
     pub fn see(&self, b: &Battle, st: &mut Store) -> Seen { self.see_many(&[b], st).pop().unwrap() }
     pub fn see_many(&self, bs: &[&Battle], st: &mut Store) -> Vec<Seen> {
         let mut v: Vec<Seen> = bs.iter().map(|b| Seen { snap: snap(b, st, |m| self.ones.iter().flat_map(|n| n.card(m)).collect()), parts: Vec::with_capacity(self.ones.len()) }).collect();
@@ -150,8 +152,7 @@ impl Net {
     }
 }
 
-fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> {
-    let d = std::fs::read(path)?;
+fn read(d: &[u8]) -> HashMap<String, (Vec<usize>, Vec<f32>)> {
     let mut p = 0;
     let mut u = |n: usize| { let r = &d[p..p + n]; p += n; r.to_vec() };
     let num = |b: Vec<u8>| u32::from_le_bytes(b.try_into().unwrap()) as usize;
@@ -165,12 +166,12 @@ fn read(path: &str) -> std::io::Result<HashMap<String, (Vec<usize>, Vec<f32>)>> 
         let v = u(c * 4).chunks(4).map(|b| f32::from_le_bytes(b.try_into().unwrap())).collect();
         out.insert(name, (shape, v));
     }
-    Ok(out)
+    out
 }
 
 impl One {
-    pub fn load(path: &str) -> std::io::Result<One> {
-        let mut m = read(path)?;
+    fn from_bytes(d: &[u8]) -> One {
+        let mut m = read(d);
         let big = m.contains_key("qkv.0.weight");
         // PyTorch keeps linear weights as out × in; ours are in × out
         let none = || Mat { i: 0, o: 0, w: vec![] };
@@ -207,7 +208,7 @@ impl One {
         let (t1b, t2b, valb) = if big.is_some() { Default::default() } else { (b("t1.bias"), b("t2.bias"), b("val.bias")) };
         let net = One { off: 0, t: t1.o, u: t2.o, p: po.o, e: pe.o, stat1b: b("stat1.bias"), stat2b: b("stat2.bias"), t1b, t2b, valb, pb: b("po.bias"), pd: b("pair"), species, item, ability, stat1, stat2, dynw, t1, t2, val, pu, pc, pt_own, pt_foe, po, pl, pe, mvec, mproj, mw, big };
         assert!(net.t <= MAXT && net.u <= MAXT && (net.big.is_some() || net.t1.i == 6 * net.dynw.o + NF) && net.dynw.i == ND && net.po.i == NO && net.e <= 16, "network of another shape");
-        Ok(net)
+        net
     }
 
     /// What a set contributes to its Pokémon's vector.
