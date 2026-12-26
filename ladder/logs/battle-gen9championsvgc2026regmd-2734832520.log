@@ -1,0 +1,209 @@
+|t:|1798323487
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1930
+|player|p2|Opponent|170|1856
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798323496
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798323503
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Sneasler
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|78/155
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798323507
+|move|p1b: Sneasler|Dire Claw|p2b: Farigiraf
+|-damage|p2b: Farigiraf|54/100
+|-status|p2b: Farigiraf|psn
+|move|p1a: Dragonite|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Staraptor|79/100
+|-damage|p2b: Farigiraf|32/100 psn
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|57/100 psn|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|5/155
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-damage|p2b: Farigiraf|45/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798323511
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|58/100
+|
+|upkeep
+|
+|t:|1798323512
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798323515
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Primarina|Moonblast|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|38/100
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798323518
+|move|p2b: Primarina|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Dragonite|151/168
+|-damage|p1b: Basculegion|167/210
+|-damage|p2b: Primarina|90/100|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|22/100
+|move|p1a: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Staraptor|26/100
+|-damage|p2b: Primarina|9/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|6
+|
+|t:|1798323522
+|move|p1b: Basculegion|Aqua Jet|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1a: Dragonite|Heat Wave|p2a: Staraptor
+|-damage|p2a: Staraptor|11/100
+|move|p2a: Staraptor|Brave Bird|p1a: Dragonite
+|-damage|p1a: Dragonite|63/168
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798323522
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|45/100 psn
+|turn|7
+|
+|t:|1798323525
+|move|p2b: Farigiraf|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Basculegion|[spread] 
+|-activate|p1a: Dragonite|move: Protect
+|-activate|p1b: Basculegion|move: Protect
+|
+|-damage|p2b: Farigiraf|32/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798323528
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|109/207
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-damage|p2b: Farigiraf|20/100y psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798323528
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|63/168
+|turn|9
+|
+|t:|1798323530
+|move|p1a: Kingambit|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|49/100
+|move|p2b: Farigiraf|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|9/168
+|cant|p2a: Regidrago|flinch
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-damage|p2b: Farigiraf|7/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798323532
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2b: Farigiraf|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|
+|-damage|p2b: Farigiraf|0 fnt|[from] psn
+|faint|p2b: Farigiraf
+|
+|win|StockvishMetagross
