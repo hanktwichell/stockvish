@@ -1867,4 +1867,10 @@ See the log at the end of this file.
   already holds the Scarf at about 95% after two or three games with three of its teams (from turns where both moved, carried from game to game); with the fourth 53-91%, now 90-96%.
   - The rival's Regidrago holds a Choice Scarf with all four teams: never two moves in one stay and never Life Orb damage in 99 games. The rebuilt sheets the preview book and its test
     used say Life Orb or Dragon Fang, so our Scarf one always moved first there: the book was worked out against wrong teams, and has to be made again.
+  - With each opponent's sheet taken from all of v1.9's games against it, the simulator agrees with what happened: after turn 1 against the rival it expects 59.0% where the real
+    next positions are worth 57.5 (-1.5 ±6.3); with the sheets read from single games it was 74.8 against 59.6 (-15.2 ±5.0). Over all turns against the rival -1.2 ±1.2 (was -3.6 ±1.2),
+    against the others +0.3 ±0.8. (`offeval real --judge eval --unseen 1`, one turn simulated, against the value network at the position that came.)
+  - **`tools/logs/field_sheets.js`** makes such sheets for a whole opponent list of `ladder-opponents.py --field`, from its last 60 games. That script only knows the items that were
+    shown, takes the one shown most often (an old one, once a player changes it) and fills the rest and every spread from usage. Field B (`tools/swarm/field`) was made that way, so every
+    team test against it favoured a fast Regidrago of ours. The leading teams have to be compared again on corrected lists.
 
