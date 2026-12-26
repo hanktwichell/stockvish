@@ -50,7 +50,7 @@ rounds below. Open sheets: 675 sets of three, 2,025 games a match. Closed sheets
 
 Dragonite v1.9 mends what the engine is told of the battle and remembers what a game showed of an opponent's stat points; its own test against v1.8 was level (50.9% ± 2.3).
 What it learns from the other bots' games on the ladder is left out here: every memory starts empty. Tyranitar v1.10 judges positions with a network taught by the results of quick
-games; it beat v1.9 849-751 in its own test.
+games; it beat v1.9 849-751 in its own test. Its program plays through v1.9's harness, as in that test: the harness of its commit has Dragonite v1.9's changes, which aren't its own.
 
 ## Salamence v1.2 against Dragonite v1.8 and Tyranitar v1.9
 

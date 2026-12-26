@@ -7,10 +7,10 @@ cd "$(dirname "$0")" || exit 1
 W=$1; N=data/candidates
 exec 9>/tmp/versus-salamence17.lock; flock -n 9 || { echo "already running"; exit 1; }
 export SHOWDOWN_DIR=$W/sd/pokemon-showdown A=$W/d19/engine B=$W/s12/engine A_KEY=dragonite B_KEY=salamence TEAMS=../teams.txt OUT=${OUT:-.}
-# Dragonite's closed-ladder settings: v1.8's with the memory weights of v1.9 (engine/docs/STATUS.md). Salamence's settings are those of its salamence/docs/HANDOFF.md, with its new memory of the opponent.
+# Dragonite's closed-ladder settings: the same as v1.8's, as its session asked; its weights for the memory shared by the ladder bots don't fit a match. Salamence's settings are those of its salamence/docs/HANDOFF.md, with its new memory of the opponent.
 # Those that remember the opponent do so for the whole match, one memory for each half of the pairings
 export ROUNDS=10 SPLIT=2
-export A_SPEC="eng:2000:cts:pv=8000:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=ENGINE:op:hb:tp=$W/book/book.json:own:rp=$N/reply_v17.json:ag=1"
+export A_SPEC="eng:2000:cts:pv=8000:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=ENGINE:op:hb:tp=$W/book/book.json:own:rp=$N/reply_v17.json:ag=1"
 export B_SPEC="eng:2000:cts:pv=8000:ad:mem=MEM:mw=0.9/4:own:op:bk:tp=$W/book/book.json:path=$W/s12/salamence/target/release/salamence-engine"
 export SAL_SET=floor=1:pfloor=1:learn=1   # what v1.2 needs (salamence/docs/HANDOFF.md)
 [ -n "$MINUTES" ] && export UNTIL=$(($(date +%s) + MINUTES * 60))
