@@ -22,15 +22,15 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 
 | | Lever | With perfect knowledge | Reachable against engines | Against human-like bots | Hours | Odds I keep it |
 |---|---|---|---|---|---|---|
-| 1 | **Plan for an opponent who can't see our sets** | – | closed sheets +2.8 ± 3.6 over itself@@OPEN@@; nothing shown against Dragonite (-2.5 ± 9) | not measured | 45 | 35% |
+| 1 | **Plan for an opponent who can't see our sets** | – | closed sheets +2.8 ± 3.6 over itself on new seeds, open sheets +0.7 ± 2.4; nothing shown against Dragonite (-2.5 ± 9) | not measured | 45 | 35% |
 | 2 | **Teach the network that says who is winning from finished games** | +4.5 ± 6.4 on new seeds | Tyranitar v1.10 in Showdown: +3.1 ± 2.4 over itself, nothing shown against others | not measured | 60 | 15% |
-| 3 | **Draw at random only when our move is a Protect** (for bar 2) | | exploiter 59.2 → 56.2 (-3.0 ± 3.9); cost 0.8 ± 4.4 | not measured | 25 | 15% |
+| 3 | **Draw at random only when our move is a Protect** (for bar 2) | | an exploiter with an exact copy falls from 59.2 to 56.2 (-3.0 ± 3.9); it costs us 0.8 ± 4.4 | not measured | 25 | 15% |
 | 4 | Learn this opponent's habits | +34 | +0.2 ± 4.6 | +1.1 ± 1.5 on top of a general model of people, which v1.3 has (+3 to +6 without one) | 20 | 10% |
 | 5 | Memory: what we learned from our own first turns | | untested in Salamence | +1.0 ± 0.7 a game on replays (Tyranitar) | 25 | 10% |
 | 6 | Guess hidden sets better | +10.8 ± 3.4 | @@SETS@@; all four already read damage, speed and items; choices not made: untested | not measured | 30 | 10% |
 | 7 | Longer or exact endgames | | +4.0 ± 3.2, but at 2 s we already search that deep | not measured | 15 | 10% |
 
-**Closed at our scale:** training on only what a player can know (49.1 ± 0.9 against its twin); learning to play from results (50.1 ± 0.8 after 480,000 games); a network trained to beat one engine (47.3 ± 3.5 inside the search), so I ran no league; noticing that we are being read (takes over 200 games); moves the search never considers (@@WIDE@@).
+**Closed at our scale:** training on only what a player can know (49.1 ± 0.9 against its twin); learning to play from results (50.1 ± 0.8 after 480,000 games); a network trained to beat one engine (47.3 ± 3.5 inside the search), so I ran no league; noticing that we are being read (takes over 200 games); moves the search never considers (longer lists: -1.5 ± 4.5 against Salamence, -3.7 ± 2.7 against human-like play).
 **No for now:** longer thinking (0.5 to 2 s: 50.9 ± 4.2, not shown); more hardware, unless it is enough to train hundreds of times more, as the Stratego and StarCraft programs did; more human data (no larger set found); preview that learns from results and best-of-three memory (v1.3 has both; no gain from more of either was shown).
 **Better use of the hours?** For your ladder rating, yes: a better team gained 5.9 ± 3.1 and tuned spreads about 4, in simulation with Dragonite playing. Nothing here has shown as much. It can't help bars 1 to 5, where both sides share teams.
 
@@ -44,7 +44,7 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 **Lever 2 gets a kill test too,** half a day: teach the network from 600,000 quick games, then play it against the present one inside the full search, 1,200 simulator games. It goes on only if the lower end is above 50%. I can't show that it would do better than Tyranitar's, hence 15%.
 **Likeliest way all this fails:** three earlier levers like lever 1 looked better in the simulator and none was shown at full time. Step 1 is the cheapest check. If two levers in a row fail, I stop and tell you the ceiling.
 
-**First ladder build** (the manager says you want one early; the integrator plays it, not me): the base plus lever 1, if step 1 doesn't drop it. If it does, I have nothing worth playing yet. Earliest: early Dec 27 UTC, after the base match (5 hours), the build (about 4) and a health check against three older engines (600 games, 2 hours). It shares its team and hours with Salamence v1.3, 250 games each. That can show faults, how real players behave, and differences above 15 points, nothing finer. Details: `LADDER.md`.
+**First ladder build** (the manager says you want one early; the integrator plays it, not me): the base plus lever 1, if step 1 doesn't drop it. If it does, I have nothing worth playing yet. Earliest: early Dec 27 UTC, if you have accepted the final test by then, after the base match (5 hours), the build (about 4) and a health check against three older engines (600 games, 2 hours). It shares its team and hours with Salamence v1.3, 250 games each. That can show faults, how real players behave, and differences above 15 points, nothing finer. Details: `LADDER.md`.
 
 ## 5. The final test
 `FINAL_TEST.md` has the exact commits, sizes, exploiters and pass marks. One build with one settings line plays every part. Teams come from events after the freeze; their fingerprint is published before the first game.

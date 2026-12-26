@@ -52,7 +52,8 @@ When the engine works out the opponent's reply, 30% of the weight goes to a vers
 | Lab, 60% of the weight, the same new seeds | 54.5 ± 3.7 |
 | On record: Metagross in Showdown, 0.5 s a move, this **together with** better set guesses, against itself, 1,000 games | 52.6 [49.8, 55.4] |
 | On record: the same two together, against Dragonite v1.8, 200 games | -2.5 [-11.6, +6.6] |
-@@BOPEN@@
+| Lab, hiding only our sets, not our back two (first seeds and new ones, 1,200 games) | 54.2 ± 2.5; the same as hiding both (-0.3 ± 3.3), so this simpler half gets built |
+| **Lab, open sheets**, where only our back two are hidden, 1,200 games | 50.7 ± 2.4: no lead |
 - Judged on the new seeds alone it is not shown. Alone it has never been played in Showdown.
 - Metagross v0.2 already plays this way with closed sheets. The other three don't.
 - **Warning from the record:** three earlier levers that also answer a guessed opponent looked better in the simulator, and none was shown at full time: Metagross's `lean` (up at 400 search steps, 42.8 ± 3.4 at 1,600), Salamence's ladder model against engines (+2.3 [-1.3, +6.0]), and its models fitted to one engine.
@@ -108,7 +109,7 @@ The judge is the network that says who is winning.
 ## 11. Moves never considered, endgames, deeper search
 - Their real choice always on our list (lab, against a twin): 50.2 ± 3.2. Closed there, but against a twin only 4% of their choices are missing from our list; it is 14% against Salamence and 21 to 38% against human-like bots.
 - On record: longer lists for both sides at 1,600 steps 48.3%, against 49.5% on the same games (600); longer lists for theirs at full time -3.2 [-9.3, +2.8].
-@@WIDE@@
+- Lists twice as long for both sides (lab): -1.5 ± 4.5 against Salamence v1.1 and **-3.7 ± 2.7** against the model of ladder players, although their real move was then missing half as often (18.5% of turns, not 37.8%). Closed.
 - 1,600 steps against 100 (lab, 200 games): 61.5 ± 5.9. Beyond our real thinking time no gain is shown: Salamence at 2 s against 0.5 s 50.9 ± 4.2; Metagross at 5 s against Salamence at 2 s 45.0 [40.9, 49.1], against 49.2 at 2 s each.
 - 1,600 steps only in endgames of five Pokémon or fewer (lab): 54.0 ± 3.2, but we already search that deep. Whether 12,800 helps there is still to be played. On record Dragonite's exact endgames are worth about 1 point against people and were level between engines (296-304).
 

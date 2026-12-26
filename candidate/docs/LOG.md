@@ -314,3 +314,11 @@ It stays on the list as a lead, but it can't carry bar 2 alone: at a true 56 the
 
 ### Playouts as a judge, one turn ahead, on new seeds (10:31 UTC): holds by its rule, smaller
 `roll32_731`, `_732`: 59.0% +- 7.8 and 50.0% +- 10.1, together **54.5% +- 6.4** (200 games). With the first run (58.0) 56.2% +- 4.1 over 400. The rule (both sets together with the lower end above 50, the new one alone above 53) is met. Read by the new seeds it is +4.5 +- 6.4, which alone would not be shown. It is the ceiling of a better judge one turn ahead, not what a taught network would reach.
+
+### Lever 1 with open sheets, and which half of it carries the gain (10:47 UTC)
+- `bopen`, open sheets, the pictured opponent reads our sheet but not our back two: 51.2% +- 3.4 and 50.2% +- 3.4, together **50.7% +- 2.4** over 1,200 games. Not a lead (52 needed), not closed either (upper end 53.1). As I expected: with open sheets there is almost nothing left for them not to know. Lever 1 stays a closed-sheet lever.
+- `bsets`, closed sheets, the pictured opponent knows our back two but not our sets: 55.5% +- 3.5 and 52.8% +- 3.5, together 54.2% +- 2.5; on the same 1,200 games -0.3 +- 3.3 against hiding both. So the gain comes from the hidden sets. By the rule (not behind by more than 1 point) **the simpler half is what gets built**.
+- `blind1600` therefore tests that half (`bback=1`). Changed before the run started, the rule stays: 1,200 games, under 50% drops lever 1.
+
+### Longer lists of moves (10:47 UTC): closed
+32 of our and 28 of their choices instead of 16 and 14, the same 100 steps. `wide_sal` 49.0% +- 3.2, on the same games -1.5 +- 4.5. `wide_hm` 87.2% +- 2.5, **-3.7 +- 2.7**: worse, although their real choice was now off the list on 18.5% of the turns instead of 37.8%. The search spreads itself thinner than the extra moves are worth. On record it was the same at 1,600 steps and at full time.
