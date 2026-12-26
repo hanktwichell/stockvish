@@ -184,9 +184,42 @@ A slider from **Speed** to **Depth** in the top bar, as on chess sites, instead 
 - **Elsewhere:** team preview plays more quick games, and reviews take this long a turn, 10 s at most, because they ask about every turn. The built-in search has three depths, not a clock, so with it the slider shows Fast, Normal or Deep.
 - **Wording.** The page doesn't promise that more time plays better. Our tests don't show it.
 
+## Why this lead
+
+The first part of the coach (`src/engine/lead-coach.ts`, `POST /api/lead-coach`). It explains the preview's pick with the same quick games, but gives all of `weights` to the opponent's plans with one lead, so each of their likely leads gets games of its own.
+
+- **Two sets of games.** A scan of all 90 plans finds the ones worth judging. The numbers shown come only from new games, so a plan isn't flattered by the luck that got it picked.
+- **"Clearly better" is a paired test.** Both plans play the same dice, and the difference must be 2.6 standard errors from zero, because many are compared. Close plans aren't listed.
+- **A cause has to be tested.** Fake Out, Tailwind, Intimidate and the like are swapped for the likeliest other move or ability and the same games are replayed. Only a clear loss is called a reason. A Mega's ability isn't tried, as it changes when it evolves.
+- **Win chances are scaled** with `realChance()`. A part's worth is the difference between two scaled win chances, not a slope: the scale bends too much for that.
+- **Limits.** The players in these games look one turn ahead. The scale was fitted to whole picks, not to moves taken away, so read a reason's size as a guide.
+
+## Guided review
+
+The second part of the coach (`src/engine/guided.ts`, `POST /api/jobs/guided-review`). It takes a review's costliest turns and has the player choose before showing anything.
+
+- **A second look.** The worst-looking turns are partly bad plays and partly the engine misjudging. Up to five are searched again for four times as long, and up to three that still give up clear ground become stops. All numbers come from that second look. It is the same engine, so a blind spot it has at any length stays.
+- **More than one right answer.** Every play within the Good limit of the best counts as right. The options are in alphabetical order, so the order gives nothing away.
+- **The smallest fix.** Of the plays as good as the best, the one that changes least of what was played names the kind of slip (`classifyMistake()`) and picks the damage facts.
+- **Your own team.** `withOwnTeam()` uses the pasted team when it has every move and item the game showed. Otherwise the review guesses your sets, and could recommend a move you don't run, so the page says so. The ordinary review uses it too.
+- **Hindsight.** The review knows what the opponent's Pokémon showed later in the game. The page says so.
+- **Your puzzles** (`vgc.myPuzzles`, this browser only) keep each stop with its options and scores, so they need no engine. They come back after 1, 3, 7 and 21 days, and a miss starts again.
+
+On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. In a third look, three times as long again, 14 of the 14 stops were still mistakes and the recommended play was still within the limit in 13.
+
+## The Coach tab
+
+`web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
+
+- **Opening book.** The best runs among recent top-cut teams with full lists, eight at most, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
+- **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
+
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
+
+The Engine project's build (`engine/web/dist`) isn't in git, so it can be older than the engine. `build:web` then stops and says what to run, rather than put the site back to an old engine.
 
 | Piece | Desktop app | Web build |
 |---|---|---|
@@ -641,7 +674,8 @@ A game's last turn has no screen of choice after it, so nothing is read there bu
 
 With both teams' sheets, a watched match gives away stat points as a replay does ([Their stat points](#their-stat-points)). `src/engine/watch-hits.ts` turns each turn into the same `Sight`s that people type in on the Battle Assistant.
 
-- **HP shows only between turns.** So a turn has two HP numbers for each Pokémon, and the game's lines between them. A hit counts only if it alone explains what its target lost. For that, every Pokémon's turn must have been read, no other attack can have hit the target, and sandstorm, burns, Leftovers and the like must be known exactly. If an attack could have been aimed two ways, both have to give the same answer.
+- **HP shows only between turns.** So a turn has two HP numbers for each Pokémon, and the game's lines between them. A hit counts only if it, alone or with one other, explains what its target lost. For that, every Pokémon's turn must have been read, no other attack can have hit the target, and sandstorm, burns, Leftovers and the like must be known exactly. If an attack could have been aimed two ways, both have to give the same answer.
+- **Struck twice, only the sum is known.** It still says something, so it's one fact about three Pokémon (`Sight` kind `double`, `Fact.c`): the chance of the HP left after both, going through every HP the first hit can have left. Spreads that come to the same attack, or the same defenses and HP, are taken together (`Trio`); all combinations of three Pokémon's spreads would be too many. Left out: Focus Sash or Sturdy at full HP, items and abilities that a first hit sets off (`BETWEEN`), moves whose power goes by the target's HP, and three hits or more.
 - **When in doubt, nothing.** A wrong fact does more harm than ten right ones do good. A turn whose weather, terrain, screens or Trick Room don't end up as the next screen shows them is left out. So is a Pokémon that may have Mega Evolved unread. Moves that swap items or abilities end the reading for that game.
 - **Turn orders are easier.** They come from the order of the lines: moves of the same priority, two switches, two Mega Evolutions.
 - **Both sides are unknown.** Someone who plays knows their own points. Someone who watches knows neither side's, so `/api/match-points` works out both (`both`). If the players sit the other way round in the next game, its sights are turned round (`flipped`).
