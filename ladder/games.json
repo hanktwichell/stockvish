@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:50:04.502Z",
+ "updated": "2026-12-26T22:51:24.381Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734843006",
+   "date": "2026-12-26T22:48:10.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1896,
+   "ratingAfter": 1909,
+   "oppRating": 1799,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Dragonite",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Metagross",
+    "Regidrago",
+    "Sneasler",
+    "Indeedee-F",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Whimsicott",
+    "Charizard",
+    "Indeedee-F"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734843006",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734843006.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734843006.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734842985",
    "date": "2026-12-26T22:48:06.000Z",
