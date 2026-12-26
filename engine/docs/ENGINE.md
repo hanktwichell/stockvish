@@ -1769,3 +1769,16 @@ See the log at the end of this file.
   points; the two ran one after the other, and the last 40 games had the corrected memory (26-14).
 - Dec 26, **v1.9 is finished.** With the exact spec and a shared memory of 17,671 games (995 opponents and teams, 19 MB: read in 0.3 s, written in 0.2 s) six games against regulars' teams ran without an error,
   2.0 to 2.1 s a move and 8.1 s at preview. All tests pass (harness 69, 3 skipped; cargo).
+- Dec 26, **both matches of v1.9 against v1.8 were unfair to v1.9: its test build was the quick one** (`lto=off`, 16 codegen units), v1.8's the full one. Same commands, same time: 26,600 simulations a move for v1.8, 19,500 for v1.9
+  (-27%), 40% fewer at switches, 34% fewer previews played out. Built alike the two are equally fast (within 5%). So the 50.9% ±2.3 of 1,200 closed games, and the best-of-three result that made us look (open sheets, 500 ms: 47.9% ±3.8 of
+  480 sets, 47.8% ±2.5 of 1,165 games), are floors. The best-of-threes are being played again with the full build. Rule: a binary for a match against another version comes from `cargo build --release` without any `CARGO_PROFILE_*`.
+- Dec 26, **second round of teams, finished: none beats the new Team S** (real search, 16 new seeds, 3,008 games a team). Points against the new Team S, field B / tournament lists / both (each ±3.3 / ±3.5 / ±2.4): ladder list 1239 with
+  Dragonite's sets -2.0 / -4.4 / **-3.1**; list 188 -5.9 / -4.7 / -5.3; list 1519 -5.0 / -8.0 / -6.4; list 6424 -5.7 / -8.3 / -7.0. The new Team S is again ahead of Team S with Dragonite's spreads: +8.0 / +6.1 / **+7.1**, after +7.8 ±2.0
+  in the first round. List 1239 (Raichu Y, Alolan Ninetales, Registeel, Incineroar, Basculegion, Regidrago) is the second-best team: +3.9 ±2.4 over that Team S, while untuned it was at -2.4 ±2.0 in the first round.
+- Dec 26, **is there more to learn from our own results?** (18,470 ladder games of all our engines, walked forward in order.) Learning from them works: v1.8 opened with the lead pair its past results liked best in 64% of the 494 games
+  with at least eight earlier ones of the same two teams, v1.5 (without `own`) in 29%, and v1.8 won 7.7 points more than those pairings had given before, v1.5 3.9. Then what it could still
+  gain, forecasts of each game from the ones before it: adding our other engines' results, our other teams' and other opponents' with the same six at reduced weight does nothing (log loss 0.65063 against 0.65066; six
+  sets of weights). Its settings are right: over 10,575 games a point of forecast is worth 1.20 ±0.13 real ones (Dragonite 1.20 ±0.14), and larger plan effects or faster or slower fading all predict worse. (Counting the
+  fours as seen in the game makes that 1.6: games won quickly show fewer of our Pokémon. The check above uses the leads only.) So `own` stays as it is.
+- Dec 26, **not tried again: a model of each regular's choices on every turn.** The network that was told who the opponent is (Dec 24) predicted regulars much better and played no better, and habits after turn 2 were worth +0.1
+  [-0.4, +0.6]. Predicting people better isn't where the next points are.
