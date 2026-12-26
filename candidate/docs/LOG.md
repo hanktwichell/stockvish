@@ -453,3 +453,9 @@ Data, teaching, choice and kill test now run one after the other as soon as the 
 - No illegal move, fallback, timeout or crash in any of the 1,200 games.
 - The machine restarted at 15:54 UTC in the middle of the open half. 152 whole pairs and Salamence's memory files were on disk; the same command went on from there. The two games being played then were played anew; no pair is half old, half new.
 - Previews: up to 8,455 ms, above the 8 seconds of bar 6. The candidate needs the 6.8 s budget, as agreed.
+
+### Lever 2 in Salamence: built, checks passed, data started (17:09 UTC)
+1. **The win chance in training is the one in play**: off by 0.17 points on average with every Pokemon standing (at most 0.6), 0.09 with some gone (at most 1.3), 0.09 on replacements (140 positions). That is the size of the 16-bit rounding in play (0.31, 0.11 and 0.14 when the trainer rounds too).
+2. **`val=` with Salamence's own network plays exactly the same games as no `val=`**: every score and every length alike, in 6 pairs with drawn fours at 300 steps (seed 901) and in 30 pairs with own previews at 100 steps and no preview clock (seeds 902 and 903, once on one side and once on both).
+3. How far off Salamence's judge is, before and after: comes with the test positions, below.
+Command: `T=(public teams) bash lab/judge_sal.sh W BIN`: data (seed 12), rate, `J0`, `J0.5`, then the mark on seed 22.
