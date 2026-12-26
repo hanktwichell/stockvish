@@ -1,0 +1,176 @@
+|t:|1798265626
+|gametype|doubles
+|player|p1|Opponent|102|1868
+|player|p2|StockvishMetagross|265|1904
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798265646
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798265670
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798265690
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|76/100
+|cant|p1b: Raichu|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-heal|p1b: Raichu|82/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798265713
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|36/100
+|
+|-heal|p1b: Raichu|88/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798265713
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798265721
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|24/100
+|move|p1b: Raichu|Zap Cannon|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Raichu|30/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|47/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798265721
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|5
+|
+|t:|1798265727
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Arcanine|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Arcanine|Flare Blitz|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-heal|p1a: Gholdengo|53/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798265732
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798265735
+|move|p2a: Salamence|Draco Meteor|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|21/100
+|-unboost|p2a: Salamence|spa|2
+|move|p2b: Arcanine|Head Smash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|10/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|35/100|[from] item: Sitrus Berry
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] p2a,p2b
+|-damage|p2a: Salamence|0 fnt
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Salamence
+|move|p1b: Incineroar|Parting Shot|p2b: Arcanine
+|-unboost|p2b: Arcanine|atk|1
+|-unboost|p2b: Arcanine|spa|1
+|
+|t:|1798265736
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|30/100|[from] Parting Shot
+|
+|upkeep
+|turn|8
+|
+|t:|1798265738
+|move|p1b: Raichu|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

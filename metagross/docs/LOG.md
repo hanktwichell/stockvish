@@ -176,3 +176,41 @@ Hardware: 4 Xeon vCPUs at 2.1 GHz with AMX, 16 GB, no GPU. "In the simulator": `
 - 5 s readings at about 100 pairs against Salamence open (SEED=dev): ours 5 s against 2 s, floor=1 44.5% [38.3, 50.7] (C); default draw 45.5% [40.0, 51.1] (D); 5 s each, floor=1 **42.0% [35.8, 48.2]** (E; 49.2% at 2 s each on these pairs). Longer thinking favours Salamence, as its self-scaling said.
 - near=0.0002 readings at 100 pairs: Tyranitar 56.5%, Dragonite 56.9%, Salamence 43.5%. Between the default and floor=1 again.
 - Match machines compared with bench (B, C, D, E and the lead): same processor class, 22 to 28 us a judged position; no machine explains C's lower readings.
+- Tuned exploiter against floor=1, 2,000 paired games (simulator, steps=100, seed 199; exploiter branch c67acfec6): **57.5% ± 1.9** (51.4% ± 1.9 against the default draw, same pairs and responder). Bar 2 (55%) is not met by likeliest-move play; Hank chose it knowing this.
+- near=0.0002 against Tyranitar open, full time, 200 pairs (F, fe11c3813): 58.0% [53.8, 62.2]; -3.8 ± 5.7 to floor=1 on the same pairs. **Dropped.**
+- 1,600 steps each against Salamence, simulator, 600 games each, same pairs: default 48.5% ± 3.2, floor=1 49.5% ± 3.6, lean=0.6 **42.8% ± 3.4**. lean dropped for long searches; floor=1 level at 100, 400 and 1,600 steps.
+- Loss analysis (branch claude/project-thread-236kob, metagross/analysis): no single leak. Salamence's move is off our 14-choice list on 12% of turns (23% on turn 1), where we lose 3.0 ± 3.1 points of win chance (not shown); theirs=24 under test.
+- near=0.0002 finals, full time, open, 200 pairs: Dragonite 60.5% [56.4, 64.6] (A; -0.2 to floor=1), Salamence 45.5% [41.4, 49.6] (B; -3.8 [-9.3, +1.8] to floor=1). Dropped.
+- Ladder memory, first result (branch claude/project-thread-7u8udd cd20c2279; `mem=FILE:bk:own:` in the harness spec, `past=1:own=1:recall=1` in the engine; off by default): fast closed Showdown against Dragonite v1.8 with its own memory, six returning teams, 300 pairs each: without 51.7% [48.1, 55.2], with **59.3% [55.8, 62.8]**, paired **+7.7 [+2.7, +12.6]**. Tyranitar and full time running.
+- 5 s finals against Salamence open, 200 pairs each, SEED=dev, clean: ours 5 s against 2 s with floor=1 **45.0% [40.9, 49.1]** (C, ef4f4a64b), with the default draw 46.8% [42.6, 50.9] (D, 2c89556eb); 5 s each with floor=1 46.0% [41.6, 50.4] (E, f03e5cc8e). **Extra time buys nothing on Showdown; time stays at 2 s.** Steps do arrive (simulator mirror: 2.75 times the steps at 750 ms against 300 ms), and in steps 1,000 against Salamence's 400 is 53.7% ± 3.3 (+3.0 ± 4.2 over 400 each).
+- 6-layer network from scratch, net 14 (15,000 steps): 50.1% ± 2.9 against n122 at 400 steps (800). Level, training goes on.
+- Exploiter gain by situation (first reading): turns where we protect carry +5.6 of 7.4 points, turns where our top share is under 60% carry +5.8. Keys pmix= and sure= built on the exploiter branch, tests running.
+- Hank said yes to the ladder for 7c52c5f27 (07:33 UTC); passed to the integrator on PR 3.
+- Ladder memory against Tyranitar v1.8 (fast closed, six returning teams, 300 pairs an arm, e635cc4bd): without 55.7% [51.9, 59.5], with **65.8% [62.5, 69.2]**, paired **+10.2 [+5.5, +14.9]**. Without memory we fall from 60% to 48.5% over the match as it learns us. Full time: Dragonite on the memory machine, Tyranitar on machine F.
+- Loss analysis, update (236kob 5ebe34ea3): theirs=24 at 400 steps 47.9% against 49.7% (same 1,200 pairs), no gain; at full time on Showdown 44.6% at 101 pairs (A). Level with Salamence at 400 and 1,600 steps on every cut.
+- Long thinking (gap thread): voi=0.03 50.2% ± 3.4 in a 1,000-step mirror; past about 1,000 steps the search sits at its own noise floor (two 10,000-step searches agree on the likeliest move 55% of the time). Three networks averaged (n122, n110, n156) against n122 alone at 1,000 steps: 56.4% after 250 games, not yet a claim.
+- theirs=24 against Salamence open, full time, 200 pairs (A, bf92e4137): 46.0% [41.7, 50.3], -3.2 [-9.3, +2.8] to floor=1. mine=24:theirs=24 at 1,600 steps in the simulator: 48.3% against 49.5% (600). **Dropped.** Loss analysis closed with "no leak to patch" (236kob 41bd32f3b, metagross/analysis/README.md).
+- floor=1 against Salamence, full time, 200 pairs each: closed with beliefs SEED=dev3 **50.2% [45.9, 54.6]** (F, 5215d172b; pooled closed about 50.1% over 1,200); open SEED=dev3 on B with the tip build **51.7% [47.1, 56.4]** (d6b586188; two Salamence timeouts during a machine stall, 51.3% without those four pairs). C had 44.8% on the same pairs with build 20d7d371f: paired +7.0 [+0.9, +13.1]. Build or machine: B replays with the old build, C replays SEED=dev with the tip.
+- Three networks averaged against one, 1,000 steps: 52.7% ± 3.4 (600). Not worth three times the network cost.
+- Training on likeliest-move self-play (azj29w 901230833; `greedy=P` in bin/gen, off by default): fine-tuned n122 on 100,000 greedy=0.9 games against the same on drawn games 47.8% ± 3.0; against n122 50.6% ± 2.9 (800 each, 400 steps). **No gain.** Note: bin/gen draws from the whole strategy (floor 0) plus 3% random moves.
+- Machines agree: C with the tip build on SEED=dev 49.0% [44.9, 53.1] against B's 49.2% (paired -0.2 [-6.1, +5.6]); median 3,954 steps a move at full time. Open against Salamence, tip build, SEED=dev4 (D): 47.0% [42.2, 51.8].
+- Dragonite closed with beliefs, SEED=dev2 (E, 51d6a085a): 55.0% [50.5, 59.5]; pooled with SEED=dev 56.9% over 800 games.
+- pmix=0.15 (only who protects is drawn): exploiter 54.7% ± 2.7 (1,000; floor=1 58.1% on the same games). Against Salamence pending (first run did not reach the key).
+- Started: the exploiter's frozen responder (tuned on n122 only) played against Salamence in the simulator.
+
+## Development stopped, 10:19 UTC Dec 26 (Hank: "okay let's can development then")
+
+Final state. Metagross stays a **candidate**: the final test was never run, because the bar was not in reach.
+- Engine: commit 7c52c5f27 on claude/project-thread-2b542r, network n122 as nets/metagross.bin, likeliest-move play (floor=1) by default, 2 s a move. This build is with the integrator for the ladder (Hank's yes 07:33 UTC, PR 3).
+- Standing on dev teams, real Showdown, full time, clean: Dragonite 61.1% open (800 games), 56.9% closed (800); Tyranitar 61.8% open, 60.0% closed (400 each); Salamence level: open 47.7% (1,200, old build) and 49.0, 51.7, 47.0% (tip build, 400 each), closed about 50.1% (1,200).
+- Bar 2 not met by choice: the exploiter scores 57.5% ± 1.9 against likeliest-move play (51.4% against the default draw). Half-way rules (pmix=0.15 54.7%, sure=0.6 54.3%, on the exploiter branch 9w83p1) were not yet measured against Salamence.
+- Varied panel: 87.3% ± 1.3 against Salamence's 85.3% ± 1.4.
+- No gain from: more time (5 s), wider or narrower menus, long-search options, three networks, 6-layer network (51.3% ± 2.8 at net 30, unfinished), richer inputs, deeper-search or likeliest-move self-play, tie rule (tiep +1.0 ± 3.1).
+
+Unfinished, in order of promise:
+1. Ladder memory (branch claude/project-thread-7u8udd, e635cc4bd or later; harness spec `mem=FILE:bk:own:`, MG_SET `belief=1:blind=0.3:past=1:own=1:recall=1`): +7.7 and +10.2 points at fast time against Dragonite and Tyranitar with returning teams. Full-time checks were running (memory thread: Dragonite; machine F: Tyranitar, results/f-memory-full-t18-*). Not merged into the lead branch, not sent to the integrator.
+2. Closed-sheet set knowledge (branch claude/project-thread-236kob, be667e5a4 or later, metagross/analysis): n122 knowing the true sets against n122 with beliefs read 61.6% ± 5.2 after 258 games; the per-unknown ceilings (items, moves, abilities, back two, stat points) were queued.
+3. The exploiter's frozen responder played against Salamence (asked of the azj29w machine, not started or just started).
+4. Machine check: B replaying SEED=dev3 with build 20d7d371f (C had 44.8% there, B's tip build 51.7%).
+
+To resume: read this log and metagross/docs/FINAL_TEST.md (still says MS=2000 and default settings; update it for likeliest-move play before any final test), set up matches with versus/setup.sh as in match/README, merge the branches above after review. Each swarm thread pushed its own branch with a README of its results.

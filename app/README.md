@@ -90,6 +90,15 @@ Each result shows:
 
 **Test against** picks who the simulated games are against: the field forecast for the next major (real teams with their real sets, the default where there is one), or recent top cuts and teams drawn from usage.
 
+### Coach
+
+One thing to do next, and one place to start:
+
+- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better.
+- **Train:** your own puzzles from those reviews, the daily puzzle, or a turn from a top-rated game.
+- **Prepare:** **Make my opening book** finds your lead against eight teams, hardest first, with the lead of theirs to watch for. The teams are real ones that together look like what the next major should bring ([how](docs/META.md)); a regulation without a forecast has teams from its majors or recent top cuts. It takes about a minute.
+- **Your progress:** reviewed games, and habits once a slip has come up five times over three games. It stays in this browser.
+
 ### Meta
 
 - **What people will bring** to the next major: each Pokémon's share of teams with a likely range, next to the last major and the latest week online.
@@ -126,6 +135,7 @@ It says how unusual the choices are, never that somebody cheated: don't accuse a
        - **Book** is a usual, sound first turn. **Miss** lets a winning position go to about even.
        - Brilliant, Great and Book need Stockvish Dragonite, which knows how people play.
      - Each turn shows the engine's preferred play and an overall accuracy score.
+     - **Guided review** has you play your costliest turns again before it shows what was better and why. They come back later under **Your puzzles**. Paste your team first, so it only suggests moves you run.
      - An **eval graph** plots how good the position was turn by turn, with the brilliant and great moves, misses, mistakes and blunders marked. Click a point to load that turn.
      - **Board** on any turn loads it onto the battle board.
    - **Puzzle: guess the play** loads a random turn from a top-rated game, from the winner's side. You pick among the engine's best plays and the play the player really made, shuffled. Then you see every option's engine value. It's 2 points for the engine's pick and 1 for the player's, with a running score in this browser. **Puzzle from this game** does the same with the loaded replay. **Daily puzzle** is the same game and turn for everyone that day (UTC). Only your first answer counts, and it keeps a streak.
@@ -149,7 +159,7 @@ It says how unusual the choices are, never that somebody cheated: don't accuse a
      - Showdown games: load the replay of any game of the match and press **Save all … games to notes** (or **Save to notes** for just one). They count from then on.
      - Games you play elsewhere: under the board, open **Their stat points** and add what you see, such as "their Incineroar's Flare Blitz on your Garchomp, leaving 43%" or "their Garchomp moved before your Kingambit". Adding a hit also sets the HP on the board. If something can't be right with the board as it stands, it says so and leaves it out.
      - Team preview and best moves then play up to three likely spreads of each Pokémon, each as often as it's likely. The table lists them. In our tests that made moves in games 2 and 3 slightly better ([measured](docs/BENCHMARKS.md#what-the-engine-does-with-them)). Damage numbers and speeds use the one in the middle. A tick box turns that off. Everything stays in this browser.
-2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a win chance and the alternatives. In Champions regulations all 90 ways to bring and lead play thousands of quick games against what people tend to bring with the opponent's team. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**.
+2. **Analyse team preview.** You get the recommended 4 to bring and 2 to lead, with a win chance and the alternatives. In Champions regulations all 90 ways to bring and lead play thousands of quick games against what people tend to bring with the opponent's team. You also see the opponent's likely picks and a 1-on-1 matchup grid with damage numbers. Click **Start with this** to set up the board. **Game plan** turns the preview into a one-page plan for the matchup: your bring and lead, plan B, their likely leads, the speed order, and for each of their Pokémon your answers, its big hits on your four, and who it outspeeds. **Print** it or **Copy as text**. **Why this lead** (Champions regulations, with Stockvish Dragonite) plays the recommended lead against each lead they're likely to open with. It shows your win chance against each, the weak spot and what does better there, the biggest hits both ways, and which parts of the lead matter: Fake Out, for example, is only called a reason if winning gets clearly harder without it.
 3. **Battle board.** Set what's on the field:
    - Position of each Pokémon (left / right / bench / not brought)
    - HP %, status and stat boosts
@@ -195,7 +205,7 @@ Under the graph the page tells the story of the match, and adds to it turn by tu
 - **Turning points:** the up to three turns that moved the bar most, with what happened in them ("Garchomp used Earthquake: Gholdengo fainted") and how both sides' plays were marked. Click one to go to that moment.
 - **Every play:** what each side did each turn, marked Brilliant to Blunder as in the game review, with what the engine would have played. A play is only marked if the video showed enough of it. One the engine hadn't thought of is marked a little later, once it has had time to look. Marks need Stockvish Dragonite; the turning points don't.
 
-**Stat points.** If both teams' sheets are there, the page also reads how much each hit took and who moved first. That gives away the stat points the sheets hide, more with every game of the match. Open **Stat points** under the story to see the likely range of each stat for both teams. The eval bar uses them from then on; a tick box turns that off. Damage only counts when the video shows exactly which hit caused it, which is about 4 hits in 10.
+**Stat points.** If both teams' sheets are there, the page also reads how much each hit took and who moved first. That gives away the stat points the sheets hide, more with every game of the match. Open **Stat points** under the story to see the likely range of each stat for both teams. The eval bar uses them from then on; a tick box turns that off. Damage only counts when it's clear which hits caused it, which is about half of them. Two hits on the same Pokémon in one turn count together.
 
 **Who won?** When the game is over, the page says who won, in which turn and with how many Pokémon left, and marks the last turn too. It goes by the faints it read. If the video doesn't tell, as with a forfeit or a cut at the end, it asks you. **Who won?** under the teams says so at any time, and **Not right?** changes it. Over several games it keeps the score.
 
@@ -234,6 +244,9 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Closed sheets | `src/engine/worlds.ts` | Samples several plausible opponent scenarios (sets, unrevealed back Pokémon) consistent with what has been revealed, and averages over them. |
 | Team preview | `src/engine/preview.ts` | Builds a damage/speed 1-on-1 matrix and scores all 90 × 90 bring/lead combinations. Solves that matrix game, then plays simulated games between the strongest picks. |
 | Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
+| Coach tab | `web/coach.js` | What to do next, the opening book, puzzles and habits. |
+| Guided review | `src/engine/guided.ts` | A review's costliest turns, searched again for longer, as questions with the answer hidden. |
+| Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
 | Salamence | `salamence/`, `src/engine/salamence-worker.ts` | Stockvish Salamence's best move in the Engine's worker, built to `web/salamence.wasm` (`npm run build:salamence` after changing `../salamence`) |

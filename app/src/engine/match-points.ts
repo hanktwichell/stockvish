@@ -7,7 +7,8 @@
 import { Battle, STATS, type PokemonSet, type PSBattle, type StatID, type StatsTable } from '../ps.ts';
 import type { SetFactory } from '../data/sets.ts';
 import { samePokemon } from './replay-board.ts';
-import { MatchEvidence, type Sight, type SpreadWeight } from './spread-evidence.ts';
+import type { Board } from './types.ts';
+import { about, MatchEvidence, type Sight, type SpreadWeight } from './spread-evidence.ts';
 
 /** A game of the match: its log and which player you were, or what was told or watched of it (`flipped`: with the sides the other way round). */
 export type PlayedGame = { log: string; side?: 0 | 1 } | { sights: Sight[]; flipped?: boolean };
@@ -74,7 +75,9 @@ export function fewSpreads(all: SpreadWeight[], k: number): { w: number; evs: St
 
 /** The same thing seen from the other side of the table. */
 function flip(s: Sight): Sight {
-  const board = { ...s.board, mine: s.board.opp, opp: s.board.mine }, seat = <T extends { side: 0 | 1 }>(x: T): T => ({ ...x, side: (1 - x.side) as 0 | 1 });
+  const turned = (b: Board): Board => ({ ...b, mine: b.opp, opp: b.mine }), seat = <T extends { side: 0 | 1 }>(x: T): T => ({ ...x, side: (1 - x.side) as 0 | 1 });
+  if (s.kind === 'double') return { ...s, target: seat(s.target), hits: s.hits.map(h => ({ ...h, board: turned(h.board), user: seat(h.user) })) as typeof s.hits };
+  const board = turned(s.board);
   return s.kind === 'hit' ? { ...s, board, user: seat(s.user), target: seat(s.target) } : { ...s, board, first: seat(s.first), second: seat(s.second) };
 }
 
@@ -89,7 +92,7 @@ export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[]
   const slack = f.champions ? 2 : 16, most = f.champions ? 32 : 252, widen = ([lo, hi]: [number, number]): [number, number] => [Math.max(0, lo - slack), Math.min(most, hi + slack)];
   const calc: PSBattle = new Battle({ formatid: f.formatId });
   const team = (side: 0 | 1) => [mine, opp][side].map((set, i): MonPoints => {
-    const before = start[side], after = end[side], id = ev.mons.findIndex(m => m.side === side && m.index === i), facts = ev.facts.filter(x => x.a === id || x.b === id), known = after[i].spreads.length === 1 && STATS.some(s => (sets[side][i].evs?.[s] || 0) > 0);
+    const before = start[side], after = end[side], id = ev.mons.findIndex(m => m.side === side && m.index === i), facts = ev.facts.filter(x => about(x).includes(id)), known = after[i].spreads.length === 1 && STATS.some(s => (sets[side][i].evs?.[s] || 0) > 0);
     const base = f.dex.species.get(set.species).baseStats, value = (stat: StatID, points: number) => calc.spreadModify(base, { ...set, level: 50, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, [stat]: points } })[stat] as number;
     const ranges = STATS.map((stat): StatRange => {
       const [points, usual] = [after, before].map(w => widen(range(w[i].spreads.map(x => ({ v: x.evs[stat], w: x.weight })))));

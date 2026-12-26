@@ -966,26 +966,28 @@ Do best moves get better when the engine knows this? On positions from matches o
 
 Can the Watch tab learn the points from the screens alone? Real matches of bots were shown to it as a video would: HP only when players choose, and the game's lines in between. The comparison is the full battle log, which has the HP after every hit.
 
-**What it reads.** 179 matches, 434 games, 3,440 turns:
+**What it reads.** 169 matches, 410 games, 3,262 turns:
 
 | | Full log | Screens and lines |
 |---|---|---|
-| Hits | 6,216 | 2,546 (41%) |
-| Turn orders | 4,763 | 3,540 (74%) |
+| Hits | 5,908 | 2,941 (50%) |
+| Turn orders | 4,496 | 3,326 (74%) |
 
-The largest group left out, about 23% of all hits, landed on a Pokémon that was hit twice in the same turn: the screen only gives the sum. Next come attacks whose target isn't clear.
+Of the hits, 526 are pairs on the same Pokémon in one turn, of which the screen only gives the sum. Before those were read it was 41%. The largest group left out now is attacks whose target isn't clear.
 
 **What it knows from that.** Stat points off per Pokémon, the spread in the middle, with neither side's points known:
 
-| After | Usual points | Screens and lines | Full log |
-|---|---|---|---|
-| 1 game | 19.2 | 19.5 | 18.6 |
-| 2 games | 19.4 | 19.2 | 17.3 |
-| 3 games | 19.5 | 18.6 | 16.5 |
+| After | Usual points | Screens, single hits only | Screens, pairs too | Full log |
+|---|---|---|---|---|
+| 1 game | 19.3 | 19.6 | 19.6 | 18.7 |
+| 2 games | 19.5 | 19.3 | **18.7** | 17.3 |
+| 3 games | 19.5 | 18.7 | **18.1** | 16.7 |
 
-**The ranges on the page.** On 131 matches, 94% of all ranges held the real number, and 86% of those the page lists because the match has narrowed them (1,599 of 1,861): HP 76%, Speed 85%, Attack 91%, Defense 91%, Sp. Atk and Sp. Def 95%.
+The pairs bring it 0.53 ±0.35 points closer after two games and 0.60 ±0.51 after three (95%, on the same matches), and nothing measurable after one. After three games the screens now give half of what the full log does; it was under a third.
 
-**What the bar gains.** 364 positions from 202 matches, Dragonite at 0.9 seconds a side. Only one team's points are known to us, so only that team's were learned, and the other kept the usual ones throughout. Points of win chance off the bar that knows the real ones (the mean of two runs):
+**The ranges on the page.** On 255 matches, 94% of all ranges held the real number, and 87% of those the page lists because the match has narrowed them (3,401 of 3,924): HP 77%, Speed 86%, Attack 93%, Defense 89%, Sp. Atk 93% and Sp. Def 94%.
+
+**What the bar gains.** Measured before pairs were read, and not again since: they should add less than this test can tell apart. 364 positions from 202 matches, Dragonite at 0.9 seconds a side. Only one team's points are known to us, so only that team's were learned, and the other kept the usual ones throughout. Points of win chance off the bar that knows the real ones (the mean of two runs):
 
 | | Positions | Usual points | Learned from earlier games | Learned up to this turn |
 |---|---|---|---|---|

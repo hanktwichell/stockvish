@@ -8,7 +8,7 @@
  */
 import { toID, type PokemonSet } from '../ps.ts';
 import type { SetFactory } from '../data/sets.ts';
-import type { Sight, Seat } from './spread-evidence.ts';
+import type { Sight, Seat, Strike } from './spread-evidence.ts';
 import type { Stat } from './battle-text.ts';
 import type { Mon, WatchState } from './watch.ts';
 import type { Told } from './watch-story.ts';
@@ -33,6 +33,10 @@ const HP_ITEMS = new Set(['shellbell', 'stickybarb', 'enigmaberry', 'aguavberry'
 const HP_MOVES = new Set(['substitute', 'shedtail', 'bellydrum', 'clangoroussoul', 'filletaway', 'curse', 'painsplit', 'steelbeam', 'mindblown', 'chloroblast', 'explosion', 'selfdestruct', 'mistyexplosion', 'highjumpkick', 'jumpkick', 'axekick', 'supercellslam', 'pollenpuff', 'aquaring', 'ingrain', 'wish', 'strengthsap', 'endure', 'finalgambit', 'memento', 'healingwish', 'lunardance', 'destinybond', 'revivalblessing']);
 /** Their power goes by the user's HP. */
 const OWN_HP = new Set(['eruption', 'waterspout', 'dragonenergy', 'reversal', 'flail']);
+/** Their power goes by the target's HP. */
+const FOE_HP = new Set(['brine', 'hardpress', 'crushgrip', 'wringout']);
+/** Items and abilities a first hit sets off, giving HP or changing what the second one does. */
+const BETWEEN = new Set([...HP_ITEMS, 'focussash', 'focusband', 'keeberry', 'marangaberry', 'luminousmoss', 'airballoon', 'stamina', 'weakarmor', 'watercompaction', 'colorchange', 'disguise', 'iceface']);
 const PINCH = new Set(['blaze', 'overgrow', 'torrent', 'swarm', 'defeatist']);
 const STATUS_POWER = new Set(['hex', 'infernalparade', 'venoshock', 'barbbarrage', 'smellingsalts', 'wakeupslap', 'facade']);
 const SCREEN_BREAKERS = new Set(['brickbreak', 'psychicfangs', 'ragingbull']);
@@ -249,18 +253,27 @@ export function sightsOf(factory: SetFactory, formatId: string, state: WatchStat
   const fits = ways.filter(w => targets.every(m => { const l = lost(m), by = w.get(m) || []; return l === null || (l ? by.length > 0 : by.every(a => a.nothing || !a.one || a.act.hints.some(t => t.kind === 'hit'))); }));
   if (!fits.length) return out;
   const shaken = (m: Now) => m.mon.was!.status !== m.mon.status && !m.fainted;
+  /** One of the hits a Pokémon took, or null if there's more to it than the board shows. `two`: another one hit it in the same turn. */
+  const strike = ({ act: a, one }: typeof attacks[number], m: Now, two: boolean): Strike | null => {
+    const x = a.who, crits = a.hints.filter(t => t.kind === 'crit'), named = crits.some(t => id(t.who) === m.key);
+    if (crits.some(t => !t.who) && !one && a.up.filter(o => o !== x).length > 1) return null;
+    if (x.ability === 'parentalbond' || a.move.flags.charge || (OWN_HP.has(a.move.id) || PINCH.has(x.ability)) && x.mon.was!.hp !== x.mon.hp || x.ability === 'flashfire' && a.move.type === 'Fire') return null;
+    if (vague.has(x)) return null;
+    if (shaken(x) || shaken(m) && STATUS_POWER.has(a.move.id) || x.mon.was!.rough && (OWN_HP.has(a.move.id) || PINCH.has(x.ability))) return null;
+    if (!calm[x.side] && a.move.category === 'Physical') return null;
+    if (SCREEN_BREAKERS.has(a.move.id) && ['reflect', 'lightScreen', 'auroraVeil'].some(w => (m.side ? a.board.opp : a.board.mine)[w as Wall])) return null;
+    if (two && FOE_HP.has(a.move.id)) return null;
+    return { board: a.board, user: seat(x), move: a.move.name, ...(named || (one && crits.length) ? { crit: true } : {}), ...(a.helped ? { helped: true } : {}) };
+  };
   for (const m of targets) {
     const v = after.get(m), by = fits[0].get(m) || [];
-    if (v == null || !lost(m) || by.length !== 1 || !fits.every(w => { const x = w.get(m) || []; return x.length === 1 && x[0] === by[0]; })) continue;
-    const { act: a, one } = by[0], x = a.who, crits = a.hints.filter(t => t.kind === 'crit'), named = crits.some(t => id(t.who) === m.key);
-    if (crits.some(t => !t.who) && !one && a.up.filter(o => o !== x).length > 1) continue;
-    if (x.ability === 'parentalbond' || a.move.flags.charge || (OWN_HP.has(a.move.id) || PINCH.has(x.ability)) && x.mon.was!.hp !== x.mon.hp || x.ability === 'flashfire' && a.move.type === 'Fire') continue;
-    if (vague.has(x) || vague.has(m)) continue;
-    if (shaken(x) || shaken(m) && STATUS_POWER.has(a.move.id) || x.mon.was!.rough && (OWN_HP.has(a.move.id) || PINCH.has(x.ability))) continue;
-    if (!calm[x.side] && a.move.category === 'Physical') continue;
-    if (SCREEN_BREAKERS.has(a.move.id) && ['reflect', 'lightScreen', 'auroraVeil'].some(w => (m.side ? a.board.opp : a.board.mine)[w as Wall])) continue;
-    // Something it did, or that was done to it, between this and the end of its turn may count too.
-    out.push({ kind: 'hit', board: a.board, user: seat(x), move: a.move.name, target: seat(m), left: v, ...(named || (one && crits.length) ? { crit: true } : {}), ...(a.helped ? { helped: true } : {}) });
+    // Of two hits the sum is known, which still says something; of three hardly anything.
+    if (v == null || !lost(m) || !by.length || by.length > 2 || vague.has(m) || !fits.every(w => { const x = w.get(m) || []; return x.length === by.length && x.every((a, k) => a === by[k]); })) continue;
+    const strikes = by.map(b => strike(b, m, by.length > 1));
+    if (strikes.some(s => !s)) continue;
+    if (by.length === 1) { const { board, ...hit } = strikes[0]!; out.push({ kind: 'hit', board, target: seat(m), left: v, ...hit }); }
+    // Something it holds or can do may give it HP between the two, or it may have held on at 1 HP.
+    else if (!BETWEEN.has(m.item) && !BETWEEN.has(m.ability) && !(m.mon.was!.hp >= 100 && (m.item === 'focussash' || m.ability === 'sturdy'))) out.push({ kind: 'double', hits: strikes as [Strike, Strike], target: seat(m), left: v });
   }
   return out;
 }

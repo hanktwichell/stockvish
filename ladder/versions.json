@@ -386,76 +386,50 @@
       "keep": 8
      }
     ],
-    "round": 1,
+    "round": 2,
     "active": [
-     "Recommended S (ladder Snow)|greedy",
-     "Recommended S (ladder Snow)|lookahead",
-     "Recommended S (ladder Snow)|cautious",
-     "Recommended S (ladder Snow)|erratic",
-     "Team A (run5 built-02)|greedy",
-     "Team A (run5 built-02)|lookahead",
      "Team A (run5 built-02)|cautious",
-     "Team A (run5 built-02)|erratic",
-     "Team B (run3 built-02)|greedy",
-     "Team B (run3 built-02)|lookahead",
-     "Team B (run3 built-02)|cautious",
-     "Team B (run3 built-02)|erratic",
-     "Team A-Volcarona (run6 built-04)|greedy",
-     "Team A-Volcarona (run6 built-04)|lookahead",
-     "Team A-Volcarona (run6 built-04)|cautious",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Mega Froslass + Regieleki Aurora Veil|greedy",
-     "Mega Froslass + Regieleki Aurora Veil|lookahead",
-     "Mega Froslass + Regieleki Aurora Veil|cautious",
-     "Mega Froslass + Regieleki Aurora Veil|erratic",
-     "Mega Raichu-Y + Mega Salamence Offense|greedy",
-     "Mega Raichu-Y + Mega Salamence Offense|lookahead",
-     "Mega Raichu-Y + Mega Salamence Offense|cautious",
-     "Mega Raichu-Y + Mega Salamence Offense|erratic",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|greedy",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|lookahead",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|cautious",
-     "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)|erratic",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
      "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Mega Tyranitar Sand|greedy",
-     "Mega Tyranitar Sand|lookahead",
-     "Mega Tyranitar Sand|cautious",
-     "Mega Tyranitar Sand|erratic",
-     "Mega Floette Goodstuff (Kingambit)|greedy",
-     "Mega Floette Goodstuff (Kingambit)|lookahead",
-     "Mega Floette Goodstuff (Kingambit)|cautious",
-     "Mega Floette Goodstuff (Kingambit)|erratic",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|greedy",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|lookahead",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|erratic",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|greedy",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|cautious",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|erratic",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|greedy",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|lookahead",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|erratic",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|lookahead",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|erratic",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
+     "Team A (run5 built-02)|lookahead",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
+     "Team A-Volcarona (run6 built-04)|greedy",
+     "Team A-Volcarona (run6 built-04)|cautious",
+     "Team A (run5 built-02)|greedy",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
+     "Team A (run5 built-02)|erratic",
+     "Team A-Volcarona (run6 built-04)|lookahead",
+     "Recommended S (ladder Snow)|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
+     "Team A-Volcarona (run6 built-04)|erratic",
      "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
+     "Mega Floette Goodstuff (Kingambit)|cautious",
+     "Recommended S (ladder Snow)|greedy",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
      "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|erratic"
+     "Recommended S (ladder Snow)|lookahead",
+     "Recommended S (ladder Snow)|erratic",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
+     "Team B (run3 built-02)|cautious",
+     "Team B (run3 built-02)|lookahead",
+     "Team B (run3 built-02)|erratic",
+     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
+     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
+     "Mega Floette Goodstuff (Kingambit)|lookahead",
+     "Team B (run3 built-02)|greedy",
+     "Mega Tyranitar Sand|lookahead",
+     "Mega Tyranitar Sand|greedy",
+     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
+     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
+     "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
+     "Mega Raichu-Y + Mega Salamence Offense|lookahead",
+     "Mega Floette Goodstuff (Kingambit)|greedy"
     ]
    },
    "duel": {
@@ -564,7 +538,7 @@
    "version": "1.8",
    "label": "Stockvish Dragonite v1.8",
    "start": "2026-12-24T08:12:05Z",
-   "end": null,
+   "end": "2026-12-26T05:46:49Z",
    "accounts": [
     "Stockvish Bot",
     "Stockvishy",
@@ -575,7 +549,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team A, greedy",
    "settings": "Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Best of three, on Stockvish Bot: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 216 of 330 best-of-three sets against v1.7 in Showdown’s simulator (65.5%, 95% range 60 to 71).",
-   "notes": "On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together. On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 5 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. While it had one opponent’s item wrong, it lost 18 of 19 games against them. On Dec 26 v1.9 took over the normal ladder and its 5th round there stopped early; v1.8 goes on with best of three.",
+   "notes": "On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together. On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 5 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. While it had one opponent’s item wrong, it lost 18 of 19 games against them. On Dec 26 v1.9 took over the normal ladder and its 5th round there stopped early; v1.8 went on with best of three, which v1.9 took over later that day.",
    "pilots": {
     "greedy": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
     "lookahead": "eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1",
@@ -641,10 +615,10 @@
    ],
    "engine": "1d1c9eb",
    "player": "v1.8 with a memory of opponents shared by all our bots; what earlier games said of an opponent’s stat points is kept; swapped items are no longer taken for the opponent’s own; and it looks past a switch in the middle of a turn",
-   "team": "one team at a time, 250 games each",
-   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
-   "evidence": "Level with v1.8 over 1,200 simulator games (50.9 ± 2.3%). The shared memory was worth 1.0 point (0.3 to 1.6) at team preview on 808 real previews; games between two engines can’t test what it knows of people.",
-   "notes": "Took over the normal ladder from v1.8 on Dec 26, as the owner approved. It remembers opponents from the closed-sheet ladder games of all our bots, not only its own, and learns from the others’ new games every half hour. Best of three stays with v1.8.",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team A, greedy",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "Level with v1.8 over 1,200 simulator games (50.9 ± 2.3%). The shared memory was worth 1.0 point (0.3 to 1.6) at team preview on 808 real previews; games between two engines can’t test what it knows of people. In best of three it won 54.4 ± 3.9% of 480 open-sheet sets against v1.8.",
+   "notes": "Took over the normal ladder from v1.8 on Dec 26, as the owner approved. It remembers opponents from the closed-sheet ladder games of all our bots, not only its own, and learns from the others’ new games every half hour. It took over best of three later on Dec 26, as the owner asked, with v1.8’s team, settings and best-of-three memory; the shared memory is for the normal ladder only.",
    "spec": "eng:2000:cts:pv=8000:rc=6:rh=…/v1.9/engine/data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.9/engine/data/candidates/vnet_v16.json:h=…/v1.9/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:style=cautious:te=5:op:hb:tp:own:rp=…/v1.9/engine/data/candidates/reply_v17.json:ag=1:path=…/v1.9/engine/target/release/engine",
    "aces": {
     "account": "StockvishDragonite",
@@ -1130,7 +1104,7 @@
    "kind": "metagross",
    "label": "Stockvish Metagross v0.1",
    "start": "2026-12-25T19:59:52Z",
-   "end": null,
+   "end": "2026-12-26T06:58:01Z",
    "accounts": [
     "StockvishMetagross"
    ],
@@ -1139,7 +1113,7 @@
    "team": "one team at a time, 250 games each",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
    "evidence": "In Showdown matches between our engines with closed sheets: 223-177 against Tyranitar v1.8 with this build, 210-190 against Dragonite v1.8 with an earlier one. With open sheets an earlier build lost 179-221 to Salamence v1.1.",
-   "notes": "The first Metagross on the ladder, on its own account, as the owner asked. It keeps no memory of opponents.",
+   "notes": "The first Metagross on the ladder, on its own account, as the owner asked. It keeps no memory of opponents. Best of three went to v0.2 on Dec 26.",
    "aces": {
     "account": "StockvishMetagross",
     "per": 250,
@@ -1165,8 +1139,38 @@
       "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
       "style": "its own",
       "start": "2026-12-26T02:41:45Z",
-      "end": null,
+      "end": "2026-12-26T06:58:01Z",
       "why": "Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100"
+     }
+    ]
+   }
+  },
+  {
+   "version": "metagross-0.2",
+   "kind": "metagross",
+   "label": "Stockvish Metagross v0.2",
+   "start": "2026-12-26T06:54:25Z",
+   "end": null,
+   "accounts": [
+    "StockvishMetagross"
+   ],
+   "engine": "7c52c5f",
+   "player": "v0.1 with a newer network (n122, from more games against itself); it now always plays the move it rates most likely to be best instead of drawing from several, and keeps better time",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S (ladder Snow)",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 8 s. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "In Showdown matches between our engines at 2 s a move: with open sheets 61.1% of 800 games against Dragonite v1.8, 61.8% of 400 against Tyranitar v1.8 and 47.7% of 1,200 against Salamence v1.1; with closed sheets 58.8% of 400, 60.0% of 400 and 50.0% of 800.",
+   "notes": "Took over from v0.1 on Dec 26, as the owner asked: best of three first, the normal ladder when v0.1’s round was over. It keeps no memory of opponents. Always playing its likeliest move makes it more predictable: an exact copy of the engine would win about 58% against it.",
+   "aces": {
+    "account": "StockvishMetagross",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-26T06:58:01Z",
+      "end": null,
+      "why": "v0.1 went 143-107 with this team, and the other three engines have all played it"
      }
     ]
    }
@@ -1506,6 +1510,26 @@
    "date": "2026-12-26T04:35:09Z",
    "takes_effect": "now",
    "change": "Salamence v1.3 joins v1.2 on StockvishSalamence’s normal ladder with the same team, Recommended S (ladder Snow), shuffled together until each has 250 games."
+  },
+  {
+   "date": "2026-12-26T05:46:49Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.9 takes over best of three on StockvishDragonite from v1.8, as the owner asked, with the same team (Team A, greedy)."
+  },
+  {
+   "date": "2026-12-26T06:54:25Z",
+   "takes_effect": "now",
+   "change": "Metagross v0.2 takes over best of three on StockvishMetagross from v0.1, as the owner asked, with the same team."
+  },
+  {
+   "date": "2026-12-26T06:58:01Z",
+   "takes_effect": "now",
+   "change": "Metagross v0.2 takes over from v0.1, as the owner asked. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.1 went 143-107 with this team, and the other three engines have all played it)."
+  },
+  {
+   "date": "2026-12-26T10:15:26Z",
+   "takes_effect": "now",
+   "change": "Best team and play style, round 2: the best 42 pairs play on to 60 games each. Leading: Team A (run5 built-02) (cautious), Mega Salamence + Kingambit + Arcanine-Hisui (cautious), Charizard sun: Mega Charizard-Y + Mega Metagross (cautious)."
   }
  ]
 }

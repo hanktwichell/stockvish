@@ -6,7 +6,7 @@ import { battleLines, parseReplay } from '../src/data/replay.ts';
 import { fewSpreads, matchPoints } from '../src/engine/match-points.ts';
 import { boardFromReplay } from '../src/engine/replay-board.ts';
 import { formatId, POINTS, SHARES, sheets, usage, zero } from './points-teams.ts';
-import { MatchEvidence, spreadsSeen, usualSpreads, type MonSpreads, type Sight } from '../src/engine/spread-evidence.ts';
+import { about, likeOf, MatchEvidence, spreadsSeen, usualSpreads, type MonSpreads, type Sight, type Strike } from '../src/engine/spread-evidence.ts';
 
 const rng = makeRng(11);
 const factory = new SetFactory(formatId, usage);
@@ -147,6 +147,25 @@ assert.ok(off.now < 0.5 * off.usual, `nearer than the usual points: ${off.now} a
   assert.deepEqual([a.mons, a.mine], [b.mons, b.mine]);
   assert.deepEqual([a.mine!.length, a.mine!.filter(m => m.hits).map(m => m.species), a.mons.filter(m => m.hits).map(m => m.species)], [6, ['Garchomp'], ['Incineroar']]);
   assert.equal(r.mine, undefined);
+  // Struck twice, and only the sum on the screen: worked out here by going through every pair of rolls.
+  const pair = [{ board, user: { side: 0 as const, species: 'Garchomp' }, move: 'Earthquake' }, { board, user: { side: 0 as const, species: board.mine.mons.find(x => x.slot === 1)!.species }, move: 'Iron Head' }] as [Strike, Strike], target = { side: 1 as const, species: 'Incineroar' };
+  const twice = (left: number): Sight => ({ kind: 'double', hits: pair, target, left }), trust = { hp: 0.01, speed: 1e-4, wrong: 0 }, known = (h: Strike, left: number): Sight => ({ kind: 'hit', ...h, target, left });
+  const full = new MatchEvidence([[twice(20)]], sheets, factory, trust), [fact] = full.facts;
+  assert.deepEqual([full.told, about(fact).map(k => full.mons[k].set.species)], [[''], [pair[0].user.species, 'Incineroar', pair[1].user.species]]);
+  // Whatever is left, it has to be something, and on average what the two take one by one, each from full HP.
+  const table = (sight: (left: number) => Sight) => { const e = new MatchEvidence([Array.from({ length: 100 }, (_, l) => sight(l))], sheets, factory, trust); let n = 0; return e.told.map(t => t ? null : e.facts[n++]); };
+  const sum = table(twice), ones = pair.map(h => table(l => known(h, l))), cols = full.mons[fact.b].spreads.length, half = (l: number) => l ? l + 0.5 : 0;
+  let whole = 0;
+  for (let x = 0; x < 3; x++) for (let y = 0; y < cols; y++) for (let z = 0; z < 3; z++) {
+    const of = (t: typeof sum, at: number[]) => t.map(f => f ? likeOf(f, at, cols) : 0), all = of(sum, [x, y, z]), [p, q] = [of(ones[0], [x, y]), of(ones[1], [z, y])], total = (l: number[]) => l.reduce((a, b) => a + b, 0), mean = (l: number[]) => l.reduce((a, b, k) => a + b * half(k), 0) / total(l);
+    if (all[0] > 1e-6 || p[0] > 1e-6 || q[0] > 1e-6) continue;
+    whole++;
+    assert.ok(Math.abs(total(all) - 1) < 0.02 && Math.abs(mean(all) - (mean(p) + mean(q) - 100)) < 0.8, `${x} ${y} ${z}: ${total(all)}, ${mean(all)} for ${mean(p)} and ${mean(q)}`);
+  }
+  assert.ok(whole > 10, `${whole} worked through`);
+  const c = matchPoints(factory, sheets[0], sheets[1], [{ sights: [twice(20)] }], true), d = matchPoints(factory, sheets[0], sheets[1], [{ sights: [{ kind: 'double', left: 20, target: left, hits: pair.map(h => ({ ...h, board: turned[0].board, user: { ...h.user, side: 1 as const } })) as [Strike, Strike] }], flipped: true }], true);
+  assert.deepEqual([c.mons, c.mine], [d.mons, d.mine]);
+  assert.deepEqual([c.mine!.filter(m => m.hits).length, c.mons.filter(m => m.hits).map(m => m.species)], [2, ['Incineroar']]);
 }
 console.log(`Told by hand: ${told} hits and orders, ${leads} first turns, ${mega} Mega Evolutions; left out ${JSON.stringify(unfit)}. ${(100 * inside / ranges).toFixed(0)}% of true points inside the ranges; ${(off.now / off.usual).toFixed(2)} of the usual points' distance.`);
 console.log(`Spread evidence test passed: ${hits} hits and ${orders} orders all possible with the true points, whose weight goes from ${mean(before).toFixed(2)} to ${mean(gained).toFixed(2)} in three games. Left out: ${JSON.stringify(seen)}`);

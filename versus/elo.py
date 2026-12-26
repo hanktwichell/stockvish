@@ -6,10 +6,11 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'d19': 'Dragonite v1.9', 't110': 'Tyranitar v1.10', 'm01': 'Metagross v0.1', 's13': 'Salamence v1.3', 's12': 'Salamence v1.2', 's11': 'Salamence v1.1', 's10': 'Salamence v1.0', 't19': 'Tyranitar v1.9', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'d19': 'Dragonite v1.9', 't110': 'Tyranitar v1.10', 'm02': 'Metagross v0.2', 'm01': 'Metagross v0.1', 's13': 'Salamence v1.3', 's12': 'Salamence v1.2', 's11': 'Salamence v1.1', 's10': 'Salamence v1.0', 't19': 'Tyranitar v1.9', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f, first='dragonite'):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == first for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-MATCHES = [('d18', 's11', *score('results/salamence9/games.jsonl')), ('d18', 't19', *score('results/tyranitar10/games.jsonl')), ('s11', 't19', *score('results/salamence10/games.jsonl', 'salamence')),
+MATCHES = [('d18', 's12', *score('results/salamence13/games.jsonl')), ('s12', 't19', *score('results/salamence14/games.jsonl', 'salamence')),
+           ('d18', 's11', *score('results/salamence9/games.jsonl')), ('d18', 't19', *score('results/tyranitar10/games.jsonl')), ('s11', 't19', *score('results/salamence10/games.jsonl', 'salamence')),
            ('d18', 't18', *score('results/tyranitar8/games.jsonl')), ('s10', 't18', *score('results/salamence6/games.jsonl', 'salamence')), ('d18', 's10', *score('results/salamence5/games.jsonl')),
            ('s10', 't17', *score('results/salamence2/games.jsonl', 'salamence')), ('d17', 's10', *score('results/salamence1/games.jsonl')),
            ('s10', 'd15', 393, 207), ('s10', 'd16', 370, 230), ('s10', 't12', 361, 239), ('s10', 't13', 366, 234),   # salamence/match/results/score.txt, hidden teams, 79 tournament teams
@@ -41,9 +42,13 @@ rows += [([col(('m', a))], [col(('m', b))], w / (w + l), w + l) for a, b, w, l i
 P = len(ix); X = np.zeros((len(rows), P)); y = np.array([r[2] for r in rows], float); n = np.array([r[3] for r in rows], float); prior, mean = np.array(prior), np.array(mean)
 for i, (p, m, _, _) in enumerate(rows): X[i, p] += 1; X[i, m] -= 1
 b = mean.copy()
-for _ in range(50):
-    p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); b += d
-    if abs(d).max() < 1e-9: break
+def cost(b): z = X @ b; return np.sum(n * (np.logaddexp(0, z) - y * z)) + np.sum(prior * (b - mean) ** 2) / 2
+for _ in range(100):   # a step that doesn't lower the cost is halved: full steps can run off to infinity
+    p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); f, c = 1., cost(b)
+    while f > 1e-9 and cost(b + f * d) > c + 1e-9: f /= 2
+    b += f * d
+    if abs(d).max() < 1e-7: break
+else: sys.exit('the Elo fit did not settle')
 C = np.linalg.inv(H)
 def ladder_only(k):   # the rating at which a version's ladder wins are what its opponents' shown ratings predict, and its error; no allowance for its teams
     x = [g for g in G if who(g) == k and g['oppRating']]; r = np.array([g['oppRating'] for g in x], float); won = sum(g['result'] == 'win' for g in x); lo, hi = 0., 4000.
