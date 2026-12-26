@@ -127,3 +127,15 @@ I expect: nothing against Salamence from its habits or our own search, 5 to 8 po
 - **Learning from results: no gain in strength either.** O started from n122 and after more games than any of our engines was ever trained on (they had about 330,000, each with a search on every move) it plays its best move exactly as well as n122 does.
   It did learn to play a drawn mix far better (67.5 against 50), because it became surer of its moves.
 - Limits: one small network (64 wide), one learning recipe, one hour, a start from an already searched-for network. This does not show that a hundred million games would fail. It shows no slope to extrapolate from.
+
+### Real predictors against Salamence (Dec 26, 08:40 UTC), first half
+Salamence v1.1's network and search, 100 steps, 600 games each, seed 701, half trust. The base (no predictor) scored 47.3% +- 3.4 there with the seats the other way round; its twin run is still playing.
+
+| Predictor | First guess right | Nats a turn | Score |
+|---|---|---|---|
+| `ask_own`: our own search in the other seat | 34% (28% without) | +0.07 | 49.3% +- 3.4 |
+| `ask_copy`: an exact copy of Salamence, asked once with its own dice | 42% | -0.17 | **55.0% +- 3.6** |
+
+- The manager's point holds: **equal accuracy is not equal gain.** The made-up signal that was right 41% of the time gained nothing (48.8%); a copy that is right 42% of the time gains about 6 to 8 points. It is wrong in the ways that matter less, and right where it counts.
+- It is a ceiling, not a plan: nobody has a copy of a stranger. It says what carrying our own older engines as models of the other engines could be worth against those engines, at twice the thinking time.
+- **Rule, before the replay:** seed 702, 600 games each: the base, the copy at 100 steps, the copy at 25 steps, and 200 steps with no copy (the same thinking time as the copy). A lead only if the copy beats both the base and the 200 steps by 3 points or more, taking both seeds together.
