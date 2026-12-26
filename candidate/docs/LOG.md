@@ -322,3 +322,7 @@ It stays on the list as a lead, but it can't carry bar 2 alone: at a true 56 the
 
 ### Longer lists of moves (10:47 UTC): closed
 32 of our and 28 of their choices instead of 16 and 14, the same 100 steps. `wide_sal` 49.0% +- 3.2, on the same games -1.5 +- 4.5. `wide_hm` 87.2% +- 2.5, **-3.7 +- 2.7**: worse, although their real choice was now off the list on 18.5% of the turns instead of 37.8%. The search spreads itself thinner than the extra moves are worth. On record it was the same at 1,600 steps and at full time.
+
+### The two tests I had skipped (10:51 UTC)
+- `sets30`: 30% of their Pokemon known, so items right 72% of the time instead of 60% and whole sets 58% instead of 39%: **54.2% +- 3.3** (I expected 52). By the rule lever 6 stays open. With 60% known it was 53.7% +- 3.3, so the first step up in accuracy is worth as much as the second. But 72% is about what our engines manage already at a first meeting (70 to 76% on Dragonite's record). What is left for them is the way from there to 84%, on which nothing more was gained here (-0.5 between the two tests). First step if this lever comes up: measure how often v1.3 itself is right on teams it has never seen.
+- `plan25`: told their four and leads by a predictor right one time in four: **46.2% +- 3.6**. Closed by the rule (53 needed); trusting such a predictor costs. Limit: against a twin our own guess is already right 67% of the time, so the test says little about strangers, where it is right about 5% of the time.

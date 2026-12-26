@@ -65,10 +65,10 @@ When the engine works out the opponent's reply, 30% of the weight goes to a vers
 |---|---|---|---|
 | Everything known, the back two included | 100% | 100% | 60.8 ± 3.4 |
 | Known for 60% of their Pokémon | 84% | 76% | 53.7 ± 3.3 |
+| Known for 30% of their Pokémon | 72% | 58% | 54.2 ± 3.3 |
 | The lab's usual guesses | 60% | 40% | 50 |
 
-- Our engines already guess 70 to 76% of the items of a team they never met, 90% after one to four meetings and 98% after five to nineteen (Dragonite's log). So less than the 3.7 points is left for them.
-@@SETS30@@
+- Our engines already guess 70 to 76% of the items of a team they never met, 90% after one to four meetings and 98% after five to nineteen (Dragonite's log). That is the level of the 30% row, and going on to the 60% row gained nothing more here. So I expect 1 to 2 points at most for them. How often v1.3 itself is right on teams it never saw has not been measured; that would be the first step.
 - All four engines already guess sets from damage, speed and items (the shared match program does it for them). From **choices not made**: Metagross wrote it, saw no change on rule-based players' games, and never played it in a match. Not tested.
 
 ## 5. Training on only what a player can know
@@ -101,7 +101,7 @@ The judge is the network that says who is winning.
 
 ## 10. Team preview and best of three
 - On record: told the opponent's exact plan, 57.8 ± 3.3. The first guess at their four and leads (one of 90) is right 22 to 30% of the time against regulars and about 5% against strangers.
-@@PLAN25@@
+- Lab, told the plan by a predictor right one time in four: 46.2 ± 3.6, so trusting it costs. Closed. Limit: against a twin our own guess is already right 67% of the time, so this says little about strangers.
 - Preview that learns from our own results: Salamence has done it since v1.2, and its own share was never measured. Tyranitar, together with their leads, -0.8 ± 5.1.
 - Best of three on record: Dragonite v1.8 beat v1.7 in 65.5% [60.3, 70.6] of 330 sets with memory inside the set and two other changes; v1.9 beat v1.8 in 54.4 ± 3.9% of 480 sets, its lead in the third games. The memory's own share is estimated at +1.72 ± 1.69 points a preview against people.
 - Games 2 and 3 against game 1: Dragonite v1.8 rose in two of five matches (+6.1 ± 4.4, +4.1 ± 4.0; the others +2.2, +1.4, 0.0). No other engine did. Metagross's memory inside a set, in games: 49.6 ± 2.2. Salamence v1.3 has one; settings tuned for it are untested.
