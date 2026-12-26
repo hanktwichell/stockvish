@@ -73,7 +73,7 @@ impl P {
                 let seed = r.next_u64();
                 let f = metagross::search::Search::new(m.judge.as_mut(), m.p.clone(), seed).run(&[(1.0, *b)], side, None);
                 let n = f.evals - *seen; *seen = f.evals;
-                let c = metagross::search::take_near(&f.mix, &f.each, m.floor, m.rel, m.sharp, m.near, r);
+                let c = if m.tiep > 0.0 || m.tiem > 0.0 { m.pick(&f) } else { metagross::search::take_near(&f.mix, &f.each, m.floor, m.rel, m.sharp, m.near, r) };
                 LAST.set((f.mix.iter().map(|x| x.1).fold(0.0, f32::max), f.mix.iter().find(|x| x.0 == c).map_or(0.0, |x| x.1)));
                 (c, Some((f.value, (f.steps, f.depth, n))))
             }
