@@ -1805,3 +1805,12 @@ See the log at the end of this file.
 - Dec 26, **1.10 candidate opened** (v1.9 stays frozen at 1d1c9eba4). First change, found by the Ditto agent: the log tracker forgot which moves a Pokémon had used since switching in, so with Last Resort in its set the engine thought
   the move unusable all game (for opponents; our own legal moves come from the server). The tracker now keeps them (`movesused:a,b`), checked against Showdown's own record at every decision of the tracker tests. The same
   counters now also move to the real Pokémon when an Illusion breaks. About 1 ladder team in 300 carries Last Resort, so this is a correctness fix, not a gain to expect in matches.
+- Dec 26, **a fairer reading of the ladder** (`tools/ladder_fit.py`): one fit over all 18,986 games in which every opponent has a strength of its own, by day too, and the day itself counts. The performance rating takes ratings at their
+  word, while the same regulars are met tens of times. Results: v1.9 with the new Team S 36-15, **+145 ±136** over v1.8 with Dragonite's Team S; Salamence v1.2 **+15 ±83** on v1.8 with the same team (its performance rating made that
+  about +86); Tyranitar v1.9 +29 ±66 on v1.8, each with its own spreads of Team S; Team A Fake Out +23 ±75 on Team S's Dragonite spreads (both v1.8). **It corrects the entry "Dragonite's own spreads win on the ladder": +55 ±67, not
+  +118 ±65**; likely better, not shown. From now on ladder arms are compared by this fit.
+- Dec 26, **Salamence v1.2 beats v1.8 in engine matches** (Versus, 15 teams): closed sheets 1,354-896 (we won 39.8% ± 2.3; 52.1% against v1.1), open 1,196-829 (40.9% ± 2.0). It is so from round 1 (39.1%), so it isn't its memory reading our habits.
+  On the ladder the two can't be told apart (entry above). v1.9 is playing it now.
+- Dec 26, **Salamence's mended guesses, looked at for Dragonite: nothing to gain.** The harness hands the engine the 8 likeliest whole sets of the hundreds it weighs, so rare items could be missing from every guess. On 100 fresh open-sheet
+  replays read as if closed (about 220 items, 940 moves on turn 1), mean log chance given to the true one: with the team book, as on the ladder, 8 sets -0.416 for items and -0.290 for moves, 16 sets -0.398 / -0.286, all -0.439 / -0.297.
+  Without the book the item was in none of the 8 in 14% of cases (5% with 200) and the log chance hardly differed (-1.06 / -0.98). So eight stay.
