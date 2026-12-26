@@ -15,7 +15,7 @@ fn main() {
         while !x.b.is_over() {
             step += 1; let mut kind = [[65535u16; 13]; 2]; let mut share = [[0f32; 13]; 2]; let mut v = vec![];
             let c = SideId::BOTH.map(|s| x.asked(s).then(|| {
-                let i = s.index(); let f = pl.think(&x.known[i], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ i as u64)); let l = *x.b.legal_actions(s); let t = &x.b.state().side(s).team;
+                let i = s.index(); pl.read(&mut x.known[i], &base, mix(z ^ step << 9)); let f = pl.think(&x.known[i], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ i as u64)); let l = *x.b.legal_actions(s); let t = &x.b.state().side(s).team;
                 for (j, m) in f.mix.iter().take(13).enumerate() { kind[i][j] = match m.0 { SlotAction::Move { index, gimmick, .. } => t[0].moves.get(index as usize).map_or(0, |q| move_no(q.id)) + 1000 * gimmick.is_some() as u16, SlotAction::Switch(p) => 2000 + p as u16, _ => 65535 }; share[i][j] = m.1 }
                 if f.iters > 0 { v.push(if i == 0 { f.value } else { 1.0 - f.value }) }
                 // early in the game by the shares, now and then at random, else the best

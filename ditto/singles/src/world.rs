@@ -8,22 +8,29 @@ use pikapro_teams::random_battle::RandomSet;
 use pikapro_view::*;
 use pikapro_view::ItemState as Item;
 use pikapro_view::AbilityState as Abil;
+use std::collections::HashMap;
 
+/// What a side chose in a turn, as far as the log shows it: a move (with Terastallization or not) or the row it switched to.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Did { pub mv: Option<(MoveId, bool)>, pub to: Option<u8>, pub over: bool }
+/// What the foe's choices say of its sets: how things stood when it last chose, turns not read yet, and by row and set (`guess::Pool::class`) the logarithm of its odds.
+#[derive(Clone, Default)]
+pub struct Read { pub start: Option<Box<Known>>, pub todo: Vec<(Box<Known>, Did)>, pub odds: HashMap<(u8, u32), f32>, did: Did, moved: bool }
 /// What a player knows, kept up to date from what the server tells it.
 #[derive(Clone)]
 pub struct Known { pub me: SideId, /// Only watching, with exact HP (a replay): nobody's requests.
     pub watch: bool, pub log: PublicTracker, pub own: OwnOverlay, pub team: OwnTeam, /// The end of this turn has passed: only replacements are left of it.
     pub over: bool, pub last_move: Option<MoveId>, /// Hits taken by each side's rows (Rage Fist), and the turn of each side's last faint.
     pub hits: [[u8; 8]; 2], pub fell: [Option<u16>; 2], /// What each row's item cannot be, from what did not happen (`NOT_*`).
-    pub not: [[u8; 8]; 2] }
+    pub not: [[u8; 8]; 2], pub read: Read }
 pub const NOT_BOOTS: u8 = 1; pub const NOT_LEFTOVERS: u8 = 2; pub const NOT_ORB: u8 = 4; pub const NOT_CHOICE: u8 = 8;
 impl Known {
-    pub fn new(me: SideId, f: &Format) -> Known { Known { me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2] } }
+    pub fn new(me: SideId, f: &Format) -> Known { Known { me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2], read: Read::default() } }
     pub fn watching(f: &Format) -> Known { Known { watch: true, log: PublicTracker::new(ViewConfig::new(f).with_hp(HpReport::Exact)), ..Known::new(SideId::P1, f) } }
     pub fn event(&mut self, e: &BattleEvent) {
         match e { BattleEvent::Turn { .. } => self.over = false, BattleEvent::Upkeep => self.over = true, BattleEvent::Move { move_id, .. } => self.last_move = Some(*move_id), _ => {} }
         let before = match e { BattleEvent::Move { .. } => [0, 1].map(|s| self.log.sides[s].slots[0].choice_move), _ => [None; 2] };
-        self.log.apply(e);
+        self.log.apply(e); self.note(e);
         match e {
             BattleEvent::Move { .. } => for s in 0..2 { let a = &self.log.sides[s].slots[0]; if let (Some(x), Some(y), Some(w)) = (before[s], a.last_move, a.row) && x != y { self.not[s][w as usize & 7] |= NOT_CHOICE } },
             BattleEvent::Upkeep => for s in 0..2 { let d = &self.log.sides[s]; if let Some((w, m)) = d.active(0) && !m.is_fainted() && m.hp.is_known() && m.hp.hp < m.hp.max && m.item == Item::Unknown && !d.slots[0].volatiles.has(PublicVolatiles::HEAL_BLOCK) { self.not[s][w as usize & 7] |= NOT_LEFTOVERS }
@@ -33,7 +40,23 @@ impl Known {
             BattleEvent::Faint { actor } => self.fell[actor.pos.side.index()] = Some(self.log.turn), _ => {}
         }
     }
-    pub fn request(&mut self, o: OwnOverlay) { self.team.observe(&o); self.own = o; }
+    /// Keeps track of what the foe chose. Before anyone moves, a switch is a choice; later it is something else's doing.
+    fn note(&mut self, e: &BattleEvent) {
+        let foe = self.me.foe(); let d = &mut self.read.did;
+        match e {
+            BattleEvent::Turn { .. } => { let d = std::mem::take(d); self.read.moved = false; if let Some(s) = self.read.start.take() { self.read.todo.push((s, d)) } }
+            BattleEvent::Terastallize { actor, .. } if actor.pos.side == foe => d.mv = Some((Default::default(), true)),
+            BattleEvent::Move { user, move_id, from, .. } => { if user.pos.side == foe && !d.over { if from.is_none() { d.mv = Some((*move_id, d.mv.is_some_and(|m| m.1))) } d.over = true } self.read.moved = true }
+            BattleEvent::Cant { actor, .. } | BattleEvent::CantNoPp { actor, .. } => { if actor.pos.side == foe { d.over = true } self.read.moved = true }
+            BattleEvent::Upkeep => d.over = true,
+            BattleEvent::Switch { actor, .. } if actor.pos.side == foe => { if !self.read.moved && !d.over { d.to = self.log.row_of_actor(actor) } d.over = true }
+            _ => {}
+        }
+    }
+    pub fn request(&mut self, o: OwnOverlay) {
+        self.team.observe(&o); self.own = o;
+        if matches!(self.own.request, OwnRequest::Move) && !self.watch { let r = std::mem::take(&mut self.read); let c = Box::new(self.clone()); self.read = Read { start: Some(c), ..r } }
+    }
     pub fn view(&self) -> PlayerView<'_> { PlayerView::new(self.me, &self.log, &self.own).with_team(&self.team) }
     pub fn mine(&self) -> &PublicSide { self.log.side(self.me) }
     pub fn foe(&self) -> &PublicSide { self.log.side(self.me.foe()) }

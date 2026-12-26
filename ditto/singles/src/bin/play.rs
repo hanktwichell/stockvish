@@ -28,10 +28,10 @@ fn answer(g: &mut Game, pl: &Player, f: &Format, base: &Battle, seed: u64) -> Op
     if first { g.k = Some(Known::new(r.as_ref().unwrap().data.side, f)) } let k = g.k.as_mut().unwrap();
     for l in &g.lines { g.p.feed(l, &mut |e| k.event(&e)); }
     if r.is_none() { r = Some(g.p.request(&j, f).ok()?) } k.request(OwnOverlay::from_request(&r.unwrap().data));
-    let s = mix(seed << 20 ^ g.n); let w = pl.worlds(k, &|| unreachable!("open sets"), base, s); let l = *w[0].1.legal_actions(k.me); if l.is_waiting() { return None }
+    let s = mix(seed << 20 ^ g.n); pl.read(k, base, s); let w = pl.worlds(k, &|| unreachable!("open sets"), base, s); let l = *w[0].1.legal_actions(k.me); if l.is_waiting() { return None }
     // what the request itself forbids
     let ok = |a: &SlotAction| match (a, k.own.active[0]) { (SlotAction::Move { index, .. }, Some(o)) => match o.moves { pikapro_view::OwnMoves::Moves(m) => m.get(*index as usize).is_some_and(|m| !m.disabled), _ => true }, (SlotAction::Switch(_), Some(o)) => !o.trapped && !k.own.known_trapped[0], _ => true };
     let l: Vec<SlotAction> = l.slot(0).iter().copied().filter(|a| ok(a)).collect(); if l.is_empty() { return None } if l.len() == 1 || pl.random { return Some(format_choice(&Choice::single(l[s as usize % l.len()]), 1)) }
-    let x = pl.look(&w, k.me, s); let c = x.mix.iter().map(|m| m.0).find(|a| l.contains(a)).unwrap_or(l[0]); g.last = Some(x);
+    let x = pl.search(k, &w, base, s); let c = x.mix.iter().map(|m| m.0).find(|a| l.contains(a)).unwrap_or(l[0]); g.last = Some(x);
     Some(format_choice(&Choice::single(c), 1))
 }

@@ -13,9 +13,10 @@ pub struct Params { pub iters: usize, pub time: Duration, pub explore: f32, pub 
     pub steer: f32, /// How often the foe's choice in the line's first `habit_depth` turns is drawn from people's policy (a second network) instead of its own best.
     pub habit: f32, /// Tell positions apart also by the HP (in so many parts), status and boosts of who is out; 0: not.
     pub fine: u32, pub habit_depth: usize, /// The foe knows its own set: its choices are judged by what they did in its own world, the results over all worlds counting for at most this many lines more. None: only over all worlds.
-    pub own: Option<f32>, /// Our policy at the root averaged over all worlds, not the first one's.
+    pub own: Option<f32>, /// `veil::run` in place of this search: the share of lines with a hand of ours as the foe may think it (0: this search); how much the others tell the foe; how many lines the results over all hands count for.
+    pub veil: f32, pub leak: f32, pub lend: f32, /// Our policy at the root averaged over all worlds, not the first one's.
     pub even: bool }
-impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1, own: None, even: false } } }
+impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1, own: None, veil: 0.0, leak: 0.1, lend: 50.0, even: false } } }
 
 #[derive(Clone, Copy)]
 struct Arm { a: SlotAction, key: u32, n: u32, seen: u32, w: f32, p: f32 }
@@ -28,12 +29,12 @@ pub struct Found { /// Our choices: (choice, share of the visits, win chance), m
     pub mix: Vec<(SlotAction, f32, f32)>, pub value: f32, pub iters: usize, pub nodes: usize, pub depth: f32 }
 
 /// The same choice in worlds whose teams differ: the move and what goes with it, or who comes in.
-fn key(b: &Battle, s: SideId, a: SlotAction) -> u32 {
+pub fn key(b: &Battle, s: SideId, a: SlotAction) -> u32 {
     let t = &b.state().side(s).team;
     match a { SlotAction::Move { index, gimmick, .. } => t[0].moves.get(index as usize).map_or(9999, |m| m.id.0 as u32) << 1 | gimmick.is_some() as u32, SlotAction::Switch(i) => 1 << 20 | t[i as usize].id as u32, SlotAction::Pass => 1 << 21 }
 }
 /// What a player can tell apart after a turn: who is out, who still stands, and what each side is asked.
-fn sign(b: &Battle, fine: u32) -> u64 {
+pub fn sign(b: &Battle, fine: u32) -> u64 {
     let mut h = 0u64;
     for s in SideId::BOTH {
         let d = b.state().side(s); let up: u64 = d.team.iter().filter(|p| p.hp == 0).map(|p| mix(p.set_species.0 as u64) >> 20).sum();

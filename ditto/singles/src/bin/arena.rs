@@ -12,7 +12,7 @@ fn main() {
         let z = mix(seed ^ (g as u64) << 16); let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
         for k in 0..2 {
             let mut x = Game::new(mix(z), mix(z + 1), z + 2 + k); let mut step = 0;
-            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; let t = std::time::Instant::now(); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
+            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; let t = std::time::Instant::now(); ps[i].read(&mut x.known[s.index()], &base, mix(z ^ step << 9)); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
             w += match x.b.result().unwrap().winner { Some(s) => ((s == SideId::P1) == (k == 0)) as u8 as f64, None => 0.5 }; turns += x.b.turn() as u64;
         }
         let mut o = out.lock().unwrap(); o.0.push(w / 2.0); o.1 += turns; for i in 0..2 { o.2[i] += n[i]; o.3[i] += ms[i] }

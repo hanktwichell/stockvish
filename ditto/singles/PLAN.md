@@ -93,3 +93,9 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   better network cannot show until this is mended.
 - **A flaw found**: one tree for all worlds pools the foe's results over all of them, so the foe in the search plays as if it did not know its own set. `own=N` keeps its results by world too, the pooled ones counting for at most N lines. `even=1`: our own
   policy at the root is the average over the worlds, not the first one's. Being played.
+- **The foe knowing its own set: no gain.** Each against the same without, `r3`: `even=1` 49.0% ±2.9 (910 games, 1,000 lines); on top of it `own=0` 48.0% ±4.9 (306), `own=30` 51.0% ±5.2 (282), `own=200` 54.4% ±5.3 (270), all at 4,000 lines; `own=30` at 1,000 51.1% ±3.3 (788).
+- **256 guesses against 32**, 4,000 lines: 52.3% ±3.5 (664 games). A little at most.
+- **Reading the foe's choices** (`read=T`): after each turn every set its Pokemon may have had is weighed by how likely the policy makes what it chose. `read_check` measures the odds given to the true set: 1.576 bits lost without, 1.531 with (4,276 looks, engine against itself); against the
+  person who looks ahead 1.609 and 1.588. Right in direction but small: what the generator allows already leaves about 1.6 bits. 0.3 ms a move. Not played yet.
+- **The larger flaw, being tried**: in the search the foe sees all of our team. `veil=S` (`src/veil.rs`): that share of the lines is played with a hand of ours as the foe may think it (guessed from what the log shows of us), and the foe learns mostly from those; every hand of
+  either side keeps its own results. `veil_check`: 10,250 positions seen from the foe's side, 52 with other choices than the true ones; the first five printed are all one game with our own Zoroark disguised, where the foe would be wrong too (the others not looked at).

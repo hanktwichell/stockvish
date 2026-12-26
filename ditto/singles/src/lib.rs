@@ -22,4 +22,5 @@ pub mod guess;
 pub mod net;
 pub mod player;
 pub mod search;
+pub mod veil;
 pub mod world;
