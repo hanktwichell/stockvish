@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:43:04.519Z",
+ "updated": "2026-12-26T16:47:04.389Z",
  "versions": [
   {
    "version": "1.0",
@@ -1236,6 +1236,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734722429",
+   "date": "2026-12-26T16:42:46.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1917,
+   "ratingAfter": 1927,
+   "oppRating": 1762,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Gengar",
+    "Kommo-o",
+    "Incineroar",
+    "Primarina",
+    "Rillaboom",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Primarina",
+    "Rillaboom",
+    "Raichu",
+    "Gengar"
+   ],
+   "archetype": "Mega Gengar / Mega Raichu Y / Incineroar / Kommo-o",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734722429",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734722429.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734722429.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734722162",
    "date": "2026-12-26T16:41:55.000Z",
