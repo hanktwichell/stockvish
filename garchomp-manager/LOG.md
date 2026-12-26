@@ -104,5 +104,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Dropped by rule:** a network trained against one engine (47.3% ± 3.5 with search), and so a league at this scale; playouts in place of the search (37% over 200 games).
 - **Gaps sent back:** lever 1 is already in Metagross v0.2; a number for "no easier to
   exploit"; a cheap kill test for lever 2; open sheets have no lever but lever 2; no building before the base match ends.
-- **My error, corrected with the builder at 10:12:** I said its 45% odds for lever 1 didn't fit its numbers. Simulated, its two-step rule keeps a true +1.4 points 45% of
+- **My error, corrected with the builder at once:** I said its 45% odds for lever 1 didn't fit its numbers. Simulated, its two-step rule keeps a true +1.4 points 45% of
   the time, as it said. With no real gain it keeps the lever 3.7% of the time; with 98% intervals 33% and 1.6%. Either rule is acceptable if written first.
+
+## 2026-12-26 10:10: the builder's own reviewers broke parts of the draft
+- **Withdrawn:** the open-sheet test of lever 1 (47.0% ± 3.3 above). It pictured an opponent who can't read our open sheet. Being rerun; until then open sheets are **unknown** for this lever.
+- **Corrected:** noticing an exploiter takes more than 200 games, not 100 (pairs were counted as games). Still dropped. I had passed on the 100.
+- **Not new:** mixing on Protect turns is close to Metagross's `pmix`.
+- **Not shown alone:** the 52.6% on record for lever 1 was measured together with Metagross's set guessing. It has never been played alone in Showdown.
+- **First line of the plan to be:** no lever clears +3 on top of Salamence v1.3. Plan now expected about 11:15; the delay is accepted.
