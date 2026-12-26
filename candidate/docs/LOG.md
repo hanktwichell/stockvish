@@ -290,3 +290,7 @@ Four reviewers who had not seen my conclusions tried to break the draft. Every s
 **Repeated properly, rules first** (300 pairs each, seeds 701 and 702):
 - `bopen`: open sheets, and the pictured opponent knows our sets but not which two wait in the back. Lead if both together score 52% or more with the lower end at 50 or above; closed if the upper end is under 52. I expect 50 to 51.
 - `bsets`: closed sheets, and the pictured opponent does not know our sets but does know our back two, on the same games as `blind30`. It asks which half carries the gain. The simpler half is built only if it is not behind by more than 1 point.
+
+### The final test proposal, third version (10:12 UTC)
+- The copy (E1) now plays half with closed sheets, told our sets. The preview budget is 7.0 s, not 7.5: Salamence went over 8 s with budgets of 9.0 and 8.5. The ladder's noise is now given for the difference of the two engines (9 to 13 points).
+- How the untouched teams were counted. Stores read: `teambuilder/meta/events`, `teambuilder/meta/matches`, `tour-field-2`, `ladder/bo3.json`, `tyranitar/data/events.json`. Of the 125 sixes in `final.txt`, one was only met in play and 19 were listed at an event before Dec 23 (20 together); 97 are left if the public replays of Dec 23 are taken out as well.
