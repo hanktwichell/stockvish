@@ -1,0 +1,148 @@
+|t:|1798293523
+|gametype|doubles
+|player|p1|Opponent|169|1669
+|player|p2|Stockvishy|266|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798293531
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798293534
+|move|p2b: Sneasler|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Pelipper|1
+|-supereffective|p1b: Golisopod|1
+|-damage|p1a: Pelipper|53/100
+|-damage|p1b: Golisopod|67/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-damage|p1b: Golisopod|41/100
+|-damage|p2a: Incineroar|157/172|[from] Recoil
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798293534
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|move|p1a: Pelipper|Weather Ball|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798293536
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|turn|2
+|
+|t:|1798293538
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Basculegion|Muddy Water|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Floette|103/173
+|-damage|p2b: Sneasler|70/187
+|-unboost|p2b: Sneasler|accuracy|1
+|-damage|p1b: Basculegion|90/100|[from] item: Life Orb
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|68/100
+|-status|p1b: Basculegion|psn
+|move|p2a: Floette|Dazzling Gleam|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Basculegion|5/100 psn
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Basculegion|0 fnt|[from] psn
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798293538
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p1a: Golisopod|Golisopod, L50, F|41/100
+|turn|3
+|
+|t:|1798293540
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod|[miss]
+|-miss|p2b: Sneasler|p1a: Golisopod
+|move|p2a: Floette|Dazzling Gleam|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-crit|p1b: Archaludon
+|-damage|p1a: Golisopod|23/100
+|-damage|p1b: Archaludon|52/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|51/173
+|-heal|p1a: Golisopod|37/100|[from] drain|[of] p2a: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798293541
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|turn|4
+|
+|t:|1798293543
+|move|p2b: Dragapult|Shadow Ball|p1a: Golisopod
+|-damage|p1a: Golisopod|7/100
+|-damage|p2b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|0 fnt
+|-damage|p1b: Archaludon|23/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Golisopod
+|move|p1b: Archaludon|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798293545
+|move|p2b: Dragapult|Shadow Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2b: Dragapult|133/165|[from] item: Life Orb
+|
+|win|Stockvishy
