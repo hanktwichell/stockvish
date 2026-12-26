@@ -1,62 +1,62 @@
 # Ladder field: Archaludon / Basculegion-F / Floette-Eternal / Golisopod / Pelipper / Sneasler
-# 65 of 5498 games since 2026-12-24T09:00; rebuilt from 163 games; 1 of 30 item and move slots filled from usage data, all spreads guessed
-
-Golisopod @ Golisopite
-Ability: Emergency Exit
-Level: 50
-EVs: 32 HP / 32 Atk / 2 Def
-Adamant Nature
-- Iron Head
-- Sucker Punch
-- Protect
-- Leech Life
-
-Sneasler @ White Herb
-Ability: Unburden
-Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
-Adamant Nature
-- Protect
-- Rock Slide
-- Close Combat
-- Dire Claw
-
-Basculegion-F @ Focus Sash
-Ability: Swift Swim
-Level: 50
-EVs: 2 HP / 32 SpA / 32 Spe
-Modest Nature
-- Muddy Water
-- Protect
-- Ice Beam
-- Shadow Ball
+# Sets as 60 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
 
 Floette-Eternal @ Floettite
 Ability: Flower Veil
 Level: 50
 EVs: 2 HP / 32 SpA / 32 Spe
-Modest Nature
+Timid Nature
+- Protect
 - Dazzling Gleam
 - Moonblast
+- Light of Ruin
+
+Golisopod @ Golisopite
+Ability: Emergency Exit
+Level: 50
+EVs: 32 HP / 31 Atk / 1 SpD / 2 Spe
+Adamant Nature
+- Iron Head
+- Sucker Punch
+- Leech Life
 - Protect
-- Calm Mind
 
 Pelipper @ Damp Rock
 Ability: Drizzle
 Level: 50
-EVs: 31 HP / 1 Def / 5 SpA / 18 SpD / 11 Spe
-Modest Nature
+EVs: 32 HP / 16 Def / 18 SpD
+Bold Nature
 - Weather Ball
-- Hurricane
 - Wide Guard
-- Tailwind
+- Hurricane
+- Helping Hand
+
+Basculegion-F @ Focus Sash
+Ability: Swift Swim
+Level: 50
+EVs: 1 Def / 32 SpA / 1 SpD / 32 Spe
+Modest Nature
+- Muddy Water
+- Ice Beam
+- Protect
+- Shadow Ball
 
 Archaludon @ Leftovers
 Ability: Stamina
 Level: 50
-EVs: 27 HP / 5 Def / 5 SpA / 10 SpD / 19 Spe
+EVs: 32 HP / 2 SpA / 32 SpD
 Modest Nature
 - Electro Shot
 - Protect
 - Dragon Pulse
-- Aura Sphere
+- Flash Cannon
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Rock Slide
+- Dire Claw
+- Close Combat
+- Protect
