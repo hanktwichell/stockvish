@@ -41,6 +41,7 @@ const {Tracker} = require('./tracker');
 const usageAll = require('../data/usage.json').species;
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const UNMOVED = 0.05;             // the same for who was slower among those that never moved
 const EPS = 0.02;                 // outlier mixture for damage / speed likelihoods (unmodelled mechanics)
 const MIN_LOGW = -60;
 
@@ -852,6 +853,8 @@ class Inference {
     this.byName = new Map();          // tracker mon name -> belief
     this.processed = 0;               // tracker events processed
     this.turnMoves = [];              // move events of the current turn, with speed snapshots
+    this.turnActed = new Set();       // "side:mon" that switched in this turn
+    this.turnUnmoved = new Map();     // "side:mon" knocked out or flinched this turn -> how many moves had been made
     this.pendingSwitchIns = [];       // opponent switch-ins whose announcement window is open
     this.distinctMoves = new Map();   // mon -> Set of moves since switch-in
     this.usedDuring = new Map();      // side:mon -> {item, move}: item used up during that move
@@ -998,12 +1001,17 @@ class Inference {
       this.closeSwitchIns();
       this.endTurn();
       return;
+    case 'faint': case 'cant': {
+      const key = `${ev.side}:${ev.mon}`;
+      if (!this.turnUnmoved.has(key) && (ev.type === 'faint' || ev.reason === 'flinch')) this.turnUnmoved.set(key, this.turnMoves.length);
+      else if (ev.type === 'cant') this.turnActed.add(key);
+      if (ev.type === 'cant') this.closeSwitchIns();
+      return;
+    }
     case 'switch': case 'drag':
+      this.turnActed.add(`${ev.side}:${ev.mon}`);
       if (ev.side === this.foe) this.pendingSwitchIns.push(ev.mon);
       this.distinctMoves.set(`${ev.side}:${ev.mon}`, new Set());
-      return;
-    case 'cant':
-      this.closeSwitchIns();
       return;
     case 'move':
       this.closeSwitchIns();
@@ -1244,6 +1252,8 @@ class Inference {
     this.counted(() => this.speedEvidence());
     this.counted(() => this.turnEvidence());
     this.turnMoves = [];
+    this.turnActed = new Set();
+    this.turnUnmoved = new Map();
     this.preResidual = null;
     this.upkeepSeen = false;
     this.applyItemClause();
@@ -1270,6 +1280,7 @@ class Inference {
     const t = this.tracker;
     if (t.events.some(e => e.turn === t.turn - 1 && e.type === 'item' && /Quick Claw|Custap/i.test(e.item || ''))) return;
     const moves = this.turnMoves.filter(e => e.own && !e.from && dex.moves.get(e.move).exists);
+    this.unmovedEvidence(moves);
     for (let i = 0; i < moves.length; i++) {
       for (let j = i + 1; j < moves.length; j++) {
         const a = moves[i], b = moves[j];
@@ -1315,6 +1326,56 @@ class Inference {
           const s = bel.spread(p);
           const it = ['choicescarf', 'ironball', 'laggingtail', 'fullincense', 'quickclaw'].includes(p.item) ? p.item : '';
           return `${p.ability}|${it}|${s.nature}|${s.sp.spe}`;
+        });
+      }
+    }
+  }
+
+  /**
+   * A Pokémon knocked out before it could move was the slower one too (or lost a Speed tie): the only sign there is where whoever
+   * is first knocks the other out, as in a mirror. What it had chosen isn't seen, so it tells less if that could have had another priority.
+   */
+  unmovedEvidence(moves) {
+    const t = this.tracker;
+    if (moves.some(e => ['quash', 'afteryou', 'pursuit', 'instruct'].includes(toID(e.move)))) return;
+    const acted = new Set([...this.turnMoves.map(e => `${e.side}:${e.mon}`), ...this.turnActed]);
+    for (const e of moves) {
+      const snap = e.snapshot, ours = e.side === this.side;
+      const mv = dex.moves.get(e.move);
+      for (const m of t.sides[ours ? this.foe : this.side].mons) {
+        const key = `${ours ? this.foe : this.side}:${m.name}`;
+        // (in when the other moved; then down, or flinched when its own turn came, without having done anything)
+        if (acted.has(key) || !snap.mons[key] || !(this.turnUnmoved.get(key) > this.turnMoves.indexOf(e))) continue;
+        const ownName = ours ? e.mon : m.name, foeName = ours ? m.name : e.mon;
+        const set = this.ownSet(ownName), bel = this.beliefFor(foeName);
+        const so = snap.mons[`${this.side}:${ownName}`], st = snap.mons[`${this.foe}:${foeName}`];
+        if (!set || !bel || !so || !st) continue;
+        const ownItem = so.itemLost ? '' : toID(set.item), ownAbility = this.snapAbility(so, toID(set.ability));
+        if (['quickclaw', 'laggingtail', 'fullincense', 'custapberry'].includes(ownItem) || ['stall', 'quickdraw', 'myceliummight'].includes(ownAbility)) continue;
+        const ownSpe = this.modSpeed(C.statValue('spe', dex.species.get(so.species).baseStats.spe, (set.evs && set.evs.spe) || 0, set.nature),
+          so, ownAbility, ownItem, snap, this.side);
+        const theirBase = dex.species.get(st.species).baseStats.spe;
+        bel.reweight(p => {
+          const ab = this.snapAbility(st, p.ability), item = st.itemLost ? '' : p.item;
+          const sm = ours ? st : so;   // the one that never moved, and what it could have chosen
+          const could = ours ? bel.variants[p.v].moves : set.moves.map(x => [x, 1]);
+          const pr = this.effectivePriority(mv.id, ours ? ownAbility : ab, (ours ? so : st).hpPct, snap.terrain);
+          let all = 0, same = 0, lower = 0;
+          for (const [x, f] of could) {
+            const q = this.effectivePriority(x, ours ? ab : ownAbility, sm.hpPct, snap.terrain);
+            all += f;
+            if (q === pr) same += f;
+            else if (q < pr) lower += f;
+          }
+          if (!all || ['laggingtail', 'fullincense', 'quickclaw'].includes(item) || ab === 'stall') return 1;
+          const s = bel.spread(p);
+          const theirSpe = this.modSpeed(C.statValue('spe', theirBase, s.sp.spe, s.nature), st, ab, item, snap, this.foe);
+          const [a, b] = ours ? [ownSpe, theirSpe] : [theirSpe, ownSpe];   // a moved first
+          const l = (lower + same * (a === b ? 0.5 : (a > b) !== snap.tr ? 1 : 0)) / all;
+          return (1 - UNMOVED) * l + UNMOVED;
+        }, p => {
+          const s = bel.spread(p);
+          return `${p.v}|${p.ability}|${p.item}|${s.nature}|${s.sp.spe}`;
         });
       }
     }
