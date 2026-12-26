@@ -111,3 +111,7 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   in; our simulator knows the rule, but the state it is given does not say which moves were used. So its user had no move at all, planned as if so, and was sent "move 1", which Showdown refuses. Mended in `src/table.rs`: for our side
   from the request's own list, for theirs from the PP spent. On both saved positions the old program answers "move 1", the new one Last Resort. That was the cause of both cases traced; whether it is the only one is checked by the count of
   fallbacks in the next matches. It is rare (v1.1: 3 in 32,700 decisions) and costs next to nothing in strength. For the engine's own state builder: reported to the Dragonite session.
+- **Is twice the thinking worth anything with hidden sets?** Played in a session of its own (four free cores, two games at once, load below 4), in Showdown: today's Ditto (v1.1's settings, with the Last Resort mend) at 1 s a move against v1.1
+  at 0.5 s, 1,200 games: **638-562, 53.2% [50.3, 56.0]**. By the rule set before (the whole interval above 50%) it passes, by 0.3 points: the gain is real but small, a few points at most. Fallbacks: none in 20,214 decisions
+  with the mend, 1 in 20,454 for v1.1 (again "move 1" for a Pokemon that could only choose move 2). Next, there: two cores against one at 2 s a move, 400 games. That is too few to show a gain of three points by itself; it checks the times
+  and that nothing breaks.
