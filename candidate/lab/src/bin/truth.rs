@@ -1,7 +1,8 @@
 //! `truth SPEC1,SPEC2 TEAMS OUT POSITIONS THREADS SEED REPS NET...`: how near each network's judgement is to how games between searching players end.
-//! One position a game: every fourth an opening, else a later whole turn or replacement drawn evenly from the game. The games are played by SPEC1 on both sides with 0 or 10 choices in a hundred at
+//! One position a game: three in eight an opening, half of the games from random fours; else a later whole turn or replacement drawn evenly from the game. The games are played by SPEC1 on both sides with 0 or 10 choices in a hundred at
 //! random; from the position on, each SPEC plays both sides REPS times to the end, both seeing everything, new dice each time. NET: a Salamence network, or `mg=NET` one of Metagross's.
 //! A line: game, kind (0 opening, 1 turn, 2 replacement), turn, wins of side 0 over REPS for each SPEC, then what each NET says of side 0. OUT.pos holds the positions as records (`lab::sal::position`).
+//! REPS 0: no games to the end; for the same positions (same SPEC1, TEAMS and SEED) the win chance of side 0 by a search of every further SPEC (`sal:`), which sees everything.
 //! Resumable: games already in OUT are skipped (their records stay in OUT.pos, in the same order).
 use lab::sal::position;
 use lab::*;
@@ -55,6 +56,10 @@ fn main() {
                 let mut seen = vec![]; let wild = [0, 10][r.random(2) as usize]; play(&mut p, start, &mut r, wild, Some(&mut seen)); seen.remove(0);
                 if !seen.is_empty() { break seen[r.random(seen.len() as u32) as usize]; }
             };
+            if reps == 0 {
+                let v: Vec<f32> = specs[1..].iter().map(|s| { let mut p = salamence::player::Sal::new(s, r.next_u64()); let f = salamence::search::Search::new(p.net, &mut p.st, p.p.clone(), r.next_u64()).run(&[(1.0, b)], 0, None); f.value }).chain(nets.iter_mut().map(|x| x.value(&b))).collect();
+                writeln!(out.lock().unwrap().0, "{g} {} {}", b.turn, v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(" ")).unwrap(); continue;
+            }
             let wins: Vec<f32> = specs.iter().map(|s| (0..reps).map(|_| { let mut p = [make(s, r.next_u64()), make(s, r.next_u64())]; play(&mut p, b, &mut r, 0, None) }).sum()).collect();
             let v: Vec<f32> = nets.iter_mut().map(|x| x.value(&b)).collect();
             let kind = if b.turn <= 1 && b.request == RequestKind::Move { 0 } else if b.request == RequestKind::Move { 1 } else { 2 };
