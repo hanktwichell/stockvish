@@ -144,3 +144,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   Lever 1's on-against-off match moves to v1.3's settings, now an older version.
 - **Memory on the ladder:** a file each for candidate and partner. Our bots' shared memory needs the owner's yes.
 - **Open with the owner:** accepting the final test. His brief freezes it before any candidate exists, so a ladder build waits for it unless he says otherwise.
+
+## 2026-12-26 11:20: Phase 1 plan complete (commit fdc1bb2a9)
+- **Setup check, real Showdown:** Salamence v1.2 against Dragonite v1.8, 60 pairs, 67-53, 55.8% ± 7.8. Recomputed from the raw games. Holds the 60.2% on record, no faults.
+  **Passed** by its rule; it says the machine and scripts are sound, nothing about strength.
+- **My approval of the order of work is now in force** (it depended on this check).
+- **Running since 11:19:** lever 1 at 1,600 search steps, 1,200 games, about 2 hours. Under 50%: dropped.
+- **Then:** Salamence v1.4 against Metagross v0.2. The pushed plan still says v1.3; the builder received the change at 11:19:53 and is making it. To check before the match counts.
+- **Waiting for the owner:** the final test. No candidate is built before that.
