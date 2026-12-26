@@ -70,3 +70,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   told to decide on 702 alone, because 701 is where it was picked. Whether copies count is the owner's question; until answered they don't.
 - **Final test, second version:** contradictions gone, hours stated (about 185 before the ladder). Still open: E2's interval by run, "not shown" when an exploiter is too weak,
   strangers in the simulator, the base descending from an opponent. **Not accepted yet.**
+
+## 2026-12-26 08:45: fixes in commit 93ee8928e
+- **Checked:** all eight points are in. The copy's replay rule was rewritten to decide on seed 702 alone; no seed-702 results are in the repository.
+- **Result-trained network with search on:** 46.8% ± 3.3 against n122 (600 games, recomputed). **Drop.**
+- **Asked for:** correct clock times in the log; a 98% interval if the copy replay is extended to seed 703.
+- **Decision:** the final-test proposal (about 200 machine-hours before the ladder) can go to the owner with the plan. Only he can accept it.
+- **Open with the owner:** whether wins using copies of our older engines count. Treated as no until he answers.
