@@ -176,3 +176,7 @@ Hardware: 4 Xeon vCPUs at 2.1 GHz with AMX, 16 GB, no GPU. "In the simulator": `
 - 5 s readings at about 100 pairs against Salamence open (SEED=dev): ours 5 s against 2 s, floor=1 44.5% [38.3, 50.7] (C); default draw 45.5% [40.0, 51.1] (D); 5 s each, floor=1 **42.0% [35.8, 48.2]** (E; 49.2% at 2 s each on these pairs). Longer thinking favours Salamence, as its self-scaling said.
 - near=0.0002 readings at 100 pairs: Tyranitar 56.5%, Dragonite 56.9%, Salamence 43.5%. Between the default and floor=1 again.
 - Match machines compared with bench (B, C, D, E and the lead): same processor class, 22 to 28 us a judged position; no machine explains C's lower readings.
+- Tuned exploiter against floor=1, 2,000 paired games (simulator, steps=100, seed 199; exploiter branch c67acfec6): **57.5% ± 1.9** (51.4% ± 1.9 against the default draw, same pairs and responder). Bar 2 (55%) is not met by likeliest-move play; Hank chose it knowing this.
+- near=0.0002 against Tyranitar open, full time, 200 pairs (F, fe11c3813): 58.0% [53.8, 62.2]; -3.8 ± 5.7 to floor=1 on the same pairs. **Dropped.**
+- 1,600 steps each against Salamence, simulator, 600 games each, same pairs: default 48.5% ± 3.2, floor=1 49.5% ± 3.6, lean=0.6 **42.8% ± 3.4**. lean dropped for long searches; floor=1 level at 100, 400 and 1,600 steps.
+- Loss analysis (branch claude/project-thread-236kob, metagross/analysis): no single leak. Salamence's move is off our 14-choice list on 12% of turns (23% on turn 1), where we lose 3.0 ± 3.1 points of win chance (not shown); theirs=24 under test.
