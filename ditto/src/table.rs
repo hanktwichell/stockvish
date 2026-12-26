@@ -53,7 +53,7 @@ impl Table {
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
-    fn go(&mut self, ms: u64, game: &str) -> Result<String, String> {
+    fn go(&mut self, ms: u64, threads: Option<usize>, game: &str) -> Result<String, String> {
         let t0 = Instant::now();
         let v = self.guesses(self.worlds)?;
         let (me, b) = (v[0].1.side, v[0].1.battle);
@@ -68,6 +68,7 @@ impl Table {
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone();
         p.steps = 0;
+        if let Some(t) = threads { p.threads = t.clamp(1, 64) }
         // a replacement is a smaller choice: half the time
         let ms = if b.request == RequestKind::Move { ms } else { ms / 2 };
         p.time = Duration::from_millis(ms.saturating_sub(25)).saturating_sub(t0.elapsed()).max(Duration::from_millis(5));
@@ -78,6 +79,7 @@ impl Table {
         p.types = g.belief.types();
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        z.crew = Some(&mut self.s.crew);
         let f = z.run(&w, me, Some(&ok));
         // only a turn's own choice is reported back
         g.last = (b.request == RequestKind::Move && !f.types.is_empty()).then(|| (1 - me, w.clone(), f.types.clone()));
@@ -113,7 +115,7 @@ pub fn serve(name: &str, net: &str, people: &str, set: &str) {
                 Ok(v) => { let bad = vgc::position::from_json(&v).err(); t.state = v; match bad { Some(e) => format!("info error {e}"), None => continue } }
                 Err(e) => { t.state = Value::Null; format!("info error {e}") }
             },
-            "go" => t.go(arg(&words, "movetime", 1000), &arg::<String>(&words, "game", "-".into())).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
+            "go" => t.go(arg(&words, "movetime", 1000), words.iter().position(|x| *x == "threads").and_then(|i| words.get(i + 1)).and_then(|x| x.parse().ok()).filter(|x| *x > 1), &arg::<String>(&words, "game", "-".into())).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
             "oppdid" => {
                 let w: Vec<&str> = rest.split_whitespace().collect();
                 let (g, d) = if w.first() == Some(&"game") && w.len() > 1 { (w[1], &w[2..]) } else { ("-", &w[..]) };

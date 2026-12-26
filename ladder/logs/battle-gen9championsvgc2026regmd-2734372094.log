@@ -1,0 +1,159 @@
+|t:|1798229382
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1208
+|player|p2|Opponent|169|1225
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798229389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798229401
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|42/100
+|-status|p2a: Heatran|par
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2a: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798229402
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1798229413
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798229414
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798229416
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Sneasler|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|7/100
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|48/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|85/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798229427
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|45/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Glimmora|Sludge Bomb|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|5/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|-heal|p1b: Ceruledge|90/150|[from] drain|[of] p2a: Primarina
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798229428
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1798229438
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Glimmora|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|5/160
+|-damage|p1b: Ceruledge|24/150
+|move|p1a: Glimmora|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|5/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798229445
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798229445
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|7
+|
+|t:|1798229449
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|StockvishMetagross

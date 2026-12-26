@@ -1,5 +1,16 @@
 # For the integrator: Stockvish Salamence
 
+## v1.3
+- **Build it from commit `c281c1019`**: that source made the program that was tested (sha256 `ead23bb7f5062ad018065265636d05948c5acbe54ab337b1094170fc95a64cc8` on the machine it was tested on; the folder it is built in changes the sum). Later commits on the branch change documents and results, or are the next version's.
+- **One new file and new settings, or it plays as v1.2:**
+  - `salamence/nets/ladder.bin` (sha256 `851586849386045741b6eebdc0e87e2029c5b4fbfcadc4b049b1526aaa611100`), found from the folder the program was built in: keep that folder, or give `people=` its full path
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5"`
+  - player: as v1.2, `eng:2000:cts:pv=7200:ad:mem=FILE:mw=0.9/4:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: v1.2's own memory file goes on. Not the shared one: that is for v1.4, once tested.
+- Against v1.2 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 747 wins against 719, +2.3 [-1.3, +6.0] points. **Not shown to be stronger against engines**; the change is for ladder opponents, and only the ladder can tell.
+- The first preview after the program starts is the slowest: 9.0 s once and 8.5 s once in 1,200 games at `pv=8000`, all others under 8.3 s. `pv=7200` was not played in a match.
+- Not tested: people, best of three with open sheets, Dragonite v1.8 and v1.9, Tyranitar v1.9 and v1.10, several games at once on one memory file.
+
 ## v1.2
 - **Build it from commit `975289046`**: that source made the program that was tested (sha256 `dcfd8849e737b556f9725fb92c1e84cea39365a975119d687753002d3e2ffe28` on the machine it was tested on). Later commits on the branch change documents and results only. The network is v1.0's.
 - **It needs new settings, or it plays without what makes it stronger:**

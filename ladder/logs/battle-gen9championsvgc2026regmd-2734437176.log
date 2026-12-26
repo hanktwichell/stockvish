@@ -1,0 +1,194 @@
+|t:|1798240381
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1762
+|player|p2|Opponent|1|1711
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798240389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798240391
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|67/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Milotic|Muddy Water|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|60/150
+|-damage|p1b: Staraptor|120/189
+|-boost|p1b: Staraptor|accuracy|1
+|move|p1a: Ninetales|Freeze-Dry|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|28/100
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|53/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798240394
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2a: Milotic|Ice Beam|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|8/189
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798240397
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|18/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Staraptor|Close Combat|p1a: Ninetales
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Ninetales
+|move|p2a: Milotic|Muddy Water|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240397
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1798240400
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|39/100
+|-status|p2b: Staraptor|par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|29/137
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798240400
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|5
+|
+|t:|1798240401
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Arcanine
+|-damage|p2a: Arcanine|69/100
+|move|p1a: Raichu|Focus Blast|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|
+|-weather|none
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798240402
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|6
+|
+|t:|1798240403
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|96/150
+|-status|p1b: Ceruledge|par
+|move|p2b: Staraptor|Brave Bird|p1b: Ceruledge
+|-damage|p1b: Ceruledge|18/150 par
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|55/150 par|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|25/100 par|[from] Recoil
+|move|p1b: Ceruledge|Bitter Blade|p2b: Staraptor
+|-damage|p2b: Staraptor|6/100 par
+|-heal|p1b: Ceruledge|73/150 par|[from] drain|[of] p2b: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798240405
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge|[miss]
+|-miss|p2a: Raichu|p1b: Ceruledge
+|
+|upkeep
+|turn|8
+|
+|t:|1798240406
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798240408
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|16/150 par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Ceruledge|100/150 par|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|
+|win|StockvishMetagross
