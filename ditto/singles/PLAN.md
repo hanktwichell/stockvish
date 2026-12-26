@@ -72,3 +72,5 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **What guessing better could bring** (600 lines, about 700 games each, against the usual guesses): all of the sets of the Pokemon already seen 60.3% ±3.1; only their moves 52.4% ±3.4, items 51.1% ±3.4, Tera types 51.9% ±3.3. No guesser reaches
   the first figure, so a few points at most: after the network.
 - **Round 2**: 36,000 games of round 1's network at 400 lines, then the larger network trained on from `b0` with them.
+- **Round 2 done, larger network `b1`**: 36,000 games of round 1's network at 400 lines (1.38 million positions); `b0` trained on for two passes over rounds 1 and 2, 25 minutes. Held out (the last of round 2's games, so not to be compared with
+  the figures above): result 0.4998 to 0.4850, policy 1.4169 to 1.3154. At 300 lines each: against `b0` **56.4% ±5.2** (328 games), against round 1's small network **62.6% ±4.6** (380 games; `b0` had 53.7%). Equal time at 0.3 s a move is being played.
