@@ -37,7 +37,7 @@ use std::sync::Mutex;
 use vgc::dex::*;
 use vgc::rng::{FixedRng, Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::preview::{parse_race, preview_search, real_pick, seen, Seen, OPP_PREVIEW_HISTORY, PREVIEW_RACE, RACE_HUMAN2};
+use vgc::search::preview::{draw_plan, own_plans, real_pick, seen, Seen};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::damage::ActiveMove;
 use vgc::sim::Ctx;
@@ -448,21 +448,14 @@ impl Setup<'_> {
         if let Some(x) = self.plans.lock().unwrap().get(&key) {
             return x.clone();
         }
-        PREVIEW_RACE.with(|c| c.set(parse_race("6")));
-        RACE_HUMAN2.with(|c| c.set(self.race_human2));
-        OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = self.real[o].as_ref().map(|h| h.hist.clone()));
-        let r = preview_search(b, 0, self.own, 1, key.0 ^ o as u64, 3, 0.9);
-        OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = None);
-        let x: Plans = std::sync::Arc::new(r.options.iter().zip(&r.policy).filter(|x| *x.1 >= 0.02).map(|(t, p)| (*t, *p)).collect());
+        let x: Plans = std::sync::Arc::new(own_plans(b, self.own, key.0 ^ o as u64, self.real[o].as_ref().map(|h| &h.hist), self.race_human2));
         self.plans.lock().unwrap().entry(key).or_insert(x).clone()
     }
     /// Both sides' picks against field team `o`, by the original team.
     fn picks(&self, team: &[PokemonSet], o: usize, seed: u64) -> [TeamChoice; 2] {
         let b = Battle::new([team, &self.field[o].1]);
         let ours = if self.own > 0 {
-            let plans = self.plans(team, o, &b);
-            let mut x = Xoshiro::new(seed ^ 0x55).random(1 << 24) as f32 / (1 << 24) as f32 * plans.iter().map(|p| p.1).sum::<f32>();
-            plans.iter().find(|p| { x -= p.1; x < 0.0 }).unwrap_or(&plans[0]).0
+            draw_plan(&self.plans(team, o, &b), &mut Xoshiro::new(seed ^ 0x55))
         } else {
             from_spec(&self.pilot, seed ^ 0x55).team_preview(&b, 0)
         };

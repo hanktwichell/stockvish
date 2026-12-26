@@ -590,6 +590,25 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
     TeamChoice(pick)
 }
 
+/// The plans Dragonite would pick between at preview for side 0 of `b`, and their shares: its race (`rc=6`) for `ms` on one thread against what
+/// `hist` and the human model expect of the other side. For the tools that play many games between the same teams (`own=MS`).
+pub fn own_plans(b: &Battle, ms: u64, seed: u64, hist: Option<&PreviewHistory>, human2: Option<&'static super::human::HumanModel>) -> Vec<(TeamChoice, f32)> {
+    let race = PREVIEW_RACE.with(|c| c.replace(parse_race("6")));
+    let two = RACE_HUMAN2.with(|c| c.replace(human2));
+    let old = OPP_PREVIEW_HISTORY.with(|x| x.replace(hist.cloned()));
+    let r = preview_search(b, 0, ms, 1, seed, 3, 0.9);
+    OPP_PREVIEW_HISTORY.with(|x| x.replace(old));
+    RACE_HUMAN2.with(|c| c.set(two));
+    PREVIEW_RACE.with(|c| c.set(race));
+    r.options.iter().zip(&r.policy).filter(|x| *x.1 >= 0.02).map(|(t, p)| (*t, *p)).collect()
+}
+
+/// One of `own_plans`' plans, by their shares.
+pub fn draw_plan(plans: &[(TeamChoice, f32)], rng: &mut dyn Rng) -> TeamChoice {
+    let mut x = rng.random(1 << 24) as f32 / (1 << 24) as f32 * plans.iter().map(|p| p.1).sum::<f32>();
+    plans.iter().find(|p| { x -= p.1; x < 0.0 }).unwrap_or(&plans[0]).0
+}
+
 /// One gauntlet team's previews as FILE has them.
 pub struct Seen {
     pub games: f64,
