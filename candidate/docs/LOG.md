@@ -274,3 +274,7 @@ Read it by the replay, because the first run was picked for looking good: about 
 ### Playouts against a full search (09:48 UTC): closed as they are
 `rollfull`: one turn ahead with 32 playouts an outcome, against n122's full search at 1,600 steps: 37% +- 5.6 over the first 200 games. The rule was 400 games; I stopped at 200: the other half would have had to score about 56% to lift the upper end to 50.
 So playouts cannot simply replace the search. What stays is a judge **taught** from playouts and used inside the search.
+
+### Closing the blind-opponent tests (10:06 UTC)
+- `blindopen`, open sheets (only the back two hidden): 47.0% +- 3.3 and 48.0% +- 3.7, together **47.5% +- 2.5** over 1,200 games. Upper end under 52: **closed, and it even costs**. The lever is for closed sheets only and stays off with open ones.
+- `blind60_702`, twice the weight: 54.5% +- 3.7 against 52.8% on the same games for 30%. Not ahead by 3: 0.3 stays. It does show the gain does not hang on one setting.
