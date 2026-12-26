@@ -629,3 +629,14 @@ Over all three tournament fields with the engine choosing the four, Mega Floette
 | Both | | | **+0.6 ± 2.1** |
 
 So its lead in the review was mostly luck, and the pick stays. m06 still has guessed spreads, which were worth about 5 points to the pick when tuned. Its spreads are being tuned against `tour-field` only (the Dragonite engine's `spreadtune`); the two other fields judge the result, together with a version that borrows tuned spreads from our other teams (`../results/candidates/m06-spreads`).
+
+**m06 with better spreads: still no better than the pick, which stays.** Full strength on v1.9, 506 games per version and field (`m06-spreads-2.md`, `m06-spreads-3.md`). The last column is the difference from the pick, list by list, over both fields:
+
+| Version | `tour-field-2` | `tour-field-3` | Against the pick |
+|---|---|---|---|
+| Our pick | 74.5 ± 1.9 | 75.7 ± 1.9 | |
+| m06, spreads borrowed from our other teams | 73.2 ± 2.0 | 75.7 ± 1.9 | −0.5 ± 2.2 |
+| m06, tuned with `spreadtune` | 73.2 ± 1.9 | 74.1 ± 1.9 | −1.4 ± 2.6 |
+| m06, guessed spreads | 68.0 ± 2.0 | 73.7 ± 2.0 | −4.2 ± 2.1 |
+
+The new spreads probably help m06 (borrowed over guessed: +3.4 ± 2.0; tuned over guessed: +2.0 ± 1.8), but neither is proven. With the earlier 1,400 games, guessed m06 is 1.8 ± 1.5 behind the pick. If someone wants to play m06, use the borrowed spreads (`../results/candidates/m06-spreads`). Tuning one Pokémon at a time did no better than borrowing.
