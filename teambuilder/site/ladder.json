@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1614,
+    "games": 1617,
     "weak": [
      {
       "mon": "Dondozo",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2473,
+    "games": 2475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2473,
+    "games": 2475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -702,34 +702,40 @@
     }
    ],
    "foes": {
-    "games": 583,
+    "games": 585,
     "weak": [
      {
       "mon": "Excadrill",
       "w": 40,
-      "l": 39,
-      "pts": -11
+      "l": 41,
+      "pts": -12
      },
      {
       "mon": "Tyranitar",
       "w": 42,
-      "l": 41,
-      "pts": -10
+      "l": 43,
+      "pts": -11
      },
      {
       "mon": "Gholdengo",
       "w": 54,
-      "l": 50,
-      "pts": -10
+      "l": 52,
+      "pts": -11
      },
      {
       "mon": "Milotic",
       "w": 45,
-      "l": 39,
-      "pts": -9
+      "l": 41,
+      "pts": -10
      }
     ],
     "good": [
+     {
+      "mon": "Raichu",
+      "w": 48,
+      "l": 15,
+      "pts": 8
+     },
      {
       "mon": "Farigiraf",
       "w": 58,
@@ -737,21 +743,15 @@
       "pts": 7
      },
      {
-      "mon": "Raichu",
-      "w": 48,
-      "l": 15,
-      "pts": 7
+      "mon": "Charizard",
+      "w": 61,
+      "l": 37,
+      "pts": 6
      },
      {
       "mon": "Primarina",
       "w": 55,
       "l": 30,
-      "pts": 6
-     },
-     {
-      "mon": "Charizard",
-      "w": 61,
-      "l": 37,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2473,
+    "games": 2475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1092,13 +1092,13 @@
       "mon": "Excadrill",
       "w": 32,
       "l": 66,
-      "pts": -23
+      "pts": -22
      },
      {
       "mon": "Milotic",
       "w": 40,
       "l": 77,
-      "pts": -22
+      "pts": -21
      },
      {
       "mon": "Sinistcha",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2473,
+    "games": 2475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1973,7 +1973,7 @@
       "mon": "Charizard",
       "w": 49,
       "l": 67,
-      "pts": -8
+      "pts": -9
      },
      {
       "mon": "Whimsicott",
@@ -2300,8 +2300,14 @@
     }
    ],
    "foes": {
-    "games": 744,
+    "games": 745,
     "weak": [
+     {
+      "mon": "Charizard",
+      "w": 67,
+      "l": 84,
+      "pts": -12
+     },
      {
       "mon": "Regidrago",
       "w": 90,
@@ -2309,21 +2315,15 @@
       "pts": -11
      },
      {
-      "mon": "Charizard",
-      "w": 67,
-      "l": 84,
-      "pts": -11
+      "mon": "Incineroar",
+      "w": 31,
+      "l": 36,
+      "pts": -10
      },
      {
       "mon": "Whimsicott",
       "w": 54,
       "l": 58,
-      "pts": -9
-     },
-     {
-      "mon": "Incineroar",
-      "w": 31,
-      "l": 36,
       "pts": -9
      }
     ],
@@ -2341,16 +2341,16 @@
       "pts": 9
      },
      {
+      "mon": "Excadrill",
+      "w": 61,
+      "l": 17,
+      "pts": 9
+     },
+     {
       "mon": "Tyranitar",
       "w": 67,
       "l": 20,
       "pts": 9
-     },
-     {
-      "mon": "Latios",
-      "w": 24,
-      "l": 6,
-      "pts": 8
      }
     ]
    },
@@ -2997,7 +2997,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T01:51:31.000Z",
+ "trialsTo": "2026-12-26T01:55:35.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Tyranitar’s spreads",
@@ -3039,16 +3039,16 @@
     ],
     "good": [
      {
-      "mon": "Archaludon",
-      "w": 64,
-      "l": 18,
-      "pts": 9
-     },
-     {
       "mon": "Froslass",
       "w": 127,
       "l": 37,
       "pts": 9
+     },
+     {
+      "mon": "Archaludon",
+      "w": 64,
+      "l": 18,
+      "pts": 8
      },
      {
       "mon": "Basculegion-F",
@@ -3186,7 +3186,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1014,
+    "games": 1018,
     "weak": [
      {
       "mon": "Froslass",
@@ -3196,20 +3196,20 @@
      },
      {
       "mon": "Dondozo",
-      "w": 38,
+      "w": 39,
       "l": 38,
       "pts": -7
      },
      {
       "mon": "Tatsugiri",
-      "w": 38,
+      "w": 39,
       "l": 38,
       "pts": -7
      },
      {
-      "mon": "Incineroar",
-      "w": 50,
-      "l": 38,
+      "mon": "Farigiraf",
+      "w": 74,
+      "l": 57,
       "pts": -6
      }
     ],
@@ -3217,25 +3217,25 @@
      {
       "mon": "Milotic",
       "w": 104,
-      "l": 25,
+      "l": 26,
       "pts": 11
+     },
+     {
+      "mon": "Metagross",
+      "w": 39,
+      "l": 10,
+      "pts": 9
      },
      {
       "mon": "Excadrill",
       "w": 74,
-      "l": 20,
+      "l": 21,
       "pts": 9
      },
      {
       "mon": "Arcanine-Hisui",
       "w": 33,
       "l": 6,
-      "pts": 8
-     },
-     {
-      "mon": "Metagross",
-      "w": 38,
-      "l": 10,
       "pts": 8
      }
     ]
@@ -3508,7 +3508,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1014,
+    "games": 1018,
     "weak": [
      {
       "mon": "Froslass",
@@ -3518,20 +3518,20 @@
      },
      {
       "mon": "Dondozo",
-      "w": 38,
+      "w": 39,
       "l": 38,
       "pts": -7
      },
      {
       "mon": "Tatsugiri",
-      "w": 38,
+      "w": 39,
       "l": 38,
       "pts": -7
      },
      {
-      "mon": "Incineroar",
-      "w": 50,
-      "l": 38,
+      "mon": "Farigiraf",
+      "w": 74,
+      "l": 57,
       "pts": -6
      }
     ],
@@ -3539,25 +3539,25 @@
      {
       "mon": "Milotic",
       "w": 104,
-      "l": 25,
+      "l": 26,
       "pts": 11
+     },
+     {
+      "mon": "Metagross",
+      "w": 39,
+      "l": 10,
+      "pts": 9
      },
      {
       "mon": "Excadrill",
       "w": 74,
-      "l": 20,
+      "l": 21,
       "pts": 9
      },
      {
       "mon": "Arcanine-Hisui",
       "w": 33,
       "l": 6,
-      "pts": 8
-     },
-     {
-      "mon": "Metagross",
-      "w": 38,
-      "l": 10,
       "pts": 8
      }
     ]
@@ -3854,7 +3854,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1614,
+    "games": 1617,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4031,7 +4031,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2473,
+    "games": 2475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4207,7 +4207,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1614,
+    "games": 1617,
     "weak": [
      {
       "mon": "Dondozo",
