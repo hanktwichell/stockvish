@@ -1,0 +1,222 @@
+|t:|1798283749
+|gametype|doubles
+|player|p1|Stockvishy|266|1819
+|player|p2|Opponent|102|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798283757
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798283782
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Farigiraf|Psychic|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|81/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798283805
+|move|p1b: Dragonite|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|69/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Gholdengo|Power Gem|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|123/168
+|-damage|p2a: Gholdengo|71/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|51/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Farigiraf
+|-damage|p1a: Farigiraf|125/224
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798283824
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Dragonite|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|21/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Dragonite
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798283827
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798283833
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Basculegion|Liquidation|p2a: Swampert
+|-damage|p2a: Swampert|24/100
+|move|p2a: Swampert|Ice Punch|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|168/210
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/210
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798283837
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Farigiraf
+|-damage|p1a: Farigiraf|37/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|93/224|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|none
+|upkeep
+|
+|t:|1798283838
+|switch|p2b: Gholdengo|Gholdengo, L50|51/100
+|turn|6
+|
+|t:|1798283840
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1b: Basculegion|Last Respects|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1798283840
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|7
+|
+|t:|1798283843
+|move|p1a: Farigiraf|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Basculegion|Aqua Jet|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Pelipper|Weather Ball|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798283843
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798283846
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798283848
+|move|p2a: Pelipper|Weather Ball|p1a: Farigiraf
+|-damage|p1a: Farigiraf|2/224
+|move|p1a: Farigiraf|Psychic|p2a: Pelipper
+|-damage|p2a: Pelipper|52/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|3/100
+|-enditem|p2a: Pelipper|Sitrus Berry|[eat]
+|-heal|p2a: Pelipper|28/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798283850
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798283853
+|move|p2a: Pelipper|Protect||[still]
+|-fail|p2a: Pelipper
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|win|Stockvishy
