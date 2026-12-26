@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best of three: Stockvish on the ladder</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../app/web/img/icon-32.png">
+<link rel="stylesheet" href="../../app/web/brand.css">
+<link rel="stylesheet" href="../ladder.css?v=1">
+</head>
+<body>
+<header class="site-head">
+  <div class="in">
+    <a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
+    <nav aria-label="Stockvish">
+      <a href="../../app/">App</a>
+      <a href="../../review/">Game review</a>
+      <a href="../../teams/">Team ratings</a>
+      <a href="../" aria-current="true">Ladder</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="opening">
+    <nav class="types" aria-label="Battle type"><a href="../">Best of one</a><a href="./" aria-current="page">Best of three</a><a href="../random/">Random doubles</a></nav>
+    <h1><span id="t-rec">Loading the matches</span></h1>
+    <p class="sub" id="sub">Stockvish on Showdown’s best-of-three ladder, [Gen 9 Champions] VGC 2026 Reg M-D (Bo3). A match is up to three games against the same opponent with the same teams. Both sides see each other’s full team sheets, and the rating changes once per match.</p>
+    <div class="filters">
+      <div class="seg" id="f-eng" role="group" aria-label="Engine"><button data-v="" class="on" aria-pressed="true">All engines</button></div>
+      <label>Version <select id="f-ver"><option value="">All</option></select></label>
+    </div>
+    <dl class="facts">
+      <div><dt>matches</dt><dd id="t-n">–</dd></div>
+      <div><dt>of them won</dt><dd id="t-pct">–</dd></div>
+      <div><dt>single games won and lost</dt><dd id="t-games">–</dd></div>
+      <div><dt>best rating so far</dt><dd id="t-peak">–</dd></div>
+    </dl>
+  </div>
+
+  <section class="part">
+    <h2>Summary</h2>
+    <div class="two">
+      <div><h3>How matches ended</h3><div id="ended"></div></div>
+      <div><h3>Game by game</h3><div id="bygame"></div></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>By engine version</h2>
+    <p class="note">Most recently played first. Performance is the rating at which the expected match wins against the opponents met equal the actual wins, ± one standard error. Versions closer than that are level.</p>
+    <div class="scroll"><table><thead><tr><th>Version</th><th>Team</th><th class="num">Matches</th><th class="num">Win rate</th><th class="num">Games</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody id="vers"></tbody></table></div>
+  </section>
+
+  <section class="part">
+    <h2>By team</h2>
+    <p class="note">Every version that played the team, added together.</p>
+    <div class="scroll"><table><thead><tr><th>Our team</th><th class="num">Matches</th><th class="num">Win rate</th><th class="num">Games</th><th class="num">Performance</th></tr></thead><tbody id="teams"></tbody></table></div>
+  </section>
+
+  <section class="part">
+    <h2>Record against each archetype</h2>
+    <p class="note">Archetypes come from Champions tournaments. A team belongs to the one it shares at least four Pokémon with. Pick one to see its matches.</p>
+    <div class="scroll"><table id="arch"><thead><tr><th>Opponent’s archetype</th><th class="num">Matches</th><th class="num">Record</th><th class="num">Win rate</th><th class="hide-m"></th></tr></thead><tbody></tbody></table></div>
+    <button class="more" id="more-arch" hidden></button>
+  </section>
+
+  <section class="part" id="list">
+    <h2>Matches</h2>
+    <div class="filters">
+      <div class="seg" id="f-res" role="group" aria-label="Result"><button data-v="" class="on" aria-pressed="true">All</button></div>
+      <label>Our team <select id="f-team"><option value="">All</option></select></label>
+      <label>Archetype <select id="f-arch"><option value="">All</option></select></label>
+      <label>Pokémon <input id="f-mon" placeholder="Kingambit" list="mons"></label>
+      <datalist id="mons"></datalist>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <table id="matches"><thead><tr><th>Date (UTC)</th><th>Result</th><th class="num">Our rating</th><th class="num">Theirs</th><th>What we played</th><th>Their team</th><th>Replays</th></tr></thead><tbody></tbody></table>
+    <button class="more" id="more" hidden></button>
+  </section>
+</main>
+
+<script src="../common.js?v=1"></script>
+<script>
+let matches = [], state = {eng: '', ver: '', res: '', team: '', arch: '', mon: '', shown: 25, archShown: 12};
+const NOTEAM = 'Team not recorded', team = m => m.team || NOTEAM;
+const view = () => matches.filter(m => (!state.eng || engine(m.version) === state.eng) && (!state.ver || m.version === state.ver));
+const games = ms => { const [w, l] = ms.reduce((a, m) => [a[0] + m.wins, a[1] + m.losses], [0, 0]); return `${count(w)}-${count(l)}`; };
+
+function summary(ms) {
+  const w = wins(ms), l = losses(ms), rated = ms.flatMap(m => [m.rating, m.ratingAfter]).filter(x => x != null);
+  $('t-rec').textContent = `${count(w)} ${w === 1 ? 'match' : 'matches'} won and ${count(l)} lost`;
+  $('t-n').textContent = count(ms.length); $('t-pct').textContent = pct(w, w + l); $('t-games').textContent = games(ms); $('t-peak').textContent = rated.length ? Math.max(...rated) : '–';
+  const is = (a, b) => ms.filter(m => m.wins === a && m.losses === b).length;
+  const ends = [['w2', 'Won 2-0', is(2, 0)], ['w1', 'Won 2-1', is(2, 1)], ['l1', 'Lost 1-2', is(1, 2)], ['l2', 'Lost 0-2', is(0, 2)]], full = ends.reduce((a, e) => a + e[2], 0), early = ms.length - full;
+  const share = n => full ? (100 * n / full).toFixed(1) + '%' : '–';
+  $('ended').innerHTML = `<div class="split" aria-hidden="true">${ends.map(([c,, n]) => n ? `<i class="${c}" style="flex:${n}"></i>` : '').join('')}</div>
+    <table><tbody>${ends.map(([c, name, n]) => `<tr><td><span class="key ${c}"></span>${name}</td><td class="num">${count(n)}</td><td class="num">${share(n)}</td></tr>`).join('')}</tbody></table>
+    ${early ? `<p class="small">${count(early)} more ended before either side had won two games, because someone left or ran out of time.</p>` : ''}`;
+  // games of one match are played one after the other, so the first game splits the matches into two groups
+  const nth = i => ms.map(m => m.games[i]).filter(Boolean), after = r => ms.filter(m => m.games[0]?.result === r);
+  const row = (name, w, n) => `<tr><td>${name}</td><td class="num">${count(w)} of ${count(n)}</td><td class="num"><b>${pct(w, n)}</b></td></tr>`;
+  $('bygame').innerHTML = `<table><thead><tr><th></th><th class="num">Won</th><th class="num">Rate</th></tr></thead><tbody>
+    ${[0, 1, 2].map(i => row(`Game ${i + 1}`, wins(nth(i)), nth(i).length)).join('')}
+    ${row('Match, after winning game 1', wins(after('win')), after('win').length)}${row('Match, after losing game 1', wins(after('loss')), after('loss').length)}</tbody></table>`;
+}
+
+function tables(ms) {
+  // newest version first within an engine's account: matches come newest first
+  const rows = [...new Set(ms.map(m => [m.version, m.bot, m.team].join('|')))].map(k => ms.filter(m => [m.version, m.bot, m.team].join('|') === k));
+  $('vers').innerHTML = rows.map(xs => { const r = xs.filter(m => m.ratingAfter != null), w = wins(xs);
+    return `<tr><td><b>${esc(versionName(xs[0].version))}</b><div class="small">${esc(xs[0].bot)}</div></td><td>${esc(team(xs[0]))}</td><td class="num">${w}-${losses(xs)}</td><td class="num">${pct(w, xs.length)}</td><td class="num">${games(xs)}</td>${perfCell(xs)}
+      <td class="num">${r.length ? `${r[0].ratingAfter}<div class="small">highest ${Math.max(...r.map(m => m.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('') || '<tr><td colspan="7">No matches for this choice.</td></tr>';
+  $('teams').innerHTML = group(ms.filter(m => m.team), team).map(t => `<tr><td>${esc(t.name)}<div class="small">${esc([...new Set(t.xs.map(m => versionName(m.version)))].join(', '))}</div></td><td class="num">${t.w}-${t.l}</td><td class="num">${pct(t.w, t.xs.length)}</td><td class="num">${games(t.xs)}</td>${perfCell(t.xs)}</tr>`).join('') || '<tr><td colspan="5">No matches for this choice.</td></tr>';
+  const A = group(ms, m => m.archetype);
+  $('more-arch').hidden = A.length <= state.archShown; $('more-arch').textContent = `Show all ${A.length} archetypes`;
+  $('arch').querySelector('tbody').innerHTML = A.slice(0, state.archShown).map(a => `<tr class="arch${state.arch === a.name ? ' on' : ''}" data-a="${esc(a.name)}"><td><button aria-pressed="${state.arch === a.name}">${esc(a.name)}</button></td><td class="num">${a.xs.length}</td><td class="num">${a.w}-${a.l}</td><td class="num">${pct(a.w, a.w + a.l)}</td>
+    <td class="hide-m"><div class="bar"><i style="width:${Math.round(100 * a.w / (a.w + a.l || 1))}%"></i></div></td></tr>`).join('');
+}
+
+function list(ms) {
+  const q = state.mon.trim().toLowerCase();
+  const rows = ms.filter(m => (!state.res || m.result === state.res) && (!state.team || team(m) === state.team) && (!state.arch || m.archetype === state.arch) &&
+    (!q || [...m.oppTeam, ...m.games.flatMap(g => g.ourBrought)].some(x => x.toLowerCase().includes(q)))), left = rows.length - state.shown;
+  $('count').textContent = `${count(rows.length)} of ${count(ms.length)} matches, ${count(wins(rows))} won and ${count(losses(rows))} lost`;
+  $('more').hidden = left <= 0; $('more').textContent = `Show ${Math.min(100, left)} more`;
+  const word = r => r === 'win' ? 'won' : r === 'loss' ? 'lost' : 'tied';
+  $('matches').querySelector('tbody').innerHTML = rows.slice(0, state.shown).map(m => `<tr>
+    <td class="num">${esc(when(m.date))}</td>
+    <td class="res ${m.result}">${m.result === 'win' ? 'Win' : m.result === 'loss' ? 'Loss' : 'Tie'} ${m.wins}-${m.losses}</td>
+    <td class="num">${m.rating ?? '–'}${m.ratingAfter != null ? ' → ' + m.ratingAfter : ''}</td><td class="num">${m.oppRating ?? '–'}</td>
+    <td>${esc(versionName(m.version))}<div class="small">${esc(team(m))}</div></td>
+    <td>${mons(m.oppTeam)}<div class="small">${esc(m.archetype)}</div>
+      <details><summary>Who was brought</summary>${m.games.map((g, i) => `<p><b>Game ${i + 1}, ${word(g.result)} in ${g.turns} turns.</b> We brought ${esc(g.ourBrought.join(', '))}. They brought ${esc(g.oppBrought.join(', '))}.</p>`).join('')}</details></td>
+    <td class="links">${m.games.some(g => g.replay) ? m.games.map((g, i) => g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Game ${i + 1}</a>` : '').join('') : '<span class="small">Private match</span>'}</td></tr>`).join('') || '<tr><td colspan="7">No matches fit these filters. Try clearing one.</td></tr>';
+}
+
+function render() { const ms = view(); state.shown = 25; summary(ms); tables(ms); list(ms); $('f-arch').value = state.arch; }
+
+function setup() {
+  const uniq = f => [...new Set(matches.map(f))];
+  buttons('f-eng', uniq(m => engine(m.version)).sort().map(e => [e, e]), v => { state.eng = v; state.ver = ''; versionList(); render(); });
+  const versionList = () => { $('f-ver').innerHTML = '<option value="">All</option>' + [...new Set(matches.filter(m => !state.eng || engine(m.version) === state.eng).map(m => m.version))].map(v => `<option value="${esc(v)}">${esc(versionName(v))}</option>`).join(''); };
+  versionList();
+  $('f-ver').onchange = e => { state.ver = e.target.value; render(); };
+  buttons('f-res', [['win', 'Wins'], ['loss', 'Losses']], v => { state.res = v; state.shown = 25; list(view()); });
+  $('f-team').insertAdjacentHTML('beforeend', uniq(team).sort().map(option).join(''));
+  $('f-arch').insertAdjacentHTML('beforeend', uniq(m => m.archetype).sort().map(option).join(''));
+  $('mons').innerHTML = [...new Set(matches.flatMap(m => m.oppTeam))].sort().map(option).join('');
+  $('f-team').onchange = e => { state.team = e.target.value; state.shown = 25; list(view()); };
+  $('f-arch').onchange = e => { state.arch = e.target.value; render(); };
+  $('f-mon').oninput = e => { state.mon = e.target.value; state.shown = 25; list(view()); };
+  $('more').onclick = () => { state.shown += 100; list(view()); };
+  $('more-arch').onclick = () => { state.archShown = Infinity; tables(view()); };
+  $('arch').querySelector('tbody').addEventListener('click', e => { const r = e.target.closest('tr.arch'); if (!r) return;
+    state.arch = state.arch === r.dataset.a ? '' : r.dataset.a; render(); if (state.arch) $('list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+}
+
+fetch('../bo3.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  matches = d.matches.map(m => ({...m, archetype: m.archetype || 'Unlisted (no tournament archetype)'}));
+  $('sub').insertAdjacentHTML('beforeend', ` First match ${esc(d.matches.at(-1).date.slice(0, 10))}, updated ${esc(when(d.updated))} UTC.`);
+  setup(); render();
+}).catch(loadFailed);
+</script>
+</body>
+</html>

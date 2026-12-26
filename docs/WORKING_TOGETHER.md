@@ -125,7 +125,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
-| `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
+| `/ladder/`, `/ladder/bo3/`, `/ladder/random/` | The engines' live ladder results, one page per battle type: best of one, best of three, random doubles | `ladder/index.html`, `ladder/bo3/`, `ladder/random/`, with `ladder/games.json`, `bo3.json`, `random.json` (`ladder/record.js`) and the shared `ladder.css`, `common.js` | Integrator |
 | `/versus/` → the newest match, now `/versus/salamence3/` | Matches between our engines and versions, each page with links to the others and to the Elo ratings at `/versus/elo/` | `versus/*/` (`versus/viz/export.py`), `versus/elo/` (`versus/elo.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.
