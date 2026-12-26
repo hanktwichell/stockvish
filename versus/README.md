@@ -56,7 +56,7 @@ other bots on the ladder is left out: every memory starts empty.
 
 ## Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2
 
-Running since December 26, 2026: the newest version of each engine, Dragonite `1d1c9eba`, Tyranitar `c1970a17` and Salamence `97528904`, played exactly like the
+Played December 26, 2026: the newest version of each engine at its start, Dragonite `1d1c9eba`, Tyranitar `c1970a17` and Salamence `97528904`, played exactly like the
 rounds below. Open sheets: 675 sets of three, 2,025 games a match. Closed sheets: 10 games of every pairing, 2,250 games a match.
 
 Dragonite v1.9 mends what the engine is told of the battle and remembers what a game showed of an opponent's stat points; its own test against v1.8 was level (50.9% ± 2.3).
@@ -66,6 +66,9 @@ games; it beat v1.9 849-751 in its own test. Its program plays through v1.9's ha
 - **Tyranitar v1.10 beat Dragonite v1.9 1,107-918 (54.7% ± 2.2) with open sheets**, 383-292 in sets (56.7% ± 3.3). That is level with the versions before them (0.9 points, ± 3.0). See `results/tyranitar11/RESULTS.md`.
 - **Salamence v1.2 beat Dragonite v1.9 1,144-881 (56.5% ± 2.1) with open sheets**, 395-280 in sets (58.5% ± 3.2). Dragonite did 2.6 points better (± 2.5) than v1.8 did. See `results/salamence15/RESULTS.md`.
 - **Salamence v1.2 beat Tyranitar v1.10 1,137-888 (56.1% ± 2.3) with open sheets**, 403-272 in sets (59.7% ± 3.7). Tyranitar did 2.5 points better (± 2.8) than v1.9 did. See `results/salamence16/RESULTS.md`.
+- **Dragonite v1.9 and Tyranitar v1.10 are about level with closed sheets**: Tyranitar won 1,163-1,087 (51.7% ± 2.3), against 52.8% for the versions before them. See `results/tyranitar12/RESULTS.md`.
+- **Salamence v1.2 beat Tyranitar v1.10 1,242-1,008 (55.2% ± 2.1) with closed sheets.** Tyranitar did 2.1 points better (± 2.8) than v1.9 did. See `results/salamence18/RESULTS.md`.
+- **Salamence v1.2 beat Dragonite v1.9 1,262-988 (56.1% ± 2.3) with closed sheets.** Dragonite did 4.1 points better (± 2.8) than v1.8 did. See `results/salamence17/RESULTS.md`.
 
 ## Salamence v1.2 against Dragonite v1.8 and Tyranitar v1.9
 
