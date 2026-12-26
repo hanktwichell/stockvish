@@ -50,6 +50,33 @@ impl Judge for Hybrid {
     }
 }
 
+/// Several Metagross networks judging together: `ens:NETB+NETC:MGNET:settings` averages their values and their first guesses of
+/// the choices (the search then runs once on the averaged judge). To see whether long thinking is better spent on more
+/// networks per position than on more positions. Counts positions, not network calls: a step costs one call per network.
+struct Ens { js: Vec<Box<dyn Judge + Send>> }
+impl Judge for Ens {
+    fn see(&mut self, b: &Battle, policy: bool) -> Seen {
+        let mut s = self.js[0].see(b, policy);
+        let k = self.js.len() as f32;
+        for j in self.js[1..].iter_mut() {
+            let t = j.see(b, policy);
+            s.value += t.value;
+            for side in 0..2 { if t.prior[side].len() == s.prior[side].len() { for (x, y) in s.prior[side].iter_mut().zip(&t.prior[side]) { *x += y } } }
+        }
+        s.value /= k;
+        for side in 0..2 { for x in s.prior[side].iter_mut() { *x /= k } }
+        s
+    }
+    fn count(&self) -> u64 { self.js[0].count() }
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> {
+        let mut v = self.js[0].values(ts);
+        let k = self.js.len() as f32;
+        for j in self.js[1..].iter_mut() { for (x, y) in v.iter_mut().zip(j.values(ts)) { *x += y } }
+        for x in v.iter_mut() { *x /= k }
+        v
+    }
+}
+
 enum P { M(Mg, Xoshiro, u64), S(Sal, Xoshiro, Vec<Vec<(Choice, [f32; 4])>>), O(Box<dyn Player>) }
 impl P {
     fn new(spec: &str, seed: u64) -> P {
@@ -59,6 +86,13 @@ impl P {
             let mut m = Mg::new(&format!("mg:{rest}"), seed);
             let sal = salamence::player::net(&std::env::var("SALNET").unwrap_or("../../salamence/nets/salamence.bin".into()));
             m.judge = Box::new(Hybrid { mg: metagross::player::judge(rest.split(':').next().unwrap()), sal, st: salamence::net::Store::new(), vs, ps, n: 0 });
+            P::M(m, Xoshiro::new(seed ^ 0x9e37), 0)
+        } else if let Some(rest) = spec.strip_prefix("ens:") {
+            let (others, rest) = rest.split_once(':').expect("ens:NETB+NETC:MGNET:settings");
+            let mut m = Mg::new(&format!("mg:{rest}"), seed);
+            let mut js = vec![metagross::player::judge(rest.split(':').next().unwrap())];
+            for o in others.split('+') { js.push(metagross::player::judge(o)) }
+            m.judge = Box::new(Ens { js });
             P::M(m, Xoshiro::new(seed ^ 0x9e37), 0)
         } else if spec.starts_with("mg:") { P::M(Mg::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), 0) } else if spec.starts_with("sal:") { P::S(Sal::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), vec![]) } else { P::O(from_spec(spec, seed)) }
     }

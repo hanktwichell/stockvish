@@ -8,3 +8,5 @@ L_widen2|MG:steps=1000:floor=1:widen=2|MG:steps=1000:floor=1|91
 L_explore02|MG:steps=1000:floor=1:explore=0.2|MG:steps=1000:floor=1|91
 L_menus|MG:steps=1000:floor=1:mine=24:theirs=20|MG:steps=1000:floor=1|91
 L_inner7|MG:steps=1000:floor=1:inner=7|MG:steps=1000:floor=1|91
+L_widen05|MG:steps=1000:floor=1:widen=0.5|MG:steps=1000:floor=1|91
+L_deep|MG:steps=1000:floor=1:widen=0.5:explore=0.2|MG:steps=1000:floor=1|91

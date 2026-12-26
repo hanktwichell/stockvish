@@ -1,0 +1,8 @@
+E3_1000|ens:../data/s156.bin+../data/n110.bin:../data/n122.bin:steps=1000:floor=1|MG:steps=1000:floor=1|92
+E2_1000|ens:../data/s156.bin:../data/n122.bin:steps=1000:floor=1|MG:steps=1000:floor=1|92
+E3_400|ens:../data/s156.bin+../data/n110.bin:../data/n122.bin:steps=400:floor=1|MG:steps=1000:floor=1|92
+S156_1000|mg:../data/s156.bin:steps=1000:floor=1|MG:steps=1000:floor=1|92
+L_explore02|MG:steps=1000:floor=1:explore=0.2|MG:steps=1000:floor=1|91
+L_narrow|MG:steps=1000:floor=1:mine=8:theirs=8|MG:steps=1000:floor=1|91
+L_halve|MG:steps=1000:floor=1:halve=1|MG:steps=1000:floor=1|91
+L_menus|MG:steps=1000:floor=1:mine=24:theirs=20|MG:steps=1000:floor=1|91
