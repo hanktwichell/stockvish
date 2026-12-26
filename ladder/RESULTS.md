@@ -184294,6 +184294,7 @@ One team and play style at a time, 250 games each, then the next pick.
 |---|---|---|---|---|
 | 1 | Recommended S (ladder Snow) | its own | 143-107 | Dragonite v1.8, Tyranitar v1.9 and Salamence have all played 250-game rounds with this team, so it shows how the four engines compare |
 | 2 | Team A Fake Out (forge) | its own | 140-110 | Dragonite v1.8 went 182-68 with it and Salamence v1.1 128-122 |
+| 3 | Mega Salamence + Kingambit + Arcanine-Hisui | its own | 0-0 | Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100 |
 
 ## Best team and play style: Stockvish Dragonite v1.5
 
