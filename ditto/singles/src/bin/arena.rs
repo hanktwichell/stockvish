@@ -1,14 +1,14 @@
-//! `arena A B PAIRS THREADS SEED`: two players (`player::Player::new`) in random battles, in pairs with the teams swapped. Each sees
+//! `arena A B PAIRS THREADS SEED [SECONDS]` (no new pair after so many): two players (`player::Player::new`) in random battles, in pairs with the teams swapped. Each sees
 //! only what a player of the game sees, unless `open=1`.
 use pikapro::*;
 use singles::{game::*, guess, player::*, *};
 use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
 fn main() {
-    let a: Vec<String> = std::env::args().collect(); let (pairs, th, seed): (usize, usize, u64) = (a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap()); let t0 = std::time::Instant::now(); let ps = [Player::new(&a[1]), Player::new(&a[2])];
+    let a: Vec<String> = std::env::args().collect(); let (pairs, th, seed): (usize, usize, u64) = (a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap()); let most: f64 = a.get(6).map_or(1e9, |x| x.parse().unwrap()); let t0 = std::time::Instant::now(); let ps = [Player::new(&a[1]), Player::new(&a[2])];
     if ps.iter().any(|p| !p.random && !p.open) { guess::pool(); } let t1 = t0.elapsed(); let t0 = std::time::Instant::now();
     let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0u64; 2], [0f64; 2]));
     std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| { let base = battle(1, 2, 3); loop {
-        let g = next.fetch_add(1, Ordering::Relaxed); if g >= pairs { break; }
+        let g = next.fetch_add(1, Ordering::Relaxed); if g >= pairs || t0.elapsed().as_secs_f64() > most { break; }
         let z = mix(seed ^ (g as u64) << 16); let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
         for k in 0..2 {
             let mut x = Game::new(mix(z), mix(z + 1), z + 2 + k); let mut step = 0;
