@@ -9,4 +9,7 @@ want() { [ "$ONLY" = "  " ] || [[ $ONLY == *" $1 "* ]]; }
 want items && MS=2000 PV=1000 MG_SET=$B:steps=400 MG2_SET=$B:steps=400 MG_CHEAT=items bash match/mg.sh $W mg mg2 500 $OUT/items 4 > $OUT/items.txt 2>&1
 # the same matchups in Dragonite v1.8's hands, full time, its memory emptied every pair
 want d18 && MS=2000 PV=8000 BLOCK=1 MG_SET=$B bash match/mg.sh $W mg d18 150 $OUT/d18 2 > $OUT/d18.txt 2>&1
+# the harness's memory of the opponent against none, 400 steps: what it showed and the turn orders of earlier games (memsets); with how it led and how our plans did (memall)
+want memsets && MS=2000 PV=1000 MG_SPEC=mem=MEM: MG_SET=$B:steps=400:recall=1 MG2_SET=$B:steps=400 bash match/mg.sh $W mg mg2 500 $OUT/memsets 4 > $OUT/memsets.txt 2>&1
+want memall && MS=2000 PV=1000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:steps=400:past=1:own=1:recall=1 MG2_SET=$B:steps=400 bash match/mg.sh $W mg mg2 500 $OUT/memall 4 > $OUT/memall.txt 2>&1
 true
