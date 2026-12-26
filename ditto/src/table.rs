@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 use vgc::position::{determinizations, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::player::slot_keys;
-use vgc::sim::choice::Choice;
+use vgc::sim::choice::{Choice, SlotChoice};
 use vgc::state::*;
 
 /// What is kept of one battle: which type of player this looks like, and the last search's view of their choices.
@@ -24,24 +24,44 @@ struct Table { person: Option<Hum>, s: Dit, state: Value, r: Xoshiro, worlds: us
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
 /// Champions' Last Resort may be chosen once every other move was used since the Pokemon came in, which the state does not carry. Ours: the
-/// request says whether it may. Theirs: the moves whose PP show a use. Without this its user had no move at all, and was given one it does not have.
+/// request says whether it may (with a target: a bare "move 1" is Struggle). Theirs: the moves whose PP show a use. Without this its user had no
+/// move at all, and was given one it does not have.
 fn used(state: &Value, p: &mut Position) {
     let k = vgc::ids::ids(); let me = p.side;
     for s in 0..2 { for slot in 0..2 {
         let w = p.battle.sides[s].active[slot] as usize; if w >= p.battle.sides[s].n as usize { continue }
         let m = &mut p.battle.sides[s].mons[w]; let Some(at) = m.move_slot(k.m_lastresort) else { continue };
-        let list = state.get("options").and_then(|x| x.get(slot)).and_then(|x| x.as_array()).filter(|_| s == me);
-        let bits = match list {
-            Some(l) => { let name = format!("move {}", at + 1); if l.iter().filter_map(|x| x.as_str()).any(|x| x == name || x.starts_with(&format!("{name} "))) { u8::MAX } else { continue } }
+        let bits = match offered(state, slot).filter(|_| s == me) {
+            Some(l) => { let name = format!("move {} ", at + 1); if l.iter().any(|x| x.strip_prefix(&name).is_some_and(|t| t.starts_with(|c: char| c == '-' || c.is_ascii_digit()))) { u8::MAX } else { continue } }
             None => (0..m.nmoves as usize).filter(|&j| m.pp[j] < vgc::dex::max_pp(vgc::dex::dex().mv(m.moves[j]))).fold(0, |b, j| b | 1 << j),
         };
         m.vol.moves_used |= bits;
     } }
 }
+/// What Showdown's request offers our Pokemon in `slot`, when the state says.
+fn offered(state: &Value, slot: usize) -> Option<Vec<&str>> { Some(state.get("options")?.get(slot)?.as_array()?.iter().filter_map(|x| x.as_str()).collect()) }
+/// Our own Choice lock, which the state does not carry in random formats: it is guessed from the last move, and forgotten once that was Struggle.
+/// The request knows better: a holder offered one move is locked into it; one offered only Struggle ("move 1"), into the move that is disabled.
+/// Whatever else leaves only Struggle, no move of ours can be chosen then.
+fn locked(state: &Value, p: &mut Position) {
+    if p.battle.request != RequestKind::Move { return } let me = p.side;
+    for slot in 0..2 {
+        let w = p.battle.sides[me].active[slot] as usize; if w >= p.battle.sides[me].n as usize { continue }
+        let Some(l) = offered(state, slot) else { continue }; let own = |b: &Battle| -> Vec<(usize, String)> { b.slot_options(me, slot, false).iter().filter_map(|o| match o {
+            SlotChoice::Move { slot: at, .. } => { let mut c = Choice::PASS; c.slots[slot] = *o; b.choice_string(me, &c).split(", ").map(str::trim).find(|x| x.starts_with("move")).map(|x| (*at as usize, x.to_string())) } _ => None }).collect() };
+        let ours = own(&p.battle); let mut at: Vec<usize> = ours.iter().filter(|x| l.contains(&x.1.as_str())).map(|x| x.0).collect(); at.dedup();
+        let only = l.contains(&"move 1") && l.iter().all(|x| *x == "move 1" || !x.starts_with("move"));
+        let m = &mut p.battle.sides[me].mons[w]; let holds = m.vol.choice_lock.is_none() && vgc::dex::dex().item(m.item).is_choice;
+        if at.is_empty() && only {
+            if holds && m.vol.disable_turns > 0 { m.vol.choice_lock = Some(m.vol.disable_move) }
+            if !own(&p.battle).iter().any(|x| x.1 == "move 1") { p.battle.sides[me].mons[w].pp = Default::default() }
+        } else if let (true, [i]) = (holds, &at[..]) { if *i < m.nmoves as usize { m.vol.choice_lock = Some(m.moves[*i]) } }
+    }
+}
 /// `n` positions with what is hidden filled in, equal ones merged: (how often it came up, the position).
 pub fn guesses(state: &Value, n: usize, r: &mut Xoshiro) -> Result<Vec<(f32, Position)>, String> {
     let mut v = determinizations(state, n, r.next_u64())?;
-    for p in &mut v { used(state, p) }
+    for p in &mut v { used(state, p); locked(state, p) }
     let k = v[0].battle.request;
     // (the turns left asleep are hidden too, and no part of a set's key)
     let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
