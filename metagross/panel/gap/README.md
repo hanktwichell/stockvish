@@ -150,3 +150,14 @@ that opinion sooner, not that another opinion is better; for that, games.)
 | narrow root menus `mine=8:theirs=8` (deeper tree) | 44.7% | the width is needed |
 | three networks averaged at every position (`ens:`, n122 + n110 + s128's n156) | 52.7% ± 3.4 | 3 points for three times the network cost: no better than plain steps |
 | `mode=0.5` against Salamence at 400 each: answer an opponent that leans to the likeliest move of its searched strategy | 50.8% | nothing (likeliest move alone 50.7%) |
+| `mode=0.25`, `mode=1` against Salamence at 400 each | 50.7%, 44.0% ± 3.3 (566 games, partial) | nothing; answering only its likeliest move loses |
+| `inner=7` | 50.5% ± 4.2 (418 games, partial) | nothing so far |
+
+Stopped here on Dec 26, 10:20 UTC (development ended). Never played: `widen=0.5:explore=0.2`, `explore=0.2`, three networks at
+400 steps against one at 1,000, menus 32/28, `base=4`, `runs=4` (queues `gap/qF.txt`, `gap/qG.txt`; rerunning them resumes the
+partial matches), and whether a longer think at team preview pays (`gap/qP.txt`, to be run with `SAME= bash gap/run3.sh`, alone
+on the machine because it is timed).
+
+Answer as far as it goes: no way of spending extra steps was found that gains 3 points over the plain search; the search's
+answer stops improving near 1,000 steps, so beyond that the time is better left unspent. All options are off by default
+(`Params.base`, `runs`, `voi`, `halve`, `mode`, `mpow`; the `ens:` judge exists only in `panel/src/bin/gap.rs`).
