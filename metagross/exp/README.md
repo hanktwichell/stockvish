@@ -115,3 +115,21 @@ Neither fine-tune moved n122. Limits: one round of 100,000 games by a fixed netw
 network's own likeliest-move games feed it for many rounds.
 
 Files: `fm`/`fq` (.bin, .pt, logs), `res2.txt`, `gen2.sh`, `ft2.sh`, `m2.sh` in `/mnt/project-files/metagross/exp/`.
+
+## Third question, Dec 26 (PARTIAL: development was stopped after the first of four matches)
+
+Does the exploiter thread's best responder (`metagross/exploit`, tuned only against our own n122 at floor=1, where it scores
+57.5% ± 1.9) also beat Salamence, which plays its likeliest move too? `src/bin/xsal.rs` is `exploit`'s arena with Salamence's
+simulator player added. The responder's make-up is frozen as tuned (`k=6:pk=3:leaf=8:mine=6`); its own search and its copy of
+n122 run at the match's 400 steps instead of the 100 it was tuned at. Nothing was tuned on these games.
+
+    target/release/xsal br:../data/n122.bin:v.steps=400:v.floor=1:k=6:pk=3:steps=400:leaf=8:mine=6 \
+        sal:../../salamence/nets/salamence.bin:steps=400 300 4 62 ../teams/dev.txt OUT.jsonl same
+
+- **Seed 62, 600 games, development teams, same fours: 47.5% ± 3.1.** The copy's likeliest answer was Salamence's real choice in
+  30% of 4,256 decisions (43% against n122 itself). n122 at floor=1 without the responder reads 49.7% ± 2.4 over both seeds.
+- **Reading so far: a copy of our own engine does not predict Salamence well enough to answer it; no gain, and nothing
+  suggests one.** One seed of the two asked for.
+- Not run: seed 63 (the other 600 games), and the responder against n122 with the default draw and against n122 at floor=1
+  (400 steps, 600 games each). To resume: `/mnt/project-files/metagross/exp/run.sh NAME B SEED PAIRS` (paths inside are this
+  machine's); the seed 62 pairs are in `sal62.jsonl` there, about 40 minutes a 600-game match on four cores.
