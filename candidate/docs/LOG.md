@@ -429,3 +429,14 @@ Three read the data maker, the trainer and the test; three more tried to refute 
 - Together 2,400 games as before, at about 22 s each: some 3.7 hours, and an hour for data and teaching.
 - What a fail then closes: a judge taught by results, for moves and preview together.
 Commands: `lab/judge_sal.sh` (data, rate, both judges), then `lab/work.sh`, then `score.py --pool`. If Metagross takes the base after all, the same rules hold there, with `pg rolls` and `mg:`.
+
+### Lever 2's rules, agreed with the manager (14:56 UTC; no data and no game yet)
+Moving the test into the base, own previews, 1,800 games with one look, `J0` against `J0.5` directly and the mark for the teaching: all approved, with these limits.
+- **One look** means `score.py --pool 900` over all pairs. The scores of single seeds that `work.sh` prints don't count, and neither stop nor lengthen the run.
+- The match between `J0` and `J0.5` says nothing about either against the old network.
+- **The mark** is read once, for the finished `J0` and `J0.5`, on positions of its own (`srolls` seed 22), not on those the learning rate is chosen by (seed 21). It is given as the drop of the error against the old network on the same positions, with its interval; the point estimate decides. A repaired teaching gets a third set (seed 23).
+- **A repair** only after a missed mark, never after a game's score was seen: the cause written down first, at most 3 hours, the same 0.7. A second miss is lever 2's failure.
+- **Depth**: not the same steps for both sides, as I had it, but each side's own number, measured at 1 s a move with the machine as loaded as in the test. A second network costs time in a real game, and the test counts what exists. I expect the two numbers to be nearly alike, because Salamence's search already looks at a position again when it grows there; only the second store of sets is extra.
+- **Correction:** I wrote that one second is full depth for Salamence. That isn't shown: 50.9 +- 4.2 comes from 340 games of an early version, and 2 s may be worth up to 5 points over 0.5 s. One second is what the hours allow. **A pass must then hold in real Showdown at 2 s and with the 6.8 s preview** before anything is kept.
+- The same limits hold if Metagross takes the base.
+Data, teaching, choice and kill test now run one after the other as soon as the base match is done.

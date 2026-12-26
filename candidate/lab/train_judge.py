@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """train_judge.py fit OUT.bin DATA.pos [TEST.pos]: teaches a copy of a network who is winning from played-out positions (`pg rolls`, or `srolls` with --kind sal).
    train_judge.py test NET.bin[,NET.bin...] T.pos REPS: how far each network's win chance is from REPS playouts, the luck of the playouts taken off, by kind of position.
+   train_judge.py mark NEW.bin[,NEW.bin...] T.pos REPS: by how much each new network's error is smaller than the old one's on the same positions, with its interval.
    train_judge.py check NET.bin T.pos: is the win chance worked out here the one the engine wrote beside each position (made with NET.bin)?
 Only the value is used afterwards (`cl` key `val=NET`): the choices stay the old network's. Target: the share of playouts won, `--mix M`: M parts of the old network's own win chance."""
 import argparse, math, os, struct, sys, time
@@ -77,6 +78,15 @@ say = lambda e: ', '.join(f'{n} {x:.2f} ± {w:.2f} ({c})' for n, x, w, c in e)
 if a.what == 'test':
     r = np.array(read(a.b))
     for p in a.a.split(','): print(f'{os.path.basename(p)}: error {say(error(fresh(p), r, int(a.c)))}')
+    sys.exit()
+if a.what == 'mark':
+    r = np.array(read(a.b)); y = np.asarray(r['y'], np.float64); luck = y * (1 - y) / (int(a.c) - 1); f = lambda p: (chances(fresh(p), r) - y) ** 2 - luck
+    old = f(OLD); blocks = len(r) // 8; pick = rng.integers(0, blocks, (4000, blocks)); by = lambda d: d[:blocks * 8].reshape(blocks, 8).mean(1)      # positions of one game lie together
+    root = lambda x: 100 * np.sqrt(np.maximum(0, x))
+    print(f"old network: error {say(error(fresh(OLD), r, int(a.c)))}")
+    for p in a.a.split(','):
+        new = f(p); drop = root(by(old)[pick].mean(1)) - root(by(new)[pick].mean(1)); lo, hi = np.percentile(drop, [2.5, 97.5])
+        print(f'{os.path.basename(p)}: error {say(error(fresh(p), r, int(a.c)))}; all together {root(old.mean()) - root(new.mean()):.2f} points smaller [{lo:.2f}, {hi:.2f}]')
     sys.exit()
 if a.what == 'check':
     r = np.array(read(a.b)[:20000]); p = chances(fresh(a.a), r, True); q = chances(fresh(a.a), r); gone = (r['ids'].reshape(len(r), 8, 7)[..., 0] == 0).any(1)

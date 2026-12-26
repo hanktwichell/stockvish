@@ -15,3 +15,6 @@ for l in 2e-4 1e-3; do [ -s "$W/rate$l.bin" ] || fit fit "$W/rate$l.bin" "$W/dat
 best=$(for l in 2e-4 1e-3; do echo "$(tail -1 "$W/rate$l.log" | sed 's/.*all \([0-9.]*\).*/\1/') $l"; done | sort -n | head -1 | cut -d' ' -f2); echo "rate $best"; date -u +%H:%M
 for m in 0 0.5; do [ -s "$W/J$m.bin" ] || fit fit "$W/J$m.bin" "$W/data.pos" "$W/test.pos" --epochs 4 --lr $best --mix $m > "$W/J$m.log"; echo "J$m $(tail -1 "$W/J$m.log")"; date -u +%H:%M; done
 sha256sum "$W"/J*.bin
+# the mark, read once, on positions nothing was chosen by (a repaired teaching gets MARK=23)
+s=${MARK:-22}; [ -s "$W/mark$s.done" ] || { "$BIN/srolls" $N $D "$W/mark$s.pos" 2600 4 $s 32 3 > "$W/mark$s.done.tmp"; mv "$W/mark$s.done.tmp" "$W/mark$s.done"; }
+[ -s "$W/mark$s.out" ] || fit mark "$W/J0.bin,$W/J0.5.bin" "$W/mark$s.pos" 32 > "$W/mark$s.out"; cat "$W/mark$s.out"
