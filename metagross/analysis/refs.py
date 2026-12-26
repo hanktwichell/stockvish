@@ -115,3 +115,18 @@ for b in B + [(1, 99)]:
     f = lambda q: f"{len(q)} positions, Metagross's view {100*sum(z['m'] for z in q)/max(len(q),1):.0f}%, Salamence's {100*sum(z['s'] for z in q)/max(len(q),1):.0f}%, won {100*sum(z['a'] for z in q)/max(len(q),1):.0f}%"
     print(f"   turn {bn(b) if b != (1,99) else 'all':4s} Metagross more hopeful: {f(up)} | Salamence more hopeful for Metagross: {f(dn)}")
 json.dump(pos, open("/tmp/positions.json", "w"))
+
+print("\n7. Same engine, same seat, another seed of the search: how often it repeats its own choice (the noise floor of table 1)")
+for who, nm in ((0, "Metagross"), (1, "Salamence")):
+    xs = [d for _, _, d in X if d["who"] == who and "self" in d]
+    if xs: print(f"   {nm}: " + "; ".join(f"turn {bn(b)} {100*sum(d['self'] for d in xs if bk(d['t'])==b)/max(1,sum(1 for d in xs if bk(d['t'])==b)):.0f}%" for b in B) + f"; all {100*sum(d['self'] for d in xs)/len(xs):.0f}% ({len(xs)}); when it repeats, the other engine agrees {100*sum(d['same'] for d in xs if d['self'])/max(1,sum(d['self'] for d in xs)):.0f}%, when it does not {100*sum(d['same'] for d in xs if not d['self'])/max(1,sum(1-d['self'] for d in xs)):.0f}%")
+
+print("\n8. How each search saw the choice its opponent then made (the opponent's strategy inside the search)")
+for who, nm in ((0, "Metagross's search, Salamence's choices"), (1, "Salamence's search, Metagross's choices")):
+    o = [x for _, g in games for x in g.get("opp", []) if x[1] == who]
+    if not o: continue
+    for b in B + [(1, 99)]:
+        q = [x for x in o if b == (1, 99) or bk(x[0]) == b]
+        if not q: continue
+        miss = sum(1 for x in q if x[2] is None); lp = [math.log(max(x[2] or 0, .01)) for x in q]
+        print(f"   {nm}, turn {bn(b) if b != (1,99) else 'all':4s}: not on its list {100*miss/len(q):4.1f}%; first guess right {100*sum(x[5] for x in q)/len(q):4.1f}%; mean share given {100*sum(x[2] or 0 for x in q)/len(q):4.1f}%; mean log share {sum(lp)/len(lp):.2f}; list length {sum(x[3] for x in q)/len(q):.1f} ({len(q)})")

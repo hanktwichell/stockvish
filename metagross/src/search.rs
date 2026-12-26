@@ -173,6 +173,9 @@ pub struct Found {
     /// The searching side's chance of winning, overall and for each of its choices against the other side's strategies.
     pub value: f32,
     pub each: Vec<f32>,
+    /// The network's first guess of each of our choices, and each choice's win chance against the opponent's first guesses (instead of its strategy).
+    pub prior: Vec<f32>,
+    pub model: Vec<f32>,
     pub steps: usize,
     pub depth: f32,
     pub evals: u64,
@@ -317,7 +320,7 @@ impl<'a> Search<'a> {
             // the deadline came before one world's table was judged: the priors are the answer
             let v = if me == 0 { seen[0].value } else { 1.0 - seen[0].value };
             self.nodes.clear(); self.kept.clear();
-            return Found { mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
+            return Found { mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], prior: pm.clone(), model: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
         }
         let worlds = &worlds[..ws.len()];
         seen.truncate(ws.len());
@@ -418,7 +421,8 @@ impl<'a> Search<'a> {
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
-        let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
+        let model = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.prior[foe][j] * cell(nd, i, j)).sum::<f32>() / nd.prior[foe].iter().sum::<f32>().max(1e-9)).sum()).collect();
+        let out = Found { prior: pm.clone(), model, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
             value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count(), worlds: ws.len(), gap };
         self.nodes.clear();
         self.kept.clear();
@@ -520,4 +524,14 @@ pub fn take(mix: &[(Choice, f32)], floor: f32, r: &mut Xoshiro) -> Choice {
     if floor >= 1.0 { return top.0; }
     let l: Vec<f32> = mix.iter().map(|x| if x.1 >= floor.min(top.1) { x.1 } else { 0.0 }).collect();
     mix[draw(&l, r)].0
+}
+
+/// The choice to play when the likeliest is not alone: among the choices with at least `band` times the likeliest's share, the one
+/// that `score` puts first (the network's first guesses, or the win chance against the opponent's first guesses). The choices a
+/// solved strategy uses are worth the same against the opponent's best play, so which of them tops the strategy is mostly the
+/// search's noise; this settles it by something steadier. `band` >= 1 or no scores: the likeliest.
+pub fn take_tie(mix: &[(Choice, f32)], score: &[f32], band: f32) -> Choice {
+    let top = mix.iter().map(|x| x.1).fold(0.0, f32::max);
+    if band >= 1.0 || score.len() != mix.len() { return mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0; }
+    (0..mix.len()).filter(|&i| mix[i].1 >= band * top).max_by(|&a, &b| score[a].total_cmp(&score[b])).map(|i| mix[i].0).unwrap()
 }

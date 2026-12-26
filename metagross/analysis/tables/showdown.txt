@@ -1,0 +1,42 @@
+all        572/1200  47.7% [ 44.8,  50.5]
+
+by seat
+  p1            290/ 600  48.3% [ 44.3,  52.3]
+  p2            282/ 600  47.0% [ 43.0,  51.0]
+
+by game length (turns)
+  01-05          26/  61  42.6% [ 30.2,  55.0]
+  06-08         187/ 382  49.0% [ 43.9,  54.0]
+  09-11         191/ 412  46.4% [ 41.5,  51.2]
+  12-15         120/ 244  49.2% [ 42.9,  55.5]
+  16+            48/ 101  47.5% [ 37.8,  57.3]
+
+pairs by wins of ours (0/1/2): 136 356 108
+  expected if games independent: 164 299 136
+
+by team, both seatings (team strength cancels): worst and best 12
+  D90      2/  10  20.0% [ -4.8,  44.8]   holding it 2/8  facing it 0/2
+  D07      3/  12  25.0% [  0.5,  49.5]   holding it 2/8  facing it 1/4
+  D95      5/  20  25.0% [  6.0,  44.0]   holding it 1/10  facing it 4/10
+  D08      5/  18  27.8% [  7.1,  48.5]   holding it 4/16  facing it 1/2
+  D69      4/  14  28.6% [  4.9,  52.2]   holding it 3/10  facing it 1/4
+  D13     10/  34  29.4% [ 14.1,  44.7]   holding it 7/26  facing it 3/8
+  D63      6/  20  30.0% [  9.9,  50.1]   holding it 2/8  facing it 4/12
+  D96      5/  16  31.2% [  8.5,  54.0]   holding it 4/8  facing it 1/8
+  D81      7/  22  31.8% [ 12.4,  51.3]   holding it 4/12  facing it 3/10
+  D75      6/  18  33.3% [ 11.6,  55.1]   holding it 1/10  facing it 5/8
+  D55      7/  20  35.0% [ 14.1,  55.9]   holding it 4/12  facing it 3/8
+  D59      5/  14  35.7% [ 10.6,  60.8]   holding it 1/4  facing it 4/10
+  D49     13/  22  59.1% [ 38.5,  79.6]   holding it 8/16  facing it 5/6
+  D27     12/  20  60.0% [ 38.5,  81.5]   holding it 10/16  facing it 2/4
+  D39     18/  30  60.0% [ 42.5,  77.5]   holding it 8/14  facing it 10/16
+  D56     12/  20  60.0% [ 38.5,  81.5]   holding it 6/8  facing it 6/12
+  D52     17/  28  60.7% [ 42.6,  78.8]   holding it 10/16  facing it 7/12
+  D48     11/  18  61.1% [ 38.6,  83.6]   holding it 4/10  facing it 7/8
+  D94     16/  26  61.5% [ 42.8,  80.2]   holding it 9/14  facing it 7/12
+  D29      5/   8  62.5% [ 29.0,  96.0]   holding it 3/4  facing it 2/4
+  D44     15/  24  62.5% [ 43.1,  81.9]   holding it 7/12  facing it 8/12
+  D28     24/  36  66.7% [ 51.3,  82.1]   holding it 12/16  facing it 12/20
+  D103    14/  20  70.0% [ 49.9,  90.1]   holding it 5/10  facing it 9/10
+  D65     10/  14  71.4% [ 47.8,  95.1]   holding it 2/4  facing it 8/10
+  spread across 100 teams: chi2 84 for 100 (about equal means no team effect)

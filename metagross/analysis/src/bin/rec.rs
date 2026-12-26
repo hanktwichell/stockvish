@@ -24,7 +24,7 @@ use vgc::state::*;
 struct Out { c: Choice, v: f32, menu: Vec<(Choice, f32, f32)>, /** the opponent's strategy in the search's eyes */ foe: Vec<(Choice, f32)> }
 fn mg_search(m: &mut Mg, b: &Battle, side: usize, seed: u64) -> Out {
     let f = metagross::search::Search::new(m.judge.as_mut(), m.p.clone(), seed).run(&[(1.0, *b)], side, None);
-    let c = metagross::search::take(&f.mix, 1.0, &mut Xoshiro::new(seed));
+    let c = m.pick(&f);
     let menu = f.mix.iter().enumerate().map(|(i, x)| (x.0, x.1, f.each.get(i).copied().unwrap_or(f32::NAN))).collect();
     Out { c, v: f.value, menu, foe: f.theirs.first().cloned().unwrap_or_default() }
 }
@@ -79,7 +79,8 @@ fn main() {
     let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[6]).unwrap()).unwrap();
     let same = a[8..].iter().any(|x| x == "same");
     let refn: usize = a[8..].iter().find_map(|x| x.strip_prefix("ref=")).map_or(0, |x| x.parse().unwrap());
-    let cross = refn > 0 || a[8..].iter().any(|x| x == "x=1");
+    let vars: Vec<String> = a[8..].iter().find_map(|x| x.strip_prefix("var=")).map_or(vec![], |x| x.split(';').map(|k| format!("{}:{k}", a[1])).collect());
+    let cross = vars.is_empty() && (refn > 0 || a[8..].iter().any(|x| x == "x=1"));
     let limit: f64 = std::env::var("REC_SECS").ok().and_then(|x| x.parse().ok()).unwrap_or(f64::MAX);
     let mut done = vec![false; pairs];
     let mut sum = (0.0, 0usize);
@@ -89,12 +90,12 @@ fn main() {
     }
     // the specs of the players that only look: the other engine in the seat (same settings as the one playing) and the referees
     let strip = |s: &str| s.split(':').filter(|k| !k.starts_with("steps=") && !k.starts_with("ms=") && !k.starts_with("floor=")).collect::<Vec<_>>().join(":");
-    let (rm, rs) = (format!("{}:steps={refn}:mine=24:theirs=20", strip(&a[1])), format!("{}:steps={refn}", strip(&a[2])));
+    let (rm, rs) = (format!("{}:steps={refn}:mine=24:theirs=20:floor=1", strip(&a[1])), format!("{}:steps={refn}", strip(&a[2])));
     let head = format!("{{\"a\":\"{}\",\"b\":\"{}\",\"seed\":{},\"same\":{},\"ref\":{}", a[1], a[2], seed, same, refn);
     let next = AtomicUsize::new(0);
     let sum = Mutex::new(sum);
     let t0 = Instant::now();
-    std::thread::scope(|sc| for _ in 0..threads { let (next, teams, a, done, sum, head, rm, rs) = (&next, &teams, &a, &done, &sum, &head, &rm, &rs); sc.spawn(move || {
+    std::thread::scope(|sc| for _ in 0..threads { let (next, teams, a, done, sum, head, rm, rs, vars) = (&next, &teams, &a, &done, &sum, &head, &rm, &rs, &vars); sc.spawn(move || {
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
             if g >= pairs || t0.elapsed().as_secs_f64() > limit { break; }
@@ -112,6 +113,7 @@ fn main() {
                 let (mut xm, mut xs) = (Mg::new(&a[1], r.next_u64()), Sal::new(&a[2], r.next_u64()));
                 let (mut fm, mut fs) = (Mg::new(rm, r.next_u64()), Sal::new(rs, r.next_u64()));
                 let mut sr = Xoshiro::new(r.next_u64());
+                let mut vm: Vec<Mg> = vars.iter().map(|v| Mg::new(v, r.next_u64())).collect();
                 let b0 = Battle::new([&teams[x].1, &teams[y].1]);
                 let (p0, p1): (TeamChoice, TeamChoice) = if same { (fours[0], fours[1]) } else {
                     use vgc::search::player::Player;
@@ -139,6 +141,17 @@ fn main() {
                         let top = o.menu.iter().map(|x| x.1).fold(0.0, f32::max);
                         let live = o.menu.iter().filter(|x| x.1 >= 0.15).count();
                         let mut d = format!("{{\"t\":{},\"who\":{},\"n\":{},\"v\":{:.4},\"c\":{},\"top\":{:.3},\"live\":{}", b.turn, (!is_m) as u8, l.len(), o.v, words(&b, side, &o.c), top, live);
+                        // variants of Metagross in its own seat, judged by Salamence's referee (and ours): [same choice, worth by Salamence's referee, by ours]
+                        if is_m && !vm.is_empty() && o.v > 0.03 && o.v < 0.97 {
+                            let fs_o = sal_search(&mut fs, &b, side, sr.next_u64(), None);
+                            let fm_o = mg_search(&mut fm, &b, side, sr.next_u64());
+                            d += &format!(",\"rs\":[{:.4},{},{}],\"rm\":[{:.4},{},{}],\"vars\":[", fs_o.v, num(worth(&fs_o, o.c)), num(best(&fs_o)), fm_o.v, num(worth(&fm_o, o.c)), num(best(&fm_o)));
+                            for (k, v) in vm.iter_mut().enumerate() {
+                                let vo = mg_search(v, &b, side, sr.next_u64());
+                                d += &format!("{}[{},{},{}]", if k > 0 { "," } else { "" }, (vo.c == o.c) as u8, num(worth(&fs_o, vo.c)), num(worth(&fm_o, vo.c)));
+                            }
+                            d += "]";
+                        }
                         // the others look only while the game is open
                         if cross && o.v > 0.03 && o.v < 0.97 {
                             let xo = if is_m { sal_search(&mut xs, &b, side, sr.next_u64(), None) } else { mg_search(&mut xm, &b, side, sr.next_u64()) };
