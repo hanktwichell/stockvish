@@ -82,3 +82,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - The builder ran the proper base (same games, seats and seed): 50.5% ± 3.4 against Salamence v1.1, not 47.3%.
 - **Copy of Salamence as predictor:** +4.5 ± 4.7 on the same 300 pairs. **Not shown;** no longer called a lead. Own search as predictor: -1.2 ± 4.5, not shown.
 - Recomputed from `mg_sal`, `ask_copy` and `ask_own`. **Decision:** the seed-702 replay decides, by its rule.
+
+## 2026-12-26 09:10: hourly check (commit 68f093f5c)
+- **Status:** on track, tests running, plan being drafted. Nothing sent to the builder.
+- **Learned habits:** nothing against Salamence v1.1 (+0.2 ± 4.6); against the shared model of ladder players +3.2 ± 2.7, a general model of people +3.0 ± 2.5.
+  Fresh-seed replays running under a rule written first. Salamence v1.3 already leans on such a general model, so only a gain on top of it is new.
+- **Noticing that we are being read:** takes more than 100 games at the median. Dropped by its rule.
+- **To check with the plan:** the raw files of the result-trained exploiter (53.9% ± 0.8), not pushed yet.
