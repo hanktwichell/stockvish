@@ -496,3 +496,10 @@ Near the end the search keeps running into finished games, and such steps cost n
 
 ### The manager's answer on the clock (18:06 UTC): yes, for the choice and the kill test
 The choice games already running count, and its score may be opened when all 600 are done. Conditions for the kill test: nothing else runs on the machine; after a restart only unfinished pairs are played again; what each side reached in steps and ms a turn is written down with the result, by Pokemon standing (`lab/turns.py`), and if the taught side's clock ran more than 2% longer on average, that is said beside the score; one look, all 900 pairs. The kill test starts without another question unless the choice shows something odd.
+
+### Lever 2, choice: `J0.5` goes into the kill test (19:00 UTC)
+`J0` against `J0.5`: **49.2% +- 3.6 [45.6, 52.7]**, 295 to 305 over 600 games (seeds 751 to 754, one second a move, 18:04 to 19:00 UTC, no fault). Command: `bash lab/judge_play.sh choice W cl`; files in `results/phase1/judge_sal/choice/`.
+- The two are not shown to differ. The rule was: the better one goes on, a draw goes to `J0`. I never wrote down what a draw is. I read it as an equal score, the plain sense, so **`J0.5` goes on with 305 wins**. To call this a draw now would be to change the rule after seeing the score. The mark had `J0` ahead (1.70 against 1.29 points), so nobody knows which is better in play.
+- This says nothing about either against Salamence as it is. The kill test has seeds of its own, so the choice can't colour it.
+- Both reached the same depth, 1.00 s a turn. The table by Pokemon standing comes with the kill test: this run was started before the script wrote it down.
+**Kill test starts now:** `bash lab/judge_play.sh kill W cl J0.5`, 1,800 games, seeds 761 to 772, one look over all 900 pairs, lower end above 50% or lever 2 has failed. My odds: one in five, as before.
