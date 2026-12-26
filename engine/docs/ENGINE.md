@@ -1754,3 +1754,8 @@ See the log at the end of this file.
   ranked teams as the ladder does, so the ladder has the last word.
   The search from the new Team S is finished: no new spreads (+0.33 ±1.01), items or moves (+0.37 ±1.16), single swap or pair of swaps (29 raced; the best -0.5 ±1.6) beat it with the fast player.
   On 10,000 fresh games a team against field B it won 81.1% ±1.4, the next best of ours, Team S with Dragonite's spreads and Team A-Volcarona, 76.2% ±1.5.
+- Dec 26, **v1.9-candidate against v1.8: level, 50.9% ±2.3** of 1,200 games (closed sheets, 400 ms, 60 pairs of ladder teams, 20 games a pair, each side with its own memory that grows over them: first three games
+  51.4%, later ones 50.7%). Six games had an illegal choice, all v1.8's (after Revival Blessing). So nothing broke, and nothing shows in games between two engines whose sets are the common ones and whose
+  memories hear only of each other; what v1.9 repairs is what it remembers of people's own sets, which this match doesn't test.
+  `opp_memory.js build` now takes folders, names the teams it can't find, and no longer counts again the old games of a pairing with over 300 of them (11 have; `recent` holds 300 rooms); games that come in late
+  are put in their place by room number.

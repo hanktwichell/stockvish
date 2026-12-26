@@ -260,4 +260,13 @@ test('building onto a memory adds only the games it lacks', () => {
   assert.equal(n(), 2);
   run(game(2), game(3));
   assert.equal(n(), 3);
+  run(game(5));
+  run(game(4), game(5));   // another bot's, in late
+  assert.deepEqual(Object.values(JSON.parse(fs.readFileSync(file, 'utf8')))[0].recent.map(g => g.r), ['1', '2', '3', '4', '5']);
+  const many = fs.mkdtempSync(path.join(os.tmpdir(), 'mem-'));   // more than `recent` holds, from a folder, twice
+  for (let i = 100; i < 420; i++) fs.renameSync(game(i), path.join(many, `battle-${i}.json`));
+  run(many);
+  assert.equal(n(), 325);
+  run(many);
+  assert.equal(n(), 325);
 });
