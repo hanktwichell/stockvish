@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:49:43.856Z",
+ "updated": "2026-12-26T02:51:31.734Z",
  "versions": [
   {
    "version": "1.0",
@@ -1172,6 +1172,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734506988",
+   "date": "2026-12-26T02:50:12.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "metagross-0.1",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1845,
+   "ratingAfter": 1826,
+   "oppRating": 1860,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Salamence",
+    "Annihilape",
+    "Kingambit",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Froslass",
+    "Regidrago",
+    "Basculegion"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734506988",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734506988.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734506988.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734506914",
+   "date": "2026-12-26T02:49:56.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "metagross-0.1",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1826,
+   "ratingAfter": 1848,
+   "oppRating": 1858,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Kingambit",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734506914",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734506914.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734506914.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734506320",
    "date": "2026-12-26T02:48:10.000Z",
