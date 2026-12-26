@@ -43,3 +43,17 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   the four opponents (Salamence v1.4 is in its final match); a replay of the best lever on new seeds.
 - **Read since:** Ditto's log and Dragonite's `STATUS.md`. Not read: `ENGINE.md` in full.
 - **Decision:** no approval yet. Plan expected by about 10:30.
+
+## 2026-12-26 08:10: review of commit 2ae786ef6 (`claude/youthful-thompson-ap1qo2`)
+- **Recomputed:** all 12 pushed result files; scores and intervals match the builder's log. Raw files for `menu` and the bare-network duels are not pushed; asked for.
+- **Rules before tests:** base match and real-predictor tests pushed before they run. The twins' rule was pushed 40 minutes into the run, with a
+  one-third reading already known; the builder says so in its log.
+- **Claim withdrawn by the builder:** training by results looked like 65% against n122. It was less randomness, not strength: 48.7% ± 3.2 with search. **Verdict:** no gain.
+- **`menu` (their real move always listed):** 50.2% ± 3.2. Closed by the builder's rule; up to +3.4 is not excluded.
+- **Held-out teams:** 125 distinct sixes, sha256 `c0e25c40...603c174`. No exact six in 1,186 team files or 19,228 ladder games (checkout of 07:02);
+  a planted check found 100 of 100. Not checked: the public ladder logs Salamence learned from, which are not in the repository.
+- **Error found:** the base rule says Salamence v1.3 beat the newest Dragonite and Tyranitar. It played v1.7 and v1.6. Interim, unfinished Versus counts for
+  Salamence v1.2: Dragonite v1.9 56.5% open, 54.8% closed; Tyranitar v1.10 57.4% open, 55.2% closed (about 1,300 games each).
+- **Final-test draft, faults:** strangers and panel checks would fail a truly equal candidate 2 to 3 times in 4; bar 2's pass rule contradicts itself;
+  returning-opponent game count is off by two; hours given for bar 1 only (my count for all: about 26,000 Showdown games, 90 to 120 hours, plus a 24-hour exploiter).
+- **Decision:** base match and predictor tests may run. Final test not accepted; its bars and margins go to the owner with the plan.
