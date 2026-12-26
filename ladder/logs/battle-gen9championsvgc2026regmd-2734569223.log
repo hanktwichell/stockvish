@@ -1,0 +1,245 @@
+|t:|1798266725
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1777
+|player|p2|Opponent|102|1878
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798266733
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798266754
+|move|p1a: Raichu|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|97/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|cant|p2a: Archaludon|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Kingambit|Brick Break|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798266755
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798266773
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|91/100
+|cant|p2b: Salamence|flinch
+|move|p2a: Archaludon|Aura Sphere|p1a: Rillaboom
+|-damage|p1a: Rillaboom|157/204
+|move|p1b: Kingambit|Brick Break|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|42/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|
+|-heal|p2a: Archaludon|48/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|169/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|179/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798266787
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Arcanine|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|163/202
+|move|p2a: Archaludon|Aura Sphere|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p1a: Arcanine|175/202|[from] Grassy Terrain
+|-heal|p2a: Archaludon|54/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798266794
+|switch|p1b: Rillaboom|Rillaboom, L50, M|169/204
+|move|p2b: Salamence|Hyper Voice|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Arcanine|132/202
+|-damage|p1b: Rillaboom|41/204
+|move|p1a: Arcanine|Flare Blitz|p2a: Archaludon
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-heal|p1a: Arcanine|144/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|53/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266795
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798266798
+|switch|p1b: Kingambit|Kingambit, L50, F|191/207
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|
+|-heal|p1a: Arcanine|156/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|203/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798266804
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|153/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-damage|p1b: Kingambit|133/207|[from] item: Life Orb
+|
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|145/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798266804
+|switch|p1a: Rillaboom|Rillaboom, L50, M|53/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798266807
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|79/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p2b: Salamence|flinch
+|
+|-heal|p2a: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|65/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|157/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798266810
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Kingambit|169/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798266812
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1b: Kingambit|181/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798266813
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|131/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|22/100
+|-damage|p1b: Kingambit|111/207|[from] item: Life Orb
+|
+|-heal|p1b: Kingambit|123/207|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798266815
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1b: Kingambit|135/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798266816
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798266818
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1b: Kingambit|115/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

@@ -1,0 +1,363 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734568668",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T06:29:54.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734568668",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1895,
+  "ratingAfter": 1924,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Raichu"
+  ],
+  "leads": [
+   "Arcanine-Hisui",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch",
+     "Kowtow Cleave",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 2067,
+  "preview": [
+   "Heatran",
+   "Regidrago",
+   "Indeedee-F",
+   "Basculegion",
+   "Metagross",
+   "Registeel"
+  ],
+  "brought": [
+   "Regidrago",
+   "Metagross",
+   "Registeel",
+   "Indeedee-F"
+  ],
+  "leads": [
+   "Regidrago",
+   "Metagross"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Metagross",
+    "moves": [
+     "Bullet Punch",
+     "Psychic Fangs"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Registeel",
+    "moves": [
+     "Iron Defense"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4536",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.630",
+    "oppbring {\"mons\":[{\"name\":\"Heatran\",\"lead\":0.357,\"bring\":0.662},{\"name\":\"Regidrago\",\"lead\":0.547,\"bring\":0.778},{\"name\":\"Indeedee-F\",\"lead\":0.357,\"bring\":0.662},{\"name\":\"Basculegion\",\"lead\":0.124,\"bring\":0.622},{\"name\":\"Metagross\",\"lead\":0.269,\"bring\":0.595},{\"name\":\"Registeel\",\"lead\":0.344,\"bring\":0.681}],\"leads\":[{\"lead\":[\"Heatran\",\"Regidrago\"],\"p\":0.136},{\"lead\":[\"Regidrago\",\"Indeedee-F\"],\"p\":0.136},{\"lead\":[\"Regidrago\",\"Registeel\"],\"p\":0.126},{\"lead\":[\"Regidrago\",\"Metagross\"],\"p\":0.114},{\"lead\":[\"Heatran\",\"Indeedee-F\"],\"p\":0.079}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4536",
+     "p": 1
+    }
+   ],
+   "memory": 6
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 67680 rows 79 cols 70 dets 4 value 0.662 time 2019 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.787
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.199
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.01
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 71846 rows 70 cols 25 dets 4 value 0.827 time 2035 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.996
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.799",
+    "sims 92467 rows 79 cols 55 dets 4 value 0.931 time 2023 human 0.719"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.453",
+    "sims 84043 rows 79 cols 41 dets 4 value 0.958 time 2025 human 0.408"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.661
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.184
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.115
+    },
+    {
+     "choice": "move 3 1, move 1 2",
+     "p": 0.034
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 3, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.453",
+    "sims 174784 rows 34 cols 7 dets 4 value 1.000 time 2002 human 0.408"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.04
+    },
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, move 4",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, switch 3",
+     "p": 0.04
+    },
+    {
+     "choice": "move 2 1, switch 4",
+     "p": 0.04
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.04
+    },
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 0.04
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.04
+    },
+    {
+     "choice": "move 4, move 4",
+     "p": 0.04
+    },
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.04
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.04
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.04
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.04
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.04
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

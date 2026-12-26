@@ -366,6 +366,7 @@ var module = {exports: {}};
           this.ppUsed = {};
           this.revealed = false;
           this.lastMove = "";
+          this.movesUsed = /* @__PURE__ */ new Set();
           this.moveActions = 0;
           this.protectCount = 0;
           this.protectedThisTurn = false;
@@ -697,6 +698,7 @@ var module = {exports: {}};
           m.itemIsNew = false;
           m.itemLostActive = false;
           m.lastMove = "";
+          m.movesUsed.clear();
           if (m.baseAbility) m.ability = m.baseAbility;
         }
         on_switch(args, kw) {
@@ -717,6 +719,12 @@ var module = {exports: {}};
             real.status = fake.status;
             real.boosts = fake.boosts;
             real.volatiles = fake.volatiles;
+            real.moveActions = fake.moveActions;
+            real.lastMove = fake.lastMove;
+            real.movesUsed = fake.movesUsed;
+            fake.moveActions = 0;
+            fake.lastMove = "";
+            fake.movesUsed = /* @__PURE__ */ new Set();
             const s = fake.illusionStart;
             if (s) {
               const moved = fake.moves.splice(s.movesKnown);
@@ -907,7 +915,10 @@ var module = {exports: {}};
             m.itemIsNew = false;
             m.lastMove = move;
             const pp = m.volatiles.transform ? m.volatiles.transform.ppUsed : m.ppUsed;
-            if (!locked && !from) pp[move] = (pp[move] || 0) + 1;
+            if (!locked && !from && move !== "struggle") {
+              pp[move] = (pp[move] || 0) + 1;
+              m.movesUsed.add(move);
+            }
             const item = this.itemOf(m);
             if (item && CHOICE_ITEMS.has(item) && !m.choiceLock) m.choiceLock = move;
           }
@@ -1271,6 +1282,7 @@ var module = {exports: {}};
           const m = this.mon(args[0]);
           const t = this.mon(args[1]);
           if (!m || !t) return;
+          m.movesUsed.clear();
           m.volatiles.transform = { species: t.species, side: t.side, baseSpecies: t.baseSpecies, ppUsed: {} };
           m.boosts = { ...t.boosts };
         }
@@ -1326,6 +1338,7 @@ var module = {exports: {}};
           if (m.timesAttacked > 0) out.push(`timesattacked:${m.timesAttacked}`);
           if (m.moveActions > 0) out.push("fakeoutused");
           if (m.lastMove) out.push(`lastmove:${m.lastMove}`);
+          if (m.movesUsed.size) out.push(`movesused:${[...m.movesUsed].join(",")}`);
           if (m.choiceLock) out.push(`choicelock:${m.choiceLock}`);
           else if (m.itemIsNew) out.push("newitem");
           if (m.itemLostActive) out.push("itemlost");

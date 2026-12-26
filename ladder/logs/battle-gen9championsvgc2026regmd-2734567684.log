@@ -1,0 +1,167 @@
+|t:|1798266356
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1871
+|player|p2|Opponent|102|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798266374
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798266391
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Regidrago|53/100
+|-damage|p2b: Indeedee|62/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|151/207
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|44/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|117/207|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Kingambit|97/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798266394
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798266408
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-heal|p2a: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p1b: Kingambit|109/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798266425
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|37/207
+|move|p1a: Rillaboom|Wood Hammer|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|39/100
+|-damage|p1a: Rillaboom|177/204|[from] Recoil
+|
+|-heal|p2b: Whimsicott|45/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|56/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|189/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|49/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798266431
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-heal|p2b: Whimsicott|51/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|62/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266431
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1798266437
+|move|p2b: Whimsicott|Moonblast|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|166/202
+|move|p2a: Regidrago|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2a: Regidrago|52/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|5/100
+|-damage|p1a: Rillaboom|158/204|[from] Recoil
+|
+|-heal|p2b: Whimsicott|56/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|12/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|170/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798266439
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-heal|p2b: Whimsicott|62/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|18/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|182/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798266441
+|move|p2b: Whimsicott|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|131/204
+|move|p2a: Regidrago|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|8/100|[from] item: Life Orb
+|
+|win|Opponent

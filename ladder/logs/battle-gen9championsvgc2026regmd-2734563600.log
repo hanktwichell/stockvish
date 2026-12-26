@@ -1,0 +1,179 @@
+|t:|1798265348
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2210
+|player|p2|Opponent|170|2221
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798265359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798265362
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|71/100
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|77/192
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798265363
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798265366
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Ninetales|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-immune|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798265369
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Ninetales|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Charizard|Weather Ball|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798265371
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|4
+|
+|t:|1798265373
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p2b: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Ceruledge|51/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|95/178|[from] item: Sitrus Berry
+|faint|p1a: Regidrago
+|move|p2a: Charizard|Heat Wave|p1b: Ceruledge
+|-start|p1b: Ceruledge|ability: Flash Fire
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|34/100
+|-heal|p1b: Ceruledge|151/178|[from] drain|[of] p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798265374
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|5
+|
+|t:|1798265376
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] 
+|-activate|p1b: Ceruledge|move: Protect
+|-immune|p1a: Ninetales
+|move|p1a: Ninetales|Blizzard|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Whimsicott|5/100
+|-damage|p2b: Regidrago|15/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798265378
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|34/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Whimsicott|Encore|p1b: Ninetales
+|-start|p1b: Ninetales|Encore
+|move|p1b: Ninetales|Blizzard|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Charizard|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798265378
+|switch|p2b: Regidrago|Regidrago, L50|15/100
+|turn|7
+|
+|t:|1798265381
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Regidrago|Dragon Pulse|p2: Whimsicott|[notarget]
+|-fail|p2b: Regidrago
+|move|p1b: Ninetales|Blizzard|p2b: Regidrago|[miss]
+|-miss|p1b: Ninetales|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798265383
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|StockvishDragonite
