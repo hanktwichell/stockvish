@@ -230,7 +230,6 @@ impl Table {
     }
 }
 
-/// The engine plays its likeliest move unless `MG_SET` gives another `floor=` (Hank, 2026-12-26: stronger against engines, 58% to an opponent holding a copy of us; the draw of the library and its tools stays at 0.15).
 /// Closed sheets: what the harness is sure of about a Pokémon of theirs (it showed it in an earlier game against us, or every
 /// known set has it) is written into the state as seen, so that every guess at their sets holds it.
 fn recall(state: &mut Value) {
@@ -248,6 +247,18 @@ fn recall(state: &mut Value) {
     }
 }
 
+/// A Tatsugiri commands only beside a living partner that is marked `commanded`. The harness keeps the mark on it when its Dondozo
+/// left the field on the turn it came in; Showdown does not, and refuses the "pass" we would answer. Both sides are put right.
+fn commander(state: &mut Value) {
+    let has = |p: &Value, v: &str| p["volatiles"].as_array().map_or(false, |l| l.iter().any(|x| x.as_str() == Some(v)));
+    for side in state.get_mut("sides").and_then(|x| x.as_array_mut()).into_iter().flatten() {
+        let Some(l) = side.get_mut("pokemon").and_then(|x| x.as_array_mut()) else { continue };
+        if l.iter().any(|p| has(p, "commanded") && !p["active"].is_null() && !p["fainted"].as_bool().unwrap_or(false)) { continue; }
+        for p in l { if let Some(v) = p.get_mut("volatiles").and_then(|x| x.as_array_mut()) { v.retain(|x| x.as_str() != Some("commanding")) } }
+    }
+}
+
+/// The engine plays its likeliest move unless `MG_SET` gives another `floor=` (Hank, 2026-12-26: stronger against engines, 58% to an opponent holding a copy of us; the draw of the library and its tools stays at 0.15).
 fn main() {
     let path = std::env::var("MG_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/metagross.bin").into());
     let set = std::env::var("MG_SET").unwrap_or_default();
@@ -277,7 +288,7 @@ fn main() {
             "oppdid" => { t.oppdid(&words); if log { let n = t.tally[0].max(1.0); eprintln!("predict n {} prior {:.3} search {:.3} top {:.3} | habit n {} gain {:.3} beta {:.2} trust {:.2}", t.tally[0], t.tally[1] / n, t.tally[2] / n, t.tally[3] / n, t.habit.n, t.habit.gain, t.habit.beta, t.habit.trust(t.s.cap)); } continue }
             "" | "endgame" | "newgame" => continue,
             "position" | "teampreview" => match serde_json::from_str::<Value>(&rest[..rest.rfind('}').map_or(rest.len(), |i| i + 1)]) {
-                Ok(v) => { t.state = v; if t.recall { recall(&mut t.state) } if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
+                Ok(v) => { t.state = v; commander(&mut t.state); if t.recall { recall(&mut t.state) } if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
                 Err(e) => { t.state = Value::Null; format!("info error {e}") }
             },
             "go" => { let s = t.go(arg(&words, "movetime", 1000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")); t.asked = None; s }
@@ -286,5 +297,24 @@ fn main() {
         if say.contains(" odd") || say.contains("info error") || log { eprintln!("{say}"); }
         writeln!(out, "{say}").ok();
         out.flush().ok();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_tatsugiri_without_its_dondozo_does_not_command() {
+        let side = |partner: Value| json!({"pokemon": [{"species": "tatsugiri", "active": 0, "fainted": false, "volatiles": ["commanding", "lastmove:protect"]}, partner]});
+        let left = |partner: Value| { let mut s = json!({"sides": [side(partner.clone()), side(partner)]}); commander(&mut s); [0, 1].map(|i| s["sides"][i]["pokemon"][0]["volatiles"].as_array().unwrap().len()) };
+        // inside its Dondozo: stays
+        assert_eq!(left(json!({"species": "dondozo", "active": 1, "fainted": false, "volatiles": ["commanded"]})), [2, 2]);
+        // the Dondozo left as it came in, fainted, or came back without being commanded
+        assert_eq!(left(json!({"species": "indeedee", "active": 1, "fainted": false, "volatiles": []})), [1, 1]);
+        assert_eq!(left(json!({"species": "dondozo", "active": 1, "fainted": true, "volatiles": ["commanded"]})), [1, 1]);
+        assert_eq!(left(json!({"species": "dondozo", "active": 1, "fainted": false, "volatiles": []})), [1, 1]);
+        assert_eq!(left(json!({"species": "dondozo", "active": null, "fainted": false, "volatiles": ["commanded"]})), [1, 1]);
     }
 }

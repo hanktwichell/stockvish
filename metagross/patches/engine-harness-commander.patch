@@ -1,0 +1,13 @@
+diff --git a/engine/harness/tracker.js b/engine/harness/tracker.js
+index 45d741432..250a1199a 100644
+--- a/engine/harness/tracker.js
++++ b/engine/harness/tracker.js
+@@ -427,6 +427,8 @@ class Tracker {
+   }
+ 
+   switchOut(m) {
++    // Commander ends when its Dondozo leaves, too (it was switched out the turn its Tatsugiri came in)
++    if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
+     m.slot = null;
+     m.boosts = {};
+     m.volatiles = {};
