@@ -15,7 +15,7 @@
 
 ## 2. What to build from
 **Salamence v1.3.** The version before it leads the newest Dragonite and Tyranitar in all four running matches (54.8 to 57.0%, each ± 2.4 to 2.7, not final). But v1.3 isn't shown to be stronger than v1.2 (+2.3 ± 3.6), has met none of the newest three, and has never played open sheets in Showdown. Its match with Metagross v0.2 comes next, 1,200 games. Metagross becomes the base only if it wins by more than luck explains (about 53%).
-**Setup check:** two recorded simulator results reproduced to the digit. @@PROOF@@
+**Setup check:** two recorded simulator results reproduced to the digit. In real Showdown Salamence v1.2 beat Dragonite v1.8 in 55.8 ± 7.8% of 120 games (on record 60.2), with no faults. That only shows that the setup is sound.
 
 ## 3. The levers, ranked by what we can really reach
 Simulator tests on Metagross's engine, **not yet on Salamence**, with little thinking time, mostly 600 games. Those find a true 5 points four times in five; 3 points usually ends "not shown". I expect about half of a simulator gain to survive in real Showdown. Hours: one 4-core machine, build and decide.

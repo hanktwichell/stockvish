@@ -334,3 +334,7 @@ Approved under the owner's delegation, once the setup check passes: `blind1600`,
 - The version of lever 1 is chosen: the picture of an opponent who doesn't know our sets but knows our back two (`blind=0.3:bback=1`). It is not switched again after `blind1600`.
 - If `blind1600` drops lever 1, lever 2's kill test follows the base match at once.
 - Copies of older engines stay out unless the owner says otherwise.
+
+### Showdown setup check (11:19 UTC): passed
+Salamence v1.2 against Dragonite v1.8, closed sheets, 60 pairs, seed `proof-1`: 67-53, **55.8% [48.1, 63.6]**. The interval holds the 60.2% on record, and there was no fallback, illegal move, timeout or crash. Slowest move 2,212 ms, slowest preview 8,279 ms (budget 8,000), 27.6 s a game with two at a time.
+`blind1600` started right after it.

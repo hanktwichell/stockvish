@@ -13,7 +13,7 @@ The plan is `PLAN.md`. This file holds the numbers for every idea in the brief: 
 - Salamence v1.3 over v1.2: +2.3 [-1.3, +6.0], not shown. It has not met the newest version of any other engine, and it has never played open sheets in Showdown (the best-of-three ladder still runs v1.2). v1.4 (+2.0 [-3.2, +7.2] over v1.3 in development) is in its final match.
 - Metagross v0.2 against Salamence v1.1, 2 s a move: closed 50.1% over 1,200 games, open 47.7% over 1,200 (Metagross's log). It has never met v1.2 or v1.3.
 - On the ladder they can't be told apart: Salamence v1.2 against Dragonite v1.8 with the same team, +15 ± 83 rating points.
-- **Setup:** the simulator reproduces two recorded results of n122 against Salamence v1.1 to the digit (49.5% and 50.7%, 600 games each). @@PROOF@@
+- **Setup:** the simulator reproduces two recorded results of n122 against Salamence v1.1 to the digit (49.5% and 50.7%, 600 games each). In real Showdown, 2 s a move, closed sheets, 120 games: Salamence v1.2 against Dragonite v1.8 55.8 [48.1, 63.6], on record 60.2 ± 2.3 (2,250 games, other teams). No fault of any kind; slowest move 2.2 s, slowest preview 8.3 s with a budget of 8.0.
 
 ## 2. Predicting the opponent's next move
 
