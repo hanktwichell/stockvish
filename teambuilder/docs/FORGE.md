@@ -539,3 +539,15 @@ The two tests differ in opponents and in the engine's version, so one of those c
 | All of Dragonite's sets (Storm Throw, Encore, the Kingambit change, and Flamethrower for Protect on Salamence) | 61.2 ± 2.1 | −8.0 ± 2.9 |
 
 No single change is proven worse, but none is better, and all of them together are clearly worse. The pick's three results on these lists agree: 68.1 before, 69.2 now, and 67.0 in the openings test.
+
+**The three Dragonite teams against ladder teams (Dec 26): behind Team A with Fake Out again.** Our older Dragonite build, full strength, the 50 lists of `ladder-field`, 488 games each (`dragonite-members-ladder.md`, seed 9108):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 70.1 ± 2.0 | |
+| Our tournament pick | 63.4 ± 2.1 | 6.7 ± 2.9 |
+| Team S + Basculegion + Regidrago | 62.3 ± 2.0 | 7.8 ± 2.8 |
+| The Martyrs + Staraptor + Regidrago | 61.6 ± 2.0 | 8.5 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 59.8 ± 2.1 | 10.3 ± 2.9 |
+
+The Dragonite session's newer engine puts the same teams ahead of it. So the order of teams depends on the engine's version, and a test on one version shouldn't decide what another one plays.
