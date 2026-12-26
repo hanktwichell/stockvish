@@ -83,3 +83,41 @@ chance against the opponent's first guesses), and `take_tie` picks among the lea
   kind of position), `after.py` (what follows each kind of move), `offlist.py`, `vars.py`.
 - Speed on 4 cores: `rec` at 400 steps with `ref=1600` about 18 s a pair; with five variants at 1,600 steps about 48
   pairs an hour; a 600-game match at 1,600 steps about 55 minutes.
+
+## Later jobs from the lead (stopped at 10:20 UTC on Dec 26, when development was stopped; partial where marked)
+
+**`tiep=0.5` as a match.** 400 steps against Salamence on the baseline's 1,200 pairs: 50.7% against 49.7%, paired
++1.0 ± 3.1 (seed 62 +0.2 ± 4.0, seed 63 +1.8 ± 4.7). Under the +2 asked for; not played at 1,600 steps.
+
+**Closed sheets: what knowing the opponent's sets is worth.** The simulator tools cannot hide sets (belief.rs reads the
+harness's state, and nothing in the simulator tracks what a side has shown), so these are n122 against itself in the
+real harness: `match/mg.sh`, mg against mg2 (the same build through `cts/mg2.sh`), `floor=1:steps=400`, 600 pairs,
+SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tables/cts.txt` and `tables/hidden.txt`.
+
+| match | games | side A |
+|---|---|---|
+| A sees the sheets (items, moves, abilities, natures) against B closed with `belief=1:blind=0.3` | 1,200 | **58.0% [55.4, 60.6]** |
+| A sees the sheets against B closed without beliefs | 1,200 | **56.3% [53.7, 58.9]** |
+| beliefs against no beliefs, both closed | 54 (**partial, stopped**) | 57.4% ± 11.3, no reading |
+| beliefs plus one unknown told (items, moves, abilities, back two, stat points) against beliefs | **not played** | |
+
+- Knowing the sets is worth 6 to 8 points against a closed-sheet copy. The side with beliefs did no better against it
+  than the side without (58.0 against 56.3 for the knowing side; the difference is -1.7 ± 3.7 for beliefs): in this
+  test the beliefs recover nothing of it.
+- When it shows (change of the mean of both engines' own values; the closed side's value does not know what it does
+  not know, so this is when the edge becomes visible, not when it is earned): spread over the whole game, +0.6 on
+  turn 1, +1.6 on turn 2, +2.2 over turns 6 to 8 against beliefs.
+- Which hidden things cost (2,400 games of the two full matches, pair score regressed on what both teams hide, points
+  per occurrence): a Choice Band or Specs +4.7 ± 3.0, an ability run by under 35% of its species +2.5 ± 2.2; nothing
+  else beyond its interval (Focus Sash +1.4 ± 2.7, Choice Scarf -0.4 ± 3.0, Assault Vest -2.0 ± 2.8, rare items and
+  rare moves about 0).
+- The belief side had 2 illegal moves with fallbacks in 1,200 games (one game); the plain sides none.
+
+To resume: `versus/setup.sh /home/user/w` (fails at its last line without an engine argument: then run `npm ci` in
+`engine/harness` and `node tools/held_book.js ../versus/results/teams.txt W/book/book.json` in `engine/`), copy n122
+to `/home/user/nets/`, build `metagross/`, run `analysis/cts/cts.sh` (finished matches are skipped; a match resumes at
+its pair). About 35 minutes a match on 4 cores. Then `cts.py DIR...` and `hidden.py`.
+
+Changed outside this folder for these jobs, all off by default: `match/match.js` (MG_CHEAT tokens `items`, `moves`,
+`abil`; `THINK=1`), `src/main.rs` (`steps=N` in MG_SET is honored as a step limit under the clock; it was zeroed
+before), `panel/src/bin/gap.rs` (uses `Mg::pick` when `tiep` or `tiem` is set).
