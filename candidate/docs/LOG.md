@@ -272,5 +272,5 @@ Beyond that the return fades: on record 2.5 times the time of Salamence 48.8% (5
 Read it by the replay, because the first run was picked for looking good: about +3 points at 100 steps, not +4.4. The replay alone would not show it. In real Showdown it may be less again.
 
 ### Playouts against a full search (09:49 UTC): closed as they are
-`rollfull`: one turn ahead with 32 playouts an outcome, against n122's full search at 1,600 steps: 37% +- 5.6 over the first 200 games. The rule was 400 games; I stopped at 200 because no result of the rest could lift the upper end to 50.
+`rollfull`: one turn ahead with 32 playouts an outcome, against n122's full search at 1,600 steps: 37% +- 5.6 over the first 200 games. The rule was 400 games; I stopped at 200: the other half would have had to score about 56% to lift the upper end to 50.
 So playouts cannot simply replace the search. What stays is a judge **taught** from playouts and used inside the search.

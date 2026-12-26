@@ -41,7 +41,17 @@ Salamence v1.3 already leans on a general model of people, so the last row is wh
 | Known for 60% of their Pokémon, about what one or two meetings give | 84% | 76% | 53.7 ± 3.3 |
 | The usual guesses | 60% | 40% | 50 |
 
-@@BLINDTAB@@
+**Planning for an opponent who can't see our sets** (30% of the opponent we answer plays without them):
+
+| Test | Score of the new way against the old |
+|---|---|
+| Lab, closed sheets, first run, 1,200 games | 54.4 ± 2.5 |
+| Lab, closed sheets, new seeds, 600 games | **52.8 ± 3.6** |
+| Both together, 1,800 games | 53.9 ± 2.0 |
+| On record: Metagross in real Showdown, 0.5 s a move, 1,000 games | 52.6 [49.8, 55.4] |
+| Lab, **open** sheets (only the back two hidden), 1,200 games | 47.5 ± 2.8 (the last 200 games still running) |
+
+So it is a lever for closed sheets only, and must stay off with open ones.
 - On record: guessing whole teams gets an unseen item right 60 to 70% of the time; after 1 to 4 meetings 90%, after 5 to 19 meetings 98% (Dragonite's log).
 - Set guessing from damage, speed and items is already in Dragonite, Tyranitar and Salamence (`mend`, points read from damage). From choices not made: Metagross tried a mirror of this kind, 48.4 [45.5, 51.3] over 1,000 fast games.
 
