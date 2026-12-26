@@ -6,6 +6,7 @@
 //     A, B            the two checkouts' engine folders (their harness/ plays); A's battle.js referees
 //     A_SPEC, B_SPEC  harness/engine_player.js specs; MEM in them becomes a memory file that starts empty every BLOCK pairs
 //     A_KEY, B_KEY    names in the results     TEAMS  team file     PAIRS  pairs in all     SEED     OUT  results folder
+//     FIRST=1         every pair has the file's first team on one side, the others taking turns against it (one matchup at a time)
 //     BLOCK           pairs a memory lasts (default 50)     UNTIL  unix time after which no new pair starts
 //
 // A pair is two games: teams (i, j) and then (j, i), so each player has each team once, and p1 changes hands too.
@@ -63,7 +64,7 @@ fs.writeFileSync(file, lines.filter(r => done.has(r.pair)).map(r => JSON.stringi
       players = [E.A, E.B].map((d, x) => at(d, 'engine_player.js').fromSpec(E[x ? 'B_SPEC' : 'A_SPEC'].replace('MEM', mem[x])));
       block = b;
     }
-    const r = rng(hashSeed(`${SEED}:${pair}`)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++;
+    const r = rng(hashSeed(`${SEED}:${pair}`)), i = E.FIRST ? 0 : r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++;
     const rows = [];
     for (const g of [0, 1]) {
       const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []];
