@@ -42,9 +42,13 @@ rows += [([col(('m', a))], [col(('m', b))], w / (w + l), w + l) for a, b, w, l i
 P = len(ix); X = np.zeros((len(rows), P)); y = np.array([r[2] for r in rows], float); n = np.array([r[3] for r in rows], float); prior, mean = np.array(prior), np.array(mean)
 for i, (p, m, _, _) in enumerate(rows): X[i, p] += 1; X[i, m] -= 1
 b = mean.copy()
-for _ in range(50):
-    p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); b += d
-    if abs(d).max() < 1e-9: break
+def cost(b): z = X @ b; return np.sum(n * (np.logaddexp(0, z) - y * z)) + np.sum(prior * (b - mean) ** 2) / 2
+for _ in range(100):   # a step that doesn't lower the cost is halved: full steps can run off to infinity
+    p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); f, c = 1., cost(b)
+    while f > 1e-9 and cost(b + f * d) > c + 1e-9: f /= 2
+    b += f * d
+    if abs(d).max() < 1e-7: break
+else: sys.exit('the Elo fit did not settle')
 C = np.linalg.inv(H)
 def ladder_only(k):   # the rating at which a version's ladder wins are what its opponents' shown ratings predict, and its error; no allowance for its teams
     x = [g for g in G if who(g) == k and g['oppRating']]; r = np.array([g['oppRating'] for g in x], float); won = sum(g['result'] == 'win' for g in x); lo, hi = 0., 4000.

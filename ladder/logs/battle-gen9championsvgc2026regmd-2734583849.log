@@ -1,0 +1,169 @@
+|t:|1798270516
+|gametype|doubles
+|player|p1|Opponent|1|1782
+|player|p2|StockvishMetagross|265|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798270524
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798270527
+|move|p2b: Raichu|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|92/100
+|move|p2a: Ninetales|Freeze-Dry|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|52/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|cant|p1b: Milotic|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798270528
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|2
+|
+|t:|1798270530
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|16/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|41/100|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Freeze-Dry|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|13/100
+|move|p1b: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|87/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798270532
+|move|p2b: Staraptor|Close Combat|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|2/100
+|move|p1b: Milotic|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|3/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798270532
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1798270534
+|move|p1a: Arcanine|Extreme Speed|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Blizzard|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Arcanine|75/100
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798270534
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1798270536
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|137/150
+|cant|p2a: Ninetales|flinch
+|move|p1a: Arcanine|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798270539
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|45/207
+|-status|p2b: Kingambit|brn
+|
+|-damage|p2b: Kingambit|33/207 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798270541
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-damage|p2b: Kingambit|21/207 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798270543
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

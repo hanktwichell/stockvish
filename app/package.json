@@ -17,7 +17,7 @@
     "choose-selftest": "tsx scripts/choose-selftest.ts",
     "build:salamence": "tsx scripts/build-salamence.ts",
     "build:web": "tsx scripts/build-web.ts",
-    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/finder-web.cjs scratch/site-test && node test/meta.cjs --site scratch/site-test && node test/revive.cjs --site scratch/site-test && node test/points.cjs --site scratch/site-test && node test/match.cjs --site scratch/site-test && node test/think.cjs --site scratch/site-test && node test/salamence.cjs --site scratch/site-test && node test/fair.cjs --site scratch/site-test && node test/picture.cjs --site scratch/site-test && node test/watch.cjs --site scratch/site-test && node test/ui.cjs --site scratch/site-test"
+    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/finder-web.cjs scratch/site-test && node test/update.cjs scratch/site-test && node test/meta.cjs --site scratch/site-test && node test/revive.cjs --site scratch/site-test && node test/points.cjs --site scratch/site-test && node test/match.cjs --site scratch/site-test && node test/think.cjs --site scratch/site-test && node test/salamence.cjs --site scratch/site-test && node test/fair.cjs --site scratch/site-test && node test/picture.cjs --site scratch/site-test && node test/watch.cjs --site scratch/site-test && node test/ui.cjs --site scratch/site-test"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",

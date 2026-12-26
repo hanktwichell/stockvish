@@ -1,0 +1,175 @@
+|t:|1798270500
+|gametype|doubles
+|player|p1|Opponent|102|1773
+|player|p2|StockvishMetagross|265|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798270520
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798270547
+|switch|p1a: Volcarona|Volcarona, L50, M|100/100
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798270575
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|30/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|40/160
+|-status|p2a: Glimmora|par
+|move|p1a: Volcarona|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Glimmora|5/160 par
+|-damage|p2b: Kingambit|67/207
+|move|p2a: Glimmora|Power Gem|p1a: Volcarona
+|-supereffective|p1a: Volcarona|2
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|
+|upkeep
+|
+|t:|1798270575
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798270591
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798270591
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1798270599
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Raichu|Fake Out|p1a: Floette
+|-damage|p1a: Floette|89/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p1a: Floette|flinch
+|
+|upkeep
+|turn|5
+|
+|t:|1798270604
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|upkeep
+|
+|t:|1798270607
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|30/100
+|turn|6
+|
+|t:|1798270610
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|174/189
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Staraptor|60/189
+|
+|upkeep
+|turn|7
+|
+|t:|1798270613
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798270613
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|8
+|
+|t:|1798270615
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Raichu|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798270617
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p2b: Raichu|Zap Cannon|p1a: Floette
+|-damage|p1a: Floette|48/100
+|-status|p1a: Floette|par
+|move|p2a: Staraptor|Brave Bird|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Staraptor|32/189|[from] Recoil
+|
+|win|StockvishMetagross
