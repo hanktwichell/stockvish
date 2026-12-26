@@ -1,22 +1,28 @@
 // pilot.cjs: Ditto singles as a player of the ladder client (engine/harness/ladder.js), which takes players from outside through $PILOTS_MODULE:
 //   PILOTS_MODULE=$PWD/ditto/singles/tools/pilot.cjs node engine/harness/ladder.js --format gen9randombattle --player pilot:mcts:steer=0.25:net=FILE:ms=2000 ...
-// $DITTO_SINGLES: the program `play` (default: this folder's own build). One program a player; it is started again if it dies.
+// $DITTO_SINGLES: the program `play` (default: this folder's own build). One program a game; another takes over if it dies. A new program deals its
+// guesses for some seconds, so one is always kept ready beforehand.
 'use strict';
 const { spawn } = require('child_process'); const path = require('path'); const readline = require('readline');
 const BIN = process.env.DITTO_SINGLES || path.join(__dirname, '..', 'target', 'release', 'play');
+const spare = new Map();
+const run = spec => { const p = spawn(BIN, [spec], { stdio: ['pipe', 'pipe', 'pipe'] }); p.said = 0; p.on('error', () => {}); p.stdin.on('error', () => {}); return p; };
+const hold = (p, f) => { for (const x of [p, p.stdin, p.stdout, p.stderr]) if (x && x[f]) x[f](); };   // a spare one does not keep the client from ending
+const warm = spec => { if (spare.has(spec)) return; const p = run(spec); hold(p, 'unref'); spare.set(spec, p); p.on('exit', () => { if (spare.get(spec) === p) spare.delete(spec); }); };
+const take = spec => { const p = spare.get(spec); spare.delete(spec); setTimeout(() => warm(spec), 5000).unref(); if (!p) return run(spec); hold(p, 'ref'); return p; };
 exports.makePilot = spec => {
   const stats = { decisions: 0, engine: 0, fallbacks: 0, timeouts: 0, crashes: 0, slowest: 0, refused: 0 }; const ms = +(/(?:^|:)ms=(\d+)/.exec(spec) || [0, 10000])[1]; let c = null, wait = null, why = '';
   const start = () => {
-    const p = c = spawn(BIN, [spec], { stdio: ['pipe', 'pipe', 'pipe'] }); p.said = 0;
+    const p = c = take(spec);
     readline.createInterface({ input: p.stdout }).on('line', l => { if (p === c && wait) { const w = wait; wait = null; w(l); } }); readline.createInterface({ input: p.stderr }).on('line', l => { why = l; });
-    p.stdin.on('error', () => {}); p.on('error', () => {}); p.on('exit', () => { if (p !== c) return; c = null; if (wait) { stats.crashes++; const w = wait; wait = null; w(null); } });
+    p.on('exit', () => { if (p !== c) return; c = null; if (wait) { stats.crashes++; const w = wait; wait = null; w(null); } });
   };
   // the whole story again for a program that has not heard it, else what is new
   const tell = (ctx, req) => { if (!c) { start(); c.stdin.write('>new\n'); } const l = ctx.log(); c.stdin.write(l.slice(c.said).map(x => x + '\n').join('') + '|request|' + JSON.stringify(req) + '\n>go\n>why\n'); c.said = l.length; };
   const ask = (ctx, req) => new Promise(done => {
     const t = setTimeout(() => { if (!wait) return; stats.timeouts++; const w = wait; wait = null; const p = c; c = null; if (p) p.kill('SIGKILL'); w(null); }, ms + 12000); wait = x => { clearTimeout(t); done(x); }; why = ''; tell(ctx, req);
   });
-  start();   // its guesses take a few seconds to deal: ready before the first turn
+  warm(spec);
   return {
     name: 'ditto-singles', stats,
     async startGame() { if (c && c.said) { c.stdin.write('>new\n'); c.said = 0; } },
