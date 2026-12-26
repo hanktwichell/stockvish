@@ -1,0 +1,145 @@
+|t:|1798311939
+|gametype|doubles
+|player|p1|Stockvishy|266|1803
+|player|p2|Opponent|265|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798311947
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798311956
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Garchomp|Dragon Claw|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Regidrago|[spread] 
+|-activate|p2a: Regidrago|move: Protect
+|-start|p2b: Heatran|ability: Flash Fire
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Charizard|88/155
+|-damage|p1b: Garchomp|99/185
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798311963
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1a: Charizard|Weather Ball|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|42/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Charizard|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-enditem|p1b: Garchomp|Haban Berry|[eat]
+|-enditem|p1b: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Charizard|20/155
+|-damage|p1b: Garchomp|9/185
+|-damage|p2a: Regidrago|33/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798311967
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1798311973
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Charizard
+|move|p1b: Garchomp|Dragon Claw|p2a: Whimsicott
+|-immune|p2a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798311975
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|4
+|
+|t:|1798311979
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2a: Whimsicott|Charm|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|2
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798311980
+|switch|p1a: Garchomp|Garchomp, L50, F|9/185
+|turn|5
+|
+|t:|1798311982
+|move|p2a: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p2b: Staraptor|Brave Bird|p1b: Pelipper
+|-enditem|p1b: Pelipper|Focus Sash
+|-damage|p1b: Pelipper|1/166
+|-damage|p2b: Staraptor|71/100|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-start|p2a: Whimsicott|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798311984
+|-activate|p2a: Whimsicott|confusion
+|move|p2a: Whimsicott|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Opponent
