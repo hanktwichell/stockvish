@@ -194,3 +194,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Corrected:** "one second is full depth" is not shown (50.9 ± 4.2, 340 games of an early Salamence). A pass must still hold in real Showdown at 2 s.
 - **Builder's odds of a pass:** 1 in 5.
 - **A fail, or a second missed teaching mark,** is the second failed lever in a row: stop and write the ceiling.
+
+## 2026-12-26 17:08: base match done, the base is Salamence v1.4 (commit 7769e2ffd)
+- **Open sheets:** Salamence v1.4 305-295 against Metagross v0.2, 50.8% ± 3.8 over 300 pairs.
+- **Both halves:** 623-577, 51.9% ± 2.7 over 1,200 games. Recomputed from the raw games: whole pairs, sides and teams swapped, right settings, no faults, closed half unchanged. **Salamence is not shown to be the stronger one.**
+- **Decision by the rule written beforehand:** Metagross only if ahead with the lower end above 50%. It isn't ahead, so the base is Salamence v1.4.
+- **Restart at 15:54 in the open half:** the two unfinished games were played anew, according to the builder; the files show 300 whole pairs, none missing or doubled.
+- **Preview:** longest 8,455 ms, over the brief's 8 s. Any candidate uses the 6.8 s budget.
+- **What it means for bar 1:** the two best engines are about level, so a candidate must beat both by a margin that nothing so far has shown.
+- **Now running:** lever 2 in Salamence: data and teaching, then the 0.7-point mark, then the choice, then 1,800 games.
