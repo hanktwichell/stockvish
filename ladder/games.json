@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:32:03.067Z",
+ "updated": "2026-12-26T00:32:26.794Z",
  "versions": [
   {
    "version": "1.0",
@@ -879,7 +879,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.9",
    "start": "2026-12-25T07:59:10Z",
-   "end": null,
+   "end": "2026-12-26T00:32:12Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -888,7 +888,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 899 of 1,600 simulator games with closed sheets against v1.8 with the same fixes (56.2 ± 2.4%), and 568 of 1,000 with open sheets against v1.8. With open sheets Salamence v1.0 is still ahead: v1.9 won 43.3 ± 4.4% of 480 games.",
-   "notes": "Took over from v1.8 on Dec 25, as the owner asked, with its memory of opponents: best of three first, the normal ladder when v1.8’s round was over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83). On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 6 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. Best of three went to v1.10 on Dec 26.",
+   "notes": "Took over from v1.8 on Dec 25, as the owner asked, with its memory of opponents: best of three first, the normal ladder when v1.8’s round was over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83). On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 6 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. Best of three went to v1.10 on Dec 26. It had only begun its round with Team A when v1.10 took over.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -906,7 +906,7 @@
       "team": "Team A (run5 built-02)",
       "style": "mixed",
       "start": "2026-12-25T23:55:45Z",
-      "end": null,
+      "end": "2026-12-26T00:32:12Z",
       "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
      }
     ]
@@ -926,7 +926,21 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 849 of 1,600 simulator games against v1.9 at 2 s a move (53.1 ± 2.4%), with open and closed sheets alike. Against Salamence v1.0 and Dragonite v1.7 it did about as well as v1.9, so no gain is shown there.",
-   "notes": "Took over from v1.9 on Dec 26 on both ladders, as the owner asked, with its memory of opponents. Its first round is with Team A, which v1.9 had only begun: a gain this small over v1.9 wouldn’t show in 250 games with the same team, and a team it hasn’t played tells more."
+   "notes": "Took over from v1.9 on Dec 26 on both ladders, as the owner asked, with its memory of opponents. Its first round is with Team A, which v1.9 had only begun: a gain this small over v1.9 wouldn’t show in 250 games with the same team, and a team it hasn’t played tells more.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-26T00:32:12Z",
+      "end": null,
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+     }
+    ]
+   }
   },
   {
    "version": "salamence-1.0",
