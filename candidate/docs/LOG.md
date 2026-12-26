@@ -159,3 +159,17 @@ A lead if it scores 52% or more with the lower end at 50% or above; closed if th
 `mg_sal` gives a player's "read" values against an ordinary engine, `mg_br` against an exploiter with an exact copy. `lab/reads.py` sets the alarm so that at most 1 in 100 runs of 100 ordinary games raises it, and counts the games until the exploiter is noticed.
 - Worth building if it is noticed within 25 games at the median: over 100 games the exploiter then gets about 57.5% for 25 games and 51.4% after, 52.9% in all, and ordinary matches cost nothing.
 - Dropped if the median is above 60 games (55.1% or more in all: it fails the bar). Between: only with a cheaper mix from the first game.
+
+### Correction (08:50 UTC): the copy's gain is about half of what I wrote
+The proper base has now been played: n122 against Salamence v1.1 on the same games, seats and seed as the predictors (`mg_sal`): **50.5% +- 3.4**, not the 47.3% of the run with the seats reversed.
+
+| Predictor | Score | Against the base on the same 300 pairs |
+|---|---|---|
+| none (`mg_sal`) | 50.5% +- 3.4 | |
+| our own search in the other seat (`ask_own`) | 49.3% +- 3.4 | -1.2 +- 4.5 |
+| an exact copy of Salamence (`ask_copy`) | 55.0% +- 3.6 | **+4.5 +- 4.7: not shown** |
+
+So "+7.7" and "6 to 8 points" were wrong, and so was calling the copy a lead: by the rule written before the test, a gain whose interval includes 0 is "not shown". The replay on seed 702 decides.
+Our own search as the predictor has an upper end of +3.3: not shown, and no reason to go on beyond `ask_own8`.
+
+`hl_base`, the engine without habits against the network that copies people (drawing its moves): 85.0% +- 2.6. The habit run on the same games is playing.
