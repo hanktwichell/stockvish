@@ -3,6 +3,7 @@
 //! random; from the position on, each SPEC plays both sides REPS times to the end, both seeing everything, new dice each time. NET: a Salamence network, or `mg=NET` one of Metagross's.
 //! A line: game, kind (0 opening, 1 turn, 2 replacement), turn, wins of side 0 over REPS for each SPEC, then what each NET says of side 0. OUT.pos holds the positions as records (`lab::sal::position`).
 //! REPS 0: no games to the end; for the same positions (same SPEC1, TEAMS and SEED) the win chance of side 0 by a search of every further SPEC (`sal:`), which sees everything.
+//! `GEN=SPEC`: the positions come from games of SPEC instead of SPEC1's (the same positions for other players from there on).
 //! Resumable: games already in OUT are skipped (their records stay in OUT.pos, in the same order).
 use lab::sal::position;
 use lab::*;
@@ -32,7 +33,7 @@ impl N { fn value(&mut self, b: &Battle) -> f32 { match self { N::S(n, st) => { 
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    let specs: Vec<&str> = a[1].split(',').collect(); let teams = read_teams(&a[2]);
+    let specs: Vec<&str> = a[1].split(',').collect(); let teams = read_teams(&a[2]); let gen = std::env::var("GEN").unwrap_or(specs[0].to_string()); let gen = gen.as_str();
     let (n, threads, seed, reps): (usize, usize, u64, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap(), a[7].parse().unwrap());
     let mut done = vec![false; n];
     for l in std::fs::read_to_string(&a[3]).unwrap_or_default().lines() { if let Some(g) = l.split(' ').next().and_then(|x| x.parse::<usize>().ok()) { if g < n { done[g] = true } } }
@@ -47,7 +48,7 @@ fn main() {
             let b = loop {
                 let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
                 let b0 = Battle::new([&teams[x].1, &teams[y].1]);
-                let mut p = [make(specs[0], r.next_u64()), make(specs[0], r.next_u64())];
+                let mut p = [make(gen, r.next_u64()), make(gen, r.next_u64())];
                 // half the games start from the players' own previews, half from random ones
                 let picks = if g % 2 == 0 { [0, 1].map(|s| p[s].team_preview(&b0, s)) } else { [random_preview(6, &mut r), random_preview(6, &mut r)] };
                 let start = metagross::preview::start(&b0, picks, r.next_u64());
