@@ -193,6 +193,11 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
       return [[game('a', 2), game('b', 2), game('c', 1)], [game('a', 4), game('b', 4)], [game('a', 1), game('b', 1), game('c', 1)]].map(l => Coach.habits(l).length);
     });
     assert.deepEqual(habits, [1, 0, 0], 'five cases in three games');
+    const book = await page.evaluate(() => {
+      const team = (player, place, ...pokemon) => ({ player, place, pokemon, paste: 'x' });
+      return Coach.field({ events: [{ name: 'Small', players: 70, teams: [team('a', 1, 'Garchomp'), team('b', 2, 'Milotic')] }, { name: 'Big', players: 200, teams: [team('c', 1, 'Sylveon'), team('d', 2, 'Raichu'), team('e', 3, 'Garchomp'), { ...team('f', 4, 'Pikachu'), paste: '' }] }] }).map(t => t.name);
+    });
+    assert.deepEqual(book, ['c, #1 of 200 at Big', 'd, #2 of 200 at Big', 'a, #1 of 70 at Small', 'b, #2 of 70 at Small'], 'the best runs, each six once, full lists only');
     await page.click('[data-tab=battle]');
     console.log(`  guided review: ${stops} stop${stops === 1 ? '' : 's'}`);
     await page.click('#replay-review');

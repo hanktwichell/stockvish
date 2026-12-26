@@ -92,6 +92,11 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
    - Battle logs of large online tournaments, if enough players' replays are public.
 
+0. **The coach, next steps.**
+   - Draw the opening book from the meta forecast's field, majors included. Today it only knows the online cups that publish full lists, 70 to 200 players each.
+   - Use what a best-of-three has shown of their stat points in **Why this lead** too.
+   - A guided review straight from a watched match.
+
 0. **Watching a match, next steps.**
    - Read more of the hits: 50% count now, two on the same Pokémon included. The biggest group left out is attacks whose target isn't clear.
    - Take what was learned along to the Battle Assistant with **Open this turn on the board**.

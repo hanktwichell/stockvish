@@ -56,11 +56,11 @@ const Coach = (() => {
 
   /* ---- opening book ---- */
 
-  /** Recent top cuts with full lists, best places first, without the same six twice. */
+  /** Recent top cuts with full lists, without the same six twice. The best runs first: second of 200 beat more people than first of 70. */
   function field(c) {
     const seen = new Set([S.my.team.map(t => toID(t.species)).sort().join()]), out = [];
-    const all = (c?.events || []).flatMap(e => e.teams.filter(t => t.paste).map(t => ({ name: `${t.player}, #${t.place} at ${e.name}`, place: t.place, species: t.pokemon, paste: t.paste })));
-    for (const t of all.sort((a, b) => a.place - b.place)) {
+    const all = (c?.events || []).flatMap(e => e.teams.filter(t => t.paste).map(t => ({ name: `${t.player}, #${t.place}${e.players ? ` of ${e.players}` : ''} at ${e.name}`, run: (e.players || 64) / t.place, species: t.pokemon, paste: t.paste })));
+    for (const t of all.sort((a, b) => b.run - a.run)) {
       const key = t.species.map(toID).sort().join();
       if (!seen.has(key)) { seen.add(key); out.push(t); }
     }

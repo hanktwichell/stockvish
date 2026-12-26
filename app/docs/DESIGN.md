@@ -211,13 +211,15 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
 
-- **Opening book.** The best-placed recent top-cut teams with full lists, eight at most. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **Opening book.** The best runs among recent top-cut teams with full lists, eight at most, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
 - **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
 - **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
 
 ## Static web build (`/app/`)
 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
+
+The Engine project's build (`engine/web/dist`) isn't in git, so it can be older than the engine. `build:web` then stops and says what to run, rather than put the site back to an old engine.
 
 | Piece | Desktop app | Web build |
 |---|---|---|

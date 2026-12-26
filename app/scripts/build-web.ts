@@ -13,7 +13,7 @@ import { workerOps } from '../src/engine/rust-host.ts';
 import { salamenceWorker } from '../src/engine/salamence-worker.ts';
 import { spreadsWorker } from '../src/engine/spreads-worker.ts';
 import { build, type Plugin } from 'esbuild';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,6 +30,13 @@ const opt = (name: string, def: string) => { const i = args.indexOf(`--${name}`)
 const OUT = path.resolve(ROOT, opt('out', 'site'));
 const PS_DIST = path.join(ROOT, 'node_modules/pokemon-showdown/dist');
 const WEB_SRC = path.join(ROOT, 'web-src');
+/** The Engine project's build isn't in git, so it stays behind when the engine's sources move on. An old one would put the site back to it. */
+const DIST_WASM = path.resolve(ROOT, '../engine/web/dist/vgc.wasm');
+if (!args.includes('--no-engine') && !args.includes('--engine-dist') && existsSync(DIST_WASM)) {
+  let changed = 0;
+  try { changed = 1000 * Number(execFileSync('git', ['-C', path.join(ROOT, '../engine'), 'log', '-1', '--no-merges', '--format=%ct', '--', 'src', 'data', 'web', 'Cargo.toml', 'Cargo.lock'], { encoding: 'utf8' })); } catch { /* not a checkout */ }
+  if (statSync(DIST_WASM).mtimeMs < changed) throw new Error('engine/web/dist is older than the engine itself. Run: node engine/web/build.js');
+}
 
 // Mods the supported formats need (a mod's parents included); everything else stays out.
 const formats = listVgcFormats();
