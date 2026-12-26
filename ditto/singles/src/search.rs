@@ -12,11 +12,16 @@ pub struct Params { pub iters: usize, pub time: Duration, pub explore: f32, pub 
     pub fpu: Option<f32>, /// With a network: how much its policy steers.
     pub steer: f32, /// How often the foe's choice in the line's first `habit_depth` turns is drawn from people's policy (a second network) instead of its own best.
     pub habit: f32, /// Tell positions apart also by the HP (in so many parts), status and boosts of who is out; 0: not.
-    pub fine: u32, pub habit_depth: usize }
-impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1 } } }
+    pub fine: u32, pub habit_depth: usize, /// The foe knows its own set: its choices are judged by what they did in its own world, the results over all worlds counting for at most this many lines more. None: only over all worlds.
+    pub own: Option<f32>, /// Our policy at the root averaged over all worlds, not the first one's.
+    pub even: bool }
+impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1, own: None, even: false } } }
 
 #[derive(Clone, Copy)]
 struct Arm { a: SlotAction, key: u32, n: u32, seen: u32, w: f32, p: f32 }
+/// What a choice of the foe did in one world, and that world's policy.
+#[derive(Clone, Copy, Default)]
+struct Own { n: f32, w: f32, p: f32 }
 #[derive(Default)]
 struct Node { n: u32, arms: [Vec<Arm>; 2], next: HashMap<u64, u32> }
 pub struct Found { /// Our choices: (choice, share of the visits, win chance), most visited first.
@@ -55,7 +60,11 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
     let mut nodes: Vec<Node> = vec![Node::default()]; let (mut done, mut deep) = (0usize, 0usize);
     // the foe's own statistics are kept per world at the root: it knows its sets
     let mut roots: Vec<u32> = vec![0]; for _ in 1..worlds.len() { if p.shared { roots.push(0) } else { nodes.push(Node::default()); roots.push(nodes.len() as u32 - 1) } }
-    let mut path: Vec<(u32, [Option<usize>; 2])> = vec![];
+    let mut path: Vec<(u32, [Option<usize>; 2])> = vec![]; let mut owns: HashMap<(u32, u16), Vec<Own>> = HashMap::new();
+    if p.even && let Some(net) = net {
+        for (g, b) in worlds { let l = *b.legal_actions(me); if l.is_waiting() { continue } let q = net.policy(&net.look(&feat(b)), b, me, l.slot(0));
+            for (a, q) in l.slot(0).iter().zip(q) { let y = key(b, me, *a); let arms = &mut nodes[0].arms[me.index()]; match arms.iter_mut().find(|x| x.key == y) { Some(x) => x.p += q * g / tot, None => arms.push(Arm { a: *a, key: y, n: 0, seen: 0, w: 0.0, p: q * g / tot }) } } }
+    }
     while done < p.iters && (done % 64 != 0 || t0.elapsed() < p.time) {
         done += 1;
         let mut q = 0; let mut u = r.random(1 << 24) as f32 / (1 << 24) as f32 * tot; while q + 1 < worlds.len() && u >= worlds[q].0 { u -= worlds[q].0; q += 1 }
@@ -73,6 +82,17 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
                     let g = net.policy(&net.look(&feat(&b)), &b, s, l.slot(0)); for (a, q) in l.slot(0).iter().zip(g) { let y = key(&b, s, *a); if !nodes[home].arms[k].iter().any(|x| x.key == y) { nodes[home].arms[k].push(Arm { a: *a, key: y, n: 0, seen: 0, w: 0.0, p: q }) } }
                 }
                 let nd = &mut nodes[home]; let arms = &mut nd.arms[k]; let acts = l.slot(0);
+                if let Some(most) = p.own.filter(|_| s != me && net.is_some()) {
+                    let net = net.unwrap(); let at_all: f32 = arms.iter().map(|x| x.n as f32).sum(); let part = if at_all > most { most / at_all } else { 1.0 };
+                    let o = owns.entry((at, q as u16)).or_default();
+                    if o.is_empty() { let g = net.policy(&net.look(&feat(&b)), &b, s, acts); for (a, g) in acts.iter().zip(g) { let y = key(&b, s, *a); let i = arms.iter().position(|x| x.key == y).unwrap(); if o.len() <= i { o.resize(i + 1, Own::default()) } o[i].p = g } }
+                    if o.len() < arms.len() { o.resize(arms.len(), Own::default()) }
+                    let mut c = [(0usize, 0f32, 0f32); 24]; let (mut n, mut w) = (0.0, 0.0);
+                    for (a, c) in acts.iter().zip(&mut c) { let y = key(&b, s, *a); let i = arms.iter().position(|x| x.key == y).unwrap(); arms[i].seen += 1; arms[i].a = *a; *c = (i, o[i].n + part * arms[i].n as f32, o[i].w + part * arms[i].w); n += c.1; w += c.2 }
+                    let fresh = if n > 0.0 { w / n + p.fpu.unwrap_or(0.0) } else { 0.5 }; let mut best = (f32::MIN, 0, acts[0]);
+                    for (a, c) in acts.iter().zip(&c) { let v = (if c.1 > 0.0 { c.2 / c.1 } else { fresh }) + p.steer * o[c.0].p * (n + 1.0).sqrt() / (1.0 + c.1) + r.random(1000) as f32 * 1e-7; if v > best.0 { best = (v, c.0, *a) } }
+                    pick[k] = Some(best.1); act[k] = Some(best.2); continue;
+                }
                 let mut best = (f32::MIN, 0, acts[0]); let (tn, tw) = arms.iter().fold((0, 0.0), |t, x| (t.0 + x.n, t.1 + x.w)); let fresh = p.fpu.filter(|_| tn > 0).map(|f| tw / tn as f32 + f);
                 for a in acts {
                     let y = key(&b, s, *a); let i = arms.iter().position(|x| x.key == y).unwrap_or_else(|| { arms.push(Arm { a: *a, key: y, n: 0, seen: 0, w: 0.0, p: 0.0 }); arms.len() - 1 });
@@ -98,7 +118,7 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
         deep += path.len(); if !v.is_finite() { v = 0.5 }
         for (n, pick) in &path {
             nodes[*n as usize].n += 1;
-            for s in SideId::BOTH { if let Some(i) = pick[s.index()] { let h = if *n == roots[q] && s == me { 0 } else { *n } as usize; let x = &mut nodes[h].arms[s.index()][i]; x.n += 1; x.w += if s == SideId::P1 { v } else { 1.0 - v } } }
+            for s in SideId::BOTH { if let Some(i) = pick[s.index()] { let h = if *n == roots[q] && s == me { 0 } else { *n } as usize; let x = &mut nodes[h].arms[s.index()][i]; x.n += 1; let v = if s == SideId::P1 { v } else { 1.0 - v }; x.w += v; if s != me && p.own.is_some() && let Some(o) = owns.get_mut(&(*n, q as u16)) && let Some(o) = o.get_mut(i) { o.n += 1.0; o.w += v } } }
         }
     }
     let arms = &nodes[0].arms[me.index()]; let n: u32 = arms.iter().map(|x| x.n).sum();

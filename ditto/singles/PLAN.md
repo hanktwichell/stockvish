@@ -86,3 +86,10 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **Room it was.** One pass over rounds 2 and 3 from scratch (2.73 million positions), held-out result and policy loss, time a look: as before 0.5079, 1.4261, 3.4 us; nothing dropped 0.5042, 1.3692; **1,024 wide and nothing dropped 0.4993, 1.3429**, 12.3 us; the
   same with pairs multiplied 0.5021, 1.3561, 9.2 us (left out). `r3`, after all its rounds, has 0.5020 and 1.3208. The engine agrees with the trainer to 5e-6 and 5e-5 on 2,000 positions for each. Next: the wide one trained two passes more (`w1`), the usual one a
   pass more without dropping (`s1`), and both played against `r3` at equal lines and equal time.
+- **Better networks, no better play.** Held out (result, policy): `r3` 0.5020, 1.3208; `s1` (the usual shape, a pass more without dropping) 0.4981, 1.2940; `w1` (1,024 wide, two passes more) 0.4960, 1.2962. Against `r3`, 1,000 lines: `s1` 47.2% ±3.3 (766 games),
+  `w1` 50.6% ±2.8 (1,026); at 0.1 s a move `w1` 49.5% ±3.6 (638), and against `s1` 49.4% ±3.5 (674).
+- **Where it is lost**: the gain is there without search and goes as lines are added. One line: `s1` 56.6% ±1.5, `w1` 58.1% ±1.4; 30 lines: 52.2% ±1.4, 52.1% ±1.5; 1,000: none. (`r3` against `r0`, 1,000 lines: 62.6% ±4.2, so the rounds' gains add up.)
+- **What holds the engine back is how the search deals with hidden sets.** With both sides' sets open, 4,000 lines beat 1,000 by **63.1% ±4.9** (320 games); with sets hidden, 52.1% ±3.5 (round 1's network). `w1` against `r3` with sets open: 52.7% ±3.6 (562). More games or a
+  better network cannot show until this is mended.
+- **A flaw found**: one tree for all worlds pools the foe's results over all of them, so the foe in the search plays as if it did not know its own set. `own=N` keeps its results by world too, the pooled ones counting for at most N lines. `even=1`: our own
+  policy at the root is the average over the worlds, not the first one's. Being played.

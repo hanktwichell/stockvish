@@ -115,3 +115,5 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   at 0.5 s, 1,200 games: **638-562, 53.2% [50.3, 56.0]**. By the rule set before (the whole interval above 50%) it passes, by 0.3 points: the gain is real but small, a few points at most. Fallbacks: none in 20,214 decisions
   with the mend, 1 in 20,454 for v1.1 (again "move 1" for a Pokemon that could only choose move 2). Next, there: two cores against one at 2 s a move, 400 games. That is too few to show a gain of three points by itself; it checks the times
   and that nothing breaks.
+- **Two cores against one, 2 s a move, sets hidden**, 400 games in Showdown, today's Ditto with two threads against v1.1: **199-201, 49.8% [44.9, 54.6]**. No gain shown, and one below 4.6 points would not have been. Slowest move 2.03 s. So nothing speaks for asking for a second core.
+  One fallback in 6,681 decisions, not covered by the Last Resort mend: "move 1 1" for a Pokemon whose only move takes no target; the position was not kept. Next, there: 4 and 16 guesses against 8 at 1 s.
