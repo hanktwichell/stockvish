@@ -129,7 +129,7 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
 }
 
 /** How likely a person is to make each play, by its labels; nothing where the engine build can't say. */
-async function humanPlays(engine: RustEngine, board: Parameters<typeof positionLog>[0], factory: SetFactory): Promise<Record<string, number>> {
+export async function humanPlays(engine: RustEngine, board: Parameters<typeof positionLog>[0], factory: SetFactory): Promise<Record<string, number>> {
   const pos = positionLog(board, factory);
   const out = await engine.ask({ op: 'policy', who: 'self', log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, top: 300 }).catch(() => null);
   return out?.op === 'policy' && Array.isArray(out.policy) ? priorFromPolicy(pos, 'self', out.policy) : {};

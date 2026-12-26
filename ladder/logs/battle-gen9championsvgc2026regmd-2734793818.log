@@ -1,0 +1,251 @@
+|t:|1798315465
+|gametype|doubles
+|player|p1|Opponent|169|1657
+|player|p2|Stockvishy|266|1691
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798315491
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, F|168/168
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798315501
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|161/168
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|cant|p2a: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|168/168|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798315512
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Froslass|Blizzard|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Heatran|153/168
+|-damage|p2b: Staraptor|57/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Heatran|Heat Wave|p1b: Sneasler|[spread] p1a
+|-miss|p2a: Heatran|p1b: Sneasler
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|46/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|163/168|[from] Grassy Terrain
+|-heal|p1a: Froslass|52/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798315522
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Froslass|[spread] 
+|-activate|p1b: Sneasler|move: Protect
+|-miss|p2a: Heatran|p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Heatran|147/168
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|157/168|[from] Grassy Terrain
+|-heal|p1a: Froslass|58/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798315524
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|4
+|
+|t:|1798315535
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|46/100
+|-damage|p2b: Basculegion|167/197|[from] Recoil
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|9/197
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|21/197|[from] Grassy Terrain
+|-heal|p1b: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|167/168|[from] Grassy Terrain
+|-heal|p1a: Froslass|64/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798315545
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Froslass|[spread] 
+|-activate|p1a: Froslass|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p2b: Basculegion|33/197|[from] Grassy Terrain
+|-heal|p1b: Sneasler|57/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|168/168|[from] Grassy Terrain
+|-heal|p1a: Froslass|70/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798315555
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|1/197|[from] Recoil
+|move|p1a: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798315555
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798315566
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Heatran|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|33/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p1a: Froslass|76/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798315566
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|8
+|
+|t:|1798315576
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|174/199
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|152/168
+|-damage|p2b: Rillaboom|16/199
+|-status|p2a: Heatran|frz
+|cant|p2a: Heatran|frz
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1a: Froslass|82/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|162/168 frz|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/199|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798315586
+|move|p1b: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Froslass|Shadow Ball|p2a: Heatran
+|-damage|p2a: Heatran|99/168 frz
+|cant|p2a: Heatran|frz
+|
+|-heal|p1a: Froslass|89/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|109/168 frz|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798315596
+|-curestatus|p2a: Heatran|frz|[msg]
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Froslass|Shadow Ball|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1a: Froslass|95/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|119/168|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798315606
+|move|p1a: Froslass|Shadow Ball|p2a: Heatran
+|-damage|p2a: Heatran|56/168
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Froslass|21/100
+|-damage|p1b: Rillaboom|35/100
+|-status|p1b: Rillaboom|brn
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Opponent
