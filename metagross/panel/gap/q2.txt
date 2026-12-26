@@ -1,6 +1,9 @@
+# the move played: Salamence plays its likeliest (floor=1), ours is drawn from the strategy above 0.15
+f1_100|MG:steps=100:floor=1|SAL:steps=100|62
+x400s_alt2_ralt2|MG:steps=400:alt=2:ralt=2|SAL:steps=400|62
+x400s_alt2_f1|MG:steps=400:alt=2:floor=1|SAL:steps=400|62
+x400s_f03|MG:steps=400:floor=0.3|SAL:steps=400|62
 # Metagross's search with Salamence's network (hyVP: value, priors; s = Salamence's, m = ours) against Salamence
-hyss_100|hyss:../data/n122.bin:steps=100|SAL:steps=100|62
-hyss_400|hyss:../data/n122.bin:steps=400|SAL:steps=400|62
-hysm_400|hysm:../data/n122.bin:steps=400|SAL:steps=400|62
-hyms_400|hyms:../data/n122.bin:steps=400|SAL:steps=400|62
-ralt_400|MG:steps=400:alt=2:ralt=1.34|MG:steps=400:alt=2|78
+hyss_400|hyss:../data/n122.bin:steps=400:floor=1|SAL:steps=400|62
+hyss_100|hyss:../data/n122.bin:steps=100:floor=1|SAL:steps=100|62
+ralt_400|MG:steps=400:alt=2:ralt=2|MG:steps=400:alt=2|78

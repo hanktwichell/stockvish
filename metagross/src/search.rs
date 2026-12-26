@@ -440,6 +440,15 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
     v
 }
 
+/// `take` with two more ways to keep the draw off weakly held choices: only those with at least `rel` times the likeliest's
+/// share stay, and the shares that stay are raised to the power `sharp` (1: as they are).
+pub fn take_with(mix: &[(Choice, f32)], floor: f32, rel: f32, sharp: f32, r: &mut Xoshiro) -> Choice {
+    let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
+    if floor >= 1.0 || rel >= 1.0 { return top.0; }
+    let l: Vec<f32> = mix.iter().map(|x| if x.1 >= floor.min(top.1) && x.1 >= rel * top.1 { if sharp == 1.0 { x.1 } else { (x.1 / top.1).powf(sharp) } } else { 0.0 }).collect();
+    mix[draw(&l, r)].0
+}
+
 /// The choice to play from a strategy: its likeliest (`floor` ≥ 1), or drawn from those with at least `floor`.
 pub fn take(mix: &[(Choice, f32)], floor: f32, r: &mut Xoshiro) -> Choice {
     let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();

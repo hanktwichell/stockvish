@@ -70,7 +70,7 @@ impl P {
                 let seed = r.next_u64();
                 let f = metagross::search::Search::new(m.judge.as_mut(), m.p.clone(), seed).run(&[(1.0, *b)], side, None);
                 let n = f.evals - *seen; *seen = f.evals;
-                (metagross::search::take(&f.mix, m.floor, r), Some((f.value, (f.steps, f.depth, n))))
+                (metagross::search::take_with(&f.mix, m.floor, m.rel, m.sharp, r), Some((f.value, (f.steps, f.depth, n))))
             }
             P::S(s, r, seen) => {
                 let l = b.legal_choices(side, false);

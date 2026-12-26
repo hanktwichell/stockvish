@@ -199,7 +199,7 @@ impl Table {
         let f = se.run(&w, me, Some(&ok));
         let clock = self.clocked(limit, target, f.gap);
         self.guess = f.theirs.first().cloned().unwrap_or_default();
-        let c = take(&f.mix, self.s.floor, &mut self.r);
+        let c = take_with(&f.mix, self.s.floor, self.s.rel, self.s.sharp, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
         l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
