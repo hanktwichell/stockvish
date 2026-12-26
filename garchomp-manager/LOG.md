@@ -19,3 +19,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   8. The likeliest reason the direction fails, and its cheapest test.
   9. What failed in Phase 1, and whether the hours are better spent on Salamence or on teams.
 - **Decision:** wait for the plan; fallback check in 60 minutes.
+
+## 2026-12-26 07:20: no idling; starting engine
+- **Owner:** the builder is not to sit idle. Passed on, quoted. It is to use the review time for approved Phase 1 work and keep long jobs resumable.
+- **Question:** which engine should it start from? **My reading:** Salamence v1.2. Closed sheets, 2,250 games each: 60.2% ± 2.3 against
+  Dragonite v1.8 and 57.3% ± 2.0 against Tyranitar v1.9; open sheets, 2,025 each: 59.1% ± 2.0 and 58.7% ± 2.1 (`versus/README.md`).
+- **Not shown:** v1.3 is no worse than v1.2 but not shown better (+2.3 [-1.3, +6.0]). Metagross with likeliest-move play has not been
+  measured against v1.2 or v1.3, only v1.1: 47.7% open (1,200 games), 50.0% [46.9, 53.1] closed (800).
+- **Decision:** ask the builder to start from Salamence v1.2/v1.3 unless its own evidence says otherwise.
+- **Read since:** the end of Tyranitar's player log and the first part of the Versus README. Still unread: Dragonite's docs and Ditto's log.
