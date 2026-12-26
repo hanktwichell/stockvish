@@ -2,7 +2,7 @@
 
 **Update, 12:30 UTC: lever 1 is dropped.** At full search depth it scored 49.3 ± 2.4 (1,200 games; the rule was under 50%). So there is no first ladder build yet, and lever 2's kill test comes next, after the base match. If that fails too, I stop and tell you the ceiling. The rest is the plan as it was sent.
 
-**Update, 18:10 UTC: the base is Salamence v1.4.** It scored 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 full games: not shown to be stronger, but Metagross would have had to be clearly ahead. Lever 2 is taught in Salamence; its judge met its mark (1.7 points less error), and its games its games came next.
+**Update, 18:10 UTC: the base is Salamence v1.4.** It scored 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 full games: not shown to be stronger, but Metagross would have had to be clearly ahead. Lever 2 is taught in Salamence; its judge met its mark (1.7 points less error), and its games came next.
 
 **Update, 22:00 UTC: lever 2 is dropped too, and I have stopped.** Salamence with the taught judge scored 51.1 ± 2.0 against itself over 1,800 simulator games; the lower end had to be above 50. That is two failed levers in a row. The rest of this file is history: read `CEILING.md`. One thing in it was wrong: v1.4 *is* clearly better than v1.2 with closed sheets against the newest Dragonite and Tyranitar (+5.7 ± 2.0 in Versus's matches, which ended after this was written).
 
