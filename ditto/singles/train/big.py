@@ -34,6 +34,12 @@ class Big(nn.Module):
     def policy(s, q, m, kind):
         k = kind.clamp(max=1999); a = (s.mv(k) * q[:, :, None]).sum(-1) + s.mb(k)[..., 0]; j = (kind - 2000).clamp(0, 5)
         z = (s.sw(m) * q[:, :, None]).sum(-1) + s.sb(m)[..., 0]; return torch.where(kind >= 2000, z.gather(2, j), a).masked_fill(kind == 65535, -1e9)
+    def dump(s, path, heads):
+        """All weights as little-endian f32, behind the shape; matrices by output row."""
+        l = lambda m: [m.weight, m.bias]; w = [torch.tensor([7777., s.d, len(s.bl), heads]), s.mon.weight, s.act.weight, s.fld.weight, *l(s.num), s.place]
+        for b in s.bl: w += [*l(b.n1), *l(b.n2), *l(b.qkv), *l(b.o), *l(b.f1), *l(b.f2)]
+        for m in (s.n, s.v1, s.v2, s.q, s.sw, s.sb, ): w += l(m)
+        np.concatenate([x.detach().numpy().astype('<f4').ravel() for x in w + [s.mv.weight, s.mb.weight]]).tofile(path)
 def losses(net, r, flip, lam):
     x, kind, share, v, z = batch(r, flip); p, q, m = net(*x); y = lam * z + (1 - lam) * v; l = net.policy(q, m, kind); tot = share.sum(-1); lp = F.log_softmax(l, -1)
     ok = (tot > 0) & ((kind != 65535).sum(-1) > 1); pol = -(share / tot.clamp(min=1e-6)[..., None] * lp.masked_fill(kind == 65535, 0)).sum(-1)[ok].mean()
@@ -54,4 +60,4 @@ if __name__ == '__main__':
         k = np.sort(np.take(order, np.arange(i * a.bs, (i + 1) * a.bs), mode='wrap')); r = np.concatenate([D[j][k[(k >= off[j]) & (k < off[j + 1])] - off[j]] for j in range(len(D))])
         l = losses(net, r, rng.random(len(r)) < .5, a.lam); opt.zero_grad(); (l[0] + .3 * l[1]).backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); sch.step(); m.append([x.item() for x in l])
         if i == 50: print(f'{(time.time() - t0) / 51 * steps / 60:.0f} minutes in all', flush=True)
-        if (i + 1) % max(1, steps // 10) == 0: check(f'step {i + 1}'); torch.save(net.state_dict(), a.out)
+        if (i + 1) % max(1, steps // 10) == 0: check(f'step {i + 1}'); torch.save(net.state_dict(), a.out); net.dump(a.out.replace('.pt', '.bin'), a.heads)

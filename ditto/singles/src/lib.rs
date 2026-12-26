@@ -15,7 +15,7 @@ pub fn deal(seed: u64) -> Vec<rb::RandomSet> {
 pub fn battle(a: u64, b: u64, seed: u64) -> Battle {
     Battle::new(Format::gen9_random_battle(), [a, b].map(|s| rb::to_team(&deal(s))), BattleOptions::new(Seed::fast(seed)).without_events()).unwrap()
 }
-pub mod eval;
+pub mod big; pub mod eval;
 pub mod feat;
 pub mod game;
 pub mod guess;
