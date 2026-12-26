@@ -367,3 +367,21 @@ A judge taught by results, as Tyranitar v1.10 did it, but for n122 and inside Me
 - **There is no first ladder build.** Nothing I have would play differently from Salamence v1.4 and be better.
 - Metagross v0.2 plays closed sheets with this lever on. This test gives no reason to think that it helps it.
 The base match (Salamence v1.4 against Metagross v0.2, seed base-1, closed sheets first) started at 12:27 UTC.
+
+### What the 100-step results are worth now, and lever 2's choice moved to full depth (12:32 UTC)
+Agreed with the manager, before any game of lever 2:
+- **J0 or J0.5 is picked at 1,600 steps**, not at 100: 600 games each against n122, open sheets with the back two hidden, seeds 751 to 754. The kill test stays as written, on new seeds 761 to 768.
+- **A gain at 100 steps is no lead until it is repeated at 1,600.** Lever 1 went from 54.2 to 49.3.
+- **Levers closed at 100 steps were closed for shallow search only.** One by one:
+
+| Closed at 100 steps | At full depth | Would I judge it differently? |
+|---|---|---|
+| Longer lists of moves | on record 48.3 against 49.5 at 1,600 steps, -3.2 [-9.3, +2.8] at full time | no |
+| Networks taught by results (twins, X) | the two twins also gained nothing without any search, X +3.9 without | no: a deeper search leans less on the moves the network likes first |
+| Drawing on Protect turns | not tested | open: a deeper search repeats itself more or less, so both the exploiter's score and the cost can move |
+| A predictor's word on their next move, half trusted | not tested | open, but the real predictors are worse than the one that failed |
+| Their preview plan, told right one time in four | the test is about preview, not depth | no |
+| Learned habits, against engines and people | not tested | no opinion: +0.2 and +1.1 were not shown to begin with |
+| A copy of the opponent's engine (+4.5 +- 4.7) | not tested | open; the owner decides whether copies count at all |
+| Better set guesses (+4.2 +- 3.3, stays open) | knowing all items, moves and abilities was worth about 18 points to Metagross in Showdown (62.3 against 44.6), and 8.1 [0.9, 15.4] to Salamence | a little better than before: what sets are worth does not vanish with depth. How much of it a better guess can get does not follow from that |
+- The Showdown match on record that tested better set guesses and lever 1 together (52.6 [49.8, 55.4]) now speaks for the set guesses alone, if for anything.
