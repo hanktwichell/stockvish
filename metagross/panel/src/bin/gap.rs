@@ -5,6 +5,7 @@
 //! judged, microseconds, searched chance that the chooser wins]`.
 //! `mg:` and `sal:` players are the panel's, searched through the same calls as `metagross::player::Mg` and
 //! `salamence::player::Sal` make, so that the search's own counts can be read. Measuring only; nothing here is trained on.
+use metagross::judge::{terminal, Judge, Seen};
 use metagross::player::Mg;
 use salamence::player::Sal;
 use std::io::Write;
@@ -19,10 +20,44 @@ use vgc::state::*;
 
 /// Steps, mean depth, positions judged of the last search.
 type Count = (usize, f32, u64);
+/// Metagross's search judging with Salamence's network in part: `hyVP:MGNET:settings`, V and P each `s` (Salamence's) or `m`
+/// (Metagross's) for the value and for the choices' first guesses. To tell what of a gap is the search and what the networks.
+struct Hybrid { mg: Box<dyn Judge + Send>, sal: &'static salamence::net::Net, st: salamence::net::Store, vs: bool, ps: bool, n: u64 }
+impl Judge for Hybrid {
+    fn see(&mut self, b: &Battle, policy: bool) -> Seen {
+        self.n += 1;
+        if b.ended { return Seen { value: terminal(b), legal: Default::default(), prior: Default::default() }; }
+        if self.st.full() { self.st = salamence::net::Store::new() }
+        let mut s = if policy || !self.vs { self.mg.see(b, policy) } else { Seen { value: 0.5, legal: Default::default(), prior: Default::default() } };
+        if self.vs { s.value = self.sal.value(b, &mut self.st) }
+        if policy && self.ps {
+            let z = self.sal.see(b, &mut self.st);
+            for side in 0..2 { let mut p = self.sal.policy(b, &z, &self.st, side, &s.legal[side]); let t: f32 = p.iter().sum::<f32>().max(1e-9); for x in p.iter_mut() { *x /= t } s.prior[side] = p; }
+        }
+        s
+    }
+    fn count(&self) -> u64 { self.n }
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> {
+        self.n += ts.len() as u64;
+        if !self.vs { return self.mg.values(ts); }
+        if self.st.full() { self.st = salamence::net::Store::new() }
+        let live: Vec<&Battle> = ts.iter().filter(|t| !t.ended).collect();
+        let mut v = self.sal.values(&live, &mut self.st).into_iter();
+        ts.iter().map(|t| if t.ended { terminal(t) } else { v.next().unwrap() }).collect()
+    }
+}
+
 enum P { M(Mg, Xoshiro, u64), S(Sal, Xoshiro, Vec<Vec<(Choice, [f32; 4])>>), O(Box<dyn Player>) }
 impl P {
     fn new(spec: &str, seed: u64) -> P {
-        if spec.starts_with("mg:") { P::M(Mg::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), 0) } else if spec.starts_with("sal:") { P::S(Sal::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), vec![]) } else { P::O(from_spec(spec, seed)) }
+        if spec.starts_with("hy") {
+            let (vs, ps) = (&spec[2..3] == "s", &spec[3..4] == "s");
+            let rest = &spec[5..];
+            let mut m = Mg::new(&format!("mg:{rest}"), seed);
+            let sal = salamence::player::net(&std::env::var("SALNET").unwrap_or("../../salamence/nets/salamence.bin".into()));
+            m.judge = Box::new(Hybrid { mg: metagross::player::judge(rest.split(':').next().unwrap()), sal, st: salamence::net::Store::new(), vs, ps, n: 0 });
+            P::M(m, Xoshiro::new(seed ^ 0x9e37), 0)
+        } else if spec.starts_with("mg:") { P::M(Mg::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), 0) } else if spec.starts_with("sal:") { P::S(Sal::new(spec, seed), Xoshiro::new(seed ^ 0x9e37), vec![]) } else { P::O(from_spec(spec, seed)) }
     }
     fn preview(&mut self, b: &Battle, side: usize) -> TeamChoice { match self { P::M(m, ..) => m.team_preview(b, side), P::S(s, ..) => s.team_preview(b, side), P::O(o) => o.team_preview(b, side) } }
     /// The choice, the searched chance of winning and the search's counts (None where nothing was searched).

@@ -38,9 +38,11 @@ pub struct Params {
     pub lean: f32,
     /// Inside the tree: regret matching in which the column side answers first and the row side answers that, with `alt` times the usual rounds (0: both sides at once, the usual rounds).
     pub alt: f32,
+    /// At the root: the same answering in turn (the other side answers our strategy, we answer that), with `ralt` times the usual rounds (0: as before).
+    pub ralt: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -340,7 +342,7 @@ impl<'a> Search<'a> {
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
         let ts = Instant::now();
-        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
+        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt);
         // with a deadline the growth ends early enough for the last solve, which is this one again: twice what it took just now
         let room = if hard.is_some() { ts.elapsed() * 2 + Duration::from_micros(300) } else { Duration::ZERO };
         let (mut last, mut gap) = (Instant::now(), Duration::ZERO);
@@ -368,13 +370,13 @@ impl<'a> Search<'a> {
             if steps % 8 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 }
                 for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.5 } }
-                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust);
+                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust, self.p.ralt);
             }
         }
         if steps > 0 {
             for r in reg.iter_mut() { *r *= 0.2 }
             for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
-            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust);
+            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt);
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
@@ -387,7 +389,8 @@ impl<'a> Search<'a> {
 }
 
 /// Several games (worlds with weights) in which side `me` must play one strategy. Leaves the strategies in the nodes and returns side 0's value.
-fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32) -> f32 {
+fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32, alt: f32) -> f32 {
+    let iters = if alt > 0.0 { ((iters as f32 * alt) as usize).max(1) } else { iters };
     let n = reg.len();
     let foe = 1 - me;
     let sign = if me == 0 { 1.0 } else { -1.0 };
@@ -404,18 +407,20 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
             let (m, y) = (&ms[q], &mut ys[q]);
             strategy(&z.1.reg[foe], y);
             let mut uy = vec![0f32; k];
+            for i in 0..n { if x[i] > 0.0 { let r = &m[i * k..(i + 1) * k]; for j in 0..k { uy[j] += x[i] * r[j] } } }
+            let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
+            // the other side wants side 0's value low when we are side 0, high when we are side 1
+            let r = &mut z.1.reg[foe];
+            for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
+            // in turn: what we answer is its strategy after this round's lesson, not before
+            if alt > 0.0 { strategy(r, y) }
             // what we meet in this world: the answering opponent, and with `trust` the one who cannot see our sets
             let (wa, md) = match &model[q] { Some(md) => (1.0 - trust, Some(md)), None => (1.0, None) };
             for i in 0..n {
                 let r = &m[i * k..(i + 1) * k];
                 u[i] += z.0 * wa * r.iter().zip(y.iter()).map(|(a, b)| a * b).sum::<f32>();
                 if let Some(md) = md { u[i] += z.0 * trust * r.iter().zip(md.iter()).map(|(a, b)| a * b).sum::<f32>() }
-                if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } }
             }
-            let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
-            // the other side wants side 0's value low when we are side 0, high when we are side 1
-            let r = &mut z.1.reg[foe];
-            for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
             for j in 0..k { sy[q][j] += (t + 1) as f32 * y[j] }
         }
         let v: f32 = u.iter().zip(&x).map(|(a, b)| a * b).sum();
