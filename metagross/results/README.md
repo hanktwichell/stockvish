@@ -28,6 +28,7 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | **full_n122_d18_cts_floor** (2 s, 8 s, closed sheets, against Dragonite v1.8; lead's 20d7d371f; same pairs as the row above) | n122 | `belief=1:blind=0.3:floor=1` | 400 | **58.8% [54.4, 63.1]**; floor=1 is +7.2 [+1.1, +13.4] points on the same pairs | none |
 | **full_n122_d18_ots_lean** (2 s, 8 s, open sheets, against Dragonite v1.8; lead's 92e8e52af) | n122 | `lean=0.6` | 400 | **54.5% [49.7, 59.3]**; on the same pairs +2.2 [-4.2, +8.7] against the default draw (n114) and -6.2 [-12.5, -0.0] against `floor=1` (machine E) | none |
 | **full_n122_d18_ots_near** (2 s, 8 s, open sheets, against Dragonite v1.8; lead's 45f6d377e) | n122 | `near=0.0002` | 400 | **60.5% [56.4, 64.6]**; on the same pairs +8.2 [+2.5, +14.0] against the default draw (n114), -0.2 [-6.1, +5.6] against `floor=1` (machine E), +6.0 [+0.0, +12.0] against `lean=0.6` | none |
+| **full_n122_s11_ots_theirs** (2 s, 8 s, open sheets, against Salamence v1.1; lead's 5e12f1177, floor=1 by default) | n122 | `theirs=24` | 400 | **46.0% [41.7, 50.3]**; on the same pairs -3.2 [-9.3, +2.8] against plain `floor=1` (machine B) | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
