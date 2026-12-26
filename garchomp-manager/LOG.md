@@ -217,14 +217,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Set now, before any kill-test score:** if J0.5 fails, lever 2 has failed. J0 gets no second try.
 - **Running since 19:00:** J0.5 against Salamence as it is, 1,800 games, seeds 761-772, one second a move, one look, about 21:50.
 
-## 2026-12-26 21:54: lever 2 FAILED; two in a row, the builder stops (commit 4705a9dd9)
+## 2026-12-26 21:53: lever 2 FAILED; two in a row, the builder stops (commit 4705a9dd9)
 - **J0.5 against Salamence as it is:** 919-881, 51.06% ± 2.01 [49.04, 53.07] over 1,800 games, seeds 761-772, one second a move. Recomputed from the raw pairs: 900 pairs, none missing or doubled, same settings on both sides but for the judge, clocks equal (1,003.2 against 1,003.3 ms a turn).
 - **Rule written beforehand:** lower end above 50%. It isn't, so **lever 2 is dropped.**
 - **Not shown is not "no effect":** the true gain lies between about -1 and +3 points.
 - **Failed levers in a row: 2 of 2.** By the owner's brief the builder stops building and testing. No second try for J0.
 - **Next:** the builder finishes `CEILING.md`; I check it and bring it to the owner with better uses for the hours.
 
-## 2026-12-26 22:00: the owner wants the work to go on
+## 2026-12-26 21:54: the owner wants the work to go on
 - **The owner, in this session, after hearing that lever 2 failed:** "you need to keep cooking. tell me as soon as the ceiling report is ready. do not give up on this engine"
 - **My reading:** the stop after two failures has served its purpose; testing goes on with a third lever. It approves no spending, machines, sessions, ladder play, pull request, merge, final test or change of goals. Quoted to the builder word for word, with my reading marked as mine.
 - **Order given:** the ceiling report first, not softened; at the same time choose lever 3 for Salamence v1.4, with its rule sent to me before the first game. Tests at one second a move from the start. J0.5 stays dropped.
