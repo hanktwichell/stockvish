@@ -228,3 +228,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **The owner, in this session, after hearing that lever 2 failed:** "you need to keep cooking. tell me as soon as the ceiling report is ready. do not give up on this engine"
 - **My reading:** the stop after two failures has served its purpose; testing goes on with a third lever. It approves no spending, machines, sessions, ladder play, pull request, merge, final test or change of goals. Quoted to the builder word for word, with my reading marked as mine.
 - **Order given:** the ceiling report first, not softened; at the same time choose lever 3 for Salamence v1.4, with its rule sent to me before the first game. Tests at one second a move from the start. J0.5 stays dropped.
+
+## 2026-12-26 22:06: the ceiling report checked (commit e51b3d3b2); lever 3 sent back
+- **The builder's judgement:** a new bot of this kind on one machine would score 50 to 52% against Salamence v1.4. Bar 1 needs about 4 points more than both Salamence and Metagross. Marked as a judgement in the report.
+- **Checked against the sources:** v1.4 against Dragonite v1.9 62.8% closed, 59.5% open; against Tyranitar v1.10 60.0% and 54.9%; gain on v1.2 +5.7 ± 2.0 closed, +0.9 ± 1.9 open (on 15 teams); Salamence's new network 52.4 ± 1.2 (short thinking); Team A Fake Out's retuning +0.52 ± 0.89 (ENGINE.md, line 1824; my open question is answered); chances to pass at 2, 3 and 4 points 5%, 45%, 88%; 1 point takes about 17,300 games.
+- **Correction taken in:** v1.4 is better than v1.2 with closed sheets against the newest two. The plan had said this wasn't shown.
+- **Lever 3 as proposed, one network taught by several: not approved yet.** The report left out older evidence against it: Metagross tried averaging twice, Dragonite once (48.8 ± 4.9), Salamence found little, and the builder had taken it off its own list. Lever 2 cut the judge's error by 1.28 points and that was worth 51.1 ± 2.0 in games.
+- **Asked for:** that evidence in the log and report, a first mark in numbers (at least twice lever 2's cut, or data showing why less is enough), a comparison with Salamence's running work on v1.5, and the runners-up.
+- **To watch:** if Salamence v1.5 passes its own test, it becomes the base and an opponent in the final test.
