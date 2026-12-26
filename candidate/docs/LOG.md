@@ -27,6 +27,8 @@ closed. A lever stays open only if information as good as a real predictor's (no
 | `plan=Q` | own previews: their four and leads, right with chance Q | 100%: 57; 25%: 52 | first guess right 22-30% against regulars, 5% against strangers (Tyranitar) |
 | exploiter against Salamence | the best responder that asks *Metagross's* search what it would do in the other seat | 48-52 | reachable in full |
 
+*Times: until 08:57 UTC I wrote some headings by feel, up to ten minutes fast. They now follow the commits, and new ones come from the clock (`date -u`).*
+
 ## Dec 26, 07:21 UTC: twins, with and without the hidden information (written before it ran)
 
 **Question.** Does a network trained by results on only what a player can know beat its twin trained with everything in view, at a closed table?
@@ -142,7 +144,7 @@ Salamence v1.1's network and search, 100 steps, 600 games each, seed 701, half t
 - `ask_own` ran at a quarter of the weight and `ask_copy` at 0.8, so they differ in weight as well as in predictor. `ask_own8` (our own search at 0.8) is added to the list.
 - **Rule, before the replay (rewritten 08:41 UTC on the manager's advice; no game with seed 702 had been played):** seed 702 alone decides, because the copy was picked for looking good on 701. 600 games each, the same team pairs: the base, the copy at 100 steps,
   the copy at 25 steps, and 200 steps with no copy (the same thinking time as the copy). The copy is a lead only if it beats **both** the base and the 200 steps by 3 points or more, with the paired interval above 0.
-  600 games show a true gain of about 7 points four times in five, so 3 to 7 points will probably end "not shown". Then 1,200 more games each on seed 703, once, and all 1,800 decide.
+  600 games show a true gain of about 7 points four times in five, so 3 to 7 points will probably end "not shown". Then 1,200 more games each on seed 703, once, and all 1,800 decide, with a 98% interval because it is a second look at the same question.
 - **It does not count for now.** Salamence v1.1 to v1.3 share one network, so a copy of v1.1 is nearly a copy of an opponent in the final test, and it says nothing about people. Whether carrying it is allowed is Hank's decision. Until then it is ranked apart and nothing is built on it.
 
 ### Twin 3: learning from results, with search on (08:39 UTC)
@@ -160,7 +162,7 @@ A lead if it scores 52% or more with the lower end at 50% or above; closed if th
 - Worth building if it is noticed within 25 games at the median: over 100 games the exploiter then gets about 57.5% for 25 games and 51.4% after, 52.9% in all, and ordinary matches cost nothing.
 - Dropped if the median is above 60 games (55.1% or more in all: it fails the bar). Between: only with a cheaper mix from the first game.
 
-### Correction (08:50 UTC): the copy's gain is about half of what I wrote
+### Correction (08:42 UTC): the copy's gain is about half of what I wrote
 The proper base has now been played: n122 against Salamence v1.1 on the same games, seats and seed as the predictors (`mg_sal`): **50.5% +- 3.4**, not the 47.3% of the run with the seats reversed.
 
 | Predictor | Score | Against the base on the same 300 pairs |
@@ -174,7 +176,7 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 
 `hl_base`, the engine without habits against the network that copies people (drawing its moves): 85.0% +- 2.6. The habit run on the same games is playing.
 
-### Learned habits (08:50 UTC), 600 games each on the same games
+### Learned habits (08:46 UTC), 600 games each on the same games
 | Against | Without | With `habit=0.5` | Paired gain |
 |---|---|---|---|
 | Salamence v1.1 | 50.5% +- 3.4 | 50.7% +- 3.4 | +0.2 +- 4.6: nothing, no harm |
@@ -183,7 +185,7 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 - As expected on both. The gain doesn't grow with games (+8.0, +1.0, +4.5 over the three hundreds of pairs, all noise), so what is learned may be "people in general" and not this one opponent. `hm_pred`, a general model of people, tells them apart.
 - **Rule for the replay, written before `hm_habit` and `hm_pred` were read:** seed 702 alone, 600 games each. A lever counts as a lead for the plan only if it gains 3 points or more there with the paired interval above 0.
 
-### The shared model of ladder players as opponent (08:55 UTC), 600 games each on the same games
+### The shared model of ladder players as opponent (08:49 UTC), 600 games each on the same games
 | | Score | Paired gain |
 |---|---|---|
 | nothing | 90.8% +- 2.2 | |
@@ -194,13 +196,13 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 - The two gains are the same size, so habits may only relearn "people in general". Salamence v1.3 already leans on a general model of people, so what counts is habits **on top of** one.
 - **Test and rule, before it runs:** `hm_both` (that general model, with habits learned as a tilt on it) against `hm_pred` on the same games. New over Salamence v1.3 only if it gains with the interval above 0; I expect 0 to +2, not shown.
 
-### Noticing that we are being read (09:00 UTC): dropped by its rule
+### Noticing that we are being read (08:56 UTC): dropped by its rule
 `mg_br`: n122 at its likeliest move against the exploiter with an exact copy, 60 pairs: our player scored 50.0% +- 7.4 (on record 42.5% over 2,000 games; the sample is small).
 - What the player sees of being read is almost nothing: -0.0226 a turn against -0.0264 in ordinary games, with a spread of 0.10. With 1 false alarm in 100 runs it notices the exploiter **after more than 100 games at the median**; with 5 in 100, after 87.
 - The rule was: drop above 60 games. **Dropped**: the exploiter would have taken nearly its whole gain by then. Waiting for losses is slower still (57.5 against 50 needs about 170 games). Limit: 60 pairs of the read player.
 - So bar 2 has to be met by how the engine plays from the first game on.
 
-### Mixing only where it matters: `mixp=1`, rule first (09:01 UTC)
+### Mixing only where it matters: `mixp=1`, rule first (08:56 UTC)
 On record the turns on which Metagross protects carried 5.6 of the exploiter's 7.4 points. Never tried: always the likeliest move, **except when that move is a Protect; then draw from the strategy**. In a short trial it drew on about 22% of turns.
 - Cost: `mix1_sal` against Salamence v1.1 on the same 300 pairs as `mg_sal` (50.5%).
 - Safety: the exploiter with an exact copy that also knows this rule, 300 pairs (seeds 711 to 714) against `mixp=1` and against plain likeliest-move play.
@@ -209,7 +211,7 @@ On record the turns on which Metagross protects carried 5.6 of the exploiter's 7
 
 The copy replays (`q6`) move behind this: they do not count until Hank decides on copies.
 
-### An exploiter that learns from results alone (09:05 UTC)
+### An exploiter that learns from results alone (08:57 UTC)
 X starts as n122 and learns only against a fixed n122 that always plays its likeliest move (bare networks, sets open, 90 rounds of 4,000 games = 360,000 games, 26 minutes on one core).
 - Drawing its moves it went from 29.7% to about 49%. At its likeliest: **53.9% +- 0.8** (10,000 games). n122 against itself is 50 by definition, so this is a real gain of about 4 points, the first in Phase 1 from learning by results.
 - Reading: aimed at one fixed opponent, learning finds a counter where self-play found nothing (50.1). It is still under the 55% of the bar, on a player with no search, after half an hour. A day would probably find more, so E1b in the final test is a serious exploiter.
