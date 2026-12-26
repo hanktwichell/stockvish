@@ -326,3 +326,11 @@ It stays on the list as a lead, but it can't carry bar 2 alone: at a true 56 the
 ### The two tests I had skipped (10:51 UTC)
 - `sets30`: 30% of their Pokemon known, so items right 72% of the time instead of 60% and whole sets 58% instead of 39%: **54.2% +- 3.3** (I expected 52). By the rule lever 6 stays open. With 60% known it was 53.7% +- 3.3, so the first step up in accuracy is worth as much as the second. But 72% is about what our engines manage already at a first meeting (70 to 76% on Dragonite's record). What is left for them is the way from there to 84%, on which nothing more was gained here (-0.5 between the two tests). First step if this lever comes up: measure how often v1.3 itself is right on teams it has never seen.
 - `plan25`: told their four and leads by a predictor right one time in four: **46.2% +- 3.6**. Closed by the rule (53 needed); trusting such a predictor costs. Limit: against a twin our own guess is already right 67% of the time, so the test says little about strangers, where it is right about 5% of the time.
+
+### The manager approves the plan, not the final test (11:07 UTC)
+Approved under the owner's delegation, once the setup check passes: `blind1600`, then the base match, then levers 1, 2 (with its kill test) and 3, with the keep-or-drop rules as written. The final test waits for the owner, and **nothing is built before he accepts it**. Agreed changes:
+- On against off is played with Salamence v1.2's settings on both sides, so that no frozen version is used; with v1.3's settings I only check that nothing breaks.
+- A drop at `blind1600` or at lever 2's kill test counts as a failed lever. Two in a row: stop and write down the ceiling.
+- The version of lever 1 is chosen: the picture of an opponent who doesn't know our sets but knows our back two (`blind=0.3:bback=1`). It is not switched again after `blind1600`.
+- If `blind1600` drops lever 1, lever 2's kill test follows the base match at once.
+- Copies of older engines stay out unless the owner says otherwise.
