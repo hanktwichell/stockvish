@@ -1,0 +1,230 @@
+|t:|1798292450
+|gametype|doubles
+|player|p1|Stockvishy|266|1863
+|player|p2|Opponent|102|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798292458
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798292461
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798292464
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|50/100g
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|40/182
+|-damage|p2b: Gholdengo|40/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798292467
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|65/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|16/100
+|move|p1a: Farigiraf|Psychic|p2a: Sinistcha
+|-damage|p2a: Sinistcha|67/100
+|-unboost|p2a: Sinistcha|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|21/224
+|-damage|p1b: Golisopod|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|77/224|[from] item: Sitrus Berry
+|faint|p1b: Golisopod
+|-damage|p2b: Gholdengo|7/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798292469
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|turn|4
+|
+|t:|1798292472
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p1b: Archaludon|Snarl|p2b: Gholdengo|[spread] 
+|-activate|p2a: Sinistcha|move: Protect
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798292475
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Farigiraf|Psychic|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1b: Archaludon|Dragon Pulse|p2a: Tyranitar
+|-damage|p2a: Tyranitar|76/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|63/224|[from] Sandstorm
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798292477
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798292480
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|41/197
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Archaludon|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|76/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|70/100|[from] Sandstorm
+|-heal|p1b: Archaludon|53/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798292480
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|7
+|
+|t:|1798292483
+|switch|p2a: Sinistcha|Sinistcha, L50|67/100
+|-heal|p2b: Staraptor|95/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p1a: Garchomp|Dragon Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|66/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|60/100|[from] Sandstorm
+|-damage|p2a: Sinistcha|61/100|[from] Sandstorm
+|-heal|p1b: Archaludon|65/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798292485
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p1a: Garchomp|Dragon Claw|p2a: Sinistcha
+|-damage|p2a: Sinistcha|21/100
+|-damage|p1a: Garchomp|155/185|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|54/100|[from] Sandstorm
+|-damage|p2a: Sinistcha|16/100|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798292488
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|59/185
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|42/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p2b: Staraptor|33/100
+|faint|p2a: Sinistcha
+|
+|-weather|none
+|upkeep
+|
+|t:|1798292490
+|switch|p2a: Tyranitar|Tyranitar, L50, M|76/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|10
+|
+|t:|1798292492
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|28/100|[from] Sandstorm
+|upkeep
+|turn|11
+|
+|t:|1798292494
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|15/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|win|Opponent
