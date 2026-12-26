@@ -2,7 +2,8 @@
 //! `gap A B PAIRS THREADS SEED TEAMS OUT [same]`: as `panel`, but every finished pair is appended to OUT as one line of
 //! JSON, and pairs already in OUT are skipped, so a stopped run goes on where it was. `$GAP_SECS`: start no new pair after
 //! this many seconds. A decision is `[turn, who (0 A, 1 B), kind (0 move, 1 replacement), choices, steps, depth, positions
-//! judged, microseconds, searched chance that the chooser wins]`.
+//! judged, microseconds, searched chance that the chooser wins, the strategy's
+//! largest weight, the weight of the choice played]` (the last two for Metagross; 0 otherwise).
 //! `mg:` and `sal:` players are the panel's, searched through the same calls as `metagross::player::Mg` and
 //! `salamence::player::Sal` make, so that the search's own counts can be read. Measuring only; nothing here is trained on.
 use metagross::judge::{terminal, Judge, Seen};
@@ -20,6 +21,8 @@ use vgc::state::*;
 
 /// Steps, mean depth, positions judged of the last search.
 type Count = (usize, f32, u64);
+thread_local! { /// The last Metagross strategy's largest weight and the weight of the choice played (decision fields 10 and 11).
+    static LAST: std::cell::Cell<(f32, f32)> = const { std::cell::Cell::new((0.0, 0.0)) }; }
 /// Metagross's search judging with Salamence's network in part: `hyVP:MGNET:settings`, V and P each `s` (Salamence's) or `m`
 /// (Metagross's) for the value and for the choices' first guesses. To tell what of a gap is the search and what the networks.
 struct Hybrid { mg: Box<dyn Judge + Send>, sal: &'static salamence::net::Net, st: salamence::net::Store, vs: bool, ps: bool, n: u64 }
@@ -70,7 +73,9 @@ impl P {
                 let seed = r.next_u64();
                 let f = metagross::search::Search::new(m.judge.as_mut(), m.p.clone(), seed).run(&[(1.0, *b)], side, None);
                 let n = f.evals - *seen; *seen = f.evals;
-                (metagross::search::take_with(&f.mix, m.floor, m.rel, m.sharp, r), Some((f.value, (f.steps, f.depth, n))))
+                let c = metagross::search::take_with(&f.mix, m.floor, m.rel, m.sharp, r);
+                LAST.set((f.mix.iter().map(|x| x.1).fold(0.0, f32::max), f.mix.iter().find(|x| x.0 == c).map_or(0.0, |x| x.1)));
+                (c, Some((f.value, (f.steps, f.depth, n))))
             }
             P::S(s, r, seen) => {
                 let l = b.legal_choices(side, false);
@@ -133,12 +138,13 @@ fn main() {
                     let mut ch: Vec<Choice> = vec![];
                     for s in 0..2 {
                         let t = Instant::now();
+                        LAST.set((0.0, 0.0));
                         let (c, f) = pl[s].choose(&b, s);
                         ch.push(c);
                         if let Some((v, (steps, depth, evals))) = f {
                             let who = if game == 0 { s } else { 1 - s };
                             if !dec.is_empty() { dec.push(',') }
-                            dec.push_str(&format!("[{},{},{},{},{},{:.2},{},{},{:.4}]", b.turn, who, (b.request != RequestKind::Move) as u8, b.legal_choices(s, true).len(), steps, depth, evals, t.elapsed().as_micros(), v));
+                            dec.push_str(&format!("[{},{},{},{},{},{:.2},{},{},{:.4},{:.3},{:.3}]", b.turn, who, (b.request != RequestKind::Move) as u8, b.legal_choices(s, true).len(), steps, depth, evals, t.elapsed().as_micros(), v, LAST.get().0, LAST.get().1));
                         }
                     }
                     pl[0].observe(&b, 0, ch[1]); pl[1].observe(&b, 1, ch[0]);
