@@ -1,0 +1,206 @@
+|t:|1798274064
+|gametype|doubles
+|player|p1|Opponent|102|1825
+|player|p2|Stockvishy|266|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798274073
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798274076
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Milotic|Ice Beam|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798274085
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|91/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|137/187|[from] item: Sitrus Berry
+|-damage|p1b: Staraptor|83/100|[from] Recoil
+|move|p1a: Milotic|Scald|p2b: Annihilape
+|-damage|p2b: Annihilape|53/187
+|move|p2b: Annihilape|Drain Punch|p1a: Milotic
+|-damage|p1a: Milotic|24/100
+|-heal|p2b: Annihilape|130/187|[from] drain|[of] p1a: Milotic
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|49/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798274089
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|22/187
+|-damage|p1b: Staraptor|64/100|[from] Recoil
+|move|p1a: Milotic|Ice Beam|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|upkeep
+|
+|t:|1798274091
+|switch|p2b: Salamence|Salamence-Mega, L50, M|172/172
+|turn|4
+|
+|t:|1798274100
+|move|p2a: Kingambit|Sucker Punch|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798274106
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798274109
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Sinistcha|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|21/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1a: Sinistcha|100/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798274115
+|move|p2b: Salamence|Hyper Voice|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Sinistcha|24/100
+|-damage|p1b: Gholdengo|84/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|39/100
+|move|p1a: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1a: Sinistcha|98/100
+|
+|-heal|p1b: Gholdengo|45/100|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798274121
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-heal|p1b: Gholdengo|51/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798274127
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Salamence|Hyper Voice|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Sinistcha|21/100
+|-damage|p1b: Gholdengo|32/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|19/204
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Salamence
+|-damage|p1b: Gholdengo|22/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-heal|p2a: Rillaboom|31/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|26/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798274132
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|9/100
+|-damage|p2a: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p2a: Rillaboom
+|
+|win|Opponent
