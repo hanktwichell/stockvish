@@ -210,3 +210,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Approved instead:** one second on the clock for every move, both sides. The second network then pays for its own time: about 2% fewer steps early, 3 to 12% later. Games can't be repeated move for move.
 - **The builder started the choice match on the clock before my answer,** said so, and kept the score closed. Both sides cost the same there, so I let those games count.
 - **Running:** J0 against J0.5, 600 games, until about 19:05. Then the kill test, 1,800 games, about 3 hours, one look, lower end above 50%.
+
+## 2026-12-26 19:03: lever 2, J0.5 goes into the kill test (commit 4d0ed84af)
+- **J0 against J0.5:** 49.2% ± 3.6 over 600 games, 295-305. Recomputed from the raw pairs. Not shown to differ, and it says nothing about either against Salamence.
+- **A gap in the rule:** "a draw goes to J0" never said what a draw is. The builder read it as an equal score and told me. I agree: calling 295-305 a draw afterwards would change the rule after the score.
+- **Set now, before any kill-test score:** if J0.5 fails, lever 2 has failed. J0 gets no second try.
+- **Running since 19:00:** J0.5 against Salamence as it is, 1,800 games, seeds 761-772, one second a move, one look, about 21:50.
