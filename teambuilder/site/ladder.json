@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 137,
+  "up": 138,
   "at": "2026-12-26T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,17 +128,17 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1640,
+    "games": 1641,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 56,
+      "w": 57,
       "l": 50,
       "pts": -13
      },
      {
       "mon": "Tatsugiri",
-      "w": 57,
+      "w": 58,
       "l": 50,
       "pts": -12
      },
@@ -723,9 +723,9 @@
       "pts": -11
      },
      {
-      "mon": "Sinistcha",
+      "mon": "Milotic",
       "w": 46,
-      "l": 44,
+      "l": 41,
       "pts": -10
      }
     ],
@@ -1458,18 +1458,6 @@
     "games": 519,
     "weak": [
      {
-      "mon": "Torkoal",
-      "w": 10,
-      "l": 16,
-      "pts": -7
-     },
-     {
-      "mon": "Golisopod",
-      "w": 35,
-      "l": 48,
-      "pts": -7
-     },
-     {
       "mon": "Sinistcha",
       "w": 34,
       "l": 31,
@@ -1479,6 +1467,18 @@
       "mon": "Gholdengo",
       "w": 38,
       "l": 32,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 10,
+      "l": 16,
+      "pts": -7
+     },
+     {
+      "mon": "Golisopod",
+      "w": 35,
+      "l": 48,
       "pts": -7
      }
     ],
@@ -2014,9 +2014,9 @@
       "pts": 10
      },
      {
-      "mon": "Excadrill",
-      "w": 27,
-      "l": 5,
+      "mon": "Sinistcha",
+      "w": 32,
+      "l": 8,
       "pts": 10
      }
     ]
@@ -2300,7 +2300,7 @@
     }
    ],
    "foes": {
-    "games": 775,
+    "games": 777,
     "weak": [
      {
       "mon": "Charizard",
@@ -2336,13 +2336,13 @@
      },
      {
       "mon": "Milotic",
-      "w": 80,
+      "w": 81,
       "l": 25,
       "pts": 9
      },
      {
       "mon": "Tyranitar",
-      "w": 71,
+      "w": 72,
       "l": 21,
       "pts": 9
      },
@@ -2997,7 +2997,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T02:56:38.000Z",
+ "trialsTo": "2026-12-26T03:00:21.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Tyranitar’s spreads",
@@ -3374,12 +3374,6 @@
     ],
     "good": [
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
-      "pts": 6
-     },
-     {
       "mon": "Archaludon",
       "w": 18,
       "l": 4,
@@ -3389,6 +3383,12 @@
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
+      "pts": 6
+     },
+     {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
       "pts": 6
      }
     ]
@@ -3861,17 +3861,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 1640,
+    "games": 1641,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 56,
+      "w": 57,
       "l": 50,
       "pts": -13
      },
      {
       "mon": "Tatsugiri",
-      "w": 57,
+      "w": 58,
       "l": 50,
       "pts": -12
      },
@@ -4214,17 +4214,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 1640,
+    "games": 1641,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 56,
+      "w": 57,
       "l": 50,
       "pts": -13
      },
      {
       "mon": "Tatsugiri",
-      "w": 57,
+      "w": 58,
       "l": 50,
       "pts": -12
      },
@@ -4414,6 +4414,12 @@
     ],
     "good": [
      {
+      "mon": "Charizard",
+      "w": 22,
+      "l": 7,
+      "pts": 7
+     },
+     {
       "mon": "Staraptor",
       "w": 27,
       "l": 6,
@@ -4423,12 +4429,6 @@
       "mon": "Tyranitar",
       "w": 21,
       "l": 5,
-      "pts": 7
-     },
-     {
-      "mon": "Charizard",
-      "w": 22,
-      "l": 7,
       "pts": 7
      },
      {
@@ -4875,7 +4875,7 @@
    "w": 59,
    "l": 75,
    "now": {
-    "rating": 1641,
+    "rating": 1640,
     "se": 33,
     "w": 59,
     "l": 75
