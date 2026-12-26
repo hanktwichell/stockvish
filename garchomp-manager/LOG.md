@@ -168,3 +168,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Ladder:** no build to play. Integrator told.
 - **Changed for lever 2:** choose between its two versions at 1,600 steps, not 100.
 - **Running since 12:27:** base match, Salamence v1.4 against Metagross v0.2, until about 17:15.
+
+## 2026-12-26 12:35: lever 2's choice moved to full depth; ceiling draft (commit 2901b8e27)
+- **Checked:** lever 2's version is picked at 1,600 steps on seeds 751-754, the kill test stays on new seeds 761-768. Written before any of its games.
+- **Reopened, not rerun:** drawing on Protect turns, and the copy (which doesn't count unless the owner says so). They were closed at shallow search only.
+- **Ceiling draft, a judgement and not a measurement:** 0 to 2 points over Salamence v1.4 with this design, data and one machine. A true 1-point gain needs about 17,500 games, 66 hours.
+- **To check if the note becomes final:** the source of "last retuning of Team A Fake Out +0.5 ± 0.9"; I didn't find it on main by that text.
+- **Next:** closed-sheet half of the base match, about 14:50.
