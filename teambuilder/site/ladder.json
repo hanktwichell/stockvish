@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 90,
+  "up": 91,
   "at": "2026-12-26T12"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2962,
+    "games": 2963,
     "weak": [
      {
       "mon": "Armarouge",
@@ -356,7 +356,7 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 108,
+      "w": 109,
       "l": 48,
       "pts": 11
      },
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2962,
+    "games": 2963,
     "weak": [
      {
       "mon": "Armarouge",
@@ -548,7 +548,7 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 108,
+      "w": 109,
       "l": 48,
       "pts": 11
      },
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2962,
+    "games": 2963,
     "weak": [
      {
       "mon": "Armarouge",
@@ -930,7 +930,7 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 108,
+      "w": 109,
       "l": 48,
       "pts": 11
      },
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2962,
+    "games": 2963,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1309,7 +1309,7 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 108,
+      "w": 109,
       "l": 48,
       "pts": 11
      },
@@ -1470,15 +1470,15 @@
       "pts": -8
      },
      {
-      "mon": "Torkoal",
-      "w": 11,
-      "l": 17,
-      "pts": -7
-     },
-     {
       "mon": "Golisopod",
       "w": 36,
       "l": 51,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 11,
+      "l": 17,
       "pts": -7
      }
     ],
@@ -1636,15 +1636,15 @@
       "pts": -10
      },
      {
-      "mon": "Torkoal",
-      "w": 10,
-      "l": 15,
-      "pts": -8
-     },
-     {
       "mon": "Golisopod",
       "w": 25,
       "l": 37,
+      "pts": -8
+     },
+     {
+      "mon": "Torkoal",
+      "w": 10,
+      "l": 15,
       "pts": -8
      },
      {
@@ -2510,12 +2510,6 @@
     ],
     "good": [
      {
-      "mon": "Sinistcha",
-      "w": 38,
-      "l": 14,
-      "pts": 8
-     },
-     {
       "mon": "Incineroar",
       "w": 31,
       "l": 14,
@@ -2525,6 +2519,12 @@
       "mon": "Gholdengo",
       "w": 44,
       "l": 19,
+      "pts": 7
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 38,
+      "l": 14,
       "pts": 7
      },
      {
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T16:25:14.000Z",
+ "trialsTo": "2026-12-26T16:30:33.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3213,9 +3213,9 @@
       "pts": 7
      },
      {
-      "mon": "Basculegion-F",
-      "w": 32,
-      "l": 9,
+      "mon": "Torkoal",
+      "w": 23,
+      "l": 3,
       "pts": 6
      }
     ]
@@ -3536,16 +3536,16 @@
       "pts": 6
      },
      {
-      "mon": "Archaludon",
-      "w": 18,
-      "l": 4,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
       "pts": 6
+     },
+     {
+      "mon": "Archaludon",
+      "w": 18,
+      "l": 4,
+      "pts": 5
      }
     ]
    },
@@ -3892,7 +3892,7 @@
       "mon": "Rillaboom",
       "w": 50,
       "l": 17,
-      "pts": 5
+      "pts": 6
      }
     ]
    },
@@ -4194,7 +4194,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2962,
+    "games": 2963,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4230,7 +4230,7 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 108,
+      "w": 109,
       "l": 48,
       "pts": 11
      },
@@ -4537,17 +4537,17 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 127,
+   "w": 128,
    "l": 81,
    "now": {
-    "rating": 1767,
+    "rating": 1769,
     "se": 27,
-    "w": 127,
+    "w": 128,
     "l": 81
    },
    "sim": null,
    "foes": {
-    "games": 208,
+    "games": 209,
     "weak": [
      {
       "mon": "Froslass",
@@ -4725,7 +4725,7 @@
       "mon": "Sinistcha",
       "w": 74,
       "l": 20,
-      "pts": 13
+      "pts": 12
      },
      {
       "mon": "Excadrill",
