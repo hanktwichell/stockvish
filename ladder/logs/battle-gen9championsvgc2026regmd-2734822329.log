@@ -1,0 +1,130 @@
+|t:|1798321780
+|gametype|doubles
+|player|p1|Stockvishy|170|1641
+|player|p2|Opponent|170|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798321788
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798321795
+|switch|p1b: Volcarona|Volcarona, L50, F|192/192
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Staraptor|Close Combat|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|147/168
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Dragonite|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|9/100
+|-damage|p2b: Staraptor|82/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798321800
+|move|p2a: Whimsicott|Moonblast|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|45/168
+|move|p2b: Staraptor|Brave Bird|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2b: Staraptor|74/100|[from] Recoil
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|
+|upkeep
+|
+|t:|1798321802
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798321806
+|move|p2a: Whimsicott|Charm|p1a: Basculegion
+|-unboost|p1a: Basculegion|atk|2
+|move|p2b: Staraptor|Brave Bird|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|-damage|p2b: Staraptor|57/100|[from] item: Rocky Helmet|[of] p1b: Volcarona
+|faint|p1b: Volcarona
+|-damage|p2b: Staraptor|24/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798321807
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798321809
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Whimsicott|Charm|p1a: Basculegion
+|-unboost|p1a: Basculegion|atk|2
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|1/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798321812
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|80/100|[from] item: Life Orb
+|
+|win|Opponent
