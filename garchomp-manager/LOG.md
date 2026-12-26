@@ -77,3 +77,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Asked for:** correct clock times in the log; a 98% interval if the copy replay is extended to seed 703.
 - **Decision:** the final-test proposal (about 200 machine-hours before the ladder) can go to the owner with the plan. Only he can accept it.
 - **Open with the owner:** whether wins using copies of our older engines count. Treated as no until he answers.
+
+## 2026-12-26 08:45: the copy result corrected
+- The builder ran the proper base (same games, seats and seed): 50.5% ± 3.4 against Salamence v1.1, not 47.3%.
+- **Copy of Salamence as predictor:** +4.5 ± 4.7 on the same 300 pairs. **Not shown;** no longer called a lead. Own search as predictor: -1.2 ± 4.5, not shown.
+- Recomputed from `mg_sal`, `ask_copy` and `ask_own`. **Decision:** the seed-702 replay decides, by its rule.
