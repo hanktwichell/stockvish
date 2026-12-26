@@ -38,6 +38,12 @@ fn leaned(m: &[f32], n: usize, k: usize, me: usize, q: &[f32], share: f32) -> Ve
 /// `options`, in their order) and the share of it that plays so whatever we do; the rest answers us as well as it can.
 /// `theirs` of the result is then what we expect to meet: the mixture of the two.
 pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, lean: Option<(&[f32], f32)>) -> Picked {
+    preview_known(judge, worlds, me, time, p, subset, seed, lean, None)
+}
+
+/// `preview_with`, and with `bonus` what our own earlier games between these two teams say of each of our plans (over our
+/// `options`, in their order; `setmem::own_bonus`): it is added to the plan's value against everything they may do.
+pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, lean: Option<(&[f32], f32)>, bonus: Option<&[f32]>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -75,7 +81,13 @@ pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, 
     let mut mix = [vec![0f32; n], vec![0f32; k]];
     let lean = lean.filter(|l| subset == 0 && l.1 > 0.0 && l.0.len() == if me == 0 { k } else { n });
     // solved against the mixture; the other side's strategy then holds what we expect to meet
+    let bonus = bonus.filter(|b| subset == 0 && b.len() == if me == 0 { n } else { k });
     let go = |m: &[f32], reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize| -> f32 {
+        let with: Vec<f32>;
+        let m = match bonus {
+            Some(b) => { with = (0..n * k).map(|q| if me == 0 { (m[q] + b[q / k]).clamp(0.0, 1.0) } else { (m[q] - b[q % k]).clamp(0.0, 1.0) }).collect(); &with[..] }
+            None => m,
+        };
         match lean {
             Some((q, s)) => { let v = solve(&leaned(m, n, k, me, q, s), n, k, reg, mix, iters); for (x, y) in mix[1 - me].iter_mut().zip(q) { *x = (1.0 - s) * *x + s * y } v }
             None => solve(m, n, k, reg, mix, iters),
