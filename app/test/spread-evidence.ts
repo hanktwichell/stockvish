@@ -4,7 +4,7 @@ import { Battle, type PokemonSet, type StatsTable } from '../src/ps.ts';
 import { makeRng, parseSpread, SetFactory } from '../src/data/sets.ts';
 import type { UsageData } from '../src/data/usage.ts';
 import { battleLines, parseReplay } from '../src/data/replay.ts';
-import { matchPoints, middleSpread } from '../src/engine/match-points.ts';
+import { fewSpreads, matchPoints } from '../src/engine/match-points.ts';
 import { boardFromReplay } from '../src/engine/replay-board.ts';
 import { MatchEvidence, spreadsSeen, usualSpreads, type MonSpreads, type Sight } from '../src/engine/spread-evidence.ts';
 
@@ -94,7 +94,7 @@ for (let m = 0; m < 8; m++) {
     if (!x.evs) return;
     for (const r of x.ranges) { const t = teams[1][i].evs[r.stat]; inside += +(t >= r.points[0] && t <= r.points[1]); ranges++; assert.ok(r.value[0] <= r.value[1]); }
     const far = (e: StatsTable) => Object.keys(e).reduce((t, k) => t + Math.abs(e[k as keyof StatsTable] - teams[1][i].evs[k as keyof StatsTable]), 0);
-    off.now += far(x.evs); off.usual += far(middleSpread(usualSpreads(sheets[1][i], factory)));
+    off.now += far(x.evs); off.usual += far(fewSpreads(usualSpreads(sheets[1][i], factory), 1)[0].evs);
   });
 
   // What someone tells of a game by hand: the first thing to happen in a turn, on the board as the turn began.

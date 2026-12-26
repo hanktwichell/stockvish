@@ -11,6 +11,7 @@
  */
 import { workerOps } from '../src/engine/rust-host.ts';
 import { salamenceWorker } from '../src/engine/salamence-worker.ts';
+import { spreadsWorker } from '../src/engine/spreads-worker.ts';
 import { build, type Plugin } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -210,7 +211,8 @@ async function main() {
     writeFileSync(path.join(OUT, 'engine/features.json'), JSON.stringify({ ops: workerOps(worker), salamence: true }));
     // Stockvish Salamence, in a copy of that worker.
     mkdirSync(path.join(OUT, 'salamence'));
-    writeFileSync(path.join(OUT, 'salamence/worker.js'), salamenceWorker(worker));
+    writeFileSync(path.join(OUT, 'salamence/worker.js'), spreadsWorker(salamenceWorker(worker)));
+    writeFileSync(path.join(OUT, 'engine/worker.js'), spreadsWorker(worker));
     renameSync(path.join(OUT, 'salamence.wasm'), path.join(OUT, 'salamence/vgc.wasm'));
     writeFileSync(path.join(OUT, 'engine/SOURCE.txt'), `Built by the Engine project's engine/web/build.js; copied from ${engineFrom}.\n`);
   } else rmSync(path.join(OUT, 'salamence.wasm'));
