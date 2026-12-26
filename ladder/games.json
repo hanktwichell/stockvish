@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:31:39.317Z",
+ "updated": "2026-12-26T00:32:03.067Z",
  "versions": [
   {
    "version": "1.0",
@@ -1120,6 +1120,44 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734462603",
+   "date": "2026-12-26T00:30:56.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.9",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2116,
+   "ratingAfter": 2124,
+   "oppRating": 1877,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Farigiraf"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Froslass",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Froslass",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "archetype": "Mega Froslass / Basculegion / Dragonite / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734462603",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734462603.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734462603.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734462419",
    "date": "2026-12-26T00:30:21.000Z",
