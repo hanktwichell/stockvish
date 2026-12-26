@@ -1870,6 +1870,13 @@ See the log at the end of this file.
   - With each opponent's sheet taken from all of v1.9's games against it, the simulator agrees with what happened: after turn 1 against the rival it expects 59.0% where the real
     next positions are worth 57.5 (-1.5 ±6.3); with the sheets read from single games it was 74.8 against 59.6 (-15.2 ±5.0). Over all turns against the rival -1.2 ±1.2 (was -3.6 ±1.2),
     against the others +0.3 ±0.8. (`offeval real --judge eval --unseen 1`, one turn simulated, against the value network at the position that came.)
+  - Whole games agree too. The new Team S against the rival's four teams in the simulator (own preview, their real fours, 1,000 games): with the sheets from all our games 56.4,
+    60.9, 71.0 and 79.4%, which weighted as we met them is 62.4% where the ladder says 55.6 ±9.8 (99 games). With only Regidrago's Scarf put right it was 49.1, 85.2, 73.2 and 58.8.
+  - From the rival's seat, with the right sheets, its real choices are worth 3.1 ±1.2 points a move less than Dragonite's (judge play:human); ours on the ladder 1.2 ±1.1 less than
+    the same search when it knows the sheets: that is what hidden sheets cost us against it.
+- Dec 26, **the opponent lists are read from our own games** (`tools/logs/field_sheets.js`): `tools/swarm/now` (the 60 sixes met since Dec 26 02:00 UTC, 98.8% of 2,074 games) and
+  `tools/swarm/field` (field B's 50). On "now" 39 of 60 lists changed at least one item. Team tests before this date used the old sheets. `tools/swarm/compare.sh` plays teams
+  against "now".
   - **`tools/logs/field_sheets.js`** makes such sheets for a whole opponent list of `ladder-opponents.py --field`, from its last 60 games. That script only knows the items that were
     shown, takes the one shown most often (an old one, once a player changes it) and fills the rest and every spread from usage. Field B (`tools/swarm/field`) was made that way, so every
     team test against it favoured a fast Regidrago of ours. The leading teams have to be compared again on corrected lists.

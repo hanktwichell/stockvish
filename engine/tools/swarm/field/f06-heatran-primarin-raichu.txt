@@ -1,15 +1,45 @@
 # Ladder field: Heatran / Primarina / Raichu / Regidrago / Rillaboom / Staraptor
-# 190 of 5498 games since 2026-12-24T09:00; rebuilt from 190 games; 4 of 30 item and move slots filled from usage data, all spreads guessed
+# Sets as 60 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
+
+Heatran @ Life Orb
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Flash Cannon
+- Protect
+- Power Gem
+
+Regidrago @ Choice Scarf
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Earth Power
+- Draco Meteor
+- Dragon Energy
+- Dragon Pulse
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+EVs: 32 HP / 15 Atk / 3 SpD
+Adamant Nature
+- Fake Out
+- High Horsepower
+- Wood Hammer
+- Grassy Glide
 
 Raichu @ Raichunite Y
 Ability: Lightning Rod
 Level: 50
-EVs: 32 HP / 11 Def / 23 Spe
+EVs: 26 HP / 14 Def / 26 Spe
 Timid Nature
-- Zap Cannon
 - Fake Out
 - Focus Blast
 - Protect
+- Zap Cannon
 
 Staraptor @ Staraptite
 Ability: Intimidate
@@ -17,46 +47,16 @@ Level: 50
 EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
 Jolly Nature
 - Close Combat
+- Tailwind
 - Brave Bird
 - Protect
-- Tailwind
-
-Heatran @ Shuca Berry
-Ability: Flash Fire
-Level: 50
-EVs: 32 HP / 32 SpA / 2 SpD
-Modest Nature
-- Heat Wave
-- Protect
-- Flash Cannon
-- Power Gem
 
 Primarina @ Leftovers
 Ability: Liquid Voice
 Level: 50
-EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
+EVs: 22 HP / 24 Def / 4 SpA / 16 Spe
 Modest Nature
 - Hyper Voice
-- Protect
-- Moonblast
 - Calm Mind
-
-Regidrago @ Life Orb
-Ability: Dragon's Maw
-Level: 50
-EVs: 2 HP / 32 SpA / 32 Spe
-Timid Nature
-- Dragon Energy
-- Draco Meteor
-- Earth Power
-- Dragon Pulse
-
-Rillaboom @ Assault Vest
-Ability: Grassy Surge
-Level: 50
-EVs: 32 HP / 15 Atk / 19 SpD
-Adamant Nature
-- Fake Out
-- High Horsepower
-- Grassy Glide
-- Wood Hammer
+- Moonblast
+- Protect

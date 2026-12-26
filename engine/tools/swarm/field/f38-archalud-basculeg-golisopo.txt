@@ -1,10 +1,40 @@
 # Ladder field: Archaludon / Basculegion / Golisopod / Pelipper / Raichu / Sneasler
-# 36 of 5498 games since 2026-12-24T09:00; rebuilt from 81 games; 2 of 30 item and move slots filled from usage data, all spreads guessed
+# Sets as 48 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
+
+Basculegion @ Choice Scarf
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Flip Turn
+- Aqua Jet
+- Wave Crash
+- Last Respects
+
+Pelipper @ Damp Rock
+Ability: Drizzle
+Level: 50
+EVs: 32 HP / 16 Def / 18 SpD
+Modest Nature
+- Hurricane
+- Weather Ball
+- Wide Guard
+- Tailwind
+
+Archaludon @ Assault Vest
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Electro Shot
+- Dragon Pulse
+- Snarl
+- Flash Cannon
 
 Golisopod @ Golisopite
 Ability: Emergency Exit
 Level: 50
-EVs: 32 HP / 32 Atk / 2 Def
+EVs: 32 HP / 32 Atk / 2 SpD
 Adamant Nature
 - Leech Life
 - Iron Head
@@ -14,49 +44,19 @@ Adamant Nature
 Raichu @ Raichunite X
 Ability: Lightning Rod
 Level: 50
-EVs: 32 HP / 11 Def / 23 Spe
-Timid Nature
-- Fake Out
+EVs: 30 HP / 4 Def / 32 Spe
+Jolly Nature
 - Volt Switch
+- Fake Out
 - Volt Tackle
 - Feint
 
-Pelipper @ Focus Sash
-Ability: Drizzle
-Level: 50
-EVs: 31 HP / 1 Def / 5 SpA / 18 SpD / 11 Spe
-Modest Nature
-- Hurricane
-- Tailwind
-- Weather Ball
-- Wide Guard
-
-Sneasler @ Electric Seed
+Sneasler @ Grassy Seed
 Ability: Unburden
 Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
+EVs: 16 HP / 20 Atk / 30 Spe
 Adamant Nature
+- Protect
 - Close Combat
-- Protect
-- Swords Dance
-- Throat Chop
-
-Archaludon @ Leftovers
-Ability: Stamina
-Level: 50
-EVs: 27 HP / 5 Def / 5 SpA / 10 SpD / 19 Spe
-Modest Nature
-- Electro Shot
-- Dragon Pulse
-- Protect
-- Snarl
-
-Basculegion @ Choice Scarf
-Ability: Adaptability
-Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
-Jolly Nature
-- Wave Crash
-- Last Respects
-- Flip Turn
-- Aqua Jet
+- Dire Claw
+- Fake Out
