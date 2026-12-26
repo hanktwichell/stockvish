@@ -1769,3 +1769,6 @@ See the log at the end of this file.
   points; the two ran one after the other, and the last 40 games had the corrected memory (26-14).
 - Dec 26, **v1.9 is finished.** With the exact spec and a shared memory of 17,671 games (995 opponents and teams, 19 MB: read in 0.3 s, written in 0.2 s) six games against regulars' teams ran without an error,
   2.0 to 2.1 s a move and 8.1 s at preview. All tests pass (harness 69, 3 skipped; cargo).
+- Dec 26, **both matches of v1.9 against v1.8 were unfair to v1.9: its test build was the quick one** (`lto=off`, 16 codegen units), v1.8's the full one. Same commands, same time: 26,600 simulations a move for v1.8, 19,500 for v1.9
+  (-27%), 40% fewer at switches, 34% fewer previews played out. Built alike the two are equally fast (within 5%). So the 50.9% ±2.3 of 1,200 closed games, and the best-of-three result that made us look (open sheets, 500 ms: 47.9% ±3.8 of
+  480 sets, 47.8% ±2.5 of 1,165 games), are floors. The best-of-threes are being played again with the full build. Rule: a binary for a match against another version comes from `cargo build --release` without any `CARGO_PROFILE_*`.
