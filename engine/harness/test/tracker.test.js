@@ -75,6 +75,8 @@ function compare(battle, tracker, sideId) {
       }
       if (p.volatiles.substitute) eq(`${who} substitute`, !!m.volatiles.substitute, true);
       if (p.volatiles.confusion) eq(`${who} confusion`, !!m.volatiles.confusion, true);
+      eq(`${who} commanding`, !!m.volatiles.commanding, !!p.volatiles.commanding);
+      eq(`${who} commanded`, !!m.volatiles.commanded, !!p.volatiles.commanded);
       if (!tracker.midTurn) {
         // locks: charge turn, recharge, Outrage-style rampage (updated at the residual, so not mid-turn)
         const mv = v => (v ? v.move : '');
@@ -309,6 +311,20 @@ const HIDDEN_TEAMS = [[
 
 test('tracker counts Ally Switch repeats, freeze turns, hits taken and swapped items', async () => {
   const errs = await check(40, randomPlayer, randomPlayer, 7100, () => HIDDEN_TEAMS);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+// Commander: a Tatsugiri is inside its Dondozo until the Dondozo is gone, fainted or switched out (the turn the
+// Tatsugiri came in: once it is inside, neither can leave).
+const COMMANDER_TEAM = SDTeams.import([
+  set('Dondozo', 'Leftovers', 'Unaware', ['Order Up', 'Wave Crash', 'Protect', 'Earthquake']),
+  set('Tatsugiri', 'Sitrus Berry', 'Commander', ['Muddy Water', 'Draco Meteor', 'Protect', 'Icy Wind']),
+  set('Farigiraf', 'Mental Herb', 'Armor Tail', ['Ally Switch', 'Trick Room', 'Protect', 'Psychic']),
+  set('Pelipper', 'Focus Sash', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Hurricane']),
+].join('\n\n'));
+
+test('tracker ends Commander when the Dondozo faints or switches out', async () => {
+  const errs = await check(60, randomPlayer, randomPlayer, 7600, () => [COMMANDER_TEAM, COMMANDER_TEAM]);
   assert.deepStrictEqual(errs.slice(0, 20), []);
 });
 
