@@ -10,8 +10,9 @@ use std::time::{Duration, Instant};
 pub struct Params { pub iters: usize, pub time: Duration, pub explore: f32, pub depth: usize, /// One tree for all worlds, instead of one each (which lets the player know, after its first move, what it cannot know).
     pub shared: bool, /// What a choice not tried yet is taken to be worth, over the average of those tried; none: all are tried first.
     pub fpu: Option<f32>, /// With a network: how much its policy steers.
-    pub steer: f32 }
-impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0 } } }
+    pub steer: f32, /// How often the foe's choice in the line's first `habit_depth` turns is drawn from people's policy (a second network) instead of its own best.
+    pub habit: f32, pub habit_depth: usize }
+impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, habit_depth: 1 } } }
 
 #[derive(Clone, Copy)]
 struct Arm { a: SlotAction, key: u32, n: u32, seen: u32, w: f32, p: f32 }
@@ -45,7 +46,8 @@ fn meet(nd: &mut Node, b: &Battle, net: &Net) -> f32 {
     l.value
 }
 /// Searches a position over its worlds (weights and full battles, `me`'s own side alike in all), each line in one drawn by weight.
-pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, seed: u64) -> Found {
+pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, people: Option<&Net>, seed: u64) -> Found {
+    let mut habits: Vec<Option<Vec<f32>>> = vec![None; worlds.len()]; // at the root, by world
     let t0 = Instant::now(); let mut r = BattleRng::new(Seed::fast(seed)); let tot: f32 = worlds.iter().map(|w| w.0).sum();
     let mut nodes: Vec<Node> = vec![Node::default()]; let (mut done, mut deep) = (0usize, 0usize);
     // the foe's own statistics are kept per world at the root: it knows its sets
@@ -74,6 +76,11 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
                     arms[i].seen += 1; arms[i].a = *a; let x = arms[i];
                     let s = if net.is_some() { (if x.n == 0 { fresh.unwrap_or(0.5) } else { x.w / x.n as f32 }) + p.steer * x.p * (x.seen as f32).sqrt() / (1.0 + x.n as f32) + r.random(1000) as f32 * 1e-7 } else if x.n == 0 { fresh.unwrap_or(1e6) + r.random(1000) as f32 * 1e-5 + p.explore * (x.seen as f32 + 1.0).ln().sqrt() } else { x.w / x.n as f32 + p.explore * ((x.seen as f32 + 1.0).ln() / x.n as f32).sqrt() };
                     if s > best.0 { best = (s, i, *a) }
+                }
+                if let Some(h) = people && s != me && path.len() < p.habit_depth && acts.len() > 1 && (r.random(1 << 20) as f32) < p.habit * (1 << 20) as f32 {
+                    let fresh; let g = if path.is_empty() { habits[q].get_or_insert_with(|| h.policy(&h.look(&feat(&b)), &b, s, acts)) } else { fresh = h.policy(&h.look(&feat(&b)), &b, s, acts); &fresh };
+                    let mut u = r.random(1 << 24) as f32 / (1 << 24) as f32; let mut j = 0; while j + 1 < acts.len() && u >= g[j] { u -= g[j]; j += 1 }
+                    let y = key(&b, s, acts[j]); best = (0.0, arms.iter().position(|x| x.key == y).unwrap(), acts[j]);
                 }
                 pick[k] = Some(best.1); act[k] = Some(best.2);
             }

@@ -51,3 +51,8 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   its first choice is the person's 43.5% of the time (round 0's network 36.5%), the person's is in its top three 80.1% (70.9%), and it switches as often (15.9%, people 16.2%). Its value part learnt the games by heart and is not to be used.
   In our arena, 200 games each: 94.0% ±3.2 against random; round 0 at 400 lines beats it 96.0% ±3.0, the hand evaluation at 1,000 lines 92.5% ±3.8. **That says little about real players**: a draw from everyone's habits makes
   mistakes no single good player makes (with `sharp=2`, its likelier choices more often, it beats itself 71.5% ±4.5, 400 games). It has the most use as a check that a new version has not only learnt to beat itself. Better: people's policy with a search behind it.
+- **A person who looks ahead**: `people:...:val=NET:iters=200:sense=S` weighs each share of people's policy by e^(S x the win chance a 200-line search gives the choice). It beats the plain draw 77% to 93% (S 5 to 40, 100 games each);
+  round 0 at 400 lines beats it 90.0% ±5.1 (S 10), 84.2% ±6.4 (20), 69.2% ±7.4 (40), 120 games each. S 30 is used below as the tougher test.
+- **Expecting people's habits in the search: no gain, left off.** `foe=NET:habit=H[:hd=TURNS]` draws the foe's choice in a line's first turns from people's policy (learnt from the other half of the games) that often. 1,000 lines, against the
+  person who looks ahead: without 76.7% ±5.7, H 0.4 77.6% ±4.5, H 0.8 75.9% ±5.3, H 0.5 over three turns 76.9% ±4.9 (224 to 286 games each). Against round 0 itself: H 0.4 47.3% ±6.1, **H 0.8 39.6% ±5.8**.
+  The same was found in doubles (1.2). A gain below about 5 points would not have been seen.
