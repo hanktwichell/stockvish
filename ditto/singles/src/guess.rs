@@ -29,16 +29,17 @@ fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
     n
 }
 /// One guess for each Pokémon the foe has shown: all sets that agree best, as places in the pool.
-pub struct Guess { rows: Vec<Vec<(u32, u8)>>, shown: Vec<SpeciesId>, size: usize }
+pub struct Guess { rows: Vec<Vec<(u32, u8)>>, shown: Vec<SpeciesId>, side: SideId, size: usize }
 impl Guess {
-    pub fn new(k: &Known) -> Guess {
-        let p = pool(); let side = k.foe(); let f = k.me.foe().index();
+    pub fn new(k: &Known) -> Guess { Guess::of(k, k.me.foe()) }
+    pub fn of(k: &Known, s: SideId) -> Guess {
+        let p = pool(); let side = k.log.side(s); let f = s.index();
         let rows = side.mons.iter().enumerate().map(|(i, m)| {
             let b = base(m.details_species); let all = p.by.get(&(b, m.level)).or_else(|| p.base.get(&b)).expect("a species of the format");
             let s: Vec<u32> = all.iter().map(|x| against(&p.teams[x.0 as usize][x.1 as usize], m, k.not[f][i & 7])).collect(); let best = *s.iter().min().unwrap();
             all.iter().zip(&s).filter(|x| *x.1 == best).map(|x| *x.0).collect()
         }).collect();
-        Guess { rows, shown: side.mons.iter().map(|m| base(m.details_species)).collect(), size: if side.team_size > 0 { side.team_size as usize } else { 6 } }
+        Guess { rows, shown: side.mons.iter().map(|m| base(m.details_species)).collect(), side: s, size: if side.team_size > 0 { side.team_size as usize } else { 6 } }
     }
     /// How many sets each Pokémon shown may still have.
     pub fn left(&self) -> Vec<usize> { self.rows.iter().map(|r| r.len()).collect() }
@@ -46,7 +47,7 @@ impl Guess {
         let p = pool(); let mut out: Vec<RandomSet> = self.rows.iter().enumerate().map(|(i, c)| {
             let x = c[r.random(c.len() as u32) as usize]; let mut s = p.teams[x.0 as usize][x.1 as usize].clone();
             // what was seen and no dealt set has: put it in
-            let m = &k.foe().mons[i]; for u in m.moves.iter() { if !s.moves.contains(&u.id) { let j = s.moves.iter().position(|v| m.revealed(*v).is_none()); match j { Some(j) => s.moves[j] = u.id, None if s.moves.len() < 4 => s.moves.push(u.id), _ => {} } } }
+            let m = &k.log.side(self.side).mons[i]; for u in m.moves.iter() { if !s.moves.contains(&u.id) { let j = s.moves.iter().position(|v| m.revealed(*v).is_none()); match j { Some(j) => s.moves[j] = u.id, None if s.moves.len() < 4 => s.moves.push(u.id), _ => {} } } }
             s
         }).collect();
         // the rest from one dealt team, then others

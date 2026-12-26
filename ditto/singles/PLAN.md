@@ -43,3 +43,6 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   From 9,000 games, equal lines (1,000) against the hand evaluation: 58.1% ±9.7 and 51.1% ±10.3 with the policy pulling at 0.25 and 0.5 (86 and 88 games): not shown better yet, and it takes 1.6 times the time. More games are being made.
 - **Round 0**: a network from 65,000 games (2.55 million positions) of the hand evaluation. Against it, 1,000 lines each: **65.7% ±5.3** with the policy pulling at 0.25, 64.0% ±5.0 at 0.5 (300 games each, the same teams); at about equal
   time (its 1,000 lines against 1,600): **60.8% ±5.6** (268 games). The network takes over; round 1 is its own self-play at 400 lines.
+- **People's games as training records.** `people` turns ladder replays into the records self-play makes: at each turn the full battle (both sides' sets guessed from all the log shows by the end), each player's choice, the result. On the
+  first 1,000 replays: 976 games used, 22,272 positions, 38,796 choices known, 5,680 not shown by the log, 68 the rebuilt battle does not offer. The world builder now also takes a watched game; for a player's own view `check_world`
+  reports the same as before the change (2,866 positions, line for line). Meant for a policy that plays like people, to test against. Nothing trained on it yet.

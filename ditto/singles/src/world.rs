@@ -11,13 +11,15 @@ use pikapro_view::AbilityState as Abil;
 
 /// What a player knows, kept up to date from what the server tells it.
 #[derive(Clone)]
-pub struct Known { pub me: SideId, pub log: PublicTracker, pub own: OwnOverlay, pub team: OwnTeam, /// The end of this turn has passed: only replacements are left of it.
+pub struct Known { pub me: SideId, /// Only watching, with exact HP (a replay): nobody's requests.
+    pub watch: bool, pub log: PublicTracker, pub own: OwnOverlay, pub team: OwnTeam, /// The end of this turn has passed: only replacements are left of it.
     pub over: bool, pub last_move: Option<MoveId>, /// Hits taken by each side's rows (Rage Fist), and the turn of each side's last faint.
     pub hits: [[u8; 8]; 2], pub fell: [Option<u16>; 2], /// What each row's item cannot be, from what did not happen (`NOT_*`).
     pub not: [[u8; 8]; 2] }
 pub const NOT_BOOTS: u8 = 1; pub const NOT_LEFTOVERS: u8 = 2; pub const NOT_ORB: u8 = 4; pub const NOT_CHOICE: u8 = 8;
 impl Known {
-    pub fn new(me: SideId, f: &Format) -> Known { Known { me, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2] } }
+    pub fn new(me: SideId, f: &Format) -> Known { Known { me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2] } }
+    pub fn watching(f: &Format) -> Known { Known { watch: true, log: PublicTracker::new(ViewConfig::new(f).with_hp(HpReport::Exact)), ..Known::new(SideId::P1, f) } }
     pub fn event(&mut self, e: &BattleEvent) {
         match e { BattleEvent::Turn { .. } => self.over = false, BattleEvent::Upkeep => self.over = true, BattleEvent::Move { move_id, .. } => self.last_move = Some(*move_id), _ => {} }
         let before = match e { BattleEvent::Move { .. } => [0, 1].map(|s| self.log.sides[s].slots[0].choice_move), _ => [None; 2] };
@@ -57,7 +59,7 @@ fn foe_mon(f: &Format, set: &RandomSet, id: u8, m: Option<&MonView>, r: &mut Bat
     let mut p = Battle::pokemon(f, &set.to_set(), id); let Some(m) = m else { return p };
     p.gender = m.gender;
     shown(&mut p, f, m);
-    if m.hp.is_known() { let (h, x) = (m.hp.hp as u32, p.stats[Stat::Hp] as u32); p.hp = if m.is_fainted() || h == 0 { 0 } else if h >= 100 { x as u16 } else { ((2 * h - 1) * x / 200).clamp(1, x - 1) as u16 } }
+    if m.hp.is_known() { let (h, x) = (m.hp.hp as u32, p.stats[Stat::Hp] as u32); p.hp = if m.is_fainted() || h == 0 { 0 } else if m.hp.max != 100 { (h * x / m.hp.max.max(1) as u32).clamp(1, x) as u16 } else if h >= 100 { x as u16 } else { ((2 * h - 1) * x / 200).clamp(1, x - 1) as u16 } }
     p.item = match m.item { Item::Unknown => set.item, Item::Known(i) => Some(i), Item::NoItem | Item::Gone { .. } => None };
     if let Some(a) = m.base_ability.known() { p.base_ability = a; p.set_ability = a; p.ability = a }
     if let Some(a) = m.ability.known() { p.ability = a }
@@ -122,7 +124,7 @@ fn active(p: &mut PokemonState, k: &Known, s: SideId, a: &ActiveView, m: &MonVie
     if let Some(t) = a.types { c.types = Some(t); if !p.terastallized { p.types = t } if matches!(p.ability, ab::PROTEAN | ab::LIBERO) { c.ability_state.type_changed = true } }
     if let Some(t) = a.added_type { c.added_type = Some(t); if !p.terastallized && p.types.secondary.is_none() { p.types = TypeSet::dual(p.types.primary, t) } }
     if let (true, Some(l)) = (v.has(V::CHARGING), a.locked_move) { vs.set(Volatiles::TWO_TURN_MOVE); vs.set(Volatiles::CHARGING); c.two_turn = 1; c.charging = 1; c.charge_move = l; c.charge_target_loc = 1 }
-    else if s == k.me && turn { if let Some(OwnActive { moves: OwnMoves::Locked(l), .. }) = k.own.active[0] { lock(vs, c, l, n.locked_turns, r) } }
+    else if s == k.me && !k.watch && turn { if let Some(OwnActive { moves: OwnMoves::Locked(l), .. }) = k.own.active[0] { lock(vs, c, l, n.locked_turns, r) } }
     else if let (true, Some(l)) = (v.has(V::LOCKED_MOVE), a.locked_move) { lock(vs, c, l, n.locked_turns, r) }
     else if let Some(l) = a.last_move { let d = f.dex.move_(l); if turn && RAMPAGE.contains(&d.name) && !v.has(V::CONFUSION) && side.last_turn[0].outcome == MoveOutcome::Hit && side.last_turn[0].move_id == Some(l) { lock(vs, c, l, 0, r) } }
     if v.has(V::PARADOX_BOOST) { if let Some(t) = a.boosted_stat { vs.set(if p.ability == ab::QUARK_DRIVE { Volatiles::QUARK_DRIVE } else { Volatiles::PROTOSYNTHESIS }); c.paradox_stat = t as u8; c.paradox_booster = gone(m.item) == Some(it::BOOSTER_ENERGY) && gone(side.entered[0].item) != Some(it::BOOSTER_ENERGY) } }
@@ -145,7 +147,7 @@ fn lock(vs: &mut Volatiles, c: &mut VolatileCounters, l: MoveId, gone: u8, r: &m
 }
 fn gone(i: Item) -> Option<ItemId> { if let Item::Gone { item, .. } = i { item } else { None } }
 /// The id a world gives to the Pokémon of a side's row: our own keep theirs, the foe's are numbered as they appeared.
-fn id_of(k: &Known, s: SideId, row: u8) -> u8 { if s == k.me { k.view().own_id_of_row(row).unwrap_or(0) } else { row } }
+fn id_of(k: &Known, s: SideId, row: u8) -> u8 { if s == k.me && !k.watch { k.view().own_id_of_row(row).unwrap_or(0) } else { row } }
 
 fn own_mon(k: &Known, f: &Format, o: &OwnMon, r: &mut BattleRng) -> PokemonState {
     let t = k.team.get(o.id).copied().unwrap_or_default(); let row = k.view().own_row(o.id); let m = row.and_then(|w| k.mine().mon(w));
@@ -180,21 +182,24 @@ fn hazards(c: &mut SideConditions, s: &PublicSide, turn: u16, clay: impl Fn(u8) 
 }
 /// A full battle that agrees with what the player knows. `foe`: the sets of the foe's Pokémon in the order they appeared, then of
 /// those not seen yet. `reply`: in the middle of a turn, the foe's move still to come. `base`: any battle of the format.
-pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle {
+pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle { both(k, &[], foe, reply, base, seed) }
+/// The same for a game only watched, with a guess for each side.
+pub fn both(k: &Known, mine: &[RandomSet], foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle {
     let f = base.format(); let mut r = BattleRng::new(Seed::fast(seed)); let mut st = BattleState { turn: k.log.turn.max(1), ..Default::default() }; let force = matches!(k.own.request, OwnRequest::ForceSwitch { .. }); let turn = !force;
     // own side, in the order of the request
     let me = k.me.index(); let (pm, pf) = (k.mine(), k.foe());
     for o in k.own.mons.iter() { st.sides[me].team.push(own_mon(k, f, o, &mut r)) }
+    let list = |sets: &[RandomSet], side: &PublicSide, r: &mut BattleRng| -> Vec<PokemonState> { let mut o: Vec<usize> = (0..sets.len()).collect(); if let Some(a) = side.slots[0].row { o.swap(0, a as usize) } o.into_iter().map(|i| foe_mon(f, &sets[i], i as u8, side.mon(i as u8), r)).collect() };
+    if k.watch { for p in list(mine, pm, &mut r) { st.sides[me].team.push(p) } }
     // the foe's: who is out stands first
-    let mut order: Vec<usize> = (0..foe.len()).collect(); if let Some(a) = pf.slots[0].row { order.swap(0, a as usize) }
-    for i in order { st.sides[1 - me].team.push(foe_mon(f, &foe[i], i as u8, pf.mon(i as u8), &mut r)) }
+    for p in list(foe, pf, &mut r) { st.sides[1 - me].team.push(p) }
     for (s, side) in [(k.me, pm), (k.me.foe(), pf)] {
         let out = &mut st.sides[s.index()]; let slot = &side.slots[0];
         if let Some(m) = slot.row.and_then(|w| side.mon(w)) && !m.is_fainted() && out.team[0].hp > 0 { out.active[0] = Some(0); active(&mut out.team[0], k, s, slot, m, f, turn, &mut r) }
-        if s == k.me && out.active[0].is_some() && let Some(w) = slot.row { let id = id_of(k, s, w); if out.team[0].ability == ab::ILLUSION && out.team[0].id != id { out.team[0].illusion = Some(id) } }
+        if s == k.me && !k.watch && out.active[0].is_some() && let Some(w) = slot.row { let id = id_of(k, s, w); if out.team[0].ability == ab::ILLUSION && out.team[0].id != id { out.team[0].illusion = Some(id) } }
         let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
         if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: st.turn + 2u16.saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
-        for (i, p) in out.team.iter_mut().enumerate() { let w = if s == k.me { k.view().own_row(p.id) } else { Some(p.id) }; if let Some(w) = w { p.record.times_attacked = k.hits[s.index()][w as usize & 7] } p.volatile_counters.ability_order = i as u16 * 2 + 1; p.volatile_counters.item_order = i as u16 * 2 + 2 }
+        for (i, p) in out.team.iter_mut().enumerate() { let w = if s == k.me && !k.watch { k.view().own_row(p.id) } else { Some(p.id) }; if let Some(w) = w { p.record.times_attacked = k.hits[s.index()][w as usize & 7] } p.volatile_counters.ability_order = i as u16 * 2 + 1; p.volatile_counters.item_order = i as u16 * 2 + 2 }
     }
     // the exact figures of our own Pokémon on the field
     if let Some(o) = k.own.mons.iter().next() && o.active && st.sides[me].active[0].is_some() && pm.slots[0].transformed.is_none() { let p = &mut st.sides[me].team[0]; for (i, s) in [Stat::Atk, Stat::Def, Stat::SpA, Stat::SpD, Stat::Spe].into_iter().enumerate() { if !pm.slots[0].volatiles.has(V::POWER_TRICK) { p.stats[s] = o.stats[i] } } }
