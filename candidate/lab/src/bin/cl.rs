@@ -261,6 +261,8 @@ fn main() {
     let m = v.iter().map(|x| x.0).sum::<f64>() / n;
     let se = (v.iter().map(|x| (x.0 - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0) / n).sqrt();
     println!("{} | {}: {:.1}% ± {:.1} ({} games, {:.1} turns, {:.0} s)", a[1], a[2], 100.0 * m, 196.0 * se, v.len() * 2, v.iter().map(|x| x.1).sum::<usize>() as f64 / (2.0 * n), t0.elapsed().as_secs_f64());
+    let mx = [0, 1].map(|i| metagross::player::MIXED[i].load(std::sync::atomic::Ordering::Relaxed));
+    if mx[0] > 0 { println!("  mixp drew on {:.1}% of {} move decisions", 100.0 * mx[1] as f64 / mx[0] as f64, mx[0]) }
     for (w, t) in tal.into_inner().unwrap().iter().enumerate() {
         let q = |a: usize, b: usize| t[a] / t[b].max(1.0);
         let who = ["A", "B"][w];

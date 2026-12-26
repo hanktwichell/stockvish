@@ -193,3 +193,18 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 - Less than the 5 to 8 points I expected; both intervals are clear of zero. A win rate of 91% leaves little room.
 - The two gains are the same size, so habits may only relearn "people in general". Salamence v1.3 already leans on a general model of people, so what counts is habits **on top of** one.
 - **Test and rule, before it runs:** `hm_both` (that general model, with habits learned as a tilt on it) against `hm_pred` on the same games. New over Salamence v1.3 only if it gains with the interval above 0; I expect 0 to +2, not shown.
+
+### Noticing that we are being read (09:00 UTC): dropped by its rule
+`mg_br`: n122 at its likeliest move against the exploiter with an exact copy, 60 pairs: our player scored 50.0% +- 7.4 (on record 42.5% over 2,000 games; the sample is small).
+- What the player sees of being read is almost nothing: -0.0226 a turn against -0.0264 in ordinary games, with a spread of 0.10. With 1 false alarm in 100 runs it notices the exploiter **after more than 100 games at the median**; with 5 in 100, after 87.
+- The rule was: drop above 60 games. **Dropped**: the exploiter would have taken nearly its whole gain by then. Waiting for losses is slower still (57.5 against 50 needs about 170 games). Limit: 60 pairs of the read player.
+- So bar 2 has to be met by how the engine plays from the first game on.
+
+### Mixing only where it matters: `mixp=1`, rule first (09:01 UTC)
+On record the turns on which Metagross protects carried 5.6 of the exploiter's 7.4 points. Never tried: always the likeliest move, **except when that move is a Protect; then draw from the strategy**. In a short trial it drew on about 22% of turns.
+- Cost: `mix1_sal` against Salamence v1.1 on the same 300 pairs as `mg_sal` (50.5%).
+- Safety: the exploiter with an exact copy that also knows this rule, 300 pairs (seeds 711 to 714) against `mixp=1` and against plain likeliest-move play.
+- **Lead** if the exploiter's score falls by 3 points or more on the same pairs and the cost against Salamence is 2 points or less. **Dropped** if the exploiter loses less than 1 point, or the cost is 4 or more. Else not shown.
+- 600 games a side give about +-5 on each difference, so this can only be a first look. I expect the exploiter to fall by 2 to 4 points and the cost to be 1 to 2.
+
+The copy replays (`q6`) move behind this: they do not count until Hank decides on copies.
