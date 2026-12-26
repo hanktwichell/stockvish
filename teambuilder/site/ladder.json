@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1954,
+    "games": 1956,
     "weak": [
      {
       "mon": "Latios",
@@ -138,13 +138,13 @@
      },
      {
       "mon": "Dondozo",
-      "w": 96,
+      "w": 97,
       "l": 65,
       "pts": -7
      },
      {
       "mon": "Tatsugiri",
-      "w": 97,
+      "w": 98,
       "l": 65,
       "pts": -7
      },
@@ -175,10 +175,10 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 34,
-      "l": 9,
-      "pts": 8
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 23,
+      "pts": 7
      }
     ]
    },
@@ -1121,15 +1121,15 @@
       "pts": 11
      },
      {
-      "mon": "Kingambit",
-      "w": 168,
-      "l": 93,
-      "pts": 11
-     },
-     {
       "mon": "Regidrago",
       "w": 121,
       "l": 70,
+      "pts": 11
+     },
+     {
+      "mon": "Kingambit",
+      "w": 168,
+      "l": 93,
       "pts": 11
      },
      {
@@ -1470,15 +1470,15 @@
       "pts": -8
      },
      {
-      "mon": "Golisopod",
-      "w": 36,
-      "l": 51,
-      "pts": -7
-     },
-     {
       "mon": "Torkoal",
       "w": 11,
       "l": 17,
+      "pts": -7
+     },
+     {
+      "mon": "Golisopod",
+      "w": 36,
+      "l": 51,
       "pts": -7
      }
     ],
@@ -1627,7 +1627,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 339,
+    "games": 340,
     "weak": [
      {
       "mon": "Farigiraf",
@@ -1644,14 +1644,14 @@
      {
       "mon": "Golisopod",
       "w": 25,
-      "l": 36,
-      "pts": -7
+      "l": 37,
+      "pts": -8
      },
      {
       "mon": "Sinistcha",
       "w": 24,
-      "l": 21,
-      "pts": -6
+      "l": 22,
+      "pts": -7
      }
     ],
     "good": [
@@ -2312,7 +2312,7 @@
     }
    ],
    "foes": {
-    "games": 1150,
+    "games": 1151,
     "weak": [
      {
       "mon": "Incineroar",
@@ -2510,6 +2510,12 @@
     ],
     "good": [
      {
+      "mon": "Sinistcha",
+      "w": 38,
+      "l": 14,
+      "pts": 8
+     },
+     {
       "mon": "Incineroar",
       "w": 31,
       "l": 14,
@@ -2519,12 +2525,6 @@
       "mon": "Gholdengo",
       "w": 44,
       "l": 19,
-      "pts": 7
-     },
-     {
-      "mon": "Sinistcha",
-      "w": 38,
-      "l": 14,
       "pts": 7
      },
      {
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T16:18:21.000Z",
+ "trialsTo": "2026-12-26T16:25:14.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3030,17 +3030,17 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 90,
+   "w": 91,
    "l": 50,
    "now": {
-    "rating": 2158,
+    "rating": 2160,
     "se": 36,
-    "w": 90,
+    "w": 91,
     "l": 50
    },
    "sim": null,
    "foes": {
-    "games": 140,
+    "games": 141,
     "weak": [],
     "good": []
    },
@@ -3213,9 +3213,9 @@
       "pts": 7
      },
      {
-      "mon": "Torkoal",
-      "w": 23,
-      "l": 3,
+      "mon": "Basculegion-F",
+      "w": 32,
+      "l": 9,
       "pts": 6
      }
     ]
@@ -3512,7 +3512,7 @@
    "w": 165,
    "l": 86,
    "now": {
-    "rating": 1969,
+    "rating": 1970,
     "se": 29,
     "w": 165,
     "l": 86
@@ -3536,16 +3536,16 @@
       "pts": 6
      },
      {
+      "mon": "Archaludon",
+      "w": 18,
+      "l": 4,
+      "pts": 6
+     },
+     {
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
       "pts": 6
-     },
-     {
-      "mon": "Archaludon",
-      "w": 18,
-      "l": 4,
-      "pts": 5
      }
     ]
    },
@@ -4017,7 +4017,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1954,
+    "games": 1956,
     "weak": [
      {
       "mon": "Latios",
@@ -4027,13 +4027,13 @@
      },
      {
       "mon": "Dondozo",
-      "w": 96,
+      "w": 97,
       "l": 65,
       "pts": -7
      },
      {
       "mon": "Tatsugiri",
-      "w": 97,
+      "w": 98,
       "l": 65,
       "pts": -7
      },
@@ -4064,10 +4064,10 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 34,
-      "l": 9,
-      "pts": 8
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 23,
+      "pts": 7
      }
     ]
    },
@@ -4370,7 +4370,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1954,
+    "games": 1956,
     "weak": [
      {
       "mon": "Latios",
@@ -4380,13 +4380,13 @@
      },
      {
       "mon": "Dondozo",
-      "w": 96,
+      "w": 97,
       "l": 65,
       "pts": -7
      },
      {
       "mon": "Tatsugiri",
-      "w": 97,
+      "w": 98,
       "l": 65,
       "pts": -7
      },
@@ -4417,10 +4417,10 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 34,
-      "l": 9,
-      "pts": 8
+      "mon": "Dragapult",
+      "w": 69,
+      "l": 23,
+      "pts": 7
      }
     ]
    },
@@ -4538,16 +4538,16 @@
    "plan": 180,
    "ended": null,
    "w": 127,
-   "l": 80,
+   "l": 81,
    "now": {
-    "rating": 1769,
+    "rating": 1767,
     "se": 27,
     "w": 127,
-    "l": 80
+    "l": 81
    },
    "sim": null,
    "foes": {
-    "games": 207,
+    "games": 208,
     "weak": [
      {
       "mon": "Froslass",
@@ -4558,8 +4558,8 @@
      {
       "mon": "Sneasler",
       "w": 55,
-      "l": 49,
-      "pts": -5
+      "l": 50,
+      "pts": -6
      }
     ],
     "good": [
@@ -4725,7 +4725,7 @@
       "mon": "Sinistcha",
       "w": 74,
       "l": 20,
-      "pts": 12
+      "pts": 13
      },
      {
       "mon": "Excadrill",
