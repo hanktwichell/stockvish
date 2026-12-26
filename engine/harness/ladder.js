@@ -549,6 +549,7 @@ class LadderClient {
         continue;
       }
       if (line.startsWith('|error|')) { this.onError(g, line.slice('|error|'.length)); continue; }
+      if (line.startsWith('|raw|') && line.includes('message-throttle-notice')) { this.onThrottled(g); continue; }
       const parts = line.split('|');
       const cmd = parts[1];
       if (cmd === 'player' && parts[3]) {
@@ -654,6 +655,19 @@ class LadderClient {
         this.kick(g);
       }
     }, 300);
+  }
+
+  /** The server dropped a message to this room (too many too quickly). If it was our answer the game would wait for ever:
+   * send it again. If it wasn't, the server refuses the repeat by its rqid. */
+  onThrottled(g) {
+    this.log(`[${g.room}] the server dropped a message (typing too quickly)`);
+    g.errors.push('throttled');
+    clearTimeout(g.timers.throttle);
+    g.timers.throttle = setTimeout(() => {
+      if (g.pending || g.busy || !g.last || g.ended || this.closed) return;
+      const {req, choice} = g.last;
+      this.send(`${g.room}|/choose ${choice}${req.rqid !== undefined ? '|' + req.rqid : ''}`);
+    }, this.opts.throttleRetry ?? 1000);
   }
 
   kick(g) {
