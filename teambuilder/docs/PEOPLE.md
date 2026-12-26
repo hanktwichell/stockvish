@@ -82,7 +82,7 @@ Adding every set's moves and nature to the model helps about as much as items an
 | Beside the people model: how strong the simulator thinks a team is | −0.06 ± 0.11 |
 | Beside the people model: what the simulator thinks of this matchup | 0.21 ± 0.06 |
 
-About half of the simulator's matchup differences are luck in 10 games, so the last figure would be near 0.4 with many games. The simulator tells us nothing about which team is strong that the matches don't tell better. It does know something extra about which matchups are good or bad. So for tournaments, **real matches choose the team and the simulator prepares its matchups**. For the ladder, where the opponents are programs, the simulator stays the better guide ([FORGE.md](FORGE.md)).
+About half of the simulator's matchup differences are luck in 10 games, so the last figure would be near 0.4 with many games. The simulator tells us nothing about which team is strong that the matches don't tell better. It does know something extra about which matchups are good or bad. A newer engine with both sides bringing what people bring does no better (0.16 ± 0.05 alone, Dec 26). So for tournaments, **real matches choose the team and the simulator prepares its matchups**. For the ladder, where the opponents are programs, the simulator stays the better guide ([FORGE.md](FORGE.md)).
 
 ## Matchups of the best teams
 
