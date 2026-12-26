@@ -29,6 +29,10 @@ fn main() {
     // Those turns are not recorded: their outcome would include a move the search would not make. What follows is recorded as ever, so
     // the network learns to judge positions that its own play would not have reached, with values that are still its own play's.
     let (open, openp) = (get("open", 0.0) as usize, get("openp", 0.5));
+    // greedy=P: after the opening (the game's first `gfrom` decisions, default 1, and the turns of `open`), each side plays the search's
+    // likeliest choice with chance P instead of drawing from its strategy, as the engine itself now plays (floor=1). The targets stay
+    // the search's strategies; what changes is which positions the games reach and whose play the results are of. 0 (default): off.
+    let (greedy, gfrom) = (get("greedy", 0.0), get("gfrom", 1.0) as usize);
     let hnet: Option<String> = a[7..].iter().find_map(|x| x.strip_prefix("hnet=")).map(str::to_string);
     let out = Mutex::new(std::io::BufWriter::with_capacity(1 << 22, std::fs::File::create(&a[3]).unwrap()));
     let next = AtomicUsize::new(0);
@@ -59,7 +63,7 @@ fn main() {
                     let deep = r.next_f64() < full as f64;
                     let f = Search::new(judge.as_mut(), if deep { p } else { q }.clone(), r.next_u64()).run(&[(1.0, b)], 0, None);
                     let m = [f.mix, f.theirs.into_iter().next().unwrap()];
-                    for s in 0..2 { ch[s] = if r.next_f64() < eps as f64 { l[s][r.random(l[s].len() as u32) as usize] } else { take(&m[s], 0.0, &mut r) } }
+                    for s in 0..2 { ch[s] = if r.next_f64() < eps as f64 { l[s][r.random(l[s].len() as u32) as usize] } else if greedy > 0.0 && n > dev.max(gfrom) && r.next_f64() < greedy as f64 { take(&m[s], 1.0, &mut r) } else { take(&m[s], 0.0, &mut r) } }
                     let mut off = false;
                     if n <= dev {
                         let pri = other.as_mut().map(|o| o.see(&b, true));
