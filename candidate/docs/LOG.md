@@ -173,3 +173,12 @@ So "+7.7" and "6 to 8 points" were wrong, and so was calling the copy a lead: by
 Our own search as the predictor has an upper end of +3.3: not shown, and no reason to go on beyond `ask_own8`.
 
 `hl_base`, the engine without habits against the network that copies people (drawing its moves): 85.0% +- 2.6. The habit run on the same games is playing.
+
+### Learned habits (08:50 UTC), 600 games each on the same games
+| Against | Without | With `habit=0.5` | Paired gain |
+|---|---|---|---|
+| Salamence v1.1 | 50.5% +- 3.4 | 50.7% +- 3.4 | +0.2 +- 4.6: nothing, no harm |
+| the network that copies people, drawing its moves | 85.0% +- 2.6 | 89.5% +- 2.3 | **+4.5 +- 2.9** |
+
+- As expected on both. The gain doesn't grow with games (+8.0, +1.0, +4.5 over the three hundreds of pairs, all noise), so what is learned may be "people in general" and not this one opponent. `hm_pred`, a general model of people, tells them apart.
+- **Rule for the replay, written before `hm_habit` and `hm_pred` were read:** seed 702 alone, 600 games each. A lever counts as a lead for the plan only if it gains 3 points or more there with the paired interval above 0.
