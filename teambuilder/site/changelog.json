@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-26",
+  "text": "We tested five changes to the moves and items of our tournament pick, 506 games each against 44 recent top-8 teams. None is better. The team as it is won 69.2 ± 2.0%, the closest change (Black Glasses and Low Kick on Kingambit) 68.5%, and all the sets our Dragonite engine prefers together 61.2%. The pick stays as it is."
+ },
+ {
+  "date": "2026-12-26",
   "text": "We corrected how we take the ladder's rating rise out of our own ratings. The old way compared opponents we met again, and it broke when a weaker engine joined and met them only on their bad days. Now all games are fitted together. Two versions of Team S move up most: with Tyranitar's spreads on Tyranitar v1.9 it is at 1981 ± 31, and with Dragonite's spreads on Dragonite v1.8 at 1956 ± 30. Both are level with Team A with Fake Out at 1972 ± 25, so we can no longer name one best team on the ladder."
  },
  {

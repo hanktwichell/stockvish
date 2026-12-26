@@ -524,3 +524,18 @@ So tuned spreads need a test per team before anyone takes them. Mega Floette / K
 | Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
 
 The two tests differ in opponents and in the engine's version, so one of those carries the difference. Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
+
+**The same check by the Dragonite session, with its v1.9 search** (600 games each against the same 50 lists, ± 3.9): The Martyrs + Staraptor + Regidrago 61.5, Team S + Basculegion + Regidrago 61.2, Team S with Dragonite's spreads 60.7, Team A with Fake Out 52.7. The two new teams score as in our run; Team A with Fake Out is 12 points lower. How good that team looks depends on the engine that plays it, so its 182-68 on Dragonite v1.8 may not carry over to v1.9.
+
+**Moves and items of the tournament pick (Dec 26): keep them.** The Dragonite search prefers other sets for this team. Each change alone and all together, full strength against the 44 lists of `tour-field-2` (`pick-sets.md`, seed 9106, 506 games each):
+
+| Version | Win rate | Against the pick |
+|---|---|---|
+| **The pick as it is** | **69.2 ± 2.0** | |
+| Kingambit: Black Glasses and Low Kick for Life Orb and Brick Break | 68.5 ± 2.0 | −0.7 ± 2.8 |
+| Salamence: Dragon Pulse for Draco Meteor | 67.6 ± 2.0 | −1.6 ± 2.8 |
+| Annihilape: Storm Throw for Drain Punch | 66.6 ± 2.0 | −2.6 ± 2.8 |
+| Raichu: Encore for Focus Blast | 64.4 ± 2.1 | −4.8 ± 2.9 |
+| All of Dragonite's sets (Storm Throw, Encore, the Kingambit change, and Flamethrower for Protect on Salamence) | 61.2 ± 2.1 | −8.0 ± 2.9 |
+
+No single change is proven worse, but none is better, and all of them together are clearly worse. The pick's three results on these lists agree: 68.1 before, 69.2 now, and 67.0 in the openings test.
