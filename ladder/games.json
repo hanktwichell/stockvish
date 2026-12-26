@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:29:27.627Z",
+ "updated": "2026-12-26T20:29:58.496Z",
  "versions": [
   {
    "version": "1.0",
@@ -1186,8 +1186,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T06:58:01Z",
-      "end": null,
+      "end": "2026-12-26T20:29:42Z",
       "why": "v0.1 went 143-107 with this team, and the other three engines have all played it"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-26T20:29:42Z",
+      "end": null,
+      "why": "v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122"
      }
     ]
    }
@@ -1302,6 +1310,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734801499",
    "file": "replays/battle-gen9championsvgc2026regmd-2734801499.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2734801499.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734801399",
+   "date": "2026-12-26T20:27:31.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 1750,
+   "ratingAfter": 1777,
+   "oppRating": 1822,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Sneasler",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom",
+    "Basculegion",
+    "Volcarona",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Rillaboom",
+    "Basculegion",
+    "Volcarona"
+   ],
+   "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734801399",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734801399.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734801399.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2734801377",

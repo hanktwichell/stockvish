@@ -1186,8 +1186,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T06:58:01Z",
-      "end": null,
+      "end": "2026-12-26T20:29:42Z",
       "why": "v0.1 went 143-107 with this team, and the other three engines have all played it"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-26T20:29:42Z",
+      "end": null,
+      "why": "v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122"
      }
     ]
    }
@@ -1562,6 +1570,11 @@
    "date": "2026-12-26T20:26:49Z",
    "takes_effect": "now",
    "change": "Best team and play style, round 3: the best 21 pairs play on to 120 games each. Leading: Charizard sun: Mega Charizard-Y + Mega Metagross (cautious), Charizard sun: Mega Charizard-Y + Mega Metagross (lookahead), Team A (run5 built-02) (cautious)."
+  },
+  {
+   "date": "2026-12-26T20:29:42Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122)."
   }
  ]
 }
