@@ -1,0 +1,77 @@
+diff --git a/metagross/src/search.rs b/metagross/src/search.rs
+index 3f3112b81..8ab31bdba 100644
+--- a/metagross/src/search.rs
++++ b/metagross/src/search.rs
+@@ -178,6 +178,8 @@ pub struct Found {
+     pub evals: u64,
+     /// Worlds the answer rests on (fewer than given when a deadline came first; 0: none was ready and the answer is the priors).
+     pub worlds: usize,
++    /// What each of our choices (rows) is worth to us against each of theirs in the first world (for measuring).
++    pub grid: Vec<f32>,
+     /// With a deadline: the longest the search went without looking at the clock (on a busy machine, the longest it was kept waiting).
+     pub gap: Duration,
+ }
+@@ -198,10 +200,14 @@ pub struct Search<'a> {
+     /// leaves room), with what it has: fewer worlds, fewer steps, at worst the priors. Without one only `p.time` and `p.steps`
+     /// end the growth, and everything before the growth runs to its end.
+     pub deadline: Option<Instant>,
++    /// Lever tests: chances of the other side's choices from a predictor outside (one list for all worlds) and the share of it that is believed.
++    pub tell: Option<(Vec<(Choice, f32)>, f32)>,
++    /// Lever tests: a choice that must be on the other side's menu, and one that must be on ours.
++    pub sure: Option<Choice>,
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, deadline: None } }
++    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, deadline: None, tell: None, sure: None } }
+ 
+     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
+     /// Judges positions and keeps the judge's numbers of each; returns the values and where the first one's numbers are.
+@@ -309,7 +315,10 @@ impl<'a> Search<'a> {
+         let n = mine.len();
+         let mut ws: Vec<(f32, Node)> = vec![];
+         for (s, w) in seen.iter().zip(worlds) {
+-            let (o, po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
++            let (mut o, mut po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
++            let mut more: Vec<Choice> = self.sure.into_iter().collect();
++            if let Some((l, _)) = &self.tell { more.extend(l.iter().filter(|x| x.1 >= 0.05).map(|x| x.0)) }
++            for c in more { if !o.contains(&c) { if let Some(i) = s.legal[foe].iter().position(|x| *x == c) { o.push(c); po.push(s.prior[foe][i]) } } }
+             let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
+             match self.fill_by(w.1, a, pr, 1, hard) { Some(nd) => ws.push((w.0, nd)), None => break }
+         }
+@@ -317,7 +326,7 @@ impl<'a> Search<'a> {
+             // the deadline came before one world's table was judged: the priors are the answer
+             let v = if me == 0 { seen[0].value } else { 1.0 - seen[0].value };
+             self.nodes.clear(); self.kept.clear();
+-            return Found { mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
++            return Found { grid: vec![], mix: mine.iter().copied().zip(pm.iter().copied()).collect(), theirs: vec![], value: v, each: vec![v; n], steps: 0, depth: 0.0, evals: self.judge.count(), worlds: 0, gap: t0.elapsed() };
+         }
+         let worlds = &worlds[..ws.len()];
+         seen.truncate(ws.len());
+@@ -377,6 +386,16 @@ impl<'a> Search<'a> {
+             }
+             trust = trust.max(self.p.lean);
+         }
++        if let Some((l, t)) = &self.tell {
++            for z in 0..ws.len() {
++                let mut m: Vec<f32> = ws[z].1.a[foe].iter().map(|c| l.iter().find(|x| x.0 == *c).map_or(0.0, |x| x.1)).collect();
++                let u: f32 = m.iter().sum::<f32>();
++                if u <= 0.0 { continue; }
++                for x in m.iter_mut() { *x /= u }
++                model[z] = Some(m);
++            }
++            trust = trust.max(*t);
++        }
+         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
+         let mut mix = vec![1.0 / n as f32; n];
+         let ts = Instant::now();
+@@ -418,7 +437,8 @@ impl<'a> Search<'a> {
+         }
+         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
+         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
+-        let out = Found { mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
++        let grid = { let nd = &ws[0].1; let k = nd.a[foe].len(); (0..n * k).map(|q| cell(nd, q / k, q % k)).collect() };
++        let out = Found { grid, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: ws.iter().map(|(_, nd)| nd.a[foe].iter().copied().zip(nd.mix[foe].iter().copied()).collect()).collect(),
+             value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count(), worlds: ws.len(), gap };
+         self.nodes.clear();
+         self.kept.clear();

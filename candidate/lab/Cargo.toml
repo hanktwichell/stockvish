@@ -1,0 +1,17 @@
+[package]
+name = "lab"
+version = "0.1.0"
+edition = "2021"
+description = "Phase 1 measuring bench: what each lever is worth with information only as good as a real predictor's"
+license = "AGPL-3.0-only"
+
+# `setup.sh` puts Metagross at commit 5e12f1177 (it is not on main) with metagross.patch under `w/mg`.
+[dependencies]
+metagross = { path = "w/mg/metagross" }
+exploit = { path = "w/mg/metagross/exploit" }
+salamence = { path = "w/mg/salamence" }
+vgc = { path = "w/mg/engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

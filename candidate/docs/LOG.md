@@ -1,0 +1,80 @@
+# Log of everything tried
+
+Every experiment: what was expected, what happened, the 95% interval, keep or drop. Failures included. Times are UTC.
+Machine: 4 Xeon vCPUs with AMX, 15 GB, no GPU. "Simulator" is `lab/` (`cl`), 100 search steps a move unless said, so no result here depends on the clock.
+
+## Dec 26: phase 1
+
+### Setup proof
+Metagross's network n122 against Salamence v1.1's network and search, 100 steps each, seed 62, 300 pairs, development teams, its own bench (`panel`, commit 5e12f1177).
+On record: 49.5% drawing its moves, 50.7% playing the likeliest.
+
+### Lever tests, written down before they run
+All are matches of one player with a lever against itself without it: network n122, likeliest move, 100 steps, both games of a pair from the same random fours,
+development teams, 600 games, seed 701. They rank levers; they decide nothing about play. **How they are read:** a lever whose *full* oracle gives under +3 points is
+closed. A lever stays open only if information as good as a real predictor's (not the oracle's) gives +3 or more; that is looked up on the curve, not assumed.
+
+| Test | Information given | I expect | What a real predictor manages (already measured in the repository) |
+|---|---|---|---|
+| `tell=Q` | their coming move, right with chance Q, otherwise a draw from the network's first guess | 100%: about 75-80; 25%: 55-58; 10%: 51-53 | a model of the ladder's regulars gains 0.26 nats a turn over a general one (Salamence log); naming the person 0.05 (Dragonite log) |
+| `menu` | their real choice is always on our menu | 51 | - |
+| wider menus | 32 x 28 instead of 16 x 14 at the same steps | 50 | - |
+| `late` | 1,600 steps once five or fewer Pokémon are left | 51-52 | reachable in full: it costs only time |
+| 1,600 steps everywhere | | 55-58 | reachable in full at 2 s |
+| `roll` | positions judged by 32 played-out games, one turn ahead, 8 x 8 menus, against the network's value | 55-60 | the ceiling of a better judge with this policy |
+| `sets=Q`, `back=Q` | closed sheets: their hidden sets known for a share Q of their Pokémon, their back two known in a share Q of games | all known: 60-62; sets 0.3: 53 | item right 0.60 to 0.70 by whole-team guessing; 0.76 / 0.90 / 0.98 after 0 / 1-4 / 5-19 meetings (Dragonite log) |
+| `blind=T` | the search answers in part an opponent that cannot see our sets | 51-52 | reachable in full |
+| `plan=Q` | own previews: their four and leads, right with chance Q | 100%: 57; 25%: 52 | first guess right 22-30% against regulars, 5% against strangers (Tyranitar) |
+| exploiter against Salamence | the best responder that asks *Metagross's* search what it would do in the other seat | 48-52 | reachable in full |
+
+## Dec 26, 07:21 UTC: twins, with and without the hidden information (written before it ran)
+
+**Question.** Does a network trained by results on only what a player can know beat its twin trained with everything in view, at a closed table?
+
+**Setup.** Both start from n122's weights and learn by self-play of the bare network, no search (PPO, `lab/train_pg.py`): 240 rounds of 2,000 games, two passes each, same seeds, same learning settings, one core each at the same time. The only difference is the view:
+- twin I sees the information state: its own side, what has been shown, and the likeliest set that fits it, with half-marks for what is unseen;
+- twin O sees both teams in full. At a closed table it averages its answer over six guesses, the way our engines do today.
+
+Both take the back two as known, so the test covers hidden items, moves and abilities only.
+
+**What I expect.** I wins 52-53% against O. Hidden items and moves cost the bare network only 2-4 points in all (n122 on six guesses 47.8% ± 3.3 against n122 told everything), so more than that would surprise me.
+
+**Rule.** 10,000 games, sides swapped.
+- Keep the lever open if I scores 52% or more with the interval above 50%.
+- Close it as too small if the upper end is under 52%.
+- Also reported: each twin against n122 on six guesses, and O against n122 with everything in view, to show both really learned.
+- A gain here is only a lead: the bare network is far weaker than the engine with search, so the next step would be the same test with search on.
+
+### Result so far: what telling the engine the opponent's move is worth, at full trust (Dec 26, 07:22 UTC)
+
+600 games each, seed 701, both sides n122 at 100 steps. "Nats" is how much likelier the signal made the choice that came.
+
+| Signal | Nats a turn | First guess right | Score |
+|---|---|---|---|
+| none (answers its own model of us as if it were certain) | 0.00 | 32% | **41.3% +- 3.3** |
+| right 1 time in 10 | 0.06 | 33% | 44.8% +- 3.3 |
+| right 1 time in 4 | 0.21 | 41% | 49.0% +- 3.4 |
+| right 1 time in 2 | 0.65 | 61% | 60.5% +- 3.5 |
+| always right | 2.26 | 100% | 84.0% +- 2.8 |
+
+- Expected 55-58% at 1 in 4 and 51-53% at 1 in 10. **Wrong on both**: full trust in a predictor is a loss until it knows far more than any we have.
+- The best real predictor in the repository gains 0.26 nats over a general one. At full trust that is worth nothing (about 50%).
+- Half trust runs next (`tell*_t50`). The 79% in the owner's brief is a ceiling nobody can come near: this is the curve to read instead.
+
+### Twins, reading at one third of the training (Dec 26, 07:53 UTC), and a correction
+
+Bare networks, 3,000-5,000 games each. "Draws" plays at random by its own chances, "likeliest" always plays its top move.
+
+| Match | Both draw | Both play the likeliest |
+|---|---|---|
+| O after 40 rounds v n122, sets open | 65.3% +- 1.2 | 50.1% +- 1.3 |
+| O after 80 rounds v n122, sets open | 65.5% +- 1.3 | 48.8% +- 1.4 |
+| I after 40 rounds v n122 on six guesses | 63.8% +- 1.2 | |
+| I after 80 rounds v n122 on six guesses | | 49.0% +- 1.5 |
+| I v O (six guesses), after 40 rounds | 50.1% +- 1.2 | |
+
+- **The 65% is not better play.** n122 drawing its moves scores 29.7% +- 1.4 against n122 at its likeliest; O drawing scores 44.4% +- 1.5. The training made the network
+  less random, no stronger. I first read the 65% as a gain in strength and told the owner so; that was wrong and was corrected the same hour.
+- With search on (100 steps, likeliest, 600 games, seed 801) against n122: O 48.7% +- 3.2, I 46.0% +- 3.1. **No gain.**
+- Bare networks at their likeliest against n122 with 100 steps of search: n122 30.8% +- 3.8, O after 80 rounds 31.0% +- 4.1 (400 games each).
+- Hidden information: no difference so far.
