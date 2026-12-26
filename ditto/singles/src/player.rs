@@ -1,16 +1,17 @@
 //! A player: from what it knows to a choice.
-use crate::{guess::Guess, mix, net::Net, search::*, world::*};
+use crate::{feat::feat, guess::Guess, mix, net::Net, search::*, world::*};
 use std::sync::Arc;
 use pikapro::*;
 use pikapro_teams::random_battle::RandomSet;
 
 #[derive(Clone)]
-pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, pub open: bool, pub worlds: usize, pub p: Params }
+pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, /// Plays as people do: draws from the network's policy, its shares to the power of this; no search.
+    pub people: Option<f32>, pub open: bool, pub worlds: usize, pub p: Params }
 impl Player {
-    /// `rand`, or `mcts[:iters=N][:ms=N][:c=EXPLORE][:w=WORLDS][:net=FILE][:steer=S][:open=1]` (`open`: sees the foe's sets).
+    /// `rand`, or `mcts[:iters=N][:ms=N][:c=EXPLORE][:w=WORLDS][:net=FILE][:steer=S][:open=1]` (`open`: sees the foe's sets), or `people:net=FILE[:sharp=P][:w=WORLDS]`.
     pub fn new(spec: &str) -> Player {
-        let mut a = Player { net: None, random: spec == "rand", open: false, worlds: 32, p: Params::default() };
-        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => a.open = v == "1", "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
+        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), open: false, worlds: 32, p: Params::default() };
+        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => a.open = v == "1", "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
             "ms" => { a.p.time = std::time::Duration::from_millis(v.parse().unwrap()); a.p.iters = usize::MAX } _ => panic!("{kv}") } }
         a
     }
@@ -26,7 +27,18 @@ impl Player {
     /// The search's findings; with one choice, just that.
     pub fn think(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64) -> Found {
         let l = *b.legal_actions(k.me); if l.slot(0).len() == 1 { return Found { mix: vec![(l.slot(0)[0], 1.0, 0.5)], value: 0.5, iters: 0, nodes: 0, depth: 0.0 } }
-        let w = self.worlds(k, truth, base, seed); run(&w, k.me, &self.p, self.net.as_deref(), seed)
+        let w = self.worlds(k, truth, base, seed); self.look(&w, k.me, seed)
+    }
+    /// The search, or for `people` a draw: the choice drawn comes first, then the next one drawn, and so on.
+    pub fn look(&self, w: &[(f32, Battle)], me: SideId, seed: u64) -> Found {
+        let Some(sharp) = self.people else { return run(w, me, &self.p, self.net.as_deref(), seed) };
+        let net = self.net.as_deref().expect("people:net=FILE"); let mut m: Vec<(SlotAction, f32, f32)> = vec![]; let mut value = 0.0;
+        for (_, b) in w {
+            let l = *b.legal_actions(me); let o = net.look(&feat(b)); value += if me == SideId::P1 { o.value } else { 1.0 - o.value } / w.len() as f32;
+            for (a, q) in l.slot(0).iter().zip(net.policy(&o, b, me, l.slot(0))) { match m.iter_mut().find(|x| x.0 == *a) { Some(x) => x.1 += q / w.len() as f32, None => m.push((*a, q / w.len() as f32, 0.5)) } }
+        }
+        let mut r = BattleRng::new(Seed::fast(mix(seed ^ 0x9e0))); let mut m: Vec<_> = m.into_iter().map(|x| { let u = (r.random(1 << 24) as f32 + 0.5) / (1 << 24) as f32; (sharp * x.1.max(1e-9).ln() - (-u.ln()).ln(), x) }).collect();
+        m.sort_by(|a, b| b.0.total_cmp(&a.0)); Found { mix: m.into_iter().map(|x| x.1).collect(), value, iters: 0, nodes: 0, depth: 0.0 }
     }
     pub fn choose(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64) -> Choice {
         let l = *b.legal_actions(k.me); if self.random { return l.sample(&mut BattleRng::new(Seed::fast(seed))); }

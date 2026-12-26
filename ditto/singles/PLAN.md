@@ -45,4 +45,9 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   time (its 1,000 lines against 1,600): **60.8% ±5.6** (268 games). The network takes over; round 1 is its own self-play at 400 lines.
 - **People's games as training records.** `people` turns ladder replays into the records self-play makes: at each turn the full battle (both sides' sets guessed from all the log shows by the end), each player's choice, the result. On the
   first 1,000 replays: 976 games used, 22,272 positions, 38,796 choices known, 5,680 not shown by the log, 68 the rebuilt battle does not offer. The world builder now also takes a watched game; for a player's own view `check_world`
-  reports the same as before the change (2,866 positions, line for line). Meant for a policy that plays like people, to test against. Nothing trained on it yet.
+  reports the same as before the change (2,866 positions, line for line). All 20,000: 19,545 games, 455,587 positions, 794,774 choices, in
+  two halves by a hash of the game's id, so that a test opponent and anything used in play can learn from different games.
+- **An opponent that plays like people**: `people:net=FILE[:sharp=P]` draws its choice from a policy, without search. Trained on one half from round 0's network (6 passes, `--lam 1`), it was tried on 69,506 choices of the other half:
+  its first choice is the person's 43.5% of the time (round 0's network 36.5%), the person's is in its top three 80.1% (70.9%), and it switches as often (15.9%, people 16.2%). Its value part learnt the games by heart and is not to be used.
+  In our arena, 200 games each: 94.0% ±3.2 against random; round 0 at 400 lines beats it 96.0% ±3.0, the hand evaluation at 1,000 lines 92.5% ±3.8. **That says little about real players**: a draw from everyone's habits makes
+  mistakes no single good player makes (with `sharp=2`, its likelier choices more often, it beats itself 71.5% ±4.5, 400 games). It has the most use as a check that a new version has not only learnt to beat itself. Better: people's policy with a search behind it.

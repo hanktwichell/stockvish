@@ -32,6 +32,6 @@ fn answer(g: &mut Game, pl: &Player, f: &Format, base: &Battle, seed: u64) -> Op
     // what the request itself forbids
     let ok = |a: &SlotAction| match (a, k.own.active[0]) { (SlotAction::Move { index, .. }, Some(o)) => match o.moves { pikapro_view::OwnMoves::Moves(m) => m.get(*index as usize).is_some_and(|m| !m.disabled), _ => true }, (SlotAction::Switch(_), Some(o)) => !o.trapped && !k.own.known_trapped[0], _ => true };
     let l: Vec<SlotAction> = l.slot(0).iter().copied().filter(|a| ok(a)).collect(); if l.is_empty() { return None } if l.len() == 1 || pl.random { return Some(format_choice(&Choice::single(l[s as usize % l.len()]), 1)) }
-    let x = search::run(&w, k.me, &pl.p, pl.net.as_deref(), s); let c = x.mix.iter().map(|m| m.0).find(|a| l.contains(a)).unwrap_or(l[0]); g.last = Some(x);
+    let x = pl.look(&w, k.me, s); let c = x.mix.iter().map(|m| m.0).find(|a| l.contains(a)).unwrap_or(l[0]); g.last = Some(x);
     Some(format_choice(&Choice::single(c), 1))
 }
