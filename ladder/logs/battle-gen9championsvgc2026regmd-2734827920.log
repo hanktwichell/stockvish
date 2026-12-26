@@ -1,0 +1,181 @@
+|t:|1798322726
+|gametype|doubles
+|player|p1|Opponent|1|1682
+|player|p2|Stockvishy|170|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798322735
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798322740
+|move|p1a: Kangaskhan|Fake Out|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|157/183
+|cant|p2a: Gholdengo|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|34/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|59/100|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|158/207|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|65/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|170/207|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|168/183|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798322746
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Farigiraf|Helping Hand|p1a: Kangaskhan
+|-singleturn|p1a: Kangaskhan|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|24/183
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-hitcount|p2: Gholdengo|2
+|move|p2b: Rillaboom|High Horsepower|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|71/100
+|
+|-heal|p1b: Farigiraf|71/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|182/207|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322748
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|3
+|
+|t:|1798322753
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|48/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|54/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798322758
+|move|p1a: Torkoal|Eruption|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Salamence|118/172
+|-damage|p2b: Rillaboom|12/207
+|move|p1b: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Salamence|Hyper Voice|p1a: Torkoal|[spread] p1a,p1b
+|-damage|p1a: Torkoal|1/100
+|-damage|p1b: Farigiraf|36/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|7/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322758
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|turn|5
+|
+|t:|1798322762
+|move|p1a: Torkoal|Eruption|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Salamence|110/172
+|-damage|p2b: Excadrill|149/187
+|move|p1b: Farigiraf|Thunderbolt|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|move|p2b: Excadrill|High Horsepower|p1b: Farigiraf|[miss]
+|-miss|p2b: Excadrill|p1b: Farigiraf
+|move|p2a: Salamence|Hyper Voice|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Excadrill|160/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798322763
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Kangaskhan|Kangaskhan-Mega, L50, F|77/100
+|turn|6
+|
+|t:|1798322767
+|move|p1a: Kangaskhan|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|133/187
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|126/187
+|-hitcount|p2b: Excadrill|2
+|move|p2a: Salamence|Hyper Voice|p1a: Kangaskhan|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|46/100
+|-damage|p1b: Sylveon|71/100
+|cant|p2b: Excadrill|flinch
+|move|p1b: Sylveon|Hyper Voice|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Excadrill|75/187
+|faint|p2a: Salamence
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798322769
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|3/187
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-hitcount|p2: Excadrill|2
+|
+|win|Opponent

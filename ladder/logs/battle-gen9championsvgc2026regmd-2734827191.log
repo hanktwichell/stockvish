@@ -1,0 +1,213 @@
+|t:|1798322605
+|gametype|doubles
+|player|p1|Opponent|101|1746
+|player|p2|Stockvishy|170|1659
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798322613
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798322616
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|147/207
+|-status|p2a: Kingambit|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|158/168|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-damage|p2a: Kingambit|135/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798322624
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Milotic|[spread] p1b
+|-activate|p1a: Sinistcha|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|84/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|move|p1b: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|30/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|20/168|[from] Sandstorm
+|-damage|p1b: Milotic|78/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|88/100|[from] Sandstorm
+|-damage|p2a: Kingambit|123/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798322626
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|move|p2b: Dragonite|Heat Wave|p1a: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Tyranitar|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Tyranitar|91/100
+|-damage|p1b: Milotic|69/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|80/100
+|move|p1b: Milotic|Scald|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|63/100|[from] Sandstorm
+|-damage|p2a: Kingambit|111/207 brn|[from] brn
+|upkeep
+|
+|t:|1798322628
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798322630
+|switch|p1a: Sinistcha|Sinistcha, L50|88/100
+|-heal|p1b: Milotic|88/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|43/100
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|-damage|p2b: Sneasler|115/155|[from] item: Life Orb
+|move|p2a: Kingambit|Low Kick|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|48/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|39/155|[from] Sandstorm
+|-damage|p1b: Milotic|82/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|37/100|[from] Sandstorm
+|-damage|p2a: Kingambit|99/207 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798322633
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|2/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|27/100|[from] item: Sitrus Berry
+|-damage|p2b: Sneasler|24/155|[from] item: Life Orb
+|move|p1b: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|-weather|none
+|-damage|p2a: Kingambit|87/207 brn|[from] brn
+|upkeep
+|
+|t:|1798322634
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798322636
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|32/207 brn
+|
+|-damage|p2a: Kingambit|20/207 brn|[from] brn
+|upkeep
+|
+|t:|1798322636
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Basculegion|atk|1
+|turn|7
+|
+|t:|1798322638
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|76/100
+|-boost|p1a: Staraptor|def|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798322641
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|81/210
+|-damage|p1a: Staraptor|53/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798322641
+|switch|p1b: Tyranitar|Tyranitar, L50, F|80/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|9
+|
+|t:|1798322643
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Staraptor|39/100|[from] Recoil
+|
+|win|Opponent
