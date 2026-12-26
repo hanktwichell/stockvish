@@ -440,6 +440,17 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
     v
 }
 
+/// `take_with` drawing by value as well: with `near` > 0 only choices whose win chance against the other side's strategy (`each`)
+/// is within `near` of the best choice's stay, and the likeliest always stays. In an exact equilibrium every choice the strategy
+/// uses is worth the same, so one that is worth less is there by noise.
+pub fn take_near(mix: &[(Choice, f32)], each: &[f32], floor: f32, rel: f32, sharp: f32, near: f32, r: &mut Xoshiro) -> Choice {
+    if near <= 0.0 || each.len() != mix.len() { return take_with(mix, floor, rel, sharp, r); }
+    let best = each.iter().copied().fold(f32::MIN, f32::max);
+    let top = (0..mix.len()).max_by(|&a, &b| mix[a].1.total_cmp(&mix[b].1)).unwrap();
+    let kept: Vec<(Choice, f32)> = mix.iter().enumerate().map(|(i, x)| (x.0, if i == top || each[i] >= best - near { x.1 } else { 0.0 })).collect();
+    take_with(&kept, floor, rel, sharp, r)
+}
+
 /// `take` with two more ways to keep the draw off weakly held choices: only those with at least `rel` times the likeliest's
 /// share stay, and the shares that stay are raised to the power `sharp` (1: as they are).
 pub fn take_with(mix: &[(Choice, f32)], floor: f32, rel: f32, sharp: f32, r: &mut Xoshiro) -> Choice {

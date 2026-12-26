@@ -1,0 +1,9 @@
+# draw by value: only among choices worth within D of the best against the other side's strategy (likeliest always allowed)
+x400s_near01|MG:steps=400:near=0.01|SAL:steps=400|62
+x400s_near02|MG:steps=400:near=0.02|SAL:steps=400|62
+x400s_near005|MG:steps=400:near=0.005|SAL:steps=400|62
+x400s_near04|MG:steps=400:near=0.04|SAL:steps=400|62
+x400s_near01_b|MG:steps=400:near=0.01|SAL:steps=400|63
+x400s_near02_b|MG:steps=400:near=0.02|SAL:steps=400|63
+x400s_near005_b|MG:steps=400:near=0.005|SAL:steps=400|63
+x400s_near04_b|MG:steps=400:near=0.04|SAL:steps=400|63
