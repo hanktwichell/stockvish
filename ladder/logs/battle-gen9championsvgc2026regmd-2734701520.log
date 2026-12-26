@@ -1,0 +1,138 @@
+|t:|1798299600
+|gametype|doubles
+|player|p1|Stockvishy|266|1709
+|player|p2|Opponent|169|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Kingambit, L50, F, shiny|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798299608
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|168/168
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Kingambit|Kingambit, L50, F, shiny|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798299610
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|171/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-crit|p2b: Sneasler
+|-damage|p2a: Incineroar|68/100
+|-damage|p2b: Sneasler|21/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798299613
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Sneasler
+|move|p2a: Incineroar|Parting Shot|p1a: Basculegion
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1a: Basculegion|spa|1
+|
+|t:|1798299613
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798299616
+|switch|p2b: Incineroar|Incineroar, L50, F|68/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1798299619
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Basculegion|Flip Turn|p2a: Floette
+|-damage|p2a: Floette|78/100
+|
+|t:|1798299621
+|switch|p1a: Heatran|Heatran, L50, F|168/168|[from] Flip Turn
+|move|p1b: Staraptor|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Incineroar
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|
+|t:|1798299622
+|switch|p2b: Kingambit|Kingambit, L50, F, shiny|100/100
+|turn|4
+|
+|t:|1798299624
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798299626
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|21/100
+|-damage|p1b: Staraptor|141/189|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|121/168
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Stockvishy

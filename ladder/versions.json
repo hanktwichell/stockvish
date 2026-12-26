@@ -940,8 +940,16 @@
       "team": "Team A (run5 built-02)",
       "style": "mixed",
       "start": "2026-12-26T00:32:12Z",
-      "end": null,
+      "end": "2026-12-26T17:02:37Z",
       "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-26T17:02:37Z",
+      "end": null,
+      "why": "88% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -1565,6 +1573,11 @@
    "date": "2026-12-26T11:01:14Z",
    "takes_effect": "now",
    "change": "Salamence v1.4 joins v1.2 and v1.3 on StockvishSalamence’s normal ladder with the same team, Recommended S (ladder Snow), shuffled together until each has 250 games."
+  },
+  {
+   "date": "2026-12-26T17:02:37Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team A-Volcarona (run6 built-04); Tyranitar spreads, mixed, for 250 games (88% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
   }
  ]
 }

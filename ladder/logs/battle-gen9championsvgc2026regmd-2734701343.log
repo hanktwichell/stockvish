@@ -1,0 +1,183 @@
+|t:|1798299569
+|gametype|doubles
+|player|p1|Stockvishy|266|1691
+|player|p2|Opponent|1|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798299578
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|1
+|
+|t:|1798299581
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Politoed|Weather Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|19/155
+|move|p2b: Dragapult|Dragon Darts|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|125/168
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299583
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798299587
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Dragonite|Dragon Pulse|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-enditem|p2b: Dragapult|Focus Sash
+|-damage|p2b: Dragapult|1/100
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|33/100
+|move|p2b: Dragapult|Dragon Darts|p1b: Basculegion
+|-damage|p1b: Basculegion|143/210
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|41/168
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|156/210|[from] Grassy Terrain
+|-heal|p2b: Dragapult|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|39/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798299590
+|switch|p1b: Volcarona|Volcarona, L50, F|192/192
+|move|p2a: Rillaboom|Grassy Glide|p1b: Volcarona
+|-resisted|p1b: Volcarona|2
+|-damage|p1b: Volcarona|162/192
+|-damage|p2a: Rillaboom|22/100|[from] item: Rocky Helmet|[of] p1b: Volcarona
+|move|p1a: Dragonite|Heat Wave|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Dragapult|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Volcarona|174/192|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299590
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|turn|4
+|
+|t:|1798299592
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2a: Politoed|Muddy Water|p1b: Volcarona|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|82/192
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Volcarona|94/192|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798299595
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Politoed|Muddy Water|p1b: Volcarona|[spread] 
+|-activate|p1b: Volcarona|move: Protect
+|-miss|p2a: Politoed|p1a: Dragonite
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-weather|none
+|-heal|p1b: Volcarona|106/192|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299596
+|switch|p1a: Basculegion|Basculegion, L50, M|156/210
+|turn|6
+|
+|t:|1798299598
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Basculegion|Last Respects|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p2b: Archaludon|Dragon Pulse|p1b: Volcarona
+|-damage|p1b: Volcarona|30/192
+|
+|-heal|p1b: Volcarona|42/192|[from] Grassy Terrain
+|-heal|p1a: Basculegion|169/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798299601
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|22/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|-heal|p2b: Archaludon|28/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798299603
+|move|p1a: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

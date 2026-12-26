@@ -1,0 +1,169 @@
+|t:|1798298522
+|gametype|doubles
+|player|p1|Opponent|102|1650
+|player|p2|Stockvishy|266|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798298531
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798298533
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Staraptor|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|82/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Tyranitar|76/100
+|-damage|p1b: Staraptor|5/100
+|-status|p1a: Tyranitar|frz
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p2b: Staraptor|178/189|[from] Sandstorm
+|-damage|p2a: Ninetales|141/150|[from] Sandstorm
+|faint|p1b: Staraptor
+|upkeep
+|
+|t:|1798298538
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|turn|2
+|
+|t:|1798298540
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|move|p1b: Excadrill|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|118/189
+|cant|p1a: Tyranitar|frz
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|107/189|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798298544
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Excadrill|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|64/189
+|-curestatus|p1a: Tyranitar|frz|[msg]
+|move|p1a: Tyranitar|Rock Slide|p2b: Staraptor|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-miss|p1a: Tyranitar|p2b: Staraptor
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|53/189|[from] Sandstorm
+|upkeep
+|
+|t:|1798298549
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Tyranitar|100/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|4
+|
+|t:|1798298553
+|move|p1a: Tyranitar|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Glimmora|115/160
+|-damage|p2b: Staraptor|34/189
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Staraptor|1
+|-damage|p2a: Glimmora|82/160
+|-damage|p2b: Staraptor|25/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Power Gem|p1b: Sinistcha
+|-damage|p1b: Sinistcha|56/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sinistcha|50/100g|[from] Sandstorm
+|-damage|p2b: Staraptor|14/189|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798298558
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2b: Staraptor|0 fnt|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|61/100
+|move|p1a: Tyranitar|Rock Slide|p2a: Glimmora
+|-damage|p2a: Glimmora|21/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-weather|none
+|upkeep
+|
+|t:|1798298560
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|141/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|6
+|
+|t:|1798298562
+|move|p2b: Ninetales|Blizzard|p1a: Tyranitar
+|-damage|p1a: Tyranitar|13/100
+|move|p2a: Glimmora|Sludge Bomb|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|Stockvishy

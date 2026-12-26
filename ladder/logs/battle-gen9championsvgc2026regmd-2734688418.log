@@ -1,0 +1,154 @@
+|t:|1798297101
+|gametype|doubles
+|player|p1|Opponent|169|1537
+|player|p2|Stockvishy|266|1576
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Toxapex, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Venusaur, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798297116
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798297138
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Garchomp|Earthquake|p2a: Metagross|[spread] p2a,p2b
+|-immune|p1a: Charizard
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|53/155
+|-damage|p2b: Indeedee|108/177
+|move|p2a: Metagross|Psychic Fangs|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p2b: Indeedee|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|57/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798297142
+|switch|p1a: Venusaur|Venusaur, L50, F|100/100
+|turn|2
+|
+|t:|1798297148
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Venusaur|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|-damage|p1a: Venusaur|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798297150
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798297155
+|switch|p1b: Garchomp|Garchomp, L50, F|57/100
+|move|p2a: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|136/155|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Venusaur|Leaf Storm|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1a: Venusaur|spa|2
+|faint|p2b: Indeedee
+|-damage|p1a: Venusaur|80/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798297157
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|4
+|
+|t:|1798297162
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|28/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|53/100|[from] item: Sitrus Berry
+|move|p1a: Venusaur|Sludge Bomb|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|18/277
+|-damage|p1a: Venusaur|71/100|[from] item: Life Orb
+|move|p2b: Regidrago|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798297164
+|move|p1a: Venusaur|Protect|p1a: Venusaur
+|-singleturn|p1a: Venusaur|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Venusaur
+|-activate|p1a: Venusaur|move: Protect
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798297166
+|move|p2a: Sneasler|Dire Claw|p1a: Venusaur
+|-damage|p1a: Venusaur|32/100
+|move|p1a: Venusaur|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|19/155
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p1a: Venusaur|22/100|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|-message|Opponent forfeited.
+|
+|win|Stockvishy
