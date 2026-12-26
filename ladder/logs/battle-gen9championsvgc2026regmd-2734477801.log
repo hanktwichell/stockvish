@@ -1,0 +1,214 @@
+|t:|1798247978
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2003
+|player|p2|Opponent|266|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798247986
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798247988
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|90/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798247991
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|27/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Glimmora
+|-damage|p1b: Glimmora|78/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798247994
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Sneasler
+|move|p2a: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|11/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|46/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798247996
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798247997
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|5
+|
+|t:|1798248000
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|16/100
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|120/189
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|38/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|42/189
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798248002
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798248003
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-status|p2b: Regidrago|tox
+|turn|7
+|
+|t:|1798248005
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|
+|-damage|p2b: Regidrago|93/100 tox|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798248008
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|36/100 tox
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|178/207
+|-damage|p1b: Staraptor|3/189
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|-damage|p2b: Regidrago|24/100 tox|[from] psn
+|upkeep
+|
+|t:|1798248008
+|switch|p2a: Froslass|Froslass-Mega, L50, F|27/100
+|-status|p2a: Froslass|tox
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|9
+|
+|t:|1798248010
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|160/207
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Regidrago|5/100 tox|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798248012
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|StockvishSalamence

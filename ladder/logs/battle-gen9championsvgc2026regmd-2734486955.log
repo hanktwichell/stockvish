@@ -1,0 +1,170 @@
+|t:|1798249680
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1832
+|player|p2|Opponent|266|1873
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798249687
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798249690
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|82/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798249693
+|move|p2a: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|141/207
+|-damage|p1b: Sneasler|25/155
+|move|p2b: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|99/207
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Iron Head|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|41/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798249693
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|3
+|
+|t:|1798249696
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|54/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|57/207
+|-damage|p1b: Farigiraf|154/224
+|move|p2b: Froslass|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|15/207
+|-damage|p1b: Farigiraf|87/224
+|-status|p1a: Kingambit|frz
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|143/224|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798249698
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|-curestatus|p1a: Kingambit|frz|[msg]
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|88/100
+|move|p2b: Froslass|Blizzard|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798249699
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798249702
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798249704
+|switch|p2b: Regidrago|Regidrago, L50|54/100
+|turn|6
+|
+|t:|1798249706
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|move|p1b: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|17/100
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798249706
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798249708
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798249710
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|50/100g
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

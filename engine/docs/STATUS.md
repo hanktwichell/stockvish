@@ -49,7 +49,7 @@ regularly (`docs/agent2/STATUS.md`).
 
 ## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
 
-- Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets): nothing broke. Six illegal choices, all v1.8's.
+- Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets), though its test build searched 27% less in the same time: nothing broke. Six illegal choices, all v1.8's.
 - What it repairs is what it knows of people, which such a match doesn't test: items an opponent only got from our Trick are no longer remembered as theirs; what a game says of an opponent's stat points
   is kept for the next (who moves first on turns 1 and 2 called right 92% instead of 79%); a switch in the middle of a turn no longer ends the turn in the search; several counters now reach the engine.
 - One memory filled by all our bots' games: +1.0 (+0.3 to +1.6) points at team preview on 808 real previews. Spec: v1.8's with `mw=0.9/8@0.8:by=dragonite` and `mem=` the shared file. Build it, and add the other bots'
