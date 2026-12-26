@@ -262,3 +262,7 @@ Against the model of ladder players, on the same games: habits 96.0% against 92.
 ### Selective mixing, first half (09:28 UTC)
 `mix1_sal`: against Salamence 49.7% +- 3.4, on the same games -0.8 +- 4.4 against always the likeliest move. It drew on 29.5% of the turns. The cost is within the rule; the exploiter's half is running.
 Habits on top of the general model, seed 702: +1.0 +- 1.8 (seed 701: +1.2 +- 2.3). Not shown on either.
+
+### Deeper search everywhere (09:39 UTC)
+`steps1600`: 1,600 search steps against 100: **61.5% +- 5.9** (200 games; I expected 55 to 58). So the lab's usual 100 steps are far from full strength, and what is measured there has to be shown again at full time.
+Beyond that the return fades: on record 2.5 times the time of Salamence 48.8% (588 games, 750 against 300 ms), 5 s against 2 s 45.0 [40.9, 49.1], Salamence 2,000 against 500 ms 50.9 +- 4.2.
