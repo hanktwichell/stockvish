@@ -1,0 +1,242 @@
+|t:|1798264944
+|gametype|doubles
+|player|p1|Opponent|102|1731
+|player|p2|StockvishMetagross|265|1848
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798264951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798264954
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Excadrill|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|134/172
+|-damage|p2b: Rillaboom|175/204
+|cant|p2a: Salamence|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|3/100
+|-damage|p2b: Rillaboom|114/204|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|124/172|[from] Sandstorm
+|-damage|p2b: Rillaboom|102/204|[from] Sandstorm
+|-heal|p1b: Tyranitar|9/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798264956
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Excadrill|Rock Slide|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|196/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|114/172|[from] Sandstorm
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798264959
+|switch|p2a: Rillaboom|Rillaboom, L50, M|114/204
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|93/207
+|move|p1b: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|19/204
+|-damage|p2b: Kingambit|38/207
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Kingambit|18/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|7/204|[from] Sandstorm
+|-heal|p2a: Rillaboom|19/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|30/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798264961
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798264964
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|85/100
+|move|p1a: Excadrill|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Kingambit|19/207
+|faint|p2a: Rillaboom
+|cant|p1b: Staraptor|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798264964
+|switch|p1b: Tyranitar|Tyranitar, L50, M|9/100
+|switch|p2a: Salamence|Salamence-Mega, L50, F|114/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|turn|5
+|
+|t:|1798264967
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Excadrill|Rock Slide|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|171/187
+|move|p1b: Tyranitar|Rock Slide|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|141/187
+|cant|p2b: Annihilape|flinch
+|
+|-weather|none
+|-heal|p1b: Tyranitar|16/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|152/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798264969
+|move|p2a: Salamence|Hyper Voice|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Excadrill|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Excadrill|71/100
+|-damage|p1b: Tyranitar|1/100
+|move|p1a: Excadrill|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|74/172
+|-damage|p2b: Annihilape|136/187
+|move|p1b: Tyranitar|Rock Slide|p2b: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Annihilape|105/187
+|faint|p2a: Salamence
+|move|p2b: Annihilape|Drain Punch|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-heal|p2b: Annihilape|107/187|[from] drain|[of] p1b: Tyranitar
+|faint|p1b: Tyranitar
+|
+|upkeep
+|turn|7
+|
+|t:|1798264971
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Excadrill|Iron Head|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798264973
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|turn|9
+|
+|t:|1798264974
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Excadrill|Iron Head|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798264976
+|move|p2b: Annihilape|Protect||[still]
+|-fail|p2b: Annihilape
+|move|p1a: Excadrill|High Horsepower|p2b: Annihilape
+|-damage|p2b: Annihilape|53/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|99/187|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|11
+|
+|t:|1798264978
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798264980
+|move|p1a: Excadrill|High Horsepower|p2b: Annihilape
+|-damage|p2b: Annihilape|51/187
+|move|p2b: Annihilape|Drain Punch|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|-heal|p2b: Annihilape|118/187|[from] drain|[of] p1a: Excadrill
+|faint|p1a: Excadrill
+|
+|win|StockvishMetagross
