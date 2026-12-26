@@ -12,4 +12,7 @@ want d18 && MS=2000 PV=8000 BLOCK=1 MG_SET=$B bash match/mg.sh $W mg d18 150 $OU
 # the harness's memory of the opponent against none, 400 steps: what it showed and the turn orders of earlier games (memsets); with how it led and how our plans did (memall)
 want memsets && MS=2000 PV=1000 MG_SPEC=mem=MEM: MG_SET=$B:steps=400:recall=1 MG2_SET=$B:steps=400 bash match/mg.sh $W mg mg2 500 $OUT/memsets 4 > $OUT/memsets.txt 2>&1
 want memall && MS=2000 PV=1000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:steps=400:past=1:own=1:recall=1 MG2_SET=$B:steps=400 bash match/mg.sh $W mg mg2 500 $OUT/memall 4 > $OUT/memall.txt 2>&1
+# the same at full time (2 s, 8 s preview), new pairs; about 70 minutes for 150 pairs, run again with a larger FULL to go on
+want memsets_full && SEED=bot2 MS=2000 PV=8000 MG_SPEC=mem=MEM: MG_SET=$B:recall=1 MG2_SET=$B bash match/mg.sh $W mg mg2 ${FULL:-300} $OUT/memsets_full 2 > $OUT/memsets_full.txt 2>&1
+want memall_full && SEED=bot2 MS=2000 PV=8000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:past=1:own=1:recall=1 MG2_SET=$B bash match/mg.sh $W mg mg2 ${FULL:-300} $OUT/memall_full 2 > $OUT/memall_full.txt 2>&1
 true
