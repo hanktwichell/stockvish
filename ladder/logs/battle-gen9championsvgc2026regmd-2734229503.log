@@ -1,0 +1,174 @@
+|t:|1798202164
+|gametype|doubles
+|player|p1|Opponent|102|1861
+|player|p2|StockvishTyranitar|170|1993
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798202171
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798202174
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|91/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798202176
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|83/100
+|-damage|p1b: Kingambit|78/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|5/100
+|move|p1a: Heatran|Flash Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202178
+|switch|p2a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798202180
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798202180
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798202182
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|73/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|71/182
+|-damage|p2b: Ceruledge|79/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|124/182|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|9/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Heatran|Flash Cannon|p2a: Staraptor
+|-damage|p2a: Staraptor|16/182
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798202185
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798202186
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798202188
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|9/100
+|-heal|p2b: Ceruledge|182/182|[from] drain|[of] p1b: Sneasler
+|move|p1a: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|64/182
+|
+|upkeep
+|turn|7
+|
+|t:|1798202190
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798202192
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|win|StockvishTyranitar

@@ -230,7 +230,7 @@ pub fn serve(name: &str) {
                 let words: Vec<&str> = rest.split_whitespace().collect();
                 // guesses at the opponent's hidden sets: more with closed sheets
                 let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
-                let dets = arg(&words, "dets", if cts { 4 } else { 2 });
+                let dets = arg(&words, "dets", if MOVER.get().is_some() { MOVER_GUESSES } else if cts { 4 } else { 2 });
                 let mut human = arg(&words, "human", default_human);
                 let game: Option<String> = words.iter().position(|w| *w == "game").and_then(|i| words.get(i + 1)).map(|x| x.to_string());
                 if adapt {
@@ -380,6 +380,13 @@ fn allowed_choices(b: &crate::state::Battle, side: usize, choices: &[crate::sim:
     )
 }
 
+/// Another way of choosing a move or a replacement, set before `serve` (`dragonite/`): from the guesses at the battle, our side, the
+/// choices the request allows, and the search's settings.
+pub type Mover = fn(&[crate::state::Battle], usize, &[crate::sim::choice::Choice], &SearchParams) -> crate::search::SearchResult;
+pub static MOVER: std::sync::OnceLock<Mover> = std::sync::OnceLock::new();
+/// How many guesses such a mover gets.
+const MOVER_GUESSES: usize = 6;
+
 /// Returns the board and side searched and the search's result, for `oppdid`.
 fn go(
     out: &mut impl Write,
@@ -468,8 +475,17 @@ fn go(
             }
         }
     }
-    let r = search_multi(&boards, p.side, &SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human });
-    let mut r = r;
+    let settings = SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human };
+    let mut r = match MOVER.get() {
+        Some(mover) => {
+            let open: Vec<crate::sim::choice::Choice> = match allowed_choices(b, p.side, &legal, json) {
+                Some(ok) if ok.contains(&true) => legal.iter().zip(&ok).filter(|x| *x.1).map(|x| *x.0).collect(),
+                _ => legal.clone(),
+            };
+            mover(&boards, p.side, &open, &settings)
+        }
+        None => search_multi(&boards, p.side, &settings),
+    };
     // keep to what Showdown's request allows: drop the rest from the mix (the best allowed when nothing is left)
     if let Some(ok) = allowed_choices(b, p.side, &r.choices, json) {
         if ok.iter().any(|&x| x) && ok.iter().any(|&x| !x) {

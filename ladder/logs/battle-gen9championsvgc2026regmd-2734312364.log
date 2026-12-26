@@ -1,0 +1,158 @@
+|t:|1798219054
+|gametype|doubles
+|player|p1|Opponent|169|2023
+|player|p2|StockvishDragonite|170|1977
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798219062
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798219065
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|73/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Power Gem|p1b: Golisopod
+|-damage|p1b: Golisopod|33/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798219067
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|158/192
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|50/100g
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Power Gem|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|
+|t:|1798219068
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798219070
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Staraptor|83/192
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|59/192
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|34/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798219072
+|move|p1b: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|104/159
+|-damage|p2b: Staraptor|38/192
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|16/192
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798219073
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1798219075
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798219077
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798219079
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|16/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|22/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798219081
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|StockvishDragonite

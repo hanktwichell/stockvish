@@ -1,0 +1,153 @@
+|t:|1798214930
+|gametype|doubles
+|player|p1|Opponent|1|1831
+|player|p2|StockvishTyranitar|170|2040
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798214937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798214941
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|25/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|110/182
+|-status|p2b: Staraptor|frz
+|
+|upkeep
+|
+|t:|1798214944
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|turn|2
+|
+|t:|1798214947
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Sneasler|Rock Slide|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|84/182
+|-damage|p2b: Staraptor|86/182 frz
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|129/182|[from] item: Sitrus Berry
+|cant|p2b: Staraptor|frz
+|
+|upkeep
+|
+|t:|1798214948
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|3
+|
+|t:|1798214950
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|82/100
+|move|p1a: Pelipper|Hurricane|p2b: Ninetales|[miss]
+|-miss|p1a: Pelipper|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798214953
+|switch|p1a: Sneasler|Sneasler, L50, F|25/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|69/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Freeze-Dry|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798214954
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|5
+|
+|t:|1798214956
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|56/100
+|move|p2b: Ninetales|Freeze-Dry|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|move|p1b: Golisopod|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798214957
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|86/182 frz
+|turn|6
+|
+|t:|1798214959
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Pelipper
+|-damage|p1a: Pelipper|79/100
+|cant|p2b: Staraptor|frz
+|move|p1a: Pelipper|Weather Ball|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1b: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

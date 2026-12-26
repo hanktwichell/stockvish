@@ -1,0 +1,148 @@
+|t:|1798209338
+|gametype|doubles
+|player|p1|Stockvishy|266|1820
+|player|p2|Opponent|102|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798209346
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798209348
+|move|p2b: Raichu|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|201/207
+|cant|p1a: Kingambit|flinch
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798209351
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798209353
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p1a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798209355
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|192/207
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|63/100
+|cant|p1a: Kingambit|flinch
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/195
+|-status|p1b: Basculegion|par
+|
+|-heal|p2b: Raichu|70/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|13/195 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|204/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798209358
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|108/207
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2b: Raichu|76/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|120/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798209360
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|92/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Kingambit|100/207|[from] item: Life Orb
+|cant|p2a: Rillaboom|flinch
+|
+|-heal|p2a: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|112/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798209360
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1798209362
+|move|p1a: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Kingambit|92/207|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Kingambit|104/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798209362
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798209364
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1a: Kingambit|84/207|[from] item: Life Orb
+|
+|win|Stockvishy

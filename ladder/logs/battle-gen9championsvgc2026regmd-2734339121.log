@@ -1,0 +1,192 @@
+|t:|1798223734
+|gametype|doubles
+|player|p1|Opponent|102|1699
+|player|p2|StockvishSalamence|1|1893
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798223741
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798223745
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Milotic
+|-damage|p1a: Milotic|37/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|61/100|[from] item: Sitrus Berry
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Scald|p2a: Raichu
+|-damage|p2a: Raichu|70/137
+|
+|upkeep
+|turn|2
+|
+|t:|1798223749
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Excadrill
+|-immune|p1b: Excadrill
+|
+|upkeep
+|turn|3
+|
+|t:|1798223753
+|move|p2a: Raichu|Zap Cannon|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p1b: Excadrill|High Horsepower|p2b: Kingambit|[miss]
+|-miss|p1b: Excadrill|p2b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Excadrill
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|
+|upkeep
+|
+|t:|1798223756
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Excadrill|25/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|4
+|
+|t:|1798223758
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Raichu|Focus Blast|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Excadrill|High Horsepower|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|
+|upkeep
+|
+|t:|1798223761
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1798223764
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Staraptor|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|48/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798223765
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|turn|6
+|
+|t:|1798223768
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Excadrill|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Staraptor|159/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798223770
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Excadrill|Rock Slide|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798223772
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Excadrill|Rock Slide|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|61/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798223774
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Excadrill|Iron Head|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798223776
+|move|p2b: Staraptor|Brave Bird|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2b: Staraptor|45/189|[from] Recoil
+|
+|win|StockvishSalamence

@@ -1,0 +1,195 @@
+|t:|1798222522
+|gametype|doubles
+|player|p1|Opponent|1|1844
+|player|p2|StockvishSalamence|1|1890
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798222530
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798222535
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|95/100
+|move|p1b: Raichu|Fake Out|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|cant|p1a: Heatran|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798222541
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|67/100
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|54/150
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|91/150 par|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798222547
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|70/100
+|move|p2a: Raichu|Focus Blast|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|3/150 par
+|
+|upkeep
+|
+|t:|1798222547
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798222553
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1798222554
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798222559
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-status|p1a: Basculegion|par
+|move|p1a: Basculegion|Last Respects|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798222559
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|6
+|
+|t:|1798222564
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|51/100
+|-damage|p2a: Staraptor|160/189|[from] Recoil
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|70/189
+|
+|upkeep
+|turn|7
+|
+|t:|1798222568
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|26/189
+|move|p2a: Staraptor|Brave Bird|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798222569
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|67/100
+|turn|8
+|
+|t:|1798222572
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Kingambit|146/207
+|
+|upkeep
+|turn|9
+|
+|t:|1798222575
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|8/100
+|-enditem|p1b: Primarina|Sitrus Berry|[eat]
+|-heal|p1b: Primarina|32/100|[from] item: Sitrus Berry
+|move|p1b: Primarina|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|88/207
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|10
+|
+|t:|1798222577
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798222579
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishSalamence

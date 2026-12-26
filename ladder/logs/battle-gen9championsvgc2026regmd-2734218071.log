@@ -1,0 +1,178 @@
+|t:|1798199107
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1967
+|player|p2|Opponent|169|2009
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798199115
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|195/195
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798199117
+|switch|p2b: Metagross|Metagross, L50|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Throat Chop|p1a: Salamence
+|-damage|p1a: Salamence|139/172
+|-start|p1a: Salamence|Throat Chop|[silent]
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1b: Rillaboom|High Horsepower|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|31/100
+|
+|-heal|p2b: Metagross|36/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798199120
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Salamence|Draco Meteor|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-heal|p2b: Metagross|42/100|[from] Grassy Terrain
+|-end|p1a: Salamence|Throat Chop|[silent]
+|upkeep
+|turn|3
+|
+|t:|1798199122
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Sneasler|19/100
+|-damage|p2b: Metagross|21/100
+|move|p2a: Sneasler|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|99/172
+|-damage|p1b: Rillaboom|167/195
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Metagross|Steel Roller|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1798199124
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|turn|4
+|
+|t:|1798199127
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|1/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798199127
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|5
+|
+|t:|1798199129
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Indeedee|Expanding Force|p1a: Salamence|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798199131
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/171
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Indeedee|Expanding Force|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798199132
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|7
+|
+|t:|1798199134
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|59/172
+|move|p2b: Indeedee|Expanding Force|p1a: Salamence|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|turn|8
+|
+|t:|1798199136
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

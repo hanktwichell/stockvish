@@ -1,0 +1,162 @@
+|t:|1798214276
+|gametype|doubles
+|player|p1|Opponent|266|2003
+|player|p2|StockvishDragonite|170|2160
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798214284
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798214288
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Kingambit|Sucker Punch|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|117/207
+|-damage|p2b: Ceruledge|142/178
+|
+|upkeep
+|
+|t:|1798214288
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798214291
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|71/207
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|44/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ceruledge|103/178
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798214293
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|turn|3
+|
+|t:|1798214295
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Sylveon|Yawn|p2a: Glimmora
+|-start|p2a: Glimmora|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798214295
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798214298
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Sneasler|Gunk Shot|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|33/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|77/178|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|11/100
+|-heal|p2b: Ceruledge|147/178|[from] drain|[of] p1a: Sneasler
+|
+|-end|p2a: Glimmora|move: Yawn|[silent]
+|-status|p2a: Glimmora|slp
+|upkeep
+|turn|5
+|
+|t:|1798214301
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|cant|p2a: Glimmora|slp
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|49/100
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1b: Sylveon
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|6
+|
+|t:|1798214303
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|cant|p2a: Glimmora|slp
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Glimmora|109/159 slp
+|-damage|p2b: Ceruledge|139/178
+|
+|-end|p2b: Ceruledge|move: Yawn|[silent]
+|-status|p2b: Ceruledge|slp
+|upkeep
+|turn|7
+|
+|t:|1798214305
+|cant|p2b: Ceruledge|slp
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|-curestatus|p2a: Glimmora|slp|[msg]
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798214307
+|cant|p2b: Ceruledge|slp
+|move|p1b: Sylveon|Protect||[still]
+|-fail|p1b: Sylveon
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|win|StockvishDragonite

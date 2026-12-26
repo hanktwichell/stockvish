@@ -1,0 +1,155 @@
+|t:|1798203030
+|gametype|doubles
+|player|p1|Opponent|102|1822
+|player|p2|Stockvishy|266|1865
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798203039
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798203041
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|36/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Arcanine|147/202
+|-damage|p2b: Kingambit|158/207
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Arcanine|Head Smash|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798203043
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798203045
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2a: Arcanine|Extreme Speed|p1a: Rillaboom
+|-damage|p1a: Rillaboom|80/100
+|move|p1b: Staraptor|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|11/202
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|54/100
+|-damage|p2b: Rillaboom|187/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|60/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|23/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|199/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798203047
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|move|p2a: Arcanine|Extreme Speed|p1b: Staraptor
+|-damage|p1b: Staraptor|65/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1b: Staraptor|Brave Bird|p2b: Salamence
+|-damage|p2b: Salamence|97/172
+|-damage|p1b: Staraptor|52/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798203048
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/204
+|turn|4
+|
+|t:|1798203050
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|178/204
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|8/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p1a: Rillaboom|14/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|190/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798203052
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|166/204
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Staraptor
+|move|p2a: Rillaboom|Wood Hammer|p1: Rillaboom|[notarget]
+|-fail|p2a: Rillaboom
+|
+|-heal|p2a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798203052
+|switch|p1a: Regidrago|Regidrago, L50|36/100
+|turn|6
+|
+|t:|1798203055
+|move|p1a: Regidrago|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|51/204
+|-unboost|p1a: Regidrago|spa|2
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

@@ -1,0 +1,155 @@
+|t:|1798207965
+|gametype|doubles
+|player|p1|Opponent|169|1726
+|player|p2|Stockvishy|266|1832
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798207973
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|196/196
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798207976
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Earthquake|p2b: Pelipper|[spread] p2a
+|-immune|p2b: Pelipper
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|74/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|55/100
+|move|p2b: Pelipper|Weather Ball|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|42/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798207979
+|move|p1b: Dondozo|Wave Crash|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|-damage|p1b: Dondozo|38/100|[from] Recoil
+|move|p2b: Pelipper|Hurricane|p1b: Dondozo
+|-damage|p1b: Dondozo|19/100
+|-start|p1b: Dondozo|confusion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|25/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798207981
+|switch|p2a: Golisopod|Golisopod, L50, M|182/182
+|turn|3
+|
+|t:|1798207984
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|-activate|p1b: Dondozo|confusion
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Pelipper|Hurricane|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Golisopod|Leech Life|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|31/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798207987
+|-activate|p1b: Dondozo|confusion
+|move|p1b: Dondozo|Wave Crash|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1b: Dondozo|5/100|[from] Recoil
+|move|p2b: Pelipper|Hurricane|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798207987
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798207990
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Pelipper|Hurricane|p1b: Golisopod
+|-damage|p1b: Golisopod|66/100
+|-start|p1b: Golisopod|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798207992
+|-activate|p1b: Golisopod|confusion
+|move|p1b: Golisopod|Sucker Punch|p2b: Pelipper
+|-damage|p2b: Pelipper|102/166
+|move|p1a: Tatsugiri|Draco Meteor|p2b: Pelipper
+|-damage|p2b: Pelipper|6/166
+|-unboost|p1a: Tatsugiri|spa|2
+|move|p2b: Pelipper|Hurricane|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|58/100
+|-start|p1a: Tatsugiri|confusion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798207995
+|-activate|p1b: Golisopod|confusion
+|move|p1b: Golisopod|Sucker Punch|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|win|Opponent

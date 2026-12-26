@@ -7,6 +7,9 @@
  * time of a simulated game. Here each effect's handler names are listed once, and a Pokémon with
  * nothing for an event is passed over. test/ps-fast.ts plays the same games both ways.
  *
+ * findEventHandlers below follows Showdown's own (sim/battle.ts): MIT License, Copyright (c) 2011-2026
+ * Guangcong Luo and other contributors; the licence is in node_modules/pokemon-showdown/LICENSE.
+ *
  * Importing this module turns it on. Whatever makes battles does (calc.ts, state.ts), so it's on in
  * the browser build too, which has its own ps.ts (web-src/ps-web.ts).
  */

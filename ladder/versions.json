@@ -609,8 +609,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "cautious",
       "start": "2026-12-25T04:41:21Z",
-      "end": null,
+      "end": "2026-12-25T10:48:14Z",
       "why": "125-71 on the ladder, second best"
+     },
+     {
+      "arm": "ace4",
+      "team": "Team S (ladder Snow); Dragonite spreads",
+      "style": "cautious",
+      "start": "2026-12-25T10:48:14Z",
+      "end": null,
+      "why": "the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games"
      }
     ]
    }
@@ -816,7 +824,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.8",
    "start": "2026-12-24T11:00:16Z",
-   "end": null,
+   "end": "2026-12-25T12:28:42Z",
    "accounts": [
     "StockvishTyranitar",
     "Stockvishy"
@@ -852,7 +860,7 @@
       "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-25T05:36:19Z",
-      "end": null,
+      "end": "2026-12-25T12:28:42Z",
       "why": "with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games"
      }
     ]
@@ -872,7 +880,21 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 899 of 1,600 simulator games with closed sheets against v1.8 with the same fixes (56.2 ± 2.4%), and 568 of 1,000 with open sheets against v1.8. With open sheets Salamence v1.0 is still ahead: v1.9 won 43.3 ± 4.4% of 480 games.",
-   "notes": "Best of three from Dec 25, as the owner asked, with v1.8’s memory of opponents; the normal ladder follows when v1.8’s round is over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83)."
+   "notes": "Took over from v1.8 on Dec 25, as the owner asked, with its memory of opponents: best of three first, the normal ladder when v1.8’s round was over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83).",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-25T12:28:42Z",
+      "end": null,
+      "why": "v1.8 went 167-83 with this team, a performance of 1891 ± 47, so the two versions can be compared"
+     }
+    ]
+   }
   },
   {
    "version": "salamence-1.0",
@@ -953,11 +975,35 @@
       "team": "Team A Fake Out (forge)",
       "style": "its own",
       "start": "2026-12-25T08:01:43Z",
-      "end": null,
+      "end": "2026-12-25T13:04:43Z",
       "why": "Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams"
+     },
+     {
+      "arm": "ace2",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-25T13:04:43Z",
+      "end": null,
+      "why": "27-21 in its games against Dragonite v1.7 so far"
      }
     ]
    }
+  },
+  {
+   "version": "salamence-1.2",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.2",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "9752890",
+   "player": "v1.1 that remembers its opponents: what they brought and led, how its own plans did against them and how they opened. Its team preview learns from its own searches, and its guesses at hidden sets agree with the item, ability and move odds. Same neural network",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: one team",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.2 won 719 and v1.1 won 660: 4.9 points better (95%: 1.3 to 8.5).",
+   "notes": "Not started yet."
   },
   {
    "version": "pilots",
@@ -1229,6 +1275,21 @@
    "date": "2026-12-25T08:01:43Z",
    "takes_effect": "now",
    "change": "Salamence v1.1 takes over from v1.0, as the owner asked. StockvishSalamence, round 1: Team A Fake Out (forge), its own, for 250 games (Dragonite v1.8 played this team at 182-68, a performance of 1972 ± 49: the same team shows how much of the difference between the two engines is the teams)."
+  },
+  {
+   "date": "2026-12-25T10:48:14Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 4: Team S (ladder Snow); Dragonite spreads, cautious, for 250 games (the same team and style as the round before, now with Dragonite’s own spreads, which won 3.5 ± 1.2 points more over 16 teams in simulated games)."
+  },
+  {
+   "date": "2026-12-25T12:28:42Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.9 takes over from v1.8, as the owner asked. StockvishTyranitar, round 1: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.8 went 167-83 with this team, a performance of 1891 ± 47, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-25T13:04:43Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Recommended S (ladder Snow), its own, for 250 games (27-21 in its games against Dragonite v1.7 so far)."
   }
  ]
 }

@@ -1,0 +1,190 @@
+|t:|1798194637
+|gametype|doubles
+|player|p1|Opponent|102|1965
+|player|p2|StockvishTyranitar|170|2078
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798194645
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|195/195
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798194648
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798194650
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|171/171
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago|[miss]
+|-miss|p2a: Salamence|p1a: Regidrago
+|move|p1b: Salamence|Double-Edge|p2a: Salamence
+|-damage|p2a: Salamence|63/172
+|-damage|p1b: Salamence|78/100|[from] Recoil
+|move|p1a: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/171
+|faint|p2a: Salamence
+|
+|-heal|p2b: Arcanine|11/171|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798194653
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798194656
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Arcanine|Head Smash|p1b: Indeedee
+|-damage|p1b: Indeedee|27/100
+|-damage|p2b: Arcanine|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p2b: Arcanine
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|9/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|67/207
+|
+|upkeep
+|
+|t:|1798194656
+|switch|p2b: Rillaboom|Rillaboom, L50, F|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798194658
+|switch|p1b: Salamence|Salamence-Mega, L50, M|78/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|59/100
+|-damage|p2b: Rillaboom|184/195|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|7/100
+|-damage|p2a: Kingambit|47/207|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Rillaboom|195/195|[from] Grassy Terrain
+|-heal|p1a: Regidrago|15/100|[from] Grassy Terrain
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798194661
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|44/195
+|-unboost|p1a: Regidrago|spa|2
+|
+|-heal|p1a: Regidrago|21/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/195|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798194663
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom
+|-damage|p2b: Rillaboom|37/195
+|move|p2b: Rillaboom|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p2b: Rillaboom|49/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798194664
+|switch|p1a: Indeedee|Indeedee-F, L50, F|27/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|7
+|
+|t:|1798194667
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Salamence|Tailwind||[still]
+|-fail|p1b: Salamence
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|79/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798194669
+|switch|p1a: Indeedee|Indeedee-F, L50, F|27/100
+|move|p1b: Salamence|Tailwind||[still]
+|-fail|p1b: Salamence
+|move|p2b: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|17/195|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798194670
+|switch|p1a: Sneasler|Sneasler, L50, F|79/100
+|turn|9
+|
+|t:|1798194673
+|move|p1b: Salamence|Tailwind||[still]
+|-fail|p1b: Salamence
+|move|p1a: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|
+|win|Opponent

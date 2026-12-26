@@ -1,0 +1,144 @@
+|t:|1798218441
+|gametype|doubles
+|player|p1|Stockvishy|266|1925
+|player|p2|Opponent|1|1936
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798218449
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798218455
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|3/100
+|move|p2a: Golisopod|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798218461
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|65/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p2a: Primarina|71/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798218461
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798218466
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|124/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina|[spread] p2b
+|-miss|p1a: Dragonite|p2a: Primarina
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|52/100
+|-status|p2b: Rillaboom|brn
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p1b: Sneasler|133/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|58/100 brn|[from] Grassy Terrain
+|-heal|p2a: Primarina|77/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|83/100|[from] item: Leftovers
+|-damage|p2b: Rillaboom|52/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798218472
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p1a: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|11/100 brn
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler|[miss]
+|-miss|p2b: Rillaboom|p1b: Sneasler
+|
+|-heal|p1b: Sneasler|142/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|17/100 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|11/100 brn|[from] brn
+|upkeep
+|
+|t:|1798218473
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|3/100
+|turn|5
+|
+|t:|1798218476
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dragonite
+|-resisted|p1a: Dragonite|2
+|-damage|p1a: Dragonite|165/168
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Dragonite|Dragon Pulse|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|-heal|p1b: Sneasler|151/155|[from] Grassy Terrain
+|-heal|p2a: Golisopod|9/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798218478
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Golisopod|Sucker Punch|p1a: Dragonite
+|-damage|p1a: Dragonite|100/168
+|move|p1a: Dragonite|Dragon Pulse|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|Stockvishy

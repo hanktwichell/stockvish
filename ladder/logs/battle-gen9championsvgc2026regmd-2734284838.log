@@ -1,0 +1,218 @@
+|t:|1798214079
+|gametype|doubles
+|player|p1|Opponent|170|1862
+|player|p2|Stockvishy|266|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|teampreview|4
+|
+|t:|1798214088
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798214094
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Incineroar|Fake Out|p2a: Charizard
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|109/155
+|move|p1b: Regidrago|Dragon Energy|p2a: Charizard|[spread] p2a,p2b
+|-crit|p2a: Charizard
+|-supereffective|p2b: Garchomp|1
+|-enditem|p2b: Garchomp|Haban Berry|[eat]
+|-enditem|p2b: Garchomp|Haban Berry|[weaken]
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Garchomp|32/185
+|faint|p2a: Charizard
+|move|p2b: Garchomp|Dragon Claw|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|32/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798214097
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|2
+|
+|t:|1798214099
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|185/224
+|-damage|p2b: Archaludon|157/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Incineroar|Parting Shot|p2a: Farigiraf
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2a: Farigiraf|spa|1
+|
+|t:|1798214104
+|switch|p1a: Charizard|Charizard, L50, M|100/100|[from] Parting Shot
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|169/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798214109
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|move|p2a: Farigiraf|Psychic|p1a: Charizard
+|-damage|p1a: Charizard|80/100
+|move|p2b: Archaludon|Snarl|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Charizard|70/100
+|-damage|p1b: Incineroar|94/100
+|-unboost|p1a: Charizard|spa|1
+|-unboost|p1b: Incineroar|spa|1
+|move|p1a: Charizard|Weather Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|61/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|73/197|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798214114
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|3/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Incineroar|83/100|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Charizard|Heat Wave|p2b: Archaludon|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798214114
+|switch|p2b: Garchomp|Garchomp, L50, F|32/185
+|turn|5
+|
+|t:|1798214117
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Incineroar|Darkest Lariat|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798214119
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|7/100
+|move|p1a: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Farigiraf|136/224
+|-damage|p2b: Garchomp|4/185
+|move|p1b: Incineroar|Parting Shot|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-unboost|p2b: Garchomp|spa|1
+|
+|t:|1798214127
+|switch|p1b: Regidrago|Regidrago, L50|32/100|[from] Parting Shot
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798214132
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|6/100
+|move|p1a: Charizard|Weather Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1b: Regidrago|Dragon Pulse|p2a: Farigiraf
+|-damage|p2a: Farigiraf|31/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|87/224|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|8
+|
+|t:|1798214135
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798214140
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|70/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|9
+|
+|t:|1798214145
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Primarina|Moonblast|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Charizard|Weather Ball|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798214148
+|move|p2a: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|80/100
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|move|p1b: Charizard|Weather Ball|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent
