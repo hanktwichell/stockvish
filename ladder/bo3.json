@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T00:32:28.176Z",
+ "updated": "2026-12-26T00:32:54.147Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734462132",
@@ -186,6 +186,69 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734461758"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734461120",
+   "date": "2026-12-26T00:26:22.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "salamence-1.2",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1514,
+   "ratingAfter": null,
+   "oppRating": 1436,
+   "opp": "6ef73d5159",
+   "oppBot": null,
+   "oppTeam": [
+    "Raichu",
+    "Incineroar",
+    "Garchomp",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Tyranitar",
+      "Rillaboom",
+      "Sneasler",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Incineroar",
+      "Basculegion",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734461121"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Tyranitar",
+      "Rillaboom",
+      "Excadrill",
+      "Sneasler"
+     ],
+     "oppBrought": [
+      "Incineroar",
+      "Kingambit",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734462125"
     }
    ]
   },
