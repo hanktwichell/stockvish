@@ -71,10 +71,10 @@ def held(limit=16000):
         for k, d in enumerate(a.data):
             if not len(src[k][2]):
                 continue
-            r = draw(k, 1, limit); A = []
+            r = draw(k, 1, limit); A = []; full = 'opt' in r.dtype.names
             for i in range(0, len(r), 2000):
-                lv, lp, w, la, v, _ = losses(net, batch(T, r[i:i + 2000]), 0.0)
-                A.append((lv, lp.sum(1), w.sum(1), la, torch.sigmoid(v[:, 0])))
+                lv, lp, w, la, v, _ = losses(net, batch(T, r[i:i + 2000]), 0.0, full)
+                A.append((lv, lp.sum(1) if full else 0 * lv, w.sum(1) if full else 0 * lv, la, torch.sigmoid(v[:, 0])))
             lv, lp, w, la, p = (torch.cat(x).numpy() for x in zip(*A))
             t = r['turn']; ph = {n: round(float(lv[m].mean()), 4) for n, m in (('t1', t <= 1), ('t2-4', (t > 1) & (t < 5)), ('t5+', t >= 5)) if m.any()}
             out[os.path.basename(d)] = dict(value=round(float(lv.mean()), 4), policy=round(float(lp.sum() / max(1, w.sum())), 4), aux=round(float(la.mean()), 4), **ph)
@@ -84,8 +84,8 @@ def held(limit=16000):
 t0 = time.time(); run = {}
 for step in range(a.steps):
     k = rng.choice(len(src), p=prob)
-    b = batch(T, draw(k, 0, a.bs), tuple(rng.integers(0, 2, 4)))
-    pol = rng.random() >= a.valonly
+    b_ = draw(k, 0, a.bs); b = batch(T, b_, tuple(rng.integers(0, 2, 4)))
+    pol = rng.random() >= a.valonly and 'opt' in b_.dtype.names
     with torch.autocast('cpu', dtype=torch.bfloat16, enabled=not a.f32):
         lv, lp, w, la, _, _ = losses(net, b, a.lam, pol)
     loss = lv.mean() + a.aux * la.mean() + (a.pw * lp.sum() / w.sum().clamp(min=1) if pol else 0)

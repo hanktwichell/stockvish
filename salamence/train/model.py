@@ -24,8 +24,10 @@ class Tables:
         self.dtype = np.dtype(self.dtype.descr + ([('pad', 'u1', (pad,))] if pad else []))
         assert self.dtype.itemsize == T.SIZE
 
+        self.lite = np.dtype([x for x in self.dtype.descr if x[0] not in ('opt', 'mix', 'pad')])   # `gen`'s records for the win chance alone
+
     def open(self, path):
-        return np.memmap(path, dtype=self.dtype, mode='r')
+        return np.memmap(path, dtype=self.lite if path.endswith('.val') else self.dtype, mode='r')
 
 
 REL = 48
@@ -51,6 +53,9 @@ def batch(T, r, swap=(0, 0, 0, 0)):
         for x, s in enumerate((v, 1 - v)):
             if swap[s]:
                 field[:, v, 42 + 2 * x:44 + 2 * x] = field[:, v, [43 + 2 * x, 42 + 2 * x]]
+    y = dict(ids=ids, stat=stat, dyn=dyn, field=field, alive=alive, value=t(r['value'].copy()), outcome=t(r['outcome'].copy()), weight=t(r['weight'].copy()), turn=t(r['turn'].copy()))
+    if 'opt' not in r.dtype.names:
+        return y
     # options, flat: only those that exist, side by side, slot 0's then slot 1's
     B = len(r); nopt = r['nopt'].astype(np.int64); n = int(nopt.max())
     kn = r['known'].astype(np.int64); mi = r['mix']['i'].astype(np.int64); mp = r['mix']['p'].astype(np.float32) / 65535
@@ -79,7 +84,7 @@ def batch(T, r, swap=(0, 0, 0, 0)):
     A = at.reshape(-1, 2, n)[side]
     p0, p1 = A[seg, 0, i0], A[seg, 1, i1]
     clash = ((f[p0, 1] > .5) & (f[p1, 1] > .5) & (tg[p0] == tg[p1])) | ((f[p0, 3] > .5) & (f[p1, 3] > .5))
-    y = np.zeros(len(seg), np.float32); st = np.concatenate([[0], np.cumsum(n0 * n1)])[:-1] if len(side) else np.zeros(0, int)
+    y_ = y; y = np.zeros(len(seg), np.float32); st = np.concatenate([[0], np.cumsum(n0 * n1)])[:-1] if len(side) else np.zeros(0, int)
     M = mi.reshape(-1, mi.shape[2], 2)[side]; Q = mp.reshape(-1, mp.shape[2])[side]
     np.add.at(y, (st[:, None] + M[..., 0] * n1[:, None] + M[..., 1]).reshape(-1), Q.reshape(-1))
     K = kn.reshape(-1, 2)[side]; full = Q.sum(1) > .5
@@ -87,8 +92,7 @@ def batch(T, r, swap=(0, 0, 0, 0)):
     keep = ~clash
     p0, p1, seg, y, fit = p0[keep], p1[keep], seg[keep], y[keep], fit[keep]
     L = lambda x: torch.from_numpy(np.ascontiguousarray(x))
-    return dict(ids=ids, stat=stat, dyn=dyn, field=field, alive=alive, of=L(f), om=L(o['m'].astype(np.int64)), otk=L((bi * 2 + si) * 9 + tg), oseg=L(bi * 2 + si), osl=L((bi * 2 + si) * 2 + slot), p0=L(p0), p1=L(p1), seg=L(seg), y=L(y), fit=L(fit), full=L(full), side=L(side), known=L(K), i=(L(i0[keep]), L(i1[keep])),
-                value=t(r['value'].copy()), outcome=t(r['outcome'].copy()), weight=t(r['weight'].copy()), turn=t(r['turn'].copy()))
+    return dict(y_, of=L(f), om=L(o['m'].astype(np.int64)), otk=L((bi * 2 + si) * 9 + tg), oseg=L(bi * 2 + si), osl=L((bi * 2 + si) * 2 + slot), p0=L(p0), p1=L(p1), seg=L(seg), y=L(y), fit=L(fit), full=L(full), side=L(side), known=L(K), i=(L(i0[keep]), L(i1[keep])))
 
 
 class Net(nn.Module):
