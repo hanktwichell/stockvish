@@ -439,3 +439,20 @@ hours after. At that pace the round to 250 each takes days, so v1.5 doesn't wait
 **Direction.** With closed sheets v1.2 scores as with open ones against the same two engines (56.1 and 55.2 against 56.5 and 56.1), so what is hidden no longer costs much there. What is left is judgement. Self-play stopped at round 9 after three
 rounds without a gain, but each had at most 90,000 games and a test of ±3.6 points. For v1.5: several times the games, with today's damage estimates, today's ladder teams and our own in the pool, more
 starts nobody would pick (the preview compares 8,100 of them and self-play showed mostly the good ones), and tests of ±1.5.
+
+**What v1.5 must do** (set at 20:15 UTC, before any of its matches): (a) beat v1.4 in the simulator on the development teams, the 95% interval clear of 50%; (b) win at least v1.4's 715 of the same 1,200 games on
+`final2` against the newest two (same seed, pairs and settings), without faults. Failing either, v1.4 stays on the ladder.
+
+**Round 10, first half** (300,000 games by r8, 15:47-17:42 UTC, about 45 a second): 3.09 million positions to train on, 0.16 million held out by game (0.96 million with policies). 12% of teams our own 22, 25% the 1,621 of ladder
+opponents, the rest the old pool; 30% of previews drawn blindly; r8's `td` targets worked out while playing. 8,000 steps of 2,048 at 1e-3.
+
+| Network | From | Held-out loss of the result, last part (full / value-only records) | Against r8, 48 steps a move, given leads |
+|---|---|---|---|
+| r8 | | 0.3701 / 0.3804 | |
+| `a64` (64 wide, two deep) | r8 | 0.3664 / 0.3763 (-0.004 ± 0.003) | **52.4% ± 1.2** (4,000 games) |
+| `a128` (128 wide, three deep) | c128 | 0.3551 / 0.3654 (-0.015 ± 0.005) | **53.4% ± 1.8** (2,000 games) |
+
+The first gain of the main network since round 8. At equal time (500 ms, one thread) `a128` against `a64`: 48.0% ± 2.2 (1,400 games): it judges better by four times as much as `a64` gained, and its double cost a position eats
+that. So `a64` plays on. Averaging r8 and c128 had been worth 0.004-0.006 of loss, less than training `a128` further.
+
+Next: 300,000 more games by `a64`; `pvnet=FILE`, another network for the team preview alone, where time is plentiful (all the arena numbers above start from given leads and say nothing of the preview).
