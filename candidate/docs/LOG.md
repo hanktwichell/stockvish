@@ -611,3 +611,26 @@ A match of 1,800 games sees 3 points four times in five. For ideas worth 1 point
 - The control is off by two of its standard errors with one judge of three. It is zero by construction, so I take that for chance, and will run the control again beside every use.
 - For the same machine time its interval is about 2.5 times narrower than a match's.
 - **Learned on the way: the same search, run twice on the same position, plays a different move in half of all decisions.** Among equal engines much of the game is a guessing game, and which of the near-equal moves is right depends on what the other side happened to choose. That is one more reason why better judging and deeper looking move the score so little.
+
+### Lever 3's check: FAILED its rule, closed without a match (23:47 UTC; written 23:49 UTC)
+3,000 positions, 24,000 searched games, one run without interruption (22:13 to 23:47), 3,000 whole lines and records, no unfinished game. Command: `python3 lab/truth.py results/phase1/truth/t23.txt 4 r8 J0 J0.5 n122`; output beside it.
+
+| Judge | Typical error, all games | Squared error against r8 (97.5%) | The same on Salamence's games alone (95%) |
+|---|---|---|---|
+| r8 (today's) | **14.8 points** [14.0, 15.6] | | |
+| `J0` | 14.2 | -8% [-14, -2] | -7% [-13, -1] |
+| `J0.5` | 14.0 | -11% [-14, -8] | -9% [-12, -6] |
+| n122 (Metagross) | 14.1 | -10% [-18, -1] | -11% [-18, -3] |
+| r8 with n122 | 13.6 | **-16%** [-20, -11] | -14% [-19, -11] |
+| r8, n122 and `J0` | 13.4 | **-18%** [-22, -14] | -16% [-20, -13] |
+
+- The rule wanted 25% and twice `J0.5`'s gain (22%). Neither average reaches either, on all games or on Salamence's alone. **Teaching one network by several is closed.** No match was played, so by the manager's word it isn't a third failed lever.
+- Averaging across families does help the judge (clear of zero everywhere), more than any one network. Measured by what `J0.5` was worth (11% less error, +1.1 ± 2.0 points in games) it could give one or two points at best.
+- Expected: 10 to 15% better, 2 in 3 to close. It was 16 to 18% and closed.
+
+**What I did not expect: every judge we have is about 14 points wrong about how strong games end.** The question behind the check was whether better judges are dead. They are not: the limit was 4 points, and r8 is at 14.8.
+- It isn't one engine's style. The part of r8's error that Salamence's games and Metagross's games share, free of dice, is **14.0 points** [13.1, 15.0]; n122's is 13.3. The two players' own truths are only 9.4 apart.
+- It isn't boldness: sharpening or flattening r8's numbers changes nothing, and they are right on average (it says 25%, they win 24%; 75%, 75%).
+- **Openings are worst.** How strong games end differs by 25.1 points from one opening to the next; r8's numbers only by 18.2. So it misses about half of what decides a game once the leads are on the field.
+- Lever 2 taught the judge how *quick* games end. That took its error there from 8.5 to 6.8 points, but here only from 14.8 to 14.0. So explanation (a) holds at least in part: quick games were mostly the wrong truth.
+- Caution: this error may hold things no judge can learn at a useful price, for instance which of several near-equal moves both engines happen to like. And a one-second search already repairs part of it by looking ahead; how much isn't known. That is measured next.
