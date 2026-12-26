@@ -330,3 +330,38 @@ No fallbacks. One choice was refused for a reason the player couldn't see ("trap
 (9.0 s, 8.5 s) were both the first after a program started. This was the fourth time these 79 teams were played in a final match. Nothing was tuned on them.
 
 **The ladder on v1.2, so far (03:30 UTC):** 73-41 with Team S snow, 64%, where v1.1 won 142 of 250 (57%). It has not played since 02:25.
+
+## Version 1.4: what ladder opponents bring (Dec 26)
+
+**A model of their picks** (`src/habit.rs`, `train/habit.py`, `nets/habit.json`). v1.3 expects at preview a strong player who isn't exact, moved by earlier games.
+Fitted instead on 13,673 ladder games: each of the 90 options from its weight in the network's preview game, its win chance against our mix and against a plan at random,
+and small vectors per species (whom it leads with, sits beside, what it makes of the two teams). Mean log chance of what they showed (all four as far as seen / the leads):
+
+| | Late (1,860 games) | New opponents (1,333) |
+|---|---|---|
+| blind | -4.41 / -2.71 | -4.36 / -2.71 |
+| v1.3's idea | -4.07 / -2.46 | -4.14 / -2.55 |
+| **the pick model** | **-3.10 / -1.87** | **-3.65 / -2.28** |
+
+The size and epoch were picked on these two sets, four sizes and 16 epochs.
+
+**With the memory of earlier games** (Salamence's 413 late games, all four): v1.3's way (own games, `mw=0.9/4`) -2.94; games of all our engines and
+`mw=0.9/8@0.8` -2.32; the pick model as well, and earlier games trusted from 6 on (12 before) **-2.17**.
+
+**What that is worth**, by the network's own win chance of our pick against what they did bring (`bin/pick odds=`), points a game more than v1.3's way:
+
+| | Late | Salamence's late games | New | Under 5 own games |
+|---|---|---|---|---|
+| shared memory alone | +1.3 ± 0.3 | +0.7 ± 0.5 | +1.0 ± 0.2 | +0.9 ± 0.4 |
+| pick model and shared memory, lean 0.5 to 0.75 | +1.7 ± 0.3 | +1.0 ± 0.5 | +2.0 ± 0.3 | +2.1 ± 0.6 |
+| **the same, lean 0.5 to 0.9** | **+2.2 ± 0.3** | **+1.4 ± 0.6** | **+2.5 ± 0.3** | **+2.2 ± 0.6** |
+
+Against someone who knew our plan and answered it perfectly the last one would lose 5.6 to 8.0 points to the plain game (v1.3's way 0.9 to 2.3). Judged by our own
+network, like v1.3's numbers: a reason to try it.
+
+Also in v1.4: main's harness as of `1d1c9eba4` and later (a switch in the middle of a turn no longer ends it, items swapped by Trick, likelier stat points from earlier games), and
+four changes for the app that leave play as it was (same 200 simulator games, choice for choice).
+
+**Rule for the development match, set beforehand** (04:50 UTC): v1.3's 600 development games against `dragonite17` (v1.3 won 374, v1.2 372), each side with its own memory of the
+match, as there is no shared one for it. As for v1.3 the change is for ladder opponents, so it only has to do no harm: at least 359 wins (2.5 points under v1.3). Then the final
+match on the locked teams against both engines, on v1.3's games: released if the difference is at most 2.5 points under and its interval reaches 0.

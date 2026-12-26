@@ -4,7 +4,8 @@ use crate::habit::Habit;
 use crate::net::*;
 use crate::past::Past;
 use crate::search::*;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use vgc::clock::Instant;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::sim::{choice::TeamChoice, Ctx};
 use vgc::state::*;
@@ -62,7 +63,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
     // did then (a shift of each of our options' values), and our options carry their earlier results.
     let raw = g.m.clone(); let mut m = raw.clone();
-    let trust = past.map_or(0.0, |x| x.trust()).max(if habit.is_some() { p.wont } else { 0.0 }); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
+    let trust = past.map_or(0.0, |x| x.trust(p.pgames, p.pmost)).max(if habit.is_some() { p.wont } else { 0.0 }); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
     let sign = if me == 0 { 1.0 } else { -1.0 };
     // what a strong player would do without being exact, from the game as it stands
     let loose = |g: &Game, m: &[f32]| -> (Vec<f32>, Vec<f32>) {
@@ -76,7 +77,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
         let foe = 1 - me; let vs = |w: &dyn Fn(usize) -> f32| -> Vec<f32> { (0..n[foe]).map(|q| if me == 0 { 1.0 - (0..n[0]).map(|i| w(i) * raw[i * k + q]).sum::<f32>() } else { (0..k).map(|j| w(j) * raw[q * k + j]).sum::<f32>() }).collect() };
         let (x, y) = (vs(&|i| g.mix[me][i]), vs(&|_| 1.0 / n[me] as f32)); h.odds(&worlds[0].1, foe, &a[foe], &g.mix[foe], [&x, &y])
     });
-    let expect = |g: &Game, m: &[f32]| -> Vec<f32> { let b = wont.clone().unwrap_or_else(|| loose(g, m).1); match past.filter(|x| x.n > 0.0) { Some(x) => x.theirs(&a[1 - me], &b), None => b } };
+    let expect = |g: &Game, m: &[f32]| -> Vec<f32> { let b = wont.clone().unwrap_or_else(|| loose(g, m).1); match past.filter(|x| x.n > 0.0) { Some(x) => x.theirs(&a[1 - me], &b, p.pgames), None => b } };
     let play = |g: &mut Game, m: &[f32], iters: usize| -> f32 {
         let h = if trust > 0.0 { expect(g, m) } else { vec![] };
         g.m.copy_from_slice(m);
