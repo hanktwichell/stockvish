@@ -1,0 +1,8 @@
+nets/metagross.bin: network n122 of the self-play run of Dec 25, 2026 (sha256 7995213d4e32e4b6...), the engine's default network.
+64 wide, 3 layers. Trained only on Metagross's own self-play games (openings varied with the human-like network of panel2).
+The engine plays its likeliest move by default from commit 173f9665f (MG_SET floor=0.15 gives the old mixing play).
+Measured in real Showdown at 2 s a move and 8 s a preview, dev teams, likeliest-move play, all clean:
+open sheets: Dragonite v1.8 61.1% [58.1, 64.1] (800 games), Tyranitar v1.8 61.8% [57.5, 66.0] (400), Salamence v1.1 47.7% (1,200);
+closed sheets with MG_SET="belief=1:blind=0.3": Dragonite 58.8% [54.4, 63.1] (400), Tyranitar 60.0% [55.9, 64.1] (400), Salamence 50.0% [46.9, 53.1] (800).
+An opponent holding an exact copy of the engine scores about 58% against likeliest-move play (51% against mixing).
+A candidate, not a release: see docs/LOG.md and docs/FINAL_TEST.md.

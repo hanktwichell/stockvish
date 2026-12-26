@@ -1,0 +1,29 @@
+[package]
+name = "metagross"
+version = "0.1.0"
+edition = "2021"
+description = "Stockvish Metagross: a VGC doubles engine written from scratch on the shared simulator"
+license = "MIT"
+
+[lib]
+name = "metagross"
+path = "src/lib.rs"
+
+[[bin]]
+name = "metagross-engine"
+path = "src/main.rs"
+
+[features]
+big = []
+
+[dependencies]
+vgc = { path = "../engine" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+debug = 1
+
+[profile.dev]
+opt-level = 1
