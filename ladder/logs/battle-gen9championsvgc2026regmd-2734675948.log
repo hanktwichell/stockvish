@@ -1,0 +1,137 @@
+|t:|1798294612
+|gametype|doubles
+|player|p1|Stockvishy|266|1806
+|player|p2|Opponent|102|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798294632
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1798294657
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Raichu|Fake Out|p1b: Whimsicott
+|-crit|p1b: Whimsicott
+|-damage|p1b: Whimsicott|115/137
+|cant|p1b: Whimsicott|flinch
+|move|p1a: Charizard|Weather Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Charizard|89/155
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294659
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798294677
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|56/100
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Charizard|47/155
+|-damage|p1b: Regidrago|161/277
+|-status|p1b: Regidrago|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Regidrago|144/277 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798294692
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Regidrago|54/277 brn
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1b: Regidrago|27/277 brn|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Regidrago|10/277 brn|[from] brn
+|upkeep
+|
+|t:|1798294694
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798294696
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798294698
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|73/100|[from] Recoil
+|
+|win|Opponent
