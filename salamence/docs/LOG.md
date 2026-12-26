@@ -440,7 +440,7 @@ hours after. At that pace the round to 250 each takes days, so v1.5 doesn't wait
 rounds without a gain, but each had at most 90,000 games and a test of ±3.6 points. For v1.5: several times the games, with today's damage estimates, today's ladder teams and our own in the pool, more
 starts nobody would pick (the preview compares 8,100 of them and self-play showed mostly the good ones), and tests of ±1.5.
 
-**What v1.5 must do** (set at 20:15 UTC, before any of its matches): (a) beat v1.4 in the simulator on the development teams, the 95% interval clear of 50%; (b) win at least v1.4's 715 of the same 1,200 games on
+**What v1.5 must do** (set at 20:07 UTC, before any of its matches): (a) beat v1.4 in the simulator on the development teams, the 95% interval clear of 50%; (b) win at least v1.4's 715 of the same 1,200 games on
 `final2` against the newest two (same seed, pairs and settings), without faults. Failing either, v1.4 stays on the ladder.
 
 **Round 10, first half** (300,000 games by r8, 15:47-17:42 UTC, about 45 a second): 3.09 million positions to train on, 0.16 million held out by game (0.96 million with policies). 12% of teams our own 22, 25% the 1,621 of ladder
