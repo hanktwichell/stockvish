@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1956,
+    "games": 1957,
     "weak": [
      {
       "mon": "Latios",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2963,
+    "games": 2966,
     "weak": [
      {
       "mon": "Armarouge",
@@ -356,9 +356,9 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 109,
-      "l": 48,
-      "pts": 11
+      "w": 110,
+      "l": 49,
+      "pts": 10
      },
      {
       "mon": "Garchomp",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2963,
+    "games": 2966,
     "weak": [
      {
       "mon": "Armarouge",
@@ -548,9 +548,9 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 109,
-      "l": 48,
-      "pts": 11
+      "w": 110,
+      "l": 49,
+      "pts": 10
      },
      {
       "mon": "Garchomp",
@@ -749,9 +749,9 @@
       "pts": 6
      },
      {
-      "mon": "Regidrago",
-      "w": 91,
-      "l": 64,
+      "mon": "Heatran",
+      "w": 105,
+      "l": 62,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2963,
+    "games": 2966,
     "weak": [
      {
       "mon": "Armarouge",
@@ -930,9 +930,9 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 109,
-      "l": 48,
-      "pts": 11
+      "w": 110,
+      "l": 49,
+      "pts": 10
      },
      {
       "mon": "Garchomp",
@@ -1121,15 +1121,15 @@
       "pts": 11
      },
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
-      "pts": 11
-     },
-     {
       "mon": "Kingambit",
       "w": 168,
       "l": 93,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
       "pts": 11
      },
      {
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2963,
+    "games": 2966,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1309,9 +1309,9 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 109,
-      "l": 48,
-      "pts": 11
+      "w": 110,
+      "l": 49,
+      "pts": 10
      },
      {
       "mon": "Garchomp",
@@ -1455,13 +1455,19 @@
     }
    ],
    "foes": {
-    "games": 557,
+    "games": 558,
     "weak": [
      {
       "mon": "Sinistcha",
       "w": 37,
       "l": 39,
       "pts": -10
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 45,
+      "l": 40,
+      "pts": -8
      },
      {
       "mon": "Excadrill",
@@ -1473,12 +1479,6 @@
       "mon": "Golisopod",
       "w": 36,
       "l": 51,
-      "pts": -7
-     },
-     {
-      "mon": "Torkoal",
-      "w": 11,
-      "l": 17,
       "pts": -7
      }
     ],
@@ -1505,7 +1505,7 @@
       "mon": "Regidrago",
       "w": 85,
       "l": 49,
-      "pts": 10
+      "pts": 11
      }
     ]
    },
@@ -2510,10 +2510,10 @@
     ],
     "good": [
      {
-      "mon": "Incineroar",
-      "w": 31,
+      "mon": "Sinistcha",
+      "w": 38,
       "l": 14,
-      "pts": 7
+      "pts": 8
      },
      {
       "mon": "Gholdengo",
@@ -2522,8 +2522,8 @@
       "pts": 7
      },
      {
-      "mon": "Sinistcha",
-      "w": 38,
+      "mon": "Incineroar",
+      "w": 31,
       "l": 14,
       "pts": 7
      },
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T16:30:33.000Z",
+ "trialsTo": "2026-12-26T16:36:56.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3159,7 +3159,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 1995,
+    "rating": 1996,
     "se": 30,
     "w": 176,
     "l": 75
@@ -4017,7 +4017,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1956,
+    "games": 1957,
     "weak": [
      {
       "mon": "Latios",
@@ -4194,7 +4194,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2963,
+    "games": 2966,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4230,9 +4230,9 @@
      },
      {
       "mon": "Basculegion-F",
-      "w": 109,
-      "l": 48,
-      "pts": 11
+      "w": 110,
+      "l": 49,
+      "pts": 10
      },
      {
       "mon": "Garchomp",
@@ -4370,7 +4370,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1956,
+    "games": 1957,
     "weak": [
      {
       "mon": "Latios",
@@ -4540,7 +4540,7 @@
    "w": 128,
    "l": 81,
    "now": {
-    "rating": 1769,
+    "rating": 1770,
     "se": 27,
     "w": 128,
     "l": 81
@@ -4714,9 +4714,9 @@
       "pts": -12
      },
      {
-      "mon": "Torkoal",
-      "w": 19,
-      "l": 28,
+      "mon": "Whimsicott",
+      "w": 44,
+      "l": 59,
       "pts": -11
      }
     ],
@@ -4725,7 +4725,7 @@
       "mon": "Sinistcha",
       "w": 74,
       "l": 20,
-      "pts": 12
+      "pts": 13
      },
      {
       "mon": "Excadrill",
