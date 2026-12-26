@@ -58,6 +58,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
 - **Thinking time.** `ms` on a `best` question is the time the user chose, or a part of it, in any whole number of ms: a Best move is several questions of about 2,000 ms, each with its own `seed`, whose answers the page averages. Nothing about it is one of three fixed depths any more. On closed sheets the questions take turns at the four guesses. The old `share` field is gone.
+- **`spreads`** on a `best` question lists the opponent's likely stat points, `[{species, sets: [{w, evs}]}]`. An engine that doesn't know the field ignores it and plays with the usual points, as the desktop app's own bridge does until it passes them on (`src/engine/spreads-worker.ts` shows how).
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
 - **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
@@ -464,7 +465,7 @@ The question is whether somebody had an engine's help in a match. The method fol
 - **What the player could know.** Open sheets show all but the stat points, and those come out over a match: from how much a hit took, and who moved first.
   - `spread-evidence.ts` reads the same facts. For each Pokémon it weighs the spreads people run by how well they explain every hit and every order seen so far, both teams at once, since a big hit may mean a strong attacker or a frail target.
   - Each decision is judged with what had been seen by then, earlier games of the match included. The player's own points come from the whole match: they knew them all along.
-  - The engine looks twice, once with the likeliest points and once with drawn ones. A play that is only good against one spread isn't "the engine's move".
+  - The engine looks twice, once with the likeliest points and once with drawn ones. A play that is only good against one spread isn't "the engine's move". In fact only the player's own points differ between the two looks: the Engine's worker doesn't read the opponent's from a sheet ([more](#their-stat-points)). Everything here was fitted and tested that way, so it stays until the next refit.
 - **Choice items.** Taking a Pokémon out to choose its move again is a normal human plan, so leaving a lock is one of the facts both models weigh, and the page marks it.
 - **Only clear turns count.** If a Pokémon never got to act, or several choices fit the log (Follow Me drew the move, Encore changed it), the turn is left out. Adding up the chances of several plays would count against the player.
 - **A cap.** No turn counts for more than 8 to 1 either way, since a rebuilt position can be wrong.
@@ -636,6 +637,19 @@ A game's last turn has no screen of choice after it, so nothing is read there bu
 - **An engine sure of the win isn't a win.** Until the game is over the bar stops at 99%.
 - **The score** goes by team, not by side, since players can sit the other way round in the next game. It says "in the games watched", because the page may have joined late.
 
+### Hits and turn orders off the screen
+
+With both teams' sheets, a watched match gives away stat points as a replay does ([Their stat points](#their-stat-points)). `src/engine/watch-hits.ts` turns each turn into the same `Sight`s that people type in on the Battle Assistant.
+
+- **HP shows only between turns.** So a turn has two HP numbers for each Pokémon, and the game's lines between them. A hit counts only if it alone explains what its target lost. For that, every Pokémon's turn must have been read, no other attack can have hit the target, and sandstorm, burns, Leftovers and the like must be known exactly. If an attack could have been aimed two ways, both have to give the same answer.
+- **When in doubt, nothing.** A wrong fact does more harm than ten right ones do good. A turn whose weather, terrain, screens or Trick Room don't end up as the next screen shows them is left out. So is a Pokémon that may have Mega Evolved unread. Moves that swap items or abilities end the reading for that game.
+- **Turn orders are easier.** They come from the order of the lines: moves of the same priority, two switches, two Mega Evolutions.
+- **Both sides are unknown.** Someone who plays knows their own points. Someone who watches knows neither side's, so `/api/match-points` works out both (`both`). If the players sit the other way round in the next game, its sights are turned round (`flipped`).
+- **The bar uses what was known when the turn began:** the match's earlier games, and this game up to that turn. Using only earlier games was no steadier ([measured](BENCHMARKS.md#stat-points-off-a-watched-match)). `vgc.watchPoints` is the tick box. Marks follow the bar, since both come from the same answer.
+- **A correction by the viewer** works the sights out again with the rest of the turn.
+- **Reading hits checks the tracker.** A hit no spread can explain means something was followed wrong. That found three old mistakes: a Pokémon that came in and fainted in one turn was taken for its partner, a Mega Evolved Salamence was still credited with Intimidate, and "X sent out Rillaboom!" could mean the wrong side's.
+- **One play left.** The engine gives no value when a side has only one legal play. The bar then goes by the other side's answer.
+
 ## Sharing, comparing, notes
 
 - **Replay links.** `#game=<replay id>/<side>/<turn>` opens a public (or private, with its password suffix) Showdown replay from that side at that turn, with the board filled. Only the id travels, so the link is short; it needs the replay to stay on Showdown's server. Pasted logs have no id and get no link (Share position still works for their boards).
@@ -652,7 +666,13 @@ Best-of-three on open sheets: what the games so far give away about the opponent
 - **On the first turn** the board leaves Intimidate and weather to the engine. The reader lets the leads set them off, then puts what was entered on top.
 - **What can't be is left out, out loud.** If no usual spread comes near a hit, something on the board is likely wrong (a Mega not ticked, old weather), and a wrong fact does more harm than ten right ones do good. The page says what to check.
 - **Ranges, not one answer.** The page shows where 90% of the weight lies, two points wider on both sides, since real spreads are often a little off the usual ones. Only stats that the match has narrowed by a fifth or more of the scale are listed. How often the ranges are right is written under the table ([measured](BENCHMARKS.md#stat-points-in-the-battle-assistant)).
-- **One spread for the engines:** the usual one with the fewest points between it and all that's likely. It was a little nearer the truth than the likeliest one. A Pokémon without a single fact keeps the usual points.
+- **Up to three spreads for the engines** (`fewSpreads()`): the ones with the fewest points between them and all that's likely, each with the weight of what it stands for. A Pokémon without a single fact keeps the usual points.
+  - **Best move:** Dragonite and Salamence play them as often as they're likely ([what it's worth](BENCHMARKS.md#what-the-engine-does-with-them)).
+  - **Team preview** plays its quick games against eight teams that share the spreads out by weight (`likelyTeams()`).
+  - **Damage, speeds and the built-in search** take one: the spread in the middle. It was a little nearer the truth than the likeliest one.
+- **How they reach the engine.** The Engine's worker reads species, item, ability, moves and nature from the opponent's sheet, but not the points, and draws those from usage. Its position format does take weighted sets for each Pokémon, so `spreads-worker.ts` puts a few lines around the worker that fill them in when a question has `spreads`. Without `spreads` the worker is as it was, and a worker that reads `spreads` itself isn't wrapped twice.
+  - Until 26 December the learned points went into the sheet's text, where Dragonite and Salamence ignored them. Only the damage numbers, the speeds, the quick games and the built-in search used them. `test/spreads-worker.ts` now checks that a different spread gives a different answer.
+  - **Game reviews don't send them.** The marks are fitted to the engine's answers without them. The Watch tab does, because its bar and its marks come from one answer.
 - **One sitting.** Only games within three hours of each other count, as for the score. Another player may bring the same six with other points.
 - **Open sheets only.** On closed ones the item and nature are guesses too, and a wrong Choice Scarf would be read as Speed.
 - **Storage:** `vgc.oppSeen` holds the last 12 games over all opponents (logs without the chat, or what was typed in), beside the notes and not in them, so `vgc.oppNotes` stays small. Deleting a game from the notes deletes it here. `vgc.usePoints` is the tick box.

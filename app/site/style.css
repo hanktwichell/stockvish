@@ -462,7 +462,7 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .turning ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .watch-dot { display: inline-block; min-width: 3.2em; font-weight: 600; color: var(--blue); }
 .watch-dot.right { color: var(--red); }
-.watch-turns summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.watch-turns summary, #watch-points summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
 .watch-turns .grade-counts { margin: 4px 0 10px; }
 .watch-plays { border-collapse: collapse; width: 100%; }
 .watch-plays td, .watch-plays th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -579,6 +579,15 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .pt { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
 .pt .muted { white-space: nowrap; }
 .pt-mon { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.points-table th:first-child { width: 22%; }
+.points-table th:nth-child(2) { width: 44%; }
+@media (max-width: 640px) {
+  .points-table tr:first-child { display: none; }
+  .points-table, .points-table tbody, .points-table tr, .points-table td { display: block; }
+  .points-table tr { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .points-table td { padding: 2px 0; border: 0; }
+  .points-table td:last-child::before { content: "The engine plays it with"; display: block; margin-top: 4px; color: var(--muted); }
+}
 .sight-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; }
 .sight-row > b { min-width: 7.5em; }
 .sights { margin: 6px 0; padding-left: 18px; }
