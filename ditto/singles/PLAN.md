@@ -22,3 +22,9 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   team in 5 of 400 (cause not looked at). In the other 395 the first difference was never a rule: 231 times the players' names in a hazard's line and 158 times in the winner's (the test named them
   differently), 6 times a missing "shiny". So 158 battles were equal to the last line; the other 237 are **not checked past that point**. The test has to be repeated with the same names before anything rests on it.
 - Speed, with other work on the machine: 4.7 us a step of a random battle, 2.1 us to copy a battle and play a turn. A battle's state is 6.8 KB.
+- **Dec 26, step 1 passed.** The comparison repeated with the names and "shiny" put right, 1,200 battles: 1,169 began with equal teams and **all of them were equal to the last line** (493,052 lines). 31 began with different
+  teams; in the 8 printed the first difference was a Tatsugiri, probably the order in which its forms are rolled (the other 23 not looked at). `pikapro` is the simulator, copied to `vendor/` with two functions added: `set_up`
+  (go on from any given state) and `last_move`.
+- `set_up` tested: 16,796 positions of random battles rebuilt from their state alone went on exactly as the original, between turns. Not covered: a replacement in the middle of a turn.
+- **First search and arena** (both teams open, evaluation by hand, pairs with the teams swapped): 200 lines beat random choices 40-0; 1,000 lines beat 200 by 77.5% ±7.8 (80 games). Exploration at 1,000 lines, against 0.4:
+  0.8 scores 26.7% ±6.4, 0.2 scores 67.5% ±8.0 (120 games each). Default now 0.2.

@@ -1,0 +1,15 @@
+# pikapro 0.3.0 from crates.io (MIT, see LICENSE), with one function added: Battle::set_up (src/battle.rs, marked "Stockvish").
+[package]
+name = "pikapro"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+[lib]
+name = "pikapro"
+path = "src/lib.rs"
+doctest = false
+test = false
+[dependencies]
+pikapro-data = "=0.3.0"
+[lints.rust]
+unsafe_code = "forbid"
