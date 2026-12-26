@@ -1,7 +1,88 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T12:36:58.803Z",
+ "updated": "2026-12-26T12:37:58.094Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734648998",
+   "date": "2026-12-26T12:35:53.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "salamence-1.2",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1468,
+   "ratingAfter": 1476,
+   "oppRating": 1223,
+   "opp": "9f053b306e",
+   "oppBot": null,
+   "oppTeam": [
+    "Raichu",
+    "Staraptor",
+    "Farigiraf",
+    "Kingambit",
+    "Sylveon",
+    "Arcanine-Hisui"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Excadrill",
+      "Tyranitar"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Farigiraf",
+      "Sylveon",
+      "Arcanine-Hisui"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734648999"
+    },
+    {
+     "result": "win",
+     "turns": 4,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Sylveon",
+      "Arcanine-Hisui",
+      "Farigiraf"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734649121"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Salamence",
+      "Sneasler",
+      "Excadrill",
+      "Tyranitar"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Farigiraf",
+      "Sylveon",
+      "Arcanine-Hisui"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734649172"
+    }
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Arcanine-Hisui / Farigiraf"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734648413",
    "date": "2026-12-26T12:33:30.000Z",
