@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:53:33.024Z",
+ "updated": "2026-12-26T14:54:19.197Z",
  "versions": [
   {
    "version": "1.0",
@@ -1236,6 +1236,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734686735",
+   "date": "2026-12-26T14:52:51.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Dual weather: Mega Charizard-Y + Pelipper + Archaludon",
+   "teamId": null,
+   "rating": 1603,
+   "ratingAfter": 1589,
+   "oppRating": 1706,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Garchomp",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal",
+    "Delphox"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Sneasler",
+    "Kingambit",
+    "Torkoal"
+   ],
+   "archetype": "Mega Delphox / Mega Staraptor / Sneasler / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734686735",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734686735.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734686735.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734686644",
    "date": "2026-12-26T14:52:36.000Z",
