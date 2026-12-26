@@ -8,7 +8,7 @@
 // wins. ± is one standard error. The ladder's ratings as a whole drift (the same opponents rose about 100 points on Dec 25),
 // so opponents' ratings are first put on the level of Dec 21 to 24: see `level`. The spread test that follows the rotation on Dragonite v1.5 (teams named "...; Tyranitar
 // spreads", and everything from the version's `comboEnd` on) is left out: /ladder/ has its own table for it.
-// Opponents are listed by team only, never by name.
+// Opponents are listed by team only, never by name. Teams with an engine's own spreads: meta/ladder-rounds.txt.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseTeam, exportTeam } from '../src/team.mjs';
@@ -22,7 +22,7 @@ const NOW = '1.5', BEFORE = '1.4', MIN = 50;
 // every ladder team's paste, by its name on the ladder
 const pastes = {};
 const dir = path.join(ROOT, '../teams');
-for (const f of [path.join(dir, 'showdown-teams.txt'), ...fs.readdirSync(path.join(dir, 'added')).filter(x => x.endsWith('.txt')).map(x => path.join(dir, 'added', x))]) {
+for (const f of [path.join(dir, 'showdown-teams.txt'), path.join(ROOT, 'meta/ladder-rounds.txt'), ...fs.readdirSync(path.join(dir, 'added')).filter(x => x.endsWith('.txt')).map(x => path.join(dir, 'added', x))]) {
 	const parts = fs.readFileSync(f, 'utf8').split(/^=== \[[^\]]*\] (?:Stockvish\/)?(.*?) ===$/m).slice(1);
 	for (let i = 0; i < parts.length; i += 2) pastes[parts[i]] = parts[i + 1];
 }
@@ -134,6 +134,10 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 const ENOUGH = 20; // no rating before this many games
 const TRIALS = [
 	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
+	{ team: 'Team S (ladder Snow); Tyranitar spreads', version: 'tyranitar-1.9', name: 'Team S (Snow) with Tyranitar’s spreads', plan: 250 },
+	{ team: 'Team S (ladder Snow); Dragonite spreads', version: '1.8', name: 'Team S (Snow) with Dragonite’s spreads', plan: 250 },
+	{ team: 'Mega Salamence + Kingambit + Arcanine-Hisui; Tyranitar spreads', version: 'tyranitar-1.8', name: 'Mega Salamence + Kingambit + Arcanine-Hisui (our tournament pick)', plan: 250 },
+	{ team: 'Recommended S (ladder Snow)', version: '1.8', name: 'Team S (Snow)', plan: 250 },
 	{ team: 'Team A (run5 built-02)', version: '1.8', name: 'Team A', plan: 250 },
 	{ team: 'Team A Fake Out (forge)', version: '1.7', name: 'Team A with Fake Out', ended: 'Ended early for v1.8' },
 	{ team: 'Team A (run5 built-02)', version: '1.7', name: 'Team A', plan: 250 },
@@ -145,13 +149,14 @@ const TRIALS = [
 ];
 const trials = TRIALS.map(t => {
 	const gs = raw.games.filter(g => g.team === t.team && g.oppRating && ver(g) === t.version);
-	if (!pastes[t.team]) throw new Error(`no paste for trial team ${t.team}`);
+	const paste = pastes[pasteName(t.team)];
+	if (!paste) throw new Error(`no paste for trial team ${t.team}`);
 	const simOf = id => JSON.parse(fs.readFileSync(path.join(ROOT, `results/engine/${t.sim[0]}.json`), 'utf8')).rows.find(r => r.id === id);
 	const s = t.sim && gs.length < ENOUGH ? simOf(t.sim[1]) : null;
 	return {
-		team: t.name, version: t.version, styles: !!t.styles, plan: t.plan ?? null, ended: t.ended ?? null, w: gs.filter(g => g.result === 'win').length, l: gs.filter(g => g.result !== 'win').length, now: gs.length >= ENOUGH ? perf(gs) : null,
+		team: t.name, version: t.version.replace(/^\D+-/, ''), engine: /^tyranitar/.test(t.version) ? 'Tyranitar' : 'Dragonite', styles: !!t.styles, plan: t.plan ?? null, ended: t.ended ?? null, w: gs.filter(g => g.result === 'win').length, l: gs.filter(g => g.result !== 'win').length, now: gs.length >= ENOUGH ? perf(gs) : null,
 		sim: s && { wr: s.wr, se: s.sd, base: simOf('team-a').wr },
-		foes: foes(t.team), members: members(parseTeam(pastes[t.team])), paste: exportTeam(parseTeam(pastes[t.team])),
+		foes: foes(t.team), members: members(parseTeam(paste)), paste: exportTeam(parseTeam(paste)),
 	};
 }).filter(t => t.w + t.l);
 for (const t of trials) console.log(`trial ${t.team} v${t.version}: ${t.now ? `${t.now.rating} ± ${t.now.se} ${t.now.w}-${t.now.l}` : `${t.w}-${t.l}, simulator ${t.sim?.wr}`}`);

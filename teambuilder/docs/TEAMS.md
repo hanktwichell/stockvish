@@ -71,18 +71,21 @@ Compare the ratings, not the win rates: Team A's account restarted at 1000, so i
 | Engine | Team | Record | Rating |
 |---|---|---|---|
 | Dragonite v1.8 | Team A with Fake Out | 182-68 | 1972 ± 25 |
-| Tyranitar v1.8 | Mega Salamence / Kingambit / Arcanine-Hisui, Tyranitar's spreads | 162-90 | 1890 ± 27 |
+| Tyranitar v1.9 | Team S, Tyranitar's spreads | 176-75 | 1925 ± 27 |
+| Dragonite v1.8 | Team S, Dragonite's spreads | 165-86 | 1907 ± 26 |
+| Tyranitar v1.8 | Mega Salamence / Kingambit / Arcanine-Hisui, Tyranitar's spreads (our tournament pick) | 162-90 | 1888 ± 27 |
 | Tyranitar v1.8 | Team S, Tyranitar's spreads | 167-83 | 1860 ± 25 |
 | Tyranitar v1.8 | Team S with Milotic, Tyranitar's spreads | 154-96 | 1855 ± 23 |
-| Dragonite v1.8 | Team S | 155-96 | 1840 ± 26 |
-| Dragonite v1.8 | Team A | 178-73 | 1831 ± 26 |
+| Dragonite v1.8 | Team S | 155-96 | 1839 ± 26 |
+| Dragonite v1.8 | Team A | 178-73 | 1829 ± 26 |
 | Salamence v1.0 | Mega Raichu-Y + Mega Staraptor | 139-111 | 1761 ± 23 |
 | Salamence v1.0 | Mega Salamence / Kingambit / Arcanine-Hisui | 150-100 | 1748 ± 25 |
-| Salamence v1.1 | Team A with Fake Out | 129-122 | 1740 ± 26 |
+| Salamence v1.1 | Team S | 142-108 | 1750 ± 26 |
+| Salamence v1.1 | Team A with Fake Out | 129-122 | 1735 ± 26 |
 | Salamence v1.0 | Mega Tyranitar Sand | 153-97 | 1715 ± 25 |
 | Salamence v1.0 | Mega Gardevoir + Indeedee Trick Room | 135-115 | 1662 ± 23 |
 
-Team A with Fake Out on Dragonite v1.8 is clearly first. Two unfinished rounds of Team S are close behind it: 1957 ± 35 on Dragonite v1.8 with Dragonite's own spreads (87-42) and 1950 ± 38 on Tyranitar v1.9 (88-35).
+Team A with Fake Out on Dragonite v1.8 is first, but not by much: 47 ± 37 points ahead of Team S on Tyranitar v1.9 and 65 ± 36 ahead of Team S with Dragonite's own spreads. Those spreads were worth 68 ± 37 points to Team S on Dragonite v1.8. The ratings on Dec 25 also carry the uncertainty of the drift.
 
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 

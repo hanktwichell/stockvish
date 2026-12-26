@@ -309,10 +309,10 @@ const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
 // a team that finished its trial and rates above the rotation's best takes the headline, next to the best other finished trial on its version
 const done = L.trials.filter(t => t.now && t.plan && t.w + t.l >= t.plan).sort((a, b) => b.now.rating - a.now.rating);
-const lead = done[0]?.now.rating > best.now.rating ? done[0] : null, rival = lead && done.find(t => t !== lead && t.version === lead.version);
+const lead = done[0]?.now.rating > best.now.rating ? done[0] : null, rival = lead && done.find(t => t !== lead && t.engine === lead.engine && t.version === lead.version);
 const rate = r => `${r.now.rating}\u00a0±\u00a0${r.now.se}`;
 $('title').textContent = `${(lead ?? best).team} is our best team on the ladder`.replace(/-/g, '-\u2060');
-$('lede').textContent = (lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on Dragonite v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
+$('lede').textContent = (lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on ${lead.engine} v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
 	: `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${rate(best)}. ` + (L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${rate(L.rows[1])}.` : '')) +
 	` The ladder is mostly bots, though. For a tournament, our pick is ${D.people.pick}, marked in the second table.`.replace(/-(?=Hisui)/, '\u2011');
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games in the rotation and its qualifier up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
@@ -361,7 +361,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 	$('try').innerHTML = L.trials.map((r, i) => `<li class="row ours">
 		<button aria-expanded="false" aria-controls="t-${i}" data-try="${i}">
 			<span class="rk"></span>
-			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.w + r.l ? `Dragonite v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
+			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.w + r.l ? `${r.engine} v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
 			<span class="bars">${r.now ? line(`${r.w}–${r.l}`, r.now, true).replace('bar was', 'bar') : ''}<small>${[
 				r.now ? '' : r.w + r.l ? `${r.w}–${r.l} so far, too few games for a rating.` : '',
 				r.ended ?? (r.plan && r.w + r.l ? (r.w + r.l >= r.plan ? 'Finished' : r.now ? `${r.w + r.l} of ${r.plan} games` : '') : ''),
