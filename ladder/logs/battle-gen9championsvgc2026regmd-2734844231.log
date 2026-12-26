@@ -1,0 +1,189 @@
+|t:|1798325511
+|gametype|doubles
+|player|p1|Stockvishy|170|1909
+|player|p2|Opponent|265|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1798325531
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798325554
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|move|p2b: Sneasler|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|10/100
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|154/226
+|-damage|p1b: Sneasler|91/155
+|
+|-heal|p2a: Primarina|16/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798325575
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|31/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|59/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798325601
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|76/226
+|-damage|p1b: Kingambit|168/207
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|132/226|[from] item: Sitrus Berry
+|move|p2a: Archaludon|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798325603
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1798325613
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Salamence|Draco Meteor|p1a: Dragonite|[miss]
+|-miss|p2b: Salamence|p1a: Dragonite
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|20/100y
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Draco Meteor|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|116/168
+|-unboost|p2a: Archaludon|spa|2
+|
+|upkeep
+|turn|5
+|
+|t:|1798325619
+|move|p1a: Dragonite|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1b: Kingambit|Iron Head|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|12/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|124/207
+|
+|upkeep
+|
+|t:|1798325620
+|switch|p2b: Primarina|Primarina, L50, F|16/100
+|turn|6
+|
+|t:|1798325623
+|switch|p1a: Sneasler|Sneasler, L50, M|91/155
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Archaludon|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|45/155
+|-unboost|p2a: Archaludon|spa|2
+|
+|-heal|p2b: Primarina|22/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798325631
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|65/100
+|-status|p2b: Sneasler|par
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Archaludon|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|6/155
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798325632
+|switch|p2b: Primarina|Primarina, L50, F|22/100
+|turn|8
+|
+|t:|1798325635
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Archaludon
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|28/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798325637
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy
