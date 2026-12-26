@@ -198,12 +198,12 @@ Our own search as the predictor has an upper end of +3.3: not shown, and no reas
 
 ### Noticing that we are being read (08:56 UTC): dropped by its rule
 `mg_br`: n122 at its likeliest move against the exploiter with an exact copy, 60 pairs: our player scored 50.0% +- 7.4 (on record 42.5% over 2,000 games; the sample is small).
-- What the player sees of being read is almost nothing: -0.0226 a turn against -0.0264 in ordinary games, with a spread of 0.10. With 1 false alarm in 100 runs it notices the exploiter **after more than 100 games at the median**; with 5 in 100, after 87.
+- What the player sees of being read is almost nothing: -0.0226 a turn against -0.0264 in ordinary games, with a spread of 0.10. With 1 false alarm in 100 runs it notices the exploiter **after more than 200 games at the median**; with 5 in 100, after 174. *(Corrected 10:10 UTC: `reads.py` counts pairs, and I had written them down as games: 100 and 87.)*
 - The rule was: drop above 60 games. **Dropped**: the exploiter would have taken nearly its whole gain by then. Waiting for losses is slower still (57.5 against 50 needs about 170 games). Limit: 60 pairs of the read player.
 - So bar 2 has to be met by how the engine plays from the first game on.
 
 ### Mixing only where it matters: `mixp=1`, rule first (08:56 UTC)
-On record the turns on which Metagross protects carried 5.6 of the exploiter's 7.4 points. Never tried: always the likeliest move, **except when that move is a Protect; then draw from the strategy**. In a short trial it drew on about 22% of turns.
+On record the turns on which Metagross protects carried 5.6 of the exploiter's 7.4 points. Never tried: always the likeliest move, **except when that move is a Protect; then draw from the strategy**. *(Wrong, corrected 10:10 UTC: Metagross's `pmix=0.15`, drawing only who protects, is nearly the same. Its exploiter fell from 58.1 to 54.7 +- 2.7 on the same 1,000 games.)* In a short trial it drew on about 22% of turns.
 - Cost: `mix1_sal` against Salamence v1.1 on the same 300 pairs as `mg_sal` (50.5%).
 - Safety: the exploiter with an exact copy that also knows this rule, 300 pairs (seeds 711 to 714) against `mixp=1` and against plain likeliest-move play.
 - **Lead** if the exploiter's score falls by 3 points or more on the same pairs and the cost against Salamence is 2 points or less. **Dropped** if the exploiter loses less than 1 point, or the cost is 4 or more. Else not shown.
@@ -276,5 +276,17 @@ Read it by the replay, because the first run was picked for looking good: about 
 So playouts cannot simply replace the search. What stays is a judge **taught** from playouts and used inside the search.
 
 ### Closing the blind-opponent tests (10:06 UTC)
-- `blindopen`, open sheets (only the back two hidden): 47.0% +- 3.3 and 48.0% +- 3.7, together **47.5% +- 2.5** over 1,200 games. Upper end under 52: **closed, and it even costs**. The lever is for closed sheets only and stays off with open ones.
+- `blindopen`, open sheets (only the back two hidden): 47.0% +- 3.3 and 48.0% +- 3.7, together **47.5% +- 2.5** over 1,200 games. **WITHDRAWN at 10:10 UTC, see below: the test pictured an opponent who cannot read our sheet, which is false with open sheets.** (First written: closed, and it even costs.)
 - `blind60_702`, twice the weight: 54.5% +- 3.7 against 52.8% on the same games for 30%. Not ahead by 3: 0.3 stays. It does show the gain does not hang on one setting.
+
+### An independent check of the draft plan (10:09 UTC)
+Four reviewers who had not seen my conclusions tried to break the draft. Every score, interval and paired gain recomputes from the files. What they broke:
+- **The open-sheet test of the first lever was wrong.** The opponent it pictured could not see our items and moves, although with open sheets everyone can. The loss of 2.5 points shows only that a false picture costs. Withdrawn, and repeated properly below.
+- **Metagross's 52.6% is not a test of this lever alone:** it switched on its own set guessing at the same time, and against Dragonite the pair of them showed -2.5 [-11.6, +6.6]. "Two independent tests point the same way" was wrong.
+- Three earlier levers of this kind (`lean=0.6`, Salamence's ladder model, its models fitted to one engine) gained in the simulator and showed nothing at full time.
+- The likeliest gain in Showdown is therefore nearer 1.5 points than 3, and the planned test was sized for 3.
+- Several statements about older work were wrong or too strong; `EVIDENCE.md` is corrected.
+
+**Repeated properly, rules first** (300 pairs each, seeds 701 and 702):
+- `bopen`: open sheets, and the pictured opponent knows our sets but not which two wait in the back. Lead if both together score 52% or more with the lower end at 50 or above; closed if the upper end is under 52. I expect 50 to 51.
+- `bsets`: closed sheets, and the pictured opponent does not know our sets but does know our back two, on the same games as `blind30`. It asks which half carries the gain. The simpler half is built only if it is not behind by more than 1 point.
