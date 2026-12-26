@@ -47,9 +47,14 @@ pub struct Params {
     pub base: usize,
     /// `run_many`: this many independent searches share the steps (or the time) and their answers are averaged (1: one search).
     pub runs: usize,
+    /// At the root, half of the steps take our choice by how close it is to our best one against their present strategy:
+    /// weight exp(-(shortfall)/voi), in win chance (0: off). The steps then go where the played move is still in doubt.
+    pub voi: f32,
+    /// At the root, after half of the steps our choice comes from our 4 likeliest only, after three quarters from our 2 likeliest (0: off).
+    pub halve: usize,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0, base: 1, runs: 1 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0, base: 1, runs: 1, voi: 0.0, halve: 0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -410,7 +415,26 @@ impl<'a> Search<'a> {
             } else if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
             steps += 1;
             let z = draw(&wt, &mut self.r);
-            let (i, j) = { let (m, p) = (ws[z].1.mix.clone(), ws[z].1.prior.clone()); self.pick(&m, &p) };
+            let (mut i, mut j) = { let (m, p) = (ws[z].1.mix.clone(), ws[z].1.prior.clone()); self.pick(&m, &p) };
+            if self.p.voi > 0.0 || self.p.halve > 0 {
+                let done = if self.p.steps > 0 { steps as f32 / self.p.steps as f32 } else { t0.elapsed().as_secs_f32() / (end - t0).as_secs_f32().max(1e-6) };
+                let mut a = usize::MAX;
+                if self.p.halve > 0 && done > 0.5 && n > 2 {
+                    let keep = if done > 0.75 { 2 } else { 4.min(n) };
+                    let mut o: Vec<usize> = (0..n).collect();
+                    o.sort_by(|x, y| mix[*y].partial_cmp(&mix[*x]).unwrap_or(std::cmp::Ordering::Equal));
+                    let w: Vec<f32> = o[..keep].iter().map(|&x| mix[x] + 0.05).collect();
+                    a = o[draw(&w, &mut self.r)];
+                } else if self.p.voi > 0.0 && self.r.random(2) == 0 {
+                    let nd = &ws[z].1;
+                    let kf = nd.a[foe].len();
+                    let ev: Vec<f32> = (0..n).map(|a| (0..kf).map(|b| nd.mix[foe][b] * if me == 0 { nd.m[a * kf + b] } else { 1.0 - nd.m[b * n + a] }).sum()).collect();
+                    let best = ev.iter().cloned().fold(f32::MIN, f32::max);
+                    let w: Vec<f32> = ev.iter().map(|e| ((e - best) / self.p.voi).exp()).collect();
+                    a = draw(&w, &mut self.r);
+                }
+                if a != usize::MAX { if me == 0 { i = a } else { j = a } }
+            }
             let nd = &mut ws[z].1;
             let q = i * nd.a[1].len() + j;
             let (b, c) = (nd.b, [nd.a[0][i], nd.a[1][j]]);
