@@ -640,3 +640,13 @@ So its lead in the review was mostly luck, and the pick stays. m06 still has gue
 | m06, guessed spreads | 68.0 ± 2.0 | 73.7 ± 2.0 | −4.2 ± 2.1 |
 
 The new spreads probably help m06 (borrowed over guessed: +3.4 ± 2.0; tuned over guessed: +2.0 ± 1.8), but neither is proven. With the earlier 1,400 games, guessed m06 is 1.8 ± 1.5 behind the pick. If someone wants to play m06, use the borrowed spreads (`../results/candidates/m06-spreads`). Tuning one Pokémon at a time did no better than borrowing.
+
+**New Team S with the Dragonite session's retuned spreads and sets: not better here.** Same six Pokémon (`../results/candidates/team-s-retuned`). At 50 ms a move their own test had it +3.0 ± 2.8 ahead of the ladder version. Full strength on v1.9, 506 games per version and field (`team-s-retuned-3.md`, `team-s-retuned-2.md`; the ladder version on `tour-field-3` is the `v19-final` cell, same lists and seed):
+
+| Field | Retuned | Ladder version | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-3` | 74.3 ± 2.0 | 77.5 ± 1.9 | −3.2 ± 2.6 |
+| `tour-field-2` | 75.0 ± 2.0 | 74.8 ± 1.9 | +0.2 ± 2.6 |
+| Both | | | **−1.5 ± 1.8** |
+
+The ladder version's 77.5 was the best of several, so the first row probably flatters it; the second is fresh for both. Either way there is no sign of a gain, and the ladder round keeps its version.
