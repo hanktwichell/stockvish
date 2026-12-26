@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:06:45.028Z",
+ "updated": "2026-12-26T16:07:49.037Z",
  "versions": [
   {
    "version": "1.0",
@@ -1236,6 +1236,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734710118",
+   "date": "2026-12-26T16:05:38.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "tyranitar-1.10",
+   "arm": "ace1",
+   "bot": "StockvishTyranitar",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2023,
+   "ratingAfter": 1992,
+   "oppRating": 1858,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Farigiraf",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Floette-Eternal",
+    "Incineroar",
+    "Rillaboom",
+    "Basculegion",
+    "Volcarona",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Rillaboom",
+    "Basculegion",
+    "Floette-Eternal",
+    "Incineroar"
+   ],
+   "archetype": "Mega Floette / Basculegion / Floette-Eternal / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734710118",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734710118.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734710118.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734709283",
    "date": "2026-12-26T16:03:02.000Z",
