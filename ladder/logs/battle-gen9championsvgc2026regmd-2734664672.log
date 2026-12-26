@@ -1,0 +1,163 @@
+|t:|1798292199
+|gametype|doubles
+|player|p1|Stockvishy|266|1877
+|player|p2|Opponent|169|1833
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798292225
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Dragonite|Dragonite, L50, F|100/100
+|turn|1
+|
+|t:|1798292235
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|70/100
+|-status|p2b: Dragonite|par
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|59/100
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|116/195
+|move|p2b: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|4/195
+|
+|upkeep
+|turn|2
+|player|p1|
+|
+|t:|1798292246
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|2/100
+|-status|p2a: Farigiraf|par
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|27/100 par|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2b: Dragonite
+|-damage|p2b: Dragonite|41/100 par
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|44/167
+|cant|p2a: Farigiraf|par
+|
+|upkeep
+|turn|3
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798292277
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798292277
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798292287
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798292289
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798292299
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798292300
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|6
+|
+|t:|1798292310
+|move|p1b: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798292314
+|move|p2a: Basculegion|Liquidation|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|70/202
+|-unboost|p1b: Incineroar|def|1
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|5/202|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798292318
+|move|p2a: Basculegion|Aqua Jet|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent

@@ -1,0 +1,246 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734672939",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T14:06:21.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734672939",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1826,
+  "ratingAfter": 1848,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Charizard",
+   "Whimsicott",
+   "Sneasler"
+  ],
+  "leads": [
+   "Charizard",
+   "Whimsicott"
+  ],
+  "revealed": [
+   {
+    "species": "Charizard",
+    "moves": [
+     "Weather Ball",
+     "Solar Beam",
+     "Heat Wave"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind",
+     "Moonblast"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Rock Tomb"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1885,
+  "preview": [
+   "Staraptor",
+   "Rillaboom",
+   "Primarina",
+   "Gholdengo",
+   "Raichu",
+   "Heatran"
+  ],
+  "brought": [
+   "Raichu",
+   "Heatran",
+   "Primarina",
+   "Gholdengo"
+  ],
+  "leads": [
+   "Raichu",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3426",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.724",
+    "oppbring {\"mons\":[{\"name\":\"Staraptor\",\"lead\":0.196,\"bring\":0.375},{\"name\":\"Rillaboom\",\"lead\":0.386,\"bring\":0.786},{\"name\":\"Primarina\",\"lead\":0.241,\"bring\":0.720},{\"name\":\"Gholdengo\",\"lead\":0.245,\"bring\":0.584},{\"name\":\"Raichu\",\"lead\":0.500,\"bring\":0.716},{\"name\":\"Heatran\",\"lead\":0.432,\"bring\":0.819}],\"leads\":[{\"lead\":[\"Raichu\",\"Heatran\"],\"p\":0.145},{\"lead\":[\"Rillaboom\",\"Raichu\"],\"p\":0.142},{\"lead\":[\"Gholdengo\",\"Raichu\"],\"p\":0.094},{\"lead\":[\"Primarina\",\"Heatran\"],\"p\":0.083},{\"lead\":[\"Primarina\",\"Raichu\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3426",
+     "p": 1
+    }
+   ],
+   "memory": 132
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 2",
+   "engine": true,
+   "info": [
+    "sims 94894 rows 54 cols 52 dets 4 value 0.748 time 2016 human 0.852"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.934",
+    "sims 41997 rows 54 cols 29 dets 4 value 0.865 time 2004 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 176542 rows 2 cols 1 dets 4 value 0.954 time 2000 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.934",
+    "sims 127551 rows 29 cols 20 dets 4 value 0.976 time 2004 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.794",
+    "sims 149545 rows 11 cols 4 dets 4 value 0.997 time 2002 human 0.715"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

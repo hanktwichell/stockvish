@@ -1,0 +1,143 @@
+|t:|1798295781
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2059
+|player|p2|Opponent|102|1969
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798295800
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798295828
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|36/150
+|-status|p1a: Ninetales|par
+|move|p1b: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|24/100
+|-unboost|p2b: Raichu|spd|1
+|move|p2a: Primarina|Hyper Voice|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1b: Glimmora|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Glimmora|32/160
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798295828
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1798295844
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|45/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798295861
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|76/100
+|-status|p2a: Rillaboom|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|53/137|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|82/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295862
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798295867
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Primarina|Hyper Voice|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|42/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|79/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|61/137|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|88/150|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295867
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1798295872
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|80/100
+|move|p1a: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|none
+|-heal|p1a: Raichu|69/137|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|97/150|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798295874
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|StockvishMetagross

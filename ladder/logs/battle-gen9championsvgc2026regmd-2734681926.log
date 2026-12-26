@@ -1,0 +1,162 @@
+|t:|1798295839
+|gametype|doubles
+|player|p1|Stockvishy|266|1760
+|player|p2|Opponent|102|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798295848
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798295873
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798295895
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|63/173
+|-status|p1a: Floette|psn
+|move|p2a: Charizard|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Basculegion|133/205
+|faint|p1a: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798295897
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798295910
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798295917
+|move|p1b: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|32/100
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|163/207
+|-damage|p2b: Regidrago|22/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Charizard
+|-damage|p2a: Charizard|23/100
+|-damage|p1a: Kingambit|143/207|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798295918
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|5
+|
+|t:|1798295921
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Incineroar|Flare Blitz|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798295927
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Charizard|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Incineroar|133/172
+|faint|p1a: Kingambit
+|move|p1b: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Incineroar|77/172|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|120/172|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798295929
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|7
+|
+|t:|1798295931
+|move|p2a: Charizard|Weather Ball|p1b: Incineroar
+|-damage|p1b: Incineroar|84/172
+|move|p2b: Metagross|Stomping Tantrum|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent

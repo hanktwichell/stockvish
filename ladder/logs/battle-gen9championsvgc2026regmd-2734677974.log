@@ -1,0 +1,209 @@
+|t:|1798295028
+|gametype|doubles
+|player|p1|Stockvishy|266|1703
+|player|p2|Opponent|102|1932
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798295039
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|turn|1
+|
+|t:|1798295066
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Golisopod
+|-damage|p1b: Golisopod|164/182
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Raichu
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Golisopod|175/182|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798295094
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2b: Rillaboom|U-turn|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|162/182
+|
+|t:|1798295094
+|switch|p2b: Kommo-o|Kommo-o, L50, M|100/100|[from] U-turn
+|move|p1b: Golisopod|Leech Life|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Golisopod|182/182|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798295097
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|3
+|
+|t:|1798295111
+|move|p2a: Incineroar|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|164/185
+|-damage|p2a: Incineroar|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|cant|p1a: Garchomp|flinch
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|67/100
+|move|p1b: Golisopod|Iron Head|p2b: Kommo-o
+|-damage|p2b: Kommo-o|38/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Kommo-o|45/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|51/100|[from] item: Leftovers
+|-heal|p1a: Garchomp|175/185|[from] Grassy Terrain
+|-heal|p2a: Incineroar|93/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798295119
+|move|p2b: Kommo-o|Aura Sphere|p1b: Golisopod
+|-damage|p1b: Golisopod|101/182
+|move|p1a: Garchomp|Dragon Claw|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|12/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2a: Incineroar|77/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Kommo-o|18/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|25/100|[from] item: Leftovers
+|-heal|p1a: Garchomp|185/185|[from] Grassy Terrain
+|-heal|p2a: Incineroar|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295119
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|turn|5
+|
+|t:|1798295125
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1a: Garchomp|Dragon Claw|p2b: Kommo-o
+|-activate|p2b: Kommo-o|move: Protect
+|move|p1b: Pelipper|Weather Ball|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|none
+|-heal|p2b: Kommo-o|31/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|37/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798295127
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798295130
+|move|p2a: Rillaboom|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|158/185
+|-damage|p2a: Rillaboom|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Kommo-o|Clanging Scales|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-enditem|p1a: Garchomp|Haban Berry|[eat]
+|-enditem|p1a: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Garchomp|40/185
+|-damage|p1b: Pelipper|45/166
+|-unboost|p2b: Kommo-o|def|1
+|cant|p1a: Garchomp|flinch
+|move|p1b: Pelipper|Hurricane|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|-heal|p1a: Garchomp|51/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|93/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798295132
+|move|p2a: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|64/100
+|
+|-heal|p1a: Garchomp|62/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798295135
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-heal|p1a: Garchomp|73/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|75/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798295137
+|move|p1a: Garchomp|Rock Slide|p2a: Rillaboom
+|-damage|p2a: Rillaboom|57/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|44/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2a: Rillaboom|33/100|[from] Recoil
+|
+|win|Opponent
