@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:30:42.399Z",
+ "updated": "2026-12-26T17:31:19.011Z",
  "versions": [
   {
    "version": "1.0",
@@ -1244,6 +1244,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734739026",
+   "date": "2026-12-26T17:29:30.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+   "teamId": null,
+   "rating": 1731,
+   "ratingAfter": null,
+   "oppRating": 1684,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Torkoal",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Heatran",
+    "Rillaboom",
+    "Basculegion",
+    "Staraptor",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Basculegion",
+    "Heatran",
+    "Staraptor"
+   ],
+   "archetype": "Mega Froslass / Mega Staraptor / Basculegion / Heatran",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734739026.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734739026.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734738925",
    "date": "2026-12-26T17:29:15.000Z",
