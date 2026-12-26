@@ -1035,15 +1035,17 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         if let (true, Some(hm)) = (tap || reply::model().is_some(), human::model()) {
             let pool = pooled(&sum, &cnt);
             for (k, &(start, len, _)) in blocks.iter().enumerate() {
-                let ours = hm.joint_probs(&dets[k], side, &mine);
+                // (it was fitted on choices that were seen: the unseen ones come in after it)
+                let ours = hm.as_recorded(&dets[k], side, &mine, &hm.joint_probs(&dets[k], side, &mine));
+                let q = hm.as_recorded(&dets[k], 1 - side, &theirs_k[k], &q_human[start..start + len]);
                 let at = |i: usize, j: usize| {
                     let x = i * cols + start + j;
                     let v = if groups > 0 { pool[x] } else { (sum[x] / cnt[x].max(1) as f64) as f32 };
                     if side == 0 { v } else { 1.0 - v }
                 };
-                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
+                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q, &ours, at);
                 if let Some(r) = reply::model() {
-                    q_human[start..start + len].copy_from_slice(&r.probs(&f));
+                    q_human[start..start + len].copy_from_slice(&hm.with_unseen(&dets[k], 1 - side, &theirs_k[k], &r.probs(&f)));
                 }
                 if k == 0 && tap {
                     reply::TAP.with(|t| *t.borrow_mut() = Some(f));

@@ -1,0 +1,178 @@
+|t:|1798229238
+|gametype|doubles
+|player|p1|Opponent|2|1049
+|player|p2|StockvishMetagross|265|1141
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798229245
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798229247
+|move|p2b: Raichu|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|92/100
+|-damage|p2b: Raichu|120/137|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Garchomp|flinch
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-status|p1a: Whimsicott|psn
+|
+|-damage|p1a: Whimsicott|0 fnt|[from] psn
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798229248
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798229249
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Garchomp|Rock Slide|p2b: Raichu|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Raichu|46/137
+|-damage|p1b: Garchomp|82/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Rillaboom|92/100|[from] Recoil
+|
+|-heal|p1b: Garchomp|88/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798229250
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|3
+|
+|t:|1798229253
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Garchomp|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|194/207
+|-damage|p2b: Staraptor|154/189
+|-damage|p1b: Garchomp|78/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|106/189
+|-damage|p1a: Rillaboom|90/100|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1b: Garchomp|84/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|206/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798229255
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|184/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Garchomp|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|170/207
+|-damage|p2b: Staraptor|84/189
+|-damage|p1b: Garchomp|75/100|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Garchomp|81/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|182/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798229256
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-boost|p2b: Staraptor|atk|1
+|turn|5
+|
+|t:|1798229258
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|61/100
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Staraptor|51/189|[from] Recoil
+|move|p1b: Garchomp|Rock Slide|p2b: Staraptor
+|-damage|p2b: Staraptor|29/189
+|-damage|p1b: Garchomp|71/100|[from] item: Life Orb
+|
+|-heal|p1b: Garchomp|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798229258
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1798229260
+|move|p2b: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|6/189|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Earthquake|p2a: Glimmora|[spread] p2a
+|-immune|p2b: Staraptor
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|30/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Garchomp|0 fnt|[from] item: Life Orb
+|faint|p1b: Garchomp
+|
+|win|StockvishMetagross

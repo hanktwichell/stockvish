@@ -14,7 +14,7 @@ const {Tracker} = require('../../harness/tracker');
 const {dex, toID} = require('../../harness/lib/sd');
 const {setsFor, unseen, setSpecies} = require('../../harness/random_sets');
 const {oppSide, randomFoe} = require('../../harness/state');
-const {actions, ratings, speciesId} = require('./ingest');
+const {actions, playerNames, ratings, speciesId} = require('./ingest');
 
 function pick(sets, random) {
   let u = random();
@@ -87,7 +87,7 @@ function ingest(rec, out, opts = {}) {
   const all = new Tracker({perspective: null});
   for (const l of lines) all.feed(l);
   if (!all.ended || !all.winner) return 'no winner';
-  const names = {p1: all.sides.p1.name, p2: all.sides.p2.name};
+  const names = playerNames(lines);
   const winner = all.winner === names.p1 ? 0 : all.winner === names.p2 ? 1 : null;
   if (winner === null) return 'winner name';
   const random = seeded(rec.id);

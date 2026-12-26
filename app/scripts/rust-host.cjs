@@ -12,7 +12,9 @@ const out = [];
 const scope = { postMessage: m => process.stdout.write(JSON.stringify(m) + '\n') };
 globalThis.self = scope;
 globalThis.fetch = async () => ({ arrayBuffer: async () => fs.readFileSync(path.join(DIST, 'vgc.wasm')) });
-(0, eval)(fs.readFileSync(path.join(DIST, 'worker.js'), 'utf8'));
+// What RustHost puts around a worker that hasn't got it yet (src/engine/spreads-worker.ts).
+const worker = fs.readFileSync(path.join(DIST, 'worker.js'), 'utf8'), [before, after] = worker.includes('self.spreads') ? ['', ''] : JSON.parse(process.env.VGC_WORKER_WRAP || '["",""]');
+(0, eval)(before + worker + after);
 // One message at a time: the search is synchronous inside the worker's handler, which may be async.
 let chain = Promise.resolve();
 readline.createInterface({ input: process.stdin }).on('line', line => {

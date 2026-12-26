@@ -1,0 +1,137 @@
+|t:|1798229681
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1996
+|player|p2|Opponent|266|2003
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798229688
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798229691
+|move|p2a: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|2/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|47/182|[from] item: Sitrus Berry
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|64/184
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|14/100
+|-heal|p1b: Ceruledge|113/182|[from] drain|[of] p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798229692
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-status|p2a: Regidrago|psn
+|turn|2
+|
+|t:|1798229694
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|120/207
+|
+|-damage|p2a: Regidrago|87/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798229696
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|30/100 psn
+|move|p2a: Regidrago|Dragon Energy|p1a: Glimmora|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Glimmora|7/184
+|-damage|p1b: Kingambit|94/207
+|move|p1a: Glimmora|Power Gem|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Heatran|Heat Wave|p1a: Glimmora|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|1
+|-crit|p1a: Glimmora
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Glimmora|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Glimmora
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798229698
+|switch|p2a: Sneasler|Sneasler, L50, M|14/100
+|switch|p1a: Staraptor|Staraptor, L50, F|182/182
+|switch|p1b: Ceruledge|Ceruledge, L50, M|113/182
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|4
+|
+|t:|1798229700
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|164/182
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p1a: Staraptor|flinch
+|move|p2b: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|3/182
+|
+|upkeep
+|turn|5
+|
+|t:|1798229703
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Heatran
+|-damage|p2b: Heatran|81/100
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Heatran
+|
+|win|StockvishTyranitar

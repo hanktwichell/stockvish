@@ -13,7 +13,10 @@
 //              the sets, Megas and picks it showed then; each finished game is added to FILE
 //   mw=D/S[/L] with mem=: at team preview an earlier game counts D for each game since (0.9), and S times as much if we
 //              had the team we have now (4); without it every game counts the same. L: a game they lost counts L times as
-//              much (1; 0.35 for best-of-threes, where people change their plan after a loss)
+//              much (1; 0.35 for best-of-threes, where people change their plan after a loss). mw=0.9/8@0.8: a game with
+//              our team of now ages by later games with that team alone, the others by 0.8 a game, and the back two are
+//              guessed from what came with each lead
+//   by=NAME    with mem=: the memory is shared with other engines; our own results and turn 1s are NAME's only
 //   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
@@ -259,8 +262,14 @@ function previewHistory(entry, pokemon) {
     const [a, b] = pair.split('+').map(x => idx.get(x));
     if (a !== undefined && b !== undefined) leads.push([a, b, c]);
   }
-  const brought = pokemon.map(p => (entry.brought || {})[baseId(p.baseSpecies || p.species)] || 0);
-  return {n: entry.n, leads, brought};
+  const counts = o => pokemon.map(p => (o || {})[baseId(p.baseSpecies || p.species)] || 0);
+  const out = {n: entry.n, leads, brought: counts(entry.brought)};
+  if (entry.with) {
+    // what they brought with each lead pair: [[i, j, [count a Pokémon]], ...]
+    out.with = Object.entries(entry.with).map(([pair, o]) => [...pair.split('+').map(x => idx.get(x)), counts(o)])
+      .filter(([a, b]) => a !== undefined && b !== undefined);
+  }
+  return out;
 }
 
 /** Our six as the log shows them at team preview (their order is the choice's). */
@@ -376,7 +385,7 @@ function enginePlayer(o = {}) {
       if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
       if (o.own !== undefined && us && us.pokemon) {
         const {ownResults, baseId} = require('./opp_memory');
-        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)));
+        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)), o.by);
         if (games.length) state.ownResults = {hope: o.own, games};
       }
     }
@@ -387,7 +396,7 @@ function enginePlayer(o = {}) {
     if (o.own !== undefined && m.memEntry && !request.teamPreview && !request.forceSwitch && state.turn === 1) {
       const {ownOpenings, sixKey} = require('./opp_memory');
       const mine = ourPreview(ctx);
-      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || []);
+      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || [], o.by);
       if (past) state.ownOpenings = past;
     }
     if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
@@ -548,8 +557,13 @@ function enginePlayer(o = {}) {
       if (mine && ctx.memo.acts && ctx.memo.acts.length) mine.opening = ctx.memo.acts;
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
-      mem.record(opp.name, factsFromLog(lines, foe), mine, won,
-        typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null);
+      const facts = factsFromLog(lines, foe), inf = ctx.memo.inf;
+      if (facts && inf) {
+        // and what the damage and turn orders said of their sets
+        for (; ctx.memo.infFed < lines.length; ctx.memo.infFed++) inf.feed(lines[ctx.memo.infFed]);
+        facts.evidence = inf.evidence();
+      }
+      mem.record(opp.name, facts, mine, won, typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null, o.by, ctx.room || (result && result.room));
     } catch (e) { stats.lastError = 'memory: ' + e.message; }
   }
 
@@ -609,12 +623,14 @@ function single(spec) {
     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
     else if (p === 'noinfer') o.infer = false;
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
-    else if (/^mw=[\d.]+\/[\d.]+(\/[\d.]+)?$/.test(p)) {
-      const [decay, same, lost] = p.slice(3).split('/').map(Number);
-      o.memWeights = {decay, same, ...(lost === undefined ? {} : {lost})};
+    else if (/^mw=[\d.]+\/[\d.]+(\/[\d.]+)?(@[\d.]+)?$/.test(p)) {
+      const [weights, other] = p.slice(3).split('@');
+      const [decay, same, lost] = weights.split('/').map(Number);
+      o.memWeights = {decay, same, ...(lost === undefined ? {} : {lost}), ...(other === undefined ? {} : {other: +other})};
     }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
     else if (p.startsWith('who=')) o.who = p.slice(4);
     else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');

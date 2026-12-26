@@ -19,6 +19,8 @@
 //! estimate is of what it picked because it looked good.
 //!
 //! `leads=FILE`, as in teameval: how field teams really preview; those teams are met in proportion to their games and make up `share` of all.
+//! `what=members`: which Pokémon are on the team; see `members` (keys pool, race, final, rounds, least, items).
+//!
 //! `what=sets`: items and moves instead of spreads. The candidates of a member are its set with another item people give the species (one no
 //! teammate has) or with one move changed for another they use (`min=0.04`: by at least this share), then its best changes put together.
 //! Its spread stays, there are no features, and a worth may differ from the original's by `rest=0.02` (one standard deviation).
@@ -468,6 +470,146 @@ fn setup<'a>(field: &'a [(String, Vec<PokemonSet>)], leads: &Option<serde_json::
     Setup { field, real, cum, pilot: pilot.into(), opp: opp.split('+').map(String::from).collect() }
 }
 
+/// `n` games of `team` on opponents and seeds `from..`, each side picking its four for these very teams. The same numbers mean the
+/// same opponents and dice, so two teams' games can be compared one by one.
+fn games(su: &Setup, teams: &[Vec<PokemonSet>], from: u64, n: usize, seed0: u64, threads: usize) -> (Vec<Vec<f32>>, Vec<usize>) {
+    let foes: Vec<(usize, u64)> = (0..n as u64)
+        .map(|k| {
+            let mut r = Xoshiro::new(seed0 ^ (from + k + 1).wrapping_mul(0xA076_1D64_78BD_642F));
+            (su.draw(&mut r), r.next_u64())
+        })
+        .collect();
+    let next = AtomicUsize::new(0);
+    let out = Mutex::new(vec![vec![0f32; n]; teams.len()]);
+    std::thread::scope(|s| {
+        for _ in 0..threads {
+            s.spawn(|| loop {
+                // a few games of one team at a time
+                let x = next.fetch_add(1, Ordering::SeqCst);
+                let (t, k) = (x % teams.len(), x / teams.len() * 16);
+                if k >= n {
+                    break;
+                }
+                let r: Vec<f32> = foes[k..(k + 16).min(n)].iter().map(|&(o, seed)| su.play(&teams[t], o, su.picks(&teams[t], o, seed), seed)).collect();
+                out.lock().unwrap()[t][k..k + r.len()].copy_from_slice(&r);
+            });
+        }
+    });
+    (out.into_inner().unwrap(), foes.iter().map(|x| x.0).collect())
+}
+
+/// Mean and standard error of one team's games less another's, the same opponents and dice.
+fn ahead(a: &[f32], b: &[f32]) -> (f64, f64) {
+    let n = a.len() as f64;
+    let mu = a.iter().zip(b).map(|(x, y)| (x - y) as f64).sum::<f64>() / n;
+    let var = a.iter().zip(b).map(|(x, y)| ((x - y) as f64 - mu).powi(2)).sum::<f64>() / n;
+    (mu, (var / n).sqrt())
+}
+
+/// `what=members`: which Pokémon are on the team. Every common set of people's teams (`pool`) is tried in every place, the field shrinking
+/// as the games grow, and the best is taken if it is ahead in games none of the others were judged by. Then again from the new team.
+fn members(team: &[PokemonSet], pool: &[(String, Vec<PokemonSet>)], su: &mut Setup, kv: &HashMap<String, String>, seed: u64, threads: usize) -> Vec<PokemonSet> {
+    let d = dex();
+    let num = |k: &str, or: usize| -> usize { kv.get(k).map_or(or, |s| s.parse().unwrap()) };
+    let base = |s: &PokemonSet| d.sp(s.species).num;
+    let stone = |s: &PokemonSet| d.item(s.item).mega_stone.first().is_some();
+    // a set is its item, ability and moves; the spread is the most common one it comes with
+    let mut sets: HashMap<(i32, ItemId, Vec<MoveId>), Vec<&PokemonSet>> = HashMap::new();
+    let mut seen: HashMap<i32, usize> = HashMap::new();
+    for (_, t) in pool {
+        for s in t {
+            let mut m = s.moves.clone();
+            m.sort();
+            sets.entry((base(s), s.item, m)).or_default().push(s);
+            *seen.entry(base(s)).or_default() += 1;
+        }
+    }
+    // of each species met often enough, its commonest set with each of its two commonest items
+    let mut items: HashMap<(i32, ItemId), usize> = HashMap::new();
+    for ((n, i, _), v) in &sets {
+        *items.entry((*n, *i)).or_default() += v.len();
+    }
+    let least = num("least", pool.len() / 100);
+    let mut cands: Vec<PokemonSet> = vec![];
+    let mut species: Vec<(i32, usize)> = seen.into_iter().filter(|x| x.1 >= least).collect();
+    species.sort_by_key(|x| (std::cmp::Reverse(x.1), x.0));
+    for (n, _) in species {
+        let mut it: Vec<(ItemId, usize)> = items.iter().filter(|x| x.0 .0 == n).map(|x| (x.0 .1, *x.1)).collect();
+        it.sort_by_key(|x| (std::cmp::Reverse(x.1), x.0));
+        for (i, _) in it.into_iter().take(num("items", 2)) {
+            let mut v: Vec<_> = sets.iter().filter(|x| x.0 .0 == n && x.0 .1 == i).collect();
+            v.sort_by_key(|x| (std::cmp::Reverse(x.1.len()), x.0 .2.clone()));
+            let v = v[0].1;
+            let best = v.iter().max_by_key(|a| v.iter().filter(|b| b.sp == a.sp && b.nature == a.nature && b.ability == a.ability).count()).unwrap();
+            cands.push((*best).clone());
+        }
+    }
+    let locked: Vec<usize> = kv.get("lock").map(|s| s.split(',').map(|x| x.parse().unwrap()).collect()).unwrap_or_default();
+    // PLAYERS:GAMES:KEPT, the last stage's games judging the best few by themselves
+    let stages: Vec<(String, usize, usize)> = kv.get("race").map_or("human/human:256:120,lite/human+lite:320:40,lite/human+lite:960:12,lite/human+lite:3200:3", |s| s).split(',').map(|s| { let p: Vec<&str> = s.split(':').collect(); (p[0].into(), p[1].parse().unwrap(), p[2].parse().unwrap()) }).collect();
+    let mut now = team.to_vec();
+    let mut from = 0u64;
+    for round in 0..num("rounds", 4) {
+        let mut arms: Vec<(usize, Vec<PokemonSet>)> = vec![];
+        for m in (0..now.len()).filter(|m| !locked.contains(m)) {
+            for c in &cands {
+                if now.iter().enumerate().any(|(k, x)| base(x) == base(c) && (k != m || x.item == c.item)) || now.iter().enumerate().any(|(k, x)| k != m && x.item == c.item) {
+                    continue;
+                }
+                let mut t = now.clone();
+                t[m] = c.clone();
+                if t.iter().filter(|x| stone(x)).count() <= 2 {
+                    arms.push((m, t));
+                }
+            }
+        }
+        let t0 = std::time::Instant::now();
+        println!("\nround {}: {} sets, {} teams one Pokémon away", round + 1, cands.len(), arms.len());
+        // what an arm has shown so far with this kind of play
+        let mut shown: Vec<(Vec<f32>, Vec<f32>)> = vec![(vec![], vec![]); arms.len()];
+        let mut left: Vec<usize> = (0..arms.len()).collect();
+        let mut before = String::new();
+        for (play, n, keep) in &stages {
+            let (a, b) = play.split_once('/').unwrap();
+            su.pilot = a.into();
+            su.opp = b.split('+').map(String::from).collect();
+            if *play != before {
+                shown.iter_mut().for_each(|x| *x = (vec![], vec![]));
+                before = play.clone();
+            }
+            let mut ts: Vec<Vec<PokemonSet>> = left.iter().map(|&i| arms[i].1.clone()).collect();
+            ts.push(now.clone());
+            let (g, _) = games(su, &ts, from, *n, seed, threads);
+            from += *n as u64;
+            for (x, &i) in left.iter().enumerate() {
+                shown[i].0.extend(&g[x]);
+                shown[i].1.extend(&g[left.len()]);
+            }
+            let worth = |i: usize| ahead(&shown[i].0, &shown[i].1).0;
+            left.sort_by(|&x, &y| worth(y).total_cmp(&worth(x)));
+            left.truncate(*keep);
+            let won = g[ts.len() - 1].iter().sum::<f32>() / *n as f32;
+            println!("  {play}, {n} games a team: now {:.1}%; {:.0} s; ahead: {}", 100.0 * won, t0.elapsed().as_secs_f64(),
+                left.iter().take(5).map(|&i| { let (mu, se) = ahead(&shown[i].0, &shown[i].1); let m = arms[i].0; format!("{} @ {} for {} {:+.1} ±{:.1}", d.sp(arms[i].1[m].species).name, d.item(arms[i].1[m].item).name, d.sp(now[m].species).name, 100.0 * mu, 196.0 * se) }).collect::<Vec<_>>().join("; "));
+        }
+        // the best few again, in new games only
+        let mut ts: Vec<Vec<PokemonSet>> = left.iter().map(|&i| arms[i].1.clone()).collect();
+        ts.push(now.clone());
+        let n = num("final", 6000);
+        let (g, _) = games(su, &ts, from, n, seed, threads);
+        from += n as u64;
+        let (x, (mu, se)) = (0..left.len()).map(|x| (x, ahead(&g[x], &g[left.len()]))).max_by(|a, b| a.1 .0.total_cmp(&b.1 .0)).unwrap();
+        let (m, t) = &arms[left[x]];
+        let ok = mu > 0.01 && mu > 1.96 * se;
+        println!("  new games: {} @ {} for {}: {:+.2} ±{:.2} points; {}; {:.0} s", d.sp(t[*m].species).name, d.item(t[*m].item).name, d.sp(now[*m].species).name, 100.0 * mu, 196.0 * se, if ok { "taken" } else { "not enough, the team stays" }, t0.elapsed().as_secs_f64());
+        if !ok {
+            break;
+        }
+        now = t.clone();
+    }
+    now
+}
+
 fn show(m: &Member, sp: &[u8; 6], nat: usize) -> String {
     let names = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
     let parts: Vec<String> = (0..6).filter(|&i| sp[i] > 0).map(|i| format!("{} {}", sp[i], names[i])).collect();
@@ -526,6 +668,31 @@ fn main() {
     let mut rng = Xoshiro::new(seed0 ^ 0x7EA);
     println!("{name}: {} opponents", field.len());
 
+    if get("what", "spreads") == "members" {
+        let new = members(team, &read(&get("pool", pos[1])), &mut su, &kv, seed0.wrapping_mul(0x9E37_79B9_7F4A_7C15), threads);
+        if let Some(f) = kv.get("check") {
+            let field = read(f);
+            let play = get("cplay", "lite/human+lite");
+            let (a, b) = play.split_once('/').unwrap();
+            let su = setup(&field, &leads, share, a, b);
+            let (g, foes) = games(&su, &[team.clone(), new.clone()], 0, num("cgames", 12_000), !seed0, threads);
+            for (label, want) in [("all", None), ("people's teams", Some(false)), ("ladder regulars", Some(true))] {
+                let part: Vec<usize> = (0..foes.len()).filter(|&k| want.is_none_or(|w| w == su.real[foes[k]].is_some())).collect();
+                if part.is_empty() {
+                    continue;
+                }
+                let of = |t: usize| part.iter().map(|&k| g[t][k]).collect::<Vec<f32>>();
+                let (x, y) = (of(0), of(1));
+                let mean = |v: &[f32]| 100.0 * v.iter().sum::<f32>() / v.len() as f32;
+                let (mu, se) = ahead(&y, &x);
+                println!("check, {label}: original {:.2}%, new {:.2}%: {:+.2} ±{:.2} points ({} games each)", mean(&x), mean(&y), 100.0 * mu, 196.0 * se, part.len());
+            }
+        }
+        if let Some(f) = kv.get("out") {
+            std::fs::write(f, format!("=== [gen9championsvgc2026regmd] {name}; Dragonite members ===\n\n{}\n", to_paste(&new))).unwrap();
+        }
+        return;
+    }
     let sets = get("what", "spreads") == "sets";
     let min: f64 = get("min", "0.04").parse().unwrap();
     if sets {

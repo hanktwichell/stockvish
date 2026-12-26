@@ -1,0 +1,245 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734372866",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T20:11:50.000Z",
+ "version": "metagross-0.1",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734372866",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1382,
+  "ratingAfter": 1406,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "leads": [
+   "Ninetales-Alola",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": "Never-Melt Ice",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1449,
+  "preview": [
+   "Typhlosion-Hisui",
+   "Regidrago",
+   "Primarina",
+   "Tsareena",
+   "Whimsicott",
+   "Glimmora"
+  ],
+  "brought": [
+   "Regidrago",
+   "Glimmora",
+   "Primarina",
+   "Typhlosion-Hisui"
+  ],
+  "leads": [
+   "Regidrago",
+   "Glimmora"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Spiky Shield"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Typhlosion-Hisui",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:1500:cts:pv=7000:ad:tp=teams_md.json:path=metagross-v0.1/metagross-engine",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1345",
+   "engine": true,
+   "info": [
+    "worlds 2 searches 230 value 0.751"
+   ],
+   "policy": [
+    {
+     "choice": "team 2413",
+     "p": 0.447
+    },
+    {
+     "choice": "team 2614",
+     "p": 0.284
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.199
+    },
+    {
+     "choice": "team 1234",
+     "p": 0.055
+    },
+    {
+     "choice": "team 1435",
+     "p": 0.009
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 173112 steps 2100 worlds 6 depth 1.7 value 0.876"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1 mega",
+     "p": 0.521,
+     "v": 0.876
+    },
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.47,
+     "v": 0.875
+    },
+    {
+     "choice": "move 1, move 1 1 mega",
+     "p": 0.008,
+     "v": 0.854
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 201279 steps 1596 worlds 6 depth 1.5 value 0.974"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.444,
+     "v": 0.974
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.355,
+     "v": 0.974
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.109,
+     "v": 0.974
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.072,
+     "v": 0.974
+    },
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.019,
+     "v": 0.973
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 286687 steps 4292 worlds 5 depth 2.0 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.989,
+     "v": 1
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.01,
+     "v": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
