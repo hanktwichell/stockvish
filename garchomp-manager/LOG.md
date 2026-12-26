@@ -203,3 +203,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Preview:** longest 8,455 ms, over the brief's 8 s. Any candidate uses the 6.8 s budget.
 - **What it means for bar 1:** the two best engines are about level, so a candidate must beat both by a margin that nothing so far has shown.
 - **Now running:** lever 2 in Salamence: data and teaching, then the 0.7-point mark, then the choice, then 1,800 games.
+
+## 2026-12-26 18:08: lever 2, the teaching worked; games now by the clock (commit 1ff001f1d)
+- **Teaching mark, 0.7 points:** met by both versions on 9,099 fresh positions. Salamence's own judge is off by 10.45 points; J0 by 1.70 less [1.46, 1.94], J0.5 by 1.29 less [1.15, 1.42]. Checked against the raw logs, not recomputed. No repair used. **It says nothing about winning games.**
+- **My ruling on steps had the wrong form:** one second is about 1,350 steps on the first turns and 36,000 with two or three Pokemon left (medians recomputed from the raw file). A fixed number fits neither.
+- **Approved instead:** one second on the clock for every move, both sides. The second network then pays for its own time: about 2% fewer steps early, 3 to 12% later. Games can't be repeated move for move.
+- **The builder started the choice match on the clock before my answer,** said so, and kept the score closed. Both sides cost the same there, so I let those games count.
+- **Running:** J0 against J0.5, 600 games, until about 19:05. Then the kill test, 1,800 games, about 3 hours, one look, lower end above 50%.
