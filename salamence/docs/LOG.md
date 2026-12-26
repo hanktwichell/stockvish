@@ -380,3 +380,24 @@ most; later games against Dragonite stand at 57.0%, so the weights of the memory
 **v1.4's development match (06:02 UTC): 386-214 against `dragonite17`, 64.3% [60.6, 68.0]**, no trouble; v1.3 374 on the same games: +2.0 [-3.2, +7.2]. The rule asked for 359. The final
 match started 06:03 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`, program built from `a2f16218e`,
 `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9"`, memory `mw=0.9/8@0.8:own:op:bk` of the match itself.
+
+### v1.4's final match (Dec 26, 06:03 to 10:34 UTC)
+Locked teams, 2 s / 8 s, unprepared, 300 pairs each, the same games as v1.3's and v1.2's.
+
+| Opponent | v1.4 | Score | Interval | v1.3, same games | Difference |
+|---|---|---|---|---|---|
+| Dragonite v1.7 | 370-230 | 61.7% | 58.1-65.3 | 370 | +0.0 [-5.2, +5.2] |
+| Tyranitar v1.6 | 374-226 | 62.3% | 58.9-65.8 | 377 | -0.5 [-5.3, +4.3] |
+| Together | 744-456 | 62.0% | | 747 | **-0.2 [-3.8, +3.3]** |
+
+Against v1.2's 719: +2.1 [-1.5, +5.7]. No trouble in 1,200 games; slowest move 2.36 s, preview 8.6 s. By thirds of the match v1.4 won 243, 239 and 262, v1.3 262, 238 and 247: after 400
+games it was 4.8 points under, after 800 2.2.
+
+By the rule set beforehand v1.4 is released: not worse. **It isn't stronger against engines**, and it is short of 65%. What it learned is what ladder opponents bring; an engine isn't one.
+The locked teams have now been played in five final matches, so v1.5 needs fresh ones beside them.
+
+**The shared memory by itself** (10:45 UTC), with the release's own build from a clean checkout and its ladder settings (`by=salamence:mw=0.9/8@0.8:own:op:bk`, `pv=7200`): a file of 18,764 public ladder games
+(anonymous ids; 1,009 opponents with their teams, 15 MB, built in 11 s). 24 games against stand-ins for the 12 opponents it knows best (their six and the sets they showed, stat points made up, played by
+Dragonite v1.7 without memory), two programs on one file while a third added 300 games: no trouble, all 18,788 games in the file afterwards, slowest move 2.2 s, preview 7.5 s, saving a game 0.4 s. For
+the best known (1,298 games) the engine got their leads from all our bots' games and as its own results only Salamence's with that team, 2 of about 300. The score, 10-14, says nothing: half were with a
+development team that the network itself gives about 30%.
