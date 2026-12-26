@@ -1,0 +1,151 @@
+|t:|1798230250
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1687
+|player|p2|Opponent|266|2008
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798230257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798230260
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|135/189
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|84/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798230261
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798230264
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|123/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|78/100
+|move|p2a: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|72/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798230267
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|43/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|32/189
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|36/207
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798230269
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1798230272
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|44/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798230275
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2b: Basculegion|Aqua Jet|p1a: Ninetales
+|-damage|p1a: Ninetales|112/150
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798230276
+|switch|p2b: Regidrago|Regidrago, L50|43/100
+|switch|p1b: Kingambit|Kingambit, L50, M|36/207
+|turn|6
+|
+|t:|1798230277
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Kingambit|58/100
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Kingambit|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Opponent

@@ -1,0 +1,145 @@
+|t:|1798249185
+|gametype|doubles
+|player|p1|Opponent|266|2070
+|player|p2|Stockvishy|266|1920
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798249193
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798249208
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|31/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|77/187|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798249222
+|move|p1a: Basculegion|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p1b: Sneasler|Dire Claw|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798249224
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798249239
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Annihilape
+|-damage|p2a: Annihilape|39/187
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|50/187|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798249253
+|move|p1a: Basculegion|Aqua Jet|p2a: Annihilape
+|-damage|p2a: Annihilape|20/187
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|upkeep
+|
+|t:|1798249254
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798249269
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|23/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|29/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798249282
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|5/100
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|34/204
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

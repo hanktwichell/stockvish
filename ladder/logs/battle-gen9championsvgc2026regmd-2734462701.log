@@ -1,0 +1,124 @@
+|t:|1798245073
+|gametype|doubles
+|player|p1|Opponent|170|1886
+|player|p2|Stockvishy|266|1849
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798245093
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798245109
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Regidrago|60/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|110/204
+|faint|p2a: Salamence
+|-damage|p1b: Regidrago|50/100g|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|122/204|[from] Grassy Terrain
+|-heal|p1b: Regidrago|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798245111
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798245123
+|move|p1a: Whimsicott|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p2b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Rillaboom
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|11/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|41/207
+|-damage|p1b: Regidrago|1/100|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|134/204|[from] Grassy Terrain
+|-heal|p1b: Regidrago|7/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|53/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798245126
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798245126
+|switch|p2a: Rillaboom|Rillaboom, L50, F|134/204
+|turn|4
+|
+|t:|1798245132
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2b: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Annihilape|114/187
+|faint|p2a: Rillaboom
+|move|p2b: Annihilape|Rage Fist|p1a: Whimsicott
+|-damage|p1a: Whimsicott|18/100
+|
+|-heal|p1a: Whimsicott|24/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|125/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798245135
+|move|p1a: Whimsicott|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-crit|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|win|Opponent

@@ -1,0 +1,160 @@
+|t:|1798240595
+|gametype|doubles
+|player|p1|Opponent|170|1867
+|player|p2|StockvishDragonite|170|2036
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798240624
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|turn|1
+|
+|t:|1798240652
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Kommo-o
+|-damage|p1b: Kommo-o|57/100
+|move|p2a: Glimmora|Sludge Bomb|p1b: Kommo-o
+|-damage|p1b: Kommo-o|5/100
+|-status|p1b: Kommo-o|psn
+|move|p1b: Kommo-o|Clangorous Soul||[still]
+|-fail|p1b: Kommo-o
+|
+|-heal|p1b: Kommo-o|11/100 psn|[from] item: Leftovers
+|-damage|p1b: Kommo-o|0 fnt|[from] psn
+|faint|p1b: Kommo-o
+|upkeep
+|
+|t:|1798240652
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798240676
+|move|p1b: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|133/165
+|cant|p2b: Raichu|flinch
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|10/100
+|move|p1a: Primarina|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|25/159
+|-damage|p2b: Raichu|63/165
+|
+|-heal|p2b: Raichu|73/165|[from] Grassy Terrain
+|-heal|p2a: Glimmora|34/159|[from] Grassy Terrain
+|-heal|p1a: Primarina|16/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798240692
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-heal|p2a: Glimmora|43/159|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798240694
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|turn|4
+|
+|t:|1798240700
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Gengar|Shadow Ball|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798240709
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|41/100
+|move|p2a: Ninetales|Blizzard|p1a: Gengar|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Gengar|6/100
+|-damage|p1b: Rillaboom|43/100
+|-status|p1b: Rillaboom|frz
+|move|p1a: Gengar|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|8/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|52/178|[from] item: Sitrus Berry
+|cant|p1b: Rillaboom|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|12/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|49/100 frz|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|63/178|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798240711
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Gengar|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|18/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|74/178|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798240713
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Gengar
+|-crit|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|win|StockvishDragonite

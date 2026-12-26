@@ -1,5 +1,6 @@
-# Stockvish Dragonite 2 (candidate)
-Dragonite's program with another way of choosing moves. Not a version yet: it gets its number once it has beaten v1.8 (docs/WORKING_TOGETHER.md).
+# Dragonite 2: a dropped candidate, not the engine
+**Stockvish Dragonite, the engine that plays, is in `engine/`.** This is Dragonite's program with another way of choosing moves. It came out level with v1.8 (engine/docs/ENGINE.md, Dec 25), so it never got a number
+and nothing uses it; it is kept for its tests.
 
 - **From Dragonite 1** (`engine/`, used as a library): the command protocol, the reading of a battle and the guesses at hidden sets, the team preview, the model of how
   people play, the memory of an opponent (openings, habits, results of our own plans), the belief about whether an opponent plays like a person, the play styles.

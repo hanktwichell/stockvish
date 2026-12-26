@@ -1,0 +1,224 @@
+|t:|1798261073
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1795
+|player|p2|Opponent|102|1709
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798261081
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798261083
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|132/172
+|-damage|p1b: Kingambit|196/207
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Excadrill|72/100
+|-damage|p2b: Tyranitar|88/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|122/172|[from] Sandstorm
+|-heal|p2a: Excadrill|78/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|94/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798261086
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|91/207
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Kingambit|Brick Break|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|112/172|[from] Sandstorm
+|-heal|p2a: Excadrill|84/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|103/207|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798261089
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Tyranitar|Rock Slide|p1b: Kingambit|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-miss|p2b: Tyranitar|p1a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p2a: Excadrill|90/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|115/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798261092
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|79/100
+|cant|p2a: Excadrill|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|-damage|p1b: Kingambit|95/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|107/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261092
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798261094
+|switch|p1a: Salamence|Salamence-Mega, L50, M|112/172
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Tyranitar|Protect||[still]
+|-fail|p2b: Tyranitar
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Kingambit|119/207|[from] Grassy Terrain
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798261096
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Salamence|Hyper Voice|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Staraptor|23/100
+|-damage|p2b: Tyranitar|79/100
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|105/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-heal|p2b: Tyranitar|86/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|117/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798261098
+|move|p1b: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|20/100y
+|move|p1a: Salamence|Hyper Voice|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Tyranitar|3/100
+|faint|p2a: Staraptor
+|move|p2b: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-crit|p1b: Rillaboom
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|5/204
+|faint|p1a: Salamence
+|
+|-heal|p2b: Tyranitar|9/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|17/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261099
+|switch|p1a: Kingambit|Kingambit, L50, M|119/207
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|8
+|
+|t:|1798261102
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1a: Kingambit|99/207|[from] item: Life Orb
+|
+|-heal|p2b: Tyranitar|16/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|29/204|[from] Grassy Terrain
+|-heal|p1a: Kingambit|111/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798261104
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p2b: Tyranitar|Protect||[still]
+|-fail|p2b: Tyranitar
+|move|p1b: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|win|StockvishMetagross

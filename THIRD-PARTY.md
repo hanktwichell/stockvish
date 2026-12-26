@@ -1,6 +1,6 @@
 # Outside work in this repository
 
-Stockvish itself is under the [GNU AGPL, version 3](LICENSE). These parts come from others and keep their own licences.
+Stockvish itself is under the [GNU AGPL, version 3](LICENSE), except Fair Play's Showdown plugin file, which is MIT. These parts come from others and keep their own licences.
 
 | What | Where | Licence |
 |---|---|---|
