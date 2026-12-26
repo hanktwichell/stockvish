@@ -128,16 +128,10 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1870,
+    "games": 1873,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 89,
-      "l": 65,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
       "w": 90,
       "l": 65,
       "pts": -9
@@ -146,6 +140,12 @@
       "mon": "Floette-Eternal",
       "w": 89,
       "l": 52,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 91,
+      "l": 65,
       "pts": -8
      },
      {
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2869,
+    "games": 2871,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2869,
+    "games": 2871,
     "weak": [
      {
       "mon": "Armarouge",
@@ -702,7 +702,7 @@
     }
    ],
    "foes": {
-    "games": 591,
+    "games": 592,
     "weak": [
      {
       "mon": "Excadrill",
@@ -731,6 +731,12 @@
     ],
     "good": [
      {
+      "mon": "Farigiraf",
+      "w": 58,
+      "l": 31,
+      "pts": 7
+     },
+     {
       "mon": "Raichu",
       "w": 48,
       "l": 15,
@@ -743,15 +749,9 @@
       "pts": 7
      },
      {
-      "mon": "Farigiraf",
-      "w": 58,
+      "mon": "Primarina",
+      "w": 55,
       "l": 30,
-      "pts": 7
-     },
-     {
-      "mon": "Regidrago",
-      "w": 90,
-      "l": 61,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2869,
+    "games": 2871,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2869,
+    "games": 2871,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1455,7 +1455,7 @@
     }
    ],
    "foes": {
-    "games": 528,
+    "games": 529,
     "weak": [
      {
       "mon": "Sinistcha",
@@ -1627,7 +1627,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 283,
+    "games": 284,
     "weak": [
      {
       "mon": "Farigiraf",
@@ -1650,20 +1650,20 @@
     ],
     "good": [
      {
-      "mon": "Raichu",
-      "w": 30,
-      "l": 9,
-      "pts": 8
-     },
-     {
       "mon": "Salamence",
       "w": 48,
       "l": 21,
       "pts": 7
      },
      {
+      "mon": "Raichu",
+      "w": 30,
+      "l": 9,
+      "pts": 7
+     },
+     {
       "mon": "Kingambit",
-      "w": 85,
+      "w": 86,
       "l": 40,
       "pts": 6
      },
@@ -1982,15 +1982,15 @@
       "pts": -8
      },
      {
-      "mon": "Dragapult",
-      "w": 11,
-      "l": 16,
-      "pts": -6
-     },
-     {
       "mon": "Rillaboom",
       "w": 95,
       "l": 105,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 11,
+      "l": 16,
       "pts": -6
      },
      {
@@ -2653,15 +2653,15 @@
       "pts": -8
      },
      {
-      "mon": "Dragapult",
-      "w": 8,
-      "l": 14,
-      "pts": -6
-     },
-     {
       "mon": "Rillaboom",
       "w": 56,
       "l": 60,
+      "pts": -6
+     },
+     {
+      "mon": "Dragapult",
+      "w": 8,
+      "l": 14,
       "pts": -6
      },
      {
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T11:43:58.000Z",
+ "trialsTo": "2026-12-26T11:52:27.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3024,17 +3024,17 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 82,
+   "w": 83,
    "l": 49,
    "now": {
-    "rating": 2150,
+    "rating": 2152,
     "se": 37,
-    "w": 82,
+    "w": 83,
     "l": 49
    },
    "sim": null,
    "foes": {
-    "games": 131,
+    "games": 132,
     "weak": [],
     "good": []
    },
@@ -3506,7 +3506,7 @@
    "w": 165,
    "l": 86,
    "now": {
-    "rating": 1967,
+    "rating": 1968,
     "se": 29,
     "w": 165,
     "l": 86
@@ -4011,16 +4011,10 @@
    },
    "sim": null,
    "foes": {
-    "games": 1870,
+    "games": 1873,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 89,
-      "l": 65,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
       "w": 90,
       "l": 65,
       "pts": -9
@@ -4029,6 +4023,12 @@
       "mon": "Floette-Eternal",
       "w": 89,
       "l": 52,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 91,
+      "l": 65,
       "pts": -8
      },
      {
@@ -4188,7 +4188,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2869,
+    "games": 2871,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4364,16 +4364,10 @@
    },
    "sim": null,
    "foes": {
-    "games": 1870,
+    "games": 1873,
     "weak": [
      {
       "mon": "Dondozo",
-      "w": 89,
-      "l": 65,
-      "pts": -9
-     },
-     {
-      "mon": "Tatsugiri",
       "w": 90,
       "l": 65,
       "pts": -9
@@ -4382,6 +4376,12 @@
       "mon": "Floette-Eternal",
       "w": 89,
       "l": 52,
+      "pts": -8
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 91,
+      "l": 65,
       "pts": -8
      },
      {
@@ -4531,17 +4531,17 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 93,
+   "w": 94,
    "l": 61,
    "now": {
-    "rating": 1759,
+    "rating": 1762,
     "se": 31,
-    "w": 93,
+    "w": 94,
     "l": 61
    },
    "sim": null,
    "foes": {
-    "games": 154,
+    "games": 155,
     "weak": [
      {
       "mon": "Froslass",
@@ -4848,33 +4848,33 @@
    "plan": 180,
    "ended": null,
    "w": 70,
-   "l": 75,
+   "l": 76,
    "now": {
-    "rating": 1674,
+    "rating": 1673,
     "se": 31,
     "w": 70,
-    "l": 75
+    "l": 76
    },
    "sim": null,
    "foes": {
-    "games": 145,
+    "games": 146,
     "weak": [
-     {
-      "mon": "Raichu",
-      "w": 8,
-      "l": 16,
-      "pts": -7
-     },
      {
       "mon": "Rillaboom",
       "w": 20,
-      "l": 34,
+      "l": 35,
       "pts": -7
      },
      {
       "mon": "Salamence",
       "w": 10,
-      "l": 20,
+      "l": 21,
+      "pts": -7
+     },
+     {
+      "mon": "Raichu",
+      "w": 8,
+      "l": 16,
       "pts": -6
      }
     ],
@@ -5050,15 +5050,15 @@
       "pts": 7
      },
      {
-      "mon": "Whimsicott",
-      "w": 12,
-      "l": 9,
-      "pts": 5
-     },
-     {
       "mon": "Heatran",
       "w": 25,
       "l": 22,
+      "pts": 5
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 12,
+      "l": 9,
       "pts": 5
      }
     ]
@@ -5179,7 +5179,7 @@
    "w": 60,
    "l": 78,
    "now": {
-    "rating": 1633,
+    "rating": 1634,
     "se": 32,
     "w": 60,
     "l": 78
