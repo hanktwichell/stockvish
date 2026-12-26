@@ -43,9 +43,13 @@ pub struct Params {
     /// Every solve, at the root and inside the tree, is held to the network's first guesses: each side pays `anchor` (in win chance) times
     /// the distance of its strategy from them (0: off). See `solve_anc`.
     pub anchor: f32,
+    /// Samples of chance of every root cell before the tree grows (1: one, as before). The same dice for all cells of a world.
+    pub base: usize,
+    /// `run_many`: this many independent searches share the steps (or the time) and their answers are averaged (1: one search).
+    pub runs: usize,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0, base: 1, runs: 1 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -311,7 +315,18 @@ impl<'a> Search<'a> {
         for (s, w) in seen.iter().zip(worlds) {
             let (o, po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
             let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
-            match self.fill_by(w.1, a, pr, 1, hard) { Some(nd) => ws.push((w.0, nd)), None => break }
+            match self.fill_by(w.1, a, pr, 1, hard) { Some(mut nd) => {
+                // further samples of chance of every cell: the root's table is then a mean over `base` rolls of the dice instead of one
+                for _ in 1..self.p.base {
+                    if late(hard) { break; }
+                    let seed = self.r.next_u64();
+                    let (rows, cols) = (nd.a[0].len(), nd.a[1].len());
+                    let mut ts = Vec::with_capacity(rows * cols);
+                    for i in 0..rows { for j in 0..cols { ts.push(self.play(&nd.b, [nd.a[0][i], nd.a[1][j]], seed)) } }
+                    let (vs, h0) = self.judged(&ts);
+                    for (q, v) in vs.into_iter().enumerate() { nd.cells[q].push(Samp { v, node: LEAF, seed, n: 0, h: if h0 == NONE_KEPT { h0 } else { h0 + q as u32 } }); nd.m[q] = nd.cells[q].iter().map(|s| s.v).sum::<f32>() / nd.cells[q].len() as f32; }
+                }
+                ws.push((w.0, nd)) }, None => break }
         }
         if ws.is_empty() {
             // the deadline came before one world's table was judged: the priors are the answer
@@ -424,6 +439,33 @@ impl<'a> Search<'a> {
         self.kept.clear();
         out
     }
+}
+
+/// `p.runs` independent searches of the same position that share the steps (or the time), their strategies, values and counts
+/// averaged: the answer then rests on several trees whose mistakes differ. One run: the plain search.
+pub fn run_many(judge: &mut dyn Judge, p: &Params, seed: u64, worlds: &[(f32, Battle)], me: usize, allowed: Option<&dyn Fn(&Choice) -> bool>) -> Found {
+    let k = p.runs.max(1);
+    let mut q = p.clone(); q.runs = 1;
+    if k > 1 { q.steps = p.steps / k; q.time = p.time / k as u32; if p.steps > 0 { q.steps = q.steps.max(1); q.time = p.time } }
+    let mut r = Xoshiro::new(seed);
+    let mut out: Option<Found> = None;
+    for z in 0..k {
+        let f = Search::new(judge, q.clone(), if k == 1 { seed } else { r.next_u64() }).run(worlds, me, allowed);
+        match out.as_mut() {
+            None => out = Some(f),
+            Some(o) => {
+                // the menus come from the first guesses alone, so the runs' choices are the same; weights by position, checked by choice
+                if o.mix.len() == f.mix.len() && o.mix.iter().zip(&f.mix).all(|(a, b)| a.0 == b.0) {
+                    let w = 1.0 / (z + 1) as f32;
+                    for (a, b) in o.mix.iter_mut().zip(&f.mix) { a.1 += (b.1 - a.1) * w }
+                    for (a, b) in o.each.iter_mut().zip(&f.each) { *a += (b - *a) * w }
+                    o.value += (f.value - o.value) * w; o.depth += (f.depth - o.depth) * w;
+                }
+                o.steps += f.steps; o.evals = f.evals;
+            }
+        }
+    }
+    out.unwrap()
 }
 
 /// Several games (worlds with weights) in which side `me` must play one strategy. Leaves the strategies in the nodes and returns side 0's value.
