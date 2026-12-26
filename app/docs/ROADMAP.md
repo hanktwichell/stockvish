@@ -89,7 +89,7 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Battle logs of large online tournaments, if enough players' replays are public.
 
 0. **Watching a match, next steps.**
-   - Read more of the hits: 41% count now. The biggest group left out is a Pokémon hit twice in one turn, where only the sum is known.
+   - Read more of the hits: 50% count now, two on the same Pokémon included. The biggest group left out is attacks whose target isn't clear.
    - Take what was learned along to the Battle Assistant with **Open this turn on the board**.
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
